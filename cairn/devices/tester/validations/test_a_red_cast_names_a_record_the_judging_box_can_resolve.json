@@ -2,21 +2,20 @@
   {
     "claim": "proof test_a_red_cast_names_a_record_the_judging_box_can_resolve.py passes under python3",
     "caller": "cairn test",
-    "date": "2026-11-28T14:42:20",
+    "date": "2026-11-28T14:51:45",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "stdout_tail": "    def test_a_record_outside_the_repo_falls_back_to_the_proofs_own_path(monkeypatch):\n        from cairn.devices.codemother.machines.build_inspector import inspector\n        w = _world(\"outside\", monkeypatch)\n        try:\n            outside = w.top / \"snapshot\" / SEAL\n            outside.parent.mkdir(parents=True)\n            outside.write_text(\"[]\", encoding=\"utf-8\")\n            got, exc = _cast(w, run_record=outside.as_posix())\n            assert exc is None, repr(exc)\n            for reason in w.judged:\n>               assert PROOF in reason and outside.as_posix() not in reason, reason\nE               AssertionError: /tmp/testing-4fe6-outside-scratch.4026531836-787627-bbqiu2mk/snapshot/cairn/a/validations/test_a.json is the run that found it\nE               assert ('cairn/a/proofs/test_a.py' in '/tmp/testing-4fe6-outside-scratch.4026531836-787627-bbqiu2mk/snapshot/cairn/a/validations/test_a.json is the run that found it')\n\ntest_a_red_cast_names_a_record_the_judging_box_can_resolve.py:181: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_red_cast_names_a_record_the_judging_box_can_resolve.py::test_a_red_cast_from_an_unshared_checkout_passes_the_door_and_writes_its_ticket\nFAILED test_a_red_cast_names_a_record_the_judging_box_can_resolve.py::test_every_exemption_reason_names_a_path_the_judge_resolves\nFAILED test_a_red_cast_names_a_record_the_judging_box_can_resolve.py::test_a_record_outside_the_repo_falls_back_to_the_proofs_own_path\n3 failed in 0.20s",
+      "returncode": 0,
+      "stdout_tail": ".\n  ok   test_a_red_cast_from_an_unshared_checkout_passes_the_door_and_writes_its_ticket\n.\n  ok   test_every_exemption_reason_names_a_path_the_judge_resolves\n.\n  ok   test_a_record_outside_the_repo_falls_back_to_the_proofs_own_path\n                                                                      [100%]\n3 passed in 0.16s",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_a_red_cast_from_an_unshared_checkout_passes_the_door_and_writes_its_ticket",
         "test_every_exemption_reason_names_a_path_the_judge_resolves",
-        "test_a_record_outside_the_repo_falls_back_to_the_proofs_own_path",
-        "test_a_red_cast_names_a_record_the_judging_box_can_resolve"
+        "test_a_record_outside_the_repo_falls_back_to_the_proofs_own_path"
       ],
-      "test": "test-d38aff974f9e",
+      "teeth_red": [],
+      "test": "test-5c3fd2f8633f",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -30,7 +29,7 @@
         "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
-        "timeout": 900,
+        "timeout": 120,
         "env": {
           "CAIRN_COMMONS_ROOT": "0add539f947e",
           "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
@@ -44,8 +43,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d38aff974f9e",
-      "source_fingerprint": "a94b3689ed20f3c84566c29157c524ee6b495b9218177cb43b969b970f1bc516",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-5c3fd2f8633f",
+      "source_fingerprint": "f5106b2ff0ea18e0b392784e46c0fb997b0d82b94784c20cb0f80be218385bc6",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/proofs/test_a_red_cast_names_a_record_the_judging_box_can_resolve.py",
@@ -73,7 +72,7 @@
       },
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-787560-w8_ekxsm/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-793028-9v3tgokw/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -82,16 +81,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2907635023,
-          "disk_bytes": 3068084224,
-          "entries": 62408,
+          "bytes": 2907652729,
+          "disk_bytes": 3068125184,
+          "entries": 62416,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d38aff974f9e/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-5c3fd2f8633f/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

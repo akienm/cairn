@@ -298,6 +298,18 @@
     nothing calls it (1.3.7.1.1). WHY: a standing proof that a thing stays gone
     is history kept as code; a caller that comes later breaks loudly on its
     own. - CC
+  - 9.4.15 commons: codemother's handler machine for CairnCommons, the one
+    writer of the house commons. Every write a builder makes there (a cast, a
+    chart berth, a crossing's records, a question, a journal line) is a
+    request to codemother, which this machine takes one at a time in arrival
+    order. It writes through the record's own door, commits path-limited,
+    pulls and pushes, and answers with the commit. Builders never write the
+    house commons tree by hand, so there's no handing the trees back and
+    forth. WHY: Akien, 2026-11-28: "we just give codemother a handler path to
+    a machine that takes care of cairn commons. all this who's got the card
+    goes away". Measured the same day: akienasus and cc_0 idled, waiting on
+    each other's dirt in the one shared tree, and the shared-index guard
+    refused a third session's commit. One owner gates writes (Law 6). -amm
 - 9.5 TOOLS: base, chain, tree, gate, bus_client, system_word, proof_coverage,
   orient, operator_inbox, determinism, edges, import_sieve, ticket_inspector.
 - 9.6 VERBS: activate, charter, deposit, drain, feedback, question, sealed (plus get

@@ -2,22 +2,24 @@
   {
     "claim": "proof test_the_hollow_anchor_ignores_instrument_commits.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-11-28T12:15:45",
+    "date": "2026-11-28T15:54:21",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "stdout_tail": ".\n  ok   test_a_proofs_only_repair_does_not_bound_the_anchor\n.\n  ok   test_a_source_rebuild_still_bounds_the_anchor\n.\n  ok   test_the_anchor_and_hollow_proofs_stay_green\n.\n  ok   test_a_red_or_stale_seal_reds_the_standing_reader\n.\n  ok   test_the_standing_tooth_runs_no_proof\n                                                                    [100%]\n5 passed in 2.81s",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-842146-e4ozrl0n outlived its run under pid 842170 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-842146-e4ozrl0n --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-842146-l15cjulw outlived its run under pid 842195 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "returncode": 1,
+      "stdout_tail": ".\n  ok   test_a_red_or_stale_seal_reds_the_standing_reader\n.\n  ok   test_the_standing_tooth_runs_no_proof\n                                                                    [100%]\n=================================== FAILURES ===================================\n_________________ test_the_anchor_and_hollow_proofs_stay_green _________________\n\n    def test_the_anchor_and_hollow_proofs_stay_green():\n        \"\"\"The named standing proofs each stand proven RIGHT NOW: read from their seals,\n        fingerprint included, never re-run (ticket 50987e27621c).\"\"\"\n        bad = _unproven(STANDING)\n>       assert not bad, \"a standing proof's seal does not stand: %s\" % bad\nE       AssertionError: a standing proof's seal does not stand: [('cairn/devices/tester/proofs/test_the_hollow_measures_the_repaired_build.py', 'the seal on /home/akien/dev/src/cairn/cairn/devices/tester/proofs/test_the_hollow_measures_the_repaired_build.py is green, dated 2026-11-28T12:12:25 — and its HORIZON HAS CLOSED: the fingerprint over the 15 file(s) the proof imports was 602aa2d92f27… when it was sealed and is 010a326f738e… now, so the code moved under the proof. Re-run the proof (Law 3: a VALIDATION expires)')]\nE       assert not [('cairn/devices/tester/proofs/test_the_hollow_measures_the_repaired_build.py', 'the seal on /home/akien/dev/src/cairn...s sealed and is 010a326f738e… now, so the code moved under the proof. Re-run the proof (Law 3: a VALIDATION expires)')]\n\ntest_the_hollow_anchor_ignores_instrument_commits.py:222: AssertionError\n=========================== short test summary info ============================\nFAILED test_the_hollow_anchor_ignores_instrument_commits.py::test_the_anchor_and_hollow_proofs_stay_green\n1 failed, 4 passed in 34.48s",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-809386-wd_k7csr outlived its run under pid 809410 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-809386-wd_k7csr --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-809386-1fyztjl1 outlived its run under pid 809436 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
         "test_a_proofs_only_repair_does_not_bound_the_anchor",
         "test_a_source_rebuild_still_bounds_the_anchor",
-        "test_the_anchor_and_hollow_proofs_stay_green",
         "test_a_red_or_stale_seal_reds_the_standing_reader",
         "test_the_standing_tooth_runs_no_proof"
       ],
-      "teeth_red": [],
-      "test": "test-05b14a637f0a",
+      "teeth_red": [
+        "test_the_anchor_and_hollow_proofs_stay_green",
+        "test_the_hollow_anchor_ignores_instrument_commits"
+      ],
+      "test": "test-76ce000f3ae3",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -33,21 +35,19 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 300,
         "env": {
-          "CAIRN_BUS_HOME": "0404c1282751",
           "CAIRN_COMMONS_ROOT": "0add539f947e",
           "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
-          "CAIRN_HOME_HOST": "f41e668b05f4",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_TESTER_CALLER_CWD": "b53bfe187f55",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-05b14a637f0a",
-      "source_fingerprint": "a33d70c85fd0657014f8536cfe42b3b61cae37f3dc1573b74cb760782b4386d9",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-76ce000f3ae3",
+      "source_fingerprint": "e6afb946aebb8f9ca5488a3abb4547e66ccbb8f62398153ce555305b96e5a360",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -62,7 +62,7 @@
       "reached": {
         "cairn/devices/cairn": "42b98c2ca5ea58f9566ab27a6eaf155ddeb275b1875bd9897b33422540018a63",
         "cairn/devices/cairn/machines/bus": "a3dee2322f2925e2f60f78a300792be9df670c96a576025d592e882ab8a2a85b",
-        "cairn/devices/cairn/machines/ground_loop": "4485cb705ee5d9d64d0faf018e70f8348e6fa2f5bb1597b66697c78ee502b6eb",
+        "cairn/devices/cairn/machines/ground_loop": "2becb19960b885024fb20b59c3389f4f14603b860fb76f3e68fcb4d7fc25fb29",
         "cairn/devices/cairn/tools/scratch_bus": "0d7a30d2e078d1f71494d1b505c0a2247ae58c4ebe40a7a13a7d2b58a1c40daa",
         "cairn/devices/codemother": "cd1e209a0de3cefea8225617a76829e303d9fa4c83554010544d376a39c6bd54",
         "cairn/devices/codemother/machines/build_inspector": "1332757e1e1e0c318a266e1bc424ecd190302aed5fe7306a40ae8edbc82d9ec5",
@@ -77,7 +77,7 @@
         "cairn/devices/trouble/tools/store": "9d40f05cf900466122f50118dc7c57848139c4ee35262525d398382ede3c55b0",
         "cairn/machines/nest": "0ba00ab932837370ac12531c46e0fb7d0e954bf73841446308a9a374573a7de8",
         "cairn/tools/artifact": "39bc82024fe7c74f824f220c5a8c053153f53bd4017face0d82c68571b01da56",
-        "cairn/tools/base": "94ed5a9a9eaa49afff66adb838e9804bd9fb01c7aa0dd21295cff5b082b8f46e",
+        "cairn/tools/base": "c484018ff050899b6ad20daf1cd125f89886428d64de8b496528e83e7fc19cc5",
         "cairn/tools/bus_client": "feefc334edda612c0052035d9d2dce0e717b06b2af0c2dfda13c04b3d581ef57",
         "cairn/tools/cgroup": "d9c305774b216b543b40f0834adf35e45bb340bb22f27e238b74a0f8c20fd18a",
         "cairn/tools/chain": "a689d600859958a83c4c1bc49b2b18898bd4c40cbe7c65910ef8a6fc89c8ee36",
@@ -95,51 +95,48 @@
       },
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-842128-drm7x9wv/cairn and not in /home/akien/.cairn; all 5 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-795037-nzrjl652/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 13,
           "paths": [
             "logs/bus.log",
-            "logs/tester/0/20261128.191542.232958.TesterDevice.run_proof.json",
-            "logs/tester/0/20261128.191542.807452.TesterDevice.run_proof.json",
-            "logs/tester/0/20261128.191543.438335.TesterDevice.run_proof.json",
-            "logs/tester/0/20261128.191544.019867.TesterDevice.run_proof.json",
-            "logs/tester/0/runs/test-06fcf3f1953f/stderr.txt",
-            "logs/tester/0/runs/test-06fcf3f1953f/stdout.txt",
-            "logs/tester/0/runs/test-2967034eb28e/stderr.txt",
-            "logs/tester/0/runs/test-2967034eb28e/stdout.txt",
-            "logs/tester/0/runs/test-8544baa21de6/stderr.txt",
-            "logs/tester/0/runs/test-8544baa21de6/stdout.txt",
-            "logs/tester/0/runs/test-919e5ea91af2/stderr.txt",
-            "logs/tester/0/runs/test-919e5ea91af2/stdout.txt"
+            "logs/tester/0/20261128.225351.153899.TesterDevice.run_proof.json",
+            "logs/tester/0/20261128.225359.566764.TesterDevice.run_proof.json",
+            "logs/tester/0/20261128.225408.290453.TesterDevice.run_proof.json",
+            "logs/tester/0/20261128.225416.717361.TesterDevice.run_proof.json",
+            "logs/tester/0/runs/test-6feb91af8d30/stderr.txt",
+            "logs/tester/0/runs/test-6feb91af8d30/stdout.txt",
+            "logs/tester/0/runs/test-a97661c76280/stderr.txt",
+            "logs/tester/0/runs/test-a97661c76280/stdout.txt",
+            "logs/tester/0/runs/test-df45811a5400/stderr.txt",
+            "logs/tester/0/runs/test-df45811a5400/stdout.txt",
+            "logs/tester/0/runs/test-f24ab0c8181e/stderr.txt",
+            "logs/tester/0/runs/test-f24ab0c8181e/stdout.txt"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 3101620,
-          "disk_bytes": 3608576,
-          "entries": 418,
+          "bytes": 2907685574,
+          "disk_bytes": 3068203008,
+          "entries": 62436,
           "builds": 1,
-          "reuses": 0
+          "reuses": 23
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-05b14a637f0a/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-76ce000f3ae3/sealed"
       },
-      "reseal_closed": {
+      "reseal_ladder": {
         "proof_sha256": "5f42504ab4eddc6c71300890adfedab13be5f5c7839320dd2d1cfb201527619a",
-        "opened": "2026-11-28T12:11:04",
-        "last_red": "2026-11-28T12:11:04",
+        "opened": "2026-11-28T15:54:22",
+        "last_red": "2026-11-28T15:54:22",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-the-hollow-anchor-ignores-instrument-commits",
-        "ruling": null,
-        "closed_at": "2026-11-28T12:15:45",
-        "closed_by": "cairn test --reseal",
-        "closed_proof_sha256": "5f42504ab4eddc6c71300890adfedab13be5f5c7839320dd2d1cfb201527619a"
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

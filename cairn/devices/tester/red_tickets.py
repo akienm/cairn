@@ -209,7 +209,13 @@ def _cast(item: dict, repo: Path, run_record: str | None, tickets_dir) -> Path:
     saw = (f"{rel} ran red; teeth red: {', '.join(k.split('::', 1)[1] for k in keys)}" if red
            else f"{rel} is orphaned: {item.get('why')}")
     falsifier = "the proof reseals green" if red else "the path belongs to a component or is gone"
-    because = f"none, because {record} is the run that found it"
+    # THE REASON NAMES ITS RECORD REPO-RELATIVE (ticket 4fe6ec75cfa1, measured 2026-11-28 on
+    # akienasus, n=4). The sorted door asks codemother, on whichever box she runs, whether the
+    # reason points at something; inspect_wire rebases Path kwargs onto her roots but a path in
+    # prose crosses verbatim, so an absolute record named the asker's disk and was refused. A
+    # record outside the repo (a snapshot, a worktree) falls back to the proof itself, which
+    # every checkout holding the red holds. The absolute record stays below as provenance.
+    because = f"none, because {_rel(record, repo) or rel} is the run that found it"
     packet = {
         "skill": "sorted", "title": title,
         "assumption_check": f"Measured by the tester: {saw}. Run record: {record}.",

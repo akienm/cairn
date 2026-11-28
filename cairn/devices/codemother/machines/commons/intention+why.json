@@ -1,0 +1,26 @@
+{
+  "schema_version": "v0 \u2014 component-charter shape; migrates into the intention envelope when MAP.md Q6 lands",
+  "component": "cairn/devices/codemother/machines/commons",
+  "what": "CodeMother's COMMONS machine, the one writer of the house commons (the Dell's ~/dev/src/CairnCommons). It answers `machines/commons/queueme {writes: [{path, verb, content}], why}` on her bus face (gate.py, CommonsGate). One FIFO and one worker per process take the asks in arrival order. Each ask is judged first: it needs writes, every path must resolve inside the commons root, and the commons' HEAD must be main, else it is refused by name with nothing written. A landed ask writes each path through the artifact door (so the record's own refusals still judge it), commits only those paths and the door's journal with the trailers `Asked-by: <sender>` and `Commons-Writer: codemother`, pulls --rebase, pushes, and answers the asker by reply_to with {accepted, sha, paths, asked_by}. A failure after the commit is answered as accepted with after_commit, because the records moved.",
+  "why": "Outline 9.4.15 (ticket 1637f5de4e87, parent 696eac5779a5). Law 6: the house commons had N writers, so nobody gated it. Measured 2026-11-28: three CC sessions wrote that one tree and idled on each other's dirt, and handed the trees back and forth by message. One owner with a queue removes the hand-over: a builder asks, and never writes the house commons tree by hand.",
+  "role": "the one writer of the house commons: take each write as a request and land it as its own commit",
+  "runtime_role": "machine",
+  "node_class": "code-seam",
+  "falsifier": "Two asks queued together land as anything other than two commits on origin main in arrival order, each touching only its own paths and the journal; or an unrelated dirty file rides a commit or is cleaned; or an asker hears no reply_to, or a sha not on origin/main; or a path outside the commons, or a commons off main, writes or commits anything; or the shim builds the gate undeferred. Wrong intent if builders idle on the queue as long as they idled on the dirt (the parent's one-writer check measures that).",
+  "public_interface": [
+    "machines/commons/queueme {writes: [{path, verb, content}], why} on codemother's bus face"
+  ],
+  "gated_by": [
+    "codemother",
+    "CC"
+  ],
+  "owner": "codemother (the care of the code, ruling 2026-09-06); CC co-listed while CC builds it",
+  "how_it_learns": "It does not; every landed ask is a commit carrying Asked-by and Commons-Writer trailers, and every write a journal line in the commons, which is the record a learner reads.",
+  "state_and_history": "No state of its own: what it lands is the commons' records and their journal, and the commit history of the commons.",
+  "feedback": {},
+  "claim_provenance": {
+    "role": "cc-read",
+    "what": "cc-read",
+    "why": "cc-read"
+  }
+}

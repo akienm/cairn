@@ -176,9 +176,11 @@ class CodeMotherDevice(BaseDevice):
         """The gates she holds, each answering ``machines/<gate>/<verb>`` (outline 3.3.4.1)."""
         from cairn.devices.codemother.machines.chart_gate.gate import gates
         from cairn.devices.codemother.machines.clearance.gate import ClearanceGate
+        from cairn.devices.codemother.machines.commons.gate import CommonsGate
         from cairn.devices.codemother.machines.watchme.gate import Voice, WatchmeGate
         return {"watchme": WatchmeGate(participant=Voice(self._bus)),
                 "clearance": ClearanceGate(participant=Voice(self._bus), deferred=True),
+                "commons": CommonsGate(participant=Voice(self._bus), deferred=True),
                 **gates(participant=Voice(self._bus))}
 
     # --- the seal that names the boats it makes ready -------------------------

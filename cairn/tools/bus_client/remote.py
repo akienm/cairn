@@ -561,7 +561,14 @@ class RemoteBus(DiagnosticBase):
                 # The asker's own wait ran out inside the bus process (bus.request). It stays a
                 # TimeoutError here, so a caller that waits on its record past the reply timeout
                 # (Ticket.queueme, ticket 0bcb816d6e9c) sees it (ticket 11d79defab3b).
-                raise TimeoutError(error.removeprefix("TimeoutError: "))
+                # The envelope id the bus names in its words rides back as envelope_id, so a
+                # remote asker can name its own request as an in-process one does (ticket
+                # 8e3f61a0d25b); words naming no full id carry None.
+                words = error.removeprefix("TimeoutError: ")
+                exc = TimeoutError(words)
+                m = re.search(r"no reply to envelope ([0-9a-f]{32})\b", words)
+                exc.envelope_id = m.group(1) if m else None
+                raise exc
             raise RuntimeError(f"bus process: {error}")
         return reply
 

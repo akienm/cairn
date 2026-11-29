@@ -1,21 +1,20 @@
 [
   {
     "claim": "proof test_a_remote_timeout_carries_its_envelope_id.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-11-29T08:48:51",
+    "caller": "cairn test --reseal",
+    "date": "2026-11-29T09:31:15",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "stdout_tail": "E         + absent\n\ntest_a_remote_timeout_carries_its_envelope_id.py:74: AssertionError\n_____________ test_a_remote_timeout_naming_no_full_id_carries_none _____________\n\n    def test_a_remote_timeout_naming_no_full_id_carries_none():\n        got = _raised(f\"TimeoutError: {_SHORT}\")\n        assert isinstance(got, TimeoutError), f\"a bus-process timeout arrived as {type(got).__name__}: {got!r}\"\n        assert str(got) == _SHORT, f\"the timeout's words changed: {str(got)!r}\"\n>       assert hasattr(got, \"envelope_id\") and got.envelope_id is None, (\n            f\"a timeout naming no full id carries envelope_id={getattr(got, 'envelope_id', 'absent')!r}\")\nE       AssertionError: a timeout naming no full id carries envelope_id='absent'\nE       assert (False)\nE        +  where False = hasattr(TimeoutError('no reply to envelope 01234567… from codemother within 890.0s — the target did not reply (CP1: loud, not empty)'), 'envelope_id')\n\ntest_a_remote_timeout_carries_its_envelope_id.py:82: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_remote_timeout_carries_its_envelope_id.py::test_a_remote_timeout_carries_the_envelope_id_the_bus_named\nFAILED test_a_remote_timeout_carries_its_envelope_id.py::test_a_remote_timeout_naming_no_full_id_carries_none\n2 failed in 0.05s",
+      "returncode": 0,
+      "stdout_tail": ".\n  ok   test_a_remote_timeout_carries_the_envelope_id_the_bus_named\n.\n  ok   test_a_remote_timeout_naming_no_full_id_carries_none\n                                                                       [100%]\n2 passed in 0.05s",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_a_remote_timeout_carries_the_envelope_id_the_bus_named",
-        "test_a_remote_timeout_naming_no_full_id_carries_none",
-        "test_a_remote_timeout_carries_its_envelope_id"
+        "test_a_remote_timeout_naming_no_full_id_carries_none"
       ],
-      "test": "test-f1128cb116aa",
+      "teeth_red": [],
+      "test": "test-b06b5c775b4c",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -37,14 +36,13 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-f1128cb116aa",
-      "source_fingerprint": "7dc3ecd764e67c80b2860638c922a3d6708ff6d48efb3fa2c75e30d931337289",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b06b5c775b4c",
+      "source_fingerprint": "a3dec5c57f31f371bb2f4c7b27060a5c4e1b7b1ea0dd705e7f0b302198fdc852",
       "fingerprint_closure": [
         "cairn/tools/bus_client/__init__.py",
         "cairn/tools/bus_client/bus_client.py",
@@ -61,7 +59,7 @@
       },
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1423738-q7dklzsd/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1441707-n4i5xd_0/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -70,16 +68,22 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2917852827,
-          "disk_bytes": 3079438336,
-          "entries": 62801,
+          "bytes": 2917881415,
+          "disk_bytes": 3079553024,
+          "entries": 62826,
           "builds": 1,
-          "reuses": 0
+          "reuses": 9
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-f1128cb116aa/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b06b5c775b4c/sealed"
+      },
+      "conditions_moved": {
+        "notified": "n-9d656965b88b",
+        "changed": [
+          "env"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

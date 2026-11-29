@@ -48,6 +48,14 @@ PROVES = {
         "3": "test_a_berth_or_a_timeout_naming_no_envelope_never_settles_passed",
         "4": "test_the_queueme_body_is_still_the_fileref_alone",
     },
+    # The parent's four clauses are the same four teeth: its code landed in its children
+    # (5b1d0e7c2a94 bus, 8e3f61a0d25b bus_client, e60b4d9c7a13 chart_gate, c3a97b5e1f08 here).
+    "210aaaff9723": {
+        "1": "test_a_berth_another_envelope_asked_for_never_settles_the_ask",
+        "2": "test_a_berth_its_own_envelope_asked_for_settles_the_ask_passed",
+        "3": "test_a_berth_or_a_timeout_naming_no_envelope_never_settles_passed",
+        "4": "test_the_queueme_body_is_still_the_fileref_alone",
+    },
 }
 
 _TID = "fixturec3a91"

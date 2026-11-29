@@ -9,8 +9,9 @@
     the box.
     - 10.3.2.1 superclaude is Python on every box, launched by the platform shell
       (5.4.3.8.5), and inherits the elevation the shell settled (5.4.3.8.6):
-      elevated PowerShell on Windows, sudo with IS_SANDBOX=1 on Linux; it
-      never elevates itself. - akiendelllinux_orchestrator
+      elevated PowerShell on Windows; on Linux the shell sudoes the launch and
+      claude runs as claude_code (17.2.2.2.1), never as root; it never elevates
+      itself. - akiendelllinux_cc_0, folding Q#127
   - 10.3.3 Owns the Claude Code hooks: mail check, the turn-shape and ask scans, the
     gates on record writes and deletes. Anything that adapts CC specifically
     to Cairn goes in the CC device, and every one of CC's scripts lives here.

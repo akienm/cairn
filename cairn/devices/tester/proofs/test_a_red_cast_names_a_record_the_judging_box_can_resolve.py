@@ -10,7 +10,7 @@ codemother on akiendelllinux looked for a disk it does not have and refused both
 Fixture, all marked testing: an ASKER checkout (a scratch git repo with one component and one red
 proof, sealed) and a JUDGE checkout holding the same tree at a different root, plus a scratch
 CairnCommons that is a git tree. The sorted door is the real skills/sorted/door.py; the
-reason_has_referent it asks for is the inspector's real judge called as the wire delivers it: repo and commons
+reason_has_referent it asks for is CodeMother's real judge, asked over the inspect wire (c64c5b034099) as it delivers it: repo and commons
 rebased to the judge's roots, the reason verbatim, and the asker's root relabelled as another
 host's disk (an absolute path under it names nothing the judge shares). The outline check, which
 reads with a model, writes nothing.
@@ -69,7 +69,6 @@ def _tree(root: Path) -> None:
 
 
 def _world(tag: str, monkeypatch) -> types.SimpleNamespace:
-    from cairn.devices.codemother.machines.build_inspector import inspector
     from cairn.devices.tester import red_tickets
     from cairn.tools.artifact import artifact as A
     from cairn.tools.base import transitions
@@ -94,17 +93,19 @@ def _world(tag: str, monkeypatch) -> types.SimpleNamespace:
     monkeypatch.setenv(transitions.PROOF_ENV, "testing-4fe6ec75cfa1")
     monkeypatch.setattr(red_tickets, "_outline_check", lambda plan, repo, top: [])
     judged: list[str] = []
+    # the judge is CodeMother's, asked over the inspect wire as the door asks it (RULE 1, ticket
+    # c64c5b034099); captured before the stand-in below replaces it
+    real_ask = transitions.ask_inspector
 
     def on_the_judge(reason, **_kw):
         # the wire: repo/commons arrive as the judge's roots; the prose arrives verbatim, and the
         # asker's absolute root names another host's disk
         judged.append(str(reason))
         seen = str(reason).replace(asker.as_posix(), OTHER_HOST)
-        return inspector.reason_has_referent(seen, repo=judge, commons=commons)
+        return real_ask("reason_has_referent", seen, repo=judge, commons=commons)
 
     # the door binds ask_inspector from transitions each time the skill_block seam loads it, so
     # the judge is stood in there; every other judge the door asks is answered as before
-    real_ask = transitions.ask_inspector
 
     def ask(judge_name, *args, **kw):
         if judge_name == "reason_has_referent":
@@ -114,7 +115,7 @@ def _world(tag: str, monkeypatch) -> types.SimpleNamespace:
     monkeypatch.setattr(transitions, "ask_inspector", ask)
     monkeypatch.setattr(transitions, "_ask_inspector", ask)   # the cast door's intent_berth judge
     return types.SimpleNamespace(top=top, asker=asker, judge=judge, commons=commons,
-                                 judged=judged, red_tickets=red_tickets)
+                                 judged=judged, red_tickets=red_tickets, real_ask=real_ask)
 
 
 def _item(w) -> dict:
@@ -158,7 +159,6 @@ def test_a_red_cast_from_an_unshared_checkout_passes_the_door_and_writes_its_tic
 
 
 def test_every_exemption_reason_names_a_path_the_judge_resolves(monkeypatch):
-    from cairn.devices.codemother.machines.build_inspector import inspector
     w = _world("reasons", monkeypatch)
     try:
         _cast(w)
@@ -167,14 +167,13 @@ def test_every_exemption_reason_names_a_path_the_judge_resolves(monkeypatch):
             # judged as the other box sees it: the asker's root is another host's disk there,
             # so only the repo-relative token can answer
             seen = reason.replace(w.asker.as_posix(), OTHER_HOST)
-            assert inspector.reason_has_referent(seen, repo=w.judge, commons=w.commons), reason
+            assert w.real_ask("reason_has_referent", seen, repo=w.judge, commons=w.commons), reason
             assert SEAL in seen.split(" (recorded at ")[0], reason
     finally:
         _restore()
 
 
 def test_a_record_outside_the_repo_falls_back_to_the_proofs_own_path(monkeypatch):
-    from cairn.devices.codemother.machines.build_inspector import inspector
     w = _world("outside", monkeypatch)
     try:
         outside = w.top / "snapshot" / SEAL
@@ -186,7 +185,7 @@ def test_a_record_outside_the_repo_falls_back_to_the_proofs_own_path(monkeypatch
             head = reason.split(" (recorded at ")[0]
             assert PROOF in head and outside.as_posix() not in head, reason
             seen = reason.replace(w.top.as_posix(), OTHER_HOST)
-            assert inspector.reason_has_referent(seen, repo=w.judge, commons=w.commons), reason
+            assert w.real_ask("reason_has_referent", seen, repo=w.judge, commons=w.commons), reason
     finally:
         _restore()
 

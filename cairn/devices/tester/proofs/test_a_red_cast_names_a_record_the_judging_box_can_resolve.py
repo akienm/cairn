@@ -41,7 +41,10 @@ from cairn.tools.scratch.scratch import scratch_dir  # noqa: E402
 # The judged plan carries one outcome (clauses 1-3 folded into its claim), so one key: the tooth
 # that drives a cast through both doors. Teeth 2 and 3 pin the reason's two shapes beside it.
 PROVES = {"4fe6ec75cfa1": {
-    "1": "test_a_red_cast_from_an_unshared_checkout_passes_the_door_and_writes_its_ticket"}}
+    "1": "test_a_red_cast_from_an_unshared_checkout_passes_the_door_and_writes_its_ticket"},
+          "c64c5b034099": {
+    "1": "test_the_proof_reaches_the_judge_only_through_the_wire",
+    "2": "test_a_red_cast_from_an_unshared_checkout_passes_the_door_and_writes_its_ticket"}}
 
 PROOF = "cairn/a/proofs/test_a.py"
 SEAL = "cairn/a/validations/test_a.json"
@@ -186,6 +189,18 @@ def test_a_record_outside_the_repo_falls_back_to_the_proofs_own_path(monkeypatch
             assert inspector.reason_has_referent(seen, repo=w.judge, commons=w.commons), reason
     finally:
         _restore()
+
+
+def test_the_proof_reaches_the_judge_only_through_the_wire():
+    """RULE 1 (ticket c64c5b034099): device tester's code imports nothing of CodeMother's; the
+    referent judge is asked over the inspect wire."""
+    import ast
+    tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
+    reached = [(n.lineno, m) for n in ast.walk(tree)
+               for m in ([n.module or ""] if isinstance(n, ast.ImportFrom)
+                         else [a.name for a in n.names] if isinstance(n, ast.Import) else [])
+               if m == "cairn.devices.codemother" or m.startswith("cairn.devices.codemother.")]
+    assert not reached, f"the proof imports CodeMother's code directly: {reached}"
 
 
 if __name__ == "__main__":

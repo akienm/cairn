@@ -1,21 +1,24 @@
 [
   {
     "claim": "proof test_a_red_cast_names_a_record_the_judging_box_can_resolve.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-11-28T18:51:42",
+    "caller": "cairn test --reseal",
+    "date": "2026-11-29T08:09:10",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "stdout_tail": ".\n  ok   test_a_red_cast_from_an_unshared_checkout_passes_the_door_and_writes_its_ticket\n.\n  ok   test_every_exemption_reason_names_a_path_the_judge_resolves\n.\n  ok   test_a_record_outside_the_repo_falls_back_to_the_proofs_own_path\n                                                                      [100%]\n3 passed in 0.21s",
+      "returncode": 1,
+      "stdout_tail": "=================================== FAILURES ===================================\n____________ test_the_proof_reaches_the_judge_only_through_the_wire ____________\n\n    def test_the_proof_reaches_the_judge_only_through_the_wire():\n        \"\"\"RULE 1 (ticket c64c5b034099): device tester's code imports nothing of CodeMother's; the\n        referent judge is asked over the inspect wire.\"\"\"\n        import ast\n        tree = ast.parse(Path(__file__).read_text(encoding=\"utf-8\"))\n        reached = [(n.lineno, m) for n in ast.walk(tree)\n                   for m in ([n.module or \"\"] if isinstance(n, ast.ImportFrom)\n                             else [a.name for a in n.names] if isinstance(n, ast.Import) else [])\n                   if m == \"cairn.devices.codemother\" or m.startswith(\"cairn.devices.codemother.\")]\n>       assert not reached, f\"the proof imports CodeMother's code directly: {reached}\"\nE       AssertionError: the proof imports CodeMother's code directly: [(72, 'cairn.devices.codemother.machines.build_inspector'), (161, 'cairn.devices.codemother.machines.build_inspector'), (177, 'cairn.devices.codemother.machines.build_inspector')]\nE       assert not [(72, 'cairn.devices.codemother.machines.build_inspector'), (161, 'cairn.devices.codemother.machines.build_inspector'), (177, 'cairn.devices.codemother.machines.build_inspector')]\n\ntest_a_red_cast_names_a_record_the_judging_box_can_resolve.py:203: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_red_cast_names_a_record_the_judging_box_can_resolve.py::test_the_proof_reaches_the_judge_only_through_the_wire\n1 failed, 3 passed in 0.17s",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_red_cast_from_an_unshared_checkout_passes_the_door_and_writes_its_ticket",
         "test_every_exemption_reason_names_a_path_the_judge_resolves",
         "test_a_record_outside_the_repo_falls_back_to_the_proofs_own_path"
       ],
-      "teeth_red": [],
-      "test": "test-b4e526cdd1d9",
+      "teeth_red": [
+        "test_the_proof_reaches_the_judge_only_through_the_wire",
+        "test_a_red_cast_names_a_record_the_judging_box_can_resolve"
+      ],
+      "test": "test-e62edf543694",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -25,7 +28,7 @@
         "tables": []
       },
       "conditions": {
-        "proof": "a6f5b7e6fa22163301eefdc5764e12974701da9d77ede3106506a599c4ea40e5",
+        "proof": "bd44b30260da82b94ad2d8a94a8d6fdd0c435d1c7ca6d718e30bfeec74202f15",
         "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
@@ -37,14 +40,13 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b4e526cdd1d9",
-      "source_fingerprint": "8247dc874871fa1a8cc93a2ee45fc6c9f8b59114a540568dbdf98d2718377445",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e62edf543694",
+      "source_fingerprint": "5caf7424f33a4774b8ef8e8426534e5232321d7604e8d90bbd9bd4467a5a5d0c",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/proofs/test_a_red_cast_names_a_record_the_judging_box_can_resolve.py",
@@ -52,13 +54,13 @@
         "cairn/devices/tester/red_tickets.py"
       ],
       "reached": {
-        "cairn/devices/codemother": "cd1e209a0de3cefea8225617a76829e303d9fa4c83554010544d376a39c6bd54",
-        "cairn/devices/codemother/machines/build_inspector": "1332757e1e1e0c318a266e1bc424ecd190302aed5fe7306a40ae8edbc82d9ec5",
+        "cairn/devices/codemother": "9918c86be1524e90b3cefcd9e3fd3ef07a032b6c5d2ff5cfbbdde86047194cae",
+        "cairn/devices/codemother/machines/build_inspector": "bfe48470c9463dab5696f3a8ef0cef9094e5b3b5b9e2d304d798eda1173375e1",
         "cairn/machines/learning_block": "e15724f626a14c3e15d5df3fc8aaae785f85216dfb9cb799c64972a8f2482133",
         "cairn/machines/nest": "0ba00ab932837370ac12531c46e0fb7d0e954bf73841446308a9a374573a7de8",
         "cairn/machines/skill_block": "0b42cfb80e9265b0230d36580b288184b6209a62b09b9242f4567af8e5184f6a",
         "cairn/tools/artifact": "39bc82024fe7c74f824f220c5a8c053153f53bd4017face0d82c68571b01da56",
-        "cairn/tools/base": "c484018ff050899b6ad20daf1cd125f89886428d64de8b496528e83e7fc19cc5",
+        "cairn/tools/base": "bfe135856c3ba2256283dd47558ade42abdbaa2e7528e1ebe2090fb3eba5ab8c",
         "cairn/tools/cgroup": "d9c305774b216b543b40f0834adf35e45bb340bb22f27e238b74a0f8c20fd18a",
         "cairn/tools/chain": "a689d600859958a83c4c1bc49b2b18898bd4c40cbe7c65910ef8a6fc89c8ee36",
         "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
@@ -72,7 +74,7 @@
       },
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-864940-rlbbts26/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1378289-aty2mluk/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -81,34 +83,25 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2907718194,
-          "disk_bytes": 3068215296,
-          "entries": 62422,
+          "bytes": 2914290848,
+          "disk_bytes": 3075682304,
+          "entries": 62726,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b4e526cdd1d9/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e62edf543694/sealed"
       },
-      "hollow": {
-        "4fe6ec75cfa1": {
-          "cairn/devices/tester/red_tickets.py": [
-            "test_a_red_cast_from_an_unshared_checkout_passes_the_door_and_writes_its_ticket"
-          ]
-        }
-      },
-      "hollow_fingerprint": {
-        "4fe6ec75cfa1": "8247dc874871fa1a8cc93a2ee45fc6c9f8b59114a540568dbdf98d2718377445"
-      },
-      "hollow_anchor": {
-        "4fe6ec75cfa1": {
-          "anchor_rule": "journal",
-          "anchor_journal": "b340e209bd00e11ceb786a0d73033db7f568c3e5",
-          "anchor_first_build": "430be3493b7aa9e2c582e1a2acbc03930ea3a40b",
-          "commit": "b340e209bd00e11ceb786a0d73033db7f568c3e5"
-        }
+      "reseal_ladder": {
+        "proof_sha256": "bd44b30260da82b94ad2d8a94a8d6fdd0c435d1c7ca6d718e30bfeec74202f15",
+        "opened": "2026-11-29T08:09:10",
+        "last_red": "2026-11-29T08:09:10",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-tester-proofs-test-a-red-cast-names-a-record-the-judging-box-can-resolve",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

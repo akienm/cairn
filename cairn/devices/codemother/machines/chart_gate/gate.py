@@ -310,7 +310,10 @@ class StageGate(DiagnosticBase):
                                        f"it keeps the berth it rests on (ticket 781a1a3b80ce)")
         if lacks:
             return self._fail(envelope, ticket, lacks)
-        ticket.berthed(self.stage, berth, why=f"{tid}: the {self.stage} gate berthed {berth}")
+        # The asking envelope's id rides beside the berth, so a timed-out ask settles only on the
+        # berth its own request wrote (ticket e60b4d9c7a13; the ticket's half is c3a97b5e1f08).
+        ticket.berthed(self.stage, berth, why=f"{tid}: the {self.stage} gate berthed {berth}",
+                       request=envelope.get("id"))
         self._participant.post(to=HOLDER, verb=DEPOSIT, body={"berth": str(berth)},
                                why=f"{tid}: the {self.stage} gate's berth, for its tree")
         return self._answer(True, **self._said(envelope, ticket), passed=True, berth=str(berth))

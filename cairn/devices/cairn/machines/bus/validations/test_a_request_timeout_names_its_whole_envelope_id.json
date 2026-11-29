@@ -1,0 +1,91 @@
+[
+  {
+    "claim": "proof test_a_request_timeout_names_its_whole_envelope_id.py passes under python3",
+    "caller": "cairn test",
+    "date": "2026-11-29T08:48:21",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "stdout_tail": "  RED   the_timeout_carries_the_envelope_id_the_target_received: AssertionError: the TimeoutError carries envelope_id=None; the target received 'adc0bd69af774a338fcb39d760ff657d'\n  RED   the_message_names_the_whole_envelope_id: AssertionError: the message 'no reply to envelope 0fdada22… from testing-mute-2 within 0.5s — the target did not reply (CP1: loud, not empty)' does not name '0fdada22945b4b648a1c5c3dd736c77e'\n0 passed, 2 failed out of 2",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "the_timeout_carries_the_envelope_id_the_target_received: AssertionError: the TimeoutError carries envelope_id=None; the target received 'adc0bd69af774a338fcb39d760ff657d'",
+        "the_message_names_the_whole_envelope_id: AssertionError: the message 'no reply to envelope 0fdada22… from testing-mute-2 within 0.5s — the target did not reply (CP1: loud, not empty)' does not name '0fdada22945b4b648a1c5c3dd736c77e'"
+      ],
+      "test": "test-2b97b91bf03c",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": []
+      },
+      "conditions": {
+        "proof": "00877778428f8a69e2aa6bb1ee80c15824cdfbaeef59ec8c214535d1c38466cf",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2b97b91bf03c",
+      "source_fingerprint": "8d9f743f759281c8089fe9eb613811ab64f5f2aef661fb9f211ee89483966361",
+      "fingerprint_closure": [
+        "cairn/devices/cairn/machines/bus/__init__.py",
+        "cairn/devices/cairn/machines/bus/bus.py",
+        "cairn/devices/cairn/machines/bus/proofs/test_a_request_timeout_names_its_whole_envelope_id.py"
+      ],
+      "reached": {
+        "cairn/devices/cairn": "42b98c2ca5ea58f9566ab27a6eaf155ddeb275b1875bd9897b33422540018a63",
+        "cairn/devices/db_domain": "1fdccefd65571b1033061235db76a98bcfb0b8d5773f364f28dd663ecc798ae5",
+        "cairn/devices/db_domain/tools/client": "ae32596ff121803dd56511bb9aa7fa3fd363c73827ac49eab39a4a6fbf50a1e3",
+        "cairn/devices/tester": "38583a49fe95af3462e6242b5f616e30415935317e054a4265042bf254df6ece",
+        "cairn/tools/base": "bfe135856c3ba2256283dd47558ade42abdbaa2e7528e1ebe2090fb3eba5ab8c",
+        "cairn/tools/system_word": "2f7b98d7dac6870a75ec1269e7b4235cfde8be35e21759f24443c25b884ed0be"
+      },
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1423603-2lnifrsr/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 4,
+          "paths": [
+            "logs/bus/0/20261129.154815.899378.BusDevice.post.json",
+            "logs/bus/0/20261129.154815.973898.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261129.154816.477959.BusDevice.post.json",
+            "logs/bus/0/20261129.154816.551932.BusDevice.transit_table_ensured.json"
+          ],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 2917861907,
+          "disk_bytes": 3079467008,
+          "entries": 62807,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2b97b91bf03c/sealed"
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

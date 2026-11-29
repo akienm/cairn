@@ -39146,5 +39146,80 @@
     "fingerprint": "bfa36ab9bc622798beac2a6acae93a1bfb41cbc953c77b500abb598a60ea058f",
     "at": "2026-11-23T11:05:48",
     "seq": 128
+  },
+  {
+    "from": "TICKETME",
+    "to": "DROPPED",
+    "standing": "DROPPED",
+    "workflow": "code-seam@v2: THINKME -> TICKETME -> BUILDME -> PROVEME -> PROVED -> [DROPPED]",
+    "direction": "disposition",
+    "entry_gate": "not_applicable",
+    "proved": [
+      {
+        "identity": "the_target_is_in_the_vocabulary",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_rules",
+        "expected": "'DROPPED' in the code-seam@v2 vocabulary",
+        "actual": "'DROPPED' in the code-seam@v2 vocabulary",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_rules",
+        "values": {
+          "target": "DROPPED",
+          "vocabulary": [
+            "THINKME",
+            "TICKETME",
+            "BUILDME",
+            "PROVEME",
+            "PROVED"
+          ],
+          "dispositions": [
+            "DROPPED",
+            "RETIRED",
+            "SUPERSEDED"
+          ]
+        }
+      },
+      {
+        "identity": "the_crossing_moves_the_cursor",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_rules",
+        "expected": "TICKETME -> DROPPED moves the cursor off position 1",
+        "actual": "TICKETME -> DROPPED moves the cursor off position 1",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_rules",
+        "values": {
+          "target": "DROPPED",
+          "cursor": 1,
+          "resolved": 5
+        }
+      },
+      {
+        "identity": "the_crossing_is_a_legal_edge",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_rules",
+        "expected": "TICKETME -> DROPPED",
+        "actual": "TICKETME -> DROPPED",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_rules",
+        "values": {
+          "target": "DROPPED",
+          "legal_from_here": [
+            "BUILDME",
+            "DROPPED",
+            "RETIRED",
+            "SUPERSEDED",
+            "THINKME"
+          ],
+          "direction": "forward"
+        }
+      }
+    ],
+    "checks_proved": 3,
+    "ticket": "d18ac9720090",
+    "actor": "CC",
+    "why": "unhelped_sites returns 0 on main 6e92279f3: sieve.py hits are strings naming the spawn functions, server.py patches Popen._execute_child and spawns nothing",
+    "fingerprint": "e7a9db03b67458fcea6c0c404413e0524b5dc6cf64c277876e8daaaaf6ec75f7",
+    "at": "2026-11-24T01:49:09",
+    "seq": 129
   }
 ]

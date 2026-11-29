@@ -6,8 +6,17 @@ The file never passes stale data off as fresh: every answer carries fetched_at a
 a failed fetch is written as an error beside the last good reading, never in its place.
 
     python -m cairn.tools.usage            # print the last reading and its age
-    python -m cairn.tools.usage --fetch    # fetch now, write, print
-    python -m cairn.tools.usage --hook     # Stop-hook entry: fetch, write, exit 0 always
+    python -m cairn.tools.usage --fetch    # fetch now, write, print (forced: a hand's call)
+    python -m cairn.tools.usage --fresh    # fetch only if the last attempt is stale, then print
+    python -m cairn.tools.usage --hook     # hook entry: the orchestrator's --fresh, silent, exit 0 always
+
+ONE SESSION FETCHES, AND NOT ON EVERY CALL (ticket 4c424f156e56). The hook is registered for every
+session on every box, and an unconditional fetch per turn end rate-limited the account (measured
+2026-11-28). Akien: "a new fetch if the data is > 15 mins old, but not on every single call" and
+"nobody else but you [the orchestrator] should be running that hook!" So --hook fetches only when
+CAIRN_USER is the orchestrator's and the last ATTEMPT, good or failed, is older than STALE_S; a
+failed attempt counts, so a 429 is not retried on the next turn end. Every other session's hook
+is a no-op.
 
 Store: ~/.cairn/devices/cc/0/tools/usage/usage.json (override CAIRN_USAGE_FILE).
 
@@ -26,6 +35,8 @@ from pathlib import Path
 
 ENDPOINT = "https://api.anthropic.com/api/oauth/usage"
 BETA = "oauth-2025-04-20"
+STALE_S = 15 * 60
+ORCHESTRATOR = "ccorchestrator"   # superclaude --name orchestrator sets CAIRN_USER=cc<name>
 
 
 def store_path(environ=None) -> Path:
@@ -75,7 +86,7 @@ def read_and_write(*, environ=None, endpoint: str = ENDPOINT, timeout: float = 1
     fetch = _fetch if fetch is None else fetch
     path = store_path(environ)
     prior = _load(path)
-    record = {"fetched_at": None, "error": None, "seven_day": None, "five_hour": None,
+    record = {"attempted_at": now, "fetched_at": None, "error": None, "seven_day": None, "five_hour": None,
               "last_good": prior.get("last_good") if prior else None}
     token = ""
     try:
@@ -96,6 +107,32 @@ def read_and_write(*, environ=None, endpoint: str = ENDPOINT, timeout: float = 1
     tmp.write_text(json.dumps(record, indent=1), encoding="utf-8")
     os.replace(tmp, path)
     return record
+
+
+def _attempted_at(rec: dict | None) -> float | None:
+    """When the store last tried to fetch, good or failed (older stores carry no attempted_at)."""
+    if not rec:
+        return None
+    seen = [rec.get("attempted_at"), rec.get("fetched_at"), (rec.get("error") or {}).get("at")]
+    seen = [t for t in seen if isinstance(t, (int, float))]
+    return max(seen) if seen else None
+
+
+def fresh(*, environ=None, now: float | None = None, fetch=None) -> dict | None:
+    """Fetch only if the last attempt is older than STALE_S (or there is none); the record, or None."""
+    now = time.time() if now is None else now
+    at = _attempted_at(_load(store_path(environ)))
+    if at is not None and now - at < STALE_S:
+        return None
+    return read_and_write(environ=environ, now=now, fetch=fetch)
+
+
+def hook(*, environ=None, now: float | None = None, fetch=None) -> dict | None:
+    """The hook's whole act: the orchestrator's fresh(); every other session does nothing."""
+    env = os.environ if environ is None else environ
+    if env.get("CAIRN_USER") != ORCHESTRATOR:
+        return None
+    return fresh(environ=environ, now=now, fetch=fetch)
 
 
 def last(*, environ=None, now: float | None = None) -> dict:
@@ -127,12 +164,14 @@ def main(argv=None, *, environ=None, now: float | None = None, fetch=None) -> in
     argv = sys.argv[1:] if argv is None else argv
     if "--hook" in argv:
         try:
-            read_and_write(environ=environ, now=now, fetch=fetch)
+            hook(environ=environ, now=now, fetch=fetch)
         except Exception:  # noqa: BLE001 — a Stop hook never blocks the session
             pass
         return 0
     if "--fetch" in argv:
         read_and_write(environ=environ, now=now, fetch=fetch)
+    elif "--fresh" in argv:
+        fresh(environ=environ, now=now, fetch=fetch)
     r = last(environ=environ, now=now)
     print(json.dumps(r, indent=1) if "--json" in argv else _line(r))
     return 0 if r["state"] == "fresh" else 1

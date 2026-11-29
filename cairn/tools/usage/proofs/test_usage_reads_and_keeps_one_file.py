@@ -56,7 +56,9 @@ def _world(token: str | None = TOKEN):
             creds = d / "creds.json"
             if token is not None:
                 creds.write_text(json.dumps({"claudeAiOauth": {"accessToken": token}}), encoding="utf-8")
-            env = {"CAIRN_USAGE_FILE": str(d / "usage" / "usage.json"), "CAIRN_USAGE_CREDS": str(creds)}
+            # the hook fetches only for the orchestrator (ticket 4c424f156e56), so this world is its
+            env = {"CAIRN_USAGE_FILE": str(d / "usage" / "usage.json"), "CAIRN_USAGE_CREDS": str(creds),
+                   "CAIRN_USER": "ccorchestrator"}
             yield env, d / "usage" / "usage.json"
     finally:
         urllib.request.urlopen = real

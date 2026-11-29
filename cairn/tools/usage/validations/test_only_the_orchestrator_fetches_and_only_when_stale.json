@@ -2,23 +2,21 @@
   {
     "claim": "proof test_only_the_orchestrator_fetches_and_only_when_stale.py passes under python3",
     "caller": "cairn test",
-    "date": "2026-11-28T23:25:11",
+    "date": "2026-11-28T23:37:28",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "stdout_tail": "\ntest_only_the_orchestrator_fetches_and_only_when_stale.py:110: AssertionError\n_________ test_fresh_fetches_only_when_stale_and_fetch_always_fetches __________\n\n    def test_fresh_fetches_only_when_stale_and_fetch_always_fetches():\n        u = _usage()\n        with _world(\"cc0\") as (env, path):\n            f = _Counter()\n            _quiet(u.main, [\"--fresh\"], environ=env, now=10_000.0, fetch=f)\n>           assert f.calls == 1, \"--fresh with no store did not fetch\"\nE           AssertionError: --fresh with no store did not fetch\nE           assert 0 == 1\nE            +  where 0 = <cairn.tools.usage.proofs.test_only_the_orchestrator_fetches_and_only_when_stale._Counter object at 0x72a5a487d260>.calls\n\ntest_only_the_orchestrator_fetches_and_only_when_stale.py:130: AssertionError\n=========================== short test summary info ============================\nFAILED test_only_the_orchestrator_fetches_and_only_when_stale.py::test_a_session_not_the_orchestrator_never_fetches\nFAILED test_only_the_orchestrator_fetches_and_only_when_stale.py::test_the_orchestrator_does_not_refetch_within_fifteen_minutes_of_an_attempt\nFAILED test_only_the_orchestrator_fetches_and_only_when_stale.py::test_fresh_fetches_only_when_stale_and_fetch_always_fetches\n3 failed, 1 passed in 0.05s",
+      "returncode": 0,
+      "stdout_tail": ".\n  ok   test_a_session_not_the_orchestrator_never_fetches\n.\n  ok   test_the_orchestrator_does_not_refetch_within_fifteen_minutes_of_an_attempt\n.\n  ok   test_the_orchestrator_fetches_once_the_attempt_is_stale\n.\n  ok   test_fresh_fetches_only_when_stale_and_fetch_always_fetches\n                                                                     [100%]\n4 passed in 0.02s",
       "stderr_tail": "",
       "teeth_green": [
-        "test_the_orchestrator_fetches_once_the_attempt_is_stale"
-      ],
-      "teeth_red": [
         "test_a_session_not_the_orchestrator_never_fetches",
         "test_the_orchestrator_does_not_refetch_within_fifteen_minutes_of_an_attempt",
-        "test_fresh_fetches_only_when_stale_and_fetch_always_fetches",
-        "test_only_the_orchestrator_fetches_and_only_when_stale"
+        "test_the_orchestrator_fetches_once_the_attempt_is_stale",
+        "test_fresh_fetches_only_when_stale_and_fetch_always_fetches"
       ],
-      "test": "test-1bf4e8dd79ec",
+      "teeth_red": [],
+      "test": "test-248b134f2cef",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -46,8 +44,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1bf4e8dd79ec",
-      "source_fingerprint": "ce7341bb55d8970bc0dc12761bb97aae0de03ebbab0e74d57f0010b325b26a0f",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-248b134f2cef",
+      "source_fingerprint": "284631481ca9c0b9fc3c3d8e4d766745de77bdbf9b891a01325d92e52ababa28",
       "fingerprint_closure": [
         "cairn/tools/usage/proofs/test_only_the_orchestrator_fetches_and_only_when_stale.py",
         "cairn/tools/usage/usage.py"
@@ -61,7 +59,7 @@
       },
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-971004-mmt0m5mj/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-975188-k7uk1_4l/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -70,16 +68,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2910381906,
-          "disk_bytes": 3071074304,
-          "entries": 62489,
+          "bytes": 2910404046,
+          "disk_bytes": 3071111168,
+          "entries": 62500,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-1bf4e8dd79ec/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-248b134f2cef/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

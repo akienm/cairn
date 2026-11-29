@@ -1,0 +1,88 @@
+[
+  {
+    "claim": "proof test_a_remote_timeout_carries_its_envelope_id.py passes under python3",
+    "caller": "cairn test",
+    "date": "2026-11-29T08:48:51",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "stdout_tail": "E         + absent\n\ntest_a_remote_timeout_carries_its_envelope_id.py:74: AssertionError\n_____________ test_a_remote_timeout_naming_no_full_id_carries_none _____________\n\n    def test_a_remote_timeout_naming_no_full_id_carries_none():\n        got = _raised(f\"TimeoutError: {_SHORT}\")\n        assert isinstance(got, TimeoutError), f\"a bus-process timeout arrived as {type(got).__name__}: {got!r}\"\n        assert str(got) == _SHORT, f\"the timeout's words changed: {str(got)!r}\"\n>       assert hasattr(got, \"envelope_id\") and got.envelope_id is None, (\n            f\"a timeout naming no full id carries envelope_id={getattr(got, 'envelope_id', 'absent')!r}\")\nE       AssertionError: a timeout naming no full id carries envelope_id='absent'\nE       assert (False)\nE        +  where False = hasattr(TimeoutError('no reply to envelope 01234567… from codemother within 890.0s — the target did not reply (CP1: loud, not empty)'), 'envelope_id')\n\ntest_a_remote_timeout_carries_its_envelope_id.py:82: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_remote_timeout_carries_its_envelope_id.py::test_a_remote_timeout_carries_the_envelope_id_the_bus_named\nFAILED test_a_remote_timeout_carries_its_envelope_id.py::test_a_remote_timeout_naming_no_full_id_carries_none\n2 failed in 0.05s",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "test_a_remote_timeout_carries_the_envelope_id_the_bus_named",
+        "test_a_remote_timeout_naming_no_full_id_carries_none",
+        "test_a_remote_timeout_carries_its_envelope_id"
+      ],
+      "test": "test-f1128cb116aa",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": []
+      },
+      "conditions": {
+        "proof": "d2a5df66b8fc08a857ebebc0d6d6ac5894d09135f1d405665a23a6bd052820eb",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-f1128cb116aa",
+      "source_fingerprint": "7dc3ecd764e67c80b2860638c922a3d6708ff6d48efb3fa2c75e30d931337289",
+      "fingerprint_closure": [
+        "cairn/tools/bus_client/__init__.py",
+        "cairn/tools/bus_client/bus_client.py",
+        "cairn/tools/bus_client/proofs/test_a_remote_timeout_carries_its_envelope_id.py",
+        "cairn/tools/bus_client/remote.py"
+      ],
+      "reached": {
+        "cairn/devices/tester": "38583a49fe95af3462e6242b5f616e30415935317e054a4265042bf254df6ece",
+        "cairn/tools/base": "bfe135856c3ba2256283dd47558ade42abdbaa2e7528e1ebe2090fb3eba5ab8c",
+        "cairn/tools/proof_coverage": "bdca03f71ef2b8e28fedd6a03aa41bb6d62bc1e88f312739704097d10716383c",
+        "cairn/tools/scratch": "2ada9608199a96e4c8ce9de2da5b1d348db429a2311e4cbfa8697696fd37096c",
+        "cairn/tools/system_word": "2f7b98d7dac6870a75ec1269e7b4235cfde8be35e21759f24443c25b884ed0be",
+        "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
+      },
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1423738-q7dklzsd/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 2917852827,
+          "disk_bytes": 3079438336,
+          "entries": 62801,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-f1128cb116aa/sealed"
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

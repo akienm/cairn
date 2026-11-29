@@ -161,9 +161,11 @@ def test_every_exemption_reason_names_a_path_the_judge_resolves(monkeypatch):
         _cast(w)
         assert len(w.judged) >= 2, w.judged       # watchme and questions are both judged
         for reason in w.judged + (_because(w) if _tickets(w) else []):
-            assert w.asker.as_posix() not in reason, reason
-            assert inspector.reason_has_referent(reason, repo=w.judge, commons=w.commons), reason
-            assert SEAL in reason, reason
+            # judged as the other box sees it: the asker's root is another host's disk there,
+            # so only the repo-relative token can answer
+            seen = reason.replace(w.asker.as_posix(), OTHER_HOST)
+            assert inspector.reason_has_referent(seen, repo=w.judge, commons=w.commons), reason
+            assert SEAL in seen.split(" (recorded at ")[0], reason
     finally:
         _restore()
 
@@ -178,8 +180,10 @@ def test_a_record_outside_the_repo_falls_back_to_the_proofs_own_path(monkeypatch
         got, exc = _cast(w, run_record=outside.as_posix())
         assert exc is None, repr(exc)
         for reason in w.judged:
-            assert PROOF in reason and outside.as_posix() not in reason, reason
-            assert inspector.reason_has_referent(reason, repo=w.judge, commons=w.commons), reason
+            head = reason.split(" (recorded at ")[0]
+            assert PROOF in head and outside.as_posix() not in head, reason
+            seen = reason.replace(w.top.as_posix(), OTHER_HOST)
+            assert inspector.reason_has_referent(seen, repo=w.judge, commons=w.commons), reason
     finally:
         _restore()
 

@@ -214,8 +214,12 @@ def _cast(item: dict, repo: Path, run_record: str | None, tickets_dir) -> Path:
     # reason points at something; inspect_wire rebases Path kwargs onto her roots but a path in
     # prose crosses verbatim, so an absolute record named the asker's disk and was refused. A
     # record outside the repo (a snapshot, a worktree) falls back to the proof itself, which
-    # every checkout holding the red holds. The absolute record stays below as provenance.
-    because = f"none, because {_rel(record, repo) or rel} is the run that found it"
+    # every checkout holding the red holds. The absolute record rides after it as provenance,
+    # and it is what an in-process judge on the casting box resolves when the caster's repo is
+    # not the live one (a scratch fixture's): any one token that resolves is a referent, so the
+    # repo-relative one answers on the judge's box and the absolute one on the caster's.
+    because = (f"none, because {_rel(record, repo) or rel} is the run that found it "
+               f"(recorded at {record})")
     packet = {
         "skill": "sorted", "title": title,
         "assumption_check": f"Measured by the tester: {saw}. Run record: {record}.",

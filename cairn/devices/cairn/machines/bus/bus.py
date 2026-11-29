@@ -590,10 +590,15 @@ class BusDevice(BaseDevice):
         late = self._ring_matches(reply_to=eid)
         if late and self._abandoned.pop(eid, None) is not None:
             return self._taken(late[0], sender)
-        raise TimeoutError(
-            f"no reply to envelope {eid[:8]}… from {to} "
+        # THE WHOLE ID, said and carried (ticket 5b1d0e7c2a94): a timed-out asker names its own
+        # request by it, so it can tell the berth its ask wrote from an earlier ask's. Measured
+        # 2026-11-29: 3f544e08a783 settled on another request's berth when only eid[:8] was said.
+        exc = TimeoutError(
+            f"no reply to envelope {eid} from {to} "
             f"within {timeout}s — the target did not reply (CP1: loud, not empty)"
         )
+        exc.envelope_id = eid
+        raise exc
 
     def _taken(self, reply: dict, sender: str) -> dict:
         """Receipt the reply request() hands back, once: a wired requester's hook already

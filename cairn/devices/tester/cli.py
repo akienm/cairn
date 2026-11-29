@@ -130,7 +130,9 @@ def _hollow_run(args) -> int:
     try:
         finding = measure(args.hollow, repo_root=REPO_ROOT, timeout=args.timeout,
                           log=(lambda m: None) if args.quiet else print,
-                          proofs=[str(Path(p).resolve()) for p in proofs] or None)
+                          proofs=[str(Path(p).resolve()) for p in proofs] or None,
+                          patches=[str(Path(p).resolve())
+                                   for p in getattr(args, "revert_patch", None) or []] or None)
     except HollowUnmeasurable as why:
         # LAW 3'S DISTINCTION AT THE SURFACE: "the measurement could not be taken" exits 2,
         # the same code discover() uses for "nothing to run", and never 0. A run that could
@@ -207,6 +209,10 @@ def _hollow_run(args) -> int:
             # PROVED gate reads any non-list value in the reading as an unreadable file.
             if finding.get("hollow_not_run"):
                 anchor["not_run"] = finding["hollow_not_run"]
+            # THE NAMED COUNTERFACTUAL rides the anchor as {patch: sha256}, only when one was
+            # named (ticket e82df9037b9d): the reader can open exactly what was taken away.
+            if finding.get("patches"):
+                anchor["patch"] = finding["patches"]
             landed = record_hollow(str(REPO_ROOT / rel), finding["ticket"], reading, anchor=anchor)
             persisted += 1 if landed else 0
             if landed:
@@ -576,6 +582,15 @@ def main(argv: list[str] | None = None) -> int:
              "hollow uses. Seals nothing; refused with --seal.",
     )
     ap.add_argument(
+        "--revert-patch",
+        metavar="FILE",
+        action="append",
+        default=[],
+        help="with --hollow: a named counterfactual (repeatable) — apply this patch over HEAD in "
+             "the hollow's worktree instead of reverting each file at the anchor, and seal its "
+             "sha256 in the reading's anchor (ticket e82df9037b9d).",
+    )
+    ap.add_argument(
         "--reseal",
         action="store_true",
         help="run the four-rung ladder over the proofs a staged change touched (or over "
@@ -618,7 +633,8 @@ def main(argv: list[str] | None = None) -> int:
         # refused by name before anything runs (d181339da3c3).
         bad = [f for f, on in (("--seal", args.seal), ("--netns", args.netns),
                                ("--hollow", args.hollow), ("--reseal", args.reseal),
-                               ("--proof", args.proof)) if on]
+                               ("--proof", args.proof),
+                               ("--revert-patch", args.revert_patch)) if on]
         bad += list(args.targets)
         if bad:
             print("cairn test --exec runs a command and mints no validation; it cannot honour: "

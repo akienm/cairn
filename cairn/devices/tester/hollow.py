@@ -91,6 +91,7 @@ did not make the first time a run dies between the two acts, and his tree is his
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import shutil
@@ -913,6 +914,20 @@ def _oldest_touch_had_it(repo_root: Path, rel: str, commits: list[str]) -> bool:
     return False
 
 
+def _patch_files(worktree: Path, patch: str) -> list[str]:
+    """The files a counterfactual patch touches, as repo-relative paths (ticket e82df9037b9d).
+
+    ``git apply --numstat`` reads the patch without applying it; a rename's ``a => b`` reads as
+    one path no writes_to names, so it is refused rather than half-measured.
+    """
+    proc = subprocess.run(["git", "-C", str(worktree), "apply", "--numstat", patch],
+                          capture_output=True, text=True, env=git_env(), **windowless_kwargs())
+    if proc.returncode != 0:
+        raise HollowUnmeasurable(f"hollow: the counterfactual {patch} cannot be read as a patch "
+                                 f"({proc.stderr.strip()!r}).")
+    return [ln.split("\t", 2)[2] for ln in proc.stdout.splitlines() if ln.count("\t") >= 2]
+
+
 def _restore(worktree: Path, rel: str) -> None:
     """Back to the worktree's own HEAD — checkout restores a removed file as well as a changed one.
 
@@ -1059,7 +1074,7 @@ def _link_dir(link: Path, target: Path) -> None:
 
 def measure(ticket_id: str, *, repo_root: Path = REPO_ROOT, commons: Path = COMMONS,
             berths_root=None, timeout: int = 120, tester=None, log=lambda _msg: None,
-            proofs: list[str] | None = None) -> dict:
+            proofs: list[str] | None = None, patches: list[str] | None = None) -> dict:
     """Revert this ticket's build file by file and report which declared teeth each one reds.
 
     Returns the finding as data — ``verdict`` green|red, ``measured`` {file: [teeth]},
@@ -1315,6 +1330,61 @@ def measure(ticket_id: str, *, repo_root: Path = REPO_ROOT, commons: Path = COMM
     where: dict[str, tuple[Path, Path | None, str | None, str]] = {}  # key -> (root, worktree, commit, rel)
     sides = [(rel, repo_root, wt, commit, "") for rel in files]
     sides += [(rel, commons, cwt, ccommit, COMMONS_KEY) for rel in cfiles]
+    # A NAMED COUNTERFACTUAL REPLACES THE PER-FILE REVERT (ticket e82df9037b9d). Measured
+    # 2026-11-29: 74aded3d7606's build could not be read at all. Its whole-file revert took a
+    # later ticket's code in the same file, and its hunks would not reverse-apply because that
+    # later commit overlapped them. A builder can still say exactly what the build added, as a
+    # patch over HEAD. The patch is the counterfactual; its sha256 rides the finding, so the
+    # reader can open exactly what was taken away. It may touch only files this build writes
+    # and the per-file rules would revert; anything else is refused before a tooth runs.
+    patch_sha: dict[str, str] = {}
+    patch_text: dict[str, str] = {}  # file -> the patch text(s) that took it away: its unseen diff
+    if patches:
+        sides = []
+        for pp in patches:
+            pp = str(Path(pp).resolve())
+            text = Path(pp).read_bytes()
+            touched = _patch_files(wt, pp)
+            outside = [f for f in touched if f not in files or _classify(
+                f, instrument=instrument, read_by=read_by) is not None]
+            if not touched or outside:
+                raise HollowUnmeasurable(
+                    f"hollow: the counterfactual {pp} touches "
+                    f"{', '.join(outside) if outside else 'no file'}, which is not a file this "
+                    f"build writes and the hollow reverts (repo writes_to: {', '.join(files)}). A "
+                    f"named counterfactual may take away only this build's own work.")
+            check = subprocess.run(["git", "-C", str(wt), "apply", "--check", pp], capture_output=True,
+                                   text=True, env=git_env(), **windowless_kwargs())
+            if check.returncode != 0:
+                raise HollowUnmeasurable(
+                    f"hollow: the counterfactual {pp} does not apply over HEAD {head[:12]} "
+                    f"({check.stderr.strip()!r}); it was written against another tree.")
+            subprocess.run(["git", "-C", str(wt), "apply", pp], check=True, capture_output=True,
+                           env=git_env(), **windowless_kwargs())
+            try:
+                after, after_ran, _ = run_all()
+            finally:
+                for f in touched:
+                    tracked = subprocess.run(["git", "-C", str(wt), "ls-tree", "HEAD", "--", f],
+                                             capture_output=True, text=True, env=git_env(),
+                                             **windowless_kwargs()).stdout.strip()
+                    if tracked:
+                        _restore(wt, f)
+                    elif (wt / f).exists():
+                        (wt / f).unlink()  # the patch created it; checkout cannot restore an absence
+            redded = sorted({t for p in proofs for t in (baseline[p] - after[p]) if t in declared_teeth[p]})
+            broke = sorted(p for p in proofs if baseline_ran[p] and after_ran[p] == 0)
+            patch_sha[pp] = hashlib.sha256(text).hexdigest()
+            for f in touched:
+                measured[f] = sorted(set(measured.get(f, [])) | set(redded))
+                revert_mode[f] = "patch"
+                where[f] = (repo_root, wt, commit, f)
+                patch_text[f] = patch_text.get(f, "") + text.decode("utf-8", "replace")
+                if broke:
+                    unran[f] = sorted(set(unran.get(f, [])) | set(broke))
+            log(f"  {'HOLLOW' if not redded else ('UNRAN ' if broke else 'ok    ')} "
+                f"{', '.join(touched)}  (counterfactual {Path(pp).name}, sha256 {patch_sha[pp][:12]}) → "
+                + (", ".join(redded) if redded else "no declared tooth redded"))
     for rel, root, wtree, at_commit, prefix in sides:
         key = prefix + rel
         if prefix and not c_tracked:
@@ -1468,7 +1538,7 @@ def measure(ticket_id: str, *, repo_root: Path = REPO_ROOT, commons: Path = COMM
         extra = [moved[f][len(prefix):]] if f in moved else []
         return subprocess.run(["git", "-C", str(root), "diff", at_commit, "HEAD", "--", rel] + extra,
                               capture_output=True, text=True, env=git_env(), **windowless_kwargs()).stdout
-    unseen = {f: _diff(f) for f in hollow_files if f not in unran}
+    unseen = {f: patch_text.get(f) or _diff(f) for f in hollow_files if f not in unran}
     for f in unchanged:
         reasons.append(
             f"unwritten: {f} is byte-identical at the pre-build commit — the decompose berth "
@@ -1523,7 +1593,7 @@ def measure(ticket_id: str, *, repo_root: Path = REPO_ROOT, commons: Path = COMM
             "baseline_green": {k: sorted(v) for k, v in baseline.items()},
             "measured": measured, "skipped": skipped, "hollow": hollow_files, "unseen": unseen, "unran": unran,
             "unchanged": unchanged, "unplanned": unplanned, "moved": moved, "revert_mode": revert_mode,
-            "approved": approved, "hollow_not_run": not_run,
+            "approved": approved, "hollow_not_run": not_run, "patches": patch_sha,
             "commons_commit": ccommit, "commons_worktree": str(cwt) if cwt else None,
             "commons_anchor_rule": canchor["anchor_rule"] if canchor else None,
             "anchor_rule": anchor["anchor_rule"], "anchor_journal": anchor["anchor_journal"],

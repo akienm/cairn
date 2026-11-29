@@ -1,0 +1,87 @@
+[
+  {
+    "claim": "proof test_ownership_is_a_holder_chain.py passes under python3",
+    "caller": "cairn test",
+    "date": "2026-11-29T14:15:04",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "green",
+    "evidence": {
+      "returncode": 0,
+      "stdout_tail": "ownership is a holder chain (run b5aaf93c)\n  PASS  test_ownership_is_asked_at_a_level  — got {'chain': ['_hc_chart_b5aaf93c', '_hc_codemother_b5aaf93c', '_hc_librarian_b5aaf93c', '_hc_principal_b5aaf93c'], 0: '_hc_chart_b5aaf93c', 1: '_hc_codemother_b5aaf93c', 2: '_hc_librarian_b5aaf93c', 3: '_hc_principal_b5aaf93c', 4: None, 'principal': '_hc_principal_b5aaf93c'}\n  PASS  test_a_holder_above_writes_and_an_outsider_does_not\n  PASS  test_an_illegal_holding_is_refused_and_changes_nothing\n  PASS  test_a_holder_above_reparents_and_the_bypassed_loses_its_write\n  PASS  test_no_chain_reads_as_before\nGREEN: 0 failing",
+      "stderr_tail": "",
+      "teeth_green": [
+        "test_ownership_is_asked_at_a_level",
+        "test_a_holder_above_writes_and_an_outsider_does_not",
+        "test_an_illegal_holding_is_refused_and_changes_nothing",
+        "test_a_holder_above_reparents_and_the_bypassed_loses_its_write",
+        "test_no_chain_reads_as_before",
+        "0 failing"
+      ],
+      "teeth_red": [],
+      "test": "test-b7c3bd4eb985",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": []
+      },
+      "conditions": {
+        "proof": "c2579b5aa1243d8bcfc641e196bf81ce46d5519c4b7fccc609c88f3ed1d023b4",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b7c3bd4eb985",
+      "source_fingerprint": "528e91146398126e3c6acdc9c5f18846f9d271e2d9308d961244b1ff5e3256f2",
+      "fingerprint_closure": [
+        "cairn/devices/db_domain/tools/client/__init__.py",
+        "cairn/devices/db_domain/tools/client/proofs/test_ownership_is_a_holder_chain.py",
+        "cairn/devices/db_domain/tools/client/store.py"
+      ],
+      "reached": {
+        "cairn/devices/db_domain": "1fdccefd65571b1033061235db76a98bcfb0b8d5773f364f28dd663ecc798ae5",
+        "cairn/devices/tester": "aaad107d756f4b25aa0afe370936bff94930822ec0b42044dcd72948bfd8ba70",
+        "cairn/tools/base": "bfe135856c3ba2256283dd47558ade42abdbaa2e7528e1ebe2090fb3eba5ab8c"
+      },
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1602257-pmffpbaj/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 2923507492,
+          "disk_bytes": 3085938688,
+          "entries": 63096,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b7c3bd4eb985/sealed"
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

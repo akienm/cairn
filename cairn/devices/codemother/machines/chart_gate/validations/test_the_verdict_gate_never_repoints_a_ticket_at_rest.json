@@ -2,21 +2,20 @@
   {
     "claim": "proof test_the_verdict_gate_never_repoints_a_ticket_at_rest.py passes under python3",
     "caller": "cairn test",
-    "date": "2026-11-29T08:27:37",
+    "date": "2026-11-29T08:37:42",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "stdout_tail": "FAIL test_a_verdict_for_a_ticket_at_rest_runs_nothing_and_writes_nothing: AssertionError: an instrument ran for a ticket at rest: ['true', 'python3 cairn/devices/codemother/machines/chart_gate/proofs/test_the_verdict_gate_never_repoints_a_ticket_at_rest.py']\nFAIL test_a_ticket_that_comes_to_rest_during_its_verdict_keeps_its_berth: AssertionError: {'orient_berth': '/tmp/t781a-rest-scratch.4026531836-1407372-q1zscz71/packets/orient-20261129T082733-1ab6bb815948.json', 'constrain_berth': '/tmp/t781a-rest-scratch.4026531836-1407372-q1zscz71/packets/constrain-20261129T082733-bc1141b83201.json', 'survey_berth': '/tmp/t781a-rest-scratch.4026531836-1407372-q1zscz71/packets/survey-20261129T082733-2a3b2a1e5d88.json', 'decompose_berth': '/tmp/t781a-rest-scratch.4026531836-1407372-q1zscz71/packets/decompose-20261129T082733-72df85713431.json', 'triage_berth': '/tmp/t781a-rest-scratch.4026531836-1407372-q1zscz71/packets/triage-20261129T082733-03d2b4480269.json', 'hypothesize_berth': '/tmp/t781a-rest-scratch.4026531836-1407372-q1zscz71/packets/hypothesize-20261129T082733-99a09bd98870.json', 'validate_berth': '/tmp/t781a-rest-scratch.4026531836-1407372-q1zscz71/packets/validate-20261129T082733-9b013664bc94.json', 'verdict_berth': '/tmp/t781a-rest-scratch.4026531836-1407372-q1zscz71/packets/verdict-20261129T082733-f7402e9a6cb6.json'}\nok test_a_verdict_for_a_ticket_not_at_rest_berths_and_repoints_as_before\n2 FAILED",
+      "returncode": 0,
+      "stdout_tail": "ok test_a_verdict_for_a_ticket_at_rest_runs_nothing_and_writes_nothing\nok test_a_ticket_that_comes_to_rest_during_its_verdict_keeps_its_berth\nok test_a_verdict_for_a_ticket_not_at_rest_berths_and_repoints_as_before\nPASS",
       "stderr_tail": "",
       "teeth_green": [
+        "test_a_verdict_for_a_ticket_at_rest_runs_nothing_and_writes_nothing",
+        "test_a_ticket_that_comes_to_rest_during_its_verdict_keeps_its_berth",
         "test_a_verdict_for_a_ticket_not_at_rest_berths_and_repoints_as_before"
       ],
-      "teeth_red": [
-        "test_a_verdict_for_a_ticket_at_rest_runs_nothing_and_writes_nothing",
-        "test_a_ticket_that_comes_to_rest_during_its_verdict_keeps_its_berth"
-      ],
-      "test": "test-cf42a7293f02",
+      "teeth_red": [],
+      "test": "test-83ab17291ab6",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -44,8 +43,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-cf42a7293f02",
-      "source_fingerprint": "ae1a73d99ebdb83615854b630075d76a4e16bc26d11993086ac9a94e2ab46d3c",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-83ab17291ab6",
+      "source_fingerprint": "e72e464ec409207d6df819fc46a10c62f6c8090e80bf52c203521d0f460a2eb8",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/chart_gate/__init__.py",
         "cairn/devices/codemother/machines/chart_gate/gate.py",
@@ -89,7 +88,7 @@
       },
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1407077-9v4zl6p7/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1412363-kniuuwm6/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -98,16 +97,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2917798934,
-          "disk_bytes": 3079344128,
-          "entries": 62782,
+          "bytes": 2917828701,
+          "disk_bytes": 3079385088,
+          "entries": 62791,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-cf42a7293f02/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-83ab17291ab6/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

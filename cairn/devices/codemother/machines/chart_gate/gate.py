@@ -267,9 +267,27 @@ class StageGate(DiagnosticBase):
         return self._answer(True, **self._said(envelope, ticket), passed=False, lacks=lacks,
                             workflow=got.get("workflow"), trouble=got.get("trouble"))
 
+    def _at_rest(self, ticket) -> str | None:
+        """The terminal the ticket's cursor stands at, at the verdict stage; None otherwise."""
+        if self.stage != "verdict":
+            return None
+        from cairn.tools.base.workflow_grammar import is_terminal, parse_workflow
+        try:
+            here = parse_workflow(ticket.workflow).here
+        except (ValueError, TypeError, AttributeError):
+            return None
+        return here if is_terminal(here) else None
+
     def _run(self, envelope: dict, ticket) -> dict:
         """The stage itself: build the packet, hand it to the door, record the pass or the fail."""
         tid = ticket.id
+        # A ticket at rest takes no verdict (ticket 781a1a3b80ce): measured 2026-11-29, a stray
+        # verdict berthed after 3f544e08a783 crossed PROVED repointed the verdict it rests on.
+        rest = self._at_rest(ticket)
+        if rest:
+            return self._answer(True, **self._said(envelope, ticket), passed=False,
+                                reason=f"{tid} stands at {rest}: a ticket at rest takes no verdict "
+                                       f"(ticket 781a1a3b80ce)")
         packet, lacks = self.packet_of(ticket)
         berth = None
         if packet is not None:
@@ -282,6 +300,14 @@ class StageGate(DiagnosticBase):
                 berth = _door(self.stage)(packet, **kw)
             except (RuntimeError, ValueError, OSError, KeyError) as exc:
                 lacks = [{"kind": self.stage, "why": f"{type(exc).__name__}: {exc}"}]
+        # The ticket may have come to rest while the instruments ran: it keeps the verdict it
+        # rests on, and this berth stays on disk unpointed-at (ticket 781a1a3b80ce, D2).
+        rest = self._at_rest(ticket)
+        if rest:
+            return self._answer(True, **self._said(envelope, ticket), passed=False, stale=True,
+                                berth=None if berth is None else str(berth), terminal=rest,
+                                reason=f"{tid} came to rest at {rest} during its verdict; "
+                                       f"it keeps the berth it rests on (ticket 781a1a3b80ce)")
         if lacks:
             return self._fail(envelope, ticket, lacks)
         ticket.berthed(self.stage, berth, why=f"{tid}: the {self.stage} gate berthed {berth}")

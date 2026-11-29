@@ -2,22 +2,20 @@
   {
     "claim": "proof test_every_proved_ticket_names_its_owner.py passes under python3",
     "caller": "cairn test",
-    "date": "2026-11-29T00:09:04",
+    "date": "2026-11-29T00:14:43",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "stdout_tail": "  ok   test_no_proved_ticket_has_a_blank_owner\nF\n  FAIL test_every_proved_owner_resolves_to_a_charter\n.\n  ok   test_every_fill_names_what_was_read\n                                                                      [100%]\n=================================== FAILURES ===================================\n________________ test_every_proved_owner_resolves_to_a_charter _________________\n\n    def test_every_proved_owner_resolves_to_a_charter():\n        lost = [(i, owner) for i, owner, _ in _proved() if owner and not _resolves(owner)]\n>       assert not lost, (f\"{len(lost)} PROVED ticket(s) name an owner that is not on disk \"\n                          f\"(an address a move took away?): {lost[:8]}\")\nE       AssertionError: 10 PROVED ticket(s) name an owner that is not on disk (an address a move took away?): [('01d34298ecae', 'cairn/machines/counting_block/intention+why.json'), ('0539e85f8b2d', 'cairn/machines/counting_block/intention+why.json'), ('151682f1f942', 'cairn/machines/ruling/intention+why.json'), ('238808301184', 'skills/ruled/intention+why.json'), ('2ba5c44fe40a', 'cairn/tools/cairnmap/intention+why.json'), ('7aed0fd0ba29', 'cairn/tools/cairnmap/intention+why.json'), ('c3b14029d6d8', 'cairn/tools/liveness/intention+why.json'), ('c691e19d5464', 'cairn/tools/cairnmap/intention+why.json')]\nE       assert not [('01d34298ecae', 'cairn/machines/counting_block/intention+why.json'), ('0539e85f8b2d', 'cairn/machines/counting_block...44fe40a', 'cairn/tools/cairnmap/intention+why.json'), ('7aed0fd0ba29', 'cairn/tools/cairnmap/intention+why.json'), ...]\n\ntest_every_proved_ticket_names_its_owner.py:80: AssertionError\n=========================== short test summary info ============================\nFAILED test_every_proved_ticket_names_its_owner.py::test_every_proved_owner_resolves_to_a_charter\n1 failed, 2 passed in 0.95s",
+      "returncode": 0,
+      "stdout_tail": ".\n  ok   test_no_proved_ticket_has_a_blank_owner\n.\n  ok   test_every_proved_owner_resolves_to_a_charter\n.\n  ok   test_every_fill_names_what_was_read\n                                                                      [100%]\n3 passed in 0.54s",
       "stderr_tail": "",
       "teeth_green": [
         "test_no_proved_ticket_has_a_blank_owner",
+        "test_every_proved_owner_resolves_to_a_charter",
         "test_every_fill_names_what_was_read"
       ],
-      "teeth_red": [
-        "test_every_proved_owner_resolves_to_a_charter",
-        "test_every_proved_ticket_names_its_owner"
-      ],
-      "test": "test-0d72fcd8c5a7",
+      "teeth_red": [],
+      "test": "test-a5c784e1cd69",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -31,7 +29,7 @@
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
-        "timeout": 900,
+        "timeout": 120,
         "env": {
           "CAIRN_COMMONS_ROOT": "0add539f947e",
           "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
@@ -45,7 +43,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-0d72fcd8c5a7",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a5c784e1cd69",
       "source_fingerprint": "8193341d7b18ee82e4bc41641ceae8fa19477e2a75f0446349ecdab128391f4a",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
@@ -61,7 +59,7 @@
       },
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1004673-elvs_yol/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1011097-wgwjexaz/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -70,16 +68,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2910611672,
-          "disk_bytes": 3071500288,
-          "entries": 62563,
+          "bytes": 2910627405,
+          "disk_bytes": 3071537152,
+          "entries": 62572,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-0d72fcd8c5a7/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a5c784e1cd69/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

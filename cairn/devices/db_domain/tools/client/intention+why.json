@@ -9,7 +9,7 @@
   "public_interface": [
     "cairn.devices.db_domain.tools.client.store"
   ],
-  "what": "db_domain's socket client, published as a tool nested in the device: connect, read, write, update, query, delete, create_owned_table, owner_of and scratch over the one owner-gated store. Every caller in the repo talks to the database through this module and nothing else of db_domain's.",
+  "what": "db_domain's socket client, published as a tool nested in the device: connect, read, write, update, query, delete, create_owned_table, owner_of (asked at a level of the holder chain), holder_chain, set_holder, register_principal and scratch over the one owner-gated store. Every caller in the repo talks to the database through this module and nothing else of db_domain's. Ownership is a single-inheritance chain (outline 19.4.2, ticket 95b786416584): each name records only its immediate holder in cairn_holders, a principal tops a chain, and every owner-gated door admits the recorded owner or any holder above it.",
   "why": "RULE 1 agreed detail (2) (Akien, 2026-10-01): \"there should still be a public interface everyone uses, so we can change things about the db underneath.\" Measured before the build: 48 imports from 46 files reached into db_domain's own store.py, so any change to the device's insides could break any of them. The client talks straight to the db over its socket — no bus hop — because graph-tree traffic is too heavy to pay a bus round trip per row.",
   "claim_provenance": {
     "role": "cc-read",

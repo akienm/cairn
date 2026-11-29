@@ -40,8 +40,9 @@ OPEN EDGES, filed not faked (round-three: the sole-route/owner-gate physics firs
   - The tester import-scan that reds any OTHER module opening a connection (making
     "sole path" physics rather than convention) is the tester's later tooth, not built
     here; today db_domain is the sole connection by construction.
-  - The `cairn_owned` registry records ownership; ownership TRANSFER and delegated access
-    (Law 6's "only through the owner's gate") are later capabilities.
+  - The `cairn_owned` registry records ownership, and `cairn_holders` the chain above each
+    owner (ticket 95b786416584): delegated access rides set_holder. Ownership TRANSFER, which
+    changes a table's recorded owner, is still a later capability.
 """
 
 from __future__ import annotations
@@ -85,7 +86,8 @@ _REGISTRY = "cairn_owned"
 # process for exactly its lifetime (ticket 201a37bf1613). A row here is what makes a
 # table sweepable; a name is never the predicate.
 _SCRATCH = "cairn_scratch"
-_OWN_REGISTRIES = frozenset({_REGISTRY, _SCRATCH})  # db_domain's bookkeeping: a test run reads its own
+_HOLDERS = "cairn_holders"  # each name's immediate holder (ticket 95b786416584, outline 19.4.2)
+_OWN_REGISTRIES = frozenset({_REGISTRY, _SCRATCH, _HOLDERS})  # db_domain's bookkeeping: a test run reads its own
 
 
 class OwnershipError(Exception):
@@ -307,11 +309,154 @@ def _ensure_registry(conn) -> None:
                                     "NOT NULL DEFAULT '{{}}'").format(reg=sql.Identifier(_REGISTRY)))
 
 
+# ── the holder chain (ticket 95b786416584, outline 19.4.2) ───────────────────
+#
+# Ownership is a chain, like classes and subclasses: each name records only its immediate
+# holder, and a principal (Akien, Igor, ...) tops a chain. A holder co-owns whatever is held
+# beneath it (4.3.1.4.1), so an owner-gated door admits the recorded owner OR any holder ABOVE
+# it, never one below. One holder per name keeps it single inheritance (Law 6). The chain gates
+# who writes; it never moves where data sits. Nothing is seeded: with no chain stored, every
+# gate reads exactly as it did before the chain existed.
+
+
+def _ensure_holders(conn) -> None:
+    """The holder registry, created by the holder doors only — never on connect()."""
+    with conn.cursor() as cur:
+        cur.execute(
+            sql.SQL(
+                "CREATE TABLE IF NOT EXISTS {h} ("
+                "  name text PRIMARY KEY CHECK (name <> ''),"
+                "  holder text,"
+                "  principal boolean NOT NULL DEFAULT false,"
+                "  created timestamptz NOT NULL DEFAULT now(),"
+                "  CHECK (holder IS NULL OR holder <> name),"
+                "  CHECK (principal = (holder IS NULL))"
+                ")"
+            ).format(h=sql.Identifier(_HOLDERS))
+        )
+
+
+def _holder_row(name: str, cur) -> tuple | None:
+    """(holder, principal) for ``name``, or None when it is unregistered or no chain exists."""
+    cur.execute("SELECT to_regclass(%s) IS NOT NULL", (_HOLDERS,))
+    if not cur.fetchone()[0]:
+        return None
+    cur.execute(sql.SQL("SELECT holder, principal FROM {h} WHERE name = %s").format(
+        h=sql.Identifier(_HOLDERS)), (name,))
+    return cur.fetchone()
+
+
+def holder_chain(name: str, *, conn=None) -> list[str]:
+    """``[name, its holder, that holder's holder, ...]`` up to the top of the chain.
+
+    A name nothing holds is a chain of one. A walk that revisits a name is refused loudly: the
+    door never writes a cycle, so one on disk is corruption, not a shape (Law 7)."""
+    own_conn = conn or connect()
+    try:
+        chain = [name]
+        with own_conn.cursor() as cur:
+            while True:
+                row = _holder_row(chain[-1], cur)
+                if row is None or row[0] is None:
+                    return chain
+                if row[0] in chain:
+                    raise OwnershipError(f"the holder chain of {name!r} loops: {chain + [row[0]]}")
+                chain.append(row[0])
+    finally:
+        if conn is None:
+            own_conn.close()
+
+
+def is_principal(name: str, *, conn=None) -> bool:
+    """True when ``name`` is registered as a principal, the top of a chain."""
+    own_conn = conn or connect()
+    try:
+        with own_conn.cursor() as cur:
+            row = _holder_row(name, cur)
+            return bool(row and row[1])
+    finally:
+        if conn is None:
+            own_conn.close()
+
+
+def register_principal(name: str, *, conn=None) -> None:
+    """Register ``name`` as a principal. Idempotent for a principal; a held name is refused."""
+    if not name:
+        raise OwnershipError("a principal needs a name")
+    own_conn = conn or connect()
+    try:
+        _ensure_holders(own_conn)
+        with own_conn.cursor() as cur:
+            row = _holder_row(name, cur)
+            if row is not None and not row[1]:
+                raise OwnershipError(f"{name!r} is held by {row[0]!r}; a held name cannot be a principal")
+            cur.execute(sql.SQL("INSERT INTO {h} (name, holder, principal) VALUES (%s, NULL, true) "
+                                "ON CONFLICT (name) DO NOTHING").format(h=sql.Identifier(_HOLDERS)), (name,))
+    finally:
+        if conn is None:
+            own_conn.close()
+
+
+def set_holder(name: str, holder: str, *, by: str, conn=None) -> None:
+    """Record ``holder`` as ``name``'s immediate holder: the one door a chain is written through.
+
+    Law 6, delegation only through the owner's gate: a name not yet held joins a chain only by
+    its own act (``by == name``), because attaching a holder grants it write over the name's
+    tables. A held name moves only by the act of a holder above it, since 4.3.1.4.1 says an
+    override passes through the holder's gate. Refused loudly, and nothing written, when: the
+    holder is unregistered; the name is a principal; the actor has no standing; or the move
+    would close a cycle. One transaction under an advisory lock, so two moves cannot interleave
+    into a loop."""
+    if not name or not holder or not by:
+        raise OwnershipError("set_holder needs a name, a holder and the actor (by)")
+    own_conn = conn or connect()
+    try:
+        _ensure_holders(own_conn)
+        if conn is None:
+            own_conn.autocommit = False  # the lock and the checks hold for the one transaction
+        with own_conn.cursor() as cur:
+            cur.execute("SELECT pg_advisory_xact_lock(hashtext(%s))", (_HOLDERS,))
+            if _holder_row(holder, cur) is None:
+                raise OwnershipError(f"{holder!r} is not registered; a holder is a principal or a held name")
+            row = _holder_row(name, cur)
+            if row is not None and row[1]:
+                raise OwnershipError(f"{name!r} is a principal; a principal has no holder")
+            if row is None:
+                if by != name:
+                    raise OwnershipError(f"{by!r} may not attach {name!r}; an unheld name joins a chain only by its own act (Law 6)")
+            else:
+                above = holder_chain(name, conn=own_conn)[1:]
+                if by not in above:
+                    raise OwnershipError(f"{by!r} may not move {name!r}; only a holder above it may ({above})")
+            if name in holder_chain(holder, conn=own_conn):
+                raise OwnershipError(f"holding {name!r} under {holder!r} would close a cycle")
+            cur.execute(sql.SQL("INSERT INTO {h} (name, holder, principal) VALUES (%s, %s, false) "
+                                "ON CONFLICT (name) DO UPDATE SET holder = EXCLUDED.holder"
+                                ).format(h=sql.Identifier(_HOLDERS)), (name, holder))
+        if conn is None:
+            own_conn.commit()
+    except Exception:
+        if conn is None:
+            own_conn.rollback()
+        raise
+    finally:
+        if conn is None:
+            own_conn.close()
+
+
+def _may_write(recorded: str, actor: str, conn) -> bool:
+    """The recorded owner, or any holder above it (4.3.1.4.1: co-owned by the one above)."""
+    return actor == recorded or actor in holder_chain(recorded, conn=conn)[1:]
+
+
 # ── owner-gated schema + writes ──────────────────────────────────────────────
 
 
-def owner_of(table: str, *, conn=None) -> str | None:
-    """The recorded owner of `table`, or None if db_domain never created it."""
+def owner_of(table: str, *, conn=None, level: int | str = 0) -> str | None:
+    """The owner of `table` asked at a level (19.4.2), or None if db_domain never created it.
+
+    ``level`` 0 is the recorded owner; an int k is the kth holder above it, or None past the
+    top; ``'principal'`` is the top of the chain when that top is a principal, else None."""
     own_conn = conn or connect()
     try:
         with own_conn.cursor() as cur:
@@ -322,7 +467,16 @@ def owner_of(table: str, *, conn=None) -> str | None:
                 (table,),
             )
             row = cur.fetchone()
-            return row[0] if row else None
+        if row is None:
+            return None
+        if level == 0:
+            return row[0]
+        chain = holder_chain(row[0], conn=own_conn)
+        if level == "principal":
+            return chain[-1] if is_principal(chain[-1], conn=own_conn) else None
+        if not isinstance(level, int) or level < 0:
+            raise ValueError(f"level is an int >= 0 or 'principal', not {level!r}")
+        return chain[level] if level < len(chain) else None
     finally:
         if conn is None:
             own_conn.close()
@@ -383,7 +537,7 @@ def add_owned_constraint(table: str, owner: str, name: str, expression: str, *, 
     recorded = owner_of(table, conn=conn)
     if recorded is None:
         raise OwnershipError(f"{table!r} was not created through db_domain — it has no owner to gate a constraint")
-    if recorded != owner:
+    if not _may_write(recorded, owner, conn):
         raise OwnershipError(f"{owner!r} may not constrain {table!r} — its owner is {recorded!r} (Law 6)")
     if not name or not name.strip():
         raise ValueError("a constraint needs a name")
@@ -422,7 +576,7 @@ def add_owned_index(table: str, owner: str, name: str, columns, *, conn=None) ->
     recorded = owner_of(table, conn=conn)
     if recorded is None:
         raise OwnershipError(f"{table!r} was not created through db_domain — it has no owner to gate an index")
-    if recorded != owner:
+    if not _may_write(recorded, owner, conn):
         raise OwnershipError(f"{owner!r} may not index {table!r} — its owner is {recorded!r} (Law 6)")
     if not name or not name.strip():
         raise ValueError("an index needs a name")
@@ -453,7 +607,7 @@ def write(table: str, owner: str, row: dict, *, conn=None) -> None:
     recorded = owner_of(table, conn=conn)
     if recorded is None:
         raise OwnershipError(f"{table!r} was not created through db_domain — it has no owner to gate a write")
-    if recorded != owner:
+    if not _may_write(recorded, owner, conn):
         raise OwnershipError(f"{owner!r} may not write to {table!r} — its owner is {recorded!r} (Law 6)")
 
     own_conn = conn or connect()
@@ -489,7 +643,7 @@ def update(table: str, owner: str, changes: dict, *, where: str, params: tuple =
     recorded = owner_of(table, conn=conn)
     if recorded is None:
         raise OwnershipError(f"{table!r} was not created through db_domain — it has no owner to gate a write")
-    if recorded != owner:
+    if not _may_write(recorded, owner, conn):
         raise OwnershipError(f"{owner!r} may not write to {table!r} — its owner is {recorded!r} (Law 6)")
     if not changes:
         raise ValueError(f"an update to {table!r} needs at least one column to change")
@@ -562,7 +716,7 @@ def delete(table: str, owner: str, *, where: str | None = None, params: tuple = 
     recorded = owner_of(table, conn=conn)
     if recorded is None:
         raise OwnershipError(f"{table!r} was not created through db_domain — it has no owner to gate a delete")
-    if recorded != owner:
+    if not _may_write(recorded, owner, conn):
         raise OwnershipError(f"{owner!r} may not delete from {table!r} — its owner is {recorded!r} (Law 6)")
 
     own_conn = conn or connect()
@@ -585,7 +739,7 @@ def drop_table(table: str, owner: str, *, conn=None) -> bool:
     entry is removed either way (idempotent cleanup).
     """
     recorded = owner_of(table, conn=conn)
-    if recorded is not None and recorded != owner:
+    if recorded is not None and not _may_write(recorded, owner, conn):
         raise OwnershipError(f"{owner!r} may not drop {table!r} — its owner is {recorded!r} (Law 6)")
 
     own_conn = conn or connect()

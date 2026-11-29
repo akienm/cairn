@@ -30,6 +30,8 @@ PROVES = {"d494ff4ae955": {
     "1": "test_the_owner_indexes_its_table_once",
     "2": "test_no_one_else_indexes_it",
     "3": "test_a_column_is_a_name_never_sql",
+}, "54623b072004": {
+    "1": "test_the_owner_indexes_its_table_once",
 }}
 
 _COLS = {"name": "text", "source": "text", "at": "timestamptz"}
@@ -43,9 +45,19 @@ def check(name: str, ok: bool, detail: str = "") -> None:
 
 
 def _indexes(table: str) -> dict[str, str]:
-    rows = store.query("SELECT indexname, indexdef FROM pg_indexes WHERE schemaname = 'public' AND tablename = %s",
-                       tables={}, params=(table,))
-    return {r["indexname"]: r["indexdef"] for r in rows}
+    """The catalog of the database the index was created in: store.connect(), the run's own.
+
+    Not store.query(tables={}): under a test run a read naming no tables goes to LIVE read-only by
+    design, where this run's scratch table does not exist. Measured 2026-11-29 (ticket 54623b072004):
+    tooth 1 read {} and teeth 2 and 3, which assert an index is absent, passed whatever landed."""
+    conn = store.connect()
+    try:
+        with conn.cursor() as cur:
+            cur.execute("SELECT indexname, indexdef FROM pg_indexes WHERE schemaname = current_schema() "
+                        "AND tablename = %s", (table,))
+            return {name: idef for name, idef in cur.fetchall()}
+    finally:
+        conn.close()
 
 
 def test_the_owner_indexes_its_table_once() -> None:

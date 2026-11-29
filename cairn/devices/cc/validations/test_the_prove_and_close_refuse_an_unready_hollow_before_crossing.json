@@ -2,21 +2,21 @@
   {
     "claim": "proof test_the_prove_and_close_refuse_an_unready_hollow_before_crossing.py passes under python3",
     "caller": "cairn test",
-    "date": "2026-11-29T10:49:40",
+    "date": "2026-11-29T10:55:27",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "stdout_tail": "  FAIL  test_a_proofs_only_build_the_plan_does_not_name_stops_the_prove_with_exit_7\n        AssertionError: the refusal names neither the proof nor bf1c: \"/home/akien/.cairn/venv/bin/python3: can't open file '/tmp/tmpx4ofro1f/cairn/cairn/devices/cc/scripts/hollow_ready.py': [Errno 2] No such file or directory\\n\"\n  FAIL  test_a_build_the_plan_names_or_that_writes_source_passes_the_seal_check\n        AssertionError: decompose=['cairn/x/proofs/test_fixture.py'] writes_to=['cairn/x/proofs/test_fixture.py']: refused: \"/home/akien/.cairn/venv/bin/python3: can't open file '/tmp/tmpxurnsr2p/cairn/cairn/devices/cc/scripts/hollow_ready.py': [Errno 2] No such file or directory\\n\"\n  FAIL  test_a_proof_with_no_hollow_reading_stops_the_close_with_exit_6\n        AssertionError: the refusal does not name cairn/x/proofs/test_fixture.py and 'no hollow reading': \"/home/akien/.cairn/venv/bin/python3: can't open file '/tmp/tmphuo4x_ko/cairn/cairn/devices/cc/scripts/hollow_ready.py': [Errno 2] No such file or directory\\n\"\n  FAIL  test_a_proof_whose_reading_stands_passes_the_proved_check\n        AssertionError: reading={'cairn/x/x.py': ['test_one']}: refused: \"/home/akien/.cairn/venv/bin/python3: can't open file '/tmp/tmp674uqchw/cairn/cairn/devices/cc/scripts/hollow_ready.py': [Errno 2] No such file or directory\\n\"",
+      "returncode": 0,
+      "stdout_tail": "a proofs-only build its plan does not name stops prove.sh with exit 7, before the reflection step\n  PASS  test_a_proofs_only_build_the_plan_does_not_name_stops_the_prove_with_exit_7\na plan-named proofs-only build and a build writing source both pass the seal check\n  PASS  test_a_build_the_plan_names_or_that_writes_source_passes_the_seal_check\na proof with no or an empty hollow reading stops close.sh with exit 6, before the cross\n  PASS  test_a_proof_with_no_hollow_reading_stops_the_close_with_exit_6\na measured reading and an approved reading both pass; another ticket's proof is not read\n  PASS  test_a_proof_whose_reading_stands_passes_the_proved_check",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_a_proofs_only_build_the_plan_does_not_name_stops_the_prove_with_exit_7",
         "test_a_build_the_plan_names_or_that_writes_source_passes_the_seal_check",
         "test_a_proof_with_no_hollow_reading_stops_the_close_with_exit_6",
         "test_a_proof_whose_reading_stands_passes_the_proved_check"
       ],
-      "test": "test-6ff0c6e825c1",
+      "teeth_red": [],
+      "test": "test-6602f0584c99",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -44,17 +44,23 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-6ff0c6e825c1",
-      "source_fingerprint": "38b430a3f3d24a329bffe47b1c0d5591dcacadf439f8544f67bbd5ce7bd0b5ad",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-6602f0584c99",
+      "source_fingerprint": "e04f20f7562262fcf1727b12f9c756edfb8b570cac2736f292e2b0c70fc2a907",
       "fingerprint_closure": [
-        "cairn/devices/cc/proofs/test_the_prove_and_close_refuse_an_unready_hollow_before_crossing.py"
+        "cairn/devices/cc/proofs/test_the_prove_and_close_refuse_an_unready_hollow_before_crossing.py",
+        "cairn/devices/cc/scripts/house_paths.py"
       ],
       "reached": {
-        "cairn/devices/tester": "38583a49fe95af3462e6242b5f616e30415935317e054a4265042bf254df6ece"
+        "cairn/devices/system_rackmount": "d1a571c67526f5bc7b11d3179f6db15a571f9ee95cf58cb875ed417bc52ff33a",
+        "cairn/devices/system_rackmount/tools/host": "76c250f05145823d26998a057777fa1d4fd1f66075d97e75c7b2a6c7a9985669",
+        "cairn/devices/tester": "38583a49fe95af3462e6242b5f616e30415935317e054a4265042bf254df6ece",
+        "cairn/tools/base": "bfe135856c3ba2256283dd47558ade42abdbaa2e7528e1ebe2090fb3eba5ab8c",
+        "cairn/tools/validation_store": "9f45ed10e283f7e820d6280825808a82ee7fde980eb9d0aa6f94bcf682cb800e",
+        "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
       },
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1509048-27b8y4uu/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1512172-9wn0y63a/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -63,16 +69,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2920322187,
-          "disk_bytes": 3082465280,
-          "entries": 62990,
+          "bytes": 2920332505,
+          "disk_bytes": 3082502144,
+          "entries": 62998,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-6ff0c6e825c1/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-6602f0584c99/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

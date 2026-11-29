@@ -120,6 +120,8 @@ INSPECT_JUDGES: dict[str, str] = {
     **{name: _INSPECTOR for name in (
         "crossing_emission", "crossing_rules", "crossing_named_ticket", "crossing_fixme",
         "crossing_demo", "crossing_clearance", "crossing_proof_named", "working_tree_clean",
+        # ticket 7ba0135fc1ac: the on-main seat every journaled crossing asks
+        "crossing_lands_on_main",
         "buildme_rides_the_chart", "buildme_rides_the_intent", "buildme_rides_the_sorted",
         "buildme_rides_the_outline_check", "buildme_has_no_open_questions",
         "proved_answers_the_chart", "crossing_durability", "inspect", "crossing_quorum",

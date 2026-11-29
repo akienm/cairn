@@ -4755,6 +4755,50 @@ def _only_own_dialog(repo: Path, rel: str, tid: str) -> bool:
     return True
 
 
+def crossing_lands_on_main(row: dict, comp_dir: Path) -> list[dict]:
+    """The repo holding a crossed component stands on main (ticket 7ba0135fc1ac).
+
+    A crossing's records commit on whatever branch is checked out, and the land goes from
+    another: measured 2026-11-29, 33 crossing-records entries stood on akiendell side branches
+    and never reached main (CairnCommons tickets/7ba0135fc1ac-stranded-crossings.measured.jsonl),
+    forward crossings, back-edges and dispositions alike. So the emit chokepoint asks this judge
+    at every journaled crossing, and a red refuses before anything is written (outline 3.3.4.1:
+    the gates are CodeMother's).
+
+    main is the short name of ``refs/remotes/origin/HEAD`` minus ``origin/``, else ``main``; the
+    branch is ``git symbolic-ref --short HEAD``, and a failure there is ``detached HEAD``. A dir
+    in no repo, or a repo with no origin remote, returns [] — a scratch world has nothing to
+    strand against. Git runs with GIT_* dropped, so a crossing under a commit hook reads the
+    component's repo and not the committing one."""
+    import subprocess
+    from cairn.tools.windowless_spawn.windowless_spawn import windowless_kwargs
+    comp_dir = Path(comp_dir).resolve()
+    repo = next((d for d in (comp_dir, *comp_dir.parents) if (d / ".git").exists()), None)
+    if repo is None:
+        return []
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+
+    def git(*args: str) -> tuple[int, str]:
+        r = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", env=env, timeout=30,
+                           **windowless_kwargs())
+        return r.returncode, r.stdout.strip()
+
+    if git("remote", "get-url", "origin")[0] != 0:
+        return []
+    rc, ref = git("symbolic-ref", "--short", "refs/remotes/origin/HEAD")
+    main = ref.removeprefix("origin/") if rc == 0 and ref else "main"
+    rc, branch = git("symbolic-ref", "--short", "HEAD")
+    branch = branch if rc == 0 and branch else "detached HEAD"
+    if branch == main:
+        return []
+    return [_finding(
+        "crossing_lands_on_main", row["component"],
+        f"the repo holding the crossed component stands on {main}",
+        expected=main, actual=branch, repo=str(repo), branch=branch, main=main,
+    )]
+
+
 def working_tree_clean(row: dict, comp_dir: Path, *, repos: list[Path] | None = None) -> list[dict]:
     """Uncommitted changes anywhere in cairn or CairnCommons at a crossing.
 

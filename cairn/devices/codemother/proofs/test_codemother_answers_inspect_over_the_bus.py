@@ -97,6 +97,33 @@ def _world() -> Path:
     return d
 
 
+def _off_main_clone() -> Path:
+    """A clone of a scratch bare origin, comp/ committed on main and pushed, HEAD then on a side
+    branch: the world where ``crossing_lands_on_main`` finds (ticket 7ba0135fc1ac). GIT_* dropped,
+    so a run under a commit hook builds here and not in the committing repo."""
+    import os
+    import subprocess
+    from cairn.tools.scratch.scratch import scratch_dir
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    d = scratch_dir("inspect_7ba0")
+    origin, clone = d / "origin.git", d / "cairn"
+
+    def git(*a: str) -> None:
+        subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", *a],
+                       check=True, capture_output=True, env=env)
+    git("init", "-q", "--bare", "-b", "main", str(origin))
+    git("clone", "-q", str(origin), str(clone))
+    git("-C", str(clone), "checkout", "-q", "-B", "main")
+    (clone / "comp").mkdir()
+    (clone / "comp" / "intention+why.json").write_text("{}\n", encoding="utf-8")
+    git("-C", str(clone), "add", ".")
+    git("-C", str(clone), "commit", "-q", "-m", "init")
+    git("-C", str(clone), "push", "-q", "origin", "main")
+    git("-C", str(clone), "remote", "set-head", "origin", "main")
+    git("-C", str(clone), "checkout", "-q", "-b", "side")
+    return clone
+
+
 def _cases() -> dict:
     """judge -> [(args, kwargs)], every input in reach of a scratch tree or a fixture id."""
     from cairn.tools.base.transitions import load_class_def
@@ -116,6 +143,9 @@ def _cases() -> dict:
         "crossing_proof_named": [([_TID, {}], {}), ([_TID, {"proven_by": [str(w / "nope.py")]}], {})],
         "working_tree_clean": [([{"component": "foo", "crossing_ticket": _TID}, w / "cairn/devices/foo"],
                                 {"repos": [w]})],
+        # ticket 7ba0135fc1ac: a dir in no repo (no finding) and a clone standing off main (a red)
+        "crossing_lands_on_main": [([{"component": "foo"}, w / "cairn/devices/foo"], {}),
+                                   ([{"component": "comp"}, _off_main_clone() / "comp"], {})],
         "buildme_rides_the_chart": [([_TID], {"berths_root": w / "berths"})],
         "buildme_rides_the_intent": [([_TID], {"tickets_root": w / "berths"})],
         "buildme_rides_the_sorted": [([_TID], {"tickets_root": w / "berths"})],

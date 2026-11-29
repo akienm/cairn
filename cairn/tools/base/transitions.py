@@ -249,6 +249,23 @@ class WorkingTreeDirtyRed(IllegalTransition):
         self.findings = findings or []
 
 
+class OffMainRed(IllegalTransition):
+    """A journaled crossing is refused: the repo holding the crossed component stands off main
+    (another branch, or a detached HEAD). Carries the build_inspector's
+    ``crossing_lands_on_main`` finding — the repo, the branch and main.
+
+    WHY AT EVERY JOURNALED CROSSING (ticket 7ba0135fc1ac): a crossing's records commit on the
+    branch that is checked out, and the land goes from another, so the record never reaches
+    main — measured 2026-11-29 as 33 entries on akiendell side branches, forward crossings,
+    back-edges and dispositions alike. The other seats let back-edges retreat ungated so a
+    boat is never trapped where it must return to; this one traps nothing that checking out
+    main does not release, so it judges every direction."""
+
+    def __init__(self, message: str, findings: list[dict] | None = None):
+        super().__init__(message)
+        self.findings = findings or []
+
+
 # ---------------------------------------------------------------------------
 # THE PROOF RECORD — every check that ran, expected beside actual, PASSES INCLUDED.
 #
@@ -1003,6 +1020,36 @@ def inspect_clean_tree(comp_dir: Path, ticket: str | None = None) -> tuple[list[
                             component=comp_dir.name, dirty=dirty)]
 
 
+def _on_main_gate(comp_dir: Path) -> list[dict]:
+    """THE ON-MAIN SEAT (ticket 7ba0135fc1ac): asks the build_inspector's
+    ``crossing_lands_on_main`` whether the repo holding ``comp_dir`` stands on main, and
+    refuses with ``OffMainRed`` BEFORE anything is written when it does not. Returns the lane
+    for the crossing's record; a dir in no repo, or a repo with no origin remote, is a scratch
+    world with nothing to strand against, and writes no lane."""
+    comp_dir = Path(comp_dir).resolve()
+    repo = next((d for d in (comp_dir, *comp_dir.parents) if (d / ".git").exists()), None)
+    if repo is None:
+        return []
+    import subprocess
+    from cairn.tools.windowless_spawn.windowless_spawn import windowless_kwargs
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    if subprocess.run(["git", "-C", str(repo), "remote", "get-url", "origin"], capture_output=True,
+                      env=env, timeout=30, **windowless_kwargs()).returncode != 0:
+        return []
+    findings = _judge("crossing_lands_on_main")({"component": comp_dir.name}, comp_dir)
+    if findings:
+        v = findings[0].get("values") or {}
+        main = v.get("main", "main")
+        raise OffMainRed(
+            f"crossing refused for {comp_dir.name!r}: {v.get('repo', repo)} stands on "
+            f"{v.get('branch', '?')}, not {main}; check out {main} in that tree and cross again "
+            f"— a crossing journaled off {main} strands its records on a branch "
+            f"(ticket 7ba0135fc1ac).", findings=findings)
+    shown = f"the repo holding {comp_dir.name!r} stands on main"
+    return [_lane("crossing_lands_on_main", expected=shown, actual=shown,
+                  code="transitions.py::_on_main_gate", component=comp_dir.name, repo=str(repo))]
+
+
 def _clean_tree_gate(comp_dir: Path, ticket: str | None = None) -> tuple[str, list[dict]]:
     """The gate is a VIEW over ``inspect_clean_tree``: refuses BEFORE anything is written,
     naming every dirty path per repo, so one pass tells the builder all of it."""
@@ -1556,6 +1603,9 @@ def emit(
     proved: list[dict] = list(validate_transition(wf, target, class_def=class_def))
     new_str = render(wf, target)
     if history_path and state_path:
+        # THE ON-MAIN SEAT (ticket 7ba0135fc1ac) runs FIRST and in every direction, dispositions
+        # included: a record journaled off main strands on a branch whatever kind it is.
+        proved += _on_main_gate(Path(history_path).resolve().parent)
         target_idx = resolve_target(wf, target)
         # DISPOSITION — terminal exit, no gates. A disposition is an ejection from the
         # workflow, not a completion: it bypasses every gate (build, entry, exit, clearance,

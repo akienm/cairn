@@ -1,0 +1,88 @@
+[
+  {
+    "claim": "proof test_every_proved_ticket_names_its_owner.py passes under python3",
+    "caller": "cairn test",
+    "date": "2026-11-29T00:09:04",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "stdout_tail": "  ok   test_no_proved_ticket_has_a_blank_owner\nF\n  FAIL test_every_proved_owner_resolves_to_a_charter\n.\n  ok   test_every_fill_names_what_was_read\n                                                                      [100%]\n=================================== FAILURES ===================================\n________________ test_every_proved_owner_resolves_to_a_charter _________________\n\n    def test_every_proved_owner_resolves_to_a_charter():\n        lost = [(i, owner) for i, owner, _ in _proved() if owner and not _resolves(owner)]\n>       assert not lost, (f\"{len(lost)} PROVED ticket(s) name an owner that is not on disk \"\n                          f\"(an address a move took away?): {lost[:8]}\")\nE       AssertionError: 10 PROVED ticket(s) name an owner that is not on disk (an address a move took away?): [('01d34298ecae', 'cairn/machines/counting_block/intention+why.json'), ('0539e85f8b2d', 'cairn/machines/counting_block/intention+why.json'), ('151682f1f942', 'cairn/machines/ruling/intention+why.json'), ('238808301184', 'skills/ruled/intention+why.json'), ('2ba5c44fe40a', 'cairn/tools/cairnmap/intention+why.json'), ('7aed0fd0ba29', 'cairn/tools/cairnmap/intention+why.json'), ('c3b14029d6d8', 'cairn/tools/liveness/intention+why.json'), ('c691e19d5464', 'cairn/tools/cairnmap/intention+why.json')]\nE       assert not [('01d34298ecae', 'cairn/machines/counting_block/intention+why.json'), ('0539e85f8b2d', 'cairn/machines/counting_block...44fe40a', 'cairn/tools/cairnmap/intention+why.json'), ('7aed0fd0ba29', 'cairn/tools/cairnmap/intention+why.json'), ...]\n\ntest_every_proved_ticket_names_its_owner.py:80: AssertionError\n=========================== short test summary info ============================\nFAILED test_every_proved_ticket_names_its_owner.py::test_every_proved_owner_resolves_to_a_charter\n1 failed, 2 passed in 0.95s",
+      "stderr_tail": "",
+      "teeth_green": [
+        "test_no_proved_ticket_has_a_blank_owner",
+        "test_every_fill_names_what_was_read"
+      ],
+      "teeth_red": [
+        "test_every_proved_owner_resolves_to_a_charter",
+        "test_every_proved_ticket_names_its_owner"
+      ],
+      "test": "test-0d72fcd8c5a7",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": []
+      },
+      "conditions": {
+        "proof": "4d4dd066b1225ed2115bb6ae447371281884c0c4b346a72e611315cf5cdda822",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 900,
+        "env": {
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-0d72fcd8c5a7",
+      "source_fingerprint": "8193341d7b18ee82e4bc41641ceae8fa19477e2a75f0446349ecdab128391f4a",
+      "fingerprint_closure": [
+        "cairn/tools/base/__init__.py",
+        "cairn/tools/base/diagnostic.py",
+        "cairn/tools/base/plan.py",
+        "cairn/tools/base/proofs/test_every_proved_ticket_names_its_owner.py"
+      ],
+      "reached": {
+        "cairn/devices/tester": "ec7c9e361c0515ece6b0fd83affb3d75a2faab3068656a0abba4c36d0f476ab1",
+        "cairn/tools/proof_coverage": "bdca03f71ef2b8e28fedd6a03aa41bb6d62bc1e88f312739704097d10716383c",
+        "cairn/tools/system_word": "2f7b98d7dac6870a75ec1269e7b4235cfde8be35e21759f24443c25b884ed0be",
+        "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
+      },
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1004673-elvs_yol/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 2910611672,
+          "disk_bytes": 3071500288,
+          "entries": 62563,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-0d72fcd8c5a7/sealed"
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

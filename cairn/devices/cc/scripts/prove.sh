@@ -3,6 +3,8 @@
 # codemother's clearance gate (it derives the proofs from their PROVES), commit, hollow --seal.
 # Exit 5 = a commit did not land ("NOT COMMITTED:" names its paths); it stops before the next step.
 # Exit 6 = the hollow did not finish ("HOLLOW DID NOT FINISH (exit N)"): no reading yet, not red (ae531c6b49db).
+# Exit 7 = the hollow is not ready ("HOLLOW NOT READY (seal)"): a proofs-only build the plan's top-level
+# writes_to does not name; nothing sealed or crossed (f4d289446dba).
 set -u
 ID=$1; REFL=$2; P=$3; shift 3
 C=~/dev/src/cairn; CC=~/dev/src/CairnCommons
@@ -21,6 +23,7 @@ commit_all() {
   if [ -n "$left" ]; then echo "NOT COMMITTED: $(echo $left | cut -c1-300)"; return 1; fi
 }
 cd $C
+python3 $C/cairn/devices/cc/scripts/hollow_ready.py $ID $CC seal || exit 7
 echo "--- reflection"; PYTHONPATH=. python3 -m skills.sail.reflection $REFL 2>&1 | tail -1
 echo "--- seal"; bin/cairn test --seal $P 2>&1 | grep -E "proof ·|HOLLOW VOIDED|will bounce on hollow"
 commit_all "proof sealed" || exit 5

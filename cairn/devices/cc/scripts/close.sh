@@ -2,7 +2,8 @@
 # close.sh <id> "<PROVED note>" — commit, push both repos, cross PROVED at codemother's clearance gate,
 # cleanup, commit, push. The gate derives the proofs; the note rides the PROVED commit message.
 # Exit 0 = PROVED; 1 = refused; 2 = hollow voided; 3 = clearance unanswered; 4 = a crossing accepted short of PROVED;
-# 5 = a repo not committed or not pushed ("NOT PUSHED:"/"NOT COMMITTED:" names it), printed before any crossing line.
+# 5 = a repo not committed or not pushed ("NOT PUSHED:"/"NOT COMMITTED:" names it), printed before any crossing line;
+# 6 = the hollow is not ready ("HOLLOW NOT READY (proved)" names each proof): nothing crossed (f4d289446dba).
 set -u
 ID=$1; NOTE=$2; shift 2
 C=~/dev/src/cairn; CC=~/dev/src/CairnCommons
@@ -59,6 +60,8 @@ commit_all "hollow sealed, verdict" || exit 5
 if [ $VOIDED -ne 0 ]; then
   echo "--- HOLLOW VOIDED by the commit: retake 'bin/cairn test --hollow <id> --seal' for each ticket named, then re-run the verdict and close"; exit 2
 fi
+# a proof clearance would refuse for hollow_evidence_absent or hollow_nothing_measured stops the close here
+cd $C && python3 $C/cairn/devices/cc/scripts/hollow_ready.py $ID $CC proved || exit 6
 # The commit is named for what the gate did, never for what was asked: a commit saying "PROVED"
 # over a refused crossing is a false record (2026-11-09).
 cd $C && OUT=$(python3 $X cross $ID 2>&1); RC=$?; echo "$OUT" | tail -2

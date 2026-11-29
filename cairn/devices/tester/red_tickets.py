@@ -48,6 +48,7 @@ from datetime import date
 from pathlib import Path
 
 from cairn.tools.base.diagnostic import DiagnosticBase
+from cairn.tools.validation_store.validation_store import validations_path_for
 
 _REPO = Path(__file__).resolve().parents[3]
 CHARTER = "intention+why.json"
@@ -223,8 +224,14 @@ def _cast(item: dict, repo: Path, run_record: str | None, tickets_dir) -> Path:
     packet = {
         "skill": "sorted", "title": title,
         "assumption_check": f"Measured by the tester: {saw}. Run record: {record}.",
-        "builder_check": f"Find why {rel} {'reds' if red else 'is orphaned'} and fix it so that "
-                         f"{falsifier}. Keys: {', '.join(keys)}.",
+        "builder_check": ((f"Find why {rel} reds. First the question outline 9.4.2.3.7.6 asks: "
+                           f"is the code wrong, or is the tooth measuring the wrong thing? Read it "
+                           f"against the component's why, the tooth's why and CP1-CP6; either the "
+                           f"code or the tooth changes, and a tooth change records its decision in "
+                           f"the same act, as a measured row on this ticket. Then fix it so that "
+                           f"{falsifier}. Keys: {', '.join(keys)}.") if red else
+                          f"Find why {rel} is orphaned and fix it so that {falsifier}. "
+                          f"Keys: {', '.join(keys)}."),
         "children": because, "collision_check": f"none: the tester dedups on fixes and bounds.in "
                                                 f"before casting ({', '.join(keys)})",
         "disposition": "cast", "exit": "routed_forward",
@@ -242,6 +249,15 @@ def _cast(item: dict, repo: Path, run_record: str | None, tickets_dir) -> Path:
         raise RedTicketRefused(keys[0], "sorted", getattr(exc, "lacks", None) or [str(exc)]) from exc
     if not fired.get("berth"):
         raise RedTicketRefused(keys[0], "sorted", [f"no berth recorded: {fired}"])
+    # A RED NAMES ITS WRITES (ticket f0c42d0a713b, measured 2026-11-29 on 54623b072004 and
+    # 9d6a99d336bd): the fix is in the proof or in the code, and either way the proof and its
+    # validation are written. A proofs-only fix is sealed {"approved": "plan"} only for a file the
+    # ticket's top-level writes_to names (bf1cd5d79805), so without it hollow_ready exits 7 and
+    # the builder adds it by hand. A code-side fix widens the list; nothing narrows it. An
+    # orphan's fix (move, adopt, delete) is unknown here, so it names none.
+    root = repo.absolute()
+    writes = [rel, Path(validations_path_for((root / rel).as_posix())).relative_to(root).as_posix()
+              ] if red else []
     doc = {
         "id": uuid.uuid4().hex[:12], "title": title, "date": date.today().isoformat(),
         "owner": "CC", "owning_intention": _owner(rel, repo),
@@ -251,11 +267,12 @@ def _cast(item: dict, repo: Path, run_record: str | None, tickets_dir) -> Path:
         "traces_to": "Law 7 (errors are permanent in records of truth); outline 9.4.2.3.7.5",
         "how": packet["builder_check"],
         "falsifier": {"clauses": [{"n": 1, "claim": falsifier}]},
-        "bounds": {"in": [rel], "out": ["every other component"]},
+        "bounds": {"in": writes or [rel], "out": ["every other component"]},
         "measured": [{"when": date.today().isoformat(), "saw": saw,
                       "how": f"the tester's run, record {record}; keys {', '.join(keys)}"}],
         "fixes": [_fixes_path(rel, repo)], "node_class": "code-seam", "workflow_and_state": WORKFLOW,
         "watchme": because, "intent_berth": because, "sorted_berth": fired["berth"],
+        **({"writes_to": writes} if red else {}),
     }
     try:
         return cast_ticket(doc, actor="tester", tickets_dir=tickets_dir), Path(fired["berth"])

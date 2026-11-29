@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_an_owned_index_is_owner_gated.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-11-29T14:25:47",
+    "caller": "cairn test",
+    "date": "2026-11-29T14:26:17",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "stdout_tail": "  PASS  test_the_owner_indexes_its_table_once  — {'idx_1615672_1425429098_name_at': 'CREATE INDEX idx_1615672_1425429098_name_at ON public.idx_1615672_1425429098 USING btree (name, at)'}\n  PASS  test_no_one_else_indexes_it\n  PASS  test_a_column_is_a_name_never_sql\n\nGREEN",
+      "stdout_tail": "  PASS  test_the_owner_indexes_its_table_once  — {'idx_1615932_1426128035_name_at': 'CREATE INDEX idx_1615932_1426128035_name_at ON public.idx_1615932_1426128035 USING btree (name, at)'}\n  PASS  test_no_one_else_indexes_it\n  PASS  test_a_column_is_a_name_never_sql\n\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
         "test_the_owner_indexes_its_table_once",
@@ -15,7 +15,7 @@
         "test_a_column_is_a_name_never_sql"
       ],
       "teeth_red": [],
-      "test": "test-02cc7150f12a",
+      "test": "test-4b1ca5460d33",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -37,12 +37,13 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-02cc7150f12a",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-4b1ca5460d33",
       "source_fingerprint": "8d0987025bc05acf6cedad4a44294644a04c0528de3c2d316e140148f2bbf50d",
       "fingerprint_closure": [
         "cairn/devices/db_domain/__init__.py",
@@ -56,7 +57,7 @@
       },
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1615512-3y9c1se3/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1615869-5x0romlz/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -65,8 +66,8 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2923600109,
-          "disk_bytes": 3086106624,
+          "bytes": 2923601245,
+          "disk_bytes": 3086098432,
           "entries": 63116,
           "builds": 1,
           "reuses": 0
@@ -74,7 +75,7 @@
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-02cc7150f12a/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-4b1ca5460d33/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

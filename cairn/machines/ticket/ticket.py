@@ -193,17 +193,24 @@ class Ticket(DiagnosticBase):
         """The draft of ``stage`` on the plan, or None."""
         return (self.doc().get("chart") or {}).get(stage)
 
-    def berthed(self, stage: str, berth: str, *, why: str) -> None:
+    def berthed(self, stage: str, berth: str, *, why: str, request: str | None = None) -> None:
         """Record ``berth``, the packet a stage's gate wrote, as ``<stage>_berth`` in the state's
         ``chart_claim`` — the shape the claim already carries for ``validate_berth`` and
         ``verdict_berth`` — keeping every earlier stage's. A claim still the empty string a cast
-        leaves becomes a dict."""
+        leaves becomes a dict. ``request`` is the id of the envelope that asked for this berth,
+        written beside it as ``<stage>_request`` (None removes it, so a stale id never outlives
+        its berth): a timed-out ask settles only on the berth its own envelope asked for (ticket
+        c3a97b5e1f08)."""
         if stage not in CHART + (VERDICT,):
             raise ValueError(f"{stage!r} is not a chart stage: CHART is {', '.join(CHART)}, "
                              f"and {VERDICT} after the build")
         claim = self.doc().get("chart_claim")
         merged = dict(claim) if isinstance(claim, dict) else {}
         merged[f"{stage}_berth"] = str(berth)
+        if request:
+            merged[f"{stage}_request"] = str(request)
+        else:
+            merged.pop(f"{stage}_request", None)
         self._write({"chart_claim": merged}, why=why)
 
     def berth(self, stage: str):
@@ -253,7 +260,10 @@ class Ticket(DiagnosticBase):
         except TimeoutError as exc:
             body = {"error": str(exc)}
             if before is not None:
-                body = self._settled(gate, before, settle) or body
+                # The ask names its own envelope (bus.request, 5b1d0e7c2a94), so the ticket settles
+                # only on the berth that envelope asked for, never on an earlier ask's (c3a97b5e1f08).
+                body = self._settled(gate, before, settle,
+                                     asked=getattr(exc, "envelope_id", None)) or body
         queued = body.get("accepted") is True and not body.get("is_bounce")
         from cairn.tools.base.ticket_log import append_log
         append_log(self._plan, "gate_dialog",
@@ -294,15 +304,21 @@ class Ticket(DiagnosticBase):
                                    what_changed=f"passed at {gate}: the refusal is answered")
         return {"queued": queued, "gate": gate, "reply": body, "trouble": trouble}
 
-    def _settled(self, gate: str, before: tuple, settle: float) -> dict | None:
+    def _settled(self, gate: str, before: tuple, settle: float, *,
+                 asked: str | None = None) -> dict | None:
         """Read this ticket's record for ``gate`` until it moves past ``before`` (the berth and
-        the newest refusal raise noted before asking) or ``settle`` seconds pass. A new berth is
-        a passed reply, a new refusal a refused one with the plan's lacks; None is silence."""
+        the newest refusal raise noted before asking) or ``settle`` seconds pass. A new berth the
+        gate recorded for ``asked`` (the id of the envelope that asked, both non-empty) is a
+        passed reply; a berth another envelope asked for, or one naming none, is not this ask's
+        answer (measured 2026-11-29: 3f544e08a783 settled on an earlier ask's berth, ticket
+        c3a97b5e1f08). A new refusal is a refused one with the plan's lacks; None is silence."""
         berth0, raise0 = before
         end = time.monotonic() + settle
         while True:
             berth = self.berth(gate)
-            if berth and berth != berth0:
+            claim = self.doc().get("chart_claim")
+            mine = isinstance(claim, dict) and bool(asked) and claim.get(f"{gate}_request") == asked
+            if berth and berth != berth0 and mine:
                 return {"accepted": True, "passed": True, "berth": berth, "ticket": self.id,
                         "stage": gate, "settled_by": "berth"}
             newest = self._newest_raise(_refused_identity(self.id, gate))

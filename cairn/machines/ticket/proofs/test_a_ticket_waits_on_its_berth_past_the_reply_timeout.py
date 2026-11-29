@@ -29,6 +29,7 @@ import shutil
 import sys
 import threading
 import time
+import uuid
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -116,7 +117,10 @@ class _SlowGate:
     """A participant standing in for codemother. ``slow`` is the stage whose reply never comes
     inside the asker's timeout: its ``request`` waits the timeout out and raises TimeoutError,
     and a thread writes ``late(stage)`` on the gate's own ticket ``_LATE_S`` after that. Every
-    other stage is answered at once, passed, with a berth the gate also records."""
+    other stage is answered at once, passed, with a berth the gate also records. Each request
+    mints its envelope's id as the bus does; the gate records it beside the berth, and the
+    TimeoutError carries it as ``envelope_id`` (bus.request, 5b1d0e7c2a94), the wire a timed-out
+    ask settles by (ticket c3a97b5e1f08, D3)."""
 
     def __init__(self, slow: str, late) -> None:
         self.slow, self._late = slow, late
@@ -128,9 +132,10 @@ class _SlowGate:
         stage = verb.split("/")[1]
         self.asked.append(stage)
         self.timeouts.append(timeout)
+        eid = uuid.uuid4().hex
         if stage != self.slow:
             berth = f"/scratch/berths/{stage}-{_TID}.json"
-            _gate_side().berthed(stage, berth, why=f"proof gate berths {stage}")
+            _gate_side().berthed(stage, berth, why=f"proof gate berths {stage}", request=eid)
             return {"body": {"accepted": True, "passed": True, "berth": berth, "stage": stage,
                              "ticket": _TID}}
         fired = threading.Event()
@@ -138,13 +143,15 @@ class _SlowGate:
         def gate():
             fired.wait(10)
             time.sleep(_LATE_S)
-            self._late(stage)
+            self._late(stage, eid)
         th = threading.Thread(target=gate, daemon=True)
         th.start()
         self._threads.append(th)
         time.sleep(timeout)
         fired.set()
-        raise TimeoutError(f"no reply to {verb} within {timeout} s")
+        exc = TimeoutError(f"no reply to envelope {eid} from {to} within {timeout} s")
+        exc.envelope_id = eid
+        raise exc
 
     def post(self, **kw):
         return {"id": "post"}
@@ -155,13 +162,14 @@ class _SlowGate:
 
 
 def _berth_late(path: str):
-    def late(stage):
-        _gate_side().berthed(stage, path, why=f"proof gate berths {stage} after the timeout")
+    def late(stage, request=None):
+        _gate_side().berthed(stage, path, why=f"proof gate berths {stage} after the timeout",
+                             request=request)
     return late
 
 
 def _refuse_late(why: str):
-    def late(stage):
+    def late(stage, request=None):
         w = _gate_side()
         w.failed([{"kind": "bounds", "why": why}], participant=_SlowGate("", None),
                  history_path=None, state_path=None, actor="codemother",

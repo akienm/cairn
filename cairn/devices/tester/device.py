@@ -1011,6 +1011,16 @@ class TesterDevice(BaseDevice):
                 self.emit("red_unticketed", pointer=str(proof_path),
                           values={"reason": str(unreachable)})
                 self._raise_unticketed(proof_path, unreachable)
+            # A DOOR THAT REFUSES A RED'S TICKET IS A DEFECT AGAINST 9.4.2.3.7.5, NOT AN EXCEPTION
+            # TO IT (ticket 150133a3ca74, measured 2026-11-23 on akiendell: three sorted berths, no
+            # ticket, the lacks on an uncaptured console). The refusal still raises, so the run
+            # fails loud; the trouble names the door and every lack, so an inbox shows why. The
+            # red stays new, the next run tries again, and a later ticket or green clears it.
+            except red_tickets.RedTicketRefused as refused:
+                self.emit("red_unticketed", pointer=str(proof_path),
+                          values={"reason": str(refused)})
+                self._raise_unticketed(proof_path, refused)
+                raise
             else:
                 self._clear_unticketed(proof_path, "was ticketed by a later run")
         elif verdict == GREEN and not not_run:
@@ -1044,13 +1054,24 @@ class TesterDevice(BaseDevice):
         return UNTICKETED_PREFIX + str(proof_path)
 
     def _raise_unticketed(self, proof_path, unreachable) -> None:
+        """Raise the one unticketed trouble for ``proof_path``, worded by why it went unticketed:
+        a store unreachable from its checkout, or a door that refused the ticket (150133a3ca74)."""
+        from cairn.devices.tester import red_tickets
         identity = self._unticketed_identity(proof_path)
+        if isinstance(unreachable, red_tickets.RedTicketRefused) and not isinstance(
+                unreachable, red_tickets.StoreUnreachable):
+            why = (f"tester: {proof_path} measured red and was not ticketed, because the "
+                   f"{unreachable.door} door refused the ticket: {'; '.join(unreachable.lacks)}. "
+                   f"The run failed loud; the red stays new, so the next run tries its ticket again.")
+            detail = {"proof": str(proof_path), "door": unreachable.door,
+                      "lacks": list(unreachable.lacks)}
+        else:
+            why = (f"tester: {proof_path} measured red and could not be ticketed, because the ticket "
+                   f"store is unreachable from its checkout ({unreachable}). The red stands only in "
+                   f"this run's record and its stderr; this trouble is what puts it in an inbox.")
+            detail = {"proof": str(proof_path), "store_reason": str(unreachable)}
         try:
-            self.raise_trouble(identity, why=(
-                f"tester: {proof_path} measured red and could not be ticketed, because the ticket "
-                f"store is unreachable from its checkout ({unreachable}). The red stands only in "
-                f"this run's record and its stderr; this trouble is what puts it in an inbox."),
-                detail={"proof": str(proof_path), "store_reason": str(unreachable)})
+            self.raise_trouble(identity, why=why, detail=detail)
         except Exception as exc:  # noqa: BLE001 — the stderr line above is still on the surface
             print(f"tester: and the trouble {identity} could not be raised either: "
                   f"{type(exc).__name__}: {exc}", file=sys.stderr)

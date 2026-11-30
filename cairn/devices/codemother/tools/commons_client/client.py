@@ -7,6 +7,10 @@ the house commons (Law 6). This is the one call a builder's code makes in its pl
 
     from cairn.devices.codemother.tools.commons_client import client
     sha = client.write(path, verb, content, why)
+    sha = client.write_all([(path, verb, content), ...], why)   # one act: one ask, one commit
+
+An act that writes several records (a cast: its plan, state, log and the berths it carries) calls
+``write_all`` so they land as one commit or not at all (outline 9.4.15.1, ticket 9e3cdcd69897).
 
 UNDER THE HOUSE COMMONS (the repo's sibling CairnCommons, or ``house=`` a proof names) the write is
 one ask of ``devices/codemother/0/machines/commons/queueme`` over ``bus_client.reach('codemother')``
@@ -50,17 +54,46 @@ def _under(p: Path, root: Path) -> bool:
 def write(path: str | os.PathLike, verb: str, content: str, why: str, *, bus=None,
           house: str | os.PathLike | None = None, sender: str = SENDER,
           timeout: float = TIMEOUT_S) -> str | None:
-    """Write one record. Under the house commons: ask the machine and return its commit's sha.
-    Anywhere else: write through the artifact door and return None."""
-    p = Path(path)
-    p = (p if p.is_absolute() else Path.cwd() / p).resolve()
+    """Write one record: ``write_all`` of one write. Under the house commons: ask the machine and
+    return its commit's sha. Anywhere else: write through the artifact door and return None."""
+    return write_all([(path, verb, content)], why, bus=bus, house=house, sender=sender,
+                     timeout=timeout)
+
+
+def write_all(writes, why: str, *, bus=None, house: str | os.PathLike | None = None,
+              sender: str = SENDER, timeout: float = TIMEOUT_S) -> str | None:
+    """Land every write of one act, ``[(path, verb, content), ...]``, or none of them.
+
+    The writes under the house commons ride ONE ask, in the given order, and land as the machine's
+    one commit, whose sha is returned (outline 9.4.15.1). The machine judges every write before it
+    writes any, so a refusal of one is a refusal of all. The writes under any other root go through
+    the artifact door only after that ask is accepted, so a refused, bounced or silent ask leaves
+    nothing written anywhere. With no house write there is no ask and the return is None."""
     root = Path(house if house is not None else HOUSE).resolve()
-    if not _under(p, root) or p == root:
+    asked: list[dict] = []
+    local: list[tuple[Path, str, str]] = []
+    for path, verb, content in writes:
+        if not isinstance(content, str):
+            raise TypeError(f"{path}: content must be text, not {type(content).__name__}; "
+                            "a caller with bytes decodes them")
+        p = Path(path)
+        p = (p if p.is_absolute() else Path.cwd() / p).resolve()
+        if _under(p, root) and p != root:
+            asked.append({"path": p.relative_to(root).as_posix(), "verb": verb, "content": content})
+        else:
+            local.append((p, verb, content))
+    sha = _ask(asked, why, bus=bus, sender=sender, timeout=timeout) if asked else None
+    if local:
         from cairn.tools.artifact import artifact
-        artifact.write(p, content, verb=verb, why=why)
-        return None
-    rel = p.relative_to(root).as_posix()
-    body = {"writes": [{"path": rel, "verb": verb, "content": content}], "why": why}
+        for p, verb, content in local:
+            artifact.write(p, content, verb=verb, why=why)
+    return sha
+
+
+def _ask(asked: list[dict], why: str, *, bus, sender: str, timeout: float) -> str:
+    """One queueme ask carrying ``asked``; the sha of the machine's commit, or CommonsAskRefused."""
+    rel = ", ".join(w["path"] for w in asked)
+    body = {"writes": asked, "why": why}
     if bus is None:
         from cairn.tools.bus_client import reach
         bus = reach(HOLDER)

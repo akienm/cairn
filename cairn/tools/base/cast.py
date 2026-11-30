@@ -14,7 +14,8 @@ vocabulary the WATCHME probe (probes/the_casting_door_has_callers.py) counts arr
 in, and the ``landing`` is the earliest cast that went through the door, derived from
 the journal rather than stored anywhere:
 
-    through_the_door   created (sha_before 'absent') with transitions.py's ``cast_ticket`` frame in the stack
+    through_the_door   created (sha_before 'absent') with transitions.py's ``cast_ticket`` frame in the stack,
+                       or added by a commons-machine commit whose subject is a cast (``machine_casts``)
     journaled_beside   created through the artifact door by some other frame
     pre_door           first entry is the journal's ``genesis`` of an already-standing file
     past_horizon       the index names the file, but no entry in this box's trail does
@@ -46,14 +47,55 @@ HORIZON = "this box's artifact trail, 30 days (artifact.read_trail)"
 _DOOR_FRAME = re.compile(r"(^|/)transitions\.py:\d+:cast_ticket$")
 
 
-def classify(first: dict | None) -> str:
-    """The class of a ticket whose first journal entry is ``first`` (None: never named)."""
+# A HOUSE CAST CARRIES NO DOOR FRAME (ticket be1746341e9d). Since 53bc5a4f001b the cast door
+# hands a house cast to codemother's commons machine, which writes in its own process, so the
+# journal's stack shows the machine and not transitions.py. The machine stamps every commit it
+# makes with this trailer and uses the asker's why as the subject; the cast door's why begins
+# ``cast_ticket: ``. The literal text is matched here so this tool imports nothing of hers.
+_MACHINE_TRAILER = "Commons-Writer: codemother"
+_CAST_SUBJECT = "cast_ticket: "
+
+
+def machine_casts(commons_root: Path) -> frozenset[str]:
+    """The ``tickets/`` paths the commons machine ADDED in a commit whose subject is a cast.
+
+    One ``git log`` over the commons. Never raises: a commons that is not a git repository, or
+    a git that fails, gives the empty set, and every house cast then reads ``journaled_beside``
+    as it did before this existed (the sweep reports, it never fails)."""
+    import os
+    import subprocess
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    try:
+        out = subprocess.run(
+            ["git", "-C", str(commons_root), "log", "--grep", _MACHINE_TRAILER, "--fixed-strings",
+             "--diff-filter=A", "--name-only", "--format=%x00%s"],
+            capture_output=True, text=True, encoding="utf-8", errors="replace", env=env,
+            timeout=120)
+    except (OSError, subprocess.SubprocessError):
+        return frozenset()
+    if out.returncode != 0:
+        return frozenset()
+    found: set[str] = set()
+    for commit in out.stdout.split("\x00")[1:]:
+        subject, _, names = commit.partition("\n")
+        if not subject.startswith(_CAST_SUBJECT):
+            continue
+        found.update(n.strip() for n in names.splitlines() if n.strip().startswith("tickets/"))
+    return frozenset(found)
+
+
+def classify(first: dict | None, by_machine: frozenset[str] = frozenset()) -> str:
+    """The class of a ticket whose first journal entry is ``first`` (None: never named).
+
+    ``by_machine`` is ``machine_casts``: a creation at one of those paths went through the door
+    by way of the commons machine, though no door frame is on its stack."""
     if first is None:
         return "unjournaled"
     if first.get("verb") == "genesis":
         return "pre_door"
-    if first.get("sha_before") == "absent" and any(
-            _DOOR_FRAME.search(str(f)) for f in first.get("stack") or ()):
+    if first.get("sha_before") == "absent" and (
+            first.get("path") in by_machine
+            or any(_DOOR_FRAME.search(str(f)) for f in first.get("stack") or ())):
         return "through_the_door"
     return "journaled_beside"
 
@@ -76,6 +118,7 @@ def sweep_casts(commons_root: Path) -> dict:
         indexed = {e.get("path") for e in door.read_journal(commons_root)}
     except Exception:  # noqa: BLE001 — an unreadable index names nothing: unjournaled, the loud side
         indexed = set()
+    by_machine = machine_casts(commons_root)
     first: dict[str, dict] = {}
     landing: dict | None = None
     for e in entries:
@@ -84,7 +127,7 @@ def sweep_casts(commons_root: Path) -> dict:
             continue
         if rel not in first:
             first[rel] = e
-            if landing is None and classify(e) == "through_the_door":
+            if landing is None and classify(e, by_machine) == "through_the_door":
                 landing = e
     tickets: dict[str, str] = {}
     try:
@@ -93,7 +136,7 @@ def sweep_casts(commons_root: Path) -> dict:
         files = []
     for p in files:
         rel = "tickets/" + p.name
-        cls = classify(first.get(rel))
+        cls = classify(first.get(rel), by_machine)
         tickets[rel] = "past_horizon" if cls == "unjournaled" and rel in indexed else cls
     counts = {c: 0 for c in _CLASSES}
     for c in tickets.values():

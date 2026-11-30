@@ -235,8 +235,9 @@ def test_the_probe_counts_the_house_cast_through_the_door():
         w.house()
         rel = w.cast("be1700000004")
         s = survey_the_casts(w.commons)
-        assert rel not in s["journaled_beside"], f"the probe put the house cast beside: {s}"
-        assert s["through_the_door"] == 1 and s["arrivals"] == 1, \
+        # the cast's plan, state and log are each a tickets/ creation in the machine's one commit
+        assert s["journaled_beside"] == [], f"the probe put the house cast's files beside: {s}"
+        assert s["through_the_door"] >= 1 and s["through_the_door"] == s["arrivals"], \
             f"the probe did not count the house cast through the door: {s}"
     finally:
         w.close()

@@ -38,7 +38,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from cairn.tools.base.cast import HORIZON, classify
+from cairn.tools.base.cast import HORIZON, classify, machine_casts
 from cairn.tools.base.probe import Probe, Threshold, once, owning_ticket, watch_carry
 
 _TICKET_ID = "23089d52d805"
@@ -77,7 +77,8 @@ def survey_the_casts(commons_root: Path | None = None) -> dict:
                  if isinstance(e.get("path"), str) and e["path"].startswith("tickets/")
                  and not e["path"].split("/")[-1].startswith("_")
                  and e.get("sha_before") == "absent" and e.get("verb") != "genesis"]
-    landing = next((e for e in creations if classify(e) == "through_the_door"), None)
+    by_machine = machine_casts(root)  # a house cast carries no door frame (ticket be1746341e9d)
+    landing = next((e for e in creations if classify(e, by_machine) == "through_the_door"), None)
     arrivals: list[dict] = []
     if landing is not None:
         seen = False
@@ -86,7 +87,7 @@ def survey_the_casts(commons_root: Path | None = None) -> dict:
                 seen = True
             if seen:
                 arrivals.append({"path": e["path"], "at": str(e.get("at") or ""),
-                                 "class": classify(e)})
+                                 "class": classify(e, by_machine)})
     named = {e["path"] for e in entries if isinstance(e.get("path"), str)}
     tickets_dir = root / "tickets"
     try:

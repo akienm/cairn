@@ -2,7 +2,7 @@
   {
     "claim": "proof test_the_tester_answers_an_exec_ask.py passes under python3",
     "caller": "cairn test",
-    "date": "2026-11-29T21:01:59",
+    "date": "2026-11-29T21:05:46",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
@@ -16,7 +16,7 @@
         "test_an_ask_with_no_command_or_a_non_string_one_is_refused_by_name"
       ],
       "teeth_red": [],
-      "test": "test-62ccaf430a60",
+      "test": "test-fe4205e8c63c",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -32,13 +32,15 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 600,
         "env": {
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2",
           "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_TESTER_INSTANCE_SEALED": "6b86b273ff34",
+          "CAIRN_TESTER_PROOF_BUDGET": "bdc5d8a48c23"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-62ccaf430a60",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-fe4205e8c63c",
       "source_fingerprint": "6c1e487974de7061ed70448579c3be22d9639d672a32eefaefea7ca747b63fa2",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
@@ -64,25 +66,45 @@
       },
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1784899-g3o3gclm/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /home/akien/.cairn, the instance swap this run INHERITED (a mount point here, bound by an outer tester run that measured it against the live root); the live root is not visible from inside, so the outer run's own wrote_to_instance is the host-side witness",
         "wrote_to_instance": {
           "measured": true,
-          "count": 0,
-          "paths": [],
+          "count": 2,
+          "paths": [
+            "logs/tester/0/runs/test-fe4205e8c63c/stderr.txt",
+            "logs/tester/0/runs/test-fe4205e8c63c/stdout.txt"
+          ],
           "elided": 0
         },
         "scratch": {
-          "measured": true,
-          "bytes": 2927012272,
-          "disk_bytes": 3090178048,
-          "entries": 63367,
-          "builds": 1,
-          "reuses": 0
+          "measured": false,
+          "why": "no instance swap was built for this run"
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-62ccaf430a60/sealed"
+        "skipped": "this run made no swap"
+      },
+      "hollow": {
+        "21f9628872da": {
+          "cairn/devices/tester/device.py": [
+            "test_a_failing_command_replies_its_own_exit_and_tail",
+            "test_an_ask_with_no_command_or_a_non_string_one_is_refused_by_name",
+            "test_an_unconfirmable_seal_replies_the_refusal_and_runs_nothing",
+            "test_exec_is_a_verb_and_a_passing_command_replies_the_whole_record"
+          ]
+        }
+      },
+      "hollow_anchor": {
+        "21f9628872da": {
+          "anchor_rule": "first-build-commit-no-crossing",
+          "anchor_journal": null,
+          "anchor_first_build": "dc0a53882ced4bf50369e4782c33495a5ea9fc45",
+          "commit": "f727c5c4a22634fd33505efb019f112c020457ba"
+        }
+      },
+      "hollow_fingerprint": {
+        "21f9628872da": "6c1e487974de7061ed70448579c3be22d9639d672a32eefaefea7ca747b63fa2"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

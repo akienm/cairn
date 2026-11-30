@@ -2,19 +2,20 @@
   {
     "claim": "proof test_tellmeabout.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-11-29T17:19:00",
+    "date": "2026-11-29T17:21:38",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "stdout_tail": "  PASS  a finding resolves as found\n  PASS  finding record EQUAL to the store's own record (verbatim tooth)\n  PASS  a finding says nothing is owed, and says why\n  PASS  finding carries its address (a real file)\n  PASS  a unique 8-char prefix resolves\n  PASS  'orient' refuses (two rungs answer)\n  PASS  refusal lists >= 2 matches, all real files\n  PASS  both known rungs listed (tool and machine)\n  PASS  nonsense token is not_found\n  PASS  all six stores named in the search report\n  PASS  ticket record EQUAL to json.load of its own file\n  PASS  every resolve returns exactly one of found/refused/not_found\n  PASS  no store file changed under the whole battery (read-only measured)\n\n13 passed, 0 failed",
+      "stdout_tail": "  PASS  clause_2_an_absent_finding_does_not_resolve\n  PASS  clause_1_a_finding_resolves_as_found\n  PASS  clause_1_the_finding_record_equals_the_stores_own\n  PASS  a finding says nothing is owed, and says why\n  PASS  finding carries its address (a real file)\n  PASS  clause_1_a_unique_8_char_prefix_resolves\n  PASS  'orient' refuses (two rungs answer)\n  PASS  refusal lists >= 2 matches, all real files\n  PASS  both known rungs listed (tool and machine)\n  PASS  nonsense token is not_found\n  PASS  all six stores named in the search report\n  PASS  ticket record EQUAL to json.load of its own file\n  PASS  every resolve returns exactly one of found/refused/not_found\n  PASS  clause_3_no_store_file_changed_under_the_battery\n\n14 passed, 0 failed",
       "stderr_tail": "",
       "teeth_green": [
-        "a finding resolves as found",
-        "finding record EQUAL to the store's own record (verbatim tooth)",
+        "clause_2_an_absent_finding_does_not_resolve",
+        "clause_1_a_finding_resolves_as_found",
+        "clause_1_the_finding_record_equals_the_stores_own",
         "a finding says nothing is owed, and says why",
         "finding carries its address (a real file)",
-        "a unique 8-char prefix resolves",
+        "clause_1_a_unique_8_char_prefix_resolves",
         "'orient' refuses (two rungs answer)",
         "refusal lists >= 2 matches, all real files",
         "both known rungs listed (tool and machine)",
@@ -22,10 +23,10 @@
         "all six stores named in the search report",
         "ticket record EQUAL to json.load of its own file",
         "every resolve returns exactly one of found/refused/not_found",
-        "no store file changed under the whole battery (read-only measured)"
+        "clause_3_no_store_file_changed_under_the_battery"
       ],
       "teeth_red": [],
-      "test": "test-031eca290f30",
+      "test": "test-c2f7f3744dc6",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -35,7 +36,7 @@
         "tables": []
       },
       "conditions": {
-        "proof": "473c06fe69119669702b7285e6bf3f709a3d74704ed9a7f0fb261697fee74af0",
+        "proof": "10466e331791fb652bbcb8fe0adbe5420c47cc26aeb447624d7e3042f5791f15",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
@@ -46,8 +47,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-031eca290f30",
-      "source_fingerprint": "54eda3d3644b14a711aae787597bc2bf41eb286db15f20b0a4c5f4c2e20ca7d8",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c2f7f3744dc6",
+      "source_fingerprint": "a5e507a657f12748d10b46e8dbd6de69edad838f69ad4ae724f6e4e8ea24e2c1",
       "fingerprint_closure": [
         "skills/tellmeabout/__init__.py",
         "skills/tellmeabout/proofs/test_tellmeabout.py",
@@ -64,7 +65,7 @@
       },
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1712389-7somv10q/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1714583-1vuc_675/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -73,16 +74,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2926482825,
-          "disk_bytes": 3089338368,
-          "entries": 63256,
+          "bytes": 2926513283,
+          "disk_bytes": 3089465344,
+          "entries": 63280,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-031eca290f30/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c2f7f3744dc6/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

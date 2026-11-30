@@ -5,11 +5,11 @@ a check that goes red the moment its condition is satisfied is the known trap):
   - VERBATIM OR NOTHING: a resolved finding's record is EQUAL to the store's own
     record, read independently of the resolver — a presentation that reworded,
     trimmed, or summarized anything fails equality. Same for a resolved ticket
-    against json.load of its own file. (The finding under test is picked
-    dynamically — whichever stands pending oldest — so the tooth holds whatever
-    Akien has answered by the time it runs.)
-  - A UNIQUE PREFIX RESOLVES: an id prefix unique across the whole trace store
-    finds its one finding; the tooth computes uniqueness itself.
+    against json.load of its own file. (The finding under test is a fixture the
+    proof writes under a scratch CAIRN_LB_TRACE_ROOT, ticket 8ee26926f811: nothing
+    has written a live finding since 04e2ccd45, so a live pick measured the box.)
+  - A UNIQUE PREFIX RESOLVES: the fixture finding's 8-char prefix, unique in its
+    scratch trace root, finds its one finding.
   - AMBIGUITY REFUSES BY LISTING: 'orient' (a name two rungs answer to — the
     measured precedent this discipline was founded on) refuses with >= 2 matches,
     every listed address a real file on disk, and both known rungs listed.
@@ -80,47 +80,57 @@ def one_shape(got: dict) -> bool:
 def main() -> int:
     before = snapshot_stores()
 
-    # ── verbatim-or-nothing over a finding, picked dynamically ──
-    # What the tooth is for is the verbatim contract — the record the resolver hands back
-    # must EQUAL the store's own — and any finding exercises that. The only honest red
-    # here is a store holding NO findings at all. Nothing can be pending any more: the
-    # approve/disprove intake retired (ticket e5a8e8059296), so every finding is owed nothing.
-    all_finding_recs = [r for base in lb.trace_roots() for path in sorted(base.glob("*.jsonl"))
-                        for r in lb.read_trace(path.stem, root=base) if r.get("event") == "finding"]
-    pick = next((r.get("id") for r in all_finding_recs if isinstance(r.get("id"), str)), None)
-    if pick:
-        fid = pick
-        got = resolve(fid)
-        tooth("a finding resolves as found", one_shape(got) and "found" in got,
-              json.dumps(got)[:200])
-        if "found" in got:
-            store_rec = next((r for r in all_finding_recs if r.get("id") == fid), None)
-            tooth("finding record EQUAL to the store's own record (verbatim tooth)",
-                  got["found"]["record"] == store_rec)
-            tooth("a finding says nothing is owed, and says why",
-                  "nothing" in got["found"]["waiting_on"]
-                  and "e5a8e8059296" in got["found"]["waiting_on"]
-                  and "verdict records" in got["found"]["waiting_on"],
-                  got["found"]["waiting_on"])
-            tooth("finding carries its address (a real file)",
-                  os.path.isfile(got["found"]["address"]))
-    else:
-        tooth("a finding resolves as found", False,
-              "the finding store is EMPTY — no record anywhere to dereference, so the "
-              "verbatim contract cannot be exercised at all")
-
-    # ── a unique prefix resolves to its one finding ──
-    all_ids = [r.get("id") for r in all_finding_recs]
-    prefix = next((i[:8] for i in all_ids
-                   if isinstance(i, str) and sum(1 for j in all_ids
-                                                 if isinstance(j, str) and j.startswith(i[:8])) == 1),
-                  None)
-    if prefix:
-        got = resolve(prefix)
-        tooth("a unique 8-char prefix resolves", "found" in got and
-              got["found"]["id"].startswith(prefix), json.dumps(got)[:200])
-    else:
-        tooth("a unique 8-char prefix resolves", False, "no unique prefix computable")
+    # ── verbatim-or-nothing over a finding the proof writes itself (ticket 8ee26926f811) ──
+    # What the tooth is for is the verbatim contract: the record the resolver hands back must
+    # EQUAL the store's own. It used to pick a finding from this box's live trace stores, but
+    # nothing has written a finding since 04e2ccd45 (2026-08-28), so the tooth read green on a
+    # box whose ~/.cairn predates that (akiendelllinux, 351 findings) and red on one that does
+    # not (akienasus, 0) over the same code: it measured the box. The finding now comes from a
+    # fixture under a scratch CAIRN_LB_TRACE_ROOT (learning_block.trace_roots honours it), set
+    # only around these teeth, so the read-only snapshot above and below still reads the live
+    # stores. Nothing can be pending any more: the approve/disprove intake retired (ticket
+    # e5a8e8059296), so every finding is owed nothing.
+    fixture = {"block": "proof:tellmeabout", "event": "finding", "id": "8ee26926f811" + "f1d0",
+               "at": "2026-11-28T00:00:00", "data": {"about": "a fixture finding the proof wrote"}}
+    import tempfile
+    prior = os.environ.get(lb._ENV_ROOT)
+    with tempfile.TemporaryDirectory() as tmp:
+        os.environ[lb._ENV_ROOT] = tmp
+        try:
+            # Clause 2 first, over the EMPTY root: with no fixture, the finding does not resolve.
+            got = resolve(fixture["id"])
+            tooth("clause_2_an_absent_finding_does_not_resolve",
+                  one_shape(got) and "not_found" in got, json.dumps(got)[:200])
+            trace = Path(tmp) / "proof__tellmeabout.jsonl"
+            trace.write_text(json.dumps(fixture) + "\n", encoding="utf-8")
+            all_finding_recs = [r for base in lb.trace_roots() for path in sorted(base.glob("*.jsonl"))
+                                for r in lb.read_trace(path.stem, root=base)
+                                if r.get("event") == "finding"]
+            fid = fixture["id"]
+            got = resolve(fid)
+            tooth("clause_1_a_finding_resolves_as_found", one_shape(got) and "found" in got,
+                  json.dumps(got)[:200])
+            if "found" in got:
+                store_rec = next((r for r in all_finding_recs if r.get("id") == fid), None)
+                tooth("clause_1_the_finding_record_equals_the_stores_own",
+                      store_rec == fixture and got["found"]["record"] == store_rec)
+                tooth("a finding says nothing is owed, and says why",
+                      "nothing" in got["found"]["waiting_on"]
+                      and "e5a8e8059296" in got["found"]["waiting_on"]
+                      and "verdict records" in got["found"]["waiting_on"],
+                      got["found"]["waiting_on"])
+                tooth("finding carries its address (a real file)",
+                      os.path.isfile(got["found"]["address"]))
+            # ── a unique prefix resolves to its one finding ──
+            prefix = fid[:8]
+            got = resolve(prefix)
+            tooth("clause_1_a_unique_8_char_prefix_resolves", "found" in got and
+                  got["found"]["id"].startswith(prefix), json.dumps(got)[:200])
+        finally:
+            if prior is None:
+                os.environ.pop(lb._ENV_ROOT, None)
+            else:
+                os.environ[lb._ENV_ROOT] = prior
 
     # ── ambiguity refuses by listing ──
     got = resolve("orient")
@@ -164,7 +174,7 @@ def main() -> int:
 
     # ── read-only, measured ──
     after = snapshot_stores()
-    tooth("no store file changed under the whole battery (read-only measured)",
+    tooth("clause_3_no_store_file_changed_under_the_battery",
           before == after,
           f"{len(set(before) ^ set(after))} paths differ" if before != after else "")
 

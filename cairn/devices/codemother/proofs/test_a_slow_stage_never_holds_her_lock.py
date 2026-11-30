@@ -35,6 +35,10 @@ PROVES = {
         "3": "test_a_door_that_raises_still_replies_and_fails_the_ticket",
         "4": "test_two_tickets_at_one_gate_run_one_after_the_other",
     },
+    # ec1218718955: the stand-in ticket takes the berthed(request=) the gate calls since e60b4d9c7a13
+    "ec1218718955": {
+        "1": "test_the_held_stage_replies_by_reply_to_with_its_berth",
+    },
 }
 
 _WAIT = 10.0  # clause 1's bound, and every reply's

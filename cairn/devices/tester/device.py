@@ -497,6 +497,56 @@ class SealUnavailable(ValueError):
     """The network seal a proof asks for cannot be built here, so the proof is not run (67af8b743a63)."""
 
 
+# The sealed exec on the bus face (ticket 21f9628872da): the record's tail, in characters, the
+# same bound codemother's verdict.run_instrument keeps, so a caller reads one shape from both.
+_EXEC_TAIL_CHARS = 2000
+_EXEC_REFUSED = "cairn test --exec: refused"
+_EXEC_TIMED_OUT = "cairn test --exec: timed out after"
+
+
+def _exec_record(command: str, timeout: int) -> dict:
+    """Run ``cairn test --exec <command>`` as a child, output captured; reply the run record.
+
+    Never raises: a run that could not happen is a recorded reading (Law 7). The door's own two
+    lines are read by their prefix, because a command may exit 2 or 124 for reasons of its own."""
+    import time
+    from cairn.tools.base.script_argv import bash_script_argv
+    from cairn.tools.windowless_spawn.windowless_spawn import windowless_kwargs
+    cairn = Path(__file__).resolve().parents[3] / "bin" / "cairn"
+    started = time.time()
+
+    def chars(text) -> str:
+        if isinstance(text, bytes):
+            text = text.decode("utf-8", "replace")
+        return (text or "")[-_EXEC_TAIL_CHARS:] if isinstance(text, str) else ""
+
+    base = {"command": command, "timeout_s": timeout}
+    try:
+        done = subprocess.run([*bash_script_argv(str(cairn)), "test", "--exec", command,
+                               "--timeout", str(timeout)], cwd=str(cairn.parents[1]),
+                              capture_output=True, text=True, encoding="utf-8", errors="replace",
+                              timeout=timeout + 120, **windowless_kwargs())
+    except subprocess.TimeoutExpired as exc:
+        return {**base, "exit": None, "timed_out": True, "seconds": round(time.time() - started, 3),
+                "tail": chars(chars(exc.stdout) + chars(exc.stderr)), "fail_lines": []}
+    except OSError as exc:
+        return {**base, "exit": None, "timed_out": False, "seconds": round(time.time() - started, 3),
+                "error": f"{type(exc).__name__}: {exc}", "tail": "", "fail_lines": []}
+    record = {**base, "exit": done.returncode, "timed_out": False,
+              "seconds": round(time.time() - started, 3),
+              "tail": chars(chars(done.stdout) + chars(done.stderr)),
+              "fail_lines": [ln for ln in (done.stdout or "").splitlines()
+                             if ln.strip().startswith("FAIL")]}
+    said = (done.stderr or "").splitlines()
+    if done.returncode == 124 and any(ln.startswith(_EXEC_TIMED_OUT) for ln in said):
+        record.update(exit=None, timed_out=True)
+    elif done.returncode == 2:
+        refused = [ln for ln in said if ln.startswith(_EXEC_REFUSED)]
+        if refused:
+            record["seal_refused"] = refused[-1]
+    return record
+
+
 def refuse_unbuildable(iso) -> None:
     """Refuse, before anything runs or persists, a network seal that cannot be cut from here.
 
@@ -590,7 +640,34 @@ class TesterDevice(BaseDevice):
         the unvouched greens the hollow run completed and told: the unseen notices plus the
         rate, and marking one seen. The inbox asks these verbs, never the store (RULE 1)."""
         return {**super().declared_verbs(), "run": self._handle_run,
-                "notices": self._handle_notices, "notice-seen": self._handle_notice_seen}
+                "notices": self._handle_notices, "notice-seen": self._handle_notice_seen,
+                "exec": self._handle_exec}
+
+    def _handle_exec(self, envelope: dict) -> dict:
+        """``exec {command, timeout?}`` — the sealed exec on the bus face (ticket 21f9628872da).
+
+        Replies the run record a bus caller can read: ``{command, exit, timed_out, timeout_s,
+        seconds, tail, fail_lines}``, the shape codemother's verdict.run_instrument already keeps,
+        plus ``seal_refused`` carrying the door's own refusal line when the seal could not be
+        confirmed (exit 2, and the command was not run). An ask with no command, or a
+        non-string one, is ``{"refused": why}`` and runs nothing.
+
+        WHY A CHILD AND NOT run_exec IN-PROCESS (decision D1). run_exec hands the command the
+        caller's own stdio, and inside a bus handler that is the server's fd 1 and 2: capturing
+        it in-process would redirect the whole server under concurrent asks. The child
+        ``cairn test --exec`` is the capture boundary, and it is the one sealed door, so this
+        verb builds no seal of its own."""
+        body = envelope.get("body") or {}
+        command = body.get("command")
+        if not isinstance(command, str) or not command.strip():
+            return {"refused": f"exec needs a command as a non-empty string, got {command!r}; "
+                               f"nothing was run"}
+        try:
+            timeout = int(body.get("timeout") or 3600)
+        except (TypeError, ValueError):
+            return {"refused": f"exec timeout {body.get('timeout')!r} is not whole seconds; "
+                               f"nothing was run (the command was {command!r})"}
+        return _exec_record(command, timeout)
 
     def _handle_notices(self, envelope: dict) -> dict:
         """``{"unseen": [...], "rate": {total, first, days, per_day}}``."""

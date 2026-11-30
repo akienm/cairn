@@ -2351,13 +2351,15 @@ def _slug(title: str) -> str:
     return s[:80].rstrip("-")
 
 
-def _carry_berths(doc: dict, why: str) -> list[Path]:
-    """Copy each berth the ticket cites into the commons at ``berths/<skill>/<name>``, where
+def _berth_writes(doc: dict) -> list[tuple[Path, str, str]]:
+    """The write of each berth the ticket cites into the commons at ``berths/<skill>/<name>``, where
     every box's gates can read it (ticket d692ef650534). A berth fires into its box's
     instance-space, so a ticket cast on a far box named berths the home box could not read.
     Measured 2026-11-12: '[buildme_rides_the_sorted] sorted berth readable (expected: True,
     actual: False)'. A ``none, because`` entry is not a path and is not copied. The copy rides
-    the artifact door, which journals it only if the jurisdiction ever declares ``berths/``."""
+    the artifact door, which journals it only if the jurisdiction ever declares ``berths/``.
+    Returned as ``(path, 'cast', text)`` for the cast's one write_all (ticket 53bc5a4f001b): a
+    berth is JSON the skill door wrote, so its bytes decode as UTF-8."""
     from cairn.tools.artifact import artifact as door
     commons = door.roots().get("CairnCommons")
     if commons is None:
@@ -2371,8 +2373,7 @@ def _carry_berths(doc: dict, why: str) -> list[Path]:
         if not src.is_file():
             continue
         dst = Path(commons) / "berths" / src.parent.name / src.name
-        door.write(dst, src.read_bytes(), verb="cast", why=why)
-        carried.append(dst)
+        carried.append((dst, "cast", src.read_bytes().decode("utf-8")))
     return carried
 
 
@@ -2613,21 +2614,32 @@ def cast_ticket(doc: dict, *, actor: str, tickets_dir: Path | None = None) -> Pa
                                  "writes_to": [], "reads": []}]
     why = f"cast_ticket: {doc['id']} {doc['title']} by {actor}"
     trail = {k: doc.pop(k) for k in list(doc) if k in to_log}
-    from cairn.tools.artifact import artifact as door
-    from cairn.tools.base.ticket_file import state_path, write_state
+    from cairn.tools.base.ticket_file import state_path
     sk = set(state_fields(charter))
     state = {k: v for k, v in doc.items() if k in sk}
     plan = {k: v for k, v in doc.items() if k not in sk}
-    # THE PLAN FIRST, then the state beside it, then the trail: the log door resolves the
-    # ticket by its plan, and a reader that finds a plan without its state reads no cursor
-    # (loud) rather than a cursor without its plan.
-    _carry_berths({**trail, **plan, **state}, why)   # before the plan: a ticket in the store has its berths beside it
-    door.write(target, json.dumps(plan, indent=2, ensure_ascii=False) + "\n", verb="cast", why=why)
+    # ONE ACT, ONE REQUEST (ticket 53bc5a4f001b, outline 9.4.15.1): every file the cast writes is
+    # computed here and lands in one write_all, so under the house commons it is one ask of
+    # codemother's commons machine and one commit on main, or none of it; under a scratch
+    # tickets_dir the client writes the same files locally through the artifact door. The order
+    # stands as it was: the berths (a ticket in the store has its berths beside it), the plan,
+    # the state beside it, then the trail.
+    writes = _berth_writes({**trail, **plan, **state})
+    writes.append((target, "cast", json.dumps(plan, indent=2, ensure_ascii=False) + "\n"))
     if state:
-        write_state(target, state, why=why, verb="cast")
+        sp = state_path(target)
+        merged = json.loads(sp.read_text(encoding="utf-8")) if sp.is_file() else {}
+        merged.update(state)   # write_state's shape: the standing state with the cast's laid over
+        writes.append((sp, "cast", json.dumps(merged, indent=2, ensure_ascii=False) + "\n"))
     if trail:
-        from cairn.tools.base.ticket_log import append_log
-        for k, v in trail.items():
-            append_log(target, "field", {"field": k, "value": v}, actor=actor, why=why)
+        from cairn.tools.base.ticket_log import _line, _now, log_path
+        at = _now()
+        lines = [_line(target, "field", {"field": k, "value": v}, actor, at) for k, v in trail.items()]
+        log = log_path(target)
+        old = log.read_text(encoding="utf-8") if log.exists() else ""
+        writes.append((log, "append", old + "".join(
+            json.dumps(x, ensure_ascii=False, sort_keys=True) + "\n" for x in lines)))
+    from cairn.devices.codemother.tools.commons_client import client as commons_client
+    commons_client.write_all(writes, why)
     assert state_path(target).is_file() or not state
     return target

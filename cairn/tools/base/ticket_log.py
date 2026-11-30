@@ -89,12 +89,19 @@ def _line(plan: Path, kind: str, body: dict, actor: str, at: str) -> dict:
     return {"kind": kind, "at": at, "actor": actor, **body}
 
 
+def _log_text(plan: Path, lines: list[dict]) -> tuple[Path, str]:
+    """The log path beside ``plan`` and its standing text with ``lines`` after it: the one
+    spelling of an appended log, so every writer lands the same bytes for the same lines."""
+    log = log_path(plan)
+    old = log.read_bytes().decode("utf-8") if log.exists() else ""
+    return log, old + "".join(json.dumps(x, ensure_ascii=False, sort_keys=True) + "\n"
+                              for x in lines)
+
+
 def _append_lines(plan: Path, lines: list[dict], why: str) -> dict:
     from cairn.tools.artifact import artifact as door
-    log = log_path(plan)
-    old = log.read_bytes() if log.exists() else b""
-    tail = "".join(json.dumps(x, ensure_ascii=False, sort_keys=True) + "\n" for x in lines)
-    return door.write(log, old + tail.encode("utf-8"), verb="append", why=why, count=len(lines))
+    log, text = _log_text(plan, lines)
+    return door.write(log, text.encode("utf-8"), verb="append", why=why, count=len(lines))
 
 
 def _now() -> str:
@@ -102,13 +109,20 @@ def _now() -> str:
 
 
 def append_log(ticket: str | Path, kind: str, body: dict, *, actor: str, why: str) -> dict:
-    """Append one ``{kind, at, actor, **body}`` line to the ticket's log, through the door.
+    """Append one ``{kind, at, actor, **body}`` line to the ticket's log, as one write of
+    codemother's commons client (ticket f023e1cfead6, outline 9.4.15).
 
-    Refuses (ValueError, nothing written) a kind the charter does not declare and a body key
-    that would overwrite the envelope. Returns the line written."""
+    Under the house commons the line is one ask of her commons machine, which lands the old log
+    plus that line as its own commit on main; the house tree is never left dirty. Under a scratch
+    tickets dir the client writes locally through the artifact door and asks nothing. The text is
+    ``log_write``'s for the same line. Refuses (ValueError, nothing written) a kind the charter
+    does not declare and a body key that would overwrite the envelope; a refused ask raises the
+    client's ``CommonsAskRefused`` (Law 7). Returns the line written."""
+    from cairn.devices.codemother.tools.commons_client import client as commons_client
     plan = _plan(ticket)
     line = _line(plan, kind, dict(body), actor, _now())
-    _append_lines(plan, [line], why)
+    log, text = _log_text(plan, [line])
+    commons_client.write(log, "append", text, why)
     return line
 
 
@@ -122,10 +136,8 @@ def log_write(ticket: str | Path, entries: list[tuple[str, dict]], *,
     plan = _plan(ticket)
     at = _now()
     lines = [_line(plan, kind, dict(body), actor, at) for kind, body in entries]
-    log = log_path(plan)
-    old = log.read_bytes().decode("utf-8") if log.exists() else ""
-    return log, "append", old + "".join(json.dumps(x, ensure_ascii=False, sort_keys=True) + "\n"
-                                        for x in lines)
+    log, text = _log_text(plan, lines)
+    return log, "append", text
 
 
 def read_log(ticket: str | Path, kind: str | None = None) -> list[dict]:

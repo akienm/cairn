@@ -1,8 +1,8 @@
 [
   {
     "claim": "proof test_the_cycle_verbs_refuse_what_they_do_not_know.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-11-11T19:33:27",
+    "caller": "cairn test --reseal",
+    "date": "2026-11-30T12:40:09",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
@@ -17,7 +17,7 @@
         "every tooth passed"
       ],
       "teeth_red": [],
-      "test": "test-a4d2fecc6037",
+      "test": "test-dac1cce7b1a3",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -34,42 +34,45 @@
         "timeout": 120,
         "env": {
           "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
           "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_LOGTARGET": "ecd2f9d0ee6b",
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a4d2fecc6037",
-      "source_fingerprint": "da3282d9361e1348f8911b314f6637ad4141fa9affe25bd6398282bf4dd1f606",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-dac1cce7b1a3",
+      "source_fingerprint": "93cfa9a9942cf947617ddec1e31681de072bdea5eaa781cfeb7b378e4834696c",
       "fingerprint_closure": [
         "cairn/devices/cairn/__init__.py",
+        "cairn/devices/cairn/bin/restart",
+        "cairn/devices/cairn/bin/start",
+        "cairn/devices/cairn/bin/stop",
         "cairn/devices/cairn/cycle.py",
         "cairn/devices/cairn/machines/__init__.py",
         "cairn/devices/cairn/proofs/test_the_cycle_verbs_refuse_what_they_do_not_know.py"
       ],
       "reached": {
-        "cairn/devices/cairn/machines/bus": "21fdab0a4775ca44ffef9903d6249dd54dd5e3f90e19cd18abbf9d7df914a961",
-        "cairn/devices/cairn/machines/ground_loop": "b81ec2d893a4dda25b94a53830b7b23badf7b77c526508b7afaea8d1f1f40b4d",
-        "cairn/devices/db_domain": "52998e37b8de4105ff936faef8d8d6805951c04151767cf053ab3a57bfcb8332",
-        "cairn/devices/db_domain/tools/client": "c4a64d363649a464999178482523dfad5d7d4f609e624d14519c4a96f15a1c90",
-        "cairn/devices/tester": "896584e546b063438bc0852af58a4e8b7a26dd895a3b9040f8712222adb272d0",
-        "cairn/machines/learning_block": "d2483c01e89e884a252e79564bfd5e2186c1f08579437d1187f1979d10d11183",
-        "cairn/tools/base": "a866261c61d84fe92aa589c0637c51a7ba9063e3b53bcebeadd83c259a7bec3f",
-        "cairn/tools/bus_client": "2acfb27cf5dcfdcd95c7df3978bf13eb5f7c228cd10f7bc5dfbf69ae6ceb205f",
-        "cairn/tools/gate": "55f449d7e7a1a5e4b3508b8d232405aafc4a41540754b58984e02b7f4b18a129",
-        "cairn/tools/rack": "c66271a7e64fa378761f4e61d4e118ac764ac75be90a4fbb5623d8dceed93ac9",
-        "cairn/tools/scratch": "aa17a6214f983baf07fef6c14e8f7bf408c48dc68ac5ca18aa0f641699def9d5",
-        "cairn/tools/system_word": "4b17e1dca968731b5db13abddbd411e856a5fad29f2a360e0a7485223ce841b6"
+        "cairn/devices/cairn/machines/bus": "0728f700c4cdb6f32d66bdf2fb11a6293d3f2c90cf4c1d9c21d3647ac3eb066e",
+        "cairn/devices/cairn/machines/ground_loop": "2becb19960b885024fb20b59c3389f4f14603b860fb76f3e68fcb4d7fc25fb29",
+        "cairn/devices/db_domain": "f518754419f66dca684b26b3e10a0b52e3cb1df74844ab157b63a618231781b1",
+        "cairn/devices/db_domain/tools/client": "7c52757e49c47a8a7c26b6fbdeb8074ef5f2545500d9e234e74dc4d0a748dc3a",
+        "cairn/devices/tester": "9903c8c8deb33fa19c8c39b6b5fa4a455097187062353943022f6578bac2b1a7",
+        "cairn/machines/learning_block": "e15724f626a14c3e15d5df3fc8aaae785f85216dfb9cb799c64972a8f2482133",
+        "cairn/tools/base": "2005f07b41029e1abd061ef974c901f9db62220ce3d13818a21b92036ca7708f",
+        "cairn/tools/bus_client": "eebf86f67dec05e137615ddca663b21835eb8b96024d18d7f80d677afee751e4",
+        "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
+        "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
+        "cairn/tools/scratch": "2ada9608199a96e4c8ce9de2da5b1d348db429a2311e4cbfa8697696fd37096c",
+        "cairn/tools/system_word": "2f7b98d7dac6870a75ec1269e7b4235cfde8be35e21759f24443c25b884ed0be",
+        "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
       },
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /tmp/cairn-instance-seal-732648-0ueviy97/cairn and not in /home/akien/.cairn; all 9 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2297948-2zshsaxu/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -78,42 +81,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 527706688,
-          "disk_bytes": 567877632,
-          "entries": 15477,
+          "bytes": 2936679285,
+          "disk_bytes": 3100983296,
+          "entries": 63787,
           "builds": 1,
-          "reuses": 0
+          "reuses": 1
         }
       },
-      "hollow": {
-        "a817fce02520": {
-          "cairn/devices/cairn/cycle.py": [
-            "an_unknown_argument_exits_2_naming_it_and_changes_nothing",
-            "help_on_an_up_system_prints_usage_and_changes_nothing",
-            "restart_brings_both_back_with_new_pids",
-            "start_help_on_a_down_system_brings_nothing_up"
-          ],
-          "cairn/devices/cairn/bin/start": [
-            "an_unknown_argument_exits_2_naming_it_and_changes_nothing",
-            "start_help_on_a_down_system_brings_nothing_up"
-          ],
-          "cairn/devices/cairn/bin/stop": [
-            "an_unknown_argument_exits_2_naming_it_and_changes_nothing",
-            "help_on_an_up_system_prints_usage_and_changes_nothing"
-          ],
-          "cairn/devices/cairn/bin/restart": [
-            "an_unknown_argument_exits_2_naming_it_and_changes_nothing",
-            "help_on_an_up_system_prints_usage_and_changes_nothing"
-          ]
-        }
-      },
-      "hollow_anchor": {
-        "a817fce02520": {
-          "anchor_rule": "journal",
-          "anchor_journal": "896fdaa3d402bc13bbfeb5575798a3131afcb6cc",
-          "anchor_first_build": "4ec10356f7241c63b820b41c14a3ca37b496806b",
-          "commit": "896fdaa3d402bc13bbfeb5575798a3131afcb6cc"
-        }
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-dac1cce7b1a3/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

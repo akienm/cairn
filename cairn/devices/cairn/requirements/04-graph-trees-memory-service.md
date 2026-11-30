@@ -110,7 +110,9 @@
             first, live underneath, live pinned at the seq the run started
             at. A proof reads live with no fixtures, what it wrote
             shadows live for that run only, and the run repeats within
-            itself. (5) In live context the proxy never consults the
+            itself. [Q#176: does seq mean a snapshot of live as it stood
+            at the run's start, or a sequence number live rows carry?
+            (a857e2262839)] (5) In live context the proxy never consults the
             TESTING database, so testing artifacts are invisible to all
             but the run that made them, by construction rather than by
             filtering. (6) Each run's testing rows carry its run id and

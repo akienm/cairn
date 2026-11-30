@@ -1,0 +1,28 @@
+{
+  "schema_version": "v0 \u2014 component-charter shape; migrates into the intention envelope when MAP.md Q6 lands",
+  "component": "cairn/devices/codemother/tools/commons_client",
+  "what": "CodeMother's commons client, published as a tool nested in her device: write(path, verb, content, why, *, bus=None, house=None, sender, timeout) -> sha. When path resolves under the house commons (the repo's sibling CairnCommons, or the house= a proof names), it asks devices/codemother/0/machines/commons/queueme over bus_client.reach('codemother') with {writes: [{path relative to the commons root, verb, content}], why} and returns the sha the machine's reply carries; the caller writes nothing to the tree. Any other root, a scratch commons a proof set with the artifact door's set_diagnostic_roots included, is written through artifact.write as before, asks nothing and returns None. A refusal, a bounce or a timeout raises CommonsAskRefused naming the machine's reason; it never falls back to a hand write.",
+  "why": "Outline 9.4.15 (Akien 2026-11-28): 'we just give codemother a handler path to a machine that takes care of cairn commons. all this who's got the card goes away'. Law 6: one owner gates writes to the house commons, and that owner is codemother's commons machine (ticket 1637f5de4e87). Measured 2026-11-28: akienasus_cc_0 and akiendelllinux_cc_0 idled on each other's dirt in the one shared house commons. This tool is the one call a builder's code makes instead of writing and committing that tree itself (ticket 70676c742da0, first child of 696eac5779a5).",
+  "role": "the one call a builder's code makes to write a house-commons record: an ask of codemother's commons machine",
+  "runtime_role": "tool",
+  "node_class": "tool",
+  "node_class_role": "device client",
+  "published_by_device": true,
+  "public_interface": [
+    "cairn.devices.codemother.tools.commons_client.client"
+  ],
+  "falsifier": "Red if a write under the house commons reaches the tree by any hand but the machine's, or is sent as anything but one queueme ask carrying the commons-relative path, the verb and the whole content; if the sha returned is not the machine's; if a write under any other root asks the machine or skips the artifact door; or if a refusal, a bounce or a timeout returns, falls back to a hand write, or changes the caller's tree. Wrong intent if builders still commit the house commons by hand once their doors call this.",
+  "gated_by": [
+    "codemother",
+    "CC"
+  ],
+  "owner": "None of its own: a tool has users (Law 6), every builder's door that writes the house commons. Its code is held by codemother, which publishes it; CC gates writes to that code and its proofs while CC builds it.",
+  "how_it_learns": "It does not; it is a client, deliberately dumb. What it sends lands as a commit carrying Asked-by and Commons-Writer trailers and a journal line in the commons, which is the record a learner reads.",
+  "state_and_history": "A TOOL HOLDS NO STATE OF ITS OWN (Law 6): the records it asks to land are the commons', and their history is the commons' commits.",
+  "feedback": {},
+  "claim_provenance": {
+    "role": "cc-read",
+    "what": "cc-read",
+    "why": "akien"
+  }
+}

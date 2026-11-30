@@ -40,6 +40,12 @@ from cairn.machines.learning_block import learning_block as lb  # noqa: E402
 
 PASS, FAIL = 0, 0
 
+PROVES = {"8ee26926f811": {
+    "1": "clause_1_a_finding_resolves_as_found",
+    "2": "clause_2_an_absent_finding_does_not_resolve",
+    "3": "clause_3_no_store_file_changed_under_the_battery",
+}}
+
 
 def tooth(name: str, ok: bool, detail: str = "") -> None:
     global PASS, FAIL

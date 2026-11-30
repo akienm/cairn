@@ -434,12 +434,12 @@ def rebind(ticket: str, root: Path | str | None = None) -> list[dict]:
     if tk is None:
         raise Refused(f"rebind refused — no ticket file for {ticket!r} under {door.roots().get('CairnCommons')}/tickets")
     doc = read_ticket(tk)
-    berth = doc.get("intent_berth")
+    berth = _fold(doc.get("intent_berth"))
     if not isinstance(berth, str) or "/" not in berth:
         return []
     out = []
     for q in _all(root):
-        if q.get("ticket") != berth or q.get("unreadable"):
+        if _fold(q.get("ticket")) != berth or q.get("unreadable"):
             continue
         q["ticket"] = ticket
         _write(_path(q["id"], root), q, verb="question",
@@ -457,7 +457,19 @@ def _berth_of(ticket: str) -> str | None:
         berth = read_ticket(tk).get("intent_berth")
     except (OSError, ValueError):
         return None
+    berth = _fold(berth)
     return berth if isinstance(berth, str) and "/" in berth else None
+
+
+def _fold(p):
+    """A berth path with its separators folded to forward slashes, the fold a crossing's proof
+    paths already take (cross.posix_proofs, ticket 703d3ec3619c): a ticket cast on Windows
+    stores ``C:\\Users\\...`` while its question may name ``C:/Users/...``, the same file
+    (ticket 32a38d536b1a). Anything but a string comes back unchanged."""
+    if not isinstance(p, str):
+        return p
+    from cairn.tools.base.cross import posix_proofs
+    return posix_proofs([p])[0]
 
 
 def _all(root: Path | str | None = None) -> list[dict]:
@@ -481,7 +493,7 @@ def open_for(ticket: str, root: Path | str | None = None) -> list[dict]:
     berth = _berth_of(ticket)
     if berth:
         names.add(berth)
-    return [q for q in _all(root) if not q.get("resolved") and q.get("ticket") in names]
+    return [q for q in _all(root) if not q.get("resolved") and _fold(q.get("ticket")) in names]
 
 
 def for_ticket(ticket: str, root: Path | str | None = None) -> list[dict]:
@@ -490,7 +502,7 @@ def for_ticket(ticket: str, root: Path | str | None = None) -> list[dict]:
     berth = _berth_of(ticket)
     if berth:
         names.add(berth)
-    return [q for q in _all(root) if q.get("ticket") in names]
+    return [q for q in _all(root) if _fold(q.get("ticket")) in names]
 
 
 def list_open(root: Path | str | None = None) -> list[dict]:

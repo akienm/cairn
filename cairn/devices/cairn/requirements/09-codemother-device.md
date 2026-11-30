@@ -67,6 +67,13 @@
           outcome n; outcomes made from decisions number after them.
           via (optional) names the tool or pattern to use, drawn from
           resources.
+          - A plan's top-level writes_to is not a fourth part: it is the
+          one list of every file the build may write. Each outcome's
+          writes_to falls inside it, and it may name more: a red the
+          tester casts names its proof and that proof's validation before
+          any outcome knows the fix's writes. The ticket store's
+          plan_fields declares it, and clearance reads it to admit a
+          proofs-only seal (bf1cd5d79805). - akiendelllinux_cc_0
           - Order comes from after: only real dependencies, which also
           shape ticket order. Nothing invents them; list order is reading
           order only.

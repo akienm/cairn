@@ -246,7 +246,9 @@ def answer(qid: str, words: str, *, spawned: list[str] | tuple[str, ...] | None 
     written — a citation of nothing is a claim, not a measurement (Law 3) — and inside a durable
     root (``durable_roots``), recorded as its dataref address (outline 17.28.1.1), so the citation
     resolves on every box after the worktree or scratch dir that held it is gone (ticket
-    bec37ac3ae5d).
+    bec37ac3ae5d). A record in the instance root is refused: instance space is one box's, and
+    the answer is shared, so the record berths in ``CairnCommons/measurements/questions/``
+    (ticket f99a691109d3).
 
     ``spawned`` is REQUIRED: ``[]`` records that the answer bore nothing; a list of questions
     opens each and records their ids. None is refused — an answer that does not say what it
@@ -274,6 +276,12 @@ def answer(qid: str, words: str, *, spawned: list[str] | tuple[str, ...] | None 
                          f"({', '.join(f'{k}:/// = {v}' for k, v in durable_roots().items())}) — "
                          "a worktree or scratch record is gone once its work lands, and the "
                          "answer would cite nothing (Law 3)")
+        elif address.startswith("instance:///"):
+            lacks.append(f"measured: {measured!r} is in one box's instance space ({address}) — "
+                         "the answer lives in the shared commons, so its record must too: copy it "
+                         "into CairnCommons/measurements/questions/ through the artifact door and "
+                         "cite it there (ticket f99a691109d3; measured 2026-11-30, 5 of 420 answers "
+                         "cited files only akiendell held)")
     if lacks:
         raise Refused("answer refused — " + "; ".join(lacks))
     record = read(qid, root)

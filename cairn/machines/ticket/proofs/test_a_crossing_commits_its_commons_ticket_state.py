@@ -6,7 +6,11 @@ component's history.json and state.json. The commons state file was left as dirt
 until someone committed it by hand.
 
 The world is two scratch git repos: ``repo`` (the component, as in 79875's proof) and
-``commons`` (holding ``tickets/`` and another ticket's dirty file). Nothing touches the house.
+``commons`` (holding ``tickets/`` and another ticket's dirty file). Since ticket 73b68bf50b28 the
+crossing's state lands through codemother's commons machine, so a git commons is made the house
+for the run: the client's ``HOUSE`` and ``bus_client.reach`` point at it, and the stub bus answers
+by running the real ``CommonsGate.queueme`` on a joined thread, all restored in ``finally``. The
+bare-directory commons of clause 3 is outside the house and is written locally, asking nothing.
 
     python3 cairn/machines/ticket/proofs/test_a_crossing_commits_its_commons_ticket_state.py
 """
@@ -18,6 +22,7 @@ import os
 import shutil
 import subprocess
 import sys
+import threading
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -60,6 +65,38 @@ class _Spy:
         return {"id": "post"}
 
 
+class _House:
+    """The stub bus a house commons answers on: every ask runs the real commons machine."""
+
+    def __init__(self, commons: Path) -> None:
+        from cairn.devices.codemother.machines.commons.gate import CommonsGate
+        self.gate = CommonsGate(participant=_Spy(), roots={"commons": str(commons)})
+        self.requests: list[dict] = []
+
+    def request(self, **kw):
+        self.requests.append(kw)
+        envelope = {"id": f"ask-{len(self.requests)}", "sender": kw.get("sender"),
+                    "verb": kw["verb"], "body": kw.get("body")}
+        box: dict = {}
+
+        def run():
+            try:
+                box["body"] = self.gate.queueme(envelope)
+            except BaseException as exc:  # noqa: BLE001 — carried back to the asker
+                box["error"] = exc
+
+        t = threading.Thread(target=run, name="commons-machine")
+        t.start()
+        t.join()
+        if "error" in box:
+            raise box["error"]
+        return {"body": box["body"]}
+
+
+def _never(holder):
+    raise AssertionError(f"a crossing outside the house reached {holder}")
+
+
 def _git(cwd, *args) -> str:
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     out = subprocess.run(["git", "-C", str(cwd), *args], capture_output=True, text=True,
@@ -69,7 +106,7 @@ def _git(cwd, *args) -> str:
 
 
 def _init(repo: Path) -> None:
-    _git(repo, "init", "-q")
+    _git(repo, "init", "-q", "-b", "main")  # the commons machine commits only onto main
     _git(repo, "config", "user.email", "proof@example.invalid")
     _git(repo, "config", "user.name", "proof")
 
@@ -108,8 +145,19 @@ def _world(cursor: str, commons_in_git: bool = True):
     roots = {k: tmp / k for k in ("repo_root", "commons", "instance")}
     for p in roots.values():
         p.mkdir()
-    was = tf._TICKETS
+    from cairn.tools.artifact import artifact
+    from cairn.tools import bus_client
+    from cairn.devices.codemother.tools.commons_client import client
+    was, house, reach = tf._TICKETS, client.HOUSE, bus_client.reach
     tf._TICKETS = store
+    if commons_in_git:
+        artifact.set_diagnostic_roots({"CairnCommons": commons, "cairn": _REPO_ROOT,
+                                       "trail": tmp / "trail"})
+        client.HOUSE = commons
+        bus = _House(commons)
+        bus_client.reach = lambda holder: bus
+    else:
+        bus_client.reach = _never
     try:
         yield {"tmp": tmp, "repo": repo, "commons": commons, "store": store, "plan": plan,
                "roots": roots, "other": other,
@@ -117,6 +165,9 @@ def _world(cursor: str, commons_in_git: bool = True):
                "state": str(repo / "comp" / "state.json")}
     finally:
         tf._TICKETS = was
+        client.HOUSE, bus_client.reach = house, reach
+        if commons_in_git:
+            artifact.set_diagnostic_roots(None)
         shutil.rmtree(tmp, ignore_errors=True)
 
 

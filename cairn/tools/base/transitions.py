@@ -2272,9 +2272,11 @@ def set_phase(
         # plan never grows a ``phase_writes`` list again. Log before plan: a crash between the
         # two leaves a record ahead of the cursor, which the probe reads as a disagreement
         # (loud) — never a cursor with no record behind it.
-        from cairn.tools.base.ticket_log import append_log  # at call time: ticket_log imports us
-        append_log(ticket_file, "phase_write", {"record": dict(record)}, actor=actor,
-                   why=f"phase {wf.here} -> {phase}" + (f" ({release})" if release else ""))
+        # ONE ASK, NOT TWO WRITES (ticket 73b68bf50b28): the log line and the cursor go to
+        # codemother's commons machine together, which lands them in that order and commits
+        # them on main; a scratch ticket outside the house is written locally, asking nothing.
+        from cairn.tools.base.ticket_log import log_write  # at call time: ticket_log imports us
+        writes = [log_write(ticket_file, [("phase_write", {"record": dict(record)})], actor=actor)]
         # THE SAME ACT, not a second one: the cursor the record describes and the cursor the
         # ticket carries are written together, so a reader can never find a phase_write line
         # whose ``workflow`` disagrees with the ``workflow_and_state`` beside it.
@@ -2296,9 +2298,11 @@ def set_phase(
             ticket_doc.pop("release", None)
         else:
             ticket_doc["release"] = release
-        _write_ticket(ticket_file, ticket_doc, *ticket_shape,
-                      why=f"phase {wf.here} -> {phase}" + (f" ({release})" if release else ""),
-                      drop=() if release is not None else ("release",))
+        writes += _tf._ticket_writes(Path(ticket_file), ticket_doc, *ticket_shape,
+                                     drop=() if release is not None else ("release",))
+        from cairn.devices.codemother.tools.commons_client import client as commons_client
+        commons_client.write_all(
+            writes, f"phase {wf.here} -> {phase}" + (f" ({release})" if release else ""))
 
     if history_path and state_path:
         projector.append_entry(history_path, state_path, dict(record))

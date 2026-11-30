@@ -137,17 +137,27 @@ def write_ticket(path: Path, doc: object, ensure_ascii: bool, newline: bool, *,
     writer means to REMOVE is named in ``drop`` and passed to ``write_state``: the state is laid
     over the standing file (ticket 049249b867ec), so a key merely absent from ``doc`` stands."""
     from cairn.tools.artifact import artifact as door
-    from cairn.tools.base.ticket_log import state_fields  # at call time: ticket_log imports us
     if path.is_file() and b"\r\n" in path.read_bytes():
         why += " [normalised CRLF -> LF: the file stood CRLF; the door writes the one canonical form]"
+    for p, v, text in _ticket_writes(path, doc, ensure_ascii, newline, verb=verb, drop=drop):
+        door.write(p, text, verb=v, why=why)
+
+
+def _ticket_writes(path: Path, doc: object, ensure_ascii: bool, newline: bool, *,
+                   verb: str = "phase", drop: tuple[str, ...] = ()) -> list[tuple[Path, str, str]]:
+    """The ``(path, verb, text)`` writes ``write_ticket`` lands, in its order: the state tuple
+    when ``doc`` carries a state key or ``drop`` is set, then the plan. Writes nothing."""
+    from cairn.tools.base.ticket_log import state_fields  # at call time: ticket_log imports us
+    out: list[tuple[Path, str, str]] = []
     if isinstance(doc, dict):
         sk = set(state_fields(path))
         state = {k: v for k, v in doc.items() if k in sk}
         doc = {k: v for k, v in doc.items() if k not in sk}
         if state or drop:
-            write_state(path, state, why=why, verb=verb, drop=drop)
+            out.append(state_write(path, state, verb=verb, drop=drop))
     body = json.dumps(doc, indent=2, ensure_ascii=ensure_ascii)
-    door.write(path, body + "\n" if newline else body, verb=verb, why=why)
+    out.append((Path(path), verb, body + "\n" if newline else body))
+    return out
 
 
 def rewrite_ticket(plan: str | Path, doc: dict, *, why: str, verb: str = "phase") -> None:
@@ -156,6 +166,18 @@ def rewrite_ticket(plan: str | Path, doc: dict, *, why: str, verb: str = "phase"
     p = Path(plan)
     raw = p.read_bytes()
     write_ticket(p, doc, *ticket_shape(raw, json.loads(raw.decode("utf-8"))), why=why, verb=verb)
+
+
+def rewrite_writes(plan: str | Path, doc: dict, *, verb: str = "phase",
+                   drop: tuple[str, ...] = ()) -> list[tuple[Path, str, str]]:
+    """The writes ``rewrite_ticket`` lands, as ``(path, verb, text)`` tuples for one
+    ``commons_client.write_all`` (ticket 73b68bf50b28, D3): the state tuple when ``doc`` carries
+    a state key or ``drop`` is set, then the plan in its measured ``ticket_shape`` (CRLF read as
+    LF). Writes nothing; the bytes are the ones ``rewrite_ticket`` writes for the same input."""
+    p = Path(plan)
+    raw = p.read_bytes()
+    return _ticket_writes(p, doc, *ticket_shape(raw, json.loads(raw.decode("utf-8"))),
+                          verb=verb, drop=drop)
 
 
 def write_state(plan: str | Path, state: dict, *, why: str, verb: str = "phase",
@@ -170,9 +192,18 @@ def write_state(plan: str | Path, state: dict, *, why: str, verb: str = "phase",
     without its state plus two berths; write_ticket split the berths off, and this door, which
     then wrote what it was handed as the whole file, wiped four tickets' cursors."""
     from cairn.tools.artifact import artifact as door
+    sp, v, text = state_write(plan, state, verb=verb, drop=drop)
+    door.write(sp, text, verb=v, why=why)
+
+
+def state_write(plan: str | Path, state: dict, *, verb: str = "phase",
+                drop: tuple[str, ...] = ()) -> tuple[Path, str, str]:
+    """The ``(path, verb, text)`` ``write_state`` lands, for one ``commons_client.write_all``
+    (ticket 73b68bf50b28, D3): the standing state with ``state`` laid over it and ``drop``
+    removed, indent=2, not ASCII-escaped, trailing newline. Writes nothing."""
     sp = state_path(plan)
     merged = json.loads(sp.read_text(encoding="utf-8")) if sp.is_file() else {}
     merged.update(state)
     for k in drop:
         merged.pop(k, None)
-    door.write(sp, json.dumps(merged, indent=2, ensure_ascii=False) + "\n", verb=verb, why=why)
+    return sp, verb, json.dumps(merged, indent=2, ensure_ascii=False) + "\n"

@@ -112,6 +112,22 @@ def append_log(ticket: str | Path, kind: str, body: dict, *, actor: str, why: st
     return line
 
 
+def log_write(ticket: str | Path, entries: list[tuple[str, dict]], *,
+              actor: str) -> tuple[Path, str, str]:
+    """The ``(path, "append", text)`` write that appending ``entries`` (``(kind, body)`` pairs,
+    one ``_now()`` for all) lands: the standing log's text with the new lines after it, the
+    bytes ``append_log`` writes for the same lines. Writes nothing; for one
+    ``commons_client.write_all`` beside the state it travels with (ticket 73b68bf50b28, D3).
+    Refuses as ``append_log`` does (ValueError) an undeclared kind or a reserved body key."""
+    plan = _plan(ticket)
+    at = _now()
+    lines = [_line(plan, kind, dict(body), actor, at) for kind, body in entries]
+    log = log_path(plan)
+    old = log.read_bytes().decode("utf-8") if log.exists() else ""
+    return log, "append", old + "".join(json.dumps(x, ensure_ascii=False, sort_keys=True) + "\n"
+                                        for x in lines)
+
+
 def read_log(ticket: str | Path, kind: str | None = None) -> list[dict]:
     """Every line of the ticket's log in order ([] when it has none), optionally one kind."""
     log = log_path(_plan(ticket))

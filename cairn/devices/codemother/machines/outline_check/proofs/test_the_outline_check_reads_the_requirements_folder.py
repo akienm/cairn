@@ -58,6 +58,11 @@ PROVES = {
         "1": "test_the_live_pieces_are_one_outline_numbered_by_their_filenames",
         "2": "test_the_txt_is_gone_and_nothing_outside_proofs_names_it",
     },
+    # Ticket b0969b2315bb: the pieces are read as LF text, so a CRLF folder (write_text on
+    # Windows) hashes as Linux does. Its seal is taken on Windows, the only box it can red on.
+    "b0969b2315bb": {
+        "1": "test_parse_reads_markdown_and_check_renders_every_piece_and_records_the_folder",
+    },
 }
 
 PIECE_A = """\

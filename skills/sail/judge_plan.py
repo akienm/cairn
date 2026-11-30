@@ -165,10 +165,11 @@ def judge(doc: dict, packet: dict, charter: Path) -> dict:
 
 def apply(plan_path: str | Path, packet: dict, *, actor: str = "cc") -> dict:
     """Judge the plan at ``plan_path`` by ``packet`` and, only when nothing lacks, write it:
-    each logged line and the dropped falsifier to the log, then the plan through
-    ``rewrite_ticket``. Returns {written, lacks, named, logged, constraints_added}."""
-    from cairn.tools.base.ticket_file import read_ticket, rewrite_ticket
-    from cairn.tools.base.ticket_log import append_log
+    each logged line and the dropped falsifier to the log, and the plan, in one
+    ``commons_client.write_all``. Returns {written, lacks, named, logged, constraints_added}."""
+    from cairn.devices.codemother.tools.commons_client.client import write_all
+    from cairn.tools.base.ticket_file import read_ticket, rewrite_writes
+    from cairn.tools.base.ticket_log import log_write
     p = Path(plan_path)
     doc = read_ticket(p)
     if not needs_judging(doc):
@@ -180,18 +181,21 @@ def apply(plan_path: str | Path, packet: dict, *, actor: str = "cc") -> dict:
         return {"written": False, **out}
     why = "the plan is judged into outcomes at build-open (ticket 4d8a2c6e91f7)"
     today = date.today().isoformat()
+    entries = []
     for line in r["logged"]:
         c = r["_logged_by"][line.get("n")]
-        append_log(p, "decision_retired",
-                   {"decision": {**line, "retired": {"by": actor, "at": today,
-                                                     "because": c["why"], "into": "log"}}},
-                   actor=actor, why=why)
+        entries.append(("decision_retired",
+                        {"decision": {**line, "retired": {"by": actor, "at": today,
+                                                          "because": c["why"], "into": "log"}}}))
     if doc.get("falsifier") is not None:
-        append_log(p, "field", {"field": "falsifier", "value": doc["falsifier"]},
-                   actor=actor, why=why)
+        entries.append(("field", {"field": "falsifier", "value": doc["falsifier"]}))
     for cp in r["constraint_paths"]:
-        append_log(p, "field", {"field": "constraint_paths", "value": cp}, actor=actor, why=why)
-    rewrite_ticket(p, r["doc"], why=why, verb="cast")
+        entries.append(("field", {"field": "constraint_paths", "value": cp}))
+    # One act, one commons write (ticket 60b464d02423, outline 9.4.15.1): under the house commons
+    # the log lines and the plan ride one ask of codemother's commons machine, one commit on main.
+    writes = ([log_write(p, entries, actor=actor)] if entries else []) + \
+        rewrite_writes(p, r["doc"], verb="cast")
+    write_all([(str(w), verb, text) for w, verb, text in writes], why)
     return {"written": True, **out}
 
 

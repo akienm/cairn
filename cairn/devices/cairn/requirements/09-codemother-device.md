@@ -317,6 +317,12 @@
     goes away". Measured the same day: akienasus and cc_0 idled, waiting on
     each other's dirt in the one shared tree, and the shared-index guard
     refused a third session's commit. One owner gates writes (Law 6). -amm
+    - 9.4.15.1 One act is one request: the files one write is made of (a
+      cast's plan, state, log and the berths it carries) ride one ask in
+      order and land as one commit, or none of them does. WHY: as separate
+      requests, a later refusal leaves a plan on main with no state, which
+      is a half-written record (Law 7). CC's decision, Q#177 (ticket
+      9e3cdcd69897). - akiendelllinux_cc_0
 - 9.5 TOOLS: base, chain, tree, gate, bus_client, system_word, proof_coverage,
   orient, operator_inbox, determinism, edges, import_sieve, ticket_inspector.
 - 9.6 VERBS: activate, charter, deposit, drain, feedback, question, sealed (plus get

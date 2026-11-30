@@ -201,7 +201,9 @@ def outline_bytes(folder: Path) -> bytes:
     pieces = sorted(folder.glob(PIECES))
     if not pieces:
         raise door.Refused(f"no outline pieces ({PIECES}) under {folder}")
-    return b"\n".join(p.read_bytes() for p in pieces)
+    # Each piece as LF text (ticket b0969b2315bb): a Windows checkout hands CRLF, and the record's
+    # outline_sha256 must read the same outline the same on every box.
+    return b"\n".join(p.read_bytes().replace(b"\r\n", b"\n") for p in pieces)
 
 
 def check(ticket: str, *, reader: Callable = claude_reader, root: Path | str | None = None) -> dict:

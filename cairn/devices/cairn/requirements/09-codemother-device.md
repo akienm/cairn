@@ -98,6 +98,14 @@
           a plan of more than about 7 outcomes, naming children; each
           refusal is recorded so the ceiling can be tuned (the 7 is CC's
           guess).
+          - The change ends at the cast door: it refuses a plan with no
+          outcomes, or one that carries decisions, so a ticket is born in
+          the new shape and no builder runs the mechanical step by hand.
+          The tester casts its reds as outcomes and the door seeds no
+          decisions. The mechanical step runs once more over every open
+          ticket. Measured 2026-11-30: 130 open tickets still carried
+          decisions, and the door itself had seeded 83 of them (tester
+          reds). - akiendelllinux_cc_orchestrator, 2026-11-30
           - The [?] markers go.
           - Tickets: aa3e9a70db47 is the migration (rehearsal);
           d421051bc1f7 is the hand-built worked example; each reader

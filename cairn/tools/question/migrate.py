@@ -49,8 +49,8 @@ from pathlib import Path
 
 from cairn.tools.artifact import artifact as door
 from cairn.tools.base import plan as _plan
-from cairn.tools.base.ticket_file import read_ticket, rewrite_ticket, state_path, write_state
-from cairn.tools.base.ticket_log import append_log
+from cairn.tools.base.ticket_file import read_ticket, rewrite_ticket, state_path, state_write
+from cairn.tools.base.ticket_log import log_write
 from cairn.tools.question import question as Q
 
 TICKET_ID = re.compile(r"\b[0-9a-f]{12}\b")
@@ -208,13 +208,15 @@ def inline_entries(commons: Path) -> list[tuple[Path, list]]:
 
 def _move_inline(plan: Path, qs: list) -> None:
     """The whole standing list goes to the ticket's append-only log (kind 'field', its value
-    whole), THEN the state keeps the open-* ids alone — log first, so no crash loses a byte."""
+    whole) and the state keeps the open-* ids alone, in one write of both — log first."""
     why = "questions[] holds open-* ids only; the inline entries ride the log (d23356c26e7d)"
-    append_log(plan, "field", {"field": "questions", "value": qs}, actor="CC", why=why)
-    sp = state_path(plan)
-    state = json.loads(sp.read_text(encoding="utf-8"))
-    state["questions"] = [e for e in qs if isinstance(e, str) and QUESTION_ID.fullmatch(e)]
-    write_state(plan, state, why=why, verb="cast")
+    # One act, one commons write (ticket 6fafdbe6045d, outline 9.4.15.1): under the house commons
+    # the log line and the state ride one ask of codemother's commons machine, one commit on main.
+    from cairn.devices.codemother.tools.commons_client.client import write_all
+    log = log_write(plan, [("field", {"field": "questions", "value": qs})], actor="CC")
+    state = state_write(plan, {"questions": [e for e in qs if isinstance(e, str)
+                                             and QUESTION_ID.fullmatch(e)]}, verb="cast")
+    write_all([(str(p), verb, text) for p, verb, text in (log, state)], why)
 
 
 # ── chat ──────────────────────────────────────────────────────────────────────────────────

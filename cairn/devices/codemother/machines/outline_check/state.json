@@ -80,97 +80,14 @@
       }
     ],
     "checks_proved": 4,
-    "ticket": "3e859b0f80ad",
+    "ticket": "db7ca3ed228a",
     "actor": "CC",
-    "why": "superseded by ff0959ce2955: test_the_outline_check_reuses_a_hand_opened_question is green on main with no write of its own, on Linux (sealed 2026-11-29 on akiendelllinux) and on Windows (akiendell_cc_0, origin/main, 2026-11-29)",
-    "fingerprint": "6a87760c9e76950e118123ed4fa7e432701e83cf42e0cafea9fc64354d6a4de6",
-    "at": "2026-11-29T21:10:30",
-    "seq": 44
+    "why": "superseded by ff0959ce2955: test_an_open_question_opens_only_on_a_line_the_ticket_touches is green on main with no write of its own, on Linux (sealed 2026-11-29 on akiendelllinux) and on Windows (akiendell_cc_0, origin/main, 2026-11-29)",
+    "fingerprint": "068eeaef658449da788e0439ef4fe641e5779530ac67e79cebcdcfeb3c4a9c40",
+    "at": "2026-11-29T21:10:32",
+    "seq": 45
   },
   "window": [
-    {
-      "from": "PROVEME",
-      "to": "FIXME",
-      "standing": "FIXME",
-      "workflow": "code-seam@v2: THINKME -> TICKETME -> [FIXME:waiting] -> BUILDME -> PROVEME -> PROVED",
-      "direction": "back",
-      "severity": 2,
-      "entry_gate": "not_applicable",
-      "proved": [
-        {
-          "identity": "the_target_is_in_the_vocabulary",
-          "location": "cairn/tools/base/transitions.py",
-          "code": "transitions.py::inspect_rules",
-          "expected": "'FIXME' in the code-seam@v2 vocabulary",
-          "actual": "'FIXME' in the code-seam@v2 vocabulary",
-          "fatality": "none",
-          "source": "build_inspector.inspector.crossing_rules",
-          "values": {
-            "target": "FIXME",
-            "vocabulary": [
-              "THINKME",
-              "TICKETME",
-              "FIXME",
-              "BUILDME",
-              "PROVEME",
-              "PROVED"
-            ],
-            "dispositions": [
-              "DROPPED",
-              "RETIRED",
-              "SUPERSEDED"
-            ]
-          }
-        },
-        {
-          "identity": "the_crossing_moves_the_cursor",
-          "location": "cairn/tools/base/transitions.py",
-          "code": "transitions.py::inspect_rules",
-          "expected": "PROVEME -> FIXME moves the cursor off position 4",
-          "actual": "PROVEME -> FIXME moves the cursor off position 4",
-          "fatality": "none",
-          "source": "build_inspector.inspector.crossing_rules",
-          "values": {
-            "target": "FIXME",
-            "cursor": 4,
-            "resolved": 2
-          }
-        },
-        {
-          "identity": "the_crossing_is_a_legal_edge",
-          "location": "cairn/tools/base/transitions.py",
-          "code": "transitions.py::inspect_rules",
-          "expected": "PROVEME -> FIXME",
-          "actual": "PROVEME -> FIXME",
-          "fatality": "none",
-          "source": "build_inspector.inspector.crossing_rules",
-          "values": {
-            "target": "FIXME",
-            "legal_from_here": [
-              "BUILDME",
-              "DROPPED",
-              "FIXME",
-              "PROVED",
-              "RETIRED",
-              "SUPERSEDED",
-              "THINKME",
-              "TICKETME"
-            ],
-            "direction": "back"
-          }
-        }
-      ],
-      "checks_proved": 3,
-      "ticket": "3f544e08a783",
-      "actor": "CC",
-      "missing": [
-        "[hollow_nothing_measured] the reading is empty — every writes_to file was skipped, so no file was reverted and no tooth was watched; the green on this proof is the green of a run that measured the empty set. FIX: make the decompose berth name repo files the build writes, then `cairn test --hollow 3f544e08a783 --seal`"
-      ],
-      "why": "clearance refused at PROVED: 1 lack(s)",
-      "fingerprint": "69a4c4af9443320f70d335e1f4f9ed6b75f2bd0ccaa640c56b7760739bed57f6",
-      "at": "2026-11-29T03:17:05",
-      "seq": 40
-    },
     {
       "from": "FIXME",
       "to": "BUILDME",
@@ -1504,7 +1421,95 @@
       "fingerprint": "6a87760c9e76950e118123ed4fa7e432701e83cf42e0cafea9fc64354d6a4de6",
       "at": "2026-11-29T21:10:30",
       "seq": 44
+    },
+    {
+      "from": "TICKETME",
+      "to": "SUPERSEDED",
+      "standing": "SUPERSEDED",
+      "workflow": "code-seam@v2: THINKME -> TICKETME -> BUILDME -> PROVEME -> PROVED -> [SUPERSEDED]",
+      "direction": "disposition",
+      "entry_gate": "not_applicable",
+      "proved": [
+        {
+          "identity": "the_target_is_in_the_vocabulary",
+          "location": "cairn/tools/base/transitions.py",
+          "code": "transitions.py::inspect_rules",
+          "expected": "'SUPERSEDED' in the code-seam@v2 vocabulary",
+          "actual": "'SUPERSEDED' in the code-seam@v2 vocabulary",
+          "fatality": "none",
+          "source": "build_inspector.inspector.crossing_rules",
+          "values": {
+            "target": "SUPERSEDED",
+            "vocabulary": [
+              "THINKME",
+              "TICKETME",
+              "BUILDME",
+              "PROVEME",
+              "PROVED"
+            ],
+            "dispositions": [
+              "DROPPED",
+              "RETIRED",
+              "SUPERSEDED"
+            ]
+          }
+        },
+        {
+          "identity": "the_crossing_moves_the_cursor",
+          "location": "cairn/tools/base/transitions.py",
+          "code": "transitions.py::inspect_rules",
+          "expected": "TICKETME -> SUPERSEDED moves the cursor off position 1",
+          "actual": "TICKETME -> SUPERSEDED moves the cursor off position 1",
+          "fatality": "none",
+          "source": "build_inspector.inspector.crossing_rules",
+          "values": {
+            "target": "SUPERSEDED",
+            "cursor": 1,
+            "resolved": 5
+          }
+        },
+        {
+          "identity": "the_crossing_is_a_legal_edge",
+          "location": "cairn/tools/base/transitions.py",
+          "code": "transitions.py::inspect_rules",
+          "expected": "TICKETME -> SUPERSEDED",
+          "actual": "TICKETME -> SUPERSEDED",
+          "fatality": "none",
+          "source": "build_inspector.inspector.crossing_rules",
+          "values": {
+            "target": "SUPERSEDED",
+            "legal_from_here": [
+              "BUILDME",
+              "DROPPED",
+              "RETIRED",
+              "SUPERSEDED",
+              "THINKME"
+            ],
+            "direction": "forward"
+          }
+        },
+        {
+          "identity": "crossing_lands_on_main",
+          "location": "cairn/tools/base/transitions.py",
+          "code": "transitions.py::_on_main_gate",
+          "expected": "the repo holding 'outline_check' stands on main",
+          "actual": "the repo holding 'outline_check' stands on main",
+          "fatality": "none",
+          "source": "transitions._on_main_gate",
+          "values": {
+            "component": "outline_check",
+            "repo": "/home/akien/dev/src/cairn"
+          }
+        }
+      ],
+      "checks_proved": 4,
+      "ticket": "db7ca3ed228a",
+      "actor": "CC",
+      "why": "superseded by ff0959ce2955: test_an_open_question_opens_only_on_a_line_the_ticket_touches is green on main with no write of its own, on Linux (sealed 2026-11-29 on akiendelllinux) and on Windows (akiendell_cc_0, origin/main, 2026-11-29)",
+      "fingerprint": "068eeaef658449da788e0439ef4fe641e5779530ac67e79cebcdcfeb3c4a9c40",
+      "at": "2026-11-29T21:10:32",
+      "seq": 45
     }
   ],
-  "count": 45
+  "count": 46
 }

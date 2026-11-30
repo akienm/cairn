@@ -757,10 +757,25 @@ def passes_since_clean(ticket: str, root: Path | str | None = None) -> int:
     return n
 
 
+def _ticket_write(tk: Path, doc: dict) -> tuple[Path, str, str]:
+    """The ``(path, "cast", text)`` write of a plan: indent 2, not ASCII-escaped, a newline. Writes
+    nothing (ticket 90ee4aae8ec3 D1)."""
+    return tk, "cast", json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
+
+
 def _write_ticket(tk: Path, doc: dict, *, why: str) -> bytes:
-    text = json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
-    door.write(str(tk), text, verb="cast", why=why)
+    """One plan, alone, through the door: scope and plan_migration, whose act is one file."""
+    path, verb, text = _ticket_write(tk, doc)
+    door.write(str(path), text, verb=verb, why=why)
     return tk.read_bytes()
+
+
+def _land(writes: list[tuple[Path, str, str]], *, why: str) -> None:
+    """Every write of one act in one ``commons_client.write_all``: under the house commons that is
+    one ask of codemother's commons machine and one commit on main (outline 9.4.15.1); under any
+    other root, local door writes and no ask (ticket 90ee4aae8ec3)."""
+    from cairn.devices.codemother.tools.commons_client import client as commons_client
+    commons_client.write_all([(str(p), verb, text) for p, verb, text in writes], why)
 
 
 def rehearse(ticket: str, *, reader: Reader = claude_reader, root: Path | str | None = None,
@@ -803,11 +818,10 @@ def rehearse(ticket: str, *, reader: Reader = claude_reader, root: Path | str | 
     rec_path = _record_path(ticket, root, stamp)
     rec_rel = rec_path.relative_to(commons(root)).as_posix()
     if clean:
-        # D8 as amended: the pointer lands first, the record hashes what the lane will see.
-        # The pointer is trail, so it is a line on the ticket's log (fad76bb5d1f5); the plan's
-        # bytes are not touched.
-        ticket_log.append_log(tk, "rehearsal", {"record": rec_rel}, actor=by or "rehearsal",
-                              why=f"rehearsal clean on pass {passes + 1}: {rec_rel}")
+        # D8 as amended: the record hashes what the lane will see. The pointer is trail, so it is
+        # a line on the ticket's log (fad76bb5d1f5) and the plan's bytes are not touched; it lands
+        # with the record in one write_all below (90ee4aae8ec3), so neither stands without the other.
+        pointer = ticket_log.log_write(tk, [("rehearsal", {"record": rec_rel})], actor=by or "rehearsal")
         live = tk.read_bytes()
         sha_live = _sha(live)
         design = design_sha(live)
@@ -840,9 +854,13 @@ def rehearse(ticket: str, *, reader: Reader = claude_reader, root: Path | str | 
         },
         "divergence": None,
     }
-    door.write(str(rec_path), json.dumps(record, indent=2, ensure_ascii=False) + "\n",
-               verb="rehearse",
-               why=f"pass {passes + 1} over {ticket}: {'clean' if clean else str(len(found)) + ' gap(s)'}")
+    text_of_record = json.dumps(record, indent=2, ensure_ascii=False) + "\n"
+    why = f"pass {passes + 1} over {ticket}: {'clean' if clean else str(len(found)) + ' gap(s)'}"
+    if clean:
+        # one act, one write_all (90ee4aae8ec3 D1): the pointer line and the record it names
+        _land([pointer, (rec_path, "rehearse", text_of_record)], why=f"rehearsal clean on {why}: {rec_rel}")
+    else:
+        door.write(str(rec_path), text_of_record, verb="rehearse", why=why)
     return dict(record, path=str(rec_path))
 
 
@@ -1050,6 +1068,7 @@ def decide(ticket: str, step: str, line: str, *, by: str, root: Path | str | Non
             entry.pop("by")
             entry["after"] = []
         why = f"rehearsal gap at '{step}' decided by {by.strip()}: D{n}"
+    retired_lines: list[tuple[str, dict]] = []
     if supersedes:
         want = sorted(set(supersedes) - {n})
         because = f"superseded by D{n}"
@@ -1060,12 +1079,10 @@ def decide(ticket: str, step: str, line: str, *, by: str, root: Path | str | Non
         for k in want:
             by_n[k]["retired"] = {"by": by.strip(), "at": at, "because": because, "into": n}
             # a retired line is trail (fad76bb5d1f5): it moves whole to the log, then leaves the plan
-            ticket_log.append_log(tk, "decision_retired", {"decision": by_n[k]}, actor=by.strip(),
-                                  why=f"retired D{k} by {by.strip()} into D{n}: {because}")
+            retired_lines.append(("decision_retired", {"decision": by_n[k]}))
         have = [d for d in have if not (isinstance(d, dict) and d.get("n") in want)]
     if target is not None:
-        ticket_log.append_log(tk, "decision_retired", {"decision": target, "rewritten_in_place": True},
-                              actor=by.strip(), why=f"D{n} rewritten in place by {by.strip()}")
+        retired_lines.append(("decision_retired", {"decision": target, "rewritten_in_place": True}))
         have = [entry if (isinstance(d, dict) and d.get("n") == n) else d for d in have]
     else:
         have.append(entry)
@@ -1081,7 +1098,9 @@ def decide(ticket: str, step: str, line: str, *, by: str, root: Path | str | Non
     if new:
         raise Refused(f"decide refused over {ticket}: the cast door's shape check refuses the plan it "
                       f"would write — {'; '.join(new)}; nothing written")
-    _write_ticket(tk, doc, why=why)
+    # one act, one write_all (90ee4aae8ec3 D1): the retired lines and the plan they left
+    writes = [ticket_log.log_write(tk, retired_lines, actor=by.strip())] if retired_lines else []
+    _land(writes + [_ticket_write(tk, doc)], why=why)
     return entry
 
 
@@ -1174,11 +1193,11 @@ def retire(ticket: str, ns: list[int], *, by: str, because: str, into: int | Non
         by_n[n]["retired"] = {"by": by.strip(), "at": at, "because": because.strip(), "into": into}
         stamped.append(by_n[n])
     # a retired line is trail (fad76bb5d1f5): it moves whole to the log, then leaves the plan
-    for d in stamped:
-        ticket_log.append_log(tk, "decision_retired", {"decision": d}, actor=by.strip(), why=why)
+    log = ticket_log.log_write(tk, [("decision_retired", {"decision": d}) for d in stamped],
+                               actor=by.strip())
     doc[key] = [d for d in doc[key]
                 if not (isinstance(d, dict) and d.get("n") in want)]
-    _write_ticket(tk, doc, why=why)
+    _land([log, _ticket_write(tk, doc)], why=why)  # one act, one write_all (90ee4aae8ec3 D1)
     return stamped
 
 

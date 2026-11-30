@@ -95,17 +95,17 @@ def a_decision_supersedes_in_one_write():
     from cairn.tools.base.ticket_log import read_log
     with World(BASE) as w:
         writes = []
-        real = R._write_ticket
+        real = R._ticket_write
 
-        def counting(tk, doc, *, why):
-            writes.append(why)
-            return real(tk, doc, why=why)
+        def counting(tk, doc):
+            writes.append(tk)
+            return real(tk, doc)
 
-        R._write_ticket = counting
+        R._ticket_write = counting
         try:
             entry = R.decide(TID, "prompt.md", NEW, by="cc", root=w.commons, supersedes=[4])
         finally:
-            R._write_ticket = real
+            R._ticket_write = real
         doc = w.doc()
         live = [d for d in doc["decisions"] if not d.get("retired")]
         assert [d["n"] for d in live] == [3, entry["n"]], f"the live lines are not D3 and the new one: {live}"
@@ -122,17 +122,17 @@ def the_996668_shape_rewrites_d4_in_place():
     from cairn.tools.base.ticket_log import read_log
     with World(BASE) as w:
         writes = []
-        real = R._write_ticket
+        real = R._ticket_write
 
-        def counting(tk, doc, *, why):
-            writes.append(why)
-            return real(tk, doc, why=why)
+        def counting(tk, doc):
+            writes.append(tk)
+            return real(tk, doc)
 
-        R._write_ticket = counting
+        R._ticket_write = counting
         try:
             entry = R.decide(TID, "D4", NEW, by="cc", root=w.commons)
         finally:
-            R._write_ticket = real
+            R._ticket_write = real
         assert entry["n"] == 4 and entry["text"] == NEW, f"D4 was not rewritten in place: {entry}"
         assert [(d["n"], d["text"]) for d in w.doc()["decisions"]] == [(3, "push both repos"), (4, NEW)], \
             f"a line at step D4 landed beside it: {w.doc()['decisions']}"

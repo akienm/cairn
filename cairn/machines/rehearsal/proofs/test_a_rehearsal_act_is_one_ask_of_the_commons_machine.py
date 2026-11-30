@@ -277,6 +277,18 @@ def test_a_decide_on_a_scratch_ticket_writes_locally_and_asks_nothing():
         w.close()
 
 
+def main() -> int:
+    failed = 0
+    for name in PROVES["90ee4aae8ec3"].values():
+        try:
+            globals()[name]()
+            print(f"ok   {name}")
+        except Exception as exc:  # noqa: BLE001 — every tooth runs; each red is named
+            failed += 1
+            print(f"FAIL {name}: {type(exc).__name__}: {exc}")
+    print(f"{len(PROVES['90ee4aae8ec3']) - failed} passed, {failed} failed")
+    return 1 if failed else 0
+
+
 if __name__ == "__main__":
-    import pytest
-    sys.exit(pytest.main([__file__, "-q"]))
+    sys.exit(main())

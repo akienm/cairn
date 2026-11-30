@@ -9,8 +9,9 @@ other root through the artifact door only after that ask is accepted.
 
 The world is the one ``test_a_commons_write_is_an_ask_of_the_machine.py`` builds: a scratch commons on
 ``main`` with a bare origin, the artifact door pointed at it, and the real ``CommonsGate`` over it
-behind a stub bus. The refusal is the machine's own: one write whose path escapes the commons root,
-which the gate's judge refuses before it writes any.
+behind a stub bus. The refusal is the machine's own: one write of four carries no verb, which the
+gate's judge refuses by its index before it writes any; a client that asked once per write would
+already have committed the first three.
 
     bin/cairn test cairn/devices/codemother/tools/commons_client/proofs/test_many_writes_are_one_ask_and_one_commit_or_none.py
 """
@@ -83,7 +84,7 @@ class _World:
         for k, v in (("user.name", "scratch"), ("user.email", "scratch@example.invalid"),
                      ("commit.gpgsign", "false")):
             _git(self.commons, "config", k, v)
-        (self.commons / "tickets").mkdir()
+        (self.commons / "ideas").mkdir()
         (self.commons / "README").write_text("scratch commons\n", encoding="utf-8")
         _git(self.commons, "add", "README")
         _git(self.commons, "commit", "-q", "-m", "seed")
@@ -118,8 +119,9 @@ class _World:
         shutil.rmtree(self.base, ignore_errors=True)
 
 
-def _cast_files(rel_dir: str = "tickets") -> list[tuple[str, str, str]]:
-    """A cast's files, relative: (path, verb, content)."""
+def _cast_files(rel_dir: str = "ideas") -> list[tuple[str, str, str]]:
+    """A cast's three files, relative: (path, verb, content). They berth under ideas/, a plain
+    folder of the scratch commons, because tickets/ is a record set whose charter the scratch lacks."""
     plan = json.dumps({"id": "abcdefabcdef", "title": "a cast"}, indent=2) + "\n"
     state = json.dumps({"workflow_and_state": "code-seam@v2: THINKME -> [TICKETME:waiting]"}, indent=2) + "\n"
     log = json.dumps({"kind": "field", "field": "from_idea", "value": "none"}) + "\n"
@@ -158,18 +160,18 @@ def test_a_refusal_of_any_one_write_writes_and_commits_nothing():
     try:
         files = _cast_files()
         writes = [(w.commons / rel, verb, content) for rel, verb, content in files]
-        # the last write's path escapes the root once the machine resolves it
-        writes.append((w.commons / "tickets" / ".." / ".." / "outside.json", "cast", "{}\n"))
+        # the last write carries no verb, which the machine's judge refuses by its index
+        writes.append((w.commons / "ideas" / "abcdefabcdef-a-cast.extra.json", "", "{}\n"))
+        bus = w.machine_bus()
         try:
-            client.write_all(writes, "one bad write", bus=w.machine_bus(), house=w.commons)
+            client.write_all(writes, "one bad write", bus=bus, house=w.commons)
             raise AssertionError("a refused act returned")
         except client.CommonsAskRefused as exc:
-            assert "outside" in str(exc) or "nothing written" in str(exc), str(exc)
-        except ValueError:
-            pass  # the client refusing a path outside the house before asking is also no partial act
+            assert "write 3" in str(exc), str(exc)
+        assert len(bus.requests) == 1, f"{len(bus.requests)} asks for one act"
         for rel, _, _ in files:
             assert not (w.commons / rel).exists(), f"{rel} was written by a refused act"
-        assert not (w.base / "outside.json").exists(), "the escaping write landed"
+        assert not (w.commons / "ideas" / "abcdefabcdef-a-cast.extra.json").exists()
         assert w.head_count() == "1", "a refused act committed"
         assert _git(w.commons, "status", "--porcelain").strip() == "", "a refused act left dirt"
         # and a refusal from the machine itself, with every path inside the root: off main

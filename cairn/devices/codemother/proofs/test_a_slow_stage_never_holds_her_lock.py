@@ -59,7 +59,8 @@ class _Ticket:
     def berth(self, stage):
         return f"/scratch/berths/{stage}-{self.id}.json"
 
-    def berthed(self, stage, berth, *, why):
+    def berthed(self, stage, berth, *, why, request=None):
+        # request= is the asking envelope's id the gate passes since e60b4d9c7a13 (ec1218718955)
         self.berthed_calls.append((stage, str(berth)))
 
     def failed(self, lacks, *, participant, actor, why, **journal):

@@ -43,6 +43,11 @@
     - 5.3.4.1 Any cairn command brings up whatever it needs, including the whole
       install on the very first run (6.3.2). WHY: a well designed tool
       should disappear in use.
+    - 5.3.4.2 `cairn shutdown` (= cairn cairn shutdown) is `cairn stop` plus
+      this box's Claude Code sessions: each session saves its slate first,
+      then the sessions end and are not relaunched, then the system stops.
+      The box stays on. Run from inside a session, it ends that session
+      last. - Akien (relayed by akiendelllinux_cc_orchestrator, 2026-11-30)
   - 5.3.5 There is no central supervisor. Each part starts what it needs by trying
     to use it: sending a message starts the bus if it is down, a message
     arriving wakes its shim, the shim wakes its device. Many very small

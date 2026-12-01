@@ -29,34 +29,11 @@ _INTENTION = "intention"
 _INTENTION_V1 = ("intent", "what")
 
 
-_LIVE_CHARTER = Path(__file__).resolve().parents[4] / "CairnCommons" / "tickets" / "_charter+why.json"
-
-
-def _charter(plan: Path) -> dict:
-    """The store charter beside ``plan``; the live one when none sits there (a proof's scratch
-    tickets dir carries plans without a charter, and the declared sets are the live ones)."""
-    here = plan.parent / "_charter+why.json"
-    return json.loads((here if here.is_file() else _LIVE_CHARTER).read_text(encoding="utf-8"))
-
-
-def plan_fields(plan: str | Path) -> tuple[str, ...]:
-    """The plan's declared top-level keys, read from the store charter beside ``plan``."""
-    return tuple(_charter(Path(plan))["plan_fields"])
-
-
-def state_fields(plan: str | Path) -> tuple[str, ...]:
-    """The state file's declared keys (ticket 284798998ab0), read as ``plan_fields`` is."""
-    return tuple(_charter(Path(plan)).get("state_fields") or ())
-
-
-def log_fields(plan: str | Path) -> tuple[str, ...]:
-    """The census's log-bound fields (ticket 284798998ab0): a cast carrying one writes it as a
-    kind 'field' line rather than onto the plan."""
-    return tuple(_charter(Path(plan)).get("log_fields") or ())
-
-
-def log_kinds(plan: str | Path) -> dict:
-    return dict(_charter(Path(plan))["log_kinds"])
+# The store charter's field readers live in ticket_file, the light module the inspector reads
+# tickets through: ticket_log reaches the crossing (append_log asks codemother's commons client),
+# so ticket_file must not import them from here (ticket 6f2c9a181948).
+from cairn.tools.base.ticket_file import (  # noqa: E402,F401 — re-exported for every caller
+    _LIVE_CHARTER, _charter, log_fields, log_kinds, plan_fields, state_fields)
 
 
 def _plan(ticket: str | Path) -> Path:

@@ -143,11 +143,40 @@ def write_ticket(path: Path, doc: object, ensure_ascii: bool, newline: bool, *,
         door.write(p, text, verb=v, why=why)
 
 
+_LIVE_CHARTER = Path(__file__).resolve().parents[4] / "CairnCommons" / "tickets" / "_charter+why.json"
+
+
+def _charter(plan: Path) -> dict:
+    """The store charter beside ``plan``; the live one when none sits there (a proof's scratch
+    tickets dir carries plans without a charter, and the declared sets are the live ones)."""
+    here = plan.parent / "_charter+why.json"
+    return json.loads((here if here.is_file() else _LIVE_CHARTER).read_text(encoding="utf-8"))
+
+
+def plan_fields(plan: str | Path) -> tuple[str, ...]:
+    """The plan's declared top-level keys, read from the store charter beside ``plan``."""
+    return tuple(_charter(Path(plan))["plan_fields"])
+
+
+def state_fields(plan: str | Path) -> tuple[str, ...]:
+    """The state file's declared keys (ticket 284798998ab0), read as ``plan_fields`` is."""
+    return tuple(_charter(Path(plan)).get("state_fields") or ())
+
+
+def log_fields(plan: str | Path) -> tuple[str, ...]:
+    """The census's log-bound fields (ticket 284798998ab0): a cast carrying one writes it as a
+    kind 'field' line rather than onto the plan."""
+    return tuple(_charter(Path(plan)).get("log_fields") or ())
+
+
+def log_kinds(plan: str | Path) -> dict:
+    return dict(_charter(Path(plan))["log_kinds"])
+
+
 def _ticket_writes(path: Path, doc: object, ensure_ascii: bool, newline: bool, *,
                    verb: str = "phase", drop: tuple[str, ...] = ()) -> list[tuple[Path, str, str]]:
     """The ``(path, verb, text)`` writes ``write_ticket`` lands, in its order: the state tuple
     when ``doc`` carries a state key or ``drop`` is set, then the plan. Writes nothing."""
-    from cairn.tools.base.ticket_log import state_fields  # at call time: ticket_log imports us
     out: list[tuple[Path, str, str]] = []
     if isinstance(doc, dict):
         sk = set(state_fields(path))

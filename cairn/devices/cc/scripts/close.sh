@@ -1,8 +1,11 @@
 #!/bin/bash
-# close.sh <id> "<PROVED note>" — commit, push both repos, cross PROVED at codemother's clearance gate,
+# close.sh <id> "<PROVED note>" — commit and push the house, cross PROVED at codemother's clearance gate,
 # cleanup, commit, push. The gate derives the proofs; the note rides the PROVED commit message.
+# The house commons is never committed, pulled or pushed here: codemother's commons machine is its one
+# writer (outline 9.4.15, ticket 557e115bdff5), and every record a crossing writes there lands through it.
 # Exit 0 = PROVED; 1 = refused; 2 = hollow voided; 3 = clearance unanswered; 4 = a crossing accepted short of PROVED;
-# 5 = a repo not committed or not pushed ("NOT PUSHED:"/"NOT COMMITTED:" names it), printed before any crossing line;
+# 5 = the house not committed or not pushed ("NOT PUSHED:"/"NOT COMMITTED:" names it), or a path in the house commons
+#     left dirty after the doors ran ("COMMONS DIRTY:" names it), printed before any crossing line;
 # 6 = the hollow is not ready ("HOLLOW NOT READY (proved)" names each proof): nothing crossed (f4d289446dba).
 set -u
 ID=$1; NOTE=$2; shift 2
@@ -38,22 +41,36 @@ sync_repo() {
     return 1
   fi
 }
+# A path left dirty in the house commons after the doors ran was written beside its one writer. The machine
+# leaves its own write dirty only until its commit lands, so a path is named only when every read finds it.
+commons_clean() {
+  local left now i
+  left=$(git -C "$CC" status --porcelain -uall 2>&1) || { echo "COMMONS UNREAD: $CC: $left"; return 1; }
+  left=$(echo "$left" | cut -c4- | sort)
+  for i in 1 2; do
+    [ -z "$left" ] && return 0
+    sleep "${CAIRN_CC_COMMONS_SETTLE_S:-5}"
+    now=$(git -C "$CC" status --porcelain -uall 2>&1) || { echo "COMMONS UNREAD: $CC: $now"; return 1; }
+    left=$(comm -12 <(echo "$left") <(echo "$now" | cut -c4- | sort))
+  done
+  [ -z "$left" ] && return 0
+  echo "COMMONS DIRTY: $(echo $left | cut -c1-300) — written beside codemother's commons machine, its one writer (outline 9.4.15)"
+  return 1
+}
 commit_all() {
   # the house stages only the seals this ticket's step wrote, never 'git add -u' over another hand's edits (91908f3b3bb3)
   local out; out=$(cd $C && N=$(python3 $C/cairn/devices/cc/scripts/house_paths.py $ID $CC) && [ -n "$N" ] && git add -- $N && git commit -qm "$ID: $1$TRAILER" -- $N 2>&1)
   if echo "$out" | grep -q "HOLLOW VOIDED"; then
     echo "$out" | grep -A3 "HOLLOW VOIDED"; VOIDED=1
   fi
-  # the commons stages only this ticket's records, never another session's (d3b8cdf81a41)
-  (cd $CC && N=$(python3 $C/cairn/devices/cc/scripts/commons_paths.py $ID) && [ -n "$N" ] && git add -- $N && git commit -qm "$ID: $1" -q -- $N >/dev/null 2>&1)
   # A commit that did not land leaves the step's own paths dirty: read that, not the exit of a chain
   # whose empty selection also exits 1. The shared journal is left out: another hand's door write dirties it.
   local left rc=0
-  left=$( (cd $C && python3 $C/cairn/devices/cc/scripts/house_paths.py $ID $CC; cd $CC && python3 $C/cairn/devices/cc/scripts/commons_paths.py $ID) | grep -vx '\.artifact-journal\.jsonl')
+  left=$(cd $C && python3 $C/cairn/devices/cc/scripts/house_paths.py $ID $CC | grep -vx '\.artifact-journal\.jsonl')
   if [ -n "$left" ]; then echo "NOT COMMITTED: $(echo $left | cut -c1-300)"; rc=1; fi
   # The pull runs under the door lock: an autostash cannot interleave with a door write (0f8aefbba1d0).
   sync_repo $C || rc=1
-  sync_repo $CC || rc=1
+  commons_clean || rc=1
   return $rc
 }
 commit_all "hollow sealed, verdict" || exit 5

@@ -25,7 +25,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 CC = "cairn/devices/cc"
-SCRIPTS = ["commons_paths.py", "house_paths.py", "memory_link.py"]
+SCRIPTS = ["house_paths.py", "memory_link.py"]  # commons_paths.py deleted with the commons commit (557e115bdff5)
 
 PROVES = {"00954ec7e8e5": {
     "1": "test_no_cc_site_spawns_without_the_helper",
@@ -35,7 +35,7 @@ PROVES = {"00954ec7e8e5": {
 
 def test_no_cc_site_spawns_without_the_helper():
     from cairn.tools.windowless_spawn.windowless_spawn import unhelped_sites
-    assert (ROOT / CC / "scripts" / "commons_paths.py").is_file(), "the scan would be hollow"
+    assert (ROOT / CC / "scripts" / "house_paths.py").is_file(), "the scan would be hollow"
     bad = unhelped_sites(ROOT, CC)
     assert not bad, "a cc site spawns without the helper's keywords:\n" + "\n".join(bad)
 

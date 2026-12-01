@@ -1,7 +1,10 @@
 #!/bin/bash
-# prove.sh <id> <reflection.json> <proof> — reflection, seal, commit both repos, cross PROVEME at
+# prove.sh <id> <reflection.json> <proof> — reflection, seal, commit the house, cross PROVEME at
 # codemother's clearance gate (it derives the proofs from their PROVES), commit, hollow --seal.
-# Exit 5 = a commit did not land ("NOT COMMITTED:" names its paths); it stops before the next step.
+# The house commons is never committed, pulled or pushed here: codemother's commons machine is its one
+# writer (outline 9.4.15, ticket 557e115bdff5), and every record a crossing writes there lands through it.
+# Exit 5 = a commit did not land ("NOT COMMITTED:" names its paths), or a path in the house commons stayed
+# dirty after the doors ran ("COMMONS DIRTY:" names it); it stops before the next step.
 # Exit 6 = the hollow did not finish ("HOLLOW DID NOT FINISH (exit N)"): no reading yet, not red (ae531c6b49db).
 # Exit 7 = the hollow is not ready ("HOLLOW NOT READY (seal)"): a proofs-only build the plan's top-level
 # writes_to does not name; nothing sealed or crossed (f4d289446dba).
@@ -10,17 +13,32 @@ ID=$1; REFL=$2; P=$3; shift 3
 C=~/dev/src/cairn; CC=~/dev/src/CairnCommons
 X=~/dev/src/cairn/cairn/devices/cc/scripts/sail.py
 TR=$'\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: '"${CLAUDE_SESSION_URL:?set CLAUDE_SESSION_URL to the session URL}"
+# A path left dirty in the house commons after the doors ran was written beside its one writer. The machine
+# leaves its own write dirty only until its commit lands, so a path is named only when every read finds it.
+commons_clean() {
+  local left now i
+  left=$(git -C "$CC" status --porcelain -uall 2>&1) || { echo "COMMONS UNREAD: $CC: $left"; return 1; }
+  left=$(echo "$left" | cut -c4- | sort)
+  for i in 1 2; do
+    [ -z "$left" ] && return 0
+    sleep "${CAIRN_CC_COMMONS_SETTLE_S:-5}"
+    now=$(git -C "$CC" status --porcelain -uall 2>&1) || { echo "COMMONS UNREAD: $CC: $now"; return 1; }
+    left=$(comm -12 <(echo "$left") <(echo "$now" | cut -c4- | sort))
+  done
+  [ -z "$left" ] && return 0
+  echo "COMMONS DIRTY: $(echo $left | cut -c1-300) — written beside codemother's commons machine, its one writer (outline 9.4.15)"
+  return 1
+}
 commit_all() {
   # the house stages only the seals this ticket's step wrote, never 'git add -u' (91908f3b3bb3)
   (cd $C && N=$(python3 $C/cairn/devices/cc/scripts/house_paths.py $ID $CC) && [ -n "$N" ] && git add -- $N \
      && git commit -qm "$ID: $1$TR" -- $N 2>&1 | grep -E " red |FAIL|REFUSED|HOLLOW VOIDED|will bounce on hollow" )
-  # the commons stages only this ticket's records, never another session's (d3b8cdf81a41)
-  (cd $CC && N=$(python3 $C/cairn/devices/cc/scripts/commons_paths.py $ID) && [ -n "$N" ] && git add -- $N && git commit -qm "$ID: $1$TR" -q -- $N >/dev/null 2>&1)
-  # read whether the commits landed: the step's own paths left dirty mean one did not (979a63671481);
+  # read whether the commit landed: the step's own paths left dirty mean it did not (979a63671481);
   # the shared journal is left out, since another hand's door write dirties it
   local left
-  left=$( (cd $C && python3 $C/cairn/devices/cc/scripts/house_paths.py $ID $CC; cd $CC && python3 $C/cairn/devices/cc/scripts/commons_paths.py $ID) | grep -vx '\.artifact-journal\.jsonl')
+  left=$(cd $C && python3 $C/cairn/devices/cc/scripts/house_paths.py $ID $CC | grep -vx '\.artifact-journal\.jsonl')
   if [ -n "$left" ]; then echo "NOT COMMITTED: $(echo $left | cut -c1-300)"; return 1; fi
+  commons_clean
 }
 cd $C
 python3 $C/cairn/devices/cc/scripts/hollow_ready.py $ID $CC seal || exit 7

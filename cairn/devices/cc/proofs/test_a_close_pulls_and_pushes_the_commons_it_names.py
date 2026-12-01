@@ -7,12 +7,17 @@ verdict, 'NOT PUSHED: .../CairnCommons ... ! [rejected] main -> main (fetch firs
 cairn root (its -C picks only the lock), so the commons pull re-pulled the house and the commons push
 failed whenever origin had moved at all.
 
+Since 557e115bdff5 (outline 9.4.15) close.sh commits, pulls and pushes nothing in the house commons:
+codemother's commons machine is its one writer. The sync this ticket fixed is the one close.sh still runs,
+over the house, so every tooth here measures the house; the scratch commons stays clean, as the machine
+leaves it.
+
 Each tooth runs close.sh AS WRITTEN (copied at call time) under a scratch HOME: a scratch house and a
 scratch commons, each a clone of its own bare origin (the scaffolding of 979a63671481's proof,
 test_a_close_over_a_diverged_repo_rebases_or_stops.py). The race is made deterministic by a ``git`` shim
 first on the close's PATH: when its subcommand is ``push`` and its directory (``-C`` or cwd) is the
-scratch commons, it counts the attempt and, for the first N attempts, pushes another hand's commit to the
-commons origin before running the real git. The scratch bin/cairn changes into its own repo's root
+scratch house, it counts the attempt and, for the first N attempts, pushes another hand's commit to the
+house origin before running the real git. The scratch bin/cairn changes into its own repo's root
 before running the artifact door, as the real bin/cmd/artifact does: that is the behaviour the bug rode.
 
     python3 cairn/devices/cc/proofs/test_a_close_pulls_and_pushes_the_commons_it_names.py   # exit 0 = green
@@ -33,14 +38,15 @@ _BASH = (shutil.which("bash") or "bash") if os.name == "nt" else "bash"  # ticke
 _REAL_GIT = shutil.which("git") or "git"
 
 PROVES = {"eb583e674939": {
-    "1": "test_a_commons_origin_moved_before_the_close_is_pulled_and_pushed",
+    "1": "test_a_house_origin_moved_before_the_close_is_pulled_and_pushed",
     "2": "test_a_push_origin_outran_once_is_retried_and_lands",
     "3": "test_a_push_origin_outruns_every_time_stops_after_three",
-    "4": "test_a_commons_in_sync_closes_as_before",
+    "4": "test_a_house_in_sync_closes_as_before",
 }}
 
 TID = "aaaaaaaaaaaa"
-OWN = f"tickets/{TID}-a-title.state.json"
+OWN = "x/" + "validations" + "/test_x.json"  # the seal of x/proofs/test_x.py, which the plan names
+PLAN = '{"bounds": {"in": ["x/proofs/test_x.py"], "out": []}}\n'
 _ID = {"GIT_AUTHOR_NAME": "proof", "GIT_AUTHOR_EMAIL": "proof@example.invalid",
        "GIT_COMMITTER_NAME": "proof", "GIT_COMMITTER_EMAIL": "proof@example.invalid"}
 
@@ -50,13 +56,15 @@ _CAIRN_STUB = """#!/bin/bash
 if [ "$1" = artifact ]; then shift; cd "$(dirname "$0")/.."; PYTHONPATH="{house}" exec "{py}" -m cairn.tools.artifact "$@"; fi
 echo "cleanup: nothing (scratch)"; exit 0
 """
+# hollow_ready.py gates on the real ticket's hollow; this proof's subject is the sync, so it answers ready
+_READY_STUB = "import sys\nsys.exit(0)\n"
 _SAIL_STUB = """import pathlib, sys
 pathlib.Path(__file__).with_name("CROSS_CALLED").write_text(" ".join(sys.argv[1:]))
 print("code-seam@v2: THINKME -> TICKETME -> BUILDME -> PROVEME -> [PROVED]")
 """
 # The race. Subcommand = first argument that is not a global option (-C <dir>, -c <k=v>, or -*).
 _GIT_SHIM = """#!/bin/bash
-REAL="{real}"; COMMONS="{commons}"; ORIGIN="{origin}"; COUNT="{count}"; N=$(cat "{nfile}")
+REAL="{real}"; HOUSE="{house}"; ORIGIN="{origin}"; COUNT="{count}"; N=$(cat "{nfile}")
 dir=$PWD; sub=""; args=("$@"); i=0
 while [ $i -lt ${{#args[@]}} ]; do
   a=${{args[$i]}}
@@ -68,7 +76,7 @@ while [ $i -lt ${{#args[@]}} ]; do
   esac
   i=$((i+1))
 done
-if [ "$sub" = push ] && [ "$(cd "$dir" 2>/dev/null && pwd -P)" = "$COMMONS" ]; then
+if [ "$sub" = push ] && [ "$(cd "$dir" 2>/dev/null && pwd -P)" = "$HOUSE" ]; then
   echo push >> "$COUNT"; c=$(wc -l < "$COUNT")
   if [ "$c" -le "$N" ]; then
     o="$(dirname "$COUNT")/hand$c"
@@ -102,6 +110,8 @@ def _repo(home: Path, name: str, files: dict[str, str]) -> Path:
     for p, body in files.items():
         (seed / p).parent.mkdir(parents=True, exist_ok=True)
         (seed / p).write_text(body, encoding="utf-8")
+        if p == "bin/cairn":  # tracked executable, as in the house: a rebase must not check it out 644
+            os.chmod(seed / p, 0o755)
     _git(seed, "add", "-A")
     _git(seed, "commit", "-qm", "seed")
     _git(seed, "remote", "add", "origin", str(origin))
@@ -114,24 +124,26 @@ def _repo(home: Path, name: str, files: dict[str, str]) -> Path:
 
 
 def _world(home: Path, races: int) -> tuple[Path, Path]:
-    """The scratch house and commons, and a git shim that lets origin outrun the first ``races`` pushes."""
+    """The scratch house and commons, and a git shim that lets the house origin outrun the first
+    ``races`` house pushes."""
     sc = "cairn/devices/cc/scripts"
     house = _repo(home, "cairn", {
         "bin/cairn": _CAIRN_STUB.format(house=HOUSE, py=sys.executable),
         f"{sc}/close.sh": (SCRIPTS / "close.sh").read_text(encoding="utf-8"),
         f"{sc}/prove.sh": (SCRIPTS / "prove.sh").read_text(encoding="utf-8"),
         f"{sc}/house_paths.py": (SCRIPTS / "house_paths.py").read_text(encoding="utf-8"),
-        f"{sc}/commons_paths.py": (SCRIPTS / "commons_paths.py").read_text(encoding="utf-8"),
+        f"{sc}/hollow_ready.py": _READY_STUB,
         f"{sc}/sail.py": _SAIL_STUB,
         ".gitignore": "CROSS_CALLED\n",
-    })
-    os.chmod(house / "bin" / "cairn", 0o755)
-    commons = _repo(home, "CairnCommons", {
-        f"tickets/{TID}-a-title.json": "{}\n",
+        "x/proofs/test_x.py": "",
         OWN: "line 1\n",
         "notes/other.json": "{}\n",
     })
-    with open(commons / OWN, "a", encoding="utf-8") as f:  # the close's own record, dirty
+    os.chmod(house / "bin" / "cairn", 0o755)
+    commons = _repo(home, "CairnCommons", {
+        f"tickets/{TID}-a-title.json": PLAN,
+    })
+    with open(house / OWN, "a", encoding="utf-8") as f:  # the close's own seal, dirty
         f.write("line 2 (the close)\n")
     race = home / "race"
     race.mkdir()
@@ -140,16 +152,16 @@ def _world(home: Path, races: int) -> tuple[Path, Path]:
     shim = home / "shimbin"
     shim.mkdir()
     (shim / "git").write_text(_GIT_SHIM.format(
-        real=_REAL_GIT, commons=os.path.realpath(commons), origin=home / "origins" / "CairnCommons.git",
+        real=_REAL_GIT, house=os.path.realpath(house), origin=home / "origins" / "cairn.git",
         count=race / "count", nfile=race / "n"), encoding="utf-8")
     os.chmod(shim / "git", 0o755)
     return house, commons
 
 
 def _origin_moves(home: Path) -> None:
-    """Another hand pushes a commit to the commons origin, before the close begins."""
+    """Another hand pushes a commit to the house origin, before the close begins."""
     other = home / "other"
-    _git(home, "clone", "-q", str(home / "origins" / "CairnCommons.git"), "other")
+    _git(home, "clone", "-q", str(home / "origins" / "cairn.git"), "other")
     (other / "notes/other.json").write_text('{"another": "hand"}\n', encoding="utf-8")
     _git(other, "commit", "-qam", "another hand, before the close")
     _git(other, "push", "-q", "origin", "main")
@@ -183,21 +195,21 @@ def _pushes(home: Path) -> int:
     return len((home / "race" / "count").read_text(encoding="utf-8").splitlines())
 
 
-def _on_origin(commons: Path, path: str) -> str:
-    return _git(commons, "show", f"origin/main:{path}")
+def _on_origin(repo: Path, path: str) -> str:
+    return _git(repo, "show", f"origin/main:{path}")
 
 
-def test_a_commons_origin_moved_before_the_close_is_pulled_and_pushed():
+def test_a_house_origin_moved_before_the_close_is_pulled_and_pushed():
     with tempfile.TemporaryDirectory() as t:
         home = Path(t)
         house, commons = _world(home, races=0)
         _origin_moves(home)
         rc, out = _close(home, house)
-        assert rc == 0, f"close exited {rc} over a commons whose origin had moved:\n{out}"
-        ahead = _ahead(commons)
-        assert ahead == 0, f"the commons is {ahead} commit(s) ahead of origin:\n{out}"
-        assert "line 2 (the close)" in _on_origin(commons, OWN), f"origin lacks the close's record:\n{out}"
-        assert '"another"' in _on_origin(commons, "notes/other.json"), "origin lost the other hand's commit"
+        assert rc == 0, f"close exited {rc} over a house whose origin had moved:\n{out}"
+        ahead = _ahead(house)
+        assert ahead == 0, f"the house is {ahead} commit(s) ahead of origin:\n{out}"
+        assert "line 2 (the close)" in _on_origin(house, OWN), f"origin lacks the close's seal:\n{out}"
+        assert '"another"' in _on_origin(house, "notes/other.json"), "origin lost the other hand's commit"
         print("    origin moved before: rc 0, 0 ahead, both commits on origin")
 
 
@@ -207,10 +219,10 @@ def test_a_push_origin_outran_once_is_retried_and_lands():
         house, commons = _world(home, races=1)
         rc, out = _close(home, house)
         assert rc == 0, f"close exited {rc} when origin outran one push ({_pushes(home)} push(es)):\n{out}"
-        ahead = _ahead(commons)
-        assert ahead == 0, f"the commons is {ahead} commit(s) ahead of origin:\n{out}"
-        assert "line 2 (the close)" in _on_origin(commons, OWN), f"origin lacks the close's record:\n{out}"
-        assert '"hand": 1' in _on_origin(commons, "notes/hand1.json"), "origin lost the racing hand's commit"
+        ahead = _ahead(house)
+        assert ahead == 0, f"the house is {ahead} commit(s) ahead of origin:\n{out}"
+        assert "line 2 (the close)" in _on_origin(house, OWN), f"origin lacks the close's seal:\n{out}"
+        assert '"hand": 1' in _on_origin(house, "notes/hand1.json"), "origin lost the racing hand's commit"
         print(f"    outran once: rc 0, 0 ahead, {_pushes(home)} pushes, both commits on origin")
 
 
@@ -221,13 +233,13 @@ def test_a_push_origin_outruns_every_time_stops_after_three():
         rc, out = _close(home, house)
         n = _pushes(home)
         assert rc == 5, f"close exited {rc} when origin outran every push ({n} push(es)):\n{out}"
-        assert "NOT PUSHED" in out and str(commons) in out, f"no line names the commons:\n{out}"
-        assert n == 3, f"the close pushed the commons {n} time(s), not 3:\n{out}"
-        assert "rebase" not in _git(commons, "status"), "the commons is left mid-rebase"
+        assert "NOT PUSHED" in out and str(house) in out, f"no line names the house:\n{out}"
+        assert n == 3, f"the close pushed the house {n} time(s), not 3:\n{out}"
+        assert "rebase" not in _git(house, "status"), "the house is left mid-rebase"
         print(f"    outran always: rc 5, named, {n} pushes")
 
 
-def test_a_commons_in_sync_closes_as_before():
+def test_a_house_in_sync_closes_as_before():
     with tempfile.TemporaryDirectory() as t:
         home = Path(t)
         house, commons = _world(home, races=0)

@@ -108,6 +108,10 @@ if sys.path and sys.path[0] == "":
 # they test (ticket b7d5df9919fe). An exec event is code being RUN, so a data read never enters;
 # pseudo-files (``<string>``, ``<frozen ...>``) are not paths and stay out.
 _executed = set()
+# THE SEALS THE RUN READ (ticket a76fac6b650a): each validations/*.json opened for reading, and
+# each validations directory listed, so the reader can drop a seal found by listing (a corpus scan).
+_seals, _listed = set(), set()
+_WRITE = os.O_WRONLY | os.O_RDWR | os.O_APPEND | os.O_CREAT
 
 
 def _audit(event, args):
@@ -115,6 +119,18 @@ def _audit(event, args):
         f = getattr(args[0], "co_filename", None)
         if isinstance(f, str) and f and not f.startswith("<"):
             _executed.add(f)
+    elif event == "open" and args and isinstance(args[0], (str, bytes, os.PathLike)):
+        p = os.path.abspath(os.fsdecode(args[0]))
+        mode, flags = (args + (None, None))[1:3]
+        writes = (any(c in mode for c in "wax+") if isinstance(mode, str)
+                  else bool(isinstance(flags, int) and flags & _WRITE))
+        if (not writes and p.endswith(".json")
+                and os.path.basename(os.path.dirname(p)) == "validations"):
+            _seals.add(p)
+    elif event in ("os.scandir", "os.listdir") and args and isinstance(args[0], (str, bytes, os.PathLike)):
+        d = os.path.abspath(os.fsdecode(args[0]))
+        if os.path.basename(d) == "validations":
+            _listed.add(d)
 
 
 sys.addaudithook(_audit)
@@ -129,6 +145,8 @@ def _dump():
     try:
         with open(_out, "w") as fh:
             json.dump(files, fh)
+        with open(_out + ".seals", "w") as fh:
+            json.dump({"opened": sorted(_seals), "listed": sorted(_listed)}, fh)
     except OSError:
         pass
 
@@ -200,6 +218,38 @@ def _read_closure(path: str, proof_path: str, extra=()) -> list[str] | None:
     if not mine or mine[0] not in closure:
         return None
     return closure
+
+
+def _read_seals_read(path: str, proof_path: str) -> list[str] | None:
+    """The repo seals the run opened BY NAME, repo-relative and sorted — or ``None`` when the
+    runner reported nothing (ticket a76fac6b650a).
+
+    A seal whose validations directory the same run listed is dropped: it was found by a
+    corpus scan, and counting a scan as a read makes two scanning proofs a cycle by
+    construction (measured n=9: test_validation_store and the census tooth of
+    test_a_change_reseals_only_its_own_components_proofs). The proof's own seal is dropped too —
+    a proof reading its own last seal is no order against anyone. ``reseal.order_by_seals_read``
+    is the reader."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            raw = json.load(fh)
+    except (OSError, ValueError):
+        return None
+    if not isinstance(raw, dict):
+        return None
+    root = Path(__file__).resolve().parents[3]
+    listed = {Path(d).resolve() for d in raw.get("listed") or [] if isinstance(d, str)}
+    own = Path(proof_path).resolve()
+    own = own.parent.parent / "validations" / (own.stem + ".json")
+    out = set()
+    for s in raw.get("opened") or []:
+        if not isinstance(s, str):
+            continue
+        p = Path(s).resolve()
+        if p.parent in listed or p == own or not p.is_relative_to(root):
+            continue
+        out.add(p.relative_to(root).as_posix())
+    return sorted(out)
 
 
 _REACH_DIR = Path(__file__).resolve().parent / "reach"
@@ -982,6 +1032,11 @@ class TesterDevice(BaseDevice):
                 reached = _reached(reach, proof_path) if reach is not None else None
                 if reached is not None:
                     evidence["reached"] = reached
+                # THE SEALS THIS RUN READ BY NAME (ticket a76fac6b650a): what the reseal orders by.
+                # Unset under the same conditions as the closure, never a confident empty list.
+                seals_read = _read_seals_read(closure_out + ".seals", str(proof_path))
+                if seals_read is not None:
+                    evidence["seals_read"] = seals_read
             else:
                 # STATED, NEVER SILENT. A seal with no closure is re-checked against the whole
                 # directory, and a reader asking why this one expires more eagerly than its
@@ -1015,7 +1070,7 @@ class TesterDevice(BaseDevice):
         finally:
             if made:
                 shutil.rmtree(Path(made).parent, ignore_errors=True)
-            for channel in (closure_out, reach_out):
+            for channel in (closure_out, closure_out + ".seals", reach_out):
                 try:
                     os.unlink(channel)
                 except OSError:

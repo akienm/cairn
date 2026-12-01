@@ -375,6 +375,21 @@ def proofs_touching(staged: list[str], *, root: Path | None = None,
     for row in rows:
         if Path(row["component"]).resolve() in owners:
             out.append(row["proof"])
+    # A STAGED PROOF WITH NO SEAL YET (ticket a76fac6b650a, outcome 1). ``census`` reads
+    # validations/*.json, so a proof committed before its first seal was in no row and its own
+    # commit sealed nothing for it. A staged ``proofs/test_*.py`` of an owning component that has
+    # no validations file joins the run, and the list keeps census order (by seal address).
+    sealed = {Path(p).resolve() for p in out}
+    fresh = []
+    for s in staged:
+        p = (base / s).resolve()
+        if (p.parent.name == "proofs" and p.name.startswith("test_") and p.suffix == ".py"
+                and p.is_file() and p not in sealed and p.parent.parent in owners
+                and not (p.parent.parent / "validations" / (p.stem + ".json")).exists()):
+            fresh.append(p)
+    if fresh:
+        out = sorted([*out, *fresh], key=lambda p: Path(p).resolve().parent.parent.joinpath(
+            "validations", Path(p).stem + ".json").as_posix())
     return out
 
 
@@ -1006,15 +1021,83 @@ def hollow_voided_lines(rel, tickets: list[str]) -> list[str]:
               f"retake it: cairn test --hollow {t} --seal" for t in tickets)]
 
 
+def _reads_of(proofs, root: Path) -> dict:
+    """For each proof, the proofs in ``proofs`` whose seals its STANDING seal read
+    (``evidence.seals_read``, repo-relative to ``root``); itself and outsiders are no edge."""
+    by_seal = {(Path(p).resolve().parent.parent / "validations" / (Path(p).stem + ".json")): p
+               for p in proofs}
+    reads = {}
+    for p in proofs:
+        trail = read_validations(str(p))
+        seal = trail[-1] if trail and isinstance(trail[-1], dict) else {}
+        named = (seal.get("evidence") or {}).get("seals_read") or []
+        hit = {by_seal.get((root / r).resolve()) for r in named if isinstance(r, str)}
+        reads[p] = [q for q in proofs if q in hit and q is not p]
+    return reads
+
+
+def order_by_seals_read(proofs, *, root: Path | None = None) -> list:
+    """``proofs`` with each one after every proof whose seal its standing seal read (ticket
+    a76fac6b650a, outcome 2); ties keep the order given, which is census order.
+
+    A READER RUN BEFORE THE SEAL IT READS SEALS RED over a seal this same reseal was about to
+    renew (n=5..8: the hollow readers ran before test_hollow et al. in sorted order). The reads
+    are measured, not named: the closure runner records each seal a run opened by name. The set
+    is unchanged — only the order moves, so the commit tier still reruns only the changed
+    component's proofs (open-4d8b5f2c0810). A cycle cannot be ordered, and guessing an order
+    would seal one of the two over a stale read, so it raises ``ResealRefused`` naming both."""
+    base = Path(root or REPO_ROOT).resolve()
+    proofs = list(proofs)
+    reads = _reads_of(proofs, base)
+    done, out = set(), []
+    while len(out) < len(proofs):
+        ready = next((p for p in proofs if id(p) not in done
+                      and all(id(q) in done for q in reads[p])), None)
+        if ready is None:
+            stuck = [p for p in proofs if id(p) not in done]
+            a = stuck[0]
+            seen = [a]
+            while True:                      # walk unfinished reads until one repeats: a cycle
+                nxt = next(q for q in reads[seen[-1]] if id(q) not in done)
+                if nxt in seen:
+                    cycle = seen[seen.index(nxt):]
+                    break
+                seen.append(nxt)
+            x, y = cycle[0], cycle[-1]
+            err = ResealRefused(
+                f"{_rel(x)} and {_rel(y)} read each other's seals (through "
+                f"{' -> '.join(_rel(c) for c in cycle)}): no order reseals both over a fresh read, "
+                f"so neither is resealed (ticket a76fac6b650a, outcome 3)")
+            err.members = cycle
+            raise err
+        done.add(id(ready))
+        out.append(ready)
+    return out
+
+
 def reseal_all(proofs, *, ruling_id: str | None = None, tester=None, raiser=None,
                skip_settled: bool = False, timeout: int = 120,
-               index_only: bool = False, trouble_root=None) -> dict:
+               index_only: bool = False, trouble_root=None, order_root=None) -> dict:
     """Every proof in ``proofs`` through the ladder; a refusal on one does not end the run.
 
     The same lean as a batch run: one proof whose reseal is refused is not a reason to lose
     the readings of the fifty after it. The refusals come back as data and the caller decides
-    the exit code."""
+    the exit code.
+
+    THE ORDER IS THE SEALS READ (ticket a76fac6b650a): a proof runs after every proof in the
+    list whose seal it read. Proofs in a read cycle are refused, each naming both, and the rest
+    are ordered without them. ``order_root`` is the root ``seals_read`` is relative to."""
     results, refusals = [], []
+    proofs = list(proofs)
+    while True:
+        try:
+            proofs = order_by_seals_read(proofs, root=order_root)
+            break
+        except ResealRefused as cycle:
+            for member in cycle.members:
+                refusals.append({"proof": _rel(member), "refusal": str(cycle)})
+            gone = {id(m) for m in cycle.members}
+            proofs = [p for p in proofs if id(p) not in gone]
     for proof in proofs:
         try:
             before = hollow_tickets(proof)

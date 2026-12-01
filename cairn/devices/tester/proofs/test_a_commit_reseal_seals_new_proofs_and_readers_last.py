@@ -41,6 +41,7 @@ PROVES = {"a76fac6b650a": {"1": "a_new_staged_proof_is_sealed",
 
 R = _REPO_ROOT
 REAL_SEAL = "cairn/devices/tester/validations/test_hollow.json"
+LISTED_DIR = "cairn/tools/base/validations"
 PASS = 0
 FAIL = 0
 
@@ -96,25 +97,29 @@ def a_new_staged_proof_is_sealed():
 def a_reader_runs_after_the_seals_it_reads():
     from cairn.devices.tester import device
     from cairn.devices.tester.reseal import order_by_seals_read
-    # (a) the runner: one repo seal opened by name, one scratch seal found by listing.
+    # (a) the runner: one repo seal opened by name, and a repo validations directory read by
+    # listing it (read-only); only the named one is a read, and a proof's own seal is none.
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         comp = _component(root, "scan")
-        _proof(comp, "test_listed", seals_read=[])
         proof = comp / "proofs" / "test_reader.py"
         proof.write_text(
             "from pathlib import Path\n"
             f"Path({str(R / REAL_SEAL)!r}).read_text()\n"
-            f"for p in Path({str(comp / 'validations')!r}).glob('*.json'):\n"
+            f"for p in Path({str(R / LISTED_DIR)!r}).glob('*.json'):\n"
             "    p.read_text()\n")
         out = root / "closure.json"
         done = subprocess.run([sys.executable, "-c", device._CLOSURE_RUNNER, str(out), str(proof)],
                               capture_output=True, text=True, timeout=120)
         assert done.returncode == 0, f"the runner failed: {done.stderr[-400:]}"
-        got = device._read_seals_read(str(out) + ".seals", str(R / "cairn/devices/tester/proofs/x.py"))
+        raw = json.loads(Path(str(out) + ".seals").read_text())
+        assert any(Path(d).resolve() == (R / LISTED_DIR).resolve() for d in raw["listed"]), \
+            f"the runner did not see the listing — vacuous: {raw['listed']}"
+        got = device._read_seals_read(str(out) + ".seals", str(proof))
         assert got == [REAL_SEAL], f"seals_read should be the named repo seal only: {got}"
-        listed = device._read_seals_read(str(out) + ".seals", str(proof))
-        assert listed == [], f"a seal found by listing was counted as a read: {listed}"
+        own = device._read_seals_read(str(out) + ".seals",
+                                      str(R / "cairn/devices/tester/proofs/test_hollow.py"))
+        assert own == [], f"a proof's own seal was counted as a read: {own}"
     # (b) the order: a_reader sorts first and reads z_read's seal, so it runs after it.
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)

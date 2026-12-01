@@ -8,7 +8,8 @@ the ones it contradicts. Everything after that read is deterministic: the number
 against the parsed file (the line's text is always the FILE's, never the reader's), each
 contradiction and each open [Q#n] on a touched line, or above one, becomes one question bound to the
 ticket through the question door (never twice), and every run leaves one record under
-``<commons>/outline_checks/`` through the artifact door.
+``<commons>/outline_checks/`` through codemother's commons client (ticket 86f6c0ca7e86): under
+the house commons the commons machine commits it.
 
 The outline is read on every run, never cached (D2): Akien edits it in place, and its line
 numbers move after every round of edits — only the [Q#n] ids are stable.
@@ -287,8 +288,14 @@ def check(ticket: str, *, reader: Callable = claude_reader, root: Path | str | N
         qids = _open_what_stands(ticket, record, base / "questions")
 
     path = _record_path(ticket, root, datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S"))
-    door.write(path, json.dumps(record, indent=2, ensure_ascii=False) + "\n",
-               verb="outline_check", why=f"outline check of {ticket}")
+    # Through codemother's commons machine (ticket 86f6c0ca7e86, outline 9.4.15): under the house
+    # commons the record is one ask and HEAD at the reply holds it; under any other root the
+    # client writes it through the artifact door and asks nothing. A refused ask raises
+    # CommonsAskRefused out of check(), and no record is reported (Law 7).
+    from cairn.devices.codemother.tools.commons_client import client as commons_client
+    commons_client.write(path, "outline_check",
+                         json.dumps(record, indent=2, ensure_ascii=False) + "\n",
+                         f"outline check of {ticket}")
     return {"path": str(path), "record": record, "qids": qids}
 
 

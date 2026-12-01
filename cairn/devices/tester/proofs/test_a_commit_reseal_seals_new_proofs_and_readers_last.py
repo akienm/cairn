@@ -1,7 +1,7 @@
 """Proof for ticket a76fac6b650a: a commit's reseal seals a newly staged proof, and runs a
 standing reader after the proofs whose seals it reads.
 
-Measured (the ticket's rows n=1..9): a proof staged with no validations file was in no census
+Measured (the ticket's rows n=1..10): a proof staged with no validations file was in no census
 row, so ``proofs_touching`` never returned it and its commit sealed nothing for it; and
 ``reseal_all`` ran the list in sorted path order, so a reader (test_the_hollow_skips_only_the_
 instrument, test_the_hollow_anchor_ignores_instrument_commits) ran before the proofs whose seals
@@ -120,6 +120,22 @@ def a_reader_runs_after_the_seals_it_reads():
         own = device._read_seals_read(str(out) + ".seals",
                                       str(R / "cairn/devices/tester/proofs/test_hollow.py"))
         assert own == [], f"a proof's own seal was counted as a read: {own}"
+        # n=10: a seal found through ``git ls-files`` was found by listing too (test_hollow
+        # hashes every tracked file), so the same named read under a listed tree is no edge.
+        lister = comp / "proofs" / "test_lister.py"
+        lister.write_text(
+            "import subprocess\nfrom pathlib import Path\n"
+            f"subprocess.run(['git', '-C', {str(R)!r}, 'ls-files'], capture_output=True)\n"
+            f"Path({str(R / REAL_SEAL)!r}).read_text()\n")
+        out2 = root / "closure2.json"
+        done = subprocess.run([sys.executable, "-c", device._CLOSURE_RUNNER, str(out2), str(lister)],
+                              capture_output=True, text=True, timeout=120)
+        assert done.returncode == 0, f"the runner failed: {done.stderr[-400:]}"
+        raw2 = json.loads(Path(str(out2) + ".seals").read_text())
+        assert REAL_SEAL in [Path(s).resolve().relative_to(R.resolve()).as_posix()
+                             for s in raw2["opened"]], f"the seal was not opened — vacuous: {raw2}"
+        got2 = device._read_seals_read(str(out2) + ".seals", str(lister))
+        assert got2 == [], f"a seal under a tree git ls-files listed was counted as a read: {got2}"
     # (b) the order: a_reader sorts first and reads z_read's seal, so it runs after it.
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)

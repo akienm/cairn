@@ -110,7 +110,7 @@ if sys.path and sys.path[0] == "":
 _executed = set()
 # THE SEALS THE RUN READ (ticket a76fac6b650a): each validations/*.json opened for reading, and
 # each validations directory listed, so the reader can drop a seal found by listing (a corpus scan).
-_seals, _listed = set(), set()
+_seals, _listed, _trees = set(), set(), set()
 _WRITE = os.O_WRONLY | os.O_RDWR | os.O_APPEND | os.O_CREAT
 
 
@@ -131,6 +131,16 @@ def _audit(event, args):
         d = os.path.abspath(os.fsdecode(args[0]))
         if os.path.basename(d) == "validations":
             _listed.add(d)
+    elif event == "subprocess.Popen" and len(args) > 1:
+        # ``git ls-files`` lists a whole tree: every seal it names was found by listing (n=10,
+        # test_hollow hashes each tracked file). The tree is ``-C <dir>``, else the cwd.
+        argv = [os.fsdecode(a) for a in (args[1] if isinstance(args[1], (list, tuple)) else [args[1]])
+                if isinstance(a, (str, bytes, os.PathLike))]
+        if argv and os.path.basename(argv[0]) == "git" and "ls-files" in argv:
+            cwd = args[2] if len(args) > 2 and args[2] else os.getcwd()
+            if "-C" in argv[:-1]:
+                cwd = os.path.join(os.fsdecode(cwd), argv[argv.index("-C") + 1])
+            _trees.add(os.path.abspath(os.fsdecode(cwd)))
 
 
 sys.addaudithook(_audit)
@@ -146,7 +156,7 @@ def _dump():
         with open(_out, "w") as fh:
             json.dump(files, fh)
         with open(_out + ".seals", "w") as fh:
-            json.dump({"opened": sorted(_seals), "listed": sorted(_listed)}, fh)
+            json.dump({"opened": sorted(_seals), "listed": sorted(_listed), "trees": sorted(_trees)}, fh)
     except OSError:
         pass
 
@@ -227,7 +237,9 @@ def _read_seals_read(path: str, proof_path: str) -> list[str] | None:
     A seal whose validations directory the same run listed is dropped: it was found by a
     corpus scan, and counting a scan as a read makes two scanning proofs a cycle by
     construction (measured n=9: test_validation_store and the census tooth of
-    test_a_change_reseals_only_its_own_components_proofs). The proof's own seal is dropped too —
+    test_a_change_reseals_only_its_own_components_proofs). A seal under a tree the run listed
+    with ``git ls-files`` is dropped for the same reason (n=10: test_hollow hashes every tracked
+    file and read the hollow readers' seals that way). The proof's own seal is dropped too —
     a proof reading its own last seal is no order against anyone. ``reseal.order_by_seals_read``
     is the reader."""
     try:
@@ -239,6 +251,7 @@ def _read_seals_read(path: str, proof_path: str) -> list[str] | None:
         return None
     root = Path(__file__).resolve().parents[3]
     listed = {Path(d).resolve() for d in raw.get("listed") or [] if isinstance(d, str)}
+    trees = [Path(d).resolve() for d in raw.get("trees") or [] if isinstance(d, str)]
     own = Path(proof_path).resolve()
     own = own.parent.parent / "validations" / (own.stem + ".json")
     out = set()
@@ -246,7 +259,8 @@ def _read_seals_read(path: str, proof_path: str) -> list[str] | None:
         if not isinstance(s, str):
             continue
         p = Path(s).resolve()
-        if p.parent in listed or p == own or not p.is_relative_to(root):
+        if (p.parent in listed or any(p.is_relative_to(t) for t in trees)
+                or p == own or not p.is_relative_to(root)):
             continue
         out.add(p.relative_to(root).as_posix())
     return sorted(out)

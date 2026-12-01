@@ -2,24 +2,22 @@
   {
     "claim": "proof test_the_hollow_anchor_ignores_instrument_commits.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-01T11:14:35",
+    "date": "2026-12-01T13:52:47",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "stdout_tail": ".\n  ok   test_a_red_or_stale_seal_reds_the_standing_reader\n.\n  ok   test_the_standing_tooth_runs_no_proof\n                                                                    [100%]\n=================================== FAILURES ===================================\n_________________ test_the_anchor_and_hollow_proofs_stay_green _________________\n\n    def test_the_anchor_and_hollow_proofs_stay_green():\n        \"\"\"The named standing proofs each stand proven RIGHT NOW: read from their seals,\n        fingerprint included, never re-run (ticket 50987e27621c).\"\"\"\n        bad = _unproven(STANDING)\n>       assert not bad, \"a standing proof's seal does not stand: %s\" % bad\nE       AssertionError: a standing proof's seal does not stand: [('cairn/devices/tester/proofs/test_the_hollow_measures_the_repaired_build.py', 'the seal on /home/akien/dev/src/cairn/cairn/devices/tester/proofs/test_the_hollow_measures_the_repaired_build.py is green, dated 2026-12-01T07:12:02 — and its HORIZON HAS CLOSED: the fingerprint over the 15 file(s) the proof imports was 2ba4621ccd3b… when it was sealed and is 6d28f43b82b6… now, so the code moved under the proof. Re-run the proof (Law 3: a VALIDATION expires)')]\nE       assert not [('cairn/devices/tester/proofs/test_the_hollow_measures_the_repaired_build.py', 'the seal on /home/akien/dev/src/cairn...s sealed and is 6d28f43b82b6… now, so the code moved under the proof. Re-run the proof (Law 3: a VALIDATION expires)')]\n\ntest_the_hollow_anchor_ignores_instrument_commits.py:222: AssertionError\n=========================== short test summary info ============================\nFAILED test_the_hollow_anchor_ignores_instrument_commits.py::test_the_anchor_and_hollow_proofs_stay_green\n1 failed, 4 passed in 35.45s",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-3454893-ak9_mlhj outlived its run under pid 3454917 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-3454893-ak9_mlhj --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-3454893-llouqztz outlived its run under pid 3454941 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "returncode": 0,
+      "stdout_tail": ".\n  ok   test_a_proofs_only_repair_does_not_bound_the_anchor\n.\n  ok   test_a_source_rebuild_still_bounds_the_anchor\n.\n  ok   test_the_anchor_and_hollow_proofs_stay_green\n.\n  ok   test_a_red_or_stale_seal_reds_the_standing_reader\n.\n  ok   test_the_standing_tooth_runs_no_proof\n                                                                    [100%]\n5 passed in 35.51s",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-3495215-6zr9uem2 outlived its run under pid 3495240 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-3495215-6zr9uem2 --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-3495215-bpg7t60k outlived its run under pid 3495274 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
         "test_a_proofs_only_repair_does_not_bound_the_anchor",
         "test_a_source_rebuild_still_bounds_the_anchor",
+        "test_the_anchor_and_hollow_proofs_stay_green",
         "test_a_red_or_stale_seal_reds_the_standing_reader",
         "test_the_standing_tooth_runs_no_proof"
       ],
-      "teeth_red": [
-        "test_the_anchor_and_hollow_proofs_stay_green",
-        "test_the_hollow_anchor_ignores_instrument_commits"
-      ],
-      "test": "test-8e4886af404c",
+      "teeth_red": [],
+      "test": "test-9f42ab99e81c",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -46,8 +44,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8e4886af404c",
-      "source_fingerprint": "19594bdb897504be239c437c70dc3e48d91f812de2cbc407ef67cd02fccb60c4",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-9f42ab99e81c",
+      "source_fingerprint": "d0740640c01b7a5cd7a0f1608dba9e90e40582cd7827cb97552088a9c032b83e",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -101,48 +99,39 @@
       ],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3437898-istfftvl/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3477727-xe5eko66/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 13,
           "paths": [
             "logs/bus.log",
-            "logs/tester/0/20261201.181404.076693.TesterDevice.run_proof.json",
-            "logs/tester/0/20261201.181412.862436.TesterDevice.run_proof.json",
-            "logs/tester/0/20261201.181421.586676.TesterDevice.run_proof.json",
-            "logs/tester/0/20261201.181430.157392.TesterDevice.run_proof.json",
-            "logs/tester/0/runs/test-140de440a7fb/stderr.txt",
-            "logs/tester/0/runs/test-140de440a7fb/stdout.txt",
-            "logs/tester/0/runs/test-1a5c8e385dd0/stderr.txt",
-            "logs/tester/0/runs/test-1a5c8e385dd0/stdout.txt",
-            "logs/tester/0/runs/test-8a3c7eb230b5/stderr.txt",
-            "logs/tester/0/runs/test-8a3c7eb230b5/stdout.txt",
-            "logs/tester/0/runs/test-d9f6ee4a5e02/stderr.txt",
-            "logs/tester/0/runs/test-d9f6ee4a5e02/stdout.txt"
+            "logs/tester/0/20261201.205215.545710.TesterDevice.run_proof.json",
+            "logs/tester/0/20261201.205224.071788.TesterDevice.run_proof.json",
+            "logs/tester/0/20261201.205232.845140.TesterDevice.run_proof.json",
+            "logs/tester/0/20261201.205241.722123.TesterDevice.run_proof.json",
+            "logs/tester/0/runs/test-7e72b4c97d0a/stderr.txt",
+            "logs/tester/0/runs/test-7e72b4c97d0a/stdout.txt",
+            "logs/tester/0/runs/test-82483abc1ed6/stderr.txt",
+            "logs/tester/0/runs/test-82483abc1ed6/stdout.txt",
+            "logs/tester/0/runs/test-954d9c2da451/stderr.txt",
+            "logs/tester/0/runs/test-954d9c2da451/stdout.txt",
+            "logs/tester/0/runs/test-a4983e152cb9/stderr.txt",
+            "logs/tester/0/runs/test-a4983e152cb9/stdout.txt"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 2950390461,
-          "disk_bytes": 3115859968,
-          "entries": 64221,
+          "bytes": 2950399953,
+          "disk_bytes": 3115872256,
+          "entries": 64222,
           "builds": 1,
-          "reuses": 59
+          "reuses": 61
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8e4886af404c/sealed"
-      },
-      "reseal_ladder": {
-        "proof_sha256": "5f42504ab4eddc6c71300890adfedab13be5f5c7839320dd2d1cfb201527619a",
-        "opened": "2026-12-01T11:14:36",
-        "last_red": "2026-12-01T11:14:36",
-        "passes": 1,
-        "rung": 3,
-        "trouble": "seal-red-cairn-devices-tester-proofs-test-the-hollow-anchor-ignores-instrument-commits",
-        "ruling": null
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-9f42ab99e81c/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

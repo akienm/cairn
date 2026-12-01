@@ -31,12 +31,22 @@ refused never lands (cast_ticket writes nothing on a refusal).
 
 OUTLINE CHECK (ticket a5be53f269ac). Each cast is read beside the component outline by
 codemother's published ``cairn outlinecheck <id>`` (its charter's public_interface; the tester
-imports none of it, RULE 1), once per cast and in sequence, before the commit. The BUILDME lane
+imports none of it, RULE 1), once per cast and in sequence, before the run's one ask. The BUILDME lane
 the_ticket_was_checked_against_the_outline refuses a ticket no check has read, and before this
 every tester-cast ticket stalled there (133df5f7de08, 8d6936a7d080, measured 2026-11-15). The
-record and the questions it opened ride the cast's commit. A check that fails raises a tester
-trouble naming the ticket, and the cast still commits (Law 7: loud, nothing lost). Cost: one
+record and the questions it opened are the outline check's own writes and land through its
+own door (RULE 1). A check that fails raises a tester
+trouble naming the ticket, and the cast still lands (Law 7: loud, nothing lost). Cost: one
 Haiku read per cast, two when the first fails the schema; never two at once.
+
+LAND (ticket bf21d1522d1c, outline 9.4.15). The tester runs no git in the commons and sends no
+ask of its own. Each cast lands through the cast door, which under the house commons is one ask
+of codemother's commons machine and one commit on main (ticket 53bc5a4f001b); under any other
+root (a scratch store) it writes through the artifact door and asks nothing. The old D7 is gone
+with the N-writer tree it guarded: ``_hold`` waited behind another writer's staged changes, and
+with one writer there is nothing staged to wait behind. A refused ask raises that cast and every
+one after it as a ``red_tickets:held:`` trouble, the kind recheck.py already clears once the red
+is fixed, so none is lost.
 """
 from __future__ import annotations
 
@@ -71,7 +81,7 @@ class RedTicketRefused(DiagnosticBase, RuntimeError):
 
 
 class StoreUnreachable(RedTicketRefused):
-    """The ticket store is in no git tree, so no cast can commit in the same act (D7). A run
+    """The ticket store is in no git tree, so no cast can land in a commit. A run
     whose checkout has no commons beside it (a hollow or build worktree) meets this; the run
     that measured the red goes on, and the red stays in its own record (FIXME 1)."""
 
@@ -292,14 +302,8 @@ def _no_hook_env() -> dict:
     return {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
 
 
-def _git(top: Path, *args: str) -> subprocess.CompletedProcess:
-    return subprocess.run(["git", "-C", str(top), *args], capture_output=True, text=True,
-                          encoding="utf-8", errors="replace", env=_no_hook_env(), **windowless_kwargs())
-
-
 def _commons_top(tickets_dir, repo: Path) -> Path:
-    """The git tree the store lives in. A store outside git cannot commit in the same act, and
-    a cast that cannot commit is dirt that refuses every crossing after it: loud (Law 7).
+    """The commons the store lives in.
 
     A store reached through the checkout's own CairnCommons when that is a symlink into another
     checkout is not this run's to write (ticket 58e242c8be4f, Law 6): measured 2026-11-19, a
@@ -318,76 +322,40 @@ def _commons_top(tickets_dir, repo: Path) -> Path:
             raise StoreUnreachable("*", "commit", [
                 f"the ticket store {d} is reached through {own}, a symlink to {target}: "
                 "that commons belongs to another checkout, so this run casts nothing there"])
-    got = _git(d, "rev-parse", "--show-toplevel")
-    if got.returncode != 0:
-        raise StoreUnreachable("*", "commit", [f"the ticket store {d} is in no git tree: "
-                                               f"{got.stderr.strip()}"])
-    return Path(got.stdout.strip())
+    # A store outside git has no commons a commit could land in: loud (Law 7, FIXME 1 of
+    # 207c4074b3d5). Read from the tree's own ``.git`` entry (a directory, or a worktree's file),
+    # not asked of git: the tester runs no git in the commons (ticket bf21d1522d1c), and whether
+    # that commons is the house's, and so the machine's to commit, is the commons client's call.
+    here = Path(d).resolve()
+    for top in (here, *here.parents):
+        if (top / ".git").exists():
+            return top
+    raise StoreUnreachable("*", "commit", [f"the ticket store {d} is in no git tree: no .git "
+                                           f"at {here} or above it"])
 
 
-def _staged(top: Path) -> list[str]:
-    got = _git(top, "diff", "--cached", "--name-only")
-    if got.returncode != 0:
-        raise RedTicketRefused("*", "commit", [f"git diff --cached in {top}: {got.stderr.strip()}"])
-    return [x for x in got.stdout.splitlines() if x.strip()]
-
-
-def _named_paths(plan: Path, berth: Path, top: Path) -> list[str]:
-    """Every file one cast wrote, named: the plan, its state and log beside it, the berth
-    carried into the commons, and the commons journal."""
-    from cairn.tools.base.ticket_file import state_path
-    from cairn.tools.base.ticket_log import log_path
-    out = [plan, state_path(plan), log_path(plan),
-           top / "berths" / berth.parent.name / berth.name, top / ".artifact-journal.jsonl"]
-    return [Path(x).resolve().relative_to(top.resolve()).as_posix() for x in out if Path(x).is_file()]
-
-
-def _commit(plans: list, top: Path, keys: list[str], extra=()) -> str:
-    """Stage each cast's files by name and commit those paths. No push: the next pull or push
-    carries it (decision D7, orchestrator 2026-11-13). ``extra`` is what the outline checks
-    wrote (ticket a5be53f269ac).
-
-    THE COMMIT NAMES ITS PATHS (ticket c54fd914f05a). A plain commit hands the commons'
-    pre-commit hook the shared index, and the artifact check refuses that (ticket 23c822fe8095):
-    measured 2026-11-16, every cast from a worktree was refused and left staged, and the next
-    red was then held behind it. ``git commit -- <paths>`` hands the hook git's --only index."""
-    named: list[str] = []
-    for plan, berth in plans:
-        named += [x for x in _named_paths(plan, berth, top) if x not in named]
-    for x in extra:
-        rel = Path(x).resolve().relative_to(top.resolve()).as_posix()
-        if rel not in named:
-            named.append(rel)
-    message = (f"tester: ticketed {len(plans)} new red(s)/orphan(s) (ticket 207c4074b3d5)\n\n"
-               + "\n".join(keys))
-    for step in (["add", "--", *named], ["commit", "-q", "-m", message, "--", *named]):
-        got = _git(top, *step)
-        if got.returncode != 0:
-            raise RedTicketRefused(keys[0] if keys else "*", "commit",
-                                   [f"git {step[0]} in {top}: {(got.stderr or got.stdout).strip()}"])
-    return _git(top, "rev-parse", "HEAD").stdout.strip()
-
-
-def _hold(items: list[dict], staged: list[str], top: Path, run_record) -> None:
-    """Another writer's changes are staged: cast nothing, commit nothing, and raise every
-    would-be cast as a trouble so nothing is lost (decision D7)."""
+def _held(items: list[dict], top: Path, run_record, reason: str) -> None:
+    """The commons machine refused a cast's ask: raise that cast and every one after it as a
+    trouble so nothing is lost (ticket bf21d1522d1c). The ``red_tickets:held:`` kind is the one
+    recheck.py clears once the red is fixed."""
     from cairn.tools.base.diagnostic import ModuleRaiser
     raiser = ModuleRaiser("tester", roots=ROOTS["raiser"])
     for item in items:
         raiser.raise_trouble(
             f"red_tickets:held:{item['keys'][0]}",
-            why=f"the tester found {item['path']} {item['kind']} and could not ticket it: the "
-                f"commons tree {top} holds someone else's staged changes, and a cast commits "
-                "in the same act (ticket 207c4074b3d5 D7)",
+            why=f"the tester found {item['path']} {item['kind']} and could not land its ticket: "
+                f"codemother's commons machine refused the cast's ask ({reason}) "
+                "(ticket bf21d1522d1c)",
             detail={"kind": item["kind"], "path": item["path"], "keys": item["keys"],
                     "record": str(run_record or item.get("record") or item["path"]),
-                    "staged_by_another": staged, "commons": str(top)})
+                    "refused": reason, "commons": str(top)})
 
 
 def _outline_check(plan: Path, repo: Path, top: Path) -> list[Path]:
     """Run ``cairn outlinecheck`` over one cast and return the files it wrote (the record and
-    each question it opened). A check that fails raises a tester trouble and returns what it
-    wrote, so the cast still commits (ticket a5be53f269ac)."""
+    each question it opened). Those writes are the check's own and land through its own door
+    (ticket 86f6c0ca7e86). A check that fails raises a tester trouble and returns what it wrote;
+    the cast has already landed (ticket a5be53f269ac)."""
     tid = plan.name.split("-", 1)[0]
     env = dict(_no_hook_env(), CAIRN_ARTIFACT_ROOTS=json.dumps(
         {"cairn": str(repo), "CairnCommons": str(top)}))
@@ -439,9 +407,10 @@ def ticket_what_is_new(results, *, scan_orphans: bool = False, repo_root=None,
     cast. ``results`` are run_proof records or reseal results; ``scan_orphans`` is a whole-tree
     run's. A door's refusal raises RedTicketRefused (Law 7).
 
-    D7: what the run casts it commits in the same act, staged by name, plain commit, no push.
-    When the commons holds someone else's staged changes it casts nothing, raises one trouble
-    per would-be cast, and returns []."""
+    LAND: each cast lands through the cast door, which makes it one ask of codemother's commons
+    machine under the house commons (ticket 53bc5a4f001b); the tester sends no ask and makes no
+    commit of its own (ticket bf21d1522d1c). A refused ask raises that cast and every one after
+    it as a trouble, and the run goes on with what landed."""
     repo = _repo(repo_root)
     tickets_dir = tickets_dir if tickets_dir is not None else ROOTS["tickets"]
     items = red_keys(results, repo) + (orphan_keys(repo) if scan_orphans else [])
@@ -457,17 +426,16 @@ def ticket_what_is_new(results, *, scan_orphans: bool = False, repo_root=None,
     if not new:
         return []
     top = _commons_top(tickets_dir, repo)
-    staged = _staged(top)
-    if staged:
-        _hold(new, staged, top, run_record)
-        return []
-    cast, checked = [], []
+    from cairn.devices.codemother.tools.commons_client.client import CommonsAskRefused
+    cast = []
     try:
-        for item in new:
-            cast.append(_cast(item, repo, run_record, tickets_dir))
-    finally:   # a refusal mid-run still commits what landed before it: no dirt left behind
-        if cast:
-            for plan, _ in cast:   # in sequence: one read at a time (ticket a5be53f269ac)
-                checked += _outline_check(plan, repo, top)
-            _commit(cast, top, [k for item in new[:len(cast)] for k in item["keys"]], checked)
+        for n, item in enumerate(new):
+            try:
+                cast.append(_cast(item, repo, run_record, tickets_dir))
+            except CommonsAskRefused as exc:
+                _held(new[n:], top, run_record, str(exc))
+                break
+    finally:   # a door's refusal mid-run still checks what was cast before it
+        for plan, _ in cast:   # in sequence: one read at a time (ticket a5be53f269ac)
+            _outline_check(plan, repo, top)
     return [plan for plan, _ in cast]

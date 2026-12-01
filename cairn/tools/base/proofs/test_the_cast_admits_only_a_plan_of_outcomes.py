@@ -8,7 +8,11 @@ carries decisions, so a ticket is born in the new shape ... the door seeds no de
    empty is refused, a lack naming outcomes, and nothing lands; a well-formed outcomes doc casts;
 3. the_door_seeds_no_decisions: an outcomes cast whose sorted berth carries a builder_check lands
    with no decisions key, and cast_ticket's source no longer calls _sorted_builder_check nor
-   carries the (d3) decisions-line check.
+   carries the (d3) decisions-line check;
+6. the_base_cast_proofs_cast_outcomes: the two proofs whose teeth asserted the old door
+   (test_a_cast_seeds_decisions_from_builder_check, test_the_cast_refuses_decisions_a_rehearsal_
+   cannot_read) and their validations are gone, and each base proof that casts a fixture names
+   outcomes in it (the chart's criteria run the eight and read them green).
 
 Every tooth casts into a SCRATCH commons through ``artifact.set_diagnostic_roots``, restored in
 ``finally``; the store charter is copied from the commons beside this checkout (else the home one).
@@ -31,6 +35,7 @@ PROVES = {
         "1": "a_plan_carrying_decisions_is_refused",
         "2": "a_plan_without_outcomes_is_refused",
         "3": "the_door_seeds_no_decisions",
+        "6": "the_base_cast_proofs_cast_outcomes",
     },
 }
 
@@ -147,6 +152,27 @@ def tooth_3(tmp: Path, tickets: Path) -> None:
         check(name, False, f"{type(exc).__name__}: {exc}")
 
 
+RETIRED = ["test_a_cast_seeds_decisions_from_builder_check",
+           "test_the_cast_refuses_decisions_a_rehearsal_cannot_read"]
+CASTERS = ["test_a_cast_carries_its_berths_to_the_commons", "test_the_census_reads_a_house_cast_by_the_machine_trailer",
+           "test_the_cast_refuses_a_plan_that_is_prose", "test_a_ticket_names_its_model",
+           "test_a_cast_refuses_another_tickets_sorted_berth", "test_a_bug_that_brings_a_new_proof_is_refused_at_cast",
+           "test_a_cast_is_a_commit_by_the_commons_machine", "test_a_bug_ticket_casts_with_the_red_it_fixes"]
+
+
+def tooth_6() -> None:
+    name = PROVES["d415ab2bcf29"]["6"]
+    try:
+        base = REPO / "cairn" / "tools" / "base"
+        left = [str(x.relative_to(REPO)) for r in RETIRED
+                for x in (base / "proofs" / f"{r}.py", base / "validations" / f"{r}.json") if x.exists()]
+        bare = [c for c in CASTERS
+                if '"outcomes"' not in (base / "proofs" / f"{c}.py").read_text(encoding="utf-8")]
+        check(name, not left and not bare, f"retired still present={left}; casters naming no outcomes={bare}")
+    except Exception as exc:  # noqa: BLE001
+        check(name, False, f"{type(exc).__name__}: {exc}")
+
+
 def main() -> int:
     from cairn.tools.artifact import artifact as A
     from cairn.tools.scratch.scratch import scratch_dir
@@ -163,6 +189,7 @@ def main() -> int:
         tooth_1(tmp, tickets)
         tooth_2(tmp, tickets)
         tooth_3(tmp, tickets)
+        tooth_6()
     finally:
         A.set_diagnostic_roots(None)
     print(f"\n{'GREEN' if not FAILURES else 'RED — ' + str(len(FAILURES)) + ' failure(s)'}")

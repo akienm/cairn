@@ -17,6 +17,16 @@ the outline check, which reads with a model, is stood down.
      bounds.in holds both;
   3. an orphan cast carries no writes_to and its how does not name 9.4.2.3.7.6.
 
+Ticket d415ab2bcf29 (the cast door admits only a plan of outcomes, outline 9.3.5.1.2.1):
+
+  4. a red casts as one outcome {n: 1, claim: the falsifier, writes_to: [the proof, its
+     validation], reads: [the proof], after: []} and an orphan as one outcome with empty writes_to
+     reading the orphaned file; neither carries decisions or a falsifier, and the door admits both.
+
+Tooth 1 read the question from D1, the decision the cast door seeded from the sorted berth's
+builder_check. d415ab2bcf29 retires that seed (the door seeds no decisions), so tooth 1 now reads
+the same words where they ride: the ticket's how and the sorted berth's builder_check.
+
     bin/cairn test cairn/devices/tester/proofs/test_a_red_cast_asks_code_or_tooth_and_names_its_writes.py
 """
 from __future__ import annotations
@@ -38,7 +48,9 @@ from cairn.tools.scratch.scratch import scratch_dir  # noqa: E402
 # "an orphan cast carries neither" beside them.
 PROVES = {"f0c42d0a713b": {
     "1": "test_a_red_cast_asks_whether_the_code_or_the_tooth_is_wrong",
-    "2": "test_a_red_cast_names_the_proof_and_its_validation_in_writes_to"}}
+    "2": "test_a_red_cast_names_the_proof_and_its_validation_in_writes_to"},
+    "d415ab2bcf29": {
+    "4": "test_a_red_and_an_orphan_cast_as_one_outcome"}}
 
 PROOF = "cairn/a/proofs/test_a.py"
 SEAL = "cairn/a/validations/test_a.json"
@@ -93,7 +105,10 @@ def _restore():
 def _cast(w, item: dict) -> dict:
     got = w.red_tickets._cast(item, w.repo, None, w.commons / "tickets")
     path = got[0] if isinstance(got, tuple) else got
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+    doc = json.loads(Path(path).read_text(encoding="utf-8"))
+    if isinstance(got, tuple):  # the berth the sorted door printed (the ticket keeps it in its state)
+        doc["_berth"] = str(got[1])
+    return doc
 
 
 def _red(w) -> dict:
@@ -106,11 +121,10 @@ def _orphan(w) -> dict:
                      "why": "testing: no component's intention claims it"})
 
 
-def _d1(doc: dict) -> str:
-    for d in doc.get("decisions") or doc.get("outcomes") or []:
-        if d.get("n") == 1:
-            return str(d.get("text") or d.get("claim") or "")
-    return ""
+def _builder_check(doc: dict) -> str:
+    """The sorted berth's builder_check: where the cast's own answers ride since d415ab2bcf29."""
+    berth = json.loads(Path(doc["_berth"]).read_text(encoding="utf-8"))
+    return str((berth.get("answers") or {}).get("builder_check") or "")
 
 
 def _asks(text: str) -> list[str]:
@@ -128,7 +142,7 @@ def test_a_red_cast_asks_whether_the_code_or_the_tooth_is_wrong(monkeypatch):
     try:
         doc = _red(w)
         assert not _asks(doc["how"]), (_asks(doc["how"]), doc["how"])
-        assert not _asks(_d1(doc)), (_asks(_d1(doc)), _d1(doc))
+        assert not _asks(_builder_check(doc)), (_asks(_builder_check(doc)), _builder_check(doc))
     finally:
         _restore()
 
@@ -150,6 +164,22 @@ def test_an_orphan_cast_is_left_as_it_was(monkeypatch):
         assert "writes_to" not in doc, doc.get("writes_to")
         assert "9.4.2.3.7.6" not in doc["how"], doc["how"]
         assert doc["bounds"]["in"] == [STRAY], doc["bounds"]
+    finally:
+        _restore()
+
+
+def test_a_red_and_an_orphan_cast_as_one_outcome(monkeypatch):
+    w = _world("outcome", monkeypatch)
+    try:
+        red, orphan = _red(w), _orphan(w)
+        for doc in (red, orphan):
+            assert "decisions" not in doc and "falsifier" not in doc, sorted(doc)
+        want_red = [{"n": 1, "claim": "the proof reseals green", "writes_to": [PROOF, SEAL],
+                     "reads": [PROOF], "after": []}]
+        want_orphan = [{"n": 1, "claim": "the path belongs to a component or is gone",
+                        "writes_to": [], "reads": [STRAY], "after": []}]
+        assert red.get("outcomes") == want_red, red.get("outcomes")
+        assert orphan.get("outcomes") == want_orphan, orphan.get("outcomes")
     finally:
         _restore()
 

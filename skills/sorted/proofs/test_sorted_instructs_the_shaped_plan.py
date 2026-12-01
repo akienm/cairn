@@ -12,6 +12,12 @@ Measured 2026-11-05: skills/sorted/SKILL.md's cast step listed the 15 required f
 3. clause_3_a_prose_falsifier_in_the_example_is_refused: the same block with its falsifier
    replaced by a string is refused, naming the falsifier.
 
+Ticket d415ab2bcf29 (the cast door admits only a plan of outcomes, outline 9.3.5.1.2.1):
+
+5. clause_5_the_example_is_a_plan_of_outcomes: the example carries outcomes and no decisions or
+   falsifier, and casts through the door. Tooth 2 compares whichever plan shapes the example
+   carries (it named falsifier and decisions; the plan is outcomes now).
+
 ``cast_ticket`` is resolved at tooth time; the scratch commons is reached through
 ``artifact.set_diagnostic_roots``, restored in ``finally``.
 
@@ -33,6 +39,9 @@ PROVES = {
         "1": "clause_1_skill_md_carries_one_shaped_example",
         "2": "clause_2_the_example_is_admitted_by_the_cast_door",
         "3": "clause_3_a_prose_falsifier_in_the_example_is_refused",
+    },
+    "d415ab2bcf29": {
+        "5": "clause_5_the_example_is_a_plan_of_outcomes",
     },
 }
 
@@ -84,9 +93,10 @@ def tooth_2(tmp: Path, tickets: Path) -> None:
         example = json.loads(_examples()[0])
         p = cast_ticket(_fixture(tmp, "02a40000b001", example), actor="proof-actor", tickets_dir=tickets)
         got = json.loads(p.read_text(encoding="utf-8"))
-        kept = all(json.dumps(got.get(k)) == json.dumps(example.get(k))
-                   for k in ("falsifier", "decisions", "bounds", "measured"))
-        check(name, kept and all(k in example for k in ("falsifier", "decisions", "bounds", "measured")),
+        shapes = [k for k in ("outcomes", "constraints", "falsifier", "decisions", "bounds", "measured")
+                  if k in example]
+        kept = all(json.dumps(got.get(k)) == json.dumps(example.get(k)) for k in shapes)
+        check(name, kept and all(k in example for k in ("bounds", "measured")),
               f"landed {p.name}; shapes kept {kept}")
     except Exception as exc:  # noqa: BLE001
         check(name, False, f"{type(exc).__name__}: {exc}")
@@ -111,6 +121,23 @@ def tooth_3(tmp: Path, tickets: Path) -> None:
         check(name, False, f"{type(exc).__name__}: {exc}")
 
 
+def tooth_5(tmp: Path, tickets: Path) -> None:
+    name = PROVES["d415ab2bcf29"]["5"]
+    try:
+        from cairn.tools.base.transitions import CastRefused, cast_ticket
+        example = json.loads(_examples()[0])
+        shaped = bool(example.get("outcomes")) and "decisions" not in example and "falsifier" not in example
+        try:
+            p, lacks = cast_ticket(_fixture(tmp, "d4150000b005", example), actor="proof-actor",
+                                   tickets_dir=tickets), None
+        except CastRefused as exc:
+            p, lacks = None, list(exc.lacks)
+        check(name, shaped and p is not None,
+              f"outcomes and no decisions/falsifier={shaped}; cast={p is not None} lacks={lacks}")
+    except Exception as exc:  # noqa: BLE001
+        check(name, False, f"{type(exc).__name__}: {exc}")
+
+
 def main() -> int:
     from cairn.tools.artifact import artifact as A
     from cairn.tools.base.ticket_log import _LIVE_CHARTER
@@ -128,6 +155,7 @@ def main() -> int:
         tooth_1()
         tooth_2(tmp, tickets)
         tooth_3(tmp, tickets)
+        tooth_5(tmp, tickets)
     finally:
         A.set_diagnostic_roots(None)
     print(f"\n{'GREEN' if not FAILURES else 'RED — ' + str(len(FAILURES)) + ' failure(s)'}")

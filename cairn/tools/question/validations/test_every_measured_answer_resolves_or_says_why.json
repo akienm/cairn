@@ -2,20 +2,21 @@
   {
     "claim": "proof test_every_measured_answer_resolves_or_says_why.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-11-30T07:55:53",
+    "date": "2026-11-30T17:21:30",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "stdout_tail": "  PASS  test_every_live_measured_answer_resolves_or_is_marked\n  PASS  test_every_live_address_resolves_and_answered_by_names_it\n  PASS  test_the_scanner_reds_the_planted_dangling_answers\n\nGREEN — all 3 teeth pass",
+      "returncode": 1,
+      "stdout_tail": "  FAIL  test_every_live_measured_answer_resolves_or_is_marked: AssertionError: 1 of 421: [('open-37c1bfd51b7e', '/home/akien/dev/src/CairnCommons/measurements/questions/open-37c1bfd51b7e-cast-door-shape-lacks-2026-11-30.json')]\n  PASS  test_every_live_address_resolves_and_answered_by_names_it\n  PASS  test_the_scanner_reds_the_planted_dangling_answers\n\nRED — 1 failed",
       "stderr_tail": "",
       "teeth_green": [
-        "test_every_live_measured_answer_resolves_or_is_marked",
         "test_every_live_address_resolves_and_answered_by_names_it",
         "test_the_scanner_reds_the_planted_dangling_answers"
       ],
-      "teeth_red": [],
-      "test": "test-fd947bee8b06",
+      "teeth_red": [
+        "test_every_live_measured_answer_resolves_or_is_marked"
+      ],
+      "test": "test-248bbf9d75e5",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -42,8 +43,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-fd947bee8b06",
-      "source_fingerprint": "0c7978be6c19bcd9de8ad3af6e26c7f1fd8a19b6a2457e1392008b690acaf46d",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-248bbf9d75e5",
+      "source_fingerprint": "cc4eef83a2bf786097d1cc97f0c228a6cb5f951605bbbd85c07a32e2cad529fb",
       "fingerprint_closure": [
         "cairn/tools/question/__init__.py",
         "cairn/tools/question/proofs/test_every_measured_answer_resolves_or_says_why.py",
@@ -52,7 +53,7 @@
       "reached": {
         "cairn/devices/tester": "9903c8c8deb33fa19c8c39b6b5fa4a455097187062353943022f6578bac2b1a7",
         "cairn/tools/artifact": "39bc82024fe7c74f824f220c5a8c053153f53bd4017face0d82c68571b01da56",
-        "cairn/tools/base": "3990ef0423224727416803ef49dcf62f8a7b7fb6e68d39e196992f63fb325b24",
+        "cairn/tools/base": "2005f07b41029e1abd061ef974c901f9db62220ce3d13818a21b92036ca7708f",
         "cairn/tools/cgroup": "d9c305774b216b543b40f0834adf35e45bb340bb22f27e238b74a0f8c20fd18a",
         "cairn/tools/dataref": "e3d9225135fc96c88f07ed3ec06d9f6f81ac27810ba510e4661db12f6ee0fd33",
         "cairn/tools/scratch": "2ada9608199a96e4c8ce9de2da5b1d348db429a2311e4cbfa8697696fd37096c",
@@ -61,7 +62,7 @@
       },
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2179290-e6nsdmy1/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2374094-jnvsw2ja/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -70,28 +71,25 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2934969105,
-          "disk_bytes": 3098972160,
-          "entries": 63677,
+          "bytes": 2936773632,
+          "disk_bytes": 3101188096,
+          "entries": 63825,
           "builds": 1,
-          "reuses": 7
+          "reuses": 8
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-fd947bee8b06/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-248bbf9d75e5/sealed"
       },
-      "reseal_closed": {
+      "reseal_ladder": {
         "proof_sha256": "41a161ca4a4ac21195d21764990bf090bb9f9cf037ff40771b2796afe3e9a14d",
-        "opened": "2026-11-30T07:21:18",
-        "last_red": "2026-11-30T07:21:18",
+        "opened": "2026-11-30T17:21:31",
+        "last_red": "2026-11-30T17:21:31",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-tools-question-proofs-test-every-measured-answer-resolves-or-says-why",
-        "ruling": null,
-        "closed_at": "2026-11-30T07:55:53",
-        "closed_by": "cairn test --reseal",
-        "closed_proof_sha256": "41a161ca4a4ac21195d21764990bf090bb9f9cf037ff40771b2796afe3e9a14d"
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

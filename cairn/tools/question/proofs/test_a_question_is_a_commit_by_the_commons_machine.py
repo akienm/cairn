@@ -195,10 +195,10 @@ def test_opening_a_house_question_is_one_ask_carrying_the_question_and_the_ticke
         qrel = f"questions/{rec['id']}.json"
         ask = asks[0]
         assert qrel in ask, f"the ask carries {list(ask)}, not {qrel}"
-        ticket_side = [p for p in ask if p.startswith("tickets/")]
-        assert ticket_side, f"the ask carries no ticket file: {list(ask)}"
-        assert any(rec["id"] in ask[p]["content"] for p in ticket_side), \
-            "no asked ticket file names the question id"
+        # the ticket's questions field lives in its state file (the three-file ticket), so the
+        # ticket end is whichever asked ticket file names the id
+        ticket_side = [p for p in ask if p.startswith("tickets/") and rec["id"] in ask[p]["content"]]
+        assert ticket_side, f"no asked ticket file names the question id: {list(ask)}"
         assert w.head_count() == before + 1, f"{w.head_count() - before} commits for one open"
         names = _git(w.commons, "show", "--name-only", "--format=%B", "HEAD")
         assert _TRAILER in names, f"the commit is not the machine's: {names!r}"

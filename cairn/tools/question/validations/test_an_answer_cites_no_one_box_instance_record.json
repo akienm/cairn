@@ -1,21 +1,22 @@
 [
   {
     "claim": "proof test_an_answer_cites_no_one_box_instance_record.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-11-30T07:58:14",
+    "caller": "cairn test --reseal",
+    "date": "2026-11-30T17:15:42",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "stdout_tail": "ok   test_the_measured_answer_proof_reads_the_live_corpus_clean\nok   test_no_live_answer_cites_one_box_instance_space\nok   test_the_answer_door_refuses_an_instance_record\n3 passed, 0 failed",
+      "returncode": 1,
+      "stdout_tail": "FAIL test_the_measured_answer_proof_reads_the_live_corpus_clean: AssertionError: 1 of 421: [('open-37c1bfd51b7e', '/home/akien/dev/src/CairnCommons/measurements/questions/open-37c1bfd51b7e-cast-door-shape-lacks-2026-11-30.json')]\nok   test_no_live_answer_cites_one_box_instance_space\nok   test_the_answer_door_refuses_an_instance_record\n2 passed, 1 failed",
       "stderr_tail": "",
       "teeth_green": [
-        "test_the_measured_answer_proof_reads_the_live_corpus_clean",
         "test_no_live_answer_cites_one_box_instance_space",
         "test_the_answer_door_refuses_an_instance_record"
       ],
-      "teeth_red": [],
-      "test": "test-6bb43c14d29c",
+      "teeth_red": [
+        "test_the_measured_answer_proof_reads_the_live_corpus_clean"
+      ],
+      "test": "test-1722ccc0213a",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -37,14 +38,13 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-6bb43c14d29c",
-      "source_fingerprint": "e69a6b15b0252fa699d237943b05e8d67c940a8ed200356652dba68563480f47",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1722ccc0213a",
+      "source_fingerprint": "f32102cf98a5fa30a1322d22efd3c1dcfa5695893cdae821ae8934b9711d71ea",
       "fingerprint_closure": [
         "cairn/tools/question/__init__.py",
         "cairn/tools/question/proofs/test_an_answer_cites_no_one_box_instance_record.py",
@@ -52,9 +52,11 @@
         "cairn/tools/question/question.py"
       ],
       "reached": {
+        "cairn/devices/codemother": "7401b9f2e7b023e108520a790828071f6405b42f55591ec3abdebed0ff1274c7",
+        "cairn/devices/codemother/tools/commons_client": "18b9b2bf06d8e9bd757d923795b73fe792bfef1452386d9dd04ab6a70d93c8bb",
         "cairn/devices/tester": "9903c8c8deb33fa19c8c39b6b5fa4a455097187062353943022f6578bac2b1a7",
         "cairn/tools/artifact": "39bc82024fe7c74f824f220c5a8c053153f53bd4017face0d82c68571b01da56",
-        "cairn/tools/base": "3990ef0423224727416803ef49dcf62f8a7b7fb6e68d39e196992f63fb325b24",
+        "cairn/tools/base": "2005f07b41029e1abd061ef974c901f9db62220ce3d13818a21b92036ca7708f",
         "cairn/tools/cgroup": "d9c305774b216b543b40f0834adf35e45bb340bb22f27e238b74a0f8c20fd18a",
         "cairn/tools/dataref": "e3d9225135fc96c88f07ed3ec06d9f6f81ac27810ba510e4661db12f6ee0fd33",
         "cairn/tools/system_word": "2f7b98d7dac6870a75ec1269e7b4235cfde8be35e21759f24443c25b884ed0be",
@@ -62,7 +64,7 @@
       },
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2181610-0p07ym1t/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2374094-7h4xa65_/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -71,168 +73,25 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2934971394,
-          "disk_bytes": 3098968064,
-          "entries": 63677,
+          "bytes": 2936773632,
+          "disk_bytes": 3101192192,
+          "entries": 63825,
           "builds": 1,
-          "reuses": 0
+          "reuses": 4
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-6bb43c14d29c/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-1722ccc0213a/sealed"
       },
-      "hollow": {
-        "f99a691109d3": {
-          "cairn/tools/question/question.py": [
-            "test_the_answer_door_refuses_an_instance_record"
-          ],
-          "CairnCommons/questions/open-0d2c68c38eaa.json": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/questions/open-0d878d4ccf49.json": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/questions/open-173fc582ea64.json": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/questions/open-19ebd74e20f1.json": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/questions/open-26d8c3fdeaf4.json": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/questions/open-486571200e86.json": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/questions/open-535d5b2fdd6c.json": [
-            "test_no_live_answer_cites_one_box_instance_space",
-            "test_the_measured_answer_proof_reads_the_live_corpus_clean"
-          ],
-          "CairnCommons/questions/open-600478fbeebc.json": [
-            "test_no_live_answer_cites_one_box_instance_space",
-            "test_the_measured_answer_proof_reads_the_live_corpus_clean"
-          ],
-          "CairnCommons/questions/open-657492d088ef.json": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/questions/open-6d493bcba02a.json": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/questions/open-7827868b451e.json": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/questions/open-7ad7a0ff942b.json": [
-            "test_no_live_answer_cites_one_box_instance_space",
-            "test_the_measured_answer_proof_reads_the_live_corpus_clean"
-          ],
-          "CairnCommons/questions/open-7d7aea4d7a93.json": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/questions/open-7e3abbb276d1.json": [
-            "test_no_live_answer_cites_one_box_instance_space",
-            "test_the_measured_answer_proof_reads_the_live_corpus_clean"
-          ],
-          "CairnCommons/questions/open-8052b6ca1904.json": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/questions/open-8e725ce24ff8.json": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/questions/open-94bffa097602.json": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/questions/open-96f92cb3a322.json": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/questions/open-b6bcb9aa6700.json": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/questions/open-cd5220e7916c.json": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/questions/open-d1b82c58bca2.json": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/questions/open-e6412267ebf8.json": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/questions/open-f3557b9fe261.json": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/questions/open-f6670117d396.json": [
-            "test_no_live_answer_cites_one_box_instance_space",
-            "test_the_measured_answer_proof_reads_the_live_corpus_clean"
-          ],
-          "CairnCommons/measurements/questions/open-0d2c68c38eaa-measured.md": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/measurements/questions/2026-09-23-dry-rehearsal-whole-list/3dfceaa272ec.json": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/measurements/questions/open-173fc582ea64-measured.md": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/measurements/questions/open-19ebd74e20f1-measured.md": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/measurements/questions/open-26d8c3fdeaf4-measured.md": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/measurements/questions/2026-09-23-dry-rehearsal-whole-list/71d1bbfa98b0.json": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/measurements/questions/39f238fe4767-retired-owners.json": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/measurements/questions/open-6d493bcba02a-measured.md": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/measurements/questions/2026-09-23-dry-rehearsal-whole-list/336a781018ba.json": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/measurements/questions/2026-09-23-dry-rehearsal-whole-list/72e8e3509287.json": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/measurements/questions/open-8052b6ca1904-measured.md": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/measurements/questions/2026-09-23-dry-rehearsal-whole-list/728d393d70ed.json": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/measurements/questions/2026-09-23-dry-rehearsal-whole-list/201a37bf1613.json": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/measurements/questions/open-96f92cb3a322-measured.md": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/measurements/questions/2026-09-23-dry-rehearsal-whole-list/65b34c57ab71.json": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/measurements/questions/2026-09-23-dry-rehearsal-whole-list/6890cf7e4053.json": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/measurements/questions/dc945_offwindows_run_20261122.txt": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/measurements/questions/instance-bin-links-20261110.txt": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ],
-          "CairnCommons/measurements/questions/verdict-20261129T043829-18d3b73ab670.json": [
-            "test_no_live_answer_cites_one_box_instance_space"
-          ]
-        }
-      },
-      "hollow_fingerprint": {
-        "f99a691109d3": "e69a6b15b0252fa699d237943b05e8d67c940a8ed200356652dba68563480f47"
-      },
-      "hollow_anchor": {
-        "f99a691109d3": {
-          "anchor_rule": "journal",
-          "anchor_journal": "66d81b9652fe36c281265810bd4d0bde7e0ecedc",
-          "anchor_first_build": "d5afa19f43e5692ae0b328d68026763869cbd8cc",
-          "commit": "66d81b9652fe36c281265810bd4d0bde7e0ecedc"
-        }
+      "reseal_ladder": {
+        "proof_sha256": "93ec1e35a3582a17986589225493b6d90ae33292129eb2cb360274cf9fd20912",
+        "opened": "2026-11-30T17:20:08",
+        "last_red": "2026-11-30T17:20:08",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-tools-question-proofs-test-an-answer-cites-no-one-box-instance-record",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

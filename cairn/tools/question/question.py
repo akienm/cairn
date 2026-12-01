@@ -63,7 +63,7 @@ from pathlib import Path
 
 from cairn.tools.artifact import artifact as door
 from cairn.tools.base.address import ROOTS
-from cairn.tools.base.ticket_file import find_ticket, read_ticket, rewrite_ticket
+from cairn.tools.base.ticket_file import find_ticket, read_ticket, rewrite_writes
 
 QUESTIONS_DIR = Path(os.environ.get("CAIRN_QUESTIONS_DIR", ROOTS["commons"] / "questions"))
 PREFIX = "open-"
@@ -86,9 +86,22 @@ def _path(qid: str, root: Path | str | None = None) -> Path:
     return _dir(root) / f"{qid}.json"
 
 
+def _text(record: dict) -> str:
+    return json.dumps(record, indent=2, ensure_ascii=False) + "\n"
+
+
+def _land(writes: list, why: str) -> None:
+    """Every write of one act, ``[(path, verb, text), ...]``, in one ``commons_client.write_all``
+    (ticket f75814278cc8, outline 9.4.15): under the house commons that is ONE ask of codemother's
+    commons machine and one commit, so a question and the ticket that names it land together;
+    anywhere else (a scratch questions dir a proof hands the door) each goes through the artifact
+    door and nothing is asked."""
+    from cairn.devices.codemother.tools.commons_client.client import write_all
+    write_all([(str(p), v, t) for p, v, t in writes], why)
+
+
 def _write(path: Path, record: dict, *, verb: str, why: str) -> None:
-    door.write(str(path), json.dumps(record, indent=2, ensure_ascii=False) + "\n",
-               verb=verb, why=why)
+    _land([(path, verb, _text(record))], why)
 
 
 def _ticket_file(ticket: str) -> Path | None:
@@ -147,25 +160,33 @@ def measured_address(measured: str) -> str | None:
     return None
 
 
-def _link_to_ticket(ticket: str, qid: str, *, why: str) -> Path | None:
-    """The ticket-side end of the link: the ticket's ``questions`` gains ``qid`` through the
-    door's ``cast`` verb. A list appends (idempotent); a ``"none, because ..."`` string or
-    None becomes ``[qid]``; ``{q, a}`` prose entries already in a list are left alone.
-    Returns the ticket path written, or None when no ticket file exists."""
+def _link_writes(ticket: str, qid: str) -> list:
+    """The ticket-side end of the link, as the writes that land it: the ticket's ``questions``
+    gains ``qid`` under the ``cast`` verb. A list appends (idempotent: already there, no
+    writes); a ``"none, because ..."`` string or None becomes ``[qid]``; ``{q, a}`` prose entries
+    already in a list are left alone. [] when no ticket file exists."""
     tk = _ticket_file(ticket)
     if tk is None:
-        return None
+        return []
     doc = read_ticket(tk)
     have = doc.get("questions")
     if isinstance(have, list):
         if qid in have:
-            return tk
+            return []
         have = list(have) + [qid]
     else:
         have = [qid]
     doc["questions"] = have
-    rewrite_ticket(tk, doc, verb="cast", why=why)
-    return tk
+    return rewrite_writes(tk, doc, verb="cast")
+
+
+def _link_to_ticket(ticket: str, qid: str, *, why: str) -> Path | None:
+    """``_link_writes`` landed on its own. Returns the ticket path, or None when no ticket file
+    exists."""
+    writes = _link_writes(ticket, qid)
+    if writes:
+        _land(writes, why)
+    return _ticket_file(ticket)
 
 
 def links_of(doc: dict) -> list[str]:
@@ -217,9 +238,10 @@ def open_question(ticket: str, question: str, why_it_blocks: str, *,
         "answer": None, "answered_by": None, "answered_at": None, "spawned": None,
     }
     why = f"question for Akien bound to {ticket}" + (f", born of {born_of}" if born_of else "")
-    _write(_path(qid, root), record, verb="question", why=why)
-    # the other end, in the same act — a question about a ticket is named by the ticket
-    _link_to_ticket(record["ticket"], qid, why=f"{qid} opened: {why}")
+    # the other end, in the same act and the same commit — a question about a ticket is named by
+    # the ticket (f75814278cc8: one ask, so question_links_agree never reads one end alone)
+    _land([(_path(qid, root), "question", _text(record))] + _link_writes(record["ticket"], qid),
+          f"{qid} opened: {why}")
     return record
 
 
@@ -354,9 +376,8 @@ def migrate(ticket: str, question: str, answer_words: str, *, date: str, answere
         "answered_at": answered_at, "spawned": [],
         **(extra or {}),
     }
-    _write(_path(qid, root), record, verb="answer",
-           why=f"migrated {source} into the corpus as {qid}, bound to {ticket.strip()}")
-    _link_to_ticket(record["ticket"], qid, why=f"{qid} migrated from {source}")
+    _land([(_path(qid, root), "answer", _text(record))] + _link_writes(record["ticket"], qid),
+          f"migrated {source} into the corpus as {qid}, bound to {ticket.strip()}")
     return {**record, "migrated": True}
 
 
@@ -450,9 +471,8 @@ def rebind(ticket: str, root: Path | str | None = None) -> list[dict]:
         if _fold(q.get("ticket")) != berth or q.get("unreadable"):
             continue
         q["ticket"] = ticket
-        _write(_path(q["id"], root), q, verb="question",
-               why=f"{q['id']} rebound from intent berth to ticket {ticket} at /sorted")
-        _link_to_ticket(ticket, q["id"], why=f"{q['id']} rebound to {ticket} at /sorted")
+        _land([(_path(q["id"], root), "question", _text(q))] + _link_writes(ticket, q["id"]),
+              f"{q['id']} rebound from intent berth to ticket {ticket} at /sorted")
         out.append(q)
     return out
 

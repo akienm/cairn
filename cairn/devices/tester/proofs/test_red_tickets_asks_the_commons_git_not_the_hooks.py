@@ -9,14 +9,21 @@ ca9d380fe9d6). red_tickets._git handed that inherited environment to
 and failed at the first cairn-only blob. Now red_tickets drops every GIT_* from the environment
 of each git it runs, and of the outline check it fires, as reseal's _commits_touching does.
 
-  1. _staged(commons) under another repo's GIT_INDEX_FILE returns the commons' own staged list;
-  2. ticket_what_is_new under a hook's GIT_INDEX_FILE, GIT_DIR and GIT_WORK_TREE commits the cast
-     into the commons, and the other repo's index and HEAD are untouched;
+Since ticket bf21d1522d1c the tester runs no git in the commons at all: each cast is the cast
+door's one ask of codemother's commons machine, which commits it. The teeth measure that the
+hook's environment still reaches neither index, and that the cast lands in the commons.
+
+  1. ticket_what_is_new under another repo's GIT_INDEX_FILE lands the cast in the commons' own
+     commit and stages nothing, in the commons' index or the other repo's;
+  2. ticket_what_is_new under a hook's GIT_INDEX_FILE, GIT_DIR and GIT_WORK_TREE lands the cast
+     in the commons, its ask's commit holding it, and the other repo's index and HEAD are
+     untouched;
   3. the outline check the caster fires sees no GIT_* in its environment.
 
 The world: a scratch "hook" repo whose index holds a blob the commons has never seen; a scratch
 repo with one red proof and an outline; a scratch commons in git with the live store charter.
-The reader is a fake claude that records the GIT_* names in its environment.
+The reader is a fake claude that records the GIT_* names in its environment. The machine at the
+bus is a stand-in that commits each ask by name, as the machine does.
 
     bin/cairn test cairn/devices/tester/proofs/test_red_tickets_asks_the_commons_git_not_the_hooks.py
 """
@@ -37,7 +44,7 @@ if str(_REPO_ROOT) not in sys.path:
 from cairn.tools.scratch.scratch import scratch_dir  # noqa: E402
 
 PROVES = {"b0bb9743a5f4": {
-    "1": "test_staged_under_a_foreign_index_lists_the_commons_own",
+    "1": "test_a_run_under_a_foreign_index_stages_nothing_in_either_index",
     "2": "test_a_cast_under_a_hooks_env_commits_into_the_commons",
     "3": "test_the_outline_check_sees_no_hook_env"}}
 
@@ -55,6 +62,52 @@ with open(os.path.join(here, "git_env"), "a") as f:
     f.write(json.dumps(sorted(k for k in os.environ if k.startswith("GIT_"))) + "\n")
 print(json.dumps({"is_error": False, "structured_output": {"touches": [], "conflicts": []}}))
 '''
+
+
+class _Machine:
+    """testing: stands in for codemother's commons machine at the bus (ticket bf21d1522d1c; RULE 1:
+    a tester proof reaches codemother only through her published commons client). Each queueme
+    ask's writes land through the artifact door and are committed by name, as the machine does;
+    the reply carries the commit. Asks past ``accept`` are refused."""
+
+    def __init__(self, commons: Path, accept=None) -> None:
+        self.commons, self.accept, self.asks, self.shas = commons, accept, [], []
+
+    def request(self, **kw):
+        self.asks.append(kw)
+        if self.accept is not None and len(self.asks) > self.accept:
+            return {"body": {"accepted": False, "reason": "testing: refused"}}
+        from cairn.tools.artifact import artifact
+        body = kw["body"]
+        paths = []
+        for x in body["writes"]:
+            artifact.write(self.commons / x["path"], x["content"], verb=x["verb"], why=body["why"])
+            paths.append(x["path"])
+        journal = artifact.journal_path(self.commons)
+        if journal.exists():
+            paths.append(journal.relative_to(self.commons).as_posix())
+        _mgit(self.commons, "add", "--", *paths)
+        _mgit(self.commons, "commit", "-q", "-m", body["why"], "--", *paths)
+        sha = _mgit(self.commons, "rev-parse", "HEAD")
+        self.shas.append(sha)
+        return {"body": {"accepted": True, "sha": sha}}
+
+
+def _mgit(where: Path, *args: str) -> str:
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    got = subprocess.run(["git", "-C", str(where), *args], capture_output=True, text=True, env=env)
+    assert got.returncode == 0, (args, got.stderr)
+    return got.stdout.strip()
+
+
+def _wire(w, monkeypatch, accept=None) -> "_Machine":
+    """Make the scratch commons the house the commons client asks, and the stand-in its machine."""
+    from cairn.devices.codemother.tools.commons_client import client
+    from cairn.tools import bus_client
+    machine = _Machine(w.commons, accept)
+    monkeypatch.setattr(client, "HOUSE", w.commons)
+    monkeypatch.setattr(bus_client, "reach", lambda *a, **k: machine)
+    return machine
 
 
 def _git(where: Path, *args: str) -> str:
@@ -103,7 +156,9 @@ def _world(tag: str, monkeypatch) -> types.SimpleNamespace:
     A.set_diagnostic_roots({"CairnCommons": commons, "cairn": repo})
     from cairn.tools.base import transitions
     monkeypatch.setenv(transitions.PROOF_ENV, "testing-b0bb9743a5f4")
-    return types.SimpleNamespace(top=top, hook=hook, repo=repo, commons=commons, reader=reader)
+    w = types.SimpleNamespace(top=top, hook=hook, repo=repo, commons=commons, reader=reader)
+    w.machine = _wire(w, monkeypatch)
+    return w
 
 
 def _hook_env(w, monkeypatch, full: bool) -> None:
@@ -119,14 +174,18 @@ def _restore():
     A.set_diagnostic_roots(None)
 
 
-def test_staged_under_a_foreign_index_lists_the_commons_own(monkeypatch):
+def test_a_run_under_a_foreign_index_stages_nothing_in_either_index(monkeypatch):
     from cairn.devices.tester import red_tickets
     w = _world("staged", monkeypatch)
     try:
-        (w.commons / "mine.txt").write_text("testing: staged in the commons\n", encoding="utf-8")
-        _git(w.commons, "add", "--", "mine.txt")
+        hook_index = (w.hook / ".git" / "index").read_bytes()
         _hook_env(w, monkeypatch, full=False)
-        assert red_tickets._staged(w.commons) == ["mine.txt"]
+        plans = red_tickets.ticket_what_is_new([{"proof": RED, "verdict": "red", "teeth_red": ["test_it"]}])
+        assert len(plans) == 1 and len(w.machine.shas) == 1, (plans, w.machine.shas)
+        held = set(_git(w.commons, "show", "--name-only", "--format=", w.machine.shas[0]).split())
+        assert plans[0].resolve().relative_to(w.commons.resolve()).as_posix() in held, held
+        assert _git(w.commons, "diff", "--cached", "--name-only") == "", "the run staged into the commons"
+        assert (w.hook / ".git" / "index").read_bytes() == hook_index, "the run staged into the hook's index"
     finally:
         _restore()
 
@@ -142,9 +201,10 @@ def test_a_cast_under_a_hooks_env_commits_into_the_commons(monkeypatch):
         plans = red_tickets.ticket_what_is_new([{"proof": RED, "verdict": "red", "teeth_red": ["test_it"]}])
         assert len(plans) == 1, plans
         assert len(_git(w.commons, "rev-list", f"{before}..HEAD").split()) == 1
+        assert w.machine.shas == [_git(w.commons, "rev-parse", "HEAD")], "the commit is not the ask's"
         files = set(_git(w.commons, "diff", "--name-only", before, "HEAD").split())
         assert plans[0].resolve().relative_to(w.commons.resolve()).as_posix() in files, files
-        assert _git(w.commons, "status", "--porcelain", "--untracked-files=all") == ""
+        assert _git(w.commons, "diff", "--cached", "--name-only") == "", "the run left the commons staged"
         assert _git(w.hook, "rev-parse", "HEAD") == hook_head, "the cast committed into the hook's repo"
         assert (w.hook / ".git" / "index").read_bytes() == hook_index, "the cast staged into the hook's index"
     finally:

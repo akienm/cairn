@@ -180,15 +180,24 @@ def _answers_as(device: str) -> str:
     return device
 
 
+def _is_house(repo: Path | None = None) -> bool:
+    """True unless this checkout is a linked git worktree (its .git is a file). Only the house
+    repoints a live link that still resolves; a worktree's run leaves it (ticket e36513d126cf)."""
+    return not ((repo or REPO) / ".git").is_file()
+
+
 def _wire_link(script: Path, inst_bin: Path, verb: str | None = None, replaces: Path | None = None) -> None:
     """One class verb into one instance bin: bootstrap.sh's per-file rule (ticket 80a220a86873).
     Absent: link it (copy where Windows will not link). A stale link: repoint it. A real file
     that is not the class verb: leave it and say so, unless it is a copy of `replaces`, the file this
-    verb used to be (ticket 0b7a3f1d53f0). Nothing is ever pruned."""
+    verb used to be (ticket 0b7a3f1d53f0). A live link is repointed only from the house, unless it
+    dangles or names `replaces` (ticket e36513d126cf). Nothing is ever pruned."""
     at = inst_bin / (verb or script.name)
     try:
         if at.is_symlink():
-            if at.resolve() != script.resolve():
+            if at.resolve() != script.resolve() and (
+                    _is_house() or not at.exists()
+                    or (replaces is not None and at.resolve().name == replaces.name)):
                 at.unlink()
                 os.symlink(script, at)
         elif at.exists():
@@ -209,14 +218,17 @@ def _wire_link(script: Path, inst_bin: Path, verb: str | None = None, replaces: 
 
 
 def _superclaude_stale() -> bool:
-    """True when instance 0's superclaude is not the Python launcher (absent counts)."""
+    """True when instance 0's superclaude is not the Python launcher (absent or dangling counts). A
+    live link to another checkout's launcher is stale only to the house (ticket e36513d126cf)."""
     py = CLASS_ROOT / "cc" / "superclaude.py"
     at = INSTANCE_ROOT / "superclaude" / "0" / "bin" / "superclaude"
     if not py.is_file():
         return False
     try:
         if at.is_symlink():
-            return at.resolve() != py.resolve()
+            if not at.exists() or at.resolve().name != py.name:
+                return True
+            return _is_house() and at.resolve() != py.resolve()
         if not at.exists():
             return True
         bash = CLASS_ROOT / "cc" / "superclaude"

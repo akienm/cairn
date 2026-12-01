@@ -331,6 +331,17 @@
       requests, a later refusal leaves a plan on main with no state, which
       is a half-written record (Law 7). CC's decision, Q#177 (ticket
       9e3cdcd69897). - akiendelllinux_cc_0
+    - 9.4.15.2 A record only its own writer may write (a certificate:
+      TransitionGate.certify, jurisdiction.json) is committed, not written:
+      its writer writes it through the door, then asks the machine to commit
+      it. The machine commits a path only when its sha is the journal's last
+      for it, written with the verb and by the writer the ask names, and
+      refuses the whole ask otherwise, committing nothing. The commit is
+      path-limited and carries the Commons-Writer trailer, and any other
+      writer is still refused at the door. WHY: the machine is the one
+      committer of the house commons, and certify stays the one writer of a
+      certificate (Akien, 2026-10-27: "only a gate can write a certificate").
+      CC's decision (ticket 0e9e494fbed3). - akienasus_cc_0
 - 9.5 TOOLS: base, chain, tree, gate, bus_client, system_word, proof_coverage,
   orient, operator_inbox, determinism, edges, import_sieve, ticket_inspector.
 - 9.6 VERBS: activate, charter, deposit, drain, feedback, question, sealed (plus get

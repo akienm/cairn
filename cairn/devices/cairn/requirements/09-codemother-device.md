@@ -342,6 +342,17 @@
       committer of the house commons, and certify stays the one writer of a
       certificate (Akien, 2026-10-27: "only a gate can write a certificate").
       CC's decision (ticket 0e9e494fbed3). - akienasus_cc_0
+    - 9.4.15.3 A builder's voyage scripts (prove.sh, close.sh) commit, pull
+      and push only the house cairn. After their doors run they read the
+      house commons' status, and a path still dirty across three reads a
+      settle apart fails the script loud (exit 5, "COMMONS DIRTY:"). The
+      read judges no ask and writes nothing: the machine's door stays the
+      only judge of what lands (9.4.15.2), and the script only names a
+      writer that went around it. WHY: the machine holds no lock between its
+      door write and its commit, so one read would name its own work in
+      flight; dirt that outlasts it is a second writer, which 9.4.15 removes
+      and Law 7 makes loud. CC's decision, Q#189 (ticket 557e115bdff5).
+      - akienasus_cc_0
 - 9.5 TOOLS: base, chain, tree, gate, bus_client, system_word, proof_coverage,
   orient, operator_inbox, determinism, edges, import_sieve, ticket_inspector.
 - 9.6 VERBS: activate, charter, deposit, drain, feedback, question, sealed (plus get

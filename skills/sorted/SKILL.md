@@ -187,21 +187,24 @@ A ticket is a record of truth and it ENTERS the store through exactly one judge,
 `cairn.tools.base.transitions.cast_ticket`. Assemble the fields as JSON in your
 scratchpad — the caster mints the id (twelve lowercase hex, `openssl rand -hex 6`) and
 carries every required field: `id`, `title`, `date`, `owner`, `owning_intention`,
-`intention`, `why`, `traces_to`, `how`, `falsifier`, `node_class`,
+`intention`, `why`, `traces_to`, `how`, `outcomes`, `node_class`,
 `workflow_and_state`, `watchme`, `sorted_berth`, `intent_berth`, `bounds`, `measured`
 (`questions`, `chart_claim` and the rest ride along as extras) — then fire:
 
     cairn cast <scratchpad>/ticket_fields.json --actor cc
 
 **The plan is JSON data, not prose** (ticket `e4f02a1ceef5`; Akien 2026-11-05: *"should
-be json"*). The door reads four shapes from the store charter's `plan_shapes` and refuses
-each one it cannot read, by name:
+be json"*), and **the plan is outcomes** (outline 9.3.5.1.2.1, ticket `d415ab2bcf29`): the door
+refuses a doc carrying `decisions`, or one with no `outcomes`, by name. It reads these shapes
+from the store charter's `plan_shapes` and refuses each one it cannot read, by name:
 
-- **falsifier**: `{"clauses": [{"n": 1, "claim": "..."}, ...]}`, numbered 1..k. Each `n` is
-  the key the proof's `PROVES` declares for that clause, one tooth per clause.
-- **decisions**: each line carries `writes_to` and `reads`, lists of repo-relative paths
-  (empty lists are allowed). Every `reads` path must resolve to a file.
-- **bounds**: `{"in": [...], "out": [...]}`. `in` holds every decision's `writes_to`, the
+- **outcomes**: `[{"n": 1, "claim": "...", "writes_to": [...], "reads": [...], "after": []}, ...]`,
+  numbered 1..k, at most 7 (more is a split). Each `n` is the key the proof's `PROVES` declares
+  for that outcome, one tooth per outcome. `writes_to` and `reads` are lists of repo-relative
+  paths (empty lists are allowed); every `reads` path must resolve to a file. `after` names the
+  outcomes this one waits on. No `falsifier` and no `decisions` beside it.
+- **constraints**: a list of strings, the hows the build must keep (optional).
+- **bounds**: `{"in": [...], "out": [...]}`. `in` holds every outcome's `writes_to`, the
   proof included; the door refuses a write outside it. `in` may hold more (a tester red
   ticket names its red proof before the fix's writes are known).
 - **measured**: `[{"when": "YYYY-MM-DD", "saw": "...", "how": "..."}]`, the measurement the
@@ -223,14 +226,15 @@ commons, so this example tracks the door). Swap the id and the two berths for yo
   "why": "Measured 2026-11-05: a blank owner cast without a lack named.",
   "traces_to": "Law 6 — everything has exactly one owner.",
   "how": "Add owner to the required set in cast_ticket; red-first proof casts a doc with owner blank.",
-  "falsifier": {"clauses": [
-    {"n": 1, "claim": "a doc with owner blank is refused, the lack naming owner, and nothing lands"},
-    {"n": 2, "claim": "the same doc with owner set casts"}]},
-  "decisions": [
-    {"n": 1, "text": "D1: owner joins the required set in cast_ticket.",
-     "writes_to": ["cairn/tools/base/transitions.py"], "reads": ["cairn/tools/base/transitions.py"]},
-    {"n": 2, "text": "D2: the proof casts into a scratch commons, one tooth per clause.",
-     "writes_to": ["cairn/tools/base/proofs/test_the_cast_names_a_blank_owner.py"], "reads": []}],
+  "outcomes": [
+    {"n": 1, "claim": "a doc with owner blank is refused, the lack naming owner, and nothing lands",
+     "writes_to": ["cairn/tools/base/transitions.py",
+                   "cairn/tools/base/proofs/test_the_cast_names_a_blank_owner.py"],
+     "reads": ["cairn/tools/base/transitions.py"], "after": []},
+    {"n": 2, "claim": "the same doc with owner set casts",
+     "writes_to": ["cairn/tools/base/proofs/test_the_cast_names_a_blank_owner.py"],
+     "reads": [], "after": [1]}],
+  "constraints": ["owner joins the required set in cast_ticket; the proof casts into a scratch commons"],
   "bounds": {"in": ["cairn/tools/base/transitions.py",
                     "cairn/tools/base/proofs/test_the_cast_names_a_blank_owner.py"],
              "out": ["every other component"]},

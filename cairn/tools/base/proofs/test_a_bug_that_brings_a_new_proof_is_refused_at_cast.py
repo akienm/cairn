@@ -65,7 +65,7 @@ def _doc(tmp: Path, tid: str, kind: str, proof: str) -> dict:
         "date": "2026-11-16", "owner": "CC",
         "owning_intention": "cairn/tools/base/intention+why" + ".json",
         "intention": "a fixture", "why": "a fixture why", "traces_to": "Law 8",
-        "how": "a fixture how", "falsifier": {"clauses": [{"n": 1, "claim": "the fixture holds"}]},
+        "how": "a fixture how", "outcomes": [{"n": 1, "claim": "the fixture holds", "writes_to": [], "reads": ["cairn/tools/base/transitions.py"], "after": []}],
         "bounds": {"in": [CODE, proof], "out": ["every other component"]},
         "measured": [{"when": "2026-11-16", "saw": "a fixture", "how": "a fixture run"}],
         "node_class": kind, "workflow_and_state": WORKFLOWS[kind],

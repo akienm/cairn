@@ -58,7 +58,7 @@ def _doc(tmp: Path, tid: str, **over) -> dict:
         "id": tid, "title": "model proof " + tid, "date": "2026-10-11",
         "owner": "codemother", "owning_intention": "skills/sorted/intention+why.json",
         "intention": "a ticket names its model", "why": "proof", "traces_to": "Law 4",
-        "how": "cast_ticket", "falsifier": "DONE when the model is stamped",
+        "how": "cast_ticket", "outcomes": [{"n": 1, "claim": "DONE when the model is stamped", "writes_to": [], "reads": ["cairn/tools/base/transitions.py"], "after": []}],
         "node_class": "code-seam", "workflow_and_state": WORKFLOW,
         "watchme": "none, because cairn/tools/base/transitions.py",
         "sorted_berth": str(sorted_berth),

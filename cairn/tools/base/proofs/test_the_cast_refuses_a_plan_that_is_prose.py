@@ -10,8 +10,10 @@ door checked only non-blank. Akien 2026-11-05: "should be json."
    path, and with a reads path that resolves to no file are each refused by name;
 3. a_shapeless_bounds_or_measured_is_refused: bounds as a string or without out, measured
    absent, empty, an entry without how, and a when that is no ISO date are each refused;
-4. a_shaped_plan_casts: a doc carrying all four shapes lands with them byte-identical, and the
-   builder_check seed line lands with writes_to [] and reads [];
+4. a_shaped_plan_casts: a doc carrying outcomes, bounds and measured lands with them
+   byte-identical, and a builder_check on its sorted berth seeds no decisions (ticket
+   d415ab2bcf29, outline 9.3.5.1.2.1: the plan is outcomes; the tooth asserted the seed line
+   of 0dbc830e58d2 until the door stopped seeding);
 5. the_shapes_are_read_from_the_charter: with the copied charter a doc without bounds is
    refused naming bounds; with a scratch charter whose plan_shapes and cast_requires_shaped
    drop 'bounds' the same doc casts.
@@ -19,6 +21,9 @@ door checked only non-blank. Akien 2026-11-05: "should be json."
    writes_to names a path bounds.in does not hold are each refused naming the path, nothing
    lands; a bounds.in holding MORE than the writes_to (a tester red ticket's red proof beside a
    D1 writing []) casts. Measured 2026-11-16: 20 of 480 bounded tickets write outside bounds.in.
+
+Teeth 1 and 2 cast a falsifier or a decisions field beside the base doc's outcomes; the door
+still reads each shape and names it, beside the lack that a plan is outcomes (d415ab2bcf29).
 
 Every tooth casts into a SCRATCH commons through ``artifact.set_diagnostic_roots``, restored in
 ``finally``; the store charter is COPIED from the live one (the home commons when the hollow's
@@ -55,6 +60,9 @@ FALSIFIER = {"clauses": [{"n": 1, "claim": "a"}, {"n": 2, "claim": "b"}],
 DECISIONS = [{"n": 1, "text": "D1: build it", "by": "cc", "source": "cast",
               "writes_to": ["cairn/tools/base/transitions.py"],
               "reads": ["cairn/tools/base/transitions.py", "CairnCommons/tickets/_charter+why.json"]}]
+OUTCOMES = [{"n": 1, "claim": "testing: a", "writes_to": ["cairn/tools/base/transitions.py"],
+             "reads": ["cairn/tools/base/transitions.py", "CairnCommons/tickets/_charter+why.json"],
+             "after": []}]
 BOUNDS = {"in": ["cairn/tools/base/transitions.py"], "out": ["every other component"]}
 MEASURED = [{"when": "2026-11-05", "saw": "testing: 39 of 40 prose", "how": "a grep"}]
 
@@ -81,8 +89,7 @@ def _doc(tmp: Path, tid: str, builder_check: str = "", **over) -> dict:
         "id": tid, "title": f"testing shaped plan fixture {tid}", "date": "2026-11-05",
         "owner": "codemother", "owning_intention": "cairn/tools/base/intention+why.json",
         "intention": "testing: a cast's plan is JSON", "why": "proof", "traces_to": "Law 4",
-        "how": "cast_ticket", "falsifier": json.loads(json.dumps(FALSIFIER)),
-        "decisions": json.loads(json.dumps(DECISIONS)), "bounds": dict(BOUNDS),
+        "how": "cast_ticket", "outcomes": json.loads(json.dumps(OUTCOMES)), "bounds": dict(BOUNDS),
         "measured": json.loads(json.dumps(MEASURED)),
         "node_class": "code-seam", "workflow_and_state": WORKFLOW,
         "watchme": "none, because cairn/tools/base/transitions.py",
@@ -173,13 +180,11 @@ def tooth_4(tmp: Path, tickets: Path) -> None:
         p = cast_ticket(_doc(tmp, "e4f0000d0001"), actor="proof-actor", tickets_dir=tickets)
         got = json.loads(p.read_text(encoding="utf-8"))
         same = all(json.dumps(got.get(k)) == json.dumps(v) for k, v in
-                   (("falsifier", FALSIFIER), ("decisions", DECISIONS), ("bounds", BOUNDS),
-                    ("measured", MEASURED)))
-        q = cast_ticket(_doc(tmp, "e4f0000d0002", builder_check="testing: what does D1 write?",
-                             decisions=None), actor="proof-actor", tickets_dir=tickets)
-        seed = json.loads(q.read_text(encoding="utf-8")).get("decisions") or [{}]
-        seeded = len(seed) == 1 and seed[0].get("writes_to") == [] and seed[0].get("reads") == []
-        check(name, same and seeded, f"shapes kept={same} seed={seed}")
+                   (("outcomes", OUTCOMES), ("bounds", BOUNDS), ("measured", MEASURED)))
+        q = cast_ticket(_doc(tmp, "e4f0000d0002", builder_check="testing: what does outcome 1 write?"),
+                        actor="proof-actor", tickets_dir=tickets)
+        seed = json.loads(q.read_text(encoding="utf-8")).get("decisions")
+        check(name, same and seed is None, f"shapes kept={same} decisions seeded={seed}")
     except Exception as exc:  # noqa: BLE001
         check(name, False, f"{type(exc).__name__}: {exc}")
 
@@ -215,14 +220,14 @@ def tooth_6(tmp: Path, tickets: Path) -> None:
         outcome = {"n": 1, "claim": "testing: a", "writes_to": [out], "reads": [], "after": []}
         bad = _cases(tmp, tickets, "03b70000", [
             ("a decision", {"decisions": [line]}, f"decisions[0].writes_to {out!r} is not in bounds.in"),
-            ("an outcome", {"falsifier": None, "decisions": None, "outcomes": [outcome]},
+            ("an outcome", {"outcomes": [outcome]},
              f"outcomes[0].writes_to {out!r} is not in bounds.in"),
         ])
         from cairn.tools.base.transitions import cast_ticket
         wider = {"in": ["cairn/tools/base/transitions.py", "cairn/tools/base/proofs/x.py"],
                  "out": ["every other component"]}
         cast_ticket(_doc(tmp, "03b700000100", bounds=wider,
-                         decisions=[dict(DECISIONS[0], writes_to=[])]),
+                         outcomes=[dict(OUTCOMES[0], writes_to=[])]),
                     actor="proof-actor", tickets_dir=tickets)
         check(name, not bad, "; ".join(bad) or "two outside writes refused by path; a wider bounds.in cast")
     except Exception as exc:  # noqa: BLE001

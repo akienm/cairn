@@ -2478,18 +2478,6 @@ def ticket_model(doc: dict) -> str:
     return folded or DEFAULT_TICKET_MODEL
 
 
-def _sorted_builder_check(doc: dict) -> str:
-    """The sorted berth's ``answers.builder_check``, or '' when the berth, the field or its text
-    is missing — the berth was already judged by ``_berth_lacks``, so nothing here refuses."""
-    try:
-        berth = json.loads(Path(str(doc.get("sorted_berth") or "")).read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return ""
-    ans = berth.get("answers") if isinstance(berth, dict) else None
-    check = ans.get("builder_check") if isinstance(ans, dict) else None
-    return check if isinstance(check, str) and check.strip() else ""
-
-
 def cast_ticket(doc: dict, *, actor: str, tickets_dir: Path | None = None) -> Path:
     """Cast ``doc`` into the store as ``<tickets_dir>/<id>-<slug>.json``, or refuse it
     with every lack named. Returns the path written.
@@ -2498,14 +2486,15 @@ def cast_ticket(doc: dict, *, actor: str, tickets_dir: Path | None = None) -> Pa
     one — the artifact door then journals under whichever root ``set_diagnostic_roots``
     says that directory belongs to.
 
-    Touches no key of ``doc`` but ``cast``, ``model`` and ``decisions``: ``cast`` it stamps with
-    today's ISO date only when absent (a caster that already dated the cast keeps its date),
-    ``model`` it stamps ``'opus'`` when absent, or folds to the table's spelling (ticket
-    2cee2c5e8478), and ``decisions`` it seeds with the sorted builder_check only when the doc
-    carries none (ticket 0dbc830e58d2).
+    Touches no key of ``doc`` but ``cast`` and ``model``: ``cast`` it stamps with today's ISO
+    date only when absent (a caster that already dated the cast keeps its date), and ``model``
+    it stamps ``'opus'`` when absent, or folds to the table's spelling (ticket 2cee2c5e8478).
 
-    A decision that is not a line ``{n: int >= 1, text: non-blank}``, or an n carried twice, is
-    refused by name (ticket 6d81b55be139)."""
+    THE PLAN IS OUTCOMES (ticket d415ab2bcf29, outline 9.3.5.1.2.1): a doc carrying decisions,
+    or one whose outcomes is absent or empty, is refused by name, so a ticket is born in the new
+    shape and no builder runs the mechanical migration by hand. The door seeds nothing: the
+    /sorted builder_check rides the sorted berth, and it no longer becomes a D1 here (the seed
+    of ticket 0dbc830e58d2, which minted 83 of the 130 decisions plans measured 2026-11-30)."""
     if not isinstance(doc, dict):
         raise CastRefused(["the cast is not a JSON object"])
     tickets_dir = _tf._TICKETS if tickets_dir is None else Path(tickets_dir)
@@ -2515,7 +2504,7 @@ def cast_ticket(doc: dict, *, actor: str, tickets_dir: Path | None = None) -> Pa
     # an outcomes plan carries its claims in the outcomes (ticket 5c1e0a7d93b2), so its
     # falsifier is not owed — and one beside them is refused in _shape_lacks
     for key in _CAST_REQUIRED:
-        if key == "falsifier" and "outcomes" in doc:
+        if key == "falsifier":  # the plan is outcomes (d415ab2bcf29); a falsifier beside them is refused
             continue
         if _blank(doc.get(key)):
             lacks.append(f"required field {key!r} is absent or blank")
@@ -2557,28 +2546,13 @@ def cast_ticket(doc: dict, *, actor: str, tickets_dir: Path | None = None) -> Pa
         else:
             doc["model"] = folded
 
-    # (d3) the decisions are lines a reader can index (ticket 6d81b55be139): every reader —
-    # the rehearsal's labeled(), decide, retire, scope — keys a line by its int n and reads its
-    # text, and silently drops anything else, so a plain-string plan rehearsed as 'no steps'
-    # (measured 2026-11-04 on 3dc005de27cf). Refused here, never normalized: the caster's lines
-    # are the caster's, and an n or a by invented at the door would be a translation of them.
-    decisions = doc.get("decisions")
-    if decisions is not None:
-        if not isinstance(decisions, list):
-            lacks.append(f"decisions is not a list: {repr(decisions)[:80]}")
-        else:
-            seen: set[int] = set()
-            for i, d in enumerate(decisions):
-                n = d.get("n") if isinstance(d, dict) else None
-                ok_n = isinstance(n, int) and not isinstance(n, bool) and n >= 1
-                text = d.get("text") if isinstance(d, dict) else None
-                if not (ok_n and isinstance(text, str) and text.strip()):
-                    lacks.append(f"decisions[{i}] is not a line {{n: int >= 1, text: non-blank}}: "
-                                 f"{repr(d)[:80]}")
-                elif n in seen:
-                    lacks.append(f"decisions carries D{n} twice")
-                else:
-                    seen.add(n)
+    # (d3) THE PLAN IS OUTCOMES (ticket d415ab2bcf29, outline 9.3.5.1.2.1): the change ends at
+    # the cast door. A decisions field is refused whatever its lines hold, and so is a plan with
+    # no outcomes; _shape_lacks (e2) reads the outcomes themselves.
+    if "decisions" in doc:
+        lacks.append("decisions: the plan is outcomes (outline 9.3.5.1.2.1); cast the plan as outcomes")
+    if not doc.get("outcomes"):
+        lacks.append("outcomes: absent; a plan is outcomes (outline 9.3.5.1.2.1)")
 
     # (e) the plan holds the plan (ticket 76da3a283277), the state its state, the log the rest
     # (ticket 284798998ab0): every top-level key must be one the store charter declares in
@@ -2603,19 +2577,6 @@ def cast_ticket(doc: dict, *, actor: str, tickets_dir: Path | None = None) -> Pa
         doc["cast"] = datetime.now().date().isoformat()
     if _blank(doc.get("model")):
         doc["model"] = DEFAULT_TICKET_MODEL
-    # (f) THE CAST'S OWN ANSWERS SEED THE DECISIONS (ticket 0dbc830e58d2). /sorted already
-    # answered the builder's questions in builder_check, but they rode the ticket only as notes
-    # the rehearsal reader ties to no step, so its first pass rediscovered them as gaps — peer
-    # F35 measured 40 of one cause on 80518446bfc8. One D1, verbatim (open-c3c6a660608e), and
-    # only when the doc carries no decisions: a caster's own decisions are never touched.
-    if doc.get("decisions") in (None, []) and "outcomes" not in doc:  # an outcomes plan takes no decisions
-        check = _sorted_builder_check(doc)
-        if check:
-            from datetime import timezone
-            doc["decisions"] = [{"n": 1, "text": f"D1 (the /sorted builder_check): {check}",
-                                 "by": actor, "step": "cast", "source": "sorted",
-                                 "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                                 "writes_to": [], "reads": []}]
     why = f"cast_ticket: {doc['id']} {doc['title']} by {actor}"
     trail = {k: doc.pop(k) for k in list(doc) if k in to_log}
     from cairn.tools.base.ticket_file import state_path

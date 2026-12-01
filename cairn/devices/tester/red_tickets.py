@@ -266,7 +266,10 @@ def _cast(item: dict, repo: Path, run_record: str | None, tickets_dir) -> Path:
         "why": f"Outline 9.4.2.3.7.5 (reds don't get lost): the tester measured it. {saw}.",
         "traces_to": "Law 7 (errors are permanent in records of truth); outline 9.4.2.3.7.5",
         "how": packet["builder_check"],
-        "falsifier": {"clauses": [{"n": 1, "claim": falsifier}]},
+        # THE PLAN IS OUTCOMES (ticket d415ab2bcf29, outline 9.3.5.1.2.1): one outcome, its claim
+        # the falsifier, writing what the red names, reading the file the tester measured.
+        "outcomes": [{"n": 1, "claim": falsifier, "writes_to": list(writes), "reads": [rel],
+                      "after": []}],
         "bounds": {"in": writes or [rel], "out": ["every other component"]},
         "measured": [{"when": date.today().isoformat(), "saw": saw,
                       "how": f"the tester's run, record {record}; keys {', '.join(keys)}"}],

@@ -62,7 +62,7 @@ def _doc(tmp: Path, tid: str, title: str, berth_title: str | None) -> dict:
         "id": tid, "title": title, "date": "2026-10-18",
         "owner": "codemother", "owning_intention": "cairn/tools/base/intention+why.json",
         "intention": "a cast binds its sorted berth", "why": "proof", "traces_to": "Law 7",
-        "how": "cast_ticket", "falsifier": {"clauses": [{"n": 1, "claim": "DONE when another ticket's berth is refused"}]},
+        "how": "cast_ticket", "outcomes": [{"n": 1, "claim": "DONE when another ticket's berth is refused", "writes_to": [], "reads": ["cairn/tools/base/transitions.py"], "after": []}],
         "bounds": {"in": ["cairn/tools/base/transitions.py"], "out": []},
         "measured": [{"when": "2026-11-05", "saw": "a fixture", "how": "the e4f02a1ceef5 shapes"}],
         "node_class": "code-seam", "workflow_and_state": WORKFLOW,

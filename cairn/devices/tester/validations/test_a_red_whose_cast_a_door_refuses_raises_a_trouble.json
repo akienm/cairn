@@ -2,20 +2,22 @@
   {
     "claim": "proof test_a_red_whose_cast_a_door_refuses_raises_a_trouble.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-11-29T18:58:59",
+    "date": "2026-11-30T18:18:57",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "stdout_tail": ".\n  ok   test_a_refused_cast_raises_a_trouble_naming_the_door_and_its_lacks\n.\n  ok   test_the_refusal_still_raises_out_of_run_proof\n.\n  ok   test_the_next_run_tickets_the_red_and_the_trouble_clears\n                                                                      [100%]\n3 passed in 36.96s",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-1751605-n3u48702 outlived its run under pid 1751650 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-1751605-n3u48702 --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-1751605-w1968xz5 outlived its run under pid 1751673 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "returncode": 1,
+      "stdout_tail": "___________ test_the_next_run_tickets_the_red_and_the_trouble_clears ___________\n\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x793cad069c70>\n\n    def test_the_next_run_tickets_the_red_and_the_trouble_clears(monkeypatch):\n        w = _world(\"again\", monkeypatch)\n        try:\n            _run(w)\n            assert w.standing() == {IDENTITY}, w.standing()\n            assert _tickets(w) == []\n            w.door.refusing = False\n            record, exc = _run(w)\n>           assert exc is None and record[\"verdict\"] == \"red\", (record, exc)\nE           AssertionError: (None, RedTicketRefused('red_tickets: the cast door refused the ticket for red:cairn/a/proofs/test_a.py::*: [\"outcomes[0].reads \\'cairn/a/proofs/test_a.py\\' resolves to no file\"]'))\nE           assert (RedTicketRefused('red_tickets: the cast door refused the ticket for red:cairn/a/proofs/test_a.py::*: [\"outcomes[0].reads \\'cairn/a/proofs/test_a.py\\' resolves to no file\"]') is None)\n\ntest_a_red_whose_cast_a_door_refuses_raises_a_trouble.py:180: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_red_whose_cast_a_door_refuses_raises_a_trouble.py::test_the_next_run_tickets_the_red_and_the_trouble_clears\n1 failed, 2 passed in 35.17s",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-2433376-8kpdg8hc outlived its run under pid 2433423 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-2433376-8kpdg8hc --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2433376-sh09nuus outlived its run under pid 2433444 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
         "test_a_refused_cast_raises_a_trouble_naming_the_door_and_its_lacks",
-        "test_the_refusal_still_raises_out_of_run_proof",
-        "test_the_next_run_tickets_the_red_and_the_trouble_clears"
+        "test_the_refusal_still_raises_out_of_run_proof"
       ],
-      "teeth_red": [],
-      "test": "test-df7a6c0d2f7c",
+      "teeth_red": [
+        "test_the_next_run_tickets_the_red_and_the_trouble_clears",
+        "test_a_red_whose_cast_a_door_refuses_raises_a_trouble"
+      ],
+      "test": "test-4b4692d7b912",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -31,13 +33,19 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-df7a6c0d2f7c",
-      "source_fingerprint": "d023fd0d36a7333223e1bf8084d45e61d0b6084cc53b18101287da777f4806a1",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-4b4692d7b912",
+      "source_fingerprint": "b69779588f453bdabb852a6c57a384d1a575e2b16f944c3cb6ed2833704230ad",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -49,7 +57,7 @@
         "cairn/devices/tester/runs.py"
       ],
       "reached": {
-        "cairn/devices/cairn": "42b98c2ca5ea58f9566ab27a6eaf155ddeb275b1875bd9897b33422540018a63",
+        "cairn/devices/cairn": "ac5c7183d6f88ef4a710890e94ed992244f228035baa8bdfae9369b821279623",
         "cairn/devices/cairn/machines/bus": "0728f700c4cdb6f32d66bdf2fb11a6293d3f2c90cf4c1d9c21d3647ac3eb066e",
         "cairn/devices/cairn/machines/ground_loop": "2becb19960b885024fb20b59c3389f4f14603b860fb76f3e68fcb4d7fc25fb29",
         "cairn/devices/cairn/tools/scratch_bus": "0d7a30d2e078d1f71494d1b505c0a2247ae58c4ebe40a7a13a7d2b58a1c40daa",
@@ -69,7 +77,7 @@
         "cairn/machines/nest": "0ba00ab932837370ac12531c46e0fb7d0e954bf73841446308a9a374573a7de8",
         "cairn/machines/skill_block": "0b42cfb80e9265b0230d36580b288184b6209a62b09b9242f4567af8e5184f6a",
         "cairn/tools/artifact": "39bc82024fe7c74f824f220c5a8c053153f53bd4017face0d82c68571b01da56",
-        "cairn/tools/base": "bfe135856c3ba2256283dd47558ade42abdbaa2e7528e1ebe2090fb3eba5ab8c",
+        "cairn/tools/base": "7286a40e71c4977391a92d4ece2a851bad8436c5e8e5855200c1116cc3a41f91",
         "cairn/tools/bus_client": "eebf86f67dec05e137615ddca663b21835eb8b96024d18d7f80d677afee751e4",
         "cairn/tools/cgroup": "d9c305774b216b543b40f0834adf35e45bb340bb22f27e238b74a0f8c20fd18a",
         "cairn/tools/chain": "a689d600859958a83c4c1bc49b2b18898bd4c40cbe7c65910ef8a6fc89c8ee36",
@@ -88,35 +96,44 @@
       },
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1746035-ry43j8bi/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2428205-jg9crnmj/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 9,
           "paths": [
             "logs/bus.log",
-            "logs/tester/0/runs/test-323431e4e90b/stderr.txt",
-            "logs/tester/0/runs/test-323431e4e90b/stdout.txt",
-            "logs/tester/0/runs/test-55c2e8e7bb48/stderr.txt",
-            "logs/tester/0/runs/test-55c2e8e7bb48/stdout.txt",
-            "logs/tester/0/runs/test-7e455d55d3b7/stderr.txt",
-            "logs/tester/0/runs/test-7e455d55d3b7/stdout.txt",
-            "logs/tester/0/runs/test-db8113c9bd61/stderr.txt",
-            "logs/tester/0/runs/test-db8113c9bd61/stdout.txt"
+            "logs/tester/0/runs/test-51b70a63d3f9/stderr.txt",
+            "logs/tester/0/runs/test-51b70a63d3f9/stdout.txt",
+            "logs/tester/0/runs/test-78ab102081f4/stderr.txt",
+            "logs/tester/0/runs/test-78ab102081f4/stdout.txt",
+            "logs/tester/0/runs/test-c2bff397c156/stderr.txt",
+            "logs/tester/0/runs/test-c2bff397c156/stdout.txt",
+            "logs/tester/0/runs/test-e47f945b18a1/stderr.txt",
+            "logs/tester/0/runs/test-e47f945b18a1/stdout.txt"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 2926988326,
-          "disk_bytes": 3090153472,
-          "entries": 63378,
+          "bytes": 2937112299,
+          "disk_bytes": 3101618176,
+          "entries": 63882,
           "builds": 1,
-          "reuses": 15
+          "reuses": 8
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-df7a6c0d2f7c/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-4b4692d7b912/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "f49c909395211d65d06e1991d1f80987d56e2d5dc8c7e8287123c8a2d95df237",
+        "opened": "2026-11-30T18:18:57",
+        "last_red": "2026-11-30T18:18:57",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-tester-proofs-test-a-red-whose-cast-a-door-refuses-raises-a-trouble",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

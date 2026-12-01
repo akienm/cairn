@@ -64,7 +64,7 @@ def _doc(tmp: Path, tid: str, **extra) -> dict:
         "id": tid, "title": f"testing a bug that names its red {tid}", "date": "2026-11-12",
         "owner": "CC", "owning_intention": "cairn/tools/base/intention+why.json",
         "intention": "a fixture bug", "why": "a fixture why", "traces_to": "Law 8",
-        "how": "a fixture how", "falsifier": {"clauses": [{"n": 1, "claim": "the fixture red goes green"}]},
+        "how": "a fixture how", "outcomes": [{"n": 1, "claim": "the fixture red goes green", "writes_to": [], "reads": ["cairn/tools/base/transitions.py"], "after": []}],
         "bounds": {"in": [RED], "out": ["every other component"]},
         "measured": [{"when": "2026-11-12", "saw": "a fixture red", "how": "a fixture run"}],
         "node_class": "bug", "workflow_and_state": BUG_WORKFLOW,

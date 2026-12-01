@@ -2,12 +2,12 @@
   {
     "claim": "proof test_a_bug_that_brings_a_new_proof_is_refused_at_cast.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-11-30T08:35:06",
+    "date": "2026-11-30T19:40:17",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "stdout_tail": "  PASS  clause_1_a_bug_bringing_an_unsealed_proof_is_refused\n        path=None landed=[] lacks=[\"bounds.in names the proof 'cairn/tools/base/proofs/test_cf44_never_sealed_fixture.py', which has never been sealed: a bug's BUILDME clears only onto a proof already sealed (clearance rule 2, outline 19.14.8 y needs a measured red), so a bug that brings a new proof can never cross. Cast it as code-seam@v2 (rule x admits a red-first proof whose PROVES names the ticket)\"]\n  PASS  clause_2_the_same_doc_as_a_code_seam_casts\n        path=/tmp/testing-cf4482b200a1-bug-new-proof-scratch.4026531836-2211407-x_492brb/CairnCommons/tickets/cf440000b001-testing-a-code-seam-that-brings-test-cf44-never-sealed-fixture-cf440000b001.json lacks=None\n  PASS  clause_3_a_bug_whose_proofs_are_sealed_casts\n        sibling sealed=True path=/tmp/testing-cf4482b200a1-bug-new-proof-scratch.4026531836-2211407-x_492brb/CairnCommons/tickets/cf440000c001-testing-a-bug-that-brings-test-a-bug-ticket-casts-with-the-red-it-fixes-cf440000.json lacks=None\n\nGREEN",
+      "stdout_tail": "  PASS  clause_1_a_bug_bringing_an_unsealed_proof_is_refused\n        path=None landed=[] lacks=[\"bounds.in names the proof 'cairn/tools/base/proofs/test_cf44_never_sealed_fixture.py', which has never been sealed: a bug's BUILDME clears only onto a proof already sealed (clearance rule 2, outline 19.14.8 y needs a measured red), so a bug that brings a new proof can never cross. Cast it as code-seam@v2 (rule x admits a red-first proof whose PROVES names the ticket)\"]\n  PASS  clause_2_the_same_doc_as_a_code_seam_casts\n        path=/tmp/testing-cf4482b200a1-bug-new-proof-scratch.4026531836-2456188-ch2hhc7u/CairnCommons/tickets/cf440000b001-testing-a-code-seam-that-brings-test-cf44-never-sealed-fixture-cf440000b001.json lacks=None\n  PASS  clause_3_a_bug_whose_proofs_are_sealed_casts\n        sibling sealed=True path=/tmp/testing-cf4482b200a1-bug-new-proof-scratch.4026531836-2456188-ch2hhc7u/CairnCommons/tickets/cf440000c001-testing-a-bug-that-brings-test-a-bug-ticket-casts-with-the-red-it-fixes-cf440000.json lacks=None\n\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
         "clause_1_a_bug_bringing_an_unsealed_proof_is_refused",
@@ -15,7 +15,7 @@
         "clause_3_a_bug_whose_proofs_are_sealed_casts"
       ],
       "teeth_red": [],
-      "test": "test-0b9087d760e0",
+      "test": "test-f4266b9a0700",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -25,7 +25,7 @@
         "tables": []
       },
       "conditions": {
-        "proof": "884e4ba83a7cd46b27e2f38a82c17bd5a322b2e9931a35cfb8e772ac02c6aeae",
+        "proof": "44511b52831c62dfec6f2a2357128e8ff4c12dcb311abe49b48308c9e3bd873a",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
@@ -42,8 +42,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-0b9087d760e0",
-      "source_fingerprint": "cc4e75ad9c7c9edb257004fbb5b04fe23675a2bb334a7dd28f6b2b5d8f807be1",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-f4266b9a0700",
+      "source_fingerprint": "0f272023e1c646e41e6e483c7cb9bbb341e51384e0e10ada3cc00be35ae27ca3",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
         "cairn/tools/base/diagnostic.py",
@@ -61,7 +61,7 @@
         "cairn/devices/codemother/tools/commons_client": "18b9b2bf06d8e9bd757d923795b73fe792bfef1452386d9dd04ab6a70d93c8bb",
         "cairn/devices/system_rackmount": "d1a571c67526f5bc7b11d3179f6db15a571f9ee95cf58cb875ed417bc52ff33a",
         "cairn/devices/system_rackmount/tools/host": "76c250f05145823d26998a057777fa1d4fd1f66075d97e75c7b2a6c7a9985669",
-        "cairn/devices/tester": "9903c8c8deb33fa19c8c39b6b5fa4a455097187062353943022f6578bac2b1a7",
+        "cairn/devices/tester": "e3772f3593c04b4317f137b6ab327bd0f056c2f03e4ff6fd6f197998514f1a0f",
         "cairn/tools/artifact": "39bc82024fe7c74f824f220c5a8c053153f53bd4017face0d82c68571b01da56",
         "cairn/tools/cgroup": "d9c305774b216b543b40f0834adf35e45bb340bb22f27e238b74a0f8c20fd18a",
         "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
@@ -73,7 +73,7 @@
       },
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2211211-uduykluj/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2428205-woxlwtdw/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -82,16 +82,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2935366554,
-          "disk_bytes": 3099607040,
-          "entries": 63759,
+          "bytes": 2937081297,
+          "disk_bytes": 3101593600,
+          "entries": 63866,
           "builds": 1,
-          "reuses": 0
+          "reuses": 38
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-0b9087d760e0/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-f4266b9a0700/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

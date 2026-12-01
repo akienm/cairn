@@ -1,23 +1,21 @@
 [
   {
     "claim": "proof test_no_outside_proof_imports_build_inspector.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-01T00:18:44",
+    "caller": "cairn test",
+    "date": "2026-12-01T00:30:35",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "stdout_tail": ">       assert not unproven, (f\"{len(unproven)} of {len(proofs)} proofs ticket 149b9a1ab9c4 rewrote \"\n                              f\"do not stand green over their current source; reseal them with \"\n                              f\"bin/cairn test --seal --ruling 149b9a1ab9c4:\" + chr(10)\n                              + chr(10).join(f\"  {k}: {v}\" for k, v in sorted(unproven.items())))\nE       AssertionError: 9 of 73 proofs ticket 149b9a1ab9c4 rewrote do not stand green over their current source; reseal them with bin/cairn test --seal --ruling 149b9a1ab9c4:\nE           cairn/tools/base/proofs/test_light_modules_keep_the_crossing_off_the_inspector_path.py: the seal on /home/akien/dev/src/cairn/cairn/tools/base/proofs/test_light_modules_keep_the_crossing_off_the_inspector_path.py is 'red', dated 2026-11-30T21:48:00 — the code was measured and it did not pass\nE           cairn/tools/base/proofs/test_the_crossing_compares_what_the_inspector_found.py: the seal on /home/akien/dev/src/cairn/cairn/tools/base/proofs/test_the_crossing_compares_what_the_inspector_found.py is green, dated 2026-11-30T21:29:47 — and its HORIZON HAS CLOSED: the fingerprint over the 22 file(s) the proof imports was e4820aae8b11… when it was sealed and is 1fe6d1d013bc… now, so the code moved under the proof. Re-run the proof (Law 3: a VALIDATION expires)\nE           cairn/tools/base/proofs/test_the_discovered_shim_is_a_base_tool.py: the seal on /home/akien/dev/src/cairn/cairn/tools/base/proofs/test_the_discovered_shim_is_a_base_tool.py is green, dated 2026-11-30T05:42:34 — and its HORIZON HAS CLOSED: the fingerprint over the 17 file(s) the proof imports was f01fafad60ec… when it was sealed and is d2bd846d430b… now, so the code moved under the proof. Re-run the proof (Law 3: a VALIDATION expires)\nE           cairn/tools/base/proofs/test_the_rehearsal_lane_is_retired.py: the seal on /home/akien/dev/src/cairn/cairn/tools/base/proofs/test_the_rehearsal_lane_is_retired.py is green, dated 2026-11-30T21:31:38 — and its HORIZON HAS CLOSED: the fingerprint over the 22 file(s) the proof imports was 2fd379ec19fb… when it was sealed and is 9a6a0be6be40… now, so the code moved under the proof. Re-run the proof (Law 3: a VALIDATION expires)\nE           cairn/tools/base/proofs/test_the_stones_are_pushed.py: the seal on /home/akien/dev/src/cairn/cairn/tools/base/proofs/test_the_stones_are_pushed.py is green, dated 2026-11-30T21:32:13 — and its HORIZON HAS CLOSED: the fingerprint over the 25 file(s) the proof imports was 9c261db6089e… when it was sealed and is b628ffe57d50… now, so the code moved under the proof. Re-run the proof (Law 3: a VALIDATION expires)\nE           cairn/tools/base/proofs/test_the_ticket_is_three_files.py: the seal on /home/akien/dev/src/cairn/cairn/tools/base/proofs/test_the_ticket_is_three_files.py is green, dated 2026-11-30T21:32:42 — and its HORIZON HAS CLOSED: the fingerprint over the 36 file(s) the proof imports was 6aec41145e8c… when it was sealed and is c940d5d3dbe4… now, so the code moved under the proof. Re-run the proof (Law 3: a VALIDATION expires)\nE           cairn/tools/base/proofs/test_threshold_provenance.py: the seal on /home/akien/dev/src/cairn/cairn/tools/base/proofs/test_threshold_provenance.py is green, dated 2026-11-30T05:44:44 — and its HORIZON HAS CLOSED: the fingerprint over the 19 file(s) the proof imports was 4c9d2dbfc51b… when it was sealed and is 5396f3a03616… now, so the code moved under the proof. Re-run the proof (Law 3: a VALIDATION expires)\nE           cairn/tools/base/proofs/test_transitions.py: the seal on /home/akien/dev/src/cairn/cairn/tools/base/proofs/test_transitions.py is green, dated 2026-11-30T21:34:40 — and its HORIZON HAS CLOSED: the fingerprint over the 27 file(s) the proof imports was 03ccf944c91f… when it was sealed and is f349f5ed880d… now, so the code moved under the proof. Re-run the proof (Law 3: a VALIDATION expires)\nE           cairn/tools/base/proofs/test_v2_migration.py: the seal on /home/akien/dev/src/cairn/cairn/tools/base/proofs/test_v2_migration.py is green, dated 2026-11-30T21:35:08 — and its HORIZON HAS CLOSED: the fingerprint over the 21 file(s) the proof imports was 4cff5e9dc329… when it was sealed and is 28d124199903… now, so the code moved under the proof. Re-run the proof (Law 3: a VALIDATION expires)\nE       assert not {'cairn/tools/base/proofs/test_light_modules_keep_the_crossing_off_the_inspector_path.py': \"the seal on /home/akien/de...aled and is 9a6a0be6be40… now, so the code moved under the proof. Re-run the proof (Law 3: a VALIDATION expires)', ...}\n\ntest_no_outside_proof_imports_build_inspector.py:131: AssertionError\n=========================== short test summary info ============================\nFAILED test_no_outside_proof_imports_build_inspector.py::test_every_rewritten_proof_stands_green_over_its_current_source\n1 failed, 2 passed in 3.11s",
+      "returncode": 0,
+      "stdout_tail": ".\n  ok   test_no_outside_proof_imports_the_inspector\n.\n  ok   test_every_rewritten_proof_stands_green_over_its_current_source\n.\n  ok   test_the_census_sees_every_spelling\n                                                                      [100%]\n3 passed in 2.60s",
       "stderr_tail": "",
       "teeth_green": [
         "test_no_outside_proof_imports_the_inspector",
+        "test_every_rewritten_proof_stands_green_over_its_current_source",
         "test_the_census_sees_every_spelling"
       ],
-      "teeth_red": [
-        "test_every_rewritten_proof_stands_green_over_its_current_source",
-        "test_no_outside_proof_imports_build_inspector"
-      ],
-      "test": "test-e73f87890856",
+      "teeth_red": [],
+      "test": "test-2cb380598367",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -39,12 +37,13 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e73f87890856",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2cb380598367",
       "source_fingerprint": "cfb3822810e3c061152b25000634245dcc29eb320381a6170eb055e1f1abd011",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
@@ -66,7 +65,7 @@
       },
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2751735-9cnwu6li/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2788335-gm2_g1oc/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -75,25 +74,34 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2940258203,
-          "disk_bytes": 3105128448,
-          "entries": 63994,
+          "bytes": 2940259307,
+          "disk_bytes": 3105107968,
+          "entries": 63995,
           "builds": 1,
-          "reuses": 36
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e73f87890856/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2cb380598367/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "6746a9204c0f4bae040d7e5c9b61d509e239b04d14339458b8c05adba5038aa8",
         "opened": "2026-12-01T00:18:45",
         "last_red": "2026-12-01T00:18:45",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-tools-base-proofs-test-no-outside-proof-imports-build-inspector",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-01T00:30:35",
+        "closed_by": "cairn test --seal",
+        "closed_proof_sha256": "6746a9204c0f4bae040d7e5c9b61d509e239b04d14339458b8c05adba5038aa8"
+      },
+      "conditions_moved": {
+        "notified": "n-ca86e00b1d5c",
+        "changed": [
+          "env"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

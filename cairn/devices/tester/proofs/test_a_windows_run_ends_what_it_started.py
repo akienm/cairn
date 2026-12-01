@@ -28,6 +28,8 @@ PROVES = {"715d2205a2ec": {
     "2": "test_posix_is_subprocess_run_unchanged",
     "3": "test_device_has_no_bare_subprocess_run_left",
     "4": "test_nt_no_longer_says_it_cannot_enumerate",
+}, "78bdddf8cafc": {
+    "1": "test_device_has_no_bare_subprocess_run_left",
 }}
 
 

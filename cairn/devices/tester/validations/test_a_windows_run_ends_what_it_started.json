@@ -1,24 +1,22 @@
 [
   {
     "claim": "proof test_a_windows_run_ends_what_it_started.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-01T03:07:01",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-01T06:03:45",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "stdout_tail": "\n    def test_device_has_no_bare_subprocess_run_left():\n        src = DEVICE.read_text(encoding=\"utf-8\")\n>       assert \"subprocess.run(\" not in src, \"device.py still calls subprocess.run directly\"\nE       AssertionError: device.py still calls subprocess.run directly\nE       assert 'subprocess.run(' not in '\"\"\"TesterDe...n        }\\n'\nE         \nE         'subprocess.run(' is contained here:\nE              done = subprocess.run([*bash_script_argv(str(cairn)), \"test\", \"--exec\", command,\nE         ?           +++++++++++++++\nE                                          \"--timeout\", str(timeout)], cwd=str(cairn.parents[1]),\nE                                         capture_output=True, text=True, encoding=\"utf-8\", errors=\"replace\",\nE                                         timeout=timeout + 120, **windowless_kwargs())...\nE         \nE         ...Full output truncated (724 lines hidden), use '-vv' to show\n\ntest_a_windows_run_ends_what_it_started.py:98: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_windows_run_ends_what_it_started.py::test_device_has_no_bare_subprocess_run_left\n1 failed, 3 passed in 0.08s",
+      "returncode": 0,
+      "stdout_tail": ".\n  ok   test_nt_starts_the_run_in_a_kill_on_close_job_with_no_window\n.\n  ok   test_posix_is_subprocess_run_unchanged\n.\n  ok   test_device_has_no_bare_subprocess_run_left\n.\n  ok   test_nt_no_longer_says_it_cannot_enumerate\n                                                                     [100%]\n4 passed in 0.06s",
       "stderr_tail": "",
       "teeth_green": [
         "test_nt_starts_the_run_in_a_kill_on_close_job_with_no_window",
         "test_posix_is_subprocess_run_unchanged",
+        "test_device_has_no_bare_subprocess_run_left",
         "test_nt_no_longer_says_it_cannot_enumerate"
       ],
-      "teeth_red": [
-        "test_device_has_no_bare_subprocess_run_left",
-        "test_a_windows_run_ends_what_it_started"
-      ],
-      "test": "test-e2974d1582c0",
+      "teeth_red": [],
+      "test": "test-0f5f5709c5ad",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -28,11 +26,11 @@
         "tables": []
       },
       "conditions": {
-        "proof": "ffc44233a45f94e782e08d50b1ed943c9c7cd3e133265c9b1fa2023f7b3a1969",
+        "proof": "328a2164c98fc4ebf37adef657e1997c21e4e1c69faf4a48c8c4550535055d05",
         "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
-        "timeout": 1500,
+        "timeout": 120,
         "env": {
           "CAIRN_COMMONS_ROOT": "0add539f947e",
           "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
@@ -40,14 +38,13 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e2974d1582c0",
-      "source_fingerprint": "acd3441fbcfa1333451dd1e9ac981461a67002f91eacc0de825bb0cc9119a95f",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-0f5f5709c5ad",
+      "source_fingerprint": "8745ec2818dff0a142817b19ca292aa04d5cae80b47caa44ac487b7139cc6262",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/proofs/test_a_windows_run_ends_what_it_started.py",
@@ -62,7 +59,7 @@
       },
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3059529-tiw27m4f/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3173838-y4nt92ng/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -71,16 +68,23 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2945481318,
-          "disk_bytes": 3110526976,
-          "entries": 64064,
+          "bytes": 2947013506,
+          "disk_bytes": 3112194048,
+          "entries": 64105,
           "builds": 1,
-          "reuses": 38
+          "reuses": 29
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e2974d1582c0/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-0f5f5709c5ad/sealed"
+      },
+      "conditions_moved": {
+        "notified": "n-d28009dc1276",
+        "changed": [
+          "env",
+          "proof"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

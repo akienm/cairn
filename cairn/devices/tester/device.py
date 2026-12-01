@@ -511,7 +511,6 @@ def _exec_record(command: str, timeout: int) -> dict:
     lines are read by their prefix, because a command may exit 2 or 124 for reasons of its own."""
     import time
     from cairn.tools.base.script_argv import bash_script_argv
-    from cairn.tools.windowless_spawn.windowless_spawn import windowless_kwargs
     cairn = Path(__file__).resolve().parents[3] / "bin" / "cairn"
     started = time.time()
 
@@ -522,10 +521,12 @@ def _exec_record(command: str, timeout: int) -> dict:
 
     base = {"command": command, "timeout_s": timeout}
     try:
-        done = subprocess.run([*bash_script_argv(str(cairn)), "test", "--exec", command,
-                               "--timeout", str(timeout)], cwd=str(cairn.parents[1]),
-                              capture_output=True, text=True, encoding="utf-8", errors="replace",
-                              timeout=timeout + 120, **windowless_kwargs())
+        # run_owned, not subprocess.run: on Windows the child and all it starts die with the run
+        # in a kill-on-close job, windowless, like every other tester run (ticket 78bdddf8cafc)
+        done = run_owned([*bash_script_argv(str(cairn)), "test", "--exec", command,
+                          "--timeout", str(timeout)], cwd=str(cairn.parents[1]),
+                         capture_output=True, text=True, encoding="utf-8", errors="replace",
+                         timeout=timeout + 120)
     except subprocess.TimeoutExpired as exc:
         return {**base, "exit": None, "timed_out": True, "seconds": round(time.time() - started, 3),
                 "tail": chars(chars(exc.stdout) + chars(exc.stderr)), "fail_lines": []}

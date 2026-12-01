@@ -1,23 +1,22 @@
 [
   {
     "claim": "proof test_sorted_instructs_the_shaped_plan.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-11-30T17:40:58",
+    "caller": "cairn test",
+    "date": "2026-11-30T22:20:26",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "stdout_tail": "  PASS  clause_1_skill_md_carries_one_shaped_example\n        1 marked json block(s)\n  PASS  clause_2_the_example_is_admitted_by_the_cast_door\n        landed 02a40000b001-testing-shaped-example-02a40000b001.json; shapes kept True\n  PASS  clause_3_a_prose_falsifier_in_the_example_is_refused\n        lacks=['falsifier is not an object with clauses'] landed=[]\n  FAIL  clause_5_the_example_is_a_plan_of_outcomes\n        outcomes and no decisions/falsifier=False; cast=True lacks=None\n\nRED — 1 failure(s)\n  - clause_5_the_example_is_a_plan_of_outcomes",
+      "returncode": 0,
+      "stdout_tail": "  PASS  clause_1_skill_md_carries_one_shaped_example\n        1 marked json block(s)\n  PASS  clause_2_the_example_is_admitted_by_the_cast_door\n        landed 02a40000b001-testing-shaped-example-02a40000b001.json; shapes kept True\n  PASS  clause_3_a_prose_falsifier_in_the_example_is_refused\n        lacks=['falsifier is not an object with clauses', 'outcomes beside falsifier: a plan is outcomes, or decisions with a falsifier, never both'] landed=[]\n  PASS  clause_5_the_example_is_a_plan_of_outcomes\n        outcomes and no decisions/falsifier=True; cast=True lacks=None\n\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
         "clause_1_skill_md_carries_one_shaped_example",
         "clause_2_the_example_is_admitted_by_the_cast_door",
-        "clause_3_a_prose_falsifier_in_the_example_is_refused"
-      ],
-      "teeth_red": [
+        "clause_3_a_prose_falsifier_in_the_example_is_refused",
         "clause_5_the_example_is_a_plan_of_outcomes"
       ],
-      "test": "test-2b408f0f6f72",
+      "teeth_red": [],
+      "test": "test-74162ee33499",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -39,12 +38,13 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2b408f0f6f72",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-74162ee33499",
       "source_fingerprint": "141169ac86cf6ebe42d5a721f61dabbac2ae16e6d8fba70a9e30cefe673a6a07",
       "fingerprint_closure": [
         "skills/sorted/proofs/test_sorted_instructs_the_shaped_plan.py"
@@ -52,9 +52,9 @@
       "reached": {
         "cairn/devices/codemother": "7401b9f2e7b023e108520a790828071f6405b42f55591ec3abdebed0ff1274c7",
         "cairn/devices/codemother/tools/commons_client": "18b9b2bf06d8e9bd757d923795b73fe792bfef1452386d9dd04ab6a70d93c8bb",
-        "cairn/devices/tester": "a16e759626d54fead4181335f04d77af97557dc2f212031c556caa0af48b091b",
+        "cairn/devices/tester": "f9bced1887ada2220099b2ebc33614a565eb66022e5d10f125c700f8a665041b",
         "cairn/tools/artifact": "39bc82024fe7c74f824f220c5a8c053153f53bd4017face0d82c68571b01da56",
-        "cairn/tools/base": "2005f07b41029e1abd061ef974c901f9db62220ce3d13818a21b92036ca7708f",
+        "cairn/tools/base": "820dcfcc2bcb2aa7a9edcbb8704d684a2fcc2bfff2094407ee44e87d75697309",
         "cairn/tools/cgroup": "d9c305774b216b543b40f0834adf35e45bb340bb22f27e238b74a0f8c20fd18a",
         "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
@@ -64,7 +64,7 @@
       },
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2412632-g4eoq00k/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2609981-5ugaz3ia/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -73,25 +73,101 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2937044861,
-          "disk_bytes": 3101532160,
-          "entries": 63858,
+          "bytes": 2937399262,
+          "disk_bytes": 3101999104,
+          "entries": 63905,
           "builds": 1,
-          "reuses": 1
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2b408f0f6f72/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-74162ee33499/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "f7ffa35d5d2a15b699be60b1c8002d50b9653256665d478ba5f7b1174d05b937",
         "opened": "2026-11-30T17:40:58",
         "last_red": "2026-11-30T17:40:58",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-skills-sorted-proofs-test-sorted-instructs-the-shaped-plan",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-11-30T22:20:26",
+        "closed_by": "cairn test --seal",
+        "closed_proof_sha256": "f7ffa35d5d2a15b699be60b1c8002d50b9653256665d478ba5f7b1174d05b937"
+      },
+      "conditions_moved": {
+        "notified": "n-856a87c5b8a3",
+        "changed": [
+          "env"
+        ]
+      },
+      "hollow": {
+        "d415ab2bcf29": {
+          "cairn/tools/base/transitions.py": [
+            "a_plan_carrying_decisions_is_refused",
+            "a_plan_without_outcomes_is_refused",
+            "the_door_seeds_no_decisions"
+          ],
+          "cairn/devices/tester/red_tickets.py": [
+            "test_a_red_and_an_orphan_cast_as_one_outcome"
+          ],
+          "skills/sorted/SKILL.md": [
+            "clause_5_the_example_is_a_plan_of_outcomes"
+          ],
+          "cairn/tools/base/proofs/test_a_cast_carries_its_berths_to_the_commons.py": [
+            "the_base_cast_proofs_cast_outcomes",
+            "cairn/tools/base/proofs/test_a_cast_carries_its_berths_to_the_commons.py::test_a_cast_copies_its_berths",
+            "cairn/tools/base/proofs/test_a_cast_carries_its_berths_to_the_commons.py::test_a_none_because_intent_berth_copies_nothing"
+          ],
+          "cairn/tools/base/proofs/test_the_census_reads_a_house_cast_by_the_machine_trailer.py": [
+            "the_base_cast_proofs_cast_outcomes",
+            "cairn/tools/base/proofs/test_the_census_reads_a_house_cast_by_the_machine_trailer.py::test_a_house_cast_classes_through_the_door",
+            "cairn/tools/base/proofs/test_the_census_reads_a_house_cast_by_the_machine_trailer.py::test_a_scratch_cast_still_classes_through_the_door",
+            "cairn/tools/base/proofs/test_the_census_reads_a_house_cast_by_the_machine_trailer.py::test_the_probe_counts_the_house_cast_through_the_door"
+          ],
+          "cairn/tools/base/proofs/test_the_cast_refuses_a_plan_that_is_prose.py": [
+            "cairn/tools/base/proofs/test_the_cast_refuses_a_plan_that_is_prose.py::a_shaped_plan_casts",
+            "cairn/tools/base/proofs/test_the_cast_refuses_a_plan_that_is_prose.py::a_write_outside_bounds_in_is_refused",
+            "cairn/tools/base/proofs/test_the_cast_refuses_a_plan_that_is_prose.py::the_shapes_are_read_from_the_charter"
+          ],
+          "cairn/tools/base/proofs/test_a_ticket_names_its_model.py": [
+            "the_base_cast_proofs_cast_outcomes",
+            "cairn/tools/base/proofs/test_a_ticket_names_its_model.py::a_cast_with_fable_keeps_it",
+            "cairn/tools/base/proofs/test_a_ticket_names_its_model.py::a_cast_without_model_is_written_with_opus"
+          ],
+          "cairn/tools/base/proofs/test_a_cast_refuses_another_tickets_sorted_berth.py": [
+            "the_base_cast_proofs_cast_outcomes",
+            "cairn/tools/base/proofs/test_a_cast_refuses_another_tickets_sorted_berth.py::a_berth_whose_title_is_slug_equal_casts",
+            "cairn/tools/base/proofs/test_a_cast_refuses_another_tickets_sorted_berth.py::a_berth_with_no_title_casts_as_before"
+          ],
+          "cairn/tools/base/proofs/test_a_bug_that_brings_a_new_proof_is_refused_at_cast.py": [
+            "the_base_cast_proofs_cast_outcomes",
+            "cairn/tools/base/proofs/test_a_bug_that_brings_a_new_proof_is_refused_at_cast.py::clause_2_the_same_doc_as_a_code_seam_casts",
+            "cairn/tools/base/proofs/test_a_bug_that_brings_a_new_proof_is_refused_at_cast.py::clause_3_a_bug_whose_proofs_are_sealed_casts"
+          ],
+          "cairn/tools/base/proofs/test_a_cast_is_a_commit_by_the_commons_machine.py": [
+            "the_base_cast_proofs_cast_outcomes",
+            "cairn/tools/base/proofs/test_a_cast_is_a_commit_by_the_commons_machine.py::test_a_house_cast_is_one_ask_and_its_files_are_in_the_one_commit_on_main",
+            "cairn/tools/base/proofs/test_a_cast_is_a_commit_by_the_commons_machine.py::test_a_scratch_cast_writes_locally_and_sends_no_ask"
+          ],
+          "cairn/tools/base/proofs/test_a_bug_ticket_casts_with_the_red_it_fixes.py": [
+            "the_base_cast_proofs_cast_outcomes",
+            "cairn/tools/base/proofs/test_a_bug_ticket_casts_with_the_red_it_fixes.py::clause_1_a_well_shaped_fixes_casts_and_reads_back",
+            "cairn/tools/base/proofs/test_a_bug_ticket_casts_with_the_red_it_fixes.py::clause_4_a_doc_without_fixes_still_casts"
+          ]
+        }
+      },
+      "hollow_anchor": {
+        "d415ab2bcf29": {
+          "anchor_rule": "journal",
+          "anchor_journal": "b7ecdc736f214f754f0e2af5af21b15449b7cc42",
+          "anchor_first_build": "c00713abf024ff134f670c3708ad80292ba8c4e9",
+          "commit": "b7ecdc736f214f754f0e2af5af21b15449b7cc42"
+        }
+      },
+      "hollow_fingerprint": {
+        "d415ab2bcf29": "141169ac86cf6ebe42d5a721f61dabbac2ae16e6d8fba70a9e30cefe673a6a07"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

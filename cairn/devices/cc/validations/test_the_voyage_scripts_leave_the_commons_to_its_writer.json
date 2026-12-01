@@ -1,0 +1,86 @@
+[
+  {
+    "claim": "proof test_the_voyage_scripts_leave_the_commons_to_its_writer.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-01T16:07:14",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "stdout_tail": "code-seam@v2: THINKME -> TICKETME -> BUILDME -> PROVEME -> [PROVED]\n--- hollow\ntest: nothing (scratch)\n\n  FAIL  test_dirt_that_stays_in_the_commons_fails_the_script_naming_it\n        AssertionError: prove.sh exited 0 over dirt that stayed in the commons:\n--- reflection\n/home/akien/.cairn/venv/bin/python3: Error while finding module specification for 'skills.sail.reflection' (ModuleNotFoundError: No module named 'skills')\n--- seal\n--- PROVEME\ncode-seam@v2: THINKME -> TICKETME -> BUILDME -> PROVEME -> [PROVED]\n?? notes/\n--- hollow\ntest: nothing (scratch)\n\n    house: own seal committed path-limited, rebased over another hand, pushed, crossed\n  PASS  test_the_house_commit_and_sync_are_unchanged\n  FAIL  test_no_cc_script_or_proof_keeps_the_commons_selector\n        AssertionError: commons_paths.py still stands beside the scripts\nred",
+      "stderr_tail": "",
+      "teeth_green": [
+        "test_the_house_commit_and_sync_are_unchanged"
+      ],
+      "teeth_red": [
+        "test_neither_script_commits_pulls_or_pushes_the_commons",
+        "test_dirt_that_stays_in_the_commons_fails_the_script_naming_it",
+        "test_no_cc_script_or_proof_keeps_the_commons_selector"
+      ],
+      "test": "test-801c77515952",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": []
+      },
+      "conditions": {
+        "proof": "ae8884a33a590e3d00290ca774bedf07ee8adec3fb70a4848820f37c1042b689",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-801c77515952",
+      "source_fingerprint": "a5084d76b4bf6601b22f48ee0451de1016e02cbe8acf1b9bcc73f19ee4b9eb16",
+      "fingerprint_closure": [
+        "cairn/devices/cc/proofs/test_the_voyage_scripts_leave_the_commons_to_its_writer.py"
+      ],
+      "reached": {
+        "cairn/devices/tester": "149af51b6fd305a7c85e573a6aaff980620f149f81b33a200343530a2beb14b7",
+        "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3629770-7l_ig2c7/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 2954773414,
+          "disk_bytes": 3120431104,
+          "entries": 64278,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-801c77515952/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "ae8884a33a590e3d00290ca774bedf07ee8adec3fb70a4848820f37c1042b689",
+        "opened": "2026-12-01T16:07:15",
+        "last_red": "2026-12-01T16:07:15",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-cc-proofs-test-the-voyage-scripts-leave-the-commons-to-its-writer",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

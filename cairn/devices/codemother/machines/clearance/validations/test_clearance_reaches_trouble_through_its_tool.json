@@ -1,8 +1,8 @@
 [
   {
     "claim": "proof test_clearance_reaches_trouble_through_its_tool.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-01T08:19:19",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-01T15:25:30",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "red",
     "evidence": {
@@ -15,7 +15,7 @@
       "teeth_red": [
         "test_the_named_lines_reach_only_the_tool"
       ],
-      "test": "test-b5b56eb410c8",
+      "test": "test-5128e287c843",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -25,11 +25,11 @@
         "tables": []
       },
       "conditions": {
-        "proof": "fc3cf2e89387bd523f40931c28825e7859c61e7f087b01b320c325fe4f06a518",
+        "proof": "332c8c8189d6223194b190edea6ae01b7e69f0c5d216ea9deddf4f7ac69b4859",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
-        "timeout": 900,
+        "timeout": 120,
         "env": {
           "CAIRN_COMMONS_ROOT": "0add539f947e",
           "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
@@ -37,23 +37,22 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b5b56eb410c8",
-      "source_fingerprint": "1d01f91b05fb299ede4c6804504fd3a3d1cb5e59bdf4ef1f6b4c688086881ffc",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-5128e287c843",
+      "source_fingerprint": "85b8315412a6bbbe7cbdc34c0d47ab2c2d6770b72e19ec0be5d4e1c37cd5ccdc",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/clearance/proofs/test_clearance_reaches_trouble_through_its_tool.py"
       ],
       "reached": {
         "cairn/devices/codemother": "7401b9f2e7b023e108520a790828071f6405b42f55591ec3abdebed0ff1274c7",
         "cairn/devices/codemother/machines/build_inspector": "314f27fdd6ae359075e147dd41bc7f5faf3ee950564211bc96e11aab51b967d6",
-        "cairn/devices/tester": "cca1061deca87bb49ba8164c44f9070cffb53b5e434ee61e58c6de7ef4442df9",
+        "cairn/devices/tester": "149af51b6fd305a7c85e573a6aaff980620f149f81b33a200343530a2beb14b7",
         "cairn/machines/nest": "0ba00ab932837370ac12531c46e0fb7d0e954bf73841446308a9a374573a7de8",
-        "cairn/tools/base": "c42d719d05cbf37376e0b08168f3e9bbdccfeddec94c2f532a0e74106222b238",
+        "cairn/tools/base": "149586713e6e469ff6a7d8e0ddd780997d680e1767842ec2b5d724774dd94311",
         "cairn/tools/chain": "ee25e105c65edfc1972eb58a50757a73482c6ba0063248363d2f35de82efd48c",
         "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
@@ -62,9 +61,10 @@
         "cairn/tools/system_word": "2f7b98d7dac6870a75ec1269e7b4235cfde8be35e21759f24443c25b884ed0be",
         "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3255951-d8skkrkd/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3569440-q251f1o3/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -73,16 +73,25 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2948467705,
-          "disk_bytes": 3113693184,
-          "entries": 64118,
+          "bytes": 2953203055,
+          "disk_bytes": 3118690304,
+          "entries": 64225,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b5b56eb410c8/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-5128e287c843/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "332c8c8189d6223194b190edea6ae01b7e69f0c5d216ea9deddf4f7ac69b4859",
+        "opened": "2026-12-01T15:25:31",
+        "last_red": "2026-12-01T15:25:31",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-codemother-machines-clearance-proofs-test-clearance-reaches-trouble-through-its-tool",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

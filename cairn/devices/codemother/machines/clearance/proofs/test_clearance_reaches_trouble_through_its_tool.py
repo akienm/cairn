@@ -20,6 +20,9 @@ PROVES = {
         "1": "test_the_named_lines_reach_only_the_tool",
         "2": "test_the_live_sieve_reads_no_row_at_the_named_lines",
     },
+    "b90b7aba3ad8": {
+        "1": "test_the_named_lines_reach_only_the_tool",
+    },
 }
 
 _DEVICE = "cairn.devices.trouble"

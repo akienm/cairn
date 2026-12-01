@@ -2,23 +2,21 @@
   {
     "claim": "proof test_a_red_cast_asks_code_or_tooth_and_names_its_writes.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-11-30T17:40:34",
+    "date": "2026-11-30T20:46:05",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "stdout_tail": "  FAIL test_a_red_and_an_orphan_cast_as_one_outcome\n                                                                     [100%]\n=================================== FAILURES ===================================\n_________________ test_a_red_and_an_orphan_cast_as_one_outcome _________________\n\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x762bb03109e0>\n\n    def test_a_red_and_an_orphan_cast_as_one_outcome(monkeypatch):\n        w = _world(\"outcome\", monkeypatch)\n        try:\n            red, orphan = _red(w), _orphan(w)\n            for doc in (red, orphan):\n>               assert \"decisions\" not in doc and \"falsifier\" not in doc, sorted(doc)\nE               AssertionError: ['_berth', 'bounds', 'decisions', 'falsifier', 'fixes', 'how', ...]\nE               assert ('decisions' not in {'id': 'd40335499cf9', 'title': 'the red proof cairn/a/proofs/test_a.py reseals green', 'owning_intention': 'cairn/a/intention+why.json', 'intention': 'cairn/a/proofs/test_a.py reseals green, so the red the tester found is not lost.', ...})\n\ntest_a_red_cast_asks_code_or_tooth_and_names_its_writes.py:176: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_red_cast_asks_code_or_tooth_and_names_its_writes.py::test_a_red_and_an_orphan_cast_as_one_outcome\n1 failed, 3 passed in 0.88s",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-2412774-gbhv5a3n outlived its run under pid 2412791 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-2412774-gbhv5a3n --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2412774-v17q0uw9 outlived its run under pid 2412816 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "returncode": 0,
+      "stdout_tail": ".\n  ok   test_a_red_cast_asks_whether_the_code_or_the_tooth_is_wrong\n.\n  ok   test_a_red_cast_names_the_proof_and_its_validation_in_writes_to\n.\n  ok   test_an_orphan_cast_is_left_as_it_was\n.\n  ok   test_a_red_and_an_orphan_cast_as_one_outcome\n                                                                     [100%]\n4 passed in 1.25s",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-2539960-xcnf9uiz outlived its run under pid 2539975 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-2539960-xcnf9uiz --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2539960-f_oqe7gb outlived its run under pid 2540041 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
         "test_a_red_cast_asks_whether_the_code_or_the_tooth_is_wrong",
         "test_a_red_cast_names_the_proof_and_its_validation_in_writes_to",
-        "test_an_orphan_cast_is_left_as_it_was"
+        "test_an_orphan_cast_is_left_as_it_was",
+        "test_a_red_and_an_orphan_cast_as_one_outcome"
       ],
-      "teeth_red": [
-        "test_a_red_and_an_orphan_cast_as_one_outcome",
-        "test_a_red_cast_asks_code_or_tooth_and_names_its_writes"
-      ],
-      "test": "test-4b58c5374bd2",
+      "teeth_red": [],
+      "test": "test-a19f4a616aa8",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -45,8 +43,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-4b58c5374bd2",
-      "source_fingerprint": "4bccb9fb2d55b6e1326b27cb21b26fb16ec7ccab9fafc0b0bb430ed37f670997",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a19f4a616aa8",
+      "source_fingerprint": "0090841cf783c3e289a3f91945eb95b59f221fc7c559aab52a57e04b750aad85",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/proofs/test_a_red_cast_asks_code_or_tooth_and_names_its_writes.py",
@@ -73,10 +71,10 @@
         "cairn/machines/nest": "0ba00ab932837370ac12531c46e0fb7d0e954bf73841446308a9a374573a7de8",
         "cairn/machines/skill_block": "0b42cfb80e9265b0230d36580b288184b6209a62b09b9242f4567af8e5184f6a",
         "cairn/tools/artifact": "39bc82024fe7c74f824f220c5a8c053153f53bd4017face0d82c68571b01da56",
-        "cairn/tools/base": "2005f07b41029e1abd061ef974c901f9db62220ce3d13818a21b92036ca7708f",
+        "cairn/tools/base": "41b1e80dbf3c5e29dc8cbb82ef05935a5c58e7f28349f682efe31eb4d01f2b61",
         "cairn/tools/bus_client": "eebf86f67dec05e137615ddca663b21835eb8b96024d18d7f80d677afee751e4",
         "cairn/tools/cgroup": "d9c305774b216b543b40f0834adf35e45bb340bb22f27e238b74a0f8c20fd18a",
-        "cairn/tools/chain": "a689d600859958a83c4c1bc49b2b18898bd4c40cbe7c65910ef8a6fc89c8ee36",
+        "cairn/tools/chain": "ee25e105c65edfc1972eb58a50757a73482c6ba0063248363d2f35de82efd48c",
         "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
         "cairn/tools/edges": "bf33c34c4807ce7959a1afe963c42a8635cc2f29d22f5933fee8182ce3a78316",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
@@ -92,7 +90,7 @@
       },
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2412632-it5xy0c1/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2536601-me40rgv7/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -103,25 +101,28 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2937047193,
-          "disk_bytes": 3101536256,
-          "entries": 63859,
+          "bytes": 2937289334,
+          "disk_bytes": 3101859840,
+          "entries": 63891,
           "builds": 1,
-          "reuses": 0
+          "reuses": 2
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-4b58c5374bd2/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a19f4a616aa8/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "133d4fc4e0ec052d303eab482b2f1cbff9577280d10cee84ac321819ffccedbc",
         "opened": "2026-11-30T17:40:35",
         "last_red": "2026-11-30T17:40:35",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-a-red-cast-asks-code-or-tooth-and-names-its-writes",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-11-30T20:46:05",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "133d4fc4e0ec052d303eab482b2f1cbff9577280d10cee84ac321819ffccedbc"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

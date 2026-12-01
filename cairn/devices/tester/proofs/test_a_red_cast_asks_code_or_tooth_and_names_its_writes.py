@@ -68,11 +68,7 @@ def _world(tag: str, monkeypatch) -> types.SimpleNamespace:
     from cairn.tools.base import transitions
     from cairn.tools.base.ticket_log import _LIVE_CHARTER
     top = Path(scratch_dir(f"testing-f0c4-{tag}-"))
-    # The cast door resolves an outcome's reads against its own checkout, the commons and the
-    # commons' parent (plan_shape._outcome_lacks); live, the tester's repo IS the door's checkout.
-    # Here the scratch repo is the commons' parent, so the red's repo-relative proof resolves the
-    # way it does live (d415ab2bcf29: a red casts as an outcome that reads its proof).
-    repo, commons = top, top / "CairnCommons"
+    repo, commons = top / "cairn", top / "CairnCommons"
     (repo / "cairn" / "a" / "proofs").mkdir(parents=True)
     (repo / "cairn" / "a" / "validations").mkdir(parents=True)
     (repo / "cairn" / "a" / "intention+why.json").write_text(json.dumps({"component": "a"}),

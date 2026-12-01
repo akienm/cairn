@@ -36,6 +36,19 @@ def _paths_ok(v) -> bool:
     return isinstance(v, list) and all(isinstance(x, str) and x.strip() for x in v)
 
 
+def _world_cairn() -> list[Path]:
+    """The cairn root the artifact door writes into: live it IS this checkout; a caller that
+    points the door at a scratch world (``artifact.set_diagnostic_roots``) gets its reads resolved
+    in that world, as a live cast's resolve in the house (ticket d415ab2bcf29: a tester red casts
+    as an outcome reading its proof, and the tester's proofs cast from a scratch repo)."""
+    try:
+        from cairn.tools.artifact.artifact import roots
+        r = roots().get("cairn")
+    except Exception:  # noqa: BLE001 — no artifact world is no extra root, never a refusal
+        return []
+    return [r] if r else []
+
+
 def _resolves(p: str, roots: list[Path]) -> bool:
     q = Path(p)
     if q.is_absolute():
@@ -63,7 +76,7 @@ def _outcome_lacks(doc: dict, spec: dict, charter: Path) -> list[str]:
                      f"{spec.get('too_big') or 'too big'}")
     here = Path(__file__).resolve().parents[3]
     commons = charter.resolve().parent.parent
-    roots = [here, commons, commons.parent]
+    roots = [here, *_world_cairn(), commons, commons.parent]
     ns = [o.get("n") if isinstance(o, dict) else None for o in outs]
     for i, o in enumerate(outs):
         if not isinstance(o, dict):
@@ -145,7 +158,7 @@ def _shape_lacks(doc: dict, charter: Path) -> list[str]:
     if isinstance(spec, dict) and isinstance(decisions, list):
         here = Path(__file__).resolve().parents[3]
         commons = Path(charter).resolve().parent.parent
-        roots = [here, commons, commons.parent]
+        roots = [here, *_world_cairn(), commons, commons.parent]
         for i, d in enumerate(decisions):
             if not isinstance(d, dict):
                 continue  # (d3) already names a line that is not a dict

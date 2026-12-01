@@ -83,7 +83,7 @@ def _fields(tmp: Path, tid: str = "abc123def456", **over) -> dict:
         "id": tid, "title": "Casting rides a door!!  Proof", "date": "2026-09-18",
         "owner": "codemother", "owning_intention": "skills/sorted/intention+why.json",
         "intention": "a ticket enters the store through one judge", "why": "proof",
-        "traces_to": "Law 4", "how": "cast_ticket", "falsifier": {"clauses": [{"n": 1, "claim": "DONE when the door refuses"}]},
+        "traces_to": "Law 4", "how": "cast_ticket", "outcomes": [{"n": 1, "claim": "DONE when the door refuses", "writes_to": [], "reads": ["cairn/tools/base/transitions.py"], "after": []}],
         "bounds": {"in": ["cairn/tools/base/transitions.py"], "out": []},
         "measured": [{"when": "2026-11-05", "saw": "a fixture", "how": "the e4f02a1ceef5 shapes"}],
         "node_class": "code-seam", "workflow_and_state": WORKFLOW,
@@ -162,7 +162,7 @@ def test_a_multi_lack_cast_is_refused_naming_every_lack_and_writes_nothing(A, tm
                   intent_berth="none, because we talked about it")
     del doc["why"]
     doc["how"] = "   "
-    doc["falsifier"] = None
+    del doc["outcomes"]
     files_before = sorted(p.name for p in tickets.iterdir())
     lines_before = len(_journal(A, commons))
     try:
@@ -175,8 +175,8 @@ def test_a_multi_lack_cast_is_refused_naming_every_lack_and_writes_nothing(A, tm
     check("the refusal is a CastRefused that is an IllegalTransition",
           isinstance(lacks, list) and issubclass(_S.CastRefused, _S.IllegalTransition))
     named = " | ".join(lacks)
-    check("every lack is named in one pass: why, how, falsifier, workflow, the berth's workflow, intent exemption",
-          all(x in named for x in ("'why'", "'how'", "'falsifier'", "does not parse",
+    check("every lack is named in one pass: why, how, outcomes, workflow, the berth's workflow, intent exemption",
+          all(x in named for x in ("'why'", "'how'", "outcomes: absent", "does not parse",
                                    "answers.workflow differs", "no resolvable referent"))
           and len(lacks) == 6, named)
     check("the message promises nothing was written", "Nothing was written" in str(refused))

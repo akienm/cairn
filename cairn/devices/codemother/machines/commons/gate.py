@@ -90,11 +90,12 @@ class CommonsGate(DiagnosticBase):
     # --- the verb -----------------------------------------------------------
 
     def queueme(self, envelope: dict) -> dict | None:
-        """Answer ``queueme {writes, why}``. A deferred gate returns None once the envelope is
-        queued and replies by ``reply_to`` when the commit is pushed; a body with no writes is
-        refused now."""
-        writes = (envelope.get("body") or {}).get("writes")
-        if not self._deferred or not isinstance(writes, list) or not writes:
+        """Answer ``queueme {writes, why}`` or ``queueme {commits, why}``. A deferred gate returns
+        None once the envelope is queued and replies by ``reply_to`` when the commit is pushed; a
+        body with nothing to land is refused now."""
+        body = envelope.get("body") or {}
+        asked = body.get("commits") if "commits" in body else body.get("writes")
+        if not self._deferred or not isinstance(asked, list) or not asked:
             return self._run(envelope)
         with _START:
             fifo = _QUEUES.setdefault(DOOR, queue.Queue())
@@ -153,6 +154,58 @@ class CommonsGate(DiagnosticBase):
                           "the machine commits only onto main, so nothing written")
         return out
 
+    def _judge_commits(self, root: Path, commits) -> list[str]:
+        """The paths a commit-only ask lands, each relative to the commons root, or Refused.
+
+        A commit-only ask lands a record its own writer already wrote through the artifact door,
+        where only that writer may write it (a certificate: ``TransitionGate.certify``,
+        jurisdiction.json, Akien 2026-10-27). The machine writes nothing: it commits a path only
+        when the file's sha is the journal's last ``sha_after`` for it, written with the verb
+        the ask names, by the writer it names (the frame the door recorded first in the entry's
+        stack). One mismatch refuses the whole ask and nothing is committed (outline 9.4.15.2)."""
+        if not isinstance(commits, list) or not commits:
+            raise Refused("a commit-only ask needs commits: a list of {path, verb, writer} "
+                          "(outline 9.4.15.2)")
+        import hashlib
+        from cairn.tools.artifact import artifact
+        top = root.resolve()
+        entries = artifact.read_journal(top)
+        out: list[str] = []
+        for i, one in enumerate(commits):
+            if not isinstance(one, dict):
+                raise Refused(f"commit {i} is not an object of {{path, verb, writer}}")
+            rel, verb, writer = one.get("path"), one.get("verb"), one.get("writer")
+            if not all(isinstance(x, str) and x for x in (rel, verb, writer)) or ":" not in writer:
+                raise Refused(f"commit {i} needs a path, a verb and a writer "
+                              "'<repo path>:<qualname>'")
+            p = (top / rel).resolve()
+            if p == top or top not in p.parents:
+                raise Refused(f"commit {i} path {rel!r} resolves to {p}, outside the commons "
+                              f"root {top}; nothing committed")
+            if not p.is_file():
+                raise Refused(f"commit {i}: {rel} does not stand; nothing committed")
+            rel = p.relative_to(top).as_posix()
+            last = next((e for e in reversed(entries) if e.get("path") == rel), None)
+            if last is None:
+                raise Refused(f"commit {i}: {rel} has no journal line; nothing committed")
+            have = hashlib.sha256(p.read_bytes()).hexdigest()
+            if last.get("sha_after") != have:
+                raise Refused(f"commit {i}: {rel} stands at {have[:12]}, not the journal's last "
+                              f"sha_after {str(last.get('sha_after'))[:12]}; nothing committed")
+            if last.get("verb") != verb:
+                raise Refused(f"commit {i}: {rel} was journaled with verb {last.get('verb')!r}, "
+                              f"not {verb!r}; nothing committed")
+            if not _written_by(last, writer):
+                raise Refused(f"commit {i}: {rel} was journaled from "
+                              f"{(last.get('stack') or ['no stack'])[0]}, not {writer}; "
+                              "nothing committed")
+            out.append(rel)
+        head = _git(root, "symbolic-ref", "--short", "-q", "HEAD").strip() if (root / ".git").exists() else ""
+        if head != BRANCH:
+            raise Refused(f"the commons at {root} has HEAD {head or '(detached)'}, not {BRANCH}; "
+                          "the machine commits only onto main, so nothing committed")
+        return out
+
     def _run(self, envelope: dict) -> dict:
         def answer(accepted: bool, **more) -> dict:
             return {"accepted": accepted, "verb": VERB, "device": HOLDER, "door": DOOR, **more}
@@ -161,17 +214,23 @@ class CommonsGate(DiagnosticBase):
         sender = envelope.get("sender") or "an unnamed sender"
         why = body.get("why") or "a commons write"
         root = self.root()
-        try:
-            planned = self._judge(root, body.get("writes"))
-        except Refused as exc:
-            return answer(False, asked_by=sender, refusal="Refused", reason=str(exc))
-
         from cairn.tools.artifact import artifact
         top = root.resolve()
         paths: list[str] = []
-        for p, verb, content in planned:
-            artifact.write(p, content, verb=verb, why=f"{why} (asked by {sender})")
-            paths.append(p.relative_to(top).as_posix())
+        try:
+            if "commits" in body:
+                if "writes" in body:
+                    raise Refused("an ask carries writes or commits, not both; nothing committed")
+                paths = self._judge_commits(root, body.get("commits"))
+            else:
+                planned = self._judge(root, body.get("writes"))
+        except Refused as exc:
+            return answer(False, asked_by=sender, refusal="Refused", reason=str(exc))
+
+        if "commits" not in body:
+            for p, verb, content in planned:
+                artifact.write(p, content, verb=verb, why=f"{why} (asked by {sender})")
+                paths.append(p.relative_to(top).as_posix())
         journal = artifact.journal_path(top)
         if journal.exists():
             paths.append(journal.relative_to(top).as_posix())
@@ -190,6 +249,23 @@ class CommonsGate(DiagnosticBase):
             return answer(True, **said, sha=_git(root, "rev-parse", "HEAD").strip(),
                           after_commit=str(exc))
         return answer(True, **said, sha=_git(root, "rev-parse", "HEAD").strip())
+
+
+def _written_by(entry: dict, writer: str) -> bool:
+    """The journal entry's first stack frame (``<file>:<line>:<function>``, innermost first) is
+    the writer ``<repo path>:<qualname>`` names: the same file under the repo and the
+    qualname's last part as its function."""
+    stack = entry.get("stack") or []
+    if not stack:
+        return False
+    where, _, qual = writer.rpartition(":")
+    fname, _, rest = stack[0].rpartition(":")
+    fname = fname.rpartition(":")[0]
+    try:
+        fname = Path(fname).resolve().relative_to(_REPO).as_posix()
+    except ValueError:
+        pass
+    return fname == where and rest == qual.rpartition(".")[2]
 
 
 def _work(fifo: queue.Queue) -> None:

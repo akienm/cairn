@@ -8,6 +8,7 @@ the house commons (Law 6). This is the one call a builder's code makes in its pl
     from cairn.devices.codemother.tools.commons_client import client
     sha = client.write(path, verb, content, why)
     sha = client.write_all([(path, verb, content), ...], why)   # one act: one ask, one commit
+    sha = client.commit_all([(path, verb, writer), ...], why)   # commit what its writer wrote
 
 An act that writes several records (a cast: its plan, state, log and the berths it carries) calls
 ``write_all`` so they land as one commit or not at all (outline 9.4.15.1, ticket 9e3cdcd69897).
@@ -90,10 +91,33 @@ def write_all(writes, why: str, *, bus=None, house: str | os.PathLike | None = N
     return sha
 
 
-def _ask(asked: list[dict], why: str, *, bus, sender: str, timeout: float) -> str:
-    """One queueme ask carrying ``asked``; the sha of the machine's commit, or CommonsAskRefused."""
+def commit_all(commits, why: str, *, bus=None, house: str | os.PathLike | None = None,
+               sender: str = SENDER, timeout: float = TIMEOUT_S) -> str | None:
+    """Commit records their own writer already wrote, ``[(path, verb, writer), ...]``, writing
+    nothing (outline 9.4.15.2).
+
+    For a record set only one writer may write (a certificate: ``TransitionGate.certify``,
+    jurisdiction.json), the writer writes through the artifact door and then asks the machine
+    to commit it. The machine commits a path only when its sha is the journal's last for it,
+    journaled with that verb by that writer, and refuses the whole ask otherwise. Paths under
+    the house commons ride one commit-only ask and the commit's sha is returned; anywhere else
+    there is nothing to commit, no ask is sent and the return is None."""
+    root = Path(house if house is not None else HOUSE).resolve()
+    asked: list[dict] = []
+    for path, verb, writer in commits:
+        p = Path(path)
+        p = (p if p.is_absolute() else Path.cwd() / p).resolve()
+        if _under(p, root) and p != root:
+            asked.append({"path": p.relative_to(root).as_posix(), "verb": verb, "writer": writer})
+    return _ask(asked, why, bus=bus, sender=sender, timeout=timeout, key="commits") if asked else None
+
+
+def _ask(asked: list[dict], why: str, *, bus, sender: str, timeout: float,
+         key: str = "writes") -> str:
+    """One queueme ask carrying ``asked`` under ``key``; the sha of the machine's commit, or
+    CommonsAskRefused."""
     rel = ", ".join(w["path"] for w in asked)
-    body = {"writes": asked, "why": why}
+    body = {key: asked, "why": why}
     if bus is None:
         from cairn.tools.bus_client import reach
         bus = reach(HOLDER)

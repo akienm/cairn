@@ -57,6 +57,9 @@ def _under_emit() -> bool:
     return False
 
 
+CERT_WRITER = "cairn/tools/base/gate_class.py:TransitionGate.certify"
+
+
 class TransitionGate(DiagnosticBase):
     """A named, instantiated gate at the block-general level.
 
@@ -126,8 +129,13 @@ class TransitionGate(DiagnosticBase):
         stamp = certified_at.replace(":", "").replace("-", "")
         path = root / "certificates" / ("%s-%s-%s-%s.cert.json" % (
             ticket, target, stamp, os.urandom(2).hex()))
+        why = "%s certifies %s -> %s" % (self.name, ticket, target)
         door.write(str(path), json.dumps(body, indent=2, ensure_ascii=False) + "\n",
-                   verb="certify", why="%s certifies %s -> %s" % (self.name, ticket, target))
+                   verb="certify", why=why)
+        # certify stays the certificate's only writer; codemother's commons machine only commits
+        # what it wrote (ticket 0e9e494fbed3, outline 9.4.15.2). A scratch commons asks nothing.
+        from cairn.devices.codemother.tools.commons_client import client as commons_client
+        commons_client.commit_all([(path, "certify", CERT_WRITER)], why)
         return path
 
     @property

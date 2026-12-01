@@ -27,41 +27,41 @@ PROVES = {
 
 _DEVICE = "cairn.devices.trouble"
 _TOOL = "cairn.devices.trouble.tools.store.store"
-# Repointed in 93fa3e3a6199: commits under c9d568b9a and 3e08102ef35a moved the import off line
-# 2088 (to 2106, then 2114, then 2059 and 2080) and this site list never followed; the move
-# closed the seal's horizon, so it re-ran red. Both lines that import the trouble store now
-# are named. No tooth removed.
-_SITES = [["cairn/devices/codemother/machines/clearance/proofs/test_clearance.py", 2059],
-          ["cairn/devices/codemother/machines/clearance/proofs/test_clearance.py", 2080]]
+# The sites are READ from the file, never pinned (ticket b90b7aba3ad8): a line-number list was
+# repointed by hand three times (2088 -> 2106 -> 2114 -> 2059/2080) and reddened a fourth time by
+# an edit that moved the imports to 2082/2103 without touching them. The claim is the same — the
+# lines of test_clearance.py that import the trouble device reach only its published tool — and
+# the sites are every import of the device found there, at least one.
+_FILE = "cairn/devices/codemother/machines/clearance/proofs/test_clearance.py"
 
 
-def _imports_at(rel: str, line: int) -> list[str]:
-    p = _REPO_ROOT / rel
+def _sites() -> list[tuple[str, int, str]]:
+    """Every (file, line, module) in _FILE that imports from the trouble device."""
+    p = _REPO_ROOT / _FILE
     tree = ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
     out = []
     for node in ast.walk(tree):
-        if getattr(node, "lineno", None) != line:
-            continue
         if isinstance(node, ast.ImportFrom) and node.module:
-            out.append(node.module)
+            mods = [node.module]
         elif isinstance(node, ast.Import):
-            out += [a.name for a in node.names]
+            mods = [a.name for a in node.names]
+        else:
+            continue
+        out += [(_FILE, node.lineno, m) for m in mods if m == _DEVICE or m.startswith(_DEVICE + ".")]
     return out
 
 
 def test_the_named_lines_reach_only_the_tool():
-    bad, seen = [], 0
-    for rel, line in _SITES:
-        mods = _imports_at(rel, line)
-        seen += len(mods)
-        bad += [f"{rel}:{line} {m}" for m in mods if m.startswith(_DEVICE) and m != _TOOL]
-    assert seen == len(_SITES), f"expected an import at each named line, found {seen} over {len(_SITES)}"
+    sites = _sites()
+    assert sites, f"no import of {_DEVICE} found in {_FILE} — vacuous"
+    bad = [f"{rel}:{line} {m}" for rel, line, m in sites if m != _TOOL]
     assert not bad, f"device code reached: {bad}"
 
 
 def test_the_live_sieve_reads_no_row_at_the_named_lines():
     from cairn.devices.codemother.machines.build_inspector.inspector import encapsulation_breaches
-    want = {(rel, line) for rel, line in _SITES}
+    want = {(rel, line) for rel, line, _m in _sites()}
+    assert want, "no site to read — vacuous"
     rows = [r for r in encapsulation_breaches(str(_REPO_ROOT)) if (r.get("file"), r.get("line")) in want]
     assert not rows, f"the RULE 1 sieve reads {rows}"
 

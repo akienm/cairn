@@ -1,24 +1,21 @@
 [
   {
     "claim": "proof test_red_tickets_asks_the_commons_git_not_the_hooks.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-11-30T18:46:01",
+    "caller": "cairn test",
+    "date": "2026-11-30T21:45:02",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "stdout_tail": "            \"outcomes\": [{\"n\": 1, \"claim\": falsifier, \"writes_to\": list(writes), \"reads\": [rel],\n                          \"after\": []}],\n            \"bounds\": {\"in\": writes or [rel], \"out\": [\"every other component\"]},\n            \"measured\": [{\"when\": date.today().isoformat(), \"saw\": saw,\n                          \"how\": f\"the tester's run, record {record}; keys {', '.join(keys)}\"}],\n            \"fixes\": [_fixes_path(rel, repo)], \"node_class\": \"code-seam\", \"workflow_and_state\": WORKFLOW,\n            \"watchme\": because, \"intent_berth\": because, \"sorted_berth\": fired[\"berth\"],\n            **({\"writes_to\": writes} if red else {}),\n        }\n        try:\n            return cast_ticket(doc, actor=\"tester\", tickets_dir=tickets_dir), Path(fired[\"berth\"])\n        except CastRefused as exc:\n>           raise RedTicketRefused(keys[0], \"cast\", exc.lacks) from exc\nE           cairn.devices.tester.red_tickets.RedTicketRefused: red_tickets: the cast door refused the ticket for red:cairn/a/proofs/test_one.py::test_it: [\"outcomes[0].reads 'cairn/a/proofs/test_one.py' resolves to no file\"]\n\n../red_tickets.py:283: RedTicketRefused\n=========================== short test summary info ============================\nFAILED test_red_tickets_asks_the_commons_git_not_the_hooks.py::test_a_cast_under_a_hooks_env_commits_into_the_commons\nFAILED test_red_tickets_asks_the_commons_git_not_the_hooks.py::test_the_outline_check_sees_no_hook_env\n2 failed, 1 passed in 0.76s",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-2440479-r2me0rkl outlived its run under pid 2440525 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-2440479-r2me0rkl --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2440479-lilaw_6u outlived its run under pid 2440548 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "returncode": 0,
+      "stdout_tail": ".\n  ok   test_staged_under_a_foreign_index_lists_the_commons_own\n.\n  ok   test_a_cast_under_a_hooks_env_commits_into_the_commons\n.\n  ok   test_the_outline_check_sees_no_hook_env\n                                                                      [100%]\n3 passed in 1.42s",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-2594601-3eceemx4 outlived its run under pid 2594646 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-2594601-3eceemx4 --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2594601-inz25k5k outlived its run under pid 2594671 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
-        "test_staged_under_a_foreign_index_lists_the_commons_own"
-      ],
-      "teeth_red": [
+        "test_staged_under_a_foreign_index_lists_the_commons_own",
         "test_a_cast_under_a_hooks_env_commits_into_the_commons",
-        "test_the_outline_check_sees_no_hook_env",
-        "= item[\"kind\"] == \"red\"",
-        "test_red_tickets_asks_the_commons_git_not_the_hooks"
+        "test_the_outline_check_sees_no_hook_env"
       ],
-      "test": "test-7be6f8758143",
+      "teeth_red": [],
+      "test": "test-3f57214e6ab4",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -40,12 +37,13 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-7be6f8758143",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-3f57214e6ab4",
       "source_fingerprint": "1b80dc2e07c1bd58dc9e8911edb59910abc13128ee3fc3db594697721540a845",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
@@ -63,19 +61,22 @@
         "cairn/devices/codemother/machines/chart_gate": "17c0da3cc805e498277b9467802c7e57356c5f64f87ca382015024d8a498d022",
         "cairn/devices/codemother/machines/clearance": "dea4c94322c1871312f1f3005c5d87ae71f9a694964f2d527f47f5bbf405d1c6",
         "cairn/devices/codemother/machines/commons": "56903c256f742d8549dafbc89a5061bab5a2015da9e21bdbfaa3a227a87b9cff",
+        "cairn/devices/codemother/machines/outline_check": "41ebb347ec7152f5f974981a6e4714df4fa87b21b4cb5d0ae7462c2242f5ac0d",
         "cairn/devices/codemother/machines/watchme": "64b51e1a510e670251d03918a38a205290ce0c6caf29273ea04b2e38c27a565c",
+        "cairn/devices/codemother/tools/commons_client": "18b9b2bf06d8e9bd757d923795b73fe792bfef1452386d9dd04ab6a70d93c8bb",
         "cairn/devices/db_domain": "f518754419f66dca684b26b3e10a0b52e3cb1df74844ab157b63a618231781b1",
         "cairn/devices/db_domain/tools/client": "7c52757e49c47a8a7c26b6fbdeb8074ef5f2545500d9e234e74dc4d0a748dc3a",
         "cairn/devices/system_rackmount": "d1a571c67526f5bc7b11d3179f6db15a571f9ee95cf58cb875ed417bc52ff33a",
         "cairn/devices/system_rackmount/tools/host": "76c250f05145823d26998a057777fa1d4fd1f66075d97e75c7b2a6c7a9985669",
         "cairn/machines/learning_block": "e15724f626a14c3e15d5df3fc8aaae785f85216dfb9cb799c64972a8f2482133",
         "cairn/machines/nest": "0ba00ab932837370ac12531c46e0fb7d0e954bf73841446308a9a374573a7de8",
+        "cairn/machines/rehearsal": "b52e95bb56927fcc71fc48ef0b09955ce3a006da7ca057582ca9c4b6aff91095",
         "cairn/machines/skill_block": "0b42cfb80e9265b0230d36580b288184b6209a62b09b9242f4567af8e5184f6a",
         "cairn/tools/artifact": "39bc82024fe7c74f824f220c5a8c053153f53bd4017face0d82c68571b01da56",
-        "cairn/tools/base": "7286a40e71c4977391a92d4ece2a851bad8436c5e8e5855200c1116cc3a41f91",
+        "cairn/tools/base": "4ba87593016b2d02f5a019a165061342d884c7449ea8a954ab965d42e9d72392",
         "cairn/tools/bus_client": "eebf86f67dec05e137615ddca663b21835eb8b96024d18d7f80d677afee751e4",
         "cairn/tools/cgroup": "d9c305774b216b543b40f0834adf35e45bb340bb22f27e238b74a0f8c20fd18a",
-        "cairn/tools/chain": "a689d600859958a83c4c1bc49b2b18898bd4c40cbe7c65910ef8a6fc89c8ee36",
+        "cairn/tools/chain": "ee25e105c65edfc1972eb58a50757a73482c6ba0063248363d2f35de82efd48c",
         "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
         "cairn/tools/edges": "bf33c34c4807ce7959a1afe963c42a8635cc2f29d22f5933fee8182ce3a78316",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
@@ -83,6 +84,7 @@
         "cairn/tools/inspect_wire": "03a7d240a56930ecf1edd7b81e5bfb53c81b8d63009b4910a4efa371bba312d6",
         "cairn/tools/orient": "8b7a92f967add79515a266724d53fdc572e0f27204f953d3aa26e1b8f5c5cf81",
         "cairn/tools/proof_coverage": "bdca03f71ef2b8e28fedd6a03aa41bb6d62bc1e88f312739704097d10716383c",
+        "cairn/tools/question": "f90e15e099da31bcd4ce285c1d72b59bfd48eed029c07461622cd07e9dc453ed",
         "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
         "cairn/tools/scratch": "2ada9608199a96e4c8ce9de2da5b1d348db429a2311e4cbfa8697696fd37096c",
         "cairn/tools/system_word": "2f7b98d7dac6870a75ec1269e7b4235cfde8be35e21759f24443c25b884ed0be",
@@ -91,7 +93,7 @@
       },
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2428205-ggkpaw16/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2591044-f9tc97jb/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -102,25 +104,34 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2937083625,
-          "disk_bytes": 3101577216,
-          "entries": 63867,
+          "bytes": 2937394020,
+          "disk_bytes": 3101974528,
+          "entries": 63898,
           "builds": 1,
-          "reuses": 21
+          "reuses": 6
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-7be6f8758143/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-3f57214e6ab4/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "a6d57bdfac6c4eb68fae89fb74cafee6efdb902a3fe80acc0313ff7db5d844c4",
         "opened": "2026-11-30T18:46:01",
         "last_red": "2026-11-30T18:46:01",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-red-tickets-asks-the-commons-git-not-the-hooks",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-11-30T21:45:02",
+        "closed_by": "cairn test --seal",
+        "closed_proof_sha256": "a6d57bdfac6c4eb68fae89fb74cafee6efdb902a3fe80acc0313ff7db5d844c4"
+      },
+      "conditions_moved": {
+        "notified": "n-fe1236a591ae",
+        "changed": [
+          "env"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

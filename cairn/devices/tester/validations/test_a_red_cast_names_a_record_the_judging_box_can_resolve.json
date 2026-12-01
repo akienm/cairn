@@ -1,24 +1,22 @@
 [
   {
     "claim": "proof test_a_red_cast_names_a_record_the_judging_box_can_resolve.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-11-30T18:09:31",
+    "caller": "cairn test",
+    "date": "2026-11-30T21:38:39",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "stdout_tail": "_______ test_a_record_outside_the_repo_falls_back_to_the_proofs_own_path _______\n\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d6884044170>\n\n    def test_a_record_outside_the_repo_falls_back_to_the_proofs_own_path(monkeypatch):\n        w = _world(\"outside\", monkeypatch)\n        try:\n            outside = w.top / \"snapshot\" / SEAL\n            outside.parent.mkdir(parents=True)\n            outside.write_text(\"[]\", encoding=\"utf-8\")\n            got, exc = _cast(w, run_record=outside.as_posix())\n>           assert exc is None, repr(exc)\nE           AssertionError: RedTicketRefused('red_tickets: the cast door refused the ticket for red:cairn/a/proofs/test_a.py::test_a: [\"outcomes[0].reads \\'cairn/a/proofs/test_a.py\\' resolves to no file\"]')\nE           assert RedTicketRefused('red_tickets: the cast door refused the ticket for red:cairn/a/proofs/test_a.py::test_a: [\"outcomes[0].reads \\'cairn/a/proofs/test_a.py\\' resolves to no file\"]') is None\n\ntest_a_red_cast_names_a_record_the_judging_box_can_resolve.py:183: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_red_cast_names_a_record_the_judging_box_can_resolve.py::test_a_red_cast_from_an_unshared_checkout_passes_the_door_and_writes_its_ticket\nFAILED test_a_red_cast_names_a_record_the_judging_box_can_resolve.py::test_a_record_outside_the_repo_falls_back_to_the_proofs_own_path\n2 failed, 2 passed in 0.85s",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-2429516-6bd4cwjw outlived its run under pid 2429535 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-2429516-6bd4cwjw --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2429516-p41mr_kn outlived its run under pid 2429561 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "returncode": 0,
+      "stdout_tail": ".\n  ok   test_a_red_cast_from_an_unshared_checkout_passes_the_door_and_writes_its_ticket\n.\n  ok   test_every_exemption_reason_names_a_path_the_judge_resolves\n.\n  ok   test_a_record_outside_the_repo_falls_back_to_the_proofs_own_path\n.\n  ok   test_the_proof_reaches_the_judge_only_through_the_wire\n                                                                     [100%]\n4 passed in 1.10s",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-2591562-iz088_7z outlived its run under pid 2591580 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-2591562-iz088_7z --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2591562-gbs_nx3h outlived its run under pid 2591612 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
+        "test_a_red_cast_from_an_unshared_checkout_passes_the_door_and_writes_its_ticket",
         "test_every_exemption_reason_names_a_path_the_judge_resolves",
+        "test_a_record_outside_the_repo_falls_back_to_the_proofs_own_path",
         "test_the_proof_reaches_the_judge_only_through_the_wire"
       ],
-      "teeth_red": [
-        "test_a_red_cast_from_an_unshared_checkout_passes_the_door_and_writes_its_ticket",
-        "test_a_record_outside_the_repo_falls_back_to_the_proofs_own_path",
-        "test_a_red_cast_names_a_record_the_judging_box_can_resolve"
-      ],
-      "test": "test-1bf9a06919cf",
+      "teeth_red": [],
+      "test": "test-5c2a8c061258",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -40,12 +38,13 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1bf9a06919cf",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-5c2a8c061258",
       "source_fingerprint": "0bcb492aca32fa0422ae73dc61c478cb11ba0937c785baaa8ca795e8dbe4e10a",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
@@ -64,6 +63,7 @@
         "cairn/devices/codemother/machines/clearance": "dea4c94322c1871312f1f3005c5d87ae71f9a694964f2d527f47f5bbf405d1c6",
         "cairn/devices/codemother/machines/commons": "56903c256f742d8549dafbc89a5061bab5a2015da9e21bdbfaa3a227a87b9cff",
         "cairn/devices/codemother/machines/watchme": "64b51e1a510e670251d03918a38a205290ce0c6caf29273ea04b2e38c27a565c",
+        "cairn/devices/codemother/tools/commons_client": "18b9b2bf06d8e9bd757d923795b73fe792bfef1452386d9dd04ab6a70d93c8bb",
         "cairn/devices/db_domain": "f518754419f66dca684b26b3e10a0b52e3cb1df74844ab157b63a618231781b1",
         "cairn/devices/db_domain/tools/client": "7c52757e49c47a8a7c26b6fbdeb8074ef5f2545500d9e234e74dc4d0a748dc3a",
         "cairn/devices/system_rackmount": "d1a571c67526f5bc7b11d3179f6db15a571f9ee95cf58cb875ed417bc52ff33a",
@@ -72,10 +72,10 @@
         "cairn/machines/nest": "0ba00ab932837370ac12531c46e0fb7d0e954bf73841446308a9a374573a7de8",
         "cairn/machines/skill_block": "0b42cfb80e9265b0230d36580b288184b6209a62b09b9242f4567af8e5184f6a",
         "cairn/tools/artifact": "39bc82024fe7c74f824f220c5a8c053153f53bd4017face0d82c68571b01da56",
-        "cairn/tools/base": "7286a40e71c4977391a92d4ece2a851bad8436c5e8e5855200c1116cc3a41f91",
+        "cairn/tools/base": "4ba87593016b2d02f5a019a165061342d884c7449ea8a954ab965d42e9d72392",
         "cairn/tools/bus_client": "eebf86f67dec05e137615ddca663b21835eb8b96024d18d7f80d677afee751e4",
         "cairn/tools/cgroup": "d9c305774b216b543b40f0834adf35e45bb340bb22f27e238b74a0f8c20fd18a",
-        "cairn/tools/chain": "a689d600859958a83c4c1bc49b2b18898bd4c40cbe7c65910ef8a6fc89c8ee36",
+        "cairn/tools/chain": "ee25e105c65edfc1972eb58a50757a73482c6ba0063248363d2f35de82efd48c",
         "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
         "cairn/tools/edges": "bf33c34c4807ce7959a1afe963c42a8635cc2f29d22f5933fee8182ce3a78316",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
@@ -91,7 +91,7 @@
       },
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2428205-f_l8vwvw/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2591044-d488it1b/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -102,25 +102,34 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2937083632,
-          "disk_bytes": 3101577216,
-          "entries": 63867,
+          "bytes": 2937394027,
+          "disk_bytes": 3101954048,
+          "entries": 63898,
           "builds": 1,
-          "reuses": 5
+          "reuses": 1
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-1bf9a06919cf/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-5c2a8c061258/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "dfcbf71b1fa547b19a58850a8310fe0675d68276a2a795add0b024909bb050a2",
         "opened": "2026-11-30T18:16:38",
         "last_red": "2026-11-30T18:16:38",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-a-red-cast-names-a-record-the-judging-box-can-resolve",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-11-30T21:38:39",
+        "closed_by": "cairn test --seal",
+        "closed_proof_sha256": "dfcbf71b1fa547b19a58850a8310fe0675d68276a2a795add0b024909bb050a2"
+      },
+      "conditions_moved": {
+        "notified": "n-ff862dfe8196",
+        "changed": [
+          "env"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -1,23 +1,20 @@
 [
   {
     "claim": "proof test_a_cast_red_commits_past_the_armed_path_check.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-01T02:37:19",
+    "caller": "cairn test",
+    "date": "2026-12-01T02:41:47",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "stdout_tail": "                red_tickets.ticket_what_is_new(_red(RED_ONE))\n            except red_tickets.RedTicketRefused:\n                pass   # clause 1's failure; this tooth measures what the second red meets after it\n            second = red_tickets.ticket_what_is_new(_red(RED_TWO))\n            assert _held(w) == [], f\"the second red was held, not cast: {_held(w)}\"\n            assert len(second) == 1, second\n>           assert len(_git(w.commons, \"rev-list\", f\"{before}..HEAD\").split()) == 2, \"two casts, two commits\"\nE           AssertionError: two casts, two commits\nE           assert 4 == 2\nE            +  where 4 = len(['e47f90bdd9dde367b4c78333eac45d5192a14632', '90c3ef8356de04669b1a3e17c5c0e68fd6606c9b', '312977a8154406a8ca47dfee65e236ce23c8c7ca', 'f25eca4d51e577a9b1c1253c54bfabba1ffb4bb1'])\nE            +    where ['e47f90bdd9dde367b4c78333eac45d5192a14632', '90c3ef8356de04669b1a3e17c5c0e68fd6606c9b', '312977a8154406a8ca47dfee65e236ce23c8c7ca', 'f25eca4d51e577a9b1c1253c54bfabba1ffb4bb1'] = <built-in method split of str object at 0x752ade5f86b0>()\nE            +      where <built-in method split of str object at 0x752ade5f86b0> = 'e47f90bdd9dde367b4c78333eac45d5192a14632\\n90c3ef8356de04669b1a3e17c5c0e68fd6606c9b\\n312977a8154406a8ca47dfee65e236ce23c8c7ca\\nf25eca4d51e577a9b1c1253c54bfabba1ffb4bb1'.split\nE            +        where 'e47f90bdd9dde367b4c78333eac45d5192a14632\\n90c3ef8356de04669b1a3e17c5c0e68fd6606c9b\\n312977a8154406a8ca47dfee65e236ce23c8c7ca\\nf25eca4d51e577a9b1c1253c54bfabba1ffb4bb1' = _git(PosixPath('/tmp/testing-c54f-two-scratch.4026531836-3053504-pdmshexk/CairnCommons'), 'rev-list', '76592bf4d051a4fd0ddc91271ff714bb6f581cbb..HEAD')\nE            +          where PosixPath('/tmp/testing-c54f-two-scratch.4026531836-3053504-pdmshexk/CairnCommons') = namespace(top=PosixPath('/tmp/testing-c54f-two-scratch.4026531836-3053504-pdmshexk'), repo=PosixPath('/tmp/testing-c54...hine=<cairn.devices.tester.proofs.test_a_cast_red_commits_past_the_armed_path_check._Machine object at 0x752ade7d2fd0>).commons\n\ntest_a_cast_red_commits_past_the_armed_path_check.py:222: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_cast_red_commits_past_the_armed_path_check.py::test_a_cast_commits_past_the_armed_path_check\nFAILED test_a_cast_red_commits_past_the_armed_path_check.py::test_a_second_red_casts_instead_of_holding\n2 failed in 2.57s",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-3053504-ve4y5ktj outlived its run under pid 3053547 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-3053504-ve4y5ktj --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-3053504-wz1farj0 outlived its run under pid 3053584 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "returncode": 0,
+      "stdout_tail": ".\n  ok   test_a_cast_commits_past_the_armed_path_check\n.\n  ok   test_a_second_red_casts_instead_of_holding\n                                                                       [100%]\n2 passed in 1.94s",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-3059796-3sk0cr62 outlived its run under pid 3059813 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-3059796-3sk0cr62 --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-3059796-b49zo_ba outlived its run under pid 3059838 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
-        "# clause 1's failure; this tooth measures what the second red meets after it"
-      ],
-      "teeth_red": [
         "test_a_cast_commits_past_the_armed_path_check",
-        "test_a_second_red_casts_instead_of_holding",
-        "test_a_cast_red_commits_past_the_armed_path_check"
+        "test_a_second_red_casts_instead_of_holding"
       ],
-      "test": "test-4169b6b59c6c",
+      "teeth_red": [],
+      "test": "test-7fb69f587646",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -33,13 +30,20 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 600,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-4169b6b59c6c",
-      "source_fingerprint": "87c6c73f1113fed8951216bb563eb0b1c3ccf88accfe9128d41308c88ae6e17c",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-7fb69f587646",
+      "source_fingerprint": "63595fb469456ff75392bfceb4bce1735f0905384aea8e38887b20b4711fd41f",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/proofs/test_a_cast_red_commits_past_the_armed_path_check.py",
@@ -88,7 +92,7 @@
       },
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3051528-gj1an1kt/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3059529-szph7fp8/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -100,24 +104,33 @@
         "scratch": {
           "measured": true,
           "bytes": 2945483644,
-          "disk_bytes": 3110535168,
+          "disk_bytes": 3110539264,
           "entries": 64065,
           "builds": 1,
-          "reuses": 0
+          "reuses": 1
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-4169b6b59c6c/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-7fb69f587646/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "918670d9938ea06ac14851eab6834934d81de18d9e5ae712614f27f4252b8acb",
         "opened": "2026-12-01T02:37:20",
         "last_red": "2026-12-01T02:37:20",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-a-cast-red-commits-past-the-armed-path-check",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-01T02:41:47",
+        "closed_by": "cairn test --seal",
+        "closed_proof_sha256": "918670d9938ea06ac14851eab6834934d81de18d9e5ae712614f27f4252b8acb"
+      },
+      "conditions_moved": {
+        "notified": "n-e26ff8108b8b",
+        "changed": [
+          "env"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -158,12 +158,6 @@ class Ticket(DiagnosticBase):
         owning = self.doc().get("owning_intention") or ""
         return str(Path(owning).parent) if owning else ""
 
-    def _write(self, updates: dict, *, why: str) -> None:
-        """Put ``updates`` on the ticket: into its state file when one stands, else its plan."""
-        from cairn.tools.artifact import artifact as door
-        for path, verb, text in self._writes(updates):
-            door.write(path, text, verb=verb, why=why)
-
     def _land(self, updates: dict, *, why: str) -> str | None:
         """Put ``updates`` on the ticket in one ask of codemother's commons machine (ticket
         73b68bf50b28, outline 9.4.15.1): the machine judges the write, lands it and commits it
@@ -191,16 +185,18 @@ class Ticket(DiagnosticBase):
 
         The draft is authored, so it lands in the plan; the gate reads it from there, because
         the ticket sends the gate only its fileref. A stage outside CHART and the verdict is
-        refused before anything is written."""
+        refused before anything is written. The rewrite lands in one ask of codemother's commons
+        machine (ticket 9f807bd43818, outline 9.4.15); a scratch ticket is written locally."""
         if stage not in CHART + (VERDICT,):
             raise ValueError(f"{stage!r} is not a chart stage: CHART is {', '.join(CHART)}, "
                              f"and {VERDICT} after the build")
         from cairn.tools.base import ticket_file as tf
+        from cairn.devices.codemother.tools.commons_client import client as commons_client
         doc = json.loads(self._plan.read_text(encoding="utf-8"))
         chart = dict(doc.get("chart") or {})
         chart[stage] = packet
         doc["chart"] = chart
-        tf.rewrite_ticket(self._plan, doc, why=why, verb="cast")
+        commons_client.write_all(tf.rewrite_writes(self._plan, doc, verb="cast"), why)
 
     def drafted(self, stage: str):
         """The draft of ``stage`` on the plan, or None."""
@@ -213,7 +209,8 @@ class Ticket(DiagnosticBase):
         leaves becomes a dict. ``request`` is the id of the envelope that asked for this berth,
         written beside it as ``<stage>_request`` (None removes it, so a stale id never outlives
         its berth): a timed-out ask settles only on the berth its own envelope asked for (ticket
-        c3a97b5e1f08)."""
+        c3a97b5e1f08). The state lands in one ask of codemother's commons machine through
+        ``_land`` (ticket 9f807bd43818)."""
         if stage not in CHART + (VERDICT,):
             raise ValueError(f"{stage!r} is not a chart stage: CHART is {', '.join(CHART)}, "
                              f"and {VERDICT} after the build")
@@ -224,7 +221,7 @@ class Ticket(DiagnosticBase):
             merged[f"{stage}_request"] = str(request)
         else:
             merged.pop(f"{stage}_request", None)
-        self._write({"chart_claim": merged}, why=why)
+        self._land({"chart_claim": merged}, why=why)
 
     def berth(self, stage: str):
         """The berth ``stage``'s gate recorded on this ticket, or None."""

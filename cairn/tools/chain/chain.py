@@ -150,11 +150,17 @@ def _mirror_for(root: str) -> str | None:
 
 
 def carry_berth(path) -> str | None:
-    """Copy a chart berth that claims a ticket to its commons address, byte-identical, through
-    the artifact door. Returns the destination; ``None`` when the packet names no ticket, the
-    berth is not in the default store (a scratch store is never carried), or there is no
-    commons. Called by every stage writer right after it lands its file."""
-    from cairn.tools.artifact.artifact import write
+    """Copy a chart berth that claims a ticket to its commons address, byte-identical, as one
+    write of codemother's commons client (ticket e1d118bf3aca, outline 9.4.15). Under the house
+    commons that is one ask of her commons machine, which lands the berth as its own commit on
+    main, so the chart leaves the house tree clean. chain is a tool and may not import her
+    machine (RULE 1), so it asks over the bus; her commons worker is a different FIFO from the
+    chart stage that calls this, so the ask does not deadlock. A refused ask raises the client's
+    ``CommonsAskRefused`` (Law 7) and the stage's own berth stands. Returns the destination;
+    ``None`` when the packet names no ticket, the berth is not in the default store (a scratch
+    store is never carried and asks nothing), or there is no commons. Called by every stage
+    writer right after it lands its file."""
+    from cairn.devices.codemother.tools.commons_client import client as commons_client
     path = os.path.realpath(str(path))
     store = os.path.realpath(os.path.expanduser(str(BERTHS_ROOT)))
     if os.path.dirname(os.path.dirname(os.path.dirname(path))) != store:
@@ -171,9 +177,8 @@ def carry_berth(path) -> str | None:
     if not (isinstance(packet, dict) and isinstance(packet.get("ticket"), str)):
         return None
     dest = os.path.join(mirror, os.path.basename(path))
-    os.makedirs(mirror, exist_ok=True)
-    write(dest, blob, verb="chart",
-          why=f"ticket e8fb6bcd23c5: carry {packet['ticket']}'s chart berth to the commons")
+    commons_client.write(dest, "chart", blob.decode("utf-8"),
+                         f"ticket e8fb6bcd23c5: carry {packet['ticket']}'s chart berth to the commons")
     return dest
 
 

@@ -1,19 +1,19 @@
 [
   {
-    "claim": "proof test_clearance_writes_every_fixture_lf.py passes under python.exe",
+    "claim": "proof test_clearance_writes_every_fixture_lf.py passes under python3",
     "caller": "cairn test",
-    "date": "2026-11-13T18:36:18",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "date": "2026-12-01T08:25:06",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "stdout_tail": "  green  every_write_text_in_test_clearance_passes_newline_lf\n\n1/1 teeth green",
+      "returncode": 1,
+      "stdout_tail": "  RED    every_write_text_in_test_clearance_passes_newline_lf: AssertionError: 1 of 16 write_text calls in test_clearance.py do not pass newline=\"\\n\" (CRLF on Windows): lines [2130]\n\n0/1 teeth green",
       "stderr_tail": "",
-      "teeth_green": [
-        "every_write_text_in_test_clearance_passes_newline_lf"
+      "teeth_green": [],
+      "teeth_red": [
+        "every_write_text_in_test_clearance_passes_newline_lf: AssertionError: 1 of 16 write_text calls in test_clearance.py do not pass newline=\"\\n\" (CRLF on Windows): lines [2130]"
       ],
-      "teeth_red": [],
-      "test": "test-7783114b8f07",
+      "test": "test-1d57855fed44",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -25,40 +25,51 @@
       "conditions": {
         "proof": "aea35ebac164592ac23a41341c67c84b0a6712726a425b8ad39e899fceef3411",
         "fixtures": null,
-        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\Scripts\\python.exe 3.14.4",
-        "isolation": "none seal=open instance-seal=indeterminate",
-        "timeout": 120,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 900,
         "env": {
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
           "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_TESTER_CALLER_CWD": "962c24932338"
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
-      "killed": [
-        {
-          "unit": null,
-          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
-        }
-      ],
+      "killed": [],
       "returns": [],
-      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-7783114b8f07",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1d57855fed44",
       "source_fingerprint": "12a20bb6ed924d123b1eb47e181f6a1df5262ee56d3eb0f7f21265b4ed0ce434",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/clearance/proofs/test_clearance_writes_every_fixture_lf.py"
       ],
       "reached": {
-        "cairn/devices/tester": "0b8a4f5d1adb04430ae7ef0759f508961101a05552b13543d5df294dc207de79"
+        "cairn/devices/tester": "cca1061deca87bb49ba8164c44f9070cffb53b5e434ee61e58c6de7ef4442df9"
       },
       "instance_seal": {
-        "verdict": "indeterminate",
-        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3255951-hv9qtbff/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
-          "measured": false,
-          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
         },
         "scratch": {
-          "measured": false,
-          "why": "no instance swap was built for this run"
+          "measured": true,
+          "bytes": 2948467705,
+          "disk_bytes": 3113689088,
+          "entries": 64118,
+          "builds": 1,
+          "reuses": 1
         }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-1d57855fed44/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

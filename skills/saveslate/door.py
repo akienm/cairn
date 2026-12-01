@@ -180,70 +180,17 @@ def judge_packet(payload: dict, *, heads: dict | None = None,
     return lacks
 
 
-def _auto_commit_push(repo: Path, name: str) -> str | None:
-    """Commit and push a dirty repo. Returns the commit sha, or None if clean."""
-    try:
-        proc = subprocess.run(
-            ["git", "-C", str(repo), "status", "--porcelain"],
-            capture_output=True, text=True, timeout=30, **windowless_kwargs(),
-        )
-    except (OSError, subprocess.TimeoutExpired):
-        return None
-    if not proc.stdout.strip():
-        return None
-    subprocess.run(
-        ["git", "-C", str(repo), "add", "-A"],
-        check=True, capture_output=True, text=True, timeout=30, **windowless_kwargs(),
-    )
-    subprocess.run(
-        ["git", "-C", str(repo), "commit", "-m",
-         f"saveslate boundary: auto-commit {name}"],
-        check=True, capture_output=True, text=True, timeout=60, **windowless_kwargs(),
-    )
-    subprocess.run(
-        ["git", "-C", str(repo), "push"],
-        check=True, capture_output=True, text=True, timeout=120, **windowless_kwargs(),
-    )
-    rev = subprocess.run(
-        ["git", "-C", str(repo), "rev-parse", "HEAD"],
-        capture_output=True, text=True, timeout=10, **windowless_kwargs(),
-    )
-    return rev.stdout.strip() if rev.returncode == 0 else None
-
-
 def fire(payload: dict, *, now: datetime | None = None, heads: dict | None = None,
          slates_dir: Path | str | None = None, session: str = "",
          skills_root=None, berths=None, trace_root=None, sessions_dir=None) -> dict:
     """Gate the slate — flat AND semantic lacks in ONE refusal — then berth through
     the seam and WRITE the slate in the same act. A refusal writes nothing."""
-    committed = {}
-    # THE AUTO-COMMIT IS A LIVE-BOUNDARY ACT, AND ONLY THE LIVE BOUNDARY MAY FIRE IT.
-    # It used to fire unconditionally, first thing, before any judging — so a caller that
-    # injected fixture roots still got the real repos committed and pushed. That is not a
-    # netns inconvenience; it is a proof mutating the world. Measured 2026-09-08: running
-    # test_slate_door.py landed commit 8386c43 ("saveslate boundary: auto-commit cairn")
-    # over 14 files of another voyage's in-flight work, with no author's message and no
-    # session attribution, and then died on `git push` exit 128 under the tester's netns.
-    # The same proof had sealed green in August for the one reason that hides this shape:
-    # `_auto_commit_push` returns early on a clean repo, so the seal was green-when-clean
-    # and red-when-dirty — a coin toss on the operator's working tree, which is exactly the
-    # class of check that goes green for the wrong reason.
-    #
-    # `slates_dir` is the discriminator because it is already the live/fixture seam: main()
-    # never passes it (the door resolves _SLATES), and every fixture caller must pass one or
-    # its slate lands in the real store. So "writing somewhere other than the live store" is
-    # the same claim as "this is not a real boundary" — one flag, no new vocabulary.
-    if slates_dir is None:
-        for rname, rpath in (("cairn", _REPO), ("CairnCommons", _COMMONS)):
-            sha = _auto_commit_push(rpath, rname)
-            if sha:
-                committed[rname] = sha
-    if committed:
-        new_heads = live_git_heads()
-        inst = payload.get("instruments_read")
-        if isinstance(inst, dict):
-            inst["git_heads"] = new_heads
-
+    # NO AUTO-COMMIT (ticket d0008ea14504, outline 9.4.15). The door used to run git add -A,
+    # commit and push over BOTH repos at every live boundary, sweeping every other writer's
+    # in-flight dirt into a "saveslate boundary" commit (measured 2026-09-08: 8386c43 and
+    # b5423c2, 14 files of another voyage each). The commons now has one writer, codemother's
+    # commons machine (Law 6): the slate below is one ask carrying its own path, and the
+    # machine's commit holds that path alone. The cairn repo is no longer touched at all.
     result = sb.fire("saveslate", payload, now=now, skills_root=skills_root,
                      berths=berths, trace_root=trace_root,
                      judge_kwargs={"heads": heads, "slates_dir": slates_dir})
@@ -270,11 +217,17 @@ def fire(payload: dict, *, now: datetime | None = None, heads: dict | None = Non
         "open_threads": payload["open_threads"],
     }
     slate_path = slates / f"{record['id']}.json"
-    # Through the artifact door (ticket 30531f6e1c5d): the slate is read into every future
-    # session, and the journal names who wrote it.
-    from cairn.tools.artifact import artifact as door
-    door.write(slate_path, json.dumps(record, indent=2, ensure_ascii=False) + "\n",
-               verb="slate", why=f"slate written at a boundary: {record['id']}")
+    # Through codemother's commons machine (ticket d0008ea14504): under the house commons the
+    # slate is one ask and her commit, whose sha rides the result; under any other root (a
+    # fixture's slates_dir) the client writes through the artifact door and asks nothing
+    # (ticket 30531f6e1c5d: the journal names who wrote it). A refused ask raises
+    # CommonsAskRefused and no slate lands (Law 7).
+    from cairn.devices.codemother.tools.commons_client import client as commons_client
+    sha = commons_client.write(slate_path,
+                               "slate", json.dumps(record, indent=2, ensure_ascii=False) + "\n",
+                               f"slate written at a boundary: {record['id']}")
+    if sha:
+        result["commit"] = sha
     result["slate"] = str(slate_path)
     return result
 
@@ -311,6 +264,7 @@ def main(argv: list[str] | None = None) -> int:
     # a fixture steers the store the way every other component is steered, and one
     # `export` makes the command source-and-rerunnable by hand.
     slates_dir = os.environ.get("CAIRN_SAVESLATE_SLATES_DIR") or None
+    from cairn.devices.codemother.tools.commons_client.client import CommonsAskRefused
     try:
         result = fire(payload, session=session, slates_dir=slates_dir)
     except OSError as exc:
@@ -330,6 +284,11 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     except sb.SkillBlockRefused as exc:
         print(str(exc), file=sys.stderr)
+        return 2
+    except CommonsAskRefused as exc:
+        print(f"/saveslate: the commons machine refused the slate — {exc}\n"
+              "  NO SLATE landed; the berth stands. Fix what it names and fire again.",
+              file=sys.stderr)
         return 2
     print(json.dumps(result, indent=2, sort_keys=True))
     return 0

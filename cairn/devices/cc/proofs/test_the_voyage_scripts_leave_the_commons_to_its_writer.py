@@ -123,7 +123,7 @@ def _world(home: Path, own_record_dirty: bool = False, stray: bool = False) -> t
         SEAL: "line 1\n",
         "notes/other.json": "{}\n",
     }
-    for name in ("close.sh", "prove.sh", "house_paths.py", "commons_paths.py"):
+    for name in ("close.sh", "prove.sh", "sync_repo.sh", "house_paths.py", "commons_paths.py"):
         if (SCRIPTS / name).is_file():  # the scripts as they stand, with whichever selectors they call
             files[f"{sc}/{name}"] = (SCRIPTS / name).read_text(encoding="utf-8")
     house = _repo(home, "cairn", files)

@@ -1,9 +1,10 @@
 #!/bin/bash
-# prove.sh <id> <reflection.json> <proof> — reflection, seal, commit the house, cross PROVEME at
+# prove.sh <id> <reflection.json> <proof> — reflection, seal, commit and push the house, cross PROVEME at
 # codemother's clearance gate (it derives the proofs from their PROVES), commit, hollow --seal.
 # The house commons is never committed, pulled or pushed here: codemother's commons machine is its one
 # writer (outline 9.4.15, ticket 557e115bdff5), and every record a crossing writes there lands through it.
-# Exit 5 = a commit did not land ("NOT COMMITTED:" names its paths), or a path in the house commons stayed
+# Exit 5 = a commit did not land ("NOT COMMITTED:" names its paths), the house did not push before the
+# PROVEME crossing ("NOT PUSHED:" names it; 3ec1d6eaf238), or a path in the house commons stayed
 # dirty after the doors ran ("COMMONS DIRTY:" names it); it stops before the next step.
 # Exit 6 = the hollow did not finish ("HOLLOW DID NOT FINISH (exit N)"): no reading yet, not red (ae531c6b49db).
 # Exit 7 = the hollow is not ready ("HOLLOW NOT READY (seal)"): a proofs-only build the plan's top-level
@@ -13,6 +14,7 @@ ID=$1; REFL=$2; P=$3; shift 3
 C=~/dev/src/cairn; CC=~/dev/src/CairnCommons
 X=~/dev/src/cairn/cairn/devices/cc/scripts/sail.py
 TR=$'\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: '"${CLAUDE_SESSION_URL:?set CLAUDE_SESSION_URL to the session URL}"
+. "$(cd "$(dirname "$0")" && pwd)/sync_repo.sh" || { echo "NOT PUSHED: sync_repo.sh did not load"; exit 5; }
 # A path left dirty in the house commons after the doors ran was written beside its one writer. The machine
 # leaves its own write dirty only until its commit lands, so a path is named only when every read finds it.
 commons_clean() {
@@ -45,6 +47,8 @@ python3 $C/cairn/devices/cc/scripts/hollow_ready.py $ID $CC seal || exit 7
 echo "--- reflection"; PYTHONPATH=. python3 -m skills.sail.reflection $REFL 2>&1 | tail -1
 echo "--- seal"; bin/cairn test --seal $P 2>&1 | grep -E "proof ·|HOLLOW VOIDED|will bounce on hollow"
 commit_all "proof sealed" || exit 5
+# the house is pushed before the crossing is asked, so origin holds the seal it names (3ec1d6eaf238)
+sync_repo $C || exit 5
 echo "--- PROVEME"; python3 $X cross $ID 2>&1 | tail -1
 commit_all "PROVEME" || exit 5
 (cd $C && git status --short); (cd $CC && git status --short | head -3)

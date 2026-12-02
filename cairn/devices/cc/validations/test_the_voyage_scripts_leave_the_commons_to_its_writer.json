@@ -1,8 +1,8 @@
 [
   {
     "claim": "proof test_the_voyage_scripts_leave_the_commons_to_its_writer.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-01T16:16:29",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-02T09:08:36",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
@@ -16,7 +16,7 @@
         "test_no_cc_script_or_proof_keeps_the_commons_selector"
       ],
       "teeth_red": [],
-      "test": "test-abf5d54a4ddb",
+      "test": "test-ae77e268d618",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -26,31 +26,36 @@
         "tables": []
       },
       "conditions": {
-        "proof": "ae8884a33a590e3d00290ca774bedf07ee8adec3fb70a4848820f37c1042b689",
+        "proof": "e522fc5f24b334c2158a905f3fcc6c4fdf03c0c68817686561831478d3d15f83",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-abf5d54a4ddb",
-      "source_fingerprint": "a5084d76b4bf6601b22f48ee0451de1016e02cbe8acf1b9bcc73f19ee4b9eb16",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-ae77e268d618",
+      "source_fingerprint": "7a6512f1ebb7891cf5fdba7638ca50fca6ca081025d4020c0d59290eda0e8a5d",
       "fingerprint_closure": [
         "cairn/devices/cc/proofs/test_the_voyage_scripts_leave_the_commons_to_its_writer.py"
       ],
       "reached": {
-        "cairn/devices/tester": "149af51b6fd305a7c85e573a6aaff980620f149f81b33a200343530a2beb14b7",
+        "cairn/devices/tester": "eb702f623217e9e1863f57f2aaf6081898e65db2c79cb89daadfe66c11e66e9c",
         "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3653417-9cn3k0fh/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-412720-11dpvuvf/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -59,84 +64,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2954800415,
-          "disk_bytes": 3120467968,
-          "entries": 64286,
+          "bytes": 2970233312,
+          "disk_bytes": 3137253376,
+          "entries": 64757,
           "builds": 1,
-          "reuses": 0
+          "reuses": 2
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-abf5d54a4ddb/sealed"
-      },
-      "reseal_closed": {
-        "proof_sha256": "ae8884a33a590e3d00290ca774bedf07ee8adec3fb70a4848820f37c1042b689",
-        "opened": "2026-12-01T16:07:15",
-        "last_red": "2026-12-01T16:07:15",
-        "passes": 1,
-        "rung": 3,
-        "trouble": "seal-red-cairn-devices-cc-proofs-test-the-voyage-scripts-leave-the-commons-to-its-writer",
-        "ruling": null,
-        "closed_at": "2026-12-01T16:16:29",
-        "closed_by": "cairn test --seal",
-        "closed_proof_sha256": "ae8884a33a590e3d00290ca774bedf07ee8adec3fb70a4848820f37c1042b689"
-      },
-      "conditions_moved": {
-        "notified": "n-75ffad7d46f0",
-        "changed": [
-          "env"
-        ]
-      },
-      "hollow": {
-        "557e115bdff5": {
-          "cairn/devices/cc/scripts/prove.sh": [
-            "test_dirt_that_stays_in_the_commons_fails_the_script_naming_it",
-            "test_no_cc_script_or_proof_keeps_the_commons_selector"
-          ],
-          "cairn/devices/cc/scripts/close.sh": [
-            "test_dirt_that_stays_in_the_commons_fails_the_script_naming_it",
-            "test_neither_script_commits_pulls_or_pushes_the_commons",
-            "test_no_cc_script_or_proof_keeps_the_commons_selector"
-          ],
-          "cairn/devices/cc/scripts/commons_paths.py": [
-            "test_neither_script_commits_pulls_or_pushes_the_commons",
-            "test_no_cc_script_or_proof_keeps_the_commons_selector"
-          ],
-          "cairn/devices/cc/proofs/test_a_close_over_a_diverged_repo_rebases_or_stops.py": [
-            "test_no_cc_script_or_proof_keeps_the_commons_selector",
-            "cairn/devices/cc/proofs/test_a_close_over_a_diverged_repo_rebases_or_stops.py::test_a_commit_that_does_not_land_stops_prove_before_proveme",
-            "cairn/devices/cc/proofs/test_a_close_over_a_diverged_repo_rebases_or_stops.py::test_a_diverged_house_is_rebased_and_pushed_or_named",
-            "cairn/devices/cc/proofs/test_a_close_over_a_diverged_repo_rebases_or_stops.py::test_a_pull_that_fails_stops_the_close_before_any_crossing",
-            "cairn/devices/cc/proofs/test_a_close_over_a_diverged_repo_rebases_or_stops.py::test_a_repo_in_sync_closes_as_before"
-          ],
-          "cairn/devices/cc/proofs/test_a_close_pulls_and_pushes_the_commons_it_names.py": [
-            "test_no_cc_script_or_proof_keeps_the_commons_selector",
-            "cairn/devices/cc/proofs/test_a_close_pulls_and_pushes_the_commons_it_names.py::test_a_house_in_sync_closes_as_before",
-            "cairn/devices/cc/proofs/test_a_close_pulls_and_pushes_the_commons_it_names.py::test_a_house_origin_moved_before_the_close_is_pulled_and_pushed",
-            "cairn/devices/cc/proofs/test_a_close_pulls_and_pushes_the_commons_it_names.py::test_a_push_origin_outran_once_is_retried_and_lands",
-            "cairn/devices/cc/proofs/test_a_close_pulls_and_pushes_the_commons_it_names.py::test_a_push_origin_outruns_every_time_stops_after_three"
-          ],
-          "cairn/devices/cc/proofs/test_cc_takes_its_spawn_flags_from_the_helper.py": [
-            "test_no_cc_script_or_proof_keeps_the_commons_selector",
-            "cairn/devices/cc/proofs/test_cc_takes_its_spawn_flags_from_the_helper.py::test_no_cc_site_spawns_without_the_helper",
-            "cairn/devices/cc/proofs/test_cc_takes_its_spawn_flags_from_the_helper.py::test_the_cc_scripts_still_run_alone_from_another_cwd_and_name_the_helper_keywords"
-          ],
-          "cairn/devices/cc/proofs/test_a_close_commits_only_its_own_tickets_records.py": [
-            "test_no_cc_script_or_proof_keeps_the_commons_selector"
-          ]
-        }
-      },
-      "hollow_fingerprint": {
-        "557e115bdff5": "a5084d76b4bf6601b22f48ee0451de1016e02cbe8acf1b9bcc73f19ee4b9eb16"
-      },
-      "hollow_anchor": {
-        "557e115bdff5": {
-          "anchor_rule": "journal",
-          "anchor_journal": "e1f7dd09c523719da0fa22201cda9dd5a5921647",
-          "anchor_first_build": "1d9413deea1e50fc2f57fdb7fb4298e89377c96a",
-          "commit": "e1f7dd09c523719da0fa22201cda9dd5a5921647"
-        }
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-ae77e268d618/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

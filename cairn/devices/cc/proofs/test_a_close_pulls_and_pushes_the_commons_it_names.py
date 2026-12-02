@@ -132,6 +132,7 @@ def _world(home: Path, races: int) -> tuple[Path, Path]:
         f"{sc}/close.sh": (SCRIPTS / "close.sh").read_text(encoding="utf-8"),
         f"{sc}/prove.sh": (SCRIPTS / "prove.sh").read_text(encoding="utf-8"),
         f"{sc}/house_paths.py": (SCRIPTS / "house_paths.py").read_text(encoding="utf-8"),
+        f"{sc}/sync_repo.sh": (SCRIPTS / "sync_repo.sh").read_text(encoding="utf-8"),  # sourced by both (3ec1d6eaf238)
         f"{sc}/hollow_ready.py": _READY_STUB,
         f"{sc}/sail.py": _SAIL_STUB,
         ".gitignore": "CROSS_CALLED\n",

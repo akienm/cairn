@@ -1,0 +1,83 @@
+[
+  {
+    "claim": "proof test_prove_pushes_the_house_before_the_proveme_crossing.py passes under python3",
+    "caller": "cairn test",
+    "date": "2026-12-02T09:09:33",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "green",
+    "evidence": {
+      "returncode": 0,
+      "stdout_tail": "    the PROVEME crossing was asked with the house 0 ahead of origin\n  PASS  test_prove_asks_for_proveme_with_the_house_level_with_origin\n    refused push: rc 5, the house named, no crossing asked\n  PASS  test_a_refused_push_stops_prove_before_the_crossing\n    close over a diverged house: rc 0, 0 ahead, through sync_repo.sh\n  PASS  test_close_syncs_a_diverged_house_through_the_shared_sync_repo\ngreen",
+      "stderr_tail": "",
+      "teeth_green": [
+        "test_prove_asks_for_proveme_with_the_house_level_with_origin",
+        "test_a_refused_push_stops_prove_before_the_crossing",
+        "test_close_syncs_a_diverged_house_through_the_shared_sync_repo"
+      ],
+      "teeth_red": [],
+      "test": "test-10f5194c2832",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": []
+      },
+      "conditions": {
+        "proof": "4f52b424b571fe15ffe5f83d3837e7830d0ffc1fc48f21420220b1d254ed30b3",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-10f5194c2832",
+      "source_fingerprint": "69e6b0e9fe9e47968c5a2372aee1142b6f04b754d8188f6d6256a3f41b2f83fd",
+      "fingerprint_closure": [
+        "cairn/devices/cc/proofs/test_a_close_over_a_diverged_repo_rebases_or_stops.py",
+        "cairn/devices/cc/proofs/test_prove_pushes_the_house_before_the_proveme_crossing.py"
+      ],
+      "reached": {
+        "cairn/devices/tester": "eb702f623217e9e1863f57f2aaf6081898e65db2c79cb89daadfe66c11e66e9c",
+        "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-416475-2ayxc552/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 2970234842,
+          "disk_bytes": 3137245184,
+          "entries": 64757,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-10f5194c2832/sealed"
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

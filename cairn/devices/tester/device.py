@@ -230,6 +230,45 @@ def _read_closure(path: str, proof_path: str, extra=()) -> list[str] | None:
     return closure
 
 
+def read_scans(proof_path) -> tuple[list[str] | None, list[dict]]:
+    """The proof's module-level ``SCANS``, read by ``ast.literal_eval`` and never by import
+    (ticket 76a5e369f7b6) — or ``(None, [])`` when it declares none.
+
+    A proof that reads files as text imports none of them, so its closure cannot see them and
+    a repair to one leaves its seal standing over bytes it never re-read (measured 2026-11-20
+    on the two tester sieves, and 2026-12-02 on test_a_proof_declares_its_own_time_limit,
+    which read the hollow proofs' time limits as text and stayed sealed green for a day after
+    they changed). SCANS is the proof saying what it reads. Returns ``(globs, refused)``:
+    ``globs`` are the ones that match a repo file and are recorded; ``refused`` names every
+    glob that was not, and why, so the run says so rather than recording a scan that can
+    never move the fingerprint. A SCANS that is not a literal list of strings is refused
+    whole: importing the proof to evaluate it would run it."""
+    from cairn.tools.validation_store.validation_store import scan_matches
+    try:
+        tree = ast.parse(Path(proof_path).read_text(encoding="utf-8"))
+    except (OSError, SyntaxError, ValueError):
+        return None, []
+    for node in tree.body:
+        targets = node.targets if isinstance(node, ast.Assign) else (
+            [node.target] if isinstance(node, ast.AnnAssign) and node.value is not None else [])
+        if not any(isinstance(t, ast.Name) and t.id == "SCANS" for t in targets):
+            continue
+        try:
+            value = ast.literal_eval(node.value)
+        except (ValueError, SyntaxError, TypeError):
+            return None, [{"glob": "SCANS", "why": "not a literal; read by literal_eval, never by import"}]
+        if not isinstance(value, (list, tuple)):
+            return None, [{"glob": "SCANS", "why": "not a list of globs"}]
+        kept, refused = [], []
+        for g in value:
+            matches, why = scan_matches([g])
+            if matches:
+                kept.append(g)
+            refused.extend(why)
+        return kept, refused
+    return None, []
+
+
 def _read_seals_read(path: str, proof_path: str) -> list[str] | None:
     """The repo seals the run opened BY NAME, repo-relative and sorted — or ``None`` when the
     runner reported nothing (ticket a76fac6b650a).
@@ -1035,6 +1074,17 @@ class TesterDevice(BaseDevice):
             reach = _read_reach(reach_out)
             closure = _read_closure(closure_out, str(proof_path), extra=reach or ())
             tree_moved = source_fingerprint(str(proof_path)) != dir_fp_before
+            # WHAT THE PROOF READS AS TEXT (ticket 76a5e369f7b6): its SCANS globs join the
+            # closure, and the globs ride the seal so closure_of re-expands them on each read.
+            scans, scans_refused = read_scans(proof_path)
+            if scans_refused:
+                evidence["scans_refused"] = scans_refused
+                print(f"  scans refused in {Path(proof_path).name}: " + "; ".join(
+                    f"{r['glob']!r} ({r['why']})" for r in scans_refused), file=sys.stderr)
+            if closure is not None and scans:
+                from cairn.tools.validation_store.validation_store import scan_matches
+                closure = sorted(set(closure) | set(scan_matches(scans)[0]))
+                evidence["scans"] = scans
             if closure is not None and not tree_moved:
                 evidence["source_fingerprint"] = source_fingerprint(
                     str(proof_path), closure=closure)

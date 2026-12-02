@@ -24,6 +24,8 @@ if str(_REPO) not in sys.path:
 PROVES = {"1644531a53ee": {"1": "test_the_sieve_names_a_planted_breach", "2": "test_no_tester_proof_reaches_trouble_past_its_store_tool"}, "4a05db0f2280": {"1": "test_no_tester_proof_reaches_trouble_past_its_store_tool", "2": "test_the_reseal_door_proof_names_no_trouble_module"}, "0dbb6b5e940a": {"1": "test_no_tester_proof_reaches_trouble_past_its_store_tool"}}
 
 COMP = "cairn/devices/tester"
+# What this sieve hands encapsulation_breaches (ticket 76a5e369f7b6): its seal covers them.
+SCANS = ["cairn/devices/tester/**/*.py"]
 TARGETS = ('cairn/devices/trouble',)
 FORBID = {'cairn/devices/tester/proofs/test_reseal_door.py': ['cairn.devices.trouble.trouble', 'cairn.devices.trouble.shim', 'cairn.devices.trouble.device']}
 

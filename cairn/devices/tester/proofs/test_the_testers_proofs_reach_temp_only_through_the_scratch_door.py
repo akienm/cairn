@@ -20,6 +20,8 @@ import sys
 from pathlib import Path
 
 PROOF_TIMEOUT_S = 120
+# What this sieve reads as text (ticket 76a5e369f7b6): its seal covers them.
+SCANS = ["cairn/devices/tester/**/proofs/test_*.py"]
 
 _REPO_ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(_REPO_ROOT))

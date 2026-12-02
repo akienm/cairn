@@ -53,6 +53,10 @@ _SLOW = {"test_hollow.py": 69, "test_the_hollow_measures_the_repaired_build.py":
 
 # Sized from a measured run: 235 s whole on 2026-12-02 (b22470333a14), about 4x headroom.
 PROOF_TIMEOUT_S = 900
+# The two proofs test_the_slow_tester_proofs_declare_a_limit reads as text (ticket 76a5e369f7b6).
+# Measured 2026-12-02: without this its seal stayed green a day after both changed.
+SCANS = ["cairn/devices/tester/proofs/test_hollow.py",
+         "cairn/devices/tester/proofs/test_the_hollow_measures_the_repaired_build.py"]
 
 
 def _proof(prefix: str, header: str = "") -> Path:

@@ -343,8 +343,52 @@ def closure_of(seal: dict) -> list[str] | None:
     call sites cannot each invent their own way of asking (Law 1)."""
     if not isinstance(seal, dict):
         return None
-    closure = (seal.get("evidence") or {}).get("fingerprint_closure")
-    return closure if isinstance(closure, list) else None
+    evidence = seal.get("evidence") or {}
+    closure = evidence.get("fingerprint_closure")
+    if not isinstance(closure, list):
+        return None
+    # WHAT THE PROOF READS, RE-EXPANDED ON EVERY READ (ticket 76a5e369f7b6). A proof that
+    # reads files as text declares them as SCANS globs, and the seal records the globs. The
+    # matches are taken again here rather than trusted from the seal, so a file that came to
+    # match after the seal moves the fingerprint as surely as an edit to one that already did.
+    scans = evidence.get("scans")
+    if isinstance(scans, list):
+        return sorted(set(closure) | set(scan_matches(scans)[0]))
+    return closure
+
+
+def scan_matches(globs) -> tuple[list[str], list[dict]]:
+    """The repo files a proof's SCANS globs match, and the globs refused (ticket 76a5e369f7b6).
+
+    Returns ``(matches, refused)``: ``matches`` is sorted, repo-relative, files only; each
+    ``refused`` entry is ``{"glob", "why"}`` for a glob that is not a string, is absolute or
+    reaches outside the repo, or matches nothing. A refused glob adds nothing: a scan that
+    reads nothing is a declaration that cannot move the fingerprint, and saying so is the
+    point. The one matcher the seal and its re-check both call, so they cannot disagree."""
+    import glob as _glob
+    matches: set[str] = set()
+    refused: list[dict] = []
+    root = os.path.realpath(_REPO_ROOT)
+    for g in list(globs or []):
+        if not isinstance(g, str) or not g:
+            refused.append({"glob": g, "why": "not a non-empty string"})
+            continue
+        if os.path.isabs(g) or ".." in g.replace("\\", "/").split("/"):
+            refused.append({"glob": g, "why": "reaches outside the repo"})
+            continue
+        found = set()
+        for full in _glob.glob(os.path.join(root, g), recursive=True):
+            real = os.path.realpath(full)
+            if not os.path.isfile(real) or not real.startswith(root + os.sep):
+                continue
+            rel = os.path.relpath(real, root).replace(os.sep, "/")
+            if "__pycache__" in rel.split("/"):
+                continue
+            found.add(rel)
+        if not found:
+            refused.append({"glob": g, "why": "matches no file"})
+        matches |= found
+    return sorted(matches), refused
 
 
 def sealed_fingerprint_now(proof_path: str, seal: dict) -> str:

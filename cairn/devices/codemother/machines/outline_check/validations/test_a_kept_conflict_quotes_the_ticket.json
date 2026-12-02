@@ -1,0 +1,103 @@
+[
+  {
+    "claim": "proof test_a_kept_conflict_quotes_the_ticket.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-02T16:26:22",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "stdout_tail": "FAIL test_a_verbatim_quote_is_kept_without_a_reask KeyError('misquoted')\nFAIL test_an_elided_quote_is_kept_only_when_every_part_is_in_the_ticket AssertionError((0, {'ticket': '0badc0ffee02', 'at': '2026-12-02T23:26:16+00:00', 'ran': True, 'model': 'claude-haiku-4-5-20251001', 'reads': 3, 'meta': [{'model': 'stub', 'cost_usd': 0.0, 'duration_ms': 1}, {'model': 'stub', 'cost_usd': 0.0, 'duration_ms': 1}, {'model': 'stub', 'cost_usd': 0.0, 'duration_ms': 1}], 'outline_path': '/tmp/outline-check-proof-scratch.4026531836-900203-2u2vvwm4/cairn/c\nFAIL test_a_misquote_whose_reask_quotes_the_ticket_is_kept_with_the_reasked_span AssertionError(0)\nFAIL test_a_misquote_whose_reask_cannot_quote_is_demoted_and_opens_no_question AssertionError(('', 0))\nFAIL test_misquote_share_counts_kept_and_demoted_and_skips_older_records AttributeError(\"module 'cairn.devices.codemother.machines.outline_check.outline_check' has no attribute 'misquote_share'\")\nFAIL test_the_probe_reds_a_misquoted_share_over_its_ceiling FileNotFoundError(2, 'No such file or directory')\n6 failed",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "test_a_verbatim_quote_is_kept_without_a_reask",
+        "test_an_elided_quote_is_kept_only_when_every_part_is_in_the_ticket",
+        "test_a_misquote_whose_reask_quotes_the_ticket_is_kept_with_the_reasked_span",
+        "test_a_misquote_whose_reask_cannot_quote_is_demoted_and_opens_no_question",
+        "test_misquote_share_counts_kept_and_demoted_and_skips_older_records",
+        "test_the_probe_reds_a_misquoted_share_over_its_ceiling"
+      ],
+      "test": "test-fc183fdc02b7",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": []
+      },
+      "conditions": {
+        "proof": "32dc4287b9e82cb8447a7ab6ce5270a9519872318f5c8493521dcb986c7b8222",
+        "fixtures": "4d2354571af3798fabd15372218727e69cbb1ab5a6fc9ea01cfc7846ad28fe53",
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-fc183fdc02b7",
+      "source_fingerprint": "a88585a92c96e501640aad4a19b43bb9835ed764d97743eff5e454c1c4632cfd",
+      "fingerprint_closure": [
+        "cairn/devices/codemother/machines/outline_check/__init__.py",
+        "cairn/devices/codemother/machines/outline_check/joined.py",
+        "cairn/devices/codemother/machines/outline_check/outline_check.py",
+        "cairn/devices/codemother/machines/outline_check/proofs/test_a_kept_conflict_quotes_the_ticket.py",
+        "cairn/devices/codemother/machines/outline_check/proofs/test_the_outline_check_opens_a_question_per_conflict.py"
+      ],
+      "reached": {
+        "cairn/devices/codemother": "7401b9f2e7b023e108520a790828071f6405b42f55591ec3abdebed0ff1274c7",
+        "cairn/devices/codemother/tools/commons_client": "86f2360eee5ab6fd2f8bfab94cbc75df078b2571c2d1dde17f4c98d6313ff55a",
+        "cairn/devices/tester": "bfb130d047909aa9c5926373c7b12a07d0f6543a29deeb75401d42f0817d88f9",
+        "cairn/machines/rehearsal": "b52e95bb56927fcc71fc48ef0b09955ce3a006da7ca057582ca9c4b6aff91095",
+        "cairn/tools/artifact": "39bc82024fe7c74f824f220c5a8c053153f53bd4017face0d82c68571b01da56",
+        "cairn/tools/base": "333c210278b7c238b7f515f85dd579a532024e1cb6e5b8985e08d8c3252ddd7d",
+        "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
+        "cairn/tools/chain": "ee25e105c65edfc1972eb58a50757a73482c6ba0063248363d2f35de82efd48c",
+        "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
+        "cairn/tools/orient": "8b7a92f967add79515a266724d53fdc572e0f27204f953d3aa26e1b8f5c5cf81",
+        "cairn/tools/question": "f90e15e099da31bcd4ce285c1d72b59bfd48eed029c07461622cd07e9dc453ed",
+        "cairn/tools/scratch": "2ada9608199a96e4c8ce9de2da5b1d348db429a2311e4cbfa8697696fd37096c",
+        "cairn/tools/system_word": "2f7b98d7dac6870a75ec1269e7b4235cfde8be35e21759f24443c25b884ed0be",
+        "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-899965-7kkulz07/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 2976801156,
+          "disk_bytes": 3144384512,
+          "entries": 64960,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-fc183fdc02b7/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "32dc4287b9e82cb8447a7ab6ce5270a9519872318f5c8493521dcb986c7b8222",
+        "opened": "2026-12-02T16:26:23",
+        "last_red": "2026-12-02T16:26:23",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-codemother-machines-outline-check-proofs-test-a-kept-conflict-quotes-the-ticket",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

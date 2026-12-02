@@ -105,6 +105,13 @@ PROVES = {
         "1": "test_a_sealed_run_records_every_tooth_it_printed_not_just_the_tail",
         "2": "test_the_scratch_bus_goes_with_its_home",
     },
+    # ticket a6410c9364dc (2026-12-01): the corpus tooth reads a fixture corpus, never the live
+    # one — a proof validates its own contract and never re-tests a neighbour (Akien, 12-01).
+    "a6410c9364dc": {
+        "1": "test_the_corpus_tooth_asks_no_bus_and_reads_no_house_commons",
+        "2": "test_a_fixture_corpus_names_or_clears_every_ticket_in_proven_space",
+        "3": "test_a_lacks_that_clears_everything_reds_the_partition",
+    },
     # ticket 8e2018855b31 (2026-11-14): a green proof's printed DATA row is not a tooth.
     "8e2018855b31": {
         "1": "test_a_printed_path_row_mints_no_tooth_either_color",

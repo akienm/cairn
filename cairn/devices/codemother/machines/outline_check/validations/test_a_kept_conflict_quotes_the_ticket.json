@@ -2,15 +2,14 @@
   {
     "claim": "proof test_a_kept_conflict_quotes_the_ticket.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-02T16:26:22",
+    "date": "2026-12-02T16:31:35",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "stdout_tail": "FAIL test_a_verbatim_quote_is_kept_without_a_reask KeyError('misquoted')\nFAIL test_an_elided_quote_is_kept_only_when_every_part_is_in_the_ticket AssertionError((0, {'ticket': '0badc0ffee02', 'at': '2026-12-02T23:26:16+00:00', 'ran': True, 'model': 'claude-haiku-4-5-20251001', 'reads': 3, 'meta': [{'model': 'stub', 'cost_usd': 0.0, 'duration_ms': 1}, {'model': 'stub', 'cost_usd': 0.0, 'duration_ms': 1}, {'model': 'stub', 'cost_usd': 0.0, 'duration_ms': 1}], 'outline_path': '/tmp/outline-check-proof-scratch.4026531836-900203-2u2vvwm4/cairn/c\nFAIL test_a_misquote_whose_reask_quotes_the_ticket_is_kept_with_the_reasked_span AssertionError(0)\nFAIL test_a_misquote_whose_reask_cannot_quote_is_demoted_and_opens_no_question AssertionError(('', 0))\nFAIL test_misquote_share_counts_kept_and_demoted_and_skips_older_records AttributeError(\"module 'cairn.devices.codemother.machines.outline_check.outline_check' has no attribute 'misquote_share'\")\nFAIL test_the_probe_reds_a_misquoted_share_over_its_ceiling FileNotFoundError(2, 'No such file or directory')\n6 failed",
+      "returncode": 0,
+      "stdout_tail": "ok test_a_verbatim_quote_is_kept_without_a_reask\nok test_an_elided_quote_is_kept_only_when_every_part_is_in_the_ticket\nok test_a_misquote_whose_reask_quotes_the_ticket_is_kept_with_the_reasked_span\nok test_a_misquote_whose_reask_cannot_quote_is_demoted_and_opens_no_question\nok test_misquote_share_counts_kept_and_demoted_and_skips_older_records\nok test_the_probe_reds_a_misquoted_share_over_its_ceiling\n0 failed",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_a_verbatim_quote_is_kept_without_a_reask",
         "test_an_elided_quote_is_kept_only_when_every_part_is_in_the_ticket",
         "test_a_misquote_whose_reask_quotes_the_ticket_is_kept_with_the_reasked_span",
@@ -18,7 +17,8 @@
         "test_misquote_share_counts_kept_and_demoted_and_skips_older_records",
         "test_the_probe_reds_a_misquoted_share_over_its_ceiling"
       ],
-      "test": "test-fc183fdc02b7",
+      "teeth_red": [],
+      "test": "test-8091488f51ea",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -39,12 +39,13 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-fc183fdc02b7",
-      "source_fingerprint": "a88585a92c96e501640aad4a19b43bb9835ed764d97743eff5e454c1c4632cfd",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8091488f51ea",
+      "source_fingerprint": "340ec2d24ed481bf8297c81375817c198ba0b1bb189351468c9a8dac14ccefde",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/outline_check/__init__.py",
         "cairn/devices/codemother/machines/outline_check/joined.py",
         "cairn/devices/codemother/machines/outline_check/outline_check.py",
+        "cairn/devices/codemother/machines/outline_check/probes/a_kept_conflict_quotes_the_ticket.py",
         "cairn/devices/codemother/machines/outline_check/proofs/test_a_kept_conflict_quotes_the_ticket.py",
         "cairn/devices/codemother/machines/outline_check/proofs/test_the_outline_check_opens_a_question_per_conflict.py"
       ],
@@ -67,7 +68,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-899965-7kkulz07/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-917106-punipjks/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -76,25 +77,28 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2976801156,
-          "disk_bytes": 3144384512,
-          "entries": 64960,
+          "bytes": 2976832599,
+          "disk_bytes": 3144388608,
+          "entries": 64968,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-fc183fdc02b7/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8091488f51ea/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "32dc4287b9e82cb8447a7ab6ce5270a9519872318f5c8493521dcb986c7b8222",
         "opened": "2026-12-02T16:26:23",
         "last_red": "2026-12-02T16:26:23",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-codemother-machines-outline-check-proofs-test-a-kept-conflict-quotes-the-ticket",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-02T16:31:35",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "32dc4287b9e82cb8447a7ab6ce5270a9519872318f5c8493521dcb986c7b8222"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

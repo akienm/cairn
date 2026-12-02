@@ -57,6 +57,22 @@ MARKER = re.compile(r"^\s*(?:#+\s+|[-*]\s+)")
 # 0f4448fdb930: measured 2026-11-20, one read in five dropped a real conflict as unresolved).
 CLAUSE = re.compile(r"^(\d+(?:\.\d+)*)\s*\(\d+\)$")
 
+# A CONFLICT QUOTES THE TICKET (ticket 5ff03ddabd17, outline 9.3.5.1.4). The line's text is always the
+# file's (D3); the ticket's words are held to the same rule. Measured 2026-12-02 on akiendelllinux:
+# open-151a0b1e6448 quoted f50ed64d6cdf as saying 'Inspector.py import path unchanged', in no field
+# of the ticket, and the question held its build. Over every record then on disk, 213 of 233
+# conflicts' ticket_says were not found verbatim, most of them true conflicts paraphrased, so the
+# quote is asked for verbatim (prompt.md), checked here, and a miss is re-asked once before it
+# is demoted: a paraphrase of words the ticket holds can quote them, an invented premise cannot.
+REQUOTE_PATH = HERE / "requote.md"
+REQUOTE_SCHEMA = {"type": "object", "required": ["ticket_says"], "additionalProperties": False,
+                  "properties": {"ticket_says": {"type": "string"}}}
+ELIDE = re.compile(r"\.\.\.|\u2026")
+QUOTE_MARKS = "'\"\u201c\u201d\u2018\u2019` ."
+MIN_QUOTE = 12   # folded characters: a span shorter than this is found in almost any ticket
+# How often the live reader misquotes is the model's behaviour, not this code's: misquote_share
+# below is what the ticket's WATCHME reads over live records, against the ceiling it carries.
+
 
 # ---------------------------------------------------------------------------
 # the outline, parsed (D3, D4)
@@ -155,6 +171,65 @@ def validate(doc) -> list[str]:
     return lacks
 
 
+def _fold(s: str) -> str:
+    return re.sub(r"\s+", " ", s).strip().casefold()
+
+
+def _strings(o):
+    if isinstance(o, str):
+        yield o
+    elif isinstance(o, dict):
+        for k, v in o.items():
+            yield k
+            yield from _strings(v)
+    elif isinstance(o, list):
+        for v in o:
+            yield from _strings(v)
+
+
+def haystack(ticket_text: str) -> str:
+    """The ticket as the quote check reads it: its bytes, and its JSON's strings unescaped (a
+    quote copied out of a string field carries no backslashes), each whitespace- and
+    case-folded."""
+    try:
+        vals = "\n".join(_strings(json.loads(ticket_text)))
+    except ValueError:
+        vals = ""
+    return _fold(ticket_text) + "\n" + _fold(vals)
+
+
+def quoted(span, hay: str) -> bool:
+    """``span`` is the ticket's own words: split at each '...' elision, every part, folded and
+    its quote marks trimmed, is found in ``hay``, and the parts together reach MIN_QUOTE."""
+    if not isinstance(span, str):
+        return False
+    parts = [p for p in (_fold(x).strip(QUOTE_MARKS) for x in ELIDE.split(span)) if p]
+    return sum(map(len, parts)) >= MIN_QUOTE and all(p in hay for p in parts)
+
+
+def misquote_share(records) -> tuple[int, int, float]:
+    """(misquoted, named, share) over check records that ran: named is every conflict a check
+    kept plus every one it demoted. A record from before the quote check carries no
+    ``misquoted`` and is not counted."""
+    mis = named = 0
+    for r in records:
+        if not r.get("ran") or "misquoted" not in r:
+            continue
+        mis += len(r["misquoted"])
+        named += len(r["misquoted"]) + len(r["conflicts"])
+    return mis, named, (mis / named if named else 0.0)
+
+
+def _requote(reader, number: str, line: str, c: dict, ticket_text: str, metas: list):
+    prompt = (REQUOTE_PATH.read_text(encoding="utf-8").strip()
+              + f"\n\n=== OUTLINE {number} ===\n{line}\n=== THE CONFLICT NAMED ===\n{c['why']}"
+              + f"\nIt gave the ticket's words as: {c['ticket_says']}\n=== TICKET ===\n{ticket_text}")
+    got, meta = reader(prompt, REQUOTE_SCHEMA)
+    metas.append(dict(meta or {}, requote=number))
+    span = got.get("ticket_says") if isinstance(got, dict) else None
+    return span if isinstance(span, str) else None
+
+
 def render(outline_text: str, ticket_text: str) -> str:
     return (PROMPT_PATH.read_text(encoding="utf-8").strip() + "\n\n=== OUTLINE ===\n"
             + outline_text + "\n=== TICKET ===\n" + ticket_text)
@@ -219,7 +294,8 @@ def check(ticket: str, *, reader: Callable = claude_reader, root: Path | str | N
     o_bytes, ticket_bytes = outline_bytes(outline_path), tk.read_bytes()
     outline_text = o_bytes.decode("utf-8")
     schema_doc = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
-    prompt_text = render(outline_text, ticket_bytes.decode("utf-8"))
+    ticket_text = ticket_bytes.decode("utf-8")
+    prompt_text = render(outline_text, ticket_text)
 
     # D6 holds per read: a read failing the schema twice ends the run as ran:false, so a broken
     # reader costs two calls, never 2 x UNION.
@@ -244,7 +320,7 @@ def check(ticket: str, *, reader: Callable = claude_reader, root: Path | str | N
               "outline_path": str(outline_path), "outline_sha256": _sha(o_bytes),
               "ticket_sha256": _sha(ticket_bytes), "touches": [], "conflicts": [],
               "open_questions": [], "unresolved": [], "questions_opened": [],
-              "questions_already_open": []}
+              "questions_already_open": [], "misquoted": []}
     qids: list[str] = []
     if doc is None:
         record["lacks"] = lacks
@@ -268,11 +344,24 @@ def check(ticket: str, *, reader: Callable = claude_reader, root: Path | str | N
         for n in map(line_of, doc["touches"]):
             if resolves(n) and n not in [t["number"] for t in record["touches"]]:
                 record["touches"].append({"number": n, "text": text_of[n]})
+        named: dict[str, list[dict]] = {}
         for c in doc["conflicts"]:
             n = line_of(c["number"])
-            if resolves(n) and n not in [x["number"] for x in record["conflicts"]]:
-                record["conflicts"].append({"number": n, "text": text_of[n],
-                                            "ticket_says": c["ticket_says"], "why": c["why"]})
+            if resolves(n):
+                named.setdefault(n, []).append(c)
+        hay = haystack(ticket_text)
+        for n, cs in named.items():
+            c = next((x for x in cs if quoted(x["ticket_says"], hay)), None)
+            if c is None:   # no read quoted the ticket: one re-ask, then demote (9.3.5.1.4)
+                span = _requote(reader, n, text_of[n], cs[0], ticket_text, metas)
+                if not quoted(span, hay):
+                    record["misquoted"].append({"number": n, "text": text_of[n],
+                                                "ticket_says": cs[0]["ticket_says"],
+                                                "why": cs[0]["why"], "requote": span})
+                    continue
+                c = dict(cs[0], ticket_says=span)
+            record["conflicts"].append({"number": n, "text": text_of[n],
+                                        "ticket_says": c["ticket_says"], "why": c["why"]})
         # D8 (ticket 0d3b8a51c9df): an open [Q#n] bears on the ticket when the ticket touches
         # the question's own line or a line beneath it. A touched sibling or a touched heading
         # above it does not: widening to two components made 9.4 (all of CodeMother) one

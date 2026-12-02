@@ -1,0 +1,1 @@
+A reader said the ticket below contradicts the outline line below, and gave the ticket's words loosely. In ticket_says, copy the ticket's own words that say what the reader claimed, verbatim from the TICKET text, character for character; mark any stretch you leave out with '...'. If the ticket holds no words that say it, ticket_says is the empty string.

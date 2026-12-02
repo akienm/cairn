@@ -121,6 +121,16 @@
         learn in our graph trees how to do that without needing to call an
         LLM." The graph tree that learns which lines a ticket touches is
         what replaces the cheap read, not a second read. -amm
+      - 9.3.5.1.4 A conflict quotes the ticket. The reader gives the ticket's
+        own words, verbatim, with '...' for a stretch left out, and the check
+        finds them in the ticket. A conflict no read quotes is asked once more,
+        alone; if the ticket still holds no such words, it is recorded as
+        misquoted and opens no question. Nothing the ticket holds is dropped:
+        a paraphrase of words the ticket holds quotes them on the second ask.
+        WHY: open-151a0b1e6448 held f50ed64d6cdf's build on words in no field
+        of the ticket, and 213 of 233 recorded conflicts did not quote their
+        ticket. CC's decision (ticket 5ff03ddabd17).
+        - akienasus_cc_0
   - 9.3.6 Holds the charter tool's instance (17.6): build-quality feedback is hers.
 - 9.4 MACHINES:
   - 9.4.1 harbor_master

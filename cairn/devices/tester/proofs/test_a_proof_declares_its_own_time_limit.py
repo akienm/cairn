@@ -45,9 +45,14 @@ print("ok   test_fixture_tooth")
 # (ticket b22470333a14) is not a constant: each declares its own limit, above the reseal door's
 # default and covering its measured wall. A hardcoded 900 here went stale when bd1e927fdec8's
 # stand-in runner cut both walls and their declarations moved to the measured 240.
-# Walls measured 2026-12-02 under bd1e927fdec8: 69 s whole, and ~80 s of teeth.
+# Walls measured 2026-12-02 under bd1e927fdec8: 69 s whole, and ~80 s of teeth. This proof is on its
+# own list: 235 s whole on 2026-12-02 (b22470333a14), timed out at the default in that build's reseal.
 # (The hollow anchor proof left this list under 9d6a99d336bd: it reads seals, 72 s, declares 300.)
-_SLOW = {"test_hollow.py": 69, "test_the_hollow_measures_the_repaired_build.py": 80}
+_SLOW = {"test_hollow.py": 69, "test_the_hollow_measures_the_repaired_build.py": 80,
+         "test_a_proof_declares_its_own_time_limit.py": 235}
+
+# Sized from a measured run: 235 s whole on 2026-12-02 (b22470333a14), about 4x headroom.
+PROOF_TIMEOUT_S = 900
 
 
 def _proof(prefix: str, header: str = "") -> Path:

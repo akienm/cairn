@@ -22,7 +22,7 @@ sys.path.insert(0, str(REPO_ROOT))
 
 from cairn.tools import proof_coverage as pc  # noqa: E402
 
-# Two teeth read the live corpus, so the run grows with it. Measured 2026-11-19 on akiendelllinux:
+# Two teeth read the live corpus, so the run grows with it (one since a6410c9364dc). Measured 2026-11-19 on akiendelllinux:
 # runs of 174 s and 166 s, a sealed hollow of 270 s; the 120 s default timed it out in a walk's
 # hollow and again in its seal step (ticket c0af67679fed).
 PROOF_TIMEOUT_S = 900
@@ -91,7 +91,7 @@ PROVES = {
         "1": "test_a_sealed_run_records_every_tooth_it_printed_not_just_the_tail",
         "2": "test_an_undeclared_clause_is_named_by_its_number",
         "3": "test_a_fully_covered_ticket_produces_no_finding",
-        "4": "test_the_live_corpus_reds_every_ticket_at_proveme",
+        "4": "test_a_fixture_corpus_names_or_clears_every_ticket_in_proven_space",
         "5": "test_a_concept_piece_with_no_review_record_reds",
     },
     # ticket c5b6b128a376 (2026-09-14): the binding sieve RIDES THIS LIST — clause (4)'s
@@ -553,60 +553,111 @@ def test_a_ticket_below_proveme_is_not_asked_for_coverage():
 
 # ── clause (4) ───────────────────────────────────────────────────────────────────────
 
-def test_the_live_corpus_reds_every_ticket_at_proveme():
-    """THE INSTRUMENT'S OWN CORPUS, not a fixture — measured 2026-09-07: all 19 tickets at
-    PROVEME:waiting red, with the lack named per ticket.
+# THE CORPUS TOOTH READS A FIXTURE CORPUS (ticket a6410c9364dc). It used to ask build_inspector's
+# proof_covers_the_ticket over the bus across the live commons — measured 2026-12-01: 354 s at
+# 1492 tickets, and a 300 s bus timeout redded a neighbour's validate. That tooth re-tested the
+# inspector's sieve, not this module's contract. What THIS module owes is that ``lacks()`` names
+# every uncovered ticket in proven-space and clears a covered one; the sieve's selection of
+# proven-space is the inspector's, proved at its own address. The invariant the old tooth carried
+# stands, over a world the proof builds: no ticket in proven-space is silently absent — each is
+# named with a lack, or ``lacks()`` returns [] for it — and a ticket below PROVEME is never asked.
 
-    Asserted as an INVARIANT rather than as the number 19 (memory:
-    proof-over-live-data-assert-invariants): the count moves as tickets cross, and a proof
-    pinned to a snapshot value would go red for the corpus doing exactly what it should.
-    What must hold forever is that no ticket in proven-space escapes the check unnamed and
-    that every finding carries an actionable lack.
-    """
-    from cairn.tools.inspect_wire.inspect_wire import ask
-    proof_covers_the_ticket = (lambda *a, **k: ask("proof_covers_the_ticket", *a, **k))
-    _workflow_cursor = (lambda *a, **k: ask("_workflow_cursor", *a, **k))
-    _PROVEN_SPACE = frozenset(ask("proven_space"))
+# The stages from PROVEME on — the fixture's own copy of the set the sieve asks about, so the
+# tooth reads no device to learn it.
+_FIXTURE_PROVEN_SPACE = frozenset({"PROVEME", "WATCHME", "PROVED"})
+_FIXTURE_TICKETS = (("fxuncoveredproveme", "PROVEME", False),
+                    ("fxcoveredproveme", "PROVEME", True),
+                    ("fxuncoveredproved", "PROVED", False),
+                    ("fxbelowbuildme", "BUILDME", False))
 
-    findings = proof_covers_the_ticket(REPO_ROOT / "cairn")
-    tickets = pc.load_tickets(REPO_ROOT.parent / "CairnCommons")
-    in_space = [t for t in tickets
-                if _workflow_cursor(t.get("workflow_and_state")) in _PROVEN_SPACE]
-    assert len(in_space) > 40, f"only {len(in_space)} tickets in proven-space — not the real corpus"
 
-    named = {f["component"] for f in findings}
-    covered = {t["id"] for t in in_space} - named
-    # Every ticket is either covered or named with a reason. Nothing may be silently absent.
-    assert named | covered == {t["id"] for t in in_space}
-    for f in findings:
-        assert f["values"]["lack"], f
-        assert f["values"]["reason"], f
-        assert f["expected"] is True and f["actual"] is False, f
+def _fixture_corpus(tmp: Path) -> list[dict]:
+    """Four tickets in one scratch world: each its own component, proof and journal, filed as a
+    ticket in the world's commons and read back through ``load_tickets``. The covered one's
+    proof declares its one clause and is sealed green; the rest name a proof that declares
+    nothing for them."""
+    commons = _roots(tmp)["commons"]
+    (commons / "tickets").mkdir(parents=True)
+    stages = ("THINKME", "TICKETME", "BUILDME", "PROVEME", "PROVED")
+    for tid, stage, covered in _FIXTURE_TICKETS:
+        body = (f'PROVES = {{"{tid}": {{"1": "test_first"}}}}\nprint("  ok   test_first")\n'
+                if covered else 'PROVES = {}\n')
+        proof = _component(tmp, proof_body=body, name=tid)
+        if covered:
+            _seal(proof, teeth_green=["test_first"])
+        _journal(tmp, [{"ticket": tid, "at": "2026-09-07T10:00:00", "to": "BUILDME",
+                        "direction": "forward", "actor": "CC", "proven_by": str(proof)}],
+                 at=f"cairn/{tid}/history.json")
+        wf = "code-seam@v2: " + " -> ".join((f"[{x}]" if x == "PROVED" else f"[{x}:waiting]") if x == stage else x for x in stages)
+        (commons / "tickets" / f"{tid}.json").write_text(json.dumps({
+            "id": tid, "node_class": "code-seam", "workflow_and_state": wf,
+            "falsifier": {"proves_green": "the fixture is green",
+                          "proves_red": "DONE when (1) the first holds."}}), encoding="utf-8")
+    return pc.load_tickets(commons)
 
-    # A PROVEME TICKET IS EITHER NAMED WITH A LACK, OR DEMONSTRABLY COVERED — and the second
-    # half is the correction. This assertion used to be "every PROVEME ticket is named by a
-    # finding", full stop, and it read as an invariant because on 2026-09-07 all 19 tickets at
-    # PROVEME happened to be uncovered. It is not an invariant. A ticket that is fully covered
-    # is exactly what a ticket looks like in the moment BEFORE it crosses to PROVED — the state
-    # this whole ticket was built to make reachable — so the old form redded the corpus for
-    # doing the thing the build succeeded at. Measured 2026-09-09: one ticket at PROVEME
-    # (feeb4c786b14, this one), unnamed because the sieve checked it and found every clause
-    # declared, every declared tooth green in the standing seal, fingerprint matching.
-    #
-    # WHAT ACTUALLY MUST HOLD is that no PROVEME ticket is SKIPPED: silence about a ticket must
-    # mean "checked and clean", never "never looked at". So an unnamed one is re-asked
-    # DIRECTLY, through the per-ticket evaluator the sieve itself composes — if lacks() returns
-    # empty the sieve did evaluate it, and if the ticket were vacuous (no proven_by, nothing
-    # declared for it) lacks() would name that as its own lack rather than come back empty.
-    proveme = [t for t in in_space
-               if _workflow_cursor(t["workflow_and_state"]) == "PROVEME"]
-    for t in proveme:
-        if t["id"] in named:
-            continue
-        residual = pc.lacks(t, repo_root=REPO_ROOT)
-        assert residual == [], (
-            f"PROVEME ticket {t['id']} was not named by the sweep, but asking the evaluator "
-            f"directly returns lacks — the sweep skipped it: {residual}")
+
+def _ask_proven_space(tickets: list[dict], lacks_of) -> dict:
+    """Ask ``lacks_of`` of every ticket whose cursor stands in proven-space, and of no other."""
+    from cairn.tools.base.workflow_grammar import parse_workflow
+    return {t["id"]: lacks_of(t) for t in tickets
+            if parse_workflow(t["workflow_and_state"]).here in _FIXTURE_PROVEN_SPACE}
+
+
+def _partition_holds(asked: dict) -> None:
+    """The invariant: every uncovered ticket in proven-space is named, each lack with a kind and
+    a why; the covered one comes back []; the BUILDME ticket was never asked."""
+    silent = [tid for tid, _, covered in _FIXTURE_TICKETS
+              if tid in asked and not covered and not asked[tid]]
+    assert not silent, f"uncovered tickets in proven-space came back with no lack: {silent}"
+    for tid, found in asked.items():
+        for f in found:
+            assert f.get("kind") and f.get("why"), (tid, f)
+    assert asked["fxcoveredproveme"] == [], asked["fxcoveredproveme"]
+    assert "fxbelowbuildme" not in asked, sorted(asked)
+
+
+def test_the_corpus_tooth_asks_no_bus_and_reads_no_house_commons():
+    """Clause 1: the corpus tooth and its helpers name no inspect_wire and no house commons
+    path. Read from source, so a future edit that re-reaches the live corpus reds here before
+    it times out anywhere."""
+    import ast
+    tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
+    names = {"_fixture_corpus", "_ask_proven_space", "_partition_holds",
+             "test_a_fixture_corpus_names_or_clears_every_ticket_in_proven_space",
+             "test_a_lacks_that_clears_everything_reds_the_partition"}
+    src = {n.name: ast.get_source_segment(Path(__file__).read_text(encoding="utf-8"), n)
+           for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in names}
+    assert set(src) == names, sorted(names - set(src))
+    for name, seg in src.items():
+        body = seg.split(chr(34) * 3)[-1] if seg.count(chr(34) * 3) >= 2 else seg
+        for word in ("inspect_wire", "CairnCommons", "REPO_ROOT"):
+            assert word not in body, f"{name} names {word}"
+
+
+def test_a_fixture_corpus_names_or_clears_every_ticket_in_proven_space():
+    """Clause 2: over the four-ticket fixture corpus, the uncovered PROVEME and PROVED come back
+    named, the covered PROVEME clears, and the BUILDME ticket is never asked."""
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        tickets = _fixture_corpus(tmp)
+        assert {t["id"] for t in tickets} == {t[0] for t in _FIXTURE_TICKETS}, tickets
+        asked = _ask_proven_space(
+            tickets, lambda t: pc.lacks(t, repo_root=tmp, roots=_roots(tmp)))
+    _partition_holds(asked)
+    assert set(asked) == {"fxuncoveredproveme", "fxcoveredproveme", "fxuncoveredproved"}
+
+
+def test_a_lacks_that_clears_everything_reds_the_partition():
+    """Clause 3: the partition check bites. A ``lacks`` that returns [] for every ticket is the
+    hollow evaluator; the check must red, naming both uncovered tickets."""
+    with tempfile.TemporaryDirectory() as tmp:
+        asked = _ask_proven_space(_fixture_corpus(Path(tmp)), lambda t: [])
+    try:
+        _partition_holds(asked)
+    except AssertionError as e:
+        assert "fxuncoveredproveme" in str(e) and "fxuncoveredproved" in str(e), str(e)
+    else:
+        raise AssertionError("a lacks() returning [] for every ticket passed the partition")
 
 
 def test_this_very_proof_declares_the_ticket_that_built_it():

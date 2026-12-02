@@ -364,7 +364,9 @@
     - 9.4.15.4 A component's readers import nothing that reaches a bus. What a
       verdict path or a sieve calls to learn state lives in a module whose
       import closure holds no commons_client; the writer module keeps the
-      writes and re-exports the readers, so callers do not change.
+      writes and re-exports the readers, so callers outside the component
+      do not change; a verdict path or a sieve imports the reader module
+      itself, because the writer's closure still reaches.
       commons_client:122 is where reach enters (it imports bus_client.reach,
       9d198e641). WHY: build_inspector's fire_path_unreachable reds a verdict
       path that can dial, and a reader that reaches a bus can hang a verdict

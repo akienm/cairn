@@ -1,27 +1,23 @@
-"""Teeth for ticket d80360545e91 — proofs run without a network seal, and standing seal records
-stay as written.
+"""Teeth for ticket e4d4f7179997 — the network-seal migration is finished — and for the two
+clauses of d80360545e91 that still guard something live.
 
-The tester stops cutting the network. Every run is taken at isolation ``none`` (which still
-binds the instance seal), ``--netns`` refuses with exit 2 before anything runs, and a proof whose
-standing record reads ``sealed`` lands its next run ``open`` with the retirement written into
-``evidence.unsealing_because`` by the store's own guard — so a standing record changes only when
-its own proof next lands, and says why.
+d80360545e91 retired the network seal and left each standing ``sealed`` record to migrate at its
+own proof's next landing, through ``persist_validation``'s ``unsealing_because`` escape. The last
+two migrated on 2026-12-02 (test_cgroup resealed; ground_loop's test_staleness.json retired as an
+orphan of 4313a42d3), so the reseal door's escape and the teeth that posed sealed records retired
+with them (outline 1.3.7.1.1: a standing proof that a thing stays gone is history kept as code).
+What stays live: the hollow measures bare, and ``--netns`` refuses.
 
-Clause keys follow the falsifier's (N) markers. Every fixture is a scratch directory
-(cairn.tools.scratch), never the live corpus: (1) drives ``cli.main`` in-process with
-``subprocess.run`` spied, so the sandbox argv is read rather than inferred; (2) drives the reseal
-door with a recording wrapper over the real tester; (3) reads the hollow's depth and runs
-``measure`` over a fixture repo through a stub tester; (4) runs ``bin/cairn test --netns`` as a
-subprocess over a fixture proof that leaves a marker if it is ever run; (5) runs ``bin/cairn test``
-and ``bin/cairn test --seal`` as subprocesses over one fixture proof per standing seal verdict, plus
-one with no record, and reads the CLI's own refusal lanes.
+e4d4f7179997 (1) scans every standing validation in the house for a measured seal verdict;
+(2) reads reseal.py's source and drives the reseal door over a green standing record in a scratch
+directory; (3) reads this module's own declarations. d80360545e91 (3) runs ``measure`` over a
+fixture repo through a stub tester; (4) runs ``bin/cairn test --netns`` over a fixture proof that
+leaves a marker if it is ever run.
 
-    cairn test --exec "python3 cairn/devices/tester/proofs/test_the_network_seal_is_retired.py"
+    cairn test cairn/devices/tester/proofs/test_the_network_seal_is_retired.py
 """
 from __future__ import annotations
 
-import contextlib
-import io
 import json
 import subprocess
 import sys
@@ -34,14 +30,19 @@ if str(_REPO_ROOT) not in sys.path:
 from cairn.tools.scratch.scratch import git_env, scratch_dir  # noqa: E402
 
 PROVES = {
+    "e4d4f7179997": {
+        "1": "test_no_standing_validation_reads_a_measured_seal",
+        "2": "test_the_reseal_door_carries_no_unsealing_escape",
+        "3": "test_this_proof_declares_its_budget_and_keeps_the_live_teeth",
+    },
     "d80360545e91": {
-        "1": "test_a_seal_over_a_sealed_record_runs_bare_and_says_why",
-        "2": "test_the_reseal_door_runs_bare_and_says_why",
         "3": "test_the_hollow_measures_bare_inside_the_instance_seal",
         "4": "test_netns_refuses_and_runs_nothing",
-        "5": "test_no_cairn_test_path_produces_a_refused_seal",
     },
 }
+
+# Sized from a measured run: 56s whole on 2026-12-02 (e4d4f7179997 red-first), about 5x headroom.
+PROOF_TIMEOUT_S = 300
 
 _TICKET = "d80360545e91"
 CAIRN = _REPO_ROOT / "bin" / "cairn"
@@ -71,53 +72,6 @@ def _latest(proof: Path) -> dict:
     return trail[-1]
 
 
-def test_a_seal_over_a_sealed_record_runs_bare_and_says_why():
-    from cairn.devices.tester import cli
-    from cairn.tools.validation_store import validation_store as vs
-
-    proofs = Path(str(scratch_dir("network-seal-retired-cli-"))) / "proofs"
-    proofs.mkdir(parents=True)
-    run, sibling = proofs / "test_run.py", proofs / "test_sibling.py"
-    for p in (run, sibling):
-        p.write_text(GREEN_SRC, encoding="utf-8")
-        _pose_standing(p, "sealed")
-    sibling_bytes = Path(vs.validations_path_for(str(sibling))).read_bytes()
-
-    argvs: list[list[str]] = []
-    real_run = subprocess.run
-
-    def spy(args, *a, **kw):
-        if isinstance(args, (list, tuple)):
-            argvs.append([str(x) for x in args])
-        return real_run(args, *a, **kw)
-
-    out = io.StringIO()
-    subprocess.run = spy
-    try:
-        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
-            rc = cli.main([str(run), "--seal"])
-    finally:
-        subprocess.run = real_run
-    text = out.getvalue()
-
-    assert "REFUSED" not in text, f"`cairn test --seal` refused over a sealed record:\n{text}"
-    assert rc == 0, f"`cairn test --seal` exited {rc}:\n{text}"
-    netns = [a for a in argvs if "--unshare-net" in a]
-    assert not netns, f"a run cut the network: {netns[0]}"
-    assert any(str(run) in " ".join(a) for a in argvs), \
-        f"the spy saw no run of {run.name} — the tooth would pass on an empty population"
-    record = _latest(run)
-    evidence = record.get("evidence") or {}
-    assert record.get("verdict") == "green", f"landed {record.get('verdict')!r}, want green"
-    assert (evidence.get("seal") or {}).get("verdict") == "open", \
-        f"landed seal {(evidence.get('seal') or {}).get('verdict')!r}, want 'open'"
-    assert _TICKET in str(evidence.get("unsealing_because") or ""), \
-        f"evidence.unsealing_because is {evidence.get('unsealing_because')!r}; it must name {_TICKET}"
-    assert Path(vs.validations_path_for(str(sibling))).read_bytes() == sibling_bytes, \
-        "a run rewrote a sibling proof's standing validation"
-    return True
-
-
 class _FakeRaiser:
     """Records what the door raised and cleared, so the proof files nothing into the live
     trouble store (a proof seeding the tree it reads)."""
@@ -142,29 +96,6 @@ class _AskedTester:
     def run_proof(self, path, **kw):
         self.asked.append(kw.get("isolation"))
         return self.real.run_proof(path, **kw)
-
-
-def test_the_reseal_door_runs_bare_and_says_why():
-    from cairn.devices.tester.reseal import reseal
-
-    proofs = Path(str(scratch_dir("network-seal-retired-reseal-"))) / "proofs"
-    proofs.mkdir(parents=True)
-    proof = proofs / "test_resealed.py"
-    proof.write_text(GREEN_SRC, encoding="utf-8")
-    _pose_standing(proof, "sealed", fingerprint="stale-fixture-fingerprint")
-
-    tester = _AskedTester()
-    out = reseal(proof, tester=tester, raiser=_FakeRaiser())
-    assert out.get("ran") is True, f"the reseal door did not run the proof: {out}"
-    assert tester.asked == ["none"], f"the reseal door asked isolation {tester.asked}, want ['none']"
-    record = _latest(proof)
-    evidence = record.get("evidence") or {}
-    assert record.get("verdict") == "green", f"landed {record.get('verdict')!r}, want green: {out}"
-    assert (evidence.get("seal") or {}).get("verdict") == "open", \
-        f"landed seal {(evidence.get('seal') or {}).get('verdict')!r}, want 'open'"
-    assert _TICKET in str(evidence.get("unsealing_because") or ""), \
-        f"evidence.unsealing_because is {evidence.get('unsealing_because')!r}; it must name {_TICKET}"
-    return True
 
 
 _HOLLOW_FIXTURE = "f1x7d8036000"
@@ -284,35 +215,66 @@ def test_netns_refuses_and_runs_nothing():
     return True
 
 
-def test_no_cairn_test_path_produces_a_refused_seal():
-    """With the network seal retired, cli.py's SealDowngradeRefused/SealConversionRefused lane is
-    deleted as dead (open-914da176b1ed, answer A). That premise was measured on a prototype, not
-    on this build, so this tooth measures it here: over every standing seal verdict the tester
-    can write, and over a proof with no record at all, neither a diagnostic run nor a ``--seal``
-    run reports a refusal of any kind, and both exit 0 over green fixtures."""
-    from cairn.devices.tester.isolation import BREACHED, INDETERMINATE, OPEN, SEALED
+def test_no_standing_validation_reads_a_measured_seal():
+    """Every standing validation in the house, read at its last trail entry: none carries a
+    measured seal (sealed, indeterminate, breached). Those are the verdicts the store's guard
+    demands an escape for, so zero of them is what lets the escape's callers retire."""
+    from cairn.devices.tester.isolation import BREACHED, INDETERMINATE, SEALED
 
-    proofs = Path(str(scratch_dir("network-seal-retired-no-refusal-"))) / "proofs"
+    measured = {SEALED, INDETERMINATE, BREACHED}
+    read, hits = 0, []
+    for path in sorted((_REPO_ROOT / "cairn").rglob("validations/*.json")):
+        trail = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(trail, dict):
+            trail = trail.get("trail") or trail.get("validations") or [trail]
+        if not trail:
+            continue
+        read += 1
+        seal = ((trail[-1].get("evidence") or {}).get("seal") or {}).get("verdict")
+        if seal in measured:
+            hits.append(f"{path.relative_to(_REPO_ROOT)}: {seal}")
+    assert read > 100, f"read only {read} standing validations; the scan would pass on an empty house"
+    assert not hits, f"{len(hits)} standing validation(s) still read a measured seal:\n" + "\n".join(hits)
+    return True
+
+
+def test_the_reseal_door_carries_no_unsealing_escape():
+    from cairn.devices.tester import reseal as reseal_mod
+
+    source = Path(reseal_mod.__file__).read_text(encoding="utf-8")
+    for word in ("unsealing_because", "NETWORK_SEAL_RETIRED"):
+        assert word not in source, f"reseal.py still names {word}"
+
+    proofs = Path(str(scratch_dir("network-seal-retired-reseal-"))) / "proofs"
     proofs.mkdir(parents=True)
-    standing = {"unrecorded": None, "sealed": SEALED, "open": OPEN,
-                "breached": BREACHED, "indeterminate": INDETERMINATE}
-    for name, verdict in standing.items():
-        proof = proofs / f"test_standing_{name}.py"
-        proof.write_text(GREEN_SRC, encoding="utf-8")
-        if verdict is not None:
-            _pose_standing(proof, verdict)
+    proof = proofs / "test_resealed.py"
+    proof.write_text(GREEN_SRC, encoding="utf-8")
+    _pose_standing(proof, "open", fingerprint="stale-fixture-fingerprint")
 
-    for args in ((), ("--seal",)):
-        r = subprocess.run([str(CAIRN), "test", *args, str(proofs)],
-                           capture_output=True, text=True, timeout=600)
-        text = r.stdout + r.stderr
-        label = "`cairn test" + "".join(f" {a}" for a in args) + "`"
-        for name in standing:
-            assert f"test_standing_{name}" in text, \
-                f"{label} never reported test_standing_{name} — the tooth would pass on an empty population:\n{text}"
-        assert "REFUSED" not in text, f"{label} refused a seal:\n{text}"
-        assert "seal-refused" not in text, f"{label} counted a refused seal:\n{text}"
-        assert r.returncode == 0, f"{label} exited {r.returncode}, want 0:\n{text}"
+    tester = _AskedTester()
+    out = reseal_mod.reseal(proof, tester=tester, raiser=_FakeRaiser())
+    assert out.get("ran") is True, f"the reseal door did not run the proof: {out}"
+    assert tester.asked == ["none"], f"the reseal door asked isolation {tester.asked}, want ['none']"
+    record = _latest(proof)
+    evidence = record.get("evidence") or {}
+    assert record.get("verdict") == "green", f"landed {record.get('verdict')!r}, want green: {out}"
+    assert evidence.get("source_fingerprint") != "stale-fixture-fingerprint", \
+        "the reseal persisted nothing: the standing record is still the posed one"
+    assert "unsealing_because" not in evidence, \
+        f"a reseal over no sealed record wrote unsealing_because={evidence['unsealing_because']!r}"
+    return True
+
+
+def test_this_proof_declares_its_budget_and_keeps_the_live_teeth():
+    me = sys.modules[__name__]
+    budget = getattr(me, "PROOF_TIMEOUT_S", None)
+    assert isinstance(budget, int) and budget > 120, \
+        f"PROOF_TIMEOUT_S is {budget!r}; it must be declared above the 120s default"
+    kept = PROVES.get("d80360545e91") or {}
+    for clause, tooth in (("3", "test_the_hollow_measures_bare_inside_the_instance_seal"),
+                          ("4", "test_netns_refuses_and_runs_nothing")):
+        assert kept.get(clause) == tooth, f"d80360545e91 clause {clause} keyed to {kept.get(clause)!r}, want {tooth}"
+        assert callable(getattr(me, tooth, None)), f"{tooth} is keyed but not defined"
     return True
 
 

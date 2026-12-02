@@ -84,7 +84,6 @@ from pathlib import Path
 from cairn.devices.tester.conditions import compare
 from cairn.devices.tester.device import GREEN, RED, TIMEOUT, TesterDevice
 from cairn.devices.tester.scratch_sweep import sweep as sweep_scratch
-from cairn.devices.tester.isolation import NETWORK_SEAL_RETIRED
 from cairn.tools.base.address import component_of
 from cairn.tools.validation_store.validation_store import (
     closure_of,
@@ -608,7 +607,7 @@ def carry_ladder(record: dict, proof_path, ladder: dict, *, ruling_id: str | Non
             carried["ruling"] = ruling_id
         evidence["reseal_ladder"] = carried
         sealed = {**record, "evidence": evidence}
-    persist_validation(sealed, proof_path=str(proof), unsealing_because=NETWORK_SEAL_RETIRED)
+    persist_validation(sealed, proof_path=str(proof))
     return sealed
 
 
@@ -861,7 +860,7 @@ def reseal(proof_path, *, ruling_id: str | None = None, tester=None, raiser=None
         # notifies here exactly as it does through run_proof (ticket f0aad0cd0f56, D9)
         sealed = {**record, "evidence": evidence}
         compare(sealed, proof)
-        persist_validation(sealed, proof_path=str(proof), unsealing_because=NETWORK_SEAL_RETIRED)
+        persist_validation(sealed, proof_path=str(proof))
         # ONE KEY PER PROOF, CLEARED ONLY WHERE IT STANDS (ticket 87f0fc7b3514). Siblings
         # carry their own keys now, so 86b6bf19ed2a's sibling gate has nothing to hold; the
         # unreproduced siblings are still named in the result, as information.
@@ -916,8 +915,7 @@ def reseal(proof_path, *, ruling_id: str | None = None, tester=None, raiser=None
         "trouble": identity,
         "ruling": ruling_id,
     }
-    persist_validation({**record, "evidence": evidence}, proof_path=str(proof),
-                       unsealing_because=NETWORK_SEAL_RETIRED)
+    persist_validation({**record, "evidence": evidence}, proof_path=str(proof))
     tail = evidence.get("stderr_tail") or evidence.get("stdout_tail") or ""
     try:
         _raise(raiser, identity, why=(

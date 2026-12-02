@@ -9,9 +9,19 @@ tails the label markers that occur as tooth markers are ok, pass, green and red 
 casings); fail is the red a helper prints. So the label fallback resolves its marker against
 that set, and any other red- or green-vocabulary word opening a data row mints nothing.
 
-  (1) teeth_printed over that cc seal's stdout_tail returns its 4 test_ teeth green, red empty;
-  (2) over every other validations/*.json stdout_tail in the repo, teeth_printed returns the
-      same green and red lists as the pre-change parser (copied below as the baseline);
+  (1) a fixture proof this proof writes and runs, printing four PASS teeth around an indented
+      data row of that seal's shape ('    failed pull: rc 5, ...'), reads as its four teeth
+      green, red empty;
+  (2) over fixture stdout tails of every shape the corpus prints (marker-first, marker-last,
+      report-word labels, path rows, plain data rows), teeth_printed returns the same green
+      and red lists as the pre-change parser (copied below as the baseline);
+
+Clauses 1 and 2 first read live seals: cc's seal (its tooth names hard-coded) and every
+validations/*.json tail in the repo. Both re-tested neighbours: 557e115bdff5 renamed a cc
+tooth and clause 1 went red with this ticket's code unchanged. A proof validates its own
+contract against stand-ins it builds and never re-tests a neighbour (Akien, 2026-12-01), and
+a red is first a question of code or tooth (outline 9.4.2.3.7.6): the tooth was wrong, and
+the decision is recorded on this ticket in the same act.
   (3) a label line under ok, pass, green, red or fail still mints its tooth in either indented
       or colon form, and one under failed, error, errored, broken, passed or good mints none.
 
@@ -20,7 +30,6 @@ that set, and any other red- or green-vocabulary word opening a data row mints n
 
 from __future__ import annotations
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -36,7 +45,6 @@ PROVES = {"9ac5f5e882f1": {
     "3": "test_clause_3_only_the_report_words_mint_a_label_tooth",
 }}
 
-CC_SEAL = _REPO / "cairn" / "devices" / "cc" / "validations" / "test_a_close_over_a_diverged_repo_rebases_or_stops.json"
 
 FAILURES: list[str] = []
 
@@ -80,42 +88,51 @@ def _baseline(stdout: str) -> dict:
             "red": list(dict.fromkeys(red))}
 
 
-def _tails(path: Path) -> list[str]:
-    try:
-        doc = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return []
-    out = []
-    for rec in doc if isinstance(doc, list) else [doc]:
-        tail = (rec.get("evidence") or {}).get("stdout_tail") if isinstance(rec, dict) else None
-        if isinstance(tail, str):
-            out.append(tail)
-    return out
+# Clause 1's stand-in: four teeth in the shape the cc close proof prints, around the one
+# indented data row the pre-change label fallback read as a red tooth.
+FIXTURE_TEETH = ["test_fixture_a_diverged_repo_rebases", "test_fixture_a_failed_pull_stops_the_close",
+                 "test_fixture_a_repo_in_sync_closes", "test_fixture_an_unlanded_commit_stops_prove"]
+FIXTURE_DATA_ROW = "    failed pull: rc 5, named, no crossing, 1 ahead, no rebase left open"
+
+
+def _fixture_stdout() -> str:
+    import subprocess
+    from cairn.tools.scratch.scratch import scratch_dir
+    proof = scratch_dir("data-row-fixture-") / "test_fixture_data_row.py"
+    lines = [f"print('  PASS  {FIXTURE_TEETH[0]}')", f"print({FIXTURE_DATA_ROW!r})"]
+    lines += [f"print('  PASS  {t}')" for t in FIXTURE_TEETH[1:]]
+    lines.append("print('all teeth green')")
+    proof.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    done = subprocess.run([sys.executable, str(proof)], capture_output=True, text=True, timeout=60)
+    return done.stdout
+
+
+# Clause 2's stand-ins: one tail per shape the corpus prints, none opening a data row with a
+# word this change stops reading, so the pre-change parser and this one must agree on each.
+FIXTURE_TAILS = [
+    "  PASS  test_a\n  FAIL  test_b  — detail\nall teeth green",
+    "ok test_one\npassed test_two\nfailed test_three\nerror: test_four\n",
+    "test_alpha passed\ntest_beta FAILED\ntest_gamma ok\n",
+    "    pass  a labelled tooth\nred: another labelled tooth\nGREEN: a third\n",
+    "    ok  /tmp/scratch/fixture.txt\nok: ~/dev/src/x\n    pass  C:\\x\\y\n",
+    "  PASS  test_dup\n  FAIL  test_dup\n",
+    "measured 12 files\n    rc 0, nothing caught\nsummary: 3 of 3\n",
+    "",
+]
 
 
 def test_clause_1_the_cc_data_row_mints_no_red() -> None:
-    tails = _tails(CC_SEAL)
-    got = pc.teeth_printed(tails[-1]) if tails else {"green": [], "red": ["<no stdout_tail>"]}
-    want = ["test_a_diverged_commons_is_rebased_and_pushed_or_named",
-            "test_a_pull_that_fails_stops_the_close_before_any_crossing",
-            "test_a_repo_in_sync_closes_as_before",
-            "test_a_commit_that_does_not_land_stops_prove_before_proveme"]
-    check("test_clause_1_the_cc_data_row_mints_no_red", got == {"green": want, "red": []},
-          f"got {got}")
+    out = _fixture_stdout()
+    got = pc.teeth_printed(out)
+    check("test_clause_1_the_cc_data_row_mints_no_red",
+          got == {"green": FIXTURE_TEETH, "red": []} and FIXTURE_DATA_ROW in out, f"got {got}")
 
 
 def test_clause_2_every_other_seal_reads_as_before() -> None:
-    seals = [p for p in sorted(_REPO.glob("**/validations/*.json"))
-             if p.resolve() != CC_SEAL.resolve() and "/.git/" not in p.as_posix()]
-    differ = []
-    n = 0
-    for p in seals:
-        for tail in _tails(p):
-            n += 1
-            if pc.teeth_printed(tail) != _baseline(tail):
-                differ.append(p.relative_to(_REPO).as_posix())
-    check("test_clause_2_every_other_seal_reads_as_before", n >= 500 and not differ,
-          f"{n} tails read, {len(differ)} differ: {differ[:5]}")
+    differ = [(t, pc.teeth_printed(t), _baseline(t)) for t in FIXTURE_TAILS
+              if pc.teeth_printed(t) != _baseline(t)]
+    check("test_clause_2_every_other_seal_reads_as_before", not differ,
+          f"{len(FIXTURE_TAILS)} tails read, {len(differ)} differ: {differ[:3]}")
 
 
 def test_clause_3_only_the_report_words_mint_a_label_tooth() -> None:
@@ -135,8 +152,12 @@ def test_clause_3_only_the_report_words_mint_a_label_tooth() -> None:
 
 
 if __name__ == "__main__":
-    test_clause_1_the_cc_data_row_mints_no_red()
-    test_clause_2_every_other_seal_reads_as_before()
-    test_clause_3_only_the_report_words_mint_a_label_tooth()
+    for tooth in (test_clause_1_the_cc_data_row_mints_no_red,
+                  test_clause_2_every_other_seal_reads_as_before,
+                  test_clause_3_only_the_report_words_mint_a_label_tooth):
+        try:
+            tooth()
+        except Exception as exc:  # noqa: BLE001 — a tooth that cannot run is a red, loudly
+            check(tooth.__name__, False, f"raised {type(exc).__name__}: {exc}")
     print(f"{len(FAILURES)} failed" if FAILURES else "all teeth green")
     raise SystemExit(1 if FAILURES else 0)

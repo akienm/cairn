@@ -35,11 +35,14 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
+from cairn.tools.base.diagnostic import DiagnosticBase
 
-class StandIn:
+
+class StandIn(DiagnosticBase):
     """``StandIn(repo_root, {proof_rel: {tooth: [file_rel, ...]}})``; pass it as ``tester=``."""
 
     def __init__(self, repo_root, teeth: dict[str, dict[str, list[str]]]):
+        super().__init__()
         self.repo_root = Path(repo_root)
         self.teeth = {str(Path(rel).as_posix()): dict(m) for rel, m in teeth.items()}
         for rel, m in self.teeth.items():

@@ -44,7 +44,10 @@ PROVES = {"4fe6ec75cfa1": {
     "1": "test_a_red_cast_from_an_unshared_checkout_passes_the_door_and_writes_its_ticket"},
           "c64c5b034099": {
     "1": "test_the_proof_reaches_the_judge_only_through_the_wire",
-    "2": "test_a_red_cast_from_an_unshared_checkout_passes_the_door_and_writes_its_ticket"}}
+    "2": "test_a_red_cast_from_an_unshared_checkout_passes_the_door_and_writes_its_ticket"},
+          # the red that healed in d415ab2bcf29's own reseal (7338967fc); this key lets the hollow measure it
+          "f837990f849c": {
+    "1": "test_a_red_cast_from_an_unshared_checkout_passes_the_door_and_writes_its_ticket"}}
 
 PROOF = "cairn/a/proofs/test_a.py"
 SEAL = "cairn/a/validations/test_a.json"

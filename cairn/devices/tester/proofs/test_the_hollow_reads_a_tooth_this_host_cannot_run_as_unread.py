@@ -101,6 +101,7 @@ def _measure(*, a_reads: bool = True, a_unran: bool = False, b_unran: bool = Tru
     (repo / "history.json").write_text(json.dumps({"entries": [
         {"ticket": FIXTURE, "direction": "forward", "actor": "fixture", "at": "2020-01-02T00:00:00",
          "to": "BUILDME", "proven_by": "proofs/test_fixture.py"}]}))
+    # THE REAL RUNNER, ON PURPOSE (ticket bd1e927fdec8): UNRAN is what a real host prints for a tooth it cannot run.
     return measure(FIXTURE, repo_root=repo, commons=commons, berths_root=berths, timeout=60)
 
 

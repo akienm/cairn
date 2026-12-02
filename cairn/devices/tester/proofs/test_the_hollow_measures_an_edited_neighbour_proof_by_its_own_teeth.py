@@ -39,6 +39,9 @@ PROVES = {
     },
 }
 
+# The clauses are measure's own, so the proof runner is the stand-in (ticket bd1e927fdec8).
+PROOF_TIMEOUT_S = 30
+
 FIXTURE = "b0dc0ffee002"
 NEIGHBOUR = "proofs/test_neighbour.py"
 OWN = f"{NEIGHBOUR}::test_the_neighbour_value"
@@ -62,6 +65,15 @@ if __name__ == "__main__":
     print(("ok" if ok else "FAIL") + " %s")
     raise SystemExit(0 if ok else 1)
 '''
+
+
+def _stand_in(repo, neighbour_reads):
+    """The proof runner for the fixture (ticket bd1e927fdec8): the instrument's tooth imports
+    subject; the neighbour's tooth reads subject.py against the value its own text asserts, so it
+    reads both files. Bound at call time: the hollow of bd1e927fdec8 reverts stand_in.py."""
+    from cairn.devices.tester.stand_in import StandIn
+    return StandIn(repo, {"proofs/test_fixture.py": {"test_the_built_value_is_two": ["subject.py"]},
+                          NEIGHBOUR: {"test_the_neighbour_value": neighbour_reads}})
 
 
 def _proof(ticket: str, tooth: str, value: int, tail: str = "") -> str:
@@ -117,8 +129,9 @@ def _fixture(neighbour_after: str) -> tuple[Path, Path, Path]:
     return repo, commons, berths
 
 
-def _measure(repo, commons, berths):
-    return measure(FIXTURE, repo_root=repo, commons=commons, berths_root=berths, timeout=60)
+def _measure(repo, commons, berths, *, neighbour_reads=("subject.py", NEIGHBOUR)):
+    return measure(FIXTURE, repo_root=repo, commons=commons, berths_root=berths, timeout=60,
+                   tester=_stand_in(repo, list(neighbour_reads)))
 
 
 def test_an_edited_neighbour_proof_is_measured_by_its_own_teeth():
@@ -133,7 +146,10 @@ def test_an_edited_neighbour_proof_is_measured_by_its_own_teeth():
 def test_a_cosmetic_neighbour_edit_stays_hollow():
     """The build only appends a comment to the neighbour, which still asserts VALUE == 1 and so
     reads red at HEAD and reverted alike: it loses no tooth, so it stays hollow and unseen."""
-    f = _measure(*_fixture(_proof("feedfacef00d", "test_the_neighbour_value", 1, "# touched\n")))
+    # The neighbour still asserts VALUE == 1, so it is red at HEAD and reverted alike; the stand-in
+    # says it loses nothing by reading, for this one fixture, only a file no revert touches.
+    f = _measure(*_fixture(_proof("feedfacef00d", "test_the_neighbour_value", 1, "# touched\n")),
+                 neighbour_reads=("proofs/test_fixture.py",))
     assert f["measured"].get(NEIGHBOUR) == [], f["measured"]
     assert NEIGHBOUR in f["unseen"], f["unseen"]
 

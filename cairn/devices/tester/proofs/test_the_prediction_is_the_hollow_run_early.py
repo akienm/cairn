@@ -28,7 +28,8 @@ from cairn.devices.tester.hollow import measure, HollowUnmeasurable  # noqa: E40
 from cairn.tools.scratch.scratch import git_env, scratch_dir  # noqa: E402
 from cairn.tools.proof_coverage.proof_coverage import print_teeth_main  # noqa: E402
 
-PROOF_TIMEOUT_S = 600
+# The clauses are measure's own, so the proof runner is the stand-in (ticket bd1e927fdec8).
+PROOF_TIMEOUT_S = 30
 
 PROVES = {
     "fb47d26f7a43": {
@@ -67,6 +68,13 @@ if __name__ == "__main__":
 _ENV = {**git_env(), "GIT_AUTHOR_NAME": "fixture", "GIT_AUTHOR_EMAIL": "f@x",
         "GIT_COMMITTER_NAME": "fixture", "GIT_COMMITTER_EMAIL": "f@x"}
 PROOF = "proofs/test_fixture.py"
+
+
+def _stand_in(repo):
+    """The proof runner for the fixture (ticket bd1e927fdec8): its tooth reads src.py, and the commons class beside the repo when the fixture says so; the clause is that the early and late readings are measure's same construction. Bound at call
+    time: the hollow of bd1e927fdec8 reverts stand_in.py."""
+    from cairn.devices.tester.stand_in import StandIn
+    return StandIn(repo, {"proofs/test_fixture.py": {"test_the_value_is_two": ["src.py", "../CairnCommons/classes/x.json"]}})
 
 
 def _git(repo, *args, when=None):
@@ -125,7 +133,7 @@ def test_a_ticket_with_no_proven_by_is_measured_over_the_named_proof():
     and the same reversion read src.py as load-bearing."""
     repo, commons, berths = _fixture(reads_commons=False)
     f = measure(FIXTURE, repo_root=repo, commons=commons, berths_root=berths, timeout=60,
-                proofs=[PROOF])
+                proofs=[PROOF], tester=_stand_in(repo))
     assert f["measured"] == {"src.py": ["test_the_value_is_two"]}, (f["measured"], f["skipped"])
     assert f["verdict"] == "green", f
 
@@ -136,7 +144,8 @@ def test_the_prediction_and_the_hollow_read_a_commons_reader_alike():
     anywhere else could go green here; run early through measure it reads exactly what the
     hollow reads once proven_by names the proof — the same verdict, the same refusal text."""
     repo, commons, berths = _fixture(reads_commons=True)
-    kw = dict(repo_root=repo, commons=commons, berths_root=berths, timeout=60)
+    kw = dict(repo_root=repo, commons=commons, berths_root=berths, timeout=60,
+              tester=_stand_in(repo))
     early = _outcome(lambda: measure(FIXTURE, proofs=[PROOF], **kw))
     _crossings(repo, proven_by=PROOF)
     late = _outcome(lambda: measure(FIXTURE, **kw))

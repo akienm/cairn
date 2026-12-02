@@ -27,7 +27,8 @@ from pathlib import Path
 _REPO_ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(_REPO_ROOT))
 
-PROOF_TIMEOUT_S = 600  # measured 2026-11-21 (ticket 50987e27621c): 118 s solo through bin/cairn test once tooth 4 read seals instead of re-running three proofs; was 2700
+# The clauses are measure's own, so the proof runner is the stand-in (ticket bd1e927fdec8).
+PROOF_TIMEOUT_S = 30
 
 from cairn.devices.tester.hollow import SKIP_INSTRUMENT, measure  # noqa: E402
 from cairn.tools.scratch.scratch import git_env, scratch_dir  # noqa: E402
@@ -81,6 +82,15 @@ _ENV = {**git_env(), "GIT_AUTHOR_NAME": "fixture", "GIT_AUTHOR_EMAIL": "f@x",
         "GIT_COMMITTER_NAME": "fixture", "GIT_COMMITTER_EMAIL": "f@x"}
 
 
+def _stand_in(repo):
+    """The proof runner for the fixture (ticket bd1e927fdec8): its tooth reads the subject proof through the instrument's own helper, so a reverted instrument file reds it as a reverted subject does. The
+    subject is a proof the build wrote, so measure runs it too; it has no main, so it prints no tooth. Bound at call
+    time: the hollow of bd1e927fdec8 reverts stand_in.py."""
+    from cairn.devices.tester.stand_in import StandIn
+    return StandIn(repo, {"proofs/test_fixture.py": {"test_the_subject_proof_is_clean": ["other/proofs/test_other.py", "proofs/helper.py", "proofs/test_fixture.py"]},
+                          "other/proofs/test_other.py": {}})
+
+
 def _git(repo, *args, at=None):
     env = dict(_ENV)
     if at:
@@ -122,7 +132,7 @@ def _fixture(build: dict, writes_to: list[str], subject0: str = _SUBJECT_DIRTY) 
 
 
 def _measure(repo, commons, berths):
-    return measure(FIXTURE, repo_root=repo, commons=commons, berths_root=berths, timeout=60)
+    return measure(FIXTURE, repo_root=repo, commons=commons, berths_root=berths, timeout=60, tester=_stand_in(repo))
 
 
 def _skips(f: dict) -> dict:

@@ -30,6 +30,7 @@ _REPO_ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(_REPO_ROOT))
 
 from cairn.devices.tester.hollow import measure  # noqa: E402
+from cairn.devices.tester.stand_in import StandIn  # noqa: E402
 from cairn.tools.scratch.scratch import git_env, scratch_dir  # noqa: E402
 from cairn.tools.proof_coverage.proof_coverage import print_teeth_main  # noqa: E402
 
@@ -40,6 +41,10 @@ PROVES = {
         "3": "test_the_standing_commons_is_byte_identical_after_the_hollow",
     },
 }
+
+# The clauses are measure's own (what sits beside its worktree), so the proof runner is the
+# stand-in (ticket bd1e927fdec8): the fixture tooth reads mod.json and the charter beside the repo.
+PROOF_TIMEOUT_S = 30
 
 FIXTURE = "f1x71919c0b5"
 TOOTH = "test_the_built_value_is_two_beside_the_charter"
@@ -118,7 +123,10 @@ def _run_no_commons_file():
     repo, commons, berths = _fixture(tmp)
     before = _digest(commons)
     try:
-        f = measure(FIXTURE, repo_root=repo, commons=commons, berths_root=berths, timeout=60)
+        runner = StandIn(repo, {"proofs/test_fixture.py": {
+            TOOTH: ["mod.json", "../CairnCommons/tickets/_charter+why.json"]}})
+        f = measure(FIXTURE, repo_root=repo, commons=commons, berths_root=berths, timeout=60,
+                    tester=runner)
     except Exception as e:  # a refused hollow is the red this ticket fixes; its words ride the assert
         f = {"refused": f"{type(e).__name__}: {e}"}
     return f, before, _digest(commons)

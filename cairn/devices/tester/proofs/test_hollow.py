@@ -22,7 +22,7 @@ from pathlib import Path
 _REPO_ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(_REPO_ROOT))
 
-PROOF_TIMEOUT_S = 900  # measured 2026-10-04: times out at the reseal door's 120s, green at 900s (ticket 8383a32d20c5)
+PROOF_TIMEOUT_S = 240  # measured 2026-12-02 at 69s wall (849s before the stand-in, ticket bd1e927fdec8); 45s of it is the two teeth that keep the real runner
 
 from cairn.devices.tester.hollow import (  # noqa: E402
     HollowUnmeasurable, SKIP_INSTRUMENT, SKIP_RECORD, _restore, measure,
@@ -167,6 +167,19 @@ def _berths_root(tmp: Path) -> Path:
     return tmp / "berths"
 
 
+def _stand_in(repo: Path):
+    """The proof runner for this file's plan-clause teeth (ticket bd1e927fdec8): which files each
+    fixture tooth reads, so a tooth reds exactly when the hollow reverted a file it names. Every
+    fixture here is built from the same three proofs; a tooth whose file a fixture never writes
+    is absent on both sides and reads green. Bound at call time: the hollow reverts stand_in.py."""
+    from cairn.devices.tester.stand_in import StandIn
+    return StandIn(repo, {
+        "proofs/test_fixture.py": {
+            "test_value_is_two": ["subject.py"],
+            "test_the_record_holds_what_the_build_wrote": ["comp/history.json"]},
+        "proofs/test_second.py": {"test_other_is_two": ["second.py"]}})
+
+
 def _berth_path(tmp: Path) -> Path:
     return _berths_root(tmp) / "0" / "packets" / "decompose-20200103T000000-f1x7u2e00001.json"
 
@@ -206,7 +219,7 @@ def _journal(repo: Path, crossings: list[dict], *, at: str = "history.json") -> 
 
 def _measured(tmp: Path) -> dict:
     repo, commons = _fixture(tmp)
-    return measure(FIXTURE, repo_root=repo, commons=commons, berths_root=_berths_root(tmp), timeout=60)
+    return measure(FIXTURE, repo_root=repo, commons=commons, berths_root=_berths_root(tmp), timeout=60, tester=_stand_in(repo))
 
 
 def test_a_reverted_file_reds_its_declared_tooth_and_a_checked_by_nothing_file_is_named_hollow():
@@ -245,7 +258,7 @@ def test_the_same_run_names_the_hollow_file_and_the_verb_completes():
     """
     tmp = scratch_dir("cairn-hollowproof-")
     repo, commons = _fixture(tmp)
-    f = measure(FIXTURE, repo_root=repo, commons=commons, berths_root=_berths_root(tmp), timeout=60)
+    f = measure(FIXTURE, repo_root=repo, commons=commons, berths_root=_berths_root(tmp), timeout=60, tester=_stand_in(repo))
     assert f["verdict"] == "green", f["reasons"]
     assert f["hollow"] == ["unchecked.py"], f["hollow"]
     assert not any("unchecked.py" in r for r in f["reasons"]), f["reasons"]
@@ -259,11 +272,13 @@ def test_the_same_run_names_the_hollow_file_and_the_verb_completes():
          "sys.path.insert(0, %r)\n"
          "import cairn.devices.tester.hollow as h\n"
          "import cairn.devices.tester.cli as cli\n"
+         "from cairn.devices.tester.stand_in import StandIn\n"
          "h.measure = functools.partial(h.measure, commons=pathlib.Path(%r), "
-         "berths_root=%r)\n"
+         "berths_root=%r, tester=StandIn(pathlib.Path(%r), "
+         "{'proofs/test_fixture.py': {'test_value_is_two': ['subject.py']}}))\n"
          "cli.REPO_ROOT = pathlib.Path(%r)\n"
          "sys.exit(cli.main(['--hollow', %r, '-q']))\n"
-         % (str(_REPO_ROOT), str(commons), str(_berths_root(tmp)), str(repo), FIXTURE)],
+         % (str(_REPO_ROOT), str(commons), str(_berths_root(tmp)), str(repo), str(repo), FIXTURE)],
         cwd=str(_REPO_ROOT), capture_output=True, text=True)
     assert child.returncode == 0, (child.returncode, child.stdout[-2000:], child.stderr[-2000:])
     # The exit code and the NAMED file come from the same run — the verb completes and still
@@ -443,7 +458,7 @@ def test_the_live_run_reads_every_writes_to_file_it_did_not_skip_for_a_named_rea
     _h.scratch_worktree = counting
     started = time.time()
     try:
-        f = measure(FIXTURE, repo_root=repo, commons=commons, berths_root=_berths_root(tmp), timeout=60)
+        f = measure(FIXTURE, repo_root=repo, commons=commons, berths_root=_berths_root(tmp), timeout=60, tester=_stand_in(repo))
     finally:
         _h.scratch_worktree = real_worktree
     elapsed = time.time() - started
@@ -498,7 +513,7 @@ def test_the_many_file_subject_is_a_fixture_that_reads_the_same_twice():
     readings = []
     for prefix in ("cairn-hollowtwiceA-", "cairn-hollowtwiceB-"):
         tmp, repo, commons, _ = _many_file_subject(prefix)
-        f = measure(FIXTURE, repo_root=repo, commons=commons, berths_root=_berths_root(tmp), timeout=60)
+        f = measure(FIXTURE, repo_root=repo, commons=commons, berths_root=_berths_root(tmp), timeout=60, tester=_stand_in(repo))
         assert _git(repo, "cat-file", "-e", f["commit"]).returncode == 0, f["commit"]
         assert _git(_REPO_ROOT, "cat-file", "-e", f["commit"]).returncode != 0, \
             f"the fixture's commit {f['commit']} is an object of the real repo"
@@ -514,7 +529,7 @@ def test_a_run_that_could_not_be_measured_says_so_instead_of_passing():
     repo, commons = _fixture(tmp)
     _journal(repo, [{"to": "PROVEME"}])  # rewritten: no BUILDME anywhere, and no proof named
     try:
-        measure(FIXTURE, repo_root=repo, commons=commons, berths_root=_berths_root(tmp), timeout=60)
+        measure(FIXTURE, repo_root=repo, commons=commons, berths_root=_berths_root(tmp), timeout=60, tester=_stand_in(repo))
     except HollowUnmeasurable as why:
         assert "BUILDME" in str(why), why
         return True
@@ -567,7 +582,7 @@ def test_an_unchanged_file_is_reported_unwritten_not_hollow():
     # Present and identical at BOTH commits — so reverting it changes nothing.
     subprocess.run(["git", "-C", str(repo), "checkout", "-q", "HEAD~1"], capture_output=True)
     subprocess.run(["git", "-C", str(repo), "checkout", "-q", "main"], capture_output=True)
-    f = measure(FIXTURE, repo_root=repo, commons=commons, berths_root=_berths_root(tmp), timeout=60)
+    f = measure(FIXTURE, repo_root=repo, commons=commons, berths_root=_berths_root(tmp), timeout=60, tester=_stand_in(repo))
     assert "untouched.py" not in f["measured"], f["measured"]
     return True
 
@@ -582,7 +597,7 @@ def test_an_absolute_path_inside_the_repo_is_measured_as_the_relative_one_and_on
     berth["sub_problems"][0]["writes_to"] = [str(repo / "subject.py"), "unchecked.py",
                                              "/nowhere/outside/the/repo.py"]
     _berth_path(tmp).write_text(json.dumps(berth))
-    f = measure(FIXTURE, repo_root=repo, commons=commons, berths_root=_berths_root(tmp), timeout=60)
+    f = measure(FIXTURE, repo_root=repo, commons=commons, berths_root=_berths_root(tmp), timeout=60, tester=_stand_in(repo))
     assert f["measured"]["subject.py"] == ["test_value_is_two"], f["measured"]
     assert str(repo / "subject.py") not in f["measured"], f["measured"]
     skipped = {s["file"]: s["why"] for s in f["skipped"]}
@@ -629,7 +644,7 @@ def test_a_record_named_in_writes_to_is_skipped_and_a_plain_json_beside_it_is_no
     _berth_path(tmp).write_text(json.dumps(berth))
 
     f = measure(FIXTURE, repo_root=repo, commons=commons,
-                berths_root=_berths_root(tmp), timeout=60)
+                berths_root=_berths_root(tmp), timeout=60, tester=_stand_in(repo))
     skipped = {s["file"]: s["why"] for s in f["skipped"]}
     for rel in records:
         assert skipped.get(rel) == SKIP_RECORD, (rel, skipped)
@@ -660,7 +675,7 @@ def test_every_writes_to_file_being_a_record_is_still_a_red_not_a_free_green():
     _berth_path(tmp).write_text(json.dumps(berth))
 
     f = measure(FIXTURE, repo_root=repo, commons=commons,
-                berths_root=_berths_root(tmp), timeout=60)
+                berths_root=_berths_root(tmp), timeout=60, tester=_stand_in(repo))
     assert f["verdict"] == "red", f
     assert any("measured nothing" in r for r in f["reasons"]), f["reasons"]
     return True
@@ -719,7 +734,7 @@ def test_a_record_a_named_proof_reads_is_reverted_and_its_tooth_watched():
     _berth_path(tmp).write_text(json.dumps(berth))
 
     f = measure(FIXTURE, repo_root=repo, commons=commons,
-                berths_root=_berths_root(tmp), timeout=60)
+                berths_root=_berths_root(tmp), timeout=60, tester=_stand_in(repo))
     skipped = {s["file"]: s["why"] for s in f["skipped"]}
     assert "comp/history.json" not in skipped, skipped
     assert f["measured"].get("comp/history.json") == ["test_the_record_holds_what_the_build_wrote"], f["measured"]
@@ -785,6 +800,8 @@ def test_a_file_absent_before_the_build_is_REMOVED_and_not_emptied():
     berth["sub_problems"][0]["writes_to"].append("added_by_build.py")
     _berth_path(tmp).write_text(json.dumps(berth))
 
+    # THE REAL RUNNER, ON PURPOSE: the clause is told apart by the CHILD's import crash (removed)
+    # against an ordinary reading (emptied), which only a real proof process can show.
     f = measure(FIXTURE, repo_root=repo, commons=commons, berths_root=_berths_root(tmp), timeout=60)
     assert "added_by_build.py" in f["unran"], (f["unran"], f["measured"])
     assert f["unran"]["added_by_build.py"] == ["proofs/test_fixture.py"], f["unran"]
@@ -942,7 +959,7 @@ def test_a_proof_named_on_an_earlier_crossing_still_counts_and_the_file_it_check
     """
     tmp = scratch_dir("cairn-hollowspread-")
     repo, commons = _fixture_spread(tmp)
-    f = measure(FIXTURE, repo_root=repo, commons=commons, berths_root=_berths_root(tmp), timeout=60)
+    f = measure(FIXTURE, repo_root=repo, commons=commons, berths_root=_berths_root(tmp), timeout=60, tester=_stand_in(repo))
     assert f["proofs"] == ["proofs/test_fixture.py", "proofs/test_second.py"], f["proofs"]
     assert f["measured"]["subject.py"] == ["test_value_is_two"], f["measured"]
     assert f["measured"]["second.py"] == ["test_other_is_two"], f["measured"]
@@ -965,9 +982,8 @@ def test_a_proof_declaring_no_tooth_for_this_ticket_is_dropped_and_never_run():
     to say" are different facts, and Law 7 says a record of truth may not collapse them.
     """
     class Counting:
-        def __init__(self):
-            from cairn.devices.tester.device import TesterDevice
-            self.inner = TesterDevice()
+        def __init__(self, repo):
+            self.inner = _stand_in(repo)
             self.ran: list[str] = []
 
         def run_proof(self, path, **kw):
@@ -976,7 +992,7 @@ def test_a_proof_declaring_no_tooth_for_this_ticket_is_dropped_and_never_run():
 
     tmp = scratch_dir("cairn-hollowsilent-")
     repo, commons = _fixture_spread(tmp, with_silent=True)
-    counter = Counting()
+    counter = Counting(repo)
     f = measure(FIXTURE, repo_root=repo, commons=commons, berths_root=_berths_root(tmp), timeout=60, tester=counter)
 
     assert f["silent_proofs"] == ["proofs/test_silent.py"], f["silent_proofs"]
@@ -991,7 +1007,8 @@ def test_a_proof_declaring_no_tooth_for_this_ticket_is_dropped_and_never_run():
     plain_tmp = scratch_dir("cairn-hollowsilent-")
     plain_repo, plain_commons = _fixture_spread(plain_tmp)
     plain = measure(FIXTURE, repo_root=plain_repo, commons=plain_commons,
-                    berths_root=_berths_root(plain_tmp), timeout=60)
+                    berths_root=_berths_root(plain_tmp), timeout=60,
+                    tester=_stand_in(plain_repo))
     assert (f["measured"], f["hollow"], f["verdict"]) == \
         (plain["measured"], plain["hollow"], plain["verdict"]), (f, plain)
     assert f["hollow"] == ["unchecked.py"], f["hollow"]

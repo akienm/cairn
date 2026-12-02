@@ -50,6 +50,9 @@ PROVES = {
     },
 }
 
+# The clauses are measure's own, so the proof runner is the stand-in (ticket bd1e927fdec8).
+PROOF_TIMEOUT_S = 30
+
 FIXTURE = "f1x7a4c40001"
 
 _PROOF_SRC = '''\
@@ -100,6 +103,13 @@ _ENV = {**git_env(), "GIT_AUTHOR_NAME": "fixture", "GIT_AUTHOR_EMAIL": "f@x",
         "GIT_COMMITTER_NAME": "fixture", "GIT_COMMITTER_EMAIL": "f@x"}
 
 
+def _stand_in(repo):
+    """The proof runner for the fixture (ticket bd1e927fdec8): its tooth imports subject. Bound at call
+    time: the hollow of bd1e927fdec8 reverts stand_in.py."""
+    from cairn.devices.tester.stand_in import StandIn
+    return StandIn(repo, {"proofs/test_fixture.py": {"test_the_built_value_is_two": ["subject.py"]}})
+
+
 def _git(repo, *args, at=None):
     env = dict(_ENV)
     if at:
@@ -147,7 +157,7 @@ def _fixture(events: list) -> tuple[Path, Path, Path, dict]:
 
 
 def _measure(repo, commons, berths):
-    return measure(FIXTURE, repo_root=repo, commons=commons, berths_root=berths, timeout=60)
+    return measure(FIXTURE, repo_root=repo, commons=commons, berths_root=berths, timeout=60, tester=_stand_in(repo))
 
 
 def test_a_build_committed_before_its_journaled_crossing_is_reverted_to_its_parent():

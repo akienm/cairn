@@ -26,6 +26,7 @@ _REPO_ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(_REPO_ROOT))
 
 from cairn.devices.tester.hollow import measure  # noqa: E402
+from cairn.devices.tester.stand_in import StandIn  # noqa: E402
 from cairn.tools.scratch.scratch import git_env, scratch_dir  # noqa: E402
 from cairn.tools.proof_coverage.proof_coverage import print_teeth_main  # noqa: E402
 
@@ -37,6 +38,10 @@ PROVES = {
         "4": "test_a_commons_that_is_not_a_repository_is_skipped_with_that_reason",
     },
 }
+
+# The clauses here are measure's own (which files it reverts, where, to what), so the proof
+# runner is the stand-in (ticket bd1e927fdec8): the fixture tooth reads x.json beside the repo.
+PROOF_TIMEOUT_S = 30
 
 FIXTURE = "f1x7c0mm0001"
 
@@ -112,7 +117,10 @@ def _fixture(tmp: Path, *, commons_is_git: bool = True) -> tuple[Path, Path, Pat
 def _run(**kw):
     tmp = scratch_dir("cairn-hollowcommons-")
     repo, commons, berths, shas = _fixture(tmp, **kw)
-    return measure(FIXTURE, repo_root=repo, commons=commons, berths_root=berths, timeout=60), shas
+    runner = StandIn(repo, {"proofs/test_fixture.py": {
+        "test_the_class_value_is_two": ["../CairnCommons/classes/x.json"]}})
+    return measure(FIXTURE, repo_root=repo, commons=commons, berths_root=berths, timeout=60,
+                   tester=runner), shas
 
 
 def test_a_checked_commons_file_is_reverted_and_its_tooth_reds():

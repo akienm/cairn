@@ -28,7 +28,8 @@ from cairn.devices.tester.hollow import measure  # noqa: E402
 from cairn.tools.scratch.scratch import git_env, scratch_dir  # noqa: E402
 from cairn.tools.proof_coverage.proof_coverage import print_teeth_main  # noqa: E402
 
-PROOF_TIMEOUT_S = 600
+# The clauses are measure's own, so the proof runner is the stand-in (ticket bd1e927fdec8).
+PROOF_TIMEOUT_S = 30
 
 PROVES = {
     "7bd839827172": {
@@ -55,6 +56,13 @@ if __name__ == "__main__":
     print(("ok" if ok else "FAIL") + " test_gone_is_gone")
     raise SystemExit(0 if ok else 1)
 ''' % FIXTURE
+
+
+def _stand_in(repo):
+    """The proof runner for the fixture (ticket bd1e927fdec8): its tooth finds no gone package, so a restored gone/ file reds it. Bound at call
+    time: the hollow of bd1e927fdec8 reverts stand_in.py."""
+    from cairn.devices.tester.stand_in import StandIn
+    return StandIn(repo, {"proofs/test_fixture.py": {"test_gone_is_gone": ["gone/__init__.py", "gone/mod.py"]}})
 
 
 def _git(repo, *args, env=None):
@@ -99,7 +107,7 @@ def _fixture(tmp: Path, writes_to: list) -> tuple[Path, Path, Path]:
 
 def _measure(writes_to: list) -> dict:
     repo, commons, berths = _fixture(scratch_dir("cairn-hollowdel-"), writes_to)
-    f = measure(FIXTURE, repo_root=repo, commons=commons, berths_root=berths, timeout=60)
+    f = measure(FIXTURE, repo_root=repo, commons=commons, berths_root=berths, timeout=60, tester=_stand_in(repo))
     # the live fixture tree is never touched: the restore happens in the worktree only
     assert not (repo / "gone").exists(), "the restore leaked into the repo's own tree"
     return f

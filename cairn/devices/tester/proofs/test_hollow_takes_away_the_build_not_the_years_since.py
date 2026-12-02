@@ -122,6 +122,7 @@ def _fixture(later: str) -> tuple[Path, Path, Path, str]:
 
 def _measure(later: str, proof: str):
     repo, commons, berths, b = _fixture(later)
+    # THE REAL RUNNER, ON PURPOSE (ticket bd1e927fdec8): the clause turns on a child that cannot import f.py.
     f = measure(FIXTURE, repo_root=repo, commons=commons, berths_root=berths, timeout=60,
                 log=lambda m: None, proofs=[str(repo / "proofs" / proof)])
     return f, b

@@ -31,6 +31,10 @@ PROVES = {"b5871526384a": {
     "5": "test_the_hard_reds_stand",
 }}
 
+# The clauses are what measure and the --seal run make of an unseen file, so the proof runner is
+# the stand-in (ticket bd1e927fdec8), test_hollow's own: its fixture tooth reads subject.py.
+PROOF_TIMEOUT_S = 30
+
 _spec = importlib.util.spec_from_file_location(
     "tester_test_hollow", Path(__file__).resolve().parent / "test_hollow.py")
 th = importlib.util.module_from_spec(_spec)
@@ -63,7 +67,8 @@ def _run_cli(tmp: Path, argv: list[str], *, stub=None) -> tuple[int, dict, str]:
 
     saved = (hollow.measure, cli.REPO_ROOT, cli.record_hollow)
     hollow.measure = stub or functools.partial(hollow.measure, commons=commons,
-                                               berths_root=th._berths_root(tmp))
+                                               berths_root=th._berths_root(tmp),
+                                               tester=th._stand_in(repo))
     cli.REPO_ROOT, cli.record_hollow = repo, recorder
     out = io.StringIO()
     try:
@@ -79,7 +84,7 @@ def test_measure_carries_the_unseen_file_and_its_diff_and_stays_green():
     tmp = scratch_dir("cairn-unseenproof-")
     repo, commons = th._fixture(tmp)
     f = measure(th.FIXTURE, repo_root=repo, commons=commons,
-                berths_root=th._berths_root(tmp), timeout=60)
+                berths_root=th._berths_root(tmp), timeout=60, tester=th._stand_in(repo))
     assert f["verdict"] == "green", f["reasons"]
     assert f["hollow"] == ["unchecked.py"], f["hollow"]
     assert not any("unchecked.py" in r for r in f["reasons"]), f["reasons"]

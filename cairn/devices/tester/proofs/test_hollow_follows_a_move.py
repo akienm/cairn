@@ -35,6 +35,9 @@ PROVES = {
     },
 }
 
+# The clauses are measure's own, so the proof runner is the stand-in (ticket bd1e927fdec8).
+PROOF_TIMEOUT_S = 30
+
 FIXTURE = "f1x7m0ve0001"
 
 _PROOF_SRC = '''\
@@ -55,6 +58,13 @@ if __name__ == "__main__":
     print(("ok" if ok else "FAIL") + " test_the_moved_value_is_two")
     raise SystemExit(0 if ok else 1)
 ''' % FIXTURE
+
+
+def _stand_in(repo):
+    """The proof runner for the fixture (ticket bd1e927fdec8): its tooth imports new.subject. Bound at call
+    time: the hollow of bd1e927fdec8 reverts stand_in.py."""
+    from cairn.devices.tester.stand_in import StandIn
+    return StandIn(repo, {"proofs/test_fixture.py": {"test_the_moved_value_is_two": ["new/subject.py"]}})
 
 
 def _git(repo, *args, env=None):
@@ -103,7 +113,7 @@ def test_a_moved_file_is_measured_at_its_successor_and_its_tooth_reds():
     tooth reds, so the move is load-bearing and is reported measured, not hollow."""
     tmp = scratch_dir("cairn-hollowmove-")
     repo, commons, berths = _fixture(tmp, ["old/subject.py"])
-    f = measure(FIXTURE, repo_root=repo, commons=commons, berths_root=berths, timeout=60)
+    f = measure(FIXTURE, repo_root=repo, commons=commons, berths_root=berths, timeout=60, tester=_stand_in(repo))
     assert "new/subject.py" in f["measured"], (f["measured"], f["skipped"])
     assert f["measured"]["new/subject.py"] == ["test_the_moved_value_is_two"], f["measured"]
     assert f["hollow"] == [], f["hollow"]
@@ -117,7 +127,7 @@ def test_an_absent_file_with_no_successor_is_skipped_with_a_reason_naming_the_ab
     says so truthfully — never 'the build is not committed' when it is."""
     tmp = scratch_dir("cairn-hollowmove-")
     repo, commons, berths = _fixture(tmp, ["old/subject.py", "never/was.py"])
-    f = measure(FIXTURE, repo_root=repo, commons=commons, berths_root=berths, timeout=60)
+    f = measure(FIXTURE, repo_root=repo, commons=commons, berths_root=berths, timeout=60, tester=_stand_in(repo))
     gone = [s for s in f["skipped"] if s["file"] == "never/was.py"]
     assert len(gone) == 1, f["skipped"]
     assert "no recorded successor" in gone[0]["why"], gone

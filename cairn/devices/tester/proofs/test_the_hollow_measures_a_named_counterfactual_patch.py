@@ -27,7 +27,8 @@ if str(_REPO_ROOT) not in sys.path:
 
 from cairn.tools.scratch.scratch import git_env, scratch_dir  # noqa: E402
 
-PROOF_TIMEOUT_S = 600
+# The clauses are measure's own, so the proof runner is the stand-in (ticket bd1e927fdec8).
+PROOF_TIMEOUT_S = 30
 
 PROVES = {
     "e82df9037b9d": {
@@ -69,6 +70,14 @@ OUTSIDE = ("diff --git a/zz.py b/zz.py\n--- a/zz.py\n+++ b/zz.py\n@@ -1 +1 @@\n"
            "-Z = 1\n+Z = 0\n")
 
 
+def _stand_in(repo, sees_m=True):
+    """The proof runner for the fixture (ticket bd1e927fdec8): its tooth imports m. Bound at call
+    time: the hollow of bd1e927fdec8 reverts stand_in.py."""
+    from cairn.devices.tester.stand_in import StandIn
+    reads = ["m.py"] if sees_m else ["proofs/test_fixture.py"]
+    return StandIn(repo, {"proofs/test_fixture.py": {"test_f_is_two": reads}})
+
+
 def _git(repo, *args, env=None):
     return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True,
                           env=env or git_env())
@@ -107,7 +116,7 @@ def _fixture(tmp: Path) -> tuple[Path, Path, Path]:
     return repo, commons, berths
 
 
-def _measure(*texts: str) -> tuple[dict, list[Path]]:
+def _measure(*texts: str, sees_m: bool = True) -> tuple[dict, list[Path]]:
     """Measure the fixture under the named patches (bound at call time: the build adds ``patches``)."""
     from cairn.devices.tester.hollow import measure
     tmp = scratch_dir("cairn-hollowpatch-")
@@ -118,7 +127,7 @@ def _measure(*texts: str) -> tuple[dict, list[Path]]:
         p.write_text(text)
         patches.append(p)
     f = measure(FIXTURE, repo_root=repo, commons=commons, berths_root=berths, timeout=60,
-                patches=[str(p) for p in patches])
+                patches=[str(p) for p in patches], tester=_stand_in(repo, sees_m))
     assert (repo / "m.py").read_text() == "def f():\n    return 2\n", "the patch leaked into the repo"
     return f, patches
 
@@ -137,7 +146,9 @@ def test_a_patch_that_takes_the_build_away_reds_the_declared_tooth():
 def test_a_patch_no_declared_tooth_reads_leaves_the_file_hollow():
     """A patch that adds a comment reds nothing, so m.py reads hollow and its unseen diff is the
     patch itself: the operator is told exactly what was taken away."""
-    f, _ = _measure(READ_BY_NOTHING)
+    # The patch is a comment, which f() == 2 cannot see; the stand-in says so by reading only the
+    # proof's own file for this tooth, so the clause left to measure is what a green tooth makes.
+    f, _ = _measure(READ_BY_NOTHING, sees_m=False)
     assert f["measured"] == {"m.py": []}, f["measured"]
     assert f["hollow"] == ["m.py"], f["hollow"]
     assert (f.get("unseen") or {}).get("m.py") == READ_BY_NOTHING, f.get("unseen")

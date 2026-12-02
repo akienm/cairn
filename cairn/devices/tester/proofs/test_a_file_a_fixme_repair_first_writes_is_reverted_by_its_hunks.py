@@ -27,7 +27,8 @@ from pathlib import Path
 _REPO_ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(_REPO_ROOT))
 
-PROOF_TIMEOUT_S = 900  # three scratch hollows; the sibling fixture proof needs 900 (ticket 8383a32d20c5)
+# The clauses are measure's own, so the proof runner is the stand-in (ticket bd1e927fdec8).
+PROOF_TIMEOUT_S = 30
 
 from cairn.devices.tester.hollow import measure  # noqa: E402
 from cairn.tools.scratch.scratch import git_env, scratch_dir  # noqa: E402
@@ -93,6 +94,13 @@ EVENTS = [
 ]
 
 
+def _stand_in(repo):
+    """The proof runner for the fixture (ticket bd1e927fdec8): the scanner reads y.py (the one file that says BAD at some revision) and the value tooth imports pkg.x; z.py no tooth reads, so its removal reds nothing, as on a real run. Which way y.py was taken away is the revert_mode assert's, not the runner's. Bound at call
+    time: the hollow of bd1e927fdec8 reverts stand_in.py."""
+    from cairn.devices.tester.stand_in import StandIn
+    return StandIn(repo, {"proofs/test_fixture.py": {"test_no_pkg_file_says_bad": ["pkg/y.py"], "test_the_built_value_is_two": ["pkg/x.py"]}})
+
+
 def _git(repo, *args, at=None):
     env = dict(_ENV)
     if at:
@@ -148,7 +156,7 @@ def _reading() -> dict:
     if "f" not in _CACHE:
         repo, commons, berths, c = _fixture(EVENTS, WRITES_TO)
         _CACHE["f"] = measure(FIXTURE, repo_root=repo, commons=commons, berths_root=berths,
-                              timeout=60)
+                              timeout=60, tester=_stand_in(repo))
         _CACHE["c"] = c
     return _CACHE["f"]
 

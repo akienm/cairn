@@ -33,7 +33,9 @@ from pathlib import Path
 _REPO_ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(_REPO_ROOT))
 
-PROOF_TIMEOUT_S = 900
+# The clauses are measure's own, so the proof runner is the stand-in (ticket bd1e927fdec8):
+# every reading goes through the loaded fixture's _measure, which passes it.
+PROOF_TIMEOUT_S = 30
 
 from cairn.tools.proof_coverage.proof_coverage import print_teeth_main  # noqa: E402
 

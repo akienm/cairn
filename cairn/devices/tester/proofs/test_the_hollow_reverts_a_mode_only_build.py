@@ -29,7 +29,8 @@ from cairn.devices.tester.hollow import measure  # noqa: E402
 from cairn.tools.scratch.scratch import git_env, scratch_dir  # noqa: E402
 from cairn.tools.proof_coverage.proof_coverage import print_teeth_main  # noqa: E402
 
-PROOF_TIMEOUT_S = 600
+# The clauses are measure's own, so the proof runner is the stand-in (ticket bd1e927fdec8).
+PROOF_TIMEOUT_S = 30
 
 PROVES = {
     "bfcb0d1cab45": {
@@ -61,6 +62,14 @@ if __name__ == "__main__":
     print(("ok" if ok else "FAIL") + " test_v_is_executable")
     raise SystemExit(0 if ok else 1)
 '''
+
+
+def _stand_in(repo, reads_mode=True):
+    """The proof runner for the fixture (ticket bd1e927fdec8): its tooth reads v's mode; the stand-in compares the executable bit of v in the worktree, which the hollow's mode revert and restore set with the index. A tooth that never reads the mode reads only its own source, which no revert touches. Bound at call
+    time: the hollow of bd1e927fdec8 reverts stand_in.py."""
+    from cairn.devices.tester.stand_in import StandIn
+    reads = ["bin/v"] if reads_mode else ["proofs/test_fixture.py"]
+    return StandIn(repo, {"proofs/test_fixture.py": {"test_v_is_executable": reads}})
 
 
 def _git(repo, *args, env=None):
@@ -108,7 +117,8 @@ def _fixture(tmp: Path, writes_to: list, reads_mode: bool) -> tuple[Path, Path, 
 
 def _measure(writes_to: list, reads_mode: bool = True) -> dict:
     repo, commons, berths = _fixture(scratch_dir("cairn-hollowmode-"), writes_to, reads_mode)
-    f = measure(FIXTURE, repo_root=repo, commons=commons, berths_root=berths, timeout=60)
+    f = measure(FIXTURE, repo_root=repo, commons=commons, berths_root=berths, timeout=60,
+                tester=_stand_in(repo, reads_mode))
     # the live fixture tree is never touched: the mode revert happens in the worktree only
     assert _git(repo, "ls-files", "-s", "--", "bin/v").stdout.startswith("100755 "), \
         "the mode revert leaked into the repo's own index"

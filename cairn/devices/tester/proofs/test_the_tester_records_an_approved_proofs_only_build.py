@@ -34,7 +34,7 @@ from pathlib import Path
 _REPO_ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(_REPO_ROOT))
 
-PROOF_TIMEOUT_S = 1800  # tooth 5 runs test_hollow.py (~250s) in a subprocess
+PROOF_TIMEOUT_S = 240  # measured 2026-12-02 at 53s of teeth (850s before the stand-in, ticket bd1e927fdec8): all of it the standing tooth re-running two proofs
 
 from cairn.tools.scratch.scratch import scratch_dir  # noqa: E402
 from cairn.tools.proof_coverage.proof_coverage import print_teeth_main  # noqa: E402
@@ -90,7 +90,10 @@ def _question(commons: Path, qid: str, *, ticket: str = FIXTURE, names: str = IN
 
 def _measure(repo, commons, berths):
     from cairn.devices.tester.hollow import measure
-    return measure(FIXTURE, repo_root=repo, commons=commons, berths_root=berths, timeout=60)
+    # The clauses are measure's own (what it approves), so the proof runner is the stand-in of
+    # the fixture's own file (ticket bd1e927fdec8).
+    return measure(FIXTURE, repo_root=repo, commons=commons, berths_root=berths, timeout=60,
+                   tester=sk._stand_in(repo))
 
 
 def _run_cli(repo, commons, berths, argv):
@@ -106,7 +109,8 @@ def _run_cli(repo, commons, berths, argv):
         return False
 
     saved = (hollow.measure, cli.REPO_ROOT, cli.record_hollow, question_mod.QUESTIONS_DIR)
-    hollow.measure = functools.partial(hollow.measure, commons=commons, berths_root=berths)
+    hollow.measure = functools.partial(hollow.measure, commons=commons, berths_root=berths,
+                                       tester=sk._stand_in(repo))
     cli.REPO_ROOT, cli.record_hollow = repo, recorder
     question_mod.QUESTIONS_DIR = commons / "questions"
     A.set_diagnostic_roots({"CairnCommons": commons, "cairn": repo,

@@ -111,6 +111,7 @@ def test_hollow_reads_unran_exactly_the_file_the_sieve_names():
                    if l["kind"] == "proof_binds_its_subject_at_call_time"]
         assert len(binding) == 1, binding
         predicted = binding[0]["values"]["file"]
+        # THE REAL RUNNER, ON PURPOSE (ticket bd1e927fdec8): the clause is the child's import crash, read as UNRAN.
         reading = hollow.measure(world.ticket["id"], repo_root=world.repo, commons=world.commons,
                                  berths_root=world.roots["berths"], timeout=120,
                                  log=lambda *_: None)

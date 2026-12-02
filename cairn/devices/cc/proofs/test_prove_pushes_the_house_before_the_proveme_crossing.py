@@ -26,6 +26,9 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+_REPO_ROOT = HERE.parents[3]
+if str(_REPO_ROOT) not in sys.path:  # this checkout first, never the venv's install of main
+    sys.path.insert(0, str(_REPO_ROOT))
 
 PROVES = {"3ec1d6eaf238": {
     "1": "test_prove_asks_for_proveme_with_the_house_level_with_origin",

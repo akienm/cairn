@@ -158,6 +158,14 @@
       - 9.4.2.3.2 Hollow runs: proves a proof goes red when the build is removed.
         - 9.4.2.3.2.1 A tooth whose live subject was deleted retires with it, when
           fixture teeth still cover the behaviour.
+        - 9.4.2.3.2.2 The hollow's own proofs check its plan (anchor, what is
+          reverted, how each file is classified, the verdict) against a stand-in
+          proof runner inside the tester. The stand-in reds a tooth exactly when
+          a file it depends on was reverted, so a hollow build still reds each
+          clause. Real child runs are proved once, by run_proof's own proofs.
+          WHY: encapsulation; a contract is validated once at its own address,
+          and the stand-in is the small piece that isolates it. Ticket
+          bd1e927fdec8. - akiendelllinux_cc_0
       - 9.4.2.3.3 Seals: one current validation per proof, beside the proof. A seal
         holds while the code it measured is unchanged.
         - 9.4.2.3.3.1 A seal is host independent: one record per proof, whichever

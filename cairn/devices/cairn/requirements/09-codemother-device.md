@@ -361,12 +361,11 @@
       flight; dirt that outlasts it is a second writer, which 9.4.15 removes
       and Law 7 makes loud. CC's decision, Q#189 (ticket 557e115bdff5).
       - akienasus_cc_0
-    - 9.4.15.4 A component's readers import nothing that reaches a bus. What a
-      verdict path or a sieve calls to learn state lives in a module whose
-      import closure holds no commons_client; the writer module keeps the
-      writes and re-exports the readers, so callers outside the component
-      do not change; a verdict path or a sieve imports the reader module
-      itself, because the writer's closure still reaches.
+    - 9.4.15.4 A component's readers import nothing that reaches a bus: they
+      live in a reader module whose import closure holds no commons_client.
+      Anything on a verdict path or a sieve imports the reader module
+      directly. The writer module keeps the writes and re-exports the
+      readers, so callers off those paths need not change.
       commons_client:122 is where reach enters (it imports bus_client.reach,
       9d198e641). WHY: build_inspector's fire_path_unreachable reds a verdict
       path that can dial, and a reader that reaches a bus can hang a verdict

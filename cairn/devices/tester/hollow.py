@@ -1032,9 +1032,18 @@ def _expand_dirs(files: list[str], commit: str, repo_root: Path, *, tid: str) ->
         if not (Path(repo_root) / rel).is_dir() and not deleted_dir:
             out.append(rel)
             continue
-        proc = _git_ok(repo_root, "log", "--format=", "--name-only", "-F", f"--grep={tid}",
-                       f"{commit}..HEAD", "--", rel)
-        changed = [ln.strip() for ln in proc.stdout.splitlines() if ln.strip()]
+        # ONLY A COMMIT WHOSE SUBJECT BEGINS '<tid>:' IS THIS TICKET'S BUILD (ticket 2cf3329694e5),
+        # agreeing with _build_commits. Measured 2026-12-01: of 18 commits git log --grep found for
+        # f942a413f26d, 6 cited it in the subject and 3 only in the body; a whole-message grep let
+        # each add its files to the expansion, and each would read HOLLOW for another hand's edit.
+        proc = _git_ok(repo_root, "log", "--format=\x01%s", "--name-only", "-F",
+                       f"--grep={tid}", f"{commit}..HEAD", "--", rel)
+        changed, own = [], False
+        for ln in proc.stdout.splitlines():
+            if ln.startswith("\x01"):
+                own = ln[1:].startswith(f"{tid}:")
+            elif own and ln.strip():
+                changed.append(ln.strip())
         changed = [c for c in dict.fromkeys(changed)
                    if (Path(repo_root) / c).is_file() or _at_anchor(repo_root, commit, c)]
         if changed:
@@ -1385,8 +1394,69 @@ def measure(ticket_id: str, *, repo_root: Path = REPO_ROOT, commons: Path = COMM
             log(f"  {'HOLLOW' if not redded else ('UNRAN ' if broke else 'ok    ')} "
                 f"{', '.join(touched)}  (counterfactual {Path(pp).name}, sha256 {patch_sha[pp][:12]}) → "
                 + (", ".join(redded) if redded else "no declared tooth redded"))
+    # A MOVE IS ONE ACT, SO IT IS REVERTED AS ONE (ticket 2cf3329694e5). Measured 2026-12-01:
+    # f942a413f26d's hollow (the proxy move) reverted 227 moved files one at a time, each with
+    # both proofs rerun at 2-3 min, and ran 3h24m of an estimated 8-11 h before SIGTERM. Two or
+    # more charted files the build moved are taken back together (each successor reverted, each
+    # source restored), the proofs run once, and one reading names the move's files. A single
+    # moved file, and every file that was not moved, keeps the per-file loop below.
+    move_units: list[dict] = []
+    in_unit: set[str] = set()
+    candidates = []
+    for rel, root, wtree, at_commit, prefix in sides:
+        if (prefix and not c_tracked) or (wtree / rel).is_file():
+            continue
+        inst, rb = (instrument, read_by) if not prefix else (frozenset(), "")
+        if _classify(rel, instrument=inst, read_by=rb) is not None:
+            continue
+        succ = moved_to(rel, tid, repo_root=root, worktree=wtree)
+        if succ is None or _classify(succ, instrument=inst, read_by=rb) is not None \
+                or any(c[4] == succ and c[3] == prefix for c in candidates):
+            continue
+        candidates.append((root, wtree, at_commit, prefix, succ, rel))
+    if len(candidates) >= 2:
+        unit, undo = [], []
+        try:
+            for root, wtree, at_commit, prefix, succ, source in candidates:
+                in_unit.add(prefix + source)
+                src_was = (wtree / source).exists()
+                how = _revert(wtree, at_commit, succ, repo_root=root)
+                src_how = _revert(wtree, at_commit, source, repo_root=root)
+                undo.append((wtree, succ, source, src_was))
+                if how == "unchanged" and (src_how == "unchanged"
+                                           or (src_how.startswith("removed") and not src_was)):
+                    unchanged.append(prefix + succ)
+                    log(f"  UNWRIT {prefix + succ}  (identical at the pre-build commit — the build did not write it)")
+                    continue
+                unit.append((root, wtree, at_commit, prefix, succ, source))
+            if unit:
+                after, after_ran, _ = run_all()
+        finally:
+            for wtree, succ, source, src_was in undo:
+                _restore(wtree, succ)
+                if not src_was and (wtree / source).exists():
+                    (wtree / source).unlink()  # absent at HEAD; checkout cannot restore an absence
+        if unit:
+            redded = sorted({t for p in proofs for t in (baseline[p] - after[p]) if t in declared_teeth[p]})
+            broke = sorted(p for p in proofs if baseline_ran[p] and after_ran[p] == 0)
+            keys = [prefix + succ for _, _, _, prefix, succ, _ in unit]
+            for root, wtree, at_commit, prefix, succ, source in unit:
+                key = prefix + succ
+                where[key] = (root, wtree, at_commit, succ)
+                moved[key] = prefix + source
+                measured[key] = redded
+                revert_mode[key] = "move-unit"
+                if broke:
+                    unran[key] = broke
+            move_units.append({"files": keys, "from": [moved[k] for k in keys], "teeth": redded})
+            mark = "HOLLOW" if not redded else ("UNRAN " if broke else "ok    ")
+            log(f"  {mark} move of {len(keys)} file(s) as one unit ({', '.join(keys)}) → "
+                + (", ".join(redded) if redded else "no declared tooth redded")
+                + (f"  [{len(broke)} proof(s) printed no teeth at all]" if broke else ""))
     for rel, root, wtree, at_commit, prefix in sides:
         key = prefix + rel
+        if key in in_unit:
+            continue
         if prefix and not c_tracked:
             skipped.append({"file": key, "why": SKIP_COMMONS_UNTRACKED})
             log(f"  skip   {key}  ({SKIP_COMMONS_UNTRACKED})")
@@ -1592,7 +1662,7 @@ def measure(ticket_id: str, *, repo_root: Path = REPO_ROOT, commons: Path = COMM
             "isolation": depth,
             "baseline_green": {k: sorted(v) for k, v in baseline.items()},
             "measured": measured, "skipped": skipped, "hollow": hollow_files, "unseen": unseen, "unran": unran,
-            "unchanged": unchanged, "unplanned": unplanned, "moved": moved, "revert_mode": revert_mode,
+            "unchanged": unchanged, "unplanned": unplanned, "moved": moved, "move_units": move_units, "revert_mode": revert_mode,
             "approved": approved, "hollow_not_run": not_run, "patches": patch_sha,
             "commons_commit": ccommit, "commons_worktree": str(cwt) if cwt else None,
             "commons_anchor_rule": canchor["anchor_rule"] if canchor else None,

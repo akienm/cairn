@@ -1,8 +1,8 @@
 [
   {
     "claim": "proof test_an_admission_holds_at_any_depth.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-11-19T07:28:28",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-01T21:59:54",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
@@ -15,7 +15,7 @@
         "test_the_old_shape_holds"
       ],
       "teeth_red": [],
-      "test": "test-4a7a3111403c",
+      "test": "test-b87af61b51b4",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -31,24 +31,26 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39"
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-4a7a3111403c",
-      "source_fingerprint": "bbcd5cfcc06a40869200de50341307cc5bb6e2d7b92bd7233a498a05598731cb",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b87af61b51b4",
+      "source_fingerprint": "7ce956188615da7eee390dd9b79cc6b79fafdf660cb8d9cae1621b121e2bf0b0",
       "fingerprint_closure": [
         "cairn/tools/import_sieve/__init__.py",
+        "cairn/tools/import_sieve/proofs/fixtures/a_file_admitted_at_depth.py",
         "cairn/tools/import_sieve/proofs/test_an_admission_holds_at_any_depth.py",
         "cairn/tools/import_sieve/sieve.py"
       ],
       "reached": {
-        "cairn/devices/tester": "41810f40061a9e0910e3cda7f2fe22e5ac8cad3d41527e71a015c381a9f2156b"
+        "cairn/devices/tester": "149af51b6fd305a7c85e573a6aaff980620f149f81b33a200343530a2beb14b7"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /tmp/cairn-instance-seal-2289756-s2rfx9ht/cairn and not in /home/akien/.cairn; all 10 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-4018250-6t_p8hvk/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -57,34 +59,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 611032628,
-          "disk_bytes": 672714752,
-          "entries": 23193,
+          "bytes": 2963993351,
+          "disk_bytes": 3130077184,
+          "entries": 64444,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-4a7a3111403c/sealed"
-      },
-      "hollow": {
-        "e7e6565adc6f": {
-          "cairn/tools/import_sieve/proofs/test_an_admission_holds_at_any_depth.py": {
-            "approved": "plan"
-          }
-        }
-      },
-      "hollow_fingerprint": {
-        "e7e6565adc6f": "bbcd5cfcc06a40869200de50341307cc5bb6e2d7b92bd7233a498a05598731cb"
-      },
-      "hollow_anchor": {
-        "e7e6565adc6f": {
-          "anchor_rule": "journal",
-          "anchor_journal": "12a893570c3490da91acdfed5cd0f82c68bd8cd1",
-          "anchor_first_build": null,
-          "commit": "12a893570c3490da91acdfed5cd0f82c68bd8cd1"
-        }
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b87af61b51b4/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

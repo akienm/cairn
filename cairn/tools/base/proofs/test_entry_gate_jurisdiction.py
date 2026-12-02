@@ -211,13 +211,16 @@ TEETH = [
 ]
 
 if __name__ == "__main__":
+    # THE HOUSE RUNNER (ticket 3e08102ef35a): a tooth that raises prints FAIL under its own
+    # name and the run goes on, so the reader sees that tooth red rather than no teeth at all.
     import traceback
     red = 0
     for t in TEETH:
         try:
             t()
-            print(f"  green  {t.__name__}")
-        except Exception:
+            print(f"  PASS  {t.__name__}", flush=True)
+        except Exception as exc:  # noqa: BLE001 — a tooth that cannot run is a red, loudly
             traceback.print_exc()
+            print(f"  FAIL  {t.__name__}  — raised {type(exc).__name__}: {str(exc)[:300]}", flush=True)
             red += 1
-    sys.exit(red)
+    sys.exit(1 if red else 0)

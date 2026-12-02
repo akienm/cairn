@@ -2420,9 +2420,22 @@ def _main() -> int:
     assert len(checks) >= 80, (
         "the derived roster collapsed — teeth are being counted by a broken rule, and a "
         f"roster that shrinks silently is the defect it replaced: {len(checks)}")
+    # THE HOUSE RUNNER (ticket 3e08102ef35a): a tooth that raises prints FAIL under its own
+    # name and the run goes on, so a crash in one tooth (a subject reverted by a hollow, say)
+    # is read as that tooth red, never as a proof that printed no teeth at all.
+    failed = []
     for check in checks:
-        check()
-        print(f"  PASS  {check.__name__}")
+        try:
+            check()
+        except Exception as exc:  # noqa: BLE001 — a tooth that cannot run is a red, loudly
+            print(f"  FAIL  {check.__name__}  — raised {type(exc).__name__}: {str(exc)[:300]}",
+                  flush=True)
+            failed.append(check.__name__)
+            continue
+        print(f"  PASS  {check.__name__}", flush=True)
+    if failed:
+        print(f"RED — {len(failed)} of {len(checks)} teeth failed: {failed}")
+        return 1
     print("green — the emit-chokepoint refuses illegal transitions (skip-past-gate, off-vocabulary, "
           "unknown class/version, no-op, drifted path), journals legal crossings append-only, "
           "version-validates against the real node-class table, carries kick-back severity, and "

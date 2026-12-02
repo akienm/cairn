@@ -561,6 +561,9 @@ def test_a_ticket_below_proveme_is_not_asked_for_coverage():
 # proven-space is the inspector's, proved at its own address. The invariant the old tooth carried
 # stands, over a world the proof builds: no ticket in proven-space is silently absent — each is
 # named with a lack, or ``lacks()`` returns [] for it — and a ticket below PROVEME is never asked.
+# REMOVED TOOTH (outline 19.14.8.3): test_the_live_corpus_reds_every_ticket_at_proveme, the
+# live-corpus walk above; the three teeth below replace it (tooth change: question
+# open-6ea5d2ee365a, answered from a measurement).
 
 # The stages from PROVEME on — the fixture's own copy of the set the sieve asks about, so the
 # tooth reads no device to learn it.

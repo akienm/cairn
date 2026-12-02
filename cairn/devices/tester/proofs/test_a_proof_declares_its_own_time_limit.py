@@ -32,6 +32,8 @@ PROVES = {"8383a32d20c5": {
     "6": "test_the_conditions_notice_proof_stays_green_on_fixtures",
 }, "9d6a99d336bd": {
     "1": "test_the_slow_tester_proofs_declare_a_limit",
+}, "b22470333a14": {
+    "1": "test_the_slow_tester_proofs_declare_a_limit",
 }}
 
 _BODY = '''import time
@@ -39,10 +41,13 @@ PROVES = {"aaaaaaaaaaaa": {"1": "test_fixture_tooth"}}
 time.sleep(2)
 print("ok   test_fixture_tooth")
 '''
-# The tester proofs that still run scratch hollows past the reseal door's 120 s. The hollow anchor
-# proof left this list under ticket 9d6a99d336bd: since 50987e27621c its standing tooth reads seals
-# instead of re-running three proofs, measured 72 s solo, and it declares that measured 300 s.
-_SLOW = ("test_hollow.py", "test_the_hollow_measures_the_repaired_build.py")
+# The tester proofs that run scratch hollows, each with its measured wall in seconds. The contract
+# (ticket b22470333a14) is not a constant: each declares its own limit, above the reseal door's
+# default and covering its measured wall. A hardcoded 900 here went stale when bd1e927fdec8's
+# stand-in runner cut both walls and their declarations moved to the measured 240.
+# Walls measured 2026-12-02 under bd1e927fdec8: 69 s whole, and ~80 s of teeth.
+# (The hollow anchor proof left this list under 9d6a99d336bd: it reads seals, 72 s, declares 300.)
+_SLOW = {"test_hollow.py": 69, "test_the_hollow_measures_the_repaired_build.py": 80}
 
 
 def _proof(prefix: str, header: str = "") -> Path:
@@ -120,8 +125,15 @@ def test_a_timeout_alone_is_not_a_changed_condition():
 def test_the_slow_tester_proofs_declare_a_limit():
     from cairn.devices.tester.device import declared_timeout
     here = _REPO_ROOT / "cairn" / "devices" / "tester" / "proofs"
+    import inspect
+    from cairn.devices.tester import reseal
+    default = inspect.signature(reseal.reseal).parameters["timeout"].default
+    assert isinstance(default, int) and default > 0, f"the reseal door's default is {default!r}"
     got = {name: declared_timeout(here / name) for name in _SLOW}
-    assert all(v == 900 for v in got.values()), got
+    short = {name: (v, default, _SLOW[name]) for name, v in got.items()
+             if not (isinstance(v, int) and v > default and v >= _SLOW[name])}
+    assert not short, f"declared limit not above the default and over the measured wall " \
+                      f"(declared, default, wall): {short}"
 
 
 def test_the_conditions_notice_proof_stays_green_on_fixtures():

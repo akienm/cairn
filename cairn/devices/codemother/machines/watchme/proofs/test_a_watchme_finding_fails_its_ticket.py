@@ -50,6 +50,9 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/codemother/machines/harbor_master/device.py"]
+
 _TID = "fe12dc34ba56"
 _VERB = "machines/watchme/watch"
 

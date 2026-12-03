@@ -37,6 +37,9 @@ PROVES = {
         "2": "test_an_answered_question_lets_the_seal_land",
         "3": "test_a_red_seal_over_an_open_ladder_keeps_the_ladder",
     },
+    "26acdb2bcf27": {
+        "1": "test_an_answered_question_lets_the_seal_land",
+    },
 }
 
 RUN_CALLER = "the faked seal run"   # the store keeps the standing record, so a landed seal is
@@ -124,6 +127,10 @@ def test_an_answered_question_lets_the_seal_land(monkeypatch):
         "answer": "yes", "answered_by": "Akien, recorded by caller class cc",
         "answered_at": "2026-10-12T09:00:00", "spawned": []}), encoding="utf-8")
     monkeypatch.setattr(question_mod, "QUESTIONS_DIR", qroot)
+    # The reader resolves the store, and question re-exports it (af66095efcff split): a patch on the
+    # re-export alone no longer reaches records._dir (ticket 26acdb2bcf27), so the reader is patched too.
+    from cairn.tools.question import records as records_mod
+    monkeypatch.setattr(records_mod, "QUESTIONS_DIR", qroot)
     proof = _component()
     _open_ladder(proof, MOVED_FROM)
     tester = _Tester("red")

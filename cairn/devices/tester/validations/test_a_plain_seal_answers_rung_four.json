@@ -2,20 +2,22 @@
   {
     "claim": "proof test_a_plain_seal_answers_rung_four.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-02T18:33:39",
+    "date": "2026-12-03T00:29:23",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "stdout_tail": ".\n  ok   test_a_moved_proof_under_an_open_ladder_is_refused_without_a_ruling\n.\n  ok   test_an_answered_question_lets_the_seal_land\n.\n  ok   test_a_red_seal_over_an_open_ladder_keeps_the_ladder\n                                                                      [100%]\n3 passed in 0.06s",
+      "returncode": 1,
+      "stdout_tail": "        tester = _Tester(\"red\")\n        _seal(monkeypatch, tester, str(proof), \"--ruling\", qid)\n>       assert tester.runs == 1, tester.runs\nE       AssertionError: 0\nE       assert 0 == 1\nE        +  where 0 = <cairn.devices.tester.proofs.test_a_plain_seal_answers_rung_four._Tester object at 0x7d8e5e3e7890>.runs\n\ntest_a_plain_seal_answers_rung_four.py:131: AssertionError\n----------------------------- Captured stdout call -----------------------------\n  REFUSED /tmp/cairn-plainseal-rung4-scratch.4026531836-1442228-ef33sh7q/widget/proofs/test_widget.py  (rung 4: its bytes moved under an open ladder)\n\n1 proof · 0 green · 0 red · 1 seal-refused\nPERSISTED — 0 VALIDATION(s) persisted through the store's door beside the proofs they seal (a red seals its red; Law 7).\n  0 of 0 taken UNDER THE SEAL.\n\n─── SEAL REFUSED: /tmp/cairn-plainseal-rung4-scratch.4026531836-1442228-ef33sh7q/widget/proofs/test_widget.py ────────────────────\n    /tmp/cairn-plainseal-rung4-scratch.4026531836-1442228-ef33sh7q/widget/proofs/test_widget.py: the ladder opened 2026-10-08T10:00:00 bounded the repair to a proof file hashing 0000000000000000000000000000000000000000000000000000000000000000, and the file on disk now hashes 56994a2d2d8f6fcab390fdee608abb949530f17c5fe3d3cbee79a6c1b5e43ee1. The assertions moved, so this is not a repair — it is 'the proof's claim no longer matches the spec', which needs a resolved question, a confirmed ruling, or a ticket whose kind admits the change (outline 19.14.8; ruling 2026-09-06-a-seal-that-cannot-be-reproven-is-red-then-repaired-then-a-trouble-then-design). Refused: no question 'open-f1x72dd60001' exists — rung 4 is Akien's, and an id that resolves to nothing is a paragraph wearing an id. The component stays red until it is reproven under one.\n=========================== short test summary info ============================\nFAILED test_a_plain_seal_answers_rung_four.py::test_an_answered_question_lets_the_seal_land\n1 failed, 2 passed in 0.07s",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_moved_proof_under_an_open_ladder_is_refused_without_a_ruling",
-        "test_an_answered_question_lets_the_seal_land",
         "test_a_red_seal_over_an_open_ladder_keeps_the_ladder"
       ],
-      "teeth_red": [],
-      "test": "test-89e036b2fa54",
+      "teeth_red": [
+        "test_an_answered_question_lets_the_seal_land",
+        "test_a_plain_seal_answers_rung_four"
+      ],
+      "test": "test-04f1c34482af",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -42,8 +44,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-89e036b2fa54",
-      "source_fingerprint": "7e489fb25eecefd401e59fa33dd057d92e7f64bd93ad013b05dccf94b4f8c8c3",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-04f1c34482af",
+      "source_fingerprint": "042fc157f6571d9ad8366d6bf6dfe363e44c48104d16d7c452f47bd42b490c1b",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/cli.py",
@@ -61,20 +63,20 @@
         "cairn/devices/system_rackmount": "d1a571c67526f5bc7b11d3179f6db15a571f9ee95cf58cb875ed417bc52ff33a",
         "cairn/devices/system_rackmount/tools/host": "76c250f05145823d26998a057777fa1d4fd1f66075d97e75c7b2a6c7a9985669",
         "cairn/tools/artifact": "39bc82024fe7c74f824f220c5a8c053153f53bd4017face0d82c68571b01da56",
-        "cairn/tools/base": "333c210278b7c238b7f515f85dd579a532024e1cb6e5b8985e08d8c3252ddd7d",
+        "cairn/tools/base": "89cc50c794a95b0cb4ba7beee190f10ff38bfa47a05186481d6c1c9122a77296",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
-        "cairn/tools/proof_coverage": "a56a0174e45e28ad7b448648afd0c8c564de10c809be35d3d4820a73421016f0",
+        "cairn/tools/proof_coverage": "5d4f42955495b4905f60594f69cbf934200fc678c5632ae72daf192e19550995",
         "cairn/tools/proof_discovery": "df3d5e971e360eff7d3e9a61ec60660b40c984af77e09bb0c3c131b3f297a3f3",
-        "cairn/tools/question": "f90e15e099da31bcd4ce285c1d72b59bfd48eed029c07461622cd07e9dc453ed",
+        "cairn/tools/question": "f7487a452b9fc22b5c51bbb2a56070ad618c12d666c9614372477dcdbd53db1f",
         "cairn/tools/scratch": "2ada9608199a96e4c8ce9de2da5b1d348db429a2311e4cbfa8697696fd37096c",
         "cairn/tools/system_word": "2f7b98d7dac6870a75ec1269e7b4235cfde8be35e21759f24443c25b884ed0be",
-        "cairn/tools/validation_store": "744a86e1b3308d0b9c69c738d7be585f97e32c4af4ed8b906aac2ee1aee656d8",
+        "cairn/tools/validation_store": "30ce1a66e0b258eb2499dbb933a2a930e5a2fe74f19d4c675b13e3e32e5e1c71",
         "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-990853-te_hk8li/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1440047-30h02hb0/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -83,16 +85,25 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2977155463,
-          "disk_bytes": 3144822784,
-          "entries": 65008,
+          "bytes": 2983766158,
+          "disk_bytes": 3152080896,
+          "entries": 65238,
           "builds": 1,
           "reuses": 12
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-89e036b2fa54/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-04f1c34482af/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "c4b448a6c1a034c04f4e13554d33ee2e95a41fd4c333d510a64acc9d2e07c9be",
+        "opened": "2026-12-03T00:34:01",
+        "last_red": "2026-12-03T00:34:01",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-tester-proofs-test-a-plain-seal-answers-rung-four",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -47,6 +47,7 @@ OPEN EDGES (filed, not faked — children of this stone):
 from __future__ import annotations
 
 import ast
+import fnmatch
 import json
 import os
 import shutil
@@ -140,8 +141,23 @@ def _audit(event, args):
             cwd = args[2] if len(args) > 2 and args[2] else os.getcwd()
             if "-C" in argv[:-1]:
                 cwd = os.path.join(os.fsdecode(cwd), argv[argv.index("-C") + 1])
-            _trees.add(os.path.abspath(os.fsdecode(cwd)))
+            tree = os.path.abspath(os.fsdecode(cwd))
+            # Ticket 37706818e1c2: a pathspec narrows the listing. ``*proofs/*.py`` cannot
+            # name a seal, so a seal the run opened under that tree was opened BY NAME. The
+            # specs ride with the tree; none (or an option that takes a value, which this
+            # cannot parse) is the whole tree, as before.
+            rest = argv[argv.index("ls-files") + 1:]
+            if "--" in rest:
+                specs = rest[rest.index("--") + 1:]
+            elif any(a in _LS_VALUE_OPTS or a.split("=")[0] in _LS_VALUE_OPTS for a in rest):
+                specs = []
+            else:
+                specs = [a for a in rest if not a.startswith("-")]
+            _trees.add(tree if not specs else json.dumps({"tree": tree, "specs": specs}))
 
+
+_LS_VALUE_OPTS = {"-x", "-X", "--exclude", "--exclude-from", "--exclude-per-directory",
+                  "--format", "--with-tree", "--abbrev"}
 
 sys.addaudithook(_audit)
 
@@ -156,7 +172,8 @@ def _dump():
         with open(_out, "w") as fh:
             json.dump(files, fh)
         with open(_out + ".seals", "w") as fh:
-            json.dump({"opened": sorted(_seals), "listed": sorted(_listed), "trees": sorted(_trees)}, fh)
+            json.dump({"opened": sorted(_seals), "listed": sorted(_listed),
+                       "trees": [json.loads(t) if t.startswith("{") else t for t in sorted(_trees)]}, fh)
     except OSError:
         pass
 
@@ -269,6 +286,30 @@ def read_scans(proof_path) -> tuple[list[str] | None, list[dict]]:
     return None, []
 
 
+def _listing_names(p: Path, tree: Path, specs: list[str]) -> bool:
+    """Whether a ``git ls-files`` over ``tree`` under ``specs`` could have named ``p``
+    (ticket 37706818e1c2). No specs is the whole tree. Pathspec magic (``:(...)``) is not
+    parsed and counts as naming it — the n=10 drop, the safe side. A plain spec matches as
+    git's default does: a wildcard spec by fnmatch (``*`` crosses ``/``), a literal one as
+    the path or a directory above it."""
+    if not p.is_relative_to(tree):
+        return False
+    if not specs:
+        return True
+    rel = p.relative_to(tree).as_posix()
+    for spec in specs:
+        if spec.startswith(":"):
+            return True
+        if any(c in spec for c in "*?["):
+            if fnmatch.fnmatchcase(rel, spec):
+                return True
+        else:
+            lit = spec.rstrip("/")
+            if lit in ("", ".") or rel == lit or rel.startswith(lit + "/"):
+                return True
+    return False
+
+
 def _read_seals_read(path: str, proof_path: str) -> list[str] | None:
     """The repo seals the run opened BY NAME, repo-relative and sorted — or ``None`` when the
     runner reported nothing (ticket a76fac6b650a).
@@ -290,7 +331,12 @@ def _read_seals_read(path: str, proof_path: str) -> list[str] | None:
         return None
     root = Path(__file__).resolve().parents[3]
     listed = {Path(d).resolve() for d in raw.get("listed") or [] if isinstance(d, str)}
-    trees = [Path(d).resolve() for d in raw.get("trees") or [] if isinstance(d, str)]
+    trees: list[tuple[Path, list[str]]] = []
+    for d in raw.get("trees") or []:
+        if isinstance(d, str):                       # unfiltered, or a seals file from before
+            trees.append((Path(d).resolve(), []))
+        elif isinstance(d, dict) and isinstance(d.get("tree"), str):
+            trees.append((Path(d["tree"]).resolve(), [x for x in d.get("specs") or [] if isinstance(x, str)]))
     own = Path(proof_path).resolve()
     own = own.parent.parent / "validations" / (own.stem + ".json")
     out = set()
@@ -298,7 +344,7 @@ def _read_seals_read(path: str, proof_path: str) -> list[str] | None:
         if not isinstance(s, str):
             continue
         p = Path(s).resolve()
-        if (p.parent in listed or any(p.is_relative_to(t) for t in trees)
+        if (p.parent in listed or any(_listing_names(p, t, specs) for t, specs in trees)
                 or p == own or not p.is_relative_to(root)):
             continue
         out.add(p.relative_to(root).as_posix())

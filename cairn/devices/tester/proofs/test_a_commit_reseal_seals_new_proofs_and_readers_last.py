@@ -37,7 +37,9 @@ if str(_REPO_ROOT) not in sys.path:
 
 PROVES = {"a76fac6b650a": {"1": "a_new_staged_proof_is_sealed",
                           "2": "a_reader_runs_after_the_seals_it_reads",
-                          "3": "a_cycle_is_refused_naming_both_and_the_rest_keep_order"}}
+                          "3": "a_cycle_is_refused_naming_both_and_the_rest_keep_order"},
+          "37706818e1c2": {"1": "a_pathspec_that_cannot_name_a_seal_keeps_the_named_read",
+                           "2": "an_unfiltered_listing_still_drops_the_named_read"}}
 
 R = _REPO_ROOT
 REAL_SEAL = "cairn/devices/tester/validations/test_hollow.json"
@@ -171,9 +173,59 @@ def a_cycle_is_refused_naming_both_and_the_rest_keep_order():
         assert named == ["test_a.py", "test_b.py"], f"both cycle members should be refused: {out['refusals']}"
 
 
+def _lister_seals(root: Path, stem: str, ls_args: list) -> list:
+    """Run the real closure runner over a scratch proof that lists the repo with
+    ``git -C R ls-files <ls_args>`` and then opens REAL_SEAL by name; return its seals_read."""
+    from cairn.devices.tester import device
+    comp = _component(root, stem)
+    proof = comp / "proofs" / f"test_{stem}.py"
+    proof.write_text(
+        "import subprocess\nfrom pathlib import Path\n"
+        f"subprocess.run(['git', '-C', {str(R)!r}, 'ls-files', *{ls_args!r}], capture_output=True)\n"
+        f"Path({str(R / REAL_SEAL)!r}).read_text()\n")
+    out = root / f"{stem}.json"
+    done = subprocess.run([sys.executable, "-c", device._CLOSURE_RUNNER, str(out), str(proof)],
+                          capture_output=True, text=True, timeout=120)
+    assert done.returncode == 0, f"the runner failed: {done.stderr[-400:]}"
+    raw = json.loads(Path(str(out) + ".seals").read_text())
+    assert REAL_SEAL in [Path(s).resolve().relative_to(R.resolve()).as_posix()
+                         for s in raw["opened"]], f"the seal was not opened — vacuous: {raw}"
+    assert raw["trees"], f"the runner did not see the listing — vacuous: {raw}"
+    return device._read_seals_read(str(out) + ".seals", str(proof))
+
+
+def a_pathspec_that_cannot_name_a_seal_keeps_the_named_read():
+    # Ticket 37706818e1c2, measured at a76f's failure: test_no_outside_proof_imports_build_
+    # inspector lists ``*proofs/*.py`` and opens eight seals by name; the whole repo was taken
+    # as listed, so its seals_read was [] and it resealed before the proofs it reads.
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        got = _lister_seals(root, "pyspec", ["--", "*proofs/*.py"])
+        assert got == [REAL_SEAL], f"a '*proofs/*.py' listing erased a seal opened by name: {got}"
+        got = _lister_seals(root, "jsonspec", ["--", "*.json"])
+        assert got == [], f"a pathspec that does name the seal should still drop it: {got}"
+        got = _lister_seals(root, "magic", ["--", ":(glob)**/*.py"])
+        assert got == [], f"pathspec magic should fall back to the unfiltered drop: {got}"
+
+
+def an_unfiltered_listing_still_drops_the_named_read():
+    from cairn.devices.tester import device
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        got = _lister_seals(root, "bare", [])
+        assert got == [], f"an unfiltered ls-files (n=10) must keep dropping: {got}"
+        # a seals file written before this build: trees as plain strings, read as unfiltered
+        old = root / "old.json.seals"
+        old.write_text(json.dumps({"opened": [str(R / REAL_SEAL)], "listed": [], "trees": [str(R)]}))
+        got = device._read_seals_read(str(old), str(root / "proofs" / "test_x.py"))
+        assert got == [], f"a plain-string tree from an older run should read as unfiltered: {got}"
+
+
 TEETH = [a_new_staged_proof_is_sealed,
          a_reader_runs_after_the_seals_it_reads,
-         a_cycle_is_refused_naming_both_and_the_rest_keep_order]
+         a_cycle_is_refused_naming_both_and_the_rest_keep_order,
+         a_pathspec_that_cannot_name_a_seal_keeps_the_named_read,
+         an_unfiltered_listing_still_drops_the_named_read]
 
 if __name__ == "__main__":
     for fn in TEETH:

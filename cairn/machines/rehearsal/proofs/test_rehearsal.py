@@ -110,6 +110,9 @@ PROVES = {
         "3": "test_the_machine_is_a_package_and_the_sail_skill_sends_the_builder_to_rehearse_before_buildme",
     },
 }
+
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["skills/sail/SKILL.md"]
 TID = "0badc0ffee01"
 STEM = f"{TID}-a-fixture-ticket-that-leaves-one-step-unsaid"
 TICKET = {

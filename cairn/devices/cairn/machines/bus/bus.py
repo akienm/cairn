@@ -201,6 +201,11 @@ class BusDevice(BaseDevice):
         self._delivery_table = f"{table}_delivery"
         self._device_id = device_id
         self._ensured = False
+        # Serializes _ensure's table creates (ticket b7abd2a74b5b): CREATE TABLE IF NOT EXISTS is
+        # not atomic in Postgres, so two first requests on one bus raced into a pg_type
+        # UniqueViolation. Its own lock, not self._lock: DDL under the transit lock would stall
+        # every post behind a table create.
+        self._ensure_lock = threading.Lock()
         self._posted = 0
         self._delivered = 0
         self._flushed = 0
@@ -334,7 +339,15 @@ class BusDevice(BaseDevice):
     def _ensure(self) -> None:
         """The transit and receipt tables, owned by the bus — created once, idempotently,
         through db_domain's gate (an ownerless table cannot exist; a different owner is
-        refused). Lazy so importing the bus touches no DB (boot-order law)."""
+        refused). Lazy so importing the bus touches no DB (boot-order law). Once ensured the
+        check takes no lock; until then one caller creates and the rest wait for it
+        (ticket b7abd2a74b5b)."""
+        if self._ensured:
+            return
+        with self._ensure_lock:
+            self._ensure_locked()
+
+    def _ensure_locked(self) -> None:
         if not self._ensured:
             store.create_owned_table(self._table, _BUS_OWNER, _TRAFFIC_COLUMNS)
             store.create_owned_table(self._delivery_table, _BUS_OWNER, _DELIVERY_COLUMNS)

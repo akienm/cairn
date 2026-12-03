@@ -28,6 +28,9 @@ from cairn.machines.skill_block import skill_block as sb  # noqa: E402
 from cairn.tools.gate import gate  # noqa: E402
 from cairn.tools.scratch.scratch import scratch_dir  # noqa: E402
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["skills/intent/SKILL.md", "skills/intent/intention+why.json"]
+
 NOW = datetime(2026, 8, 1, 12, 0, 0, tzinfo=timezone.utc)
 
 CONTRACT = {"what": "why what matters", "exit": "why exit matters",

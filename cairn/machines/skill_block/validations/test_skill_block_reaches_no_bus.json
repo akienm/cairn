@@ -2,11 +2,12 @@
   {
     "claim": "proof test_skill_block_reaches_no_bus.py passes under python3",
     "caller": "cairn test",
-    "date": "2026-12-02T22:50:20",
+    "date": "2026-12-03T13:32:06",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
+      "wall_s": 7.611,
       "stdout_tail": "  PASS  skill_block_reaches_no_bus\n        cairn/machines/skill_block/skill_block.py: closure clean\n  PASS  skill_block_reads_ticket_file\n        ticket_file imports 1, ticket_log imports 0\n  PASS  the_closure_check_bites\n        fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py imports ['cairn.tools.bus_client.remote']; fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py -> cairn/tools/bus_client/remote.py imports ['socket']; fx/reader.py -> fx/writer.py imports ['cairn.devices.codemother.tools.commons_client.client']\n0 failed",
       "stderr_tail": "",
       "teeth_green": [
@@ -15,7 +16,7 @@
         "the_closure_check_bites"
       ],
       "teeth_red": [],
-      "test": "test-bdb992edf48b",
+      "test": "test-df9707731294",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -25,31 +26,41 @@
         "tables": []
       },
       "conditions": {
-        "proof": "004c733287c27a115de535de3556a9adab8a3ecda7ea56e0951d9888de7ac777",
+        "proof": "68971d9bfeff62e38e5d10c578595d3fd44acdf995190fc7616e22bf97f6911f",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
           "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-bdb992edf48b",
-      "source_fingerprint": "58a8693598593ea902122e2580242c4ebd420b90c8a55b12199fa3f613bd6ca9",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-df9707731294",
+      "scans": [
+        "cairn/machines/skill_block/skill_block.py"
+      ],
+      "source_fingerprint": "2ecd3ff405049b2bdeefbd0ca05861ffd70345126743126718eb730541efcb3e",
       "fingerprint_closure": [
-        "cairn/machines/skill_block/proofs/test_skill_block_reaches_no_bus.py"
+        "cairn/machines/skill_block/proofs/test_skill_block_reaches_no_bus.py",
+        "cairn/machines/skill_block/skill_block.py"
       ],
       "reached": {
-        "cairn/devices/tester": "d5f0a7f5e40acabcdb5d80f202c6121180dc44d0f45bd1d3303eaf8bb28d872b",
+        "cairn/devices/tester": "a656789ddca8343ef9abcf7f7ef5384756c12e4298e4cbc0f9fa98ba097b8407",
         "cairn/tools/import_sieve": "24affc98c2661117eee57acc913d97ef89ea948b25788401a1c705e61ffc9f11"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1311699-bozai2k7/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2296791-9z7u2l2y/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -58,53 +69,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2982037536,
-          "disk_bytes": 3150155776,
-          "entries": 65159,
+          "bytes": 159557724,
+          "disk_bytes": 215924736,
+          "entries": 22085,
           "builds": 1,
-          "reuses": 0
+          "reuses": 1
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-bdb992edf48b/sealed"
-      },
-      "reseal_closed": {
-        "proof_sha256": "004c733287c27a115de535de3556a9adab8a3ecda7ea56e0951d9888de7ac777",
-        "opened": "2026-12-02T22:44:52",
-        "last_red": "2026-12-02T22:44:52",
-        "passes": 1,
-        "rung": 3,
-        "trouble": "seal-red-cairn-machines-skill-block-proofs-test-skill-block-reaches-no-bus",
-        "ruling": null,
-        "closed_at": "2026-12-02T22:50:20",
-        "closed_by": "cairn test --seal",
-        "closed_proof_sha256": "004c733287c27a115de535de3556a9adab8a3ecda7ea56e0951d9888de7ac777"
-      },
-      "conditions_moved": {
-        "notified": "n-56f414edaad6",
-        "changed": [
-          "env"
-        ]
-      },
-      "hollow": {
-        "cc1fdc59e5e1": {
-          "cairn/machines/skill_block/skill_block.py": [
-            "skill_block_reaches_no_bus",
-            "skill_block_reads_ticket_file"
-          ]
-        }
-      },
-      "hollow_fingerprint": {
-        "cc1fdc59e5e1": "58a8693598593ea902122e2580242c4ebd420b90c8a55b12199fa3f613bd6ca9"
-      },
-      "hollow_anchor": {
-        "cc1fdc59e5e1": {
-          "anchor_rule": "journal",
-          "anchor_journal": "99f446d6af6bb869d068c61620fc2d4290efdd45",
-          "anchor_first_build": "5c24e236626469a4ec0a49b7dd090783b305d53b",
-          "commit": "99f446d6af6bb869d068c61620fc2d4290efdd45"
-        }
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-df9707731294/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

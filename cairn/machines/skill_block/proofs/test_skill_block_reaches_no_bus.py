@@ -30,6 +30,9 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/machines/skill_block/skill_block.py"]
+
 FAILURES: list[str] = []
 
 # What a reader may not reach: the commons client and the bus client, by module, and the network

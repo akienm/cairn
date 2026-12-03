@@ -2,11 +2,12 @@
   {
     "claim": "proof test_no_system_word_proof_spawns_a_bare_bash.py passes under python3",
     "caller": "cairn test",
-    "date": "2026-11-13T00:29:22",
+    "date": "2026-12-03T15:42:14",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
+      "wall_s": 0.071,
       "stdout_tail": "no system_word proof builds a bare bash argv\n  PASS  test_no_system_word_proof_builds_a_bare_bash_argv\nthe edited proofs name the host's bash\n  PASS  test_the_edited_proofs_name_the_hosts_bash",
       "stderr_tail": "",
       "teeth_green": [
@@ -14,7 +15,7 @@
         "test_the_edited_proofs_name_the_hosts_bash"
       ],
       "teeth_red": [],
-      "test": "test-495d8b1a167b",
+      "test": "test-79bdfef56abd",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -24,35 +25,48 @@
         "tables": []
       },
       "conditions": {
-        "proof": "696d9ce188f1547653a1e4e6158bc8e2a4126ffb2d5cdd3ff4f40a0d5bb79b30",
+        "proof": "05ccad96847e342b22a48401b360085ea1b3a824c7ef68270906b04a1042c6a4",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
           "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
           "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_LOGTARGET": "ecd2f9d0ee6b",
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
           "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
-          "CAIRN_USER": "0dc8ab952d64"
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-495d8b1a167b",
-      "source_fingerprint": "4f0f11f50833b15795b6b17e50277908b9751c86ead228ceccdaa972b68b0d71",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-79bdfef56abd",
+      "scans": [
+        "cairn/tools/system_word/proofs/test_*.py"
+      ],
+      "source_fingerprint": "1daf7d29aeeff5bedd8de88d3c072a97669423d19592d67dec15a5e7a7d37436",
       "fingerprint_closure": [
-        "cairn/tools/system_word/proofs/test_no_system_word_proof_spawns_a_bare_bash.py"
+        "cairn/tools/system_word/proofs/test_a_probe_stub_is_lf_on_every_box.py",
+        "cairn/tools/system_word/proofs/test_a_status_compare_ignores_the_clock.py",
+        "cairn/tools/system_word/proofs/test_his_case_never_bites_reads_only_a_command_that_ran.py",
+        "cairn/tools/system_word/proofs/test_no_system_word_proof_spawns_a_bare_bash.py",
+        "cairn/tools/system_word/proofs/test_no_system_word_tooth_drives_a_retired_device.py",
+        "cairn/tools/system_word/proofs/test_system_word.py",
+        "cairn/tools/system_word/proofs/test_system_word_probes_report_to_the_watch.py",
+        "cairn/tools/system_word/proofs/test_system_word_proofs_measure_only_system_word.py",
+        "cairn/tools/system_word/proofs/test_system_word_takes_its_spawn_flags_from_the_helper.py",
+        "cairn/tools/system_word/proofs/test_system_words_proofs_reach_temp_only_through_the_scratch_door.py"
       ],
       "reached": {
-        "cairn/devices/tester": "6ae94508bdbbef885e0ccab8b2b5f1ec70f56e8524bc42e44d0b2e91aabe499d"
+        "cairn/devices/tester": "fbb2cd19d65cfc7e02e1690dc2223f24e662571420c0488a70037f674ce0d404"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /tmp/cairn-instance-seal-2393877-ys9fdq9i/cairn and not in /home/akien/.cairn; all 10 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2471095-avti22bb/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -61,29 +75,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 529865372,
-          "disk_bytes": 571154432,
-          "entries": 15916,
+          "bytes": 159678902,
+          "disk_bytes": 216121344,
+          "entries": 22111,
           "builds": 1,
-          "reuses": 1
+          "reuses": 0
         }
       },
-      "hollow": {
-        "6f2fb0aec8dc": {
-          "cairn/tools/system_word/proofs/test_system_word.py": [
-            "test_no_system_word_proof_builds_a_bare_bash_argv",
-            "test_the_edited_proofs_name_the_hosts_bash",
-            "cairn/tools/system_word/proofs/test_system_word.py::test_sudo_relay_takes_uppercase_status_flag"
-          ]
-        }
-      },
-      "hollow_anchor": {
-        "6f2fb0aec8dc": {
-          "anchor_rule": "journal",
-          "anchor_journal": "29bf87bc7ea1a2970997949577050f3e2088d7b2",
-          "anchor_first_build": "84cd6aed2f4e73a340634f727dfe6a248baad1f3",
-          "commit": "29bf87bc7ea1a2970997949577050f3e2088d7b2"
-        }
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-79bdfef56abd/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

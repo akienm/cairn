@@ -30,6 +30,9 @@ PROVES = {"a6068ba32ce7": {
     "2": "test_proves_names_only_standing_teeth",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/tools/system_word/proofs/test_system_word.py"]
+
 
 def _tree() -> ast.Module:
     return ast.parse(SUBJECT.read_text(encoding="utf-8"))

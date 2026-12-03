@@ -93,6 +93,9 @@ PROVES = {
         "probe": "test_the_probe_is_armed_and_reads_no_bite_on_the_live_tree",
     },
 }
+
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/tools/system_word/intention+why.json", "bin/intention+why.json", "bin/cairn"]
 _CODEMOTHER = _REPO_ROOT / "cairn" / "devices" / "codemother" / "0" / "bin" / "codemother"
 
 

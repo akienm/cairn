@@ -33,6 +33,9 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/codemother/machines/orient/intention+why.json"]
+
 ORIENT_PY = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "orient.py"))
 # The rule this tooth holds is "stdlib plus the doors a LEG needs, and no leg reaches
 # another leg". Its history is a narrowing, not a widening: through 2026-08-12 stage 1

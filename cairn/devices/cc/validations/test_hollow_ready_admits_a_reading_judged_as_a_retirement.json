@@ -1,0 +1,88 @@
+[
+  {
+    "claim": "proof test_hollow_ready_admits_a_reading_judged_as_a_retirement.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-03T14:22:46",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.395,
+      "stdout_tail": "  FAIL  test_hollow_ready_admits_a_reading_judged_as_a_retirement\n        AssertionError: no record: the proved check passed: 'hollow ready (proved) for 7d2cf1x7e0bb\\n'",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "test_hollow_ready_admits_a_reading_judged_as_a_retirement"
+      ],
+      "test": "test-642707c33db1",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": []
+      },
+      "conditions": {
+        "proof": "7697f54836d856b0ac773e162e0e1435386296404105225a2331ec40d1df44cd",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-642707c33db1",
+      "source_fingerprint": "2dbc56ebc911df59014343e3710c0eef9c09b7c2a61aa882e43d891df8cde76e",
+      "fingerprint_closure": [
+        "cairn/devices/cc/proofs/test_hollow_ready_admits_a_reading_judged_as_a_retirement.py",
+        "cairn/devices/cc/scripts/house_paths.py"
+      ],
+      "reached": {
+        "cairn/devices/system_rackmount": "d1a571c67526f5bc7b11d3179f6db15a571f9ee95cf58cb875ed417bc52ff33a",
+        "cairn/devices/system_rackmount/tools/host": "a2273b3b66a22a5ef84ff032a82329af032d6ce8e80071ed17d4609771d6fb3a",
+        "cairn/devices/tester": "a656789ddca8343ef9abcf7f7ef5384756c12e4298e4cbc0f9fa98ba097b8407",
+        "cairn/tools/base": "89cc50c794a95b0cb4ba7beee190f10ff38bfa47a05186481d6c1c9122a77296",
+        "cairn/tools/validation_store": "30ce1a66e0b258eb2499dbb933a2a930e5a2fe74f19d4c675b13e3e32e5e1c71",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2334989-mlwnuyms/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 159580382,
+          "disk_bytes": 215953408,
+          "entries": 22087,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-642707c33db1/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "7697f54836d856b0ac773e162e0e1435386296404105225a2331ec40d1df44cd",
+        "opened": "2026-12-03T14:22:47",
+        "last_red": "2026-12-03T14:22:47",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-cc-proofs-test-hollow-ready-admits-a-reading-judged-as-a-retirement",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

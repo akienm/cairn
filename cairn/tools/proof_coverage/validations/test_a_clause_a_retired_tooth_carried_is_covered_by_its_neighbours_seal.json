@@ -1,0 +1,96 @@
+[
+  {
+    "claim": "proof test_a_clause_a_retired_tooth_carried_is_covered_by_its_neighbours_seal.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-03T14:25:58",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 1.246,
+      "stdout_tail": "        tmp = scratch_dir(\"retired-tooth-\")\n        _, neighbour, roots = _world(tmp)\n        rel = neighbour.relative_to(tmp).as_posix()\n    \n        got = _found(tmp, roots)\n        assert [(k, c) for k, c, _ in got] == [(\"clause_declared\", \"3\")], got\n    \n        _record(roots, \"20261201T000000000000Z\", [\"neighbour/proofs/test_gone.py\"])\n        _record(roots, \"20261202T000000000000Z\", [rel])\n>       assert _found(tmp, roots) == [], \"the newest record's green, current neighbour covers clause 3\"\nE       AssertionError: the newest record's green, current neighbour covers clause 3\nE       assert [('clause_dec...t_widget.py')] == []\nE         \nE         Left contains one more item: ('clause_declared', '3', 'widget/proofs/test_widget.py')\nE         Use -v to get more diff\n\ntest_a_clause_a_retired_tooth_carried_is_covered_by_its_neighbours_seal.py:109: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_clause_a_retired_tooth_carried_is_covered_by_its_neighbours_seal.py::test_a_clause_a_retired_tooth_carried_is_covered_by_its_neighbours_seal\n1 failed in 0.81s",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "test_a_clause_a_retired_tooth_carried_is_covered_by_its_neighbours_seal"
+      ],
+      "test": "test-e48fe1ce1fdf",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": []
+      },
+      "conditions": {
+        "proof": "d26d940a7d08c32a5e23a52f5af69cab426810cf821df8ccbc56fcde0acf1c24",
+        "fixtures": "c1bd78cbbf190f2f341e10c6a669eba5dcb309ade14763372b107c95d49a0324",
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e48fe1ce1fdf",
+      "source_fingerprint": "b5761c1526420d13c084ee7aacda7170e5d332a27eb3f8ce57016b5298d0e61b",
+      "fingerprint_closure": [
+        "cairn/tools/proof_coverage/__init__.py",
+        "cairn/tools/proof_coverage/proof_coverage.py",
+        "cairn/tools/proof_coverage/proofs/test_a_clause_a_retired_tooth_carried_is_covered_by_its_neighbours_seal.py"
+      ],
+      "reached": {
+        "cairn/devices/system_rackmount": "d1a571c67526f5bc7b11d3179f6db15a571f9ee95cf58cb875ed417bc52ff33a",
+        "cairn/devices/system_rackmount/tools/host": "a2273b3b66a22a5ef84ff032a82329af032d6ce8e80071ed17d4609771d6fb3a",
+        "cairn/devices/tester": "4e820ab37bc61cf2d37975589e28aad0668096ce91459e2cbb4b914f63d13b03",
+        "cairn/tools/artifact": "d01036b2fe30dc6703f23f927c7f8a9057d36d6cb964e44e00743699fb891ce4",
+        "cairn/tools/base": "89cc50c794a95b0cb4ba7beee190f10ff38bfa47a05186481d6c1c9122a77296",
+        "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
+        "cairn/tools/chain": "8567963604786e108a0cbfded949197b6ef4538f5698ff7d870bdba2fef483d6",
+        "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
+        "cairn/tools/orient": "8b7a92f967add79515a266724d53fdc572e0f27204f953d3aa26e1b8f5c5cf81",
+        "cairn/tools/scratch": "2ada9608199a96e4c8ce9de2da5b1d348db429a2311e4cbfa8697696fd37096c",
+        "cairn/tools/system_word": "2f7b98d7dac6870a75ec1269e7b4235cfde8be35e21759f24443c25b884ed0be",
+        "cairn/tools/validation_store": "30ce1a66e0b258eb2499dbb933a2a930e5a2fe74f19d4c675b13e3e32e5e1c71",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2334989-glammqdi/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 159580382,
+          "disk_bytes": 215953408,
+          "entries": 22087,
+          "builds": 1,
+          "reuses": 7
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e48fe1ce1fdf/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "d26d940a7d08c32a5e23a52f5af69cab426810cf821df8ccbc56fcde0acf1c24",
+        "opened": "2026-12-03T14:25:59",
+        "last_red": "2026-12-03T14:25:59",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-tools-proof-coverage-proofs-test-a-clause-a-retired-tooth-carried-is-covered-by-its-neighbours-seal",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

@@ -1,0 +1,89 @@
+[
+  {
+    "claim": "proof test_retire_writes_its_record.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-03T14:23:06",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.131,
+      "stdout_tail": "  FAIL  test_a_ticketed_retire_writes_its_record_through_the_commons_door: AttributeError: module 'cairn.devices.codemother.machines.retire.retire' has no attribute '_default_writer'\n  FAIL  test_restored_judges_a_deletion_already_made: TypeError: main() got an unexpected keyword argument 'repo'\n  FAIL  test_tooth_repoints_every_citing_clause_in_one_write: TypeError: main() got an unexpected keyword argument 'repo'\nred — 3 of 3 teeth: test_a_ticketed_retire_writes_its_record_through_the_commons_door, test_restored_judges_a_deletion_already_made, test_tooth_repoints_every_citing_clause_in_one_write",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "test_a_ticketed_retire_writes_its_record_through_the_commons_door",
+        "test_restored_judges_a_deletion_already_made",
+        "test_tooth_repoints_every_citing_clause_in_one_write"
+      ],
+      "test": "test-a1c13786c0a0",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": []
+      },
+      "conditions": {
+        "proof": "1bd252662f32d2cb7a0fe13ac63e1767d6a704d436ee204e3e19b1fbed605e1c",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a1c13786c0a0",
+      "source_fingerprint": "31b09f8659ce556d4e8a7f8b6a12c57958eb2de5263843283a46726dd47f42e8",
+      "fingerprint_closure": [
+        "cairn/devices/codemother/machines/retire/__init__.py",
+        "cairn/devices/codemother/machines/retire/proofs/test_retire_writes_its_record.py",
+        "cairn/devices/codemother/machines/retire/retire.py"
+      ],
+      "reached": {
+        "cairn/devices/codemother": "7401b9f2e7b023e108520a790828071f6405b42f55591ec3abdebed0ff1274c7",
+        "cairn/devices/codemother/tools/commons_client": "86f2360eee5ab6fd2f8bfab94cbc75df078b2571c2d1dde17f4c98d6313ff55a",
+        "cairn/devices/tester": "a656789ddca8343ef9abcf7f7ef5384756c12e4298e4cbc0f9fa98ba097b8407",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2334989-6n9x78et/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 159580382,
+          "disk_bytes": 215953408,
+          "entries": 22087,
+          "builds": 1,
+          "reuses": 2
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a1c13786c0a0/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "1bd252662f32d2cb7a0fe13ac63e1767d6a704d436ee204e3e19b1fbed605e1c",
+        "opened": "2026-12-03T14:23:06",
+        "last_red": "2026-12-03T14:23:06",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-codemother-machines-retire-proofs-test-retire-writes-its-record",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

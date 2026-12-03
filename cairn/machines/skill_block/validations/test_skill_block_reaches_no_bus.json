@@ -1,0 +1,85 @@
+[
+  {
+    "claim": "proof test_skill_block_reaches_no_bus.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-02T22:44:51",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "stdout_tail": "  FAIL  skill_block_reaches_no_bus\n        cairn/machines/skill_block/skill_block.py -> cairn/tools/base/ticket_log.py -> cairn/devices/codemother/tools/commons_client/__init__.py; cairn/machines/skill_block/skill_block.py -> cairn/tools/base/ticket_log.py -> cairn/devices/codemother/tools/commons_client/client.py imports ['cairn.tools.bus_client', 'cairn.tools.bus_client.reach']; cairn/machines/skill_block/skill_block.py -> cairn/tools/base/ticket_log.py -> cairn/devices/codemother/tools/commons_client/client.py -> cairn/tools/bus_client/__init__.py -> cairn/tools/bus_client/bus_client.py -> cairn/tools/base/shim.py imports ['cairn.to\n  FAIL  skill_block_reads_ticket_file\n        ticket_file imports 0, ticket_log imports 1\n  PASS  the_closure_check_bites\n        fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py imports ['cairn.tools.bus_client.remote']; fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py -> cairn/tools/bus_client/remote.py imports ['socket']; fx/reader.py -> fx/writer.py imports ['cairn.devices.codemother.tools.commons_client.client']\n2 failed",
+      "stderr_tail": "",
+      "teeth_green": [
+        "the_closure_check_bites"
+      ],
+      "teeth_red": [
+        "skill_block_reaches_no_bus",
+        "skill_block_reads_ticket_file"
+      ],
+      "test": "test-49f5ce741698",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": []
+      },
+      "conditions": {
+        "proof": "004c733287c27a115de535de3556a9adab8a3ecda7ea56e0951d9888de7ac777",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-49f5ce741698",
+      "source_fingerprint": "58a8693598593ea902122e2580242c4ebd420b90c8a55b12199fa3f613bd6ca9",
+      "fingerprint_closure": [
+        "cairn/machines/skill_block/proofs/test_skill_block_reaches_no_bus.py"
+      ],
+      "reached": {
+        "cairn/devices/tester": "d5f0a7f5e40acabcdb5d80f202c6121180dc44d0f45bd1d3303eaf8bb28d872b",
+        "cairn/tools/import_sieve": "24affc98c2661117eee57acc913d97ef89ea948b25788401a1c705e61ffc9f11"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1294033-4i_d7vlt/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 2982022004,
+          "disk_bytes": 3150118912,
+          "entries": 65151,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-49f5ce741698/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "004c733287c27a115de535de3556a9adab8a3ecda7ea56e0951d9888de7ac777",
+        "opened": "2026-12-02T22:44:52",
+        "last_red": "2026-12-02T22:44:52",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-machines-skill-block-proofs-test-skill-block-reaches-no-bus",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

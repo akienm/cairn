@@ -1,13 +1,14 @@
 [
   {
     "claim": "proof test_a_plain_seal_answers_rung_four.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-03T02:33:59",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-03T04:42:32",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "stdout_tail": ".\n  ok   test_a_moved_proof_under_an_open_ladder_is_refused_without_a_ruling\n.\n  ok   test_an_answered_question_lets_the_seal_land\n.\n  ok   test_a_red_seal_over_an_open_ladder_keeps_the_ladder\n                                                                      [100%]\n3 passed in 0.06s",
+      "wall_s": 0.546,
+      "stdout_tail": ".\n  ok   test_a_moved_proof_under_an_open_ladder_is_refused_without_a_ruling\n.\n  ok   test_an_answered_question_lets_the_seal_land\n.\n  ok   test_a_red_seal_over_an_open_ladder_keeps_the_ladder\n                                                                      [100%]\n3 passed in 0.05s",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_moved_proof_under_an_open_ladder_is_refused_without_a_ruling",
@@ -15,7 +16,7 @@
         "test_a_red_seal_over_an_open_ladder_keeps_the_ladder"
       ],
       "teeth_red": [],
-      "test": "test-33584d0ba30f",
+      "test": "test-81ace4d4e68a",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -37,14 +38,13 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-33584d0ba30f",
-      "source_fingerprint": "3f46ec4ee937562541f01008b1b387be2ea76d2a610c831ea70e42a62c8254b4",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-81ace4d4e68a",
+      "source_fingerprint": "a4c36c58d711c80c35777d75fe9e312d81a726c963e52cc3e08d350f867dd181",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/cli.py",
@@ -75,7 +75,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1538769-wz32ccqi/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1752877-72f12nih/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -84,34 +84,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2985335817,
-          "disk_bytes": 3153788928,
-          "entries": 65283,
+          "bytes": 2985739982,
+          "disk_bytes": 3154395136,
+          "entries": 65346,
           "builds": 1,
-          "reuses": 0
+          "reuses": 12
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-33584d0ba30f/sealed"
-      },
-      "hollow": {
-        "26acdb2bcf27": {
-          "cairn/devices/tester/proofs/test_a_plain_seal_answers_rung_four.py": {
-            "approved": "plan"
-          }
-        }
-      },
-      "hollow_fingerprint": {
-        "26acdb2bcf27": "3f46ec4ee937562541f01008b1b387be2ea76d2a610c831ea70e42a62c8254b4"
-      },
-      "hollow_anchor": {
-        "26acdb2bcf27": {
-          "anchor_rule": "journal",
-          "anchor_journal": "a34468f78802ca398d3ebeecf2d45594e3e681d5",
-          "anchor_first_build": null,
-          "commit": "a34468f78802ca398d3ebeecf2d45594e3e681d5"
-        }
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-81ace4d4e68a/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

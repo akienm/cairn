@@ -2,11 +2,12 @@
   {
     "claim": "proof test_exec_runs_in_the_callers_cwd.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-03T00:58:23",
+    "date": "2026-12-03T05:14:47",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
+      "wall_s": 9.906,
       "stdout_tail": "  PASS  test_exec_from_another_dir_runs_there\n  PASS  test_an_explicit_cwd_still_wins\n  PASS  test_a_proof_path_run_still_resolves_from_the_repo\ngreen — cairn test --exec runs the command where the caller stood",
       "stderr_tail": "",
       "teeth_green": [
@@ -15,7 +16,7 @@
         "test_a_proof_path_run_still_resolves_from_the_repo"
       ],
       "teeth_red": [],
-      "test": "test-b0e3ad92d253",
+      "test": "test-b7f058729dc2",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -42,8 +43,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b0e3ad92d253",
-      "source_fingerprint": "34a19ebeb4f066d8c7f7b778af2397892eb86d9d4a4c7b11d73de6101b27fbf3",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b7f058729dc2",
+      "source_fingerprint": "0947afc251551081a29abf7469726088d803e1549d16477c8271ea9b9ba4d3b4",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/cli.py",
@@ -72,29 +73,29 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1440047-wce7do0p/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1752877-yz334rsb/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 3,
           "paths": [
-            "logs/tester/0/20261203.075817.500948.TesterDevice.run_proof.json",
-            "logs/tester/0/runs/test-aa5888ca13f6/stderr.txt",
-            "logs/tester/0/runs/test-aa5888ca13f6/stdout.txt"
+            "logs/tester/0/20261203.121442.503766.TesterDevice.run_proof.json",
+            "logs/tester/0/runs/test-722c76608493/stderr.txt",
+            "logs/tester/0/runs/test-722c76608493/stdout.txt"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 2983782837,
-          "disk_bytes": 3152154624,
-          "entries": 65245,
+          "bytes": 2985756661,
+          "disk_bytes": 3154427904,
+          "entries": 65353,
           "builds": 1,
           "reuses": 38
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b0e3ad92d253/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b7f058729dc2/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

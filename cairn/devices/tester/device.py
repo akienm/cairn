@@ -54,6 +54,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -1023,6 +1024,10 @@ class TesterDevice(BaseDevice):
                                       instance_seal_verdict=instance_seal.verdict,
                                       timeout=timeout, env=pinned),
             }
+            # HOW LONG THE PROOF RAN (df5bc66e8afa): wall_s rides the completed and the timed-out
+            # evidence, so a proof slower than the reseal default is read off its own seal, never
+            # off a hand-kept list. A refused budget never ran, so it carries none.
+            started = time.monotonic()
             try:
                 if bad_budget:
                     raise _BadBudget(bad_budget)
@@ -1058,6 +1063,7 @@ class TesterDevice(BaseDevice):
                 # never a ninth field: the eight are ratified.
                 evidence = {
                     "returncode": proc.returncode,
+                    "wall_s": round(time.monotonic() - started, 3),
                     "stdout_tail": _tail(proc.stdout),
                     "stderr_tail": _tail(stderr),
                     **teeth,
@@ -1090,6 +1096,7 @@ class TesterDevice(BaseDevice):
                     "stdout_tail": "",
                     "stderr_tail": f"timed out after {timeout}s",
                     "timeout_s": timeout,
+                    "wall_s": round(time.monotonic() - started, 3),
                     # EMPTY, NOT ABSENT. A timed-out proof proved no teeth, and saying so
                     # is a measurement; leaving the keys out would make "we did not look"
                     # and "we looked and found none" the same reading downstream.

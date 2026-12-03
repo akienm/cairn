@@ -15,6 +15,7 @@ teeth instead of breaking this file's import.
 from __future__ import annotations
 
 import contextlib
+import json
 import sys
 from pathlib import Path
 
@@ -34,6 +35,10 @@ PROVES = {"8383a32d20c5": {
     "1": "test_the_slow_tester_proofs_declare_a_limit",
 }, "b22470333a14": {
     "1": "test_the_slow_tester_proofs_declare_a_limit",
+}, "df5bc66e8afa": {
+    "1": "test_a_seal_carries_its_wall_on_both_branches",
+    "2": "test_a_slow_undeclared_seal_reds_and_a_declaration_greens",
+    "3": "test_the_slow_tester_proofs_declare_a_limit",
 }}
 
 _BODY = '''import time
@@ -41,23 +46,11 @@ PROVES = {"aaaaaaaaaaaa": {"1": "test_fixture_tooth"}}
 time.sleep(2)
 print("ok   test_fixture_tooth")
 '''
-# The tester proofs that run scratch hollows, each with its measured wall in seconds. The contract
-# (ticket b22470333a14) is not a constant: each declares its own limit, above the reseal door's
-# default and covering its measured wall. A hardcoded 900 here went stale when bd1e927fdec8's
-# stand-in runner cut both walls and their declarations moved to the measured 240.
-# Walls measured 2026-12-02 under bd1e927fdec8: 69 s whole, and ~80 s of teeth. This proof is on its
-# own list: 235 s whole on 2026-12-02 (b22470333a14), timed out at the default in that build's reseal.
-# (The hollow anchor proof left this list under 9d6a99d336bd: it reads seals, 72 s, declares 300.)
-_SLOW = {"test_hollow.py": 69, "test_the_hollow_measures_the_repaired_build.py": 80,
-         "test_a_proof_declares_its_own_time_limit.py": 235}
-
 # Sized from a measured run: 235 s whole on 2026-12-02 (b22470333a14), about 4x headroom.
 PROOF_TIMEOUT_S = 900
-# The two proofs test_the_slow_tester_proofs_declare_a_limit reads as text (ticket 76a5e369f7b6).
-# Measured 2026-12-02: without this its seal stayed green a day after both changed.
-SCANS = ["cairn/devices/tester/proofs/test_hollow.py",
-         "cairn/devices/tester/proofs/test_the_hollow_measures_the_repaired_build.py"]
-
+# NO SCANS OF THE SEALS (df5bc66e8afa). The seal-reading tooth reads every tester seal, this
+# proof's own among them, and a glob over validations/ would put each seal this proof writes into
+# its own closure: stale the moment it lands. The tooth reads the seals as they stand at its run.
 
 def _proof(prefix: str, header: str = "") -> Path:
     root = scratch_dir(prefix) / "fixture_component"
@@ -131,18 +124,89 @@ def test_a_timeout_alone_is_not_a_changed_condition():
     assert posted == [], posted
 
 
-def test_the_slow_tester_proofs_declare_a_limit():
-    from cairn.devices.tester.device import declared_timeout
-    here = _REPO_ROOT / "cairn" / "devices" / "tester" / "proofs"
+def _reseal_default() -> int:
     import inspect
     from cairn.devices.tester import reseal
     default = inspect.signature(reseal.reseal).parameters["timeout"].default
     assert isinstance(default, int) and default > 0, f"the reseal door's default is {default!r}"
-    got = {name: declared_timeout(here / name) for name in _SLOW}
-    short = {name: (v, default, _SLOW[name]) for name, v in got.items()
-             if not (isinstance(v, int) and v > default and v >= _SLOW[name])}
-    assert not short, f"declared limit not above the default and over the measured wall " \
-                      f"(declared, default, wall): {short}"
+    return default
+
+
+def _short_of_their_walls(component: Path, default: int) -> tuple[dict, list]:
+    """Every proof under ``component`` whose standing seal records a wall over ``default`` and
+    whose source declares no PROOF_TIMEOUT_S, or one below that wall (df5bc66e8afa). Read from
+    the seals, never from a list naming the slow ones: the hand-kept list it replaces went stale
+    while vstore and the conditions-notice proof timed out at 120 s outside it. A seal with no
+    ``wall_s`` is unmeasured, not fast: it is returned apart and never passes as quick."""
+    from cairn.devices.tester.device import declared_timeout
+    short, unmeasured = {}, []
+    for seal_file in sorted((component / "validations").glob("*.json")):
+        proof = component / "proofs" / (seal_file.stem + ".py")
+        if not proof.is_file():
+            continue
+        try:
+            trail = json.loads(seal_file.read_text(encoding="utf-8"))
+            wall = (trail[-1].get("evidence") or {}).get("wall_s")
+        except (ValueError, OSError, IndexError, AttributeError, TypeError):
+            unmeasured.append(seal_file.stem)
+            continue
+        if not isinstance(wall, (int, float)) or isinstance(wall, bool):
+            unmeasured.append(seal_file.stem)
+            continue
+        if wall <= default:
+            continue
+        try:
+            declared = declared_timeout(proof)
+        except ValueError as exc:
+            declared = str(exc)
+        if not (isinstance(declared, int) and declared >= wall):
+            short[proof.name] = {"wall_s": wall, "declared": declared, "default": default}
+    return short, unmeasured
+
+
+def _component(prefix: str, wall, header: str = "") -> Path:
+    root = scratch_dir(prefix) / "fixture_component"
+    (root / "proofs").mkdir(parents=True)
+    (root / "validations").mkdir()
+    (root / "proofs" / "test_fixture.py").write_text((header + "\n" if header else "") + _BODY)
+    evidence = {"returncode": 0} if wall is None else {"returncode": 0, "wall_s": wall}
+    (root / "validations" / "test_fixture.json").write_text(
+        json.dumps([{"verdict": "green", "evidence": evidence}]))
+    return root
+
+
+def test_a_seal_carries_its_wall_on_both_branches():
+    done = _run(_proof("cairn-ppt-6-"), timeout=60)
+    wall = done["evidence"].get("wall_s")
+    assert done["verdict"] == "green", done["evidence"].get("stderr_tail")
+    assert isinstance(wall, float) and 2.0 <= wall < 60, f"completed run's wall_s: {wall!r}"
+    hung = _run(_proof("cairn-ppt-7-"), timeout=1)
+    wall = hung["evidence"].get("wall_s")
+    assert hung["verdict"] == "timeout", hung["verdict"]
+    assert isinstance(wall, float) and 1.0 <= wall < 2.0, f"timed-out run's wall_s: {wall!r}"
+
+
+def test_a_slow_undeclared_seal_reds_and_a_declaration_greens():
+    default = _reseal_default()
+    short, _ = _short_of_their_walls(_component("cairn-ppt-8-", default + 90.5), default)
+    assert list(short) == ["test_fixture.py"], f"a slow undeclared seal went unnamed: {short}"
+    under = f"PROOF_TIMEOUT_S = {default + 10}"
+    short, _ = _short_of_their_walls(_component("cairn-ppt-9-", default + 90.5, under), default)
+    assert list(short) == ["test_fixture.py"], f"a limit under the recorded wall passed: {short}"
+    over = f"PROOF_TIMEOUT_S = {default * 3}"
+    short, _ = _short_of_their_walls(_component("cairn-ppt-10-", default + 90.5, over), default)
+    assert short == {}, f"a declared limit over the wall still red: {short}"
+    short, unmeasured = _short_of_their_walls(_component("cairn-ppt-11-", None), default)
+    assert short == {} and unmeasured == ["test_fixture"], (short, unmeasured)
+
+
+def test_the_slow_tester_proofs_declare_a_limit():
+    default = _reseal_default()
+    tester = _REPO_ROOT / "cairn" / "devices" / "tester"
+    short, unmeasured = _short_of_their_walls(tester, default)
+    assert not short, f"tester proofs whose sealed wall is over the {default} s reseal default " \
+                      f"with no limit covering it: {short}"
+    print(f"       ({len(unmeasured)} tester seal(s) carry no wall_s yet: unmeasured)")
 
 
 def test_the_conditions_notice_proof_stays_green_on_fixtures():
@@ -159,7 +223,7 @@ def test_the_conditions_notice_proof_stays_green_on_fixtures():
 
 def main() -> int:
     fails = 0
-    for name in PROVES["8383a32d20c5"].values():
+    for name in dict.fromkeys(n for clauses in PROVES.values() for n in clauses.values()):
         try:
             globals()[name]()
             print(f"  ok   {name}")

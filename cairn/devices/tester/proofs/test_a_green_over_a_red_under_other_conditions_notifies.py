@@ -21,6 +21,9 @@ import contextlib
 import sys
 from pathlib import Path
 
+# Measured 2026-12-03 on akiendelllinux: 164 s through the tester (df5bc66e8afa), past the 120 s
+# reseal default; the declared limit is about 3.7x that.
+PROOF_TIMEOUT_S = 600
 _REPO_ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(_REPO_ROOT))
 

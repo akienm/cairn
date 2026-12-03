@@ -48,6 +48,9 @@ import sys
 import tempfile
 from pathlib import Path
 
+# Measured 2026-12-03 on akiendelllinux: 310 s alone (df5bc66e8afa), past the 120 s reseal default;
+# its closure takes in the tester seals, so every tester seal commit reruns it at this limit.
+PROOF_TIMEOUT_S = 900
 _REPO_ROOT = Path(__file__).resolve().parents[4]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))

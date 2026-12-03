@@ -67,6 +67,9 @@ PROVES = {
         "6": "test_the_tester_sieves_declare_what_they_scan",
         "7": "test_the_time_limit_proof_declares_the_hollow_proofs_it_reads",
     },
+    "03b4391f809b": {
+        "1": "test_the_time_limit_proof_declares_the_hollow_proofs_it_reads",
+    },
 }
 # The plan's two constraints have teeth too, unkeyed: test_closure_of_unions_the_scans (closure_of
 # returns None exactly where it did) and test_the_path_load_proof_still_holds.

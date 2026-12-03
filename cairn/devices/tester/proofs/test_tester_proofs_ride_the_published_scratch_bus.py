@@ -26,6 +26,8 @@ PROOF_TIMEOUT_S = 900   # tooth 2 runs each moved proof
 PROVES = {"bb20b97a917a": {
     "1": "test_no_tester_file_imports_the_bus_machine",
     "2": "test_every_moved_proof_runs_green_on_scratch_bus",
+}, "06116b679dd4": {
+    "1": "test_every_moved_proof_runs_green_on_scratch_bus",
 }}
 
 HERE = Path(__file__).resolve().parent

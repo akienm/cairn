@@ -33,6 +33,9 @@ PROVES = {"9166782e6101": {
     "4": "test_the_wake_names_an_existing_shim_and_store_imports_no_dbproxy",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/dbproxy/shim.py"]
+
 _STORE = REPO / "cairn/devices/db_domain/tools/client/store.py"
 _SHIM = REPO / "cairn/devices/dbproxy/shim.py"
 _TARGET = "cairn.devices.dbproxy.shim:DatabaseProxyShim"

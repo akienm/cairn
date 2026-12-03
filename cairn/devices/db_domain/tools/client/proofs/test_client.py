@@ -49,6 +49,9 @@ PROVES = {"4cbf6e28126e": {"1": "nothing_reaches_into_db_domain",
                            "3": "the_client_is_published"},
           "40b05ea65eed": {"1": "the_charter_carries_its_provenance"}}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/db_domain/tools/client/intention+why.json", "**/intention+why.json"]
+
 DEVICE = "cairn/devices/db_domain"
 CLIENT_DIR = _REPO_ROOT / DEVICE / "tools" / "client"
 CLIENT = "cairn.devices.db_domain.tools.client.store"

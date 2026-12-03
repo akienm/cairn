@@ -39,6 +39,9 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/web_server/groundloop/pulse.py", "cairn/devices/cc/scripts/memory_sync.py"]
+
 FLAG_KEYS = ("creationflags", "start_new_session")
 
 

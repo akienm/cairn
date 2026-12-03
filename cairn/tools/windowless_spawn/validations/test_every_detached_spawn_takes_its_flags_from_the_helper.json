@@ -2,11 +2,12 @@
   {
     "claim": "proof test_every_detached_spawn_takes_its_flags_from_the_helper.py passes under python3",
     "caller": "cairn test",
-    "date": "2026-11-16T07:33:51",
+    "date": "2026-12-03T13:26:33",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
+      "wall_s": 0.238,
       "stdout_tail": "  green  pulse_detached_takes_the_helpers_flags\n  green  memory_sync_push_takes_the_helpers_flags\n  green  the_site_check_scans_and_reds_a_hand_built_site\n  green  memory_sync_without_cairn_skips_loudly_and_returns_zero\n  green  no_tooth_runs_a_devices_code\n\n5/5 teeth green",
       "stderr_tail": "",
       "teeth_green": [
@@ -17,7 +18,7 @@
         "no_tooth_runs_a_devices_code"
       ],
       "teeth_red": [],
-      "test": "test-67f0bc061ea6",
+      "test": "test-0a91a58e05e8",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -27,28 +28,43 @@
         "tables": []
       },
       "conditions": {
-        "proof": "f987d88f2c89ab80ba56e105e223f89a7b822b11662ec47acda247bbe32a7ae1",
+        "proof": "d4acf6b5029f3865411403c298d049c7a750771e826fcbff3b392a9ffe590c44",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39"
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-67f0bc061ea6",
-      "source_fingerprint": "ef68d19481b95f54e35999f634df77935d45488690763e767698a33b08ee9823",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-0a91a58e05e8",
+      "scans": [
+        "cairn/devices/web_server/groundloop/pulse.py",
+        "cairn/devices/cc/scripts/memory_sync.py"
+      ],
+      "source_fingerprint": "f5a985eb768ac9d42b12351392d75b77b7b50721ca9f681343485b5e9472979f",
       "fingerprint_closure": [
-        "cairn/tools/windowless_spawn/proofs/test_every_detached_spawn_takes_its_flags_from_the_helper.py"
+        "cairn/devices/cc/scripts/memory_sync.py",
+        "cairn/devices/web_server/groundloop/pulse.py",
+        "cairn/tools/windowless_spawn/proofs/test_every_detached_spawn_takes_its_flags_from_the_helper.py",
+        "cairn/tools/windowless_spawn/windowless_spawn.py"
       ],
       "reached": {
-        "cairn/devices/tester": "f432a16f9f7d09ac35cd90465c2f79f05e395d6572c931a05fdc240c45775798"
+        "cairn/devices/tester": "a656789ddca8343ef9abcf7f7ef5384756c12e4298e4cbc0f9fa98ba097b8407"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /tmp/cairn-instance-seal-3493009-0gu_dn5m/cairn and not in /home/akien/.cairn; all 10 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2291132-zum1o898/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -57,34 +73,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 570488257,
-          "disk_bytes": 624242688,
-          "entries": 20318,
+          "bytes": 159555665,
+          "disk_bytes": 215912448,
+          "entries": 22085,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-67f0bc061ea6/sealed"
-      },
-      "hollow": {
-        "a0291e45630f": {
-          "cairn/tools/windowless_spawn/proofs/test_every_detached_spawn_takes_its_flags_from_the_helper.py": {
-            "approved": "plan"
-          }
-        }
-      },
-      "hollow_fingerprint": {
-        "a0291e45630f": "ef68d19481b95f54e35999f634df77935d45488690763e767698a33b08ee9823"
-      },
-      "hollow_anchor": {
-        "a0291e45630f": {
-          "anchor_rule": "journal",
-          "anchor_journal": "a64c4cd2bb51777db049ac52e25b05e984432902",
-          "anchor_first_build": null,
-          "commit": "a64c4cd2bb51777db049ac52e25b05e984432902"
-        }
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-0a91a58e05e8/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -37,6 +37,9 @@ PROVES = {"79875eb17ac2": {
     "5": "test_the_helper_is_published_and_commits_only_the_two_files",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/machines/ticket/intention+why.json"]
+
 _TID = "fixture79875"
 _LIVE_STORE_CHARTER = _REPO_ROOT.parent / "CairnCommons" / "tickets" / "_charter+why.json"
 if not _LIVE_STORE_CHARTER.is_file():

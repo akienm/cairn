@@ -34,26 +34,8 @@ _INTENTION_V1 = ("intent", "what")
 # so ticket_file must not import them from here (ticket 6f2c9a181948).
 from cairn.tools.base.ticket_file import (  # noqa: E402,F401 — re-exported for every caller
     _LIVE_CHARTER, _charter, log_fields, log_kinds, plan_fields, state_fields)
-
-
-def _plan(ticket: str | Path) -> Path:
-    """A plan path as given, or a ticket id/slug resolved by the transitions resolver."""
-    p = Path(ticket)
-    if p.suffix == ".json" and p.is_file():
-        return p
-    from cairn.tools.base.ticket_file import find_ticket as _find_ticket  # at call time
-    found = _find_ticket(str(ticket))
-    if found is None:
-        raise ValueError(f"ticket {ticket!r} resolves to no plan file")
-    return found
-
-
-def log_path(plan: str | Path) -> Path:
-    """``<dir>/<id>-<slug>.log.jsonl`` beside ``<dir>/<id>-<slug>.json``."""
-    p = Path(plan)
-    if not p.name.endswith(".json"):
-        raise ValueError(f"{p} is not a plan file (*.json)")
-    return p.with_name(p.name[:-5] + ".log.jsonl")
+from cairn.tools.base.ticket_file import (  # noqa: E402,F401 — the log readers
+    _plan, field_value, log_path, read_log)
 
 
 def _line(plan: Path, kind: str, body: dict, actor: str, at: str) -> dict:
@@ -115,23 +97,6 @@ def log_write(ticket: str | Path, entries: list[tuple[str, dict]], *,
     lines = [_line(plan, kind, dict(body), actor, at) for kind, body in entries]
     log, text = _log_text(plan, lines)
     return log, "append", text
-
-
-def read_log(ticket: str | Path, kind: str | None = None) -> list[dict]:
-    """Every line of the ticket's log in order ([] when it has none), optionally one kind."""
-    log = log_path(_plan(ticket))
-    if not log.exists():
-        return []
-    out = [json.loads(x) for x in log.read_text(encoding="utf-8").splitlines() if x.strip()]
-    return [x for x in out if kind is None or x.get("kind") == kind]
-
-
-def field_value(ticket: str | Path, field: str, default=None):
-    """The last logged value of a log-bound ``field`` (a kind 'field' line), else ``default``:
-    how a reader reads ``from_idea`` or ``measurements_since_cast`` once the split has moved
-    it off the plan (ticket 284798998ab0)."""
-    hits = [x for x in read_log(ticket, "field") if x.get("field") == field]
-    return hits[-1]["value"] if hits else default
 
 
 def split(ticket: str | Path, *, actor: str, why: str) -> dict:

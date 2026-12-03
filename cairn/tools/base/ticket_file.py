@@ -236,3 +236,42 @@ def state_write(plan: str | Path, state: dict, *, verb: str = "phase",
     for k in drop:
         merged.pop(k, None)
     return sp, verb, json.dumps(merged, indent=2, ensure_ascii=False) + "\n"
+
+
+# THE LOG, READ (ticket f50ed64d6cdf): ticket_log's readers, here so a reader of a ticket's log
+# imports nothing that reaches commons_client. ticket_log keeps the writes and re-exports these.
+def _plan(ticket: str | Path) -> Path:
+    """A plan path as given, or a ticket id/slug resolved by the transitions resolver."""
+    p = Path(ticket)
+    if p.suffix == ".json" and p.is_file():
+        return p
+    from cairn.tools.base.ticket_file import find_ticket as _find_ticket  # at call time
+    found = _find_ticket(str(ticket))
+    if found is None:
+        raise ValueError(f"ticket {ticket!r} resolves to no plan file")
+    return found
+
+
+def log_path(plan: str | Path) -> Path:
+    """``<dir>/<id>-<slug>.log.jsonl`` beside ``<dir>/<id>-<slug>.json``."""
+    p = Path(plan)
+    if not p.name.endswith(".json"):
+        raise ValueError(f"{p} is not a plan file (*.json)")
+    return p.with_name(p.name[:-5] + ".log.jsonl")
+
+
+def read_log(ticket: str | Path, kind: str | None = None) -> list[dict]:
+    """Every line of the ticket's log in order ([] when it has none), optionally one kind."""
+    log = log_path(_plan(ticket))
+    if not log.exists():
+        return []
+    out = [json.loads(x) for x in log.read_text(encoding="utf-8").splitlines() if x.strip()]
+    return [x for x in out if kind is None or x.get("kind") == kind]
+
+
+def field_value(ticket: str | Path, field: str, default=None):
+    """The last logged value of a log-bound ``field`` (a kind 'field' line), else ``default``:
+    how a reader reads ``from_idea`` or ``measurements_since_cast`` once the split has moved
+    it off the plan (ticket 284798998ab0)."""
+    hits = [x for x in read_log(ticket, "field") if x.get("field") == field]
+    return hits[-1]["value"] if hits else default

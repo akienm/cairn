@@ -2,21 +2,20 @@
   {
     "claim": "proof test_ticket_log_readers_reach_no_bus.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-02T21:34:11",
+    "date": "2026-12-02T22:06:45",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "stdout_tail": "  PASS  ticket_file_reaches_no_bus\n        cairn/tools/base/ticket_file.py: closure clean\n  FAIL  ticket_log_re_exports_every_reader\n        AttributeError: module 'cairn.tools.base.ticket_file' has no attribute '_plan'\n  PASS  the_closure_check_bites\n        fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py imports ['cairn.tools.bus_client.remote']; fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py -> cairn/tools/bus_client/remote.py imports ['socket']; fx/reader.py -> fx/writer.py imports ['cairn.devices.codemother.tools.commons_client.client']\n1 failed",
+      "returncode": 0,
+      "stdout_tail": "  PASS  ticket_file_reaches_no_bus\n        cairn/tools/base/ticket_file.py: closure clean\n  PASS  ticket_log_re_exports_every_reader\n        4 names\n  PASS  the_closure_check_bites\n        fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py imports ['cairn.tools.bus_client.remote']; fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py -> cairn/tools/bus_client/remote.py imports ['socket']; fx/reader.py -> fx/writer.py imports ['cairn.devices.codemother.tools.commons_client.client']\n0 failed",
       "stderr_tail": "",
       "teeth_green": [
         "ticket_file_reaches_no_bus",
+        "ticket_log_re_exports_every_reader",
         "the_closure_check_bites"
       ],
-      "teeth_red": [
-        "ticket_log_re_exports_every_reader"
-      ],
-      "test": "test-d17330d476fe",
+      "teeth_red": [],
+      "test": "test-78d00654e6bf",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -37,8 +36,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d17330d476fe",
-      "source_fingerprint": "339b66cf5ec3d23ffa5eeebea8a2fa80bf8a179ad63845ea80d3a46508064380",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-78d00654e6bf",
+      "source_fingerprint": "ca0aab9936031dfbb03f05ff9730f2556615f12359d8f0ecd63bec728c005c17",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
         "cairn/tools/base/diagnostic.py",
@@ -55,7 +54,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1174084-jnlhe2xb/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1192832-888r7hl9/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -64,25 +63,28 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2979407970,
-          "disk_bytes": 3147358208,
-          "entries": 65106,
+          "bytes": 2979426763,
+          "disk_bytes": 3147415552,
+          "entries": 65114,
           "builds": 1,
-          "reuses": 0
+          "reuses": 58
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d17330d476fe/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-78d00654e6bf/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "9853ca9db19b84b201801cf8640d116663c5188f712577903c834f2d6bf9b74e",
         "opened": "2026-12-02T21:34:12",
         "last_red": "2026-12-02T21:34:12",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-tools-base-proofs-test-ticket-log-readers-reach-no-bus",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-02T22:06:45",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "9853ca9db19b84b201801cf8640d116663c5188f712577903c834f2d6bf9b74e"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

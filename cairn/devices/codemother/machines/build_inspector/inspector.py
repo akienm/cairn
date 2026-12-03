@@ -58,8 +58,8 @@ from cairn.tools.chain.grammar import (CAIRN_ROOT, ref_exists,  # noqa: E402  (t
 #   ticket_path joined 2026-07-30 (watchme-emits-a-probe's own live fire): the
 #   forwarding order lives on the ticket, and WHERE a ticket lives already had one
 #   implementation — re-deriving it here would be the Law 1 defect the gate judges.)
-from cairn.tools.chain.chain import claiming_packets, verdict_error  # noqa: E402
-from cairn.tools.chain.chain import resolve_berth as _resolve_berth  # noqa: E402  (ticket 5703d091eab6)
+from cairn.tools.chain.reader import claiming_packets, verdict_error  # noqa: E402
+from cairn.tools.chain.reader import resolve_berth as _resolve_berth  # noqa: E402  (ticket 5703d091eab6)
 
 
 def _open_berth(ref):
@@ -2102,7 +2102,7 @@ def buildme_rides_the_chart(ticket: str, *, berths_root: Path | None = None) -> 
     # this box lacks a berth charted on another one (e8fb6bcd23c5). Any other root reads itself.
     if claiming_packets(ticket, "validate", berths_root=root):
         return []
-    from cairn.tools.chain import chain as _chain
+    from cairn.tools.chain import reader as _chain
     mirror = _chain._mirror_for(str(root))
     return [_finding(
         "buildme_rides_the_chart", ticket,
@@ -2393,7 +2393,7 @@ def buildme_has_no_open_questions(ticket: str, *, questions_root: Path | None = 
     as unresolved (Law 7). His answer to open-af21a85960fc, the question that decided this
     gate exists: "absolutelyyes!".
     """
-    from cairn.tools.question import question as Q
+    from cairn.tools.question import records as Q  # dials nothing (ticket e9ccd629cead)
 
     try:
         owed = Q.open_for(ticket, root=questions_root)
@@ -2434,7 +2434,7 @@ def buildme_rides_the_rehearsal(ticket: str, *, root: Path | None = None) -> lis
     chokepoint's own refusal covers that). Rides the door's roots, so the scratch world a
     proof hands the door is the world this reads.
     """
-    from cairn.machines.rehearsal import rehearsal as R
+    from cairn.machines.rehearsal import standing as R  # dials nothing (ticket e9ccd629cead)
 
     if R.ticket_file(ticket, root) is None:
         return []
@@ -2469,7 +2469,7 @@ def buildme_rides_the_outline_check(ticket: str, *, root: Path | None = None) ->
     covers that). Rides the door's roots, so the scratch world a proof hands the door is the
     world this reads.
     """
-    from cairn.machines.rehearsal import rehearsal as R
+    from cairn.machines.rehearsal import standing as R  # dials nothing (ticket e9ccd629cead)
 
     if R.ticket_file(ticket, root) is None:
         return []
@@ -2546,7 +2546,7 @@ def proved_answers_the_chart(ticket: str, *, berths_root: Path | None = None) ->
     # Compared as RESOLVED paths (ticket 5703d091eab6): a verdict written on another box names
     # its validate berth by that box's spelling, the claim reads this box's commons copy. A
     # passed root reads no mirror, so there the ref is compared as written (expanded).
-    from cairn.tools.chain import chain as _chain
+    from cairn.tools.chain import reader as _chain
     mirror = _chain._mirror_for(str(root))
     ref = artifact.get("validate_ref")
     said = (_resolve_berth(ref, mirror=mirror) if mirror else None) or os.path.expanduser(ref)
@@ -3769,7 +3769,7 @@ def question_links_agree(row: dict, comp_dir: Path, *, commons: Path | None = No
     if row.get("component") != "question":
         return []
     from cairn.tools.artifact import artifact as door
-    from cairn.tools.question import question as Q
+    from cairn.tools.question import records as Q  # dials nothing (ticket e9ccd629cead)
 
     root = Path(commons) if commons is not None else door.roots().get("CairnCommons")
     if root is None or not (root / "questions").exists():

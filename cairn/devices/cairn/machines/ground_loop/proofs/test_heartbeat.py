@@ -57,6 +57,9 @@ PROVES = {"bae622881f03": {
 }, "f9c7ac6a69ba": {
     "1": "a second loop exits 0 and silently while one runs and is LIVE",
 }}
+
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/cairn/machines/ground_loop/__main__.py"]
 FAILURES: list[str] = []
 CADENCE = 0.3   # the fixture runner's cadence; the live one is 60s
 

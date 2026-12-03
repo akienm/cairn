@@ -35,6 +35,12 @@ PROVES = {"5ccc7f05c932": {
     "5": "test_the_system_device_charter_publishes_the_host_tool",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = [
+    "cairn/devices/system_rackmount/intention+why.json",
+    "cairn/devices/system_rackmount/tools/host/intention+why.json",
+]
+
 
 def _without_uname(fn):
     """Call fn with os.uname absent, as on Windows; restore it whatever happens."""

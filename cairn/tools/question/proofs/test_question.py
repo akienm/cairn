@@ -76,6 +76,14 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = [
+    "CLAUDE.md",
+    ".claude/settings.json",
+    "cairn/tools/question/intention+why.json",
+    "skills/*/SKILL.md",
+]
+
 
 def check(name: str, ok: bool, detail: str = "") -> None:
     print(f"  {'PASS' if ok else 'FAIL'}  {name}" + (f"  — {detail}" if detail else ""))

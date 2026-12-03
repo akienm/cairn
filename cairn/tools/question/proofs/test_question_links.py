@@ -73,6 +73,9 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["skills/sorted/SKILL.md"]
+
 _FIXTURE_TICKET = "f99f8775482c"
 
 

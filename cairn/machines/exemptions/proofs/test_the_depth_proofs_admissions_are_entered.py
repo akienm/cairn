@@ -35,6 +35,9 @@ PROVES = {"3751ba501581": {
     "4": "the_depth_proof_passes",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/machines/exemptions/exemption_set.json"]
+
 SET = REPO / "cairn/machines/exemptions/exemption_set.json"
 DEPTH = "cairn/tools/import_sieve/proofs/test_an_admission_holds_at_any_depth.py"
 SIBLING = "cairn/tools/import_sieve/proofs/test_import_sieve.py"

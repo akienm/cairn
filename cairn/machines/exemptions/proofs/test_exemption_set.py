@@ -104,6 +104,9 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/machines/exemptions/exemption_set.json"]
+
 
 def _check(name, ok, detail=""):
     global PASS, FAIL

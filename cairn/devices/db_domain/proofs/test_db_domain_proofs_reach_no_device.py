@@ -68,6 +68,17 @@ def test_the_killed_minter_mints_through_the_store() -> None:
     if "register_scratch_companion" not in (segment or ""):
         lacks.append("_fork_minter does not mint its companion through store.register_scratch_companion")
     if not lacks:
+        # Start from the world before 30e17358614e: cairn_holders standing in pg with no
+        # cairn_owned row. One run of the fixed store heals the shared testing database for
+        # good, so without this a hollow store (one that never registers it) read green
+        # (measured 2026-12-03). The fixed store names it again on its next connect.
+        from cairn.devices.db_domain.tools.client import store
+        with store.connect() as conn, conn.cursor() as cur:
+            if conn.info.dbname != store.TESTING_DB_NAME:
+                lacks.append(f"refusing to unregister cairn_holders outside {store.TESTING_DB_NAME}")
+            else:
+                cur.execute("DELETE FROM cairn_owned WHERE table_name = %s", (store._HOLDERS,))
+    if not lacks:
         spec = importlib.util.spec_from_file_location("_lifetime_under_7bc7", _LIFETIME)
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)

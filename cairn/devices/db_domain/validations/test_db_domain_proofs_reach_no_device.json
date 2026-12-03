@@ -2,21 +2,21 @@
   {
     "claim": "proof test_db_domain_proofs_reach_no_device.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-03T15:21:57",
+    "date": "2026-12-03T15:27:42",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "wall_s": 15.85,
-      "stdout_tail": "  PASS  test_no_db_domain_row\nok test_a_killed_minter_is_swept_with_its_delivery_companion\n  PASS  test_the_killed_minter_mints_through_the_store\n\nGREEN",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-2433431-0d4e4v3z outlived its run under pid 2433438 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-2433431-0d4e4v3z --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2433431-tvbqqo0a outlived its run under pid 2433463 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "returncode": 1,
+      "wall_s": 18.148,
+      "stdout_tail": "  PASS  test_no_db_domain_row\n  FAIL  test_the_killed_minter_mints_through_the_store  — the killed-minter tooth is red: registry and pg_tables disagree — only in registry: [], only in pg: ['cairn_holders']\n\nRED — 1 failure(s)",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-2449349-cqo2hpsj outlived its run under pid 2449384 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-2449349-cqo2hpsj --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2449349-_k_6kep1 outlived its run under pid 2449416 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
-        "test_no_db_domain_row",
-        "test_a_killed_minter_is_swept_with_its_delivery_companion",
+        "test_no_db_domain_row"
+      ],
+      "teeth_red": [
         "test_the_killed_minter_mints_through_the_store"
       ],
-      "teeth_red": [],
-      "test": "test-79da85c9a951",
+      "test": "test-2f7a16b07985",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -26,7 +26,7 @@
         "tables": []
       },
       "conditions": {
-        "proof": "4e473de46c11ebd3ca8e022ee55f4d1994c31954b511f446f416a7b3e54eb3a5",
+        "proof": "961a33f4de9d24ebbcb2b3e72732270a69dfc60eef24f7431ad426fb99999f33",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
@@ -43,8 +43,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-79da85c9a951",
-      "source_fingerprint": "e68301c993527ea6b01a17339405de22b18f94fb32f4c18bd349fa56e28ce84e",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2f7a16b07985",
+      "source_fingerprint": "c0895dcdcdda2b179a28f91d59a8ca474d47ff089b31e4a83b086448667a94b8",
       "fingerprint_closure": [
         "cairn/devices/db_domain/__init__.py",
         "cairn/devices/db_domain/proofs/test_db_domain_proofs_reach_no_device.py",
@@ -85,7 +85,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2433387-jme5v_af/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2448965-g2nsex6n/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -96,16 +96,25 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 159665490,
-          "disk_bytes": 216076288,
-          "entries": 22103,
+          "bytes": 159672396,
+          "disk_bytes": 216104960,
+          "entries": 22110,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-79da85c9a951/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2f7a16b07985/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "961a33f4de9d24ebbcb2b3e72732270a69dfc60eef24f7431ad426fb99999f33",
+        "opened": "2026-12-03T15:27:43",
+        "last_red": "2026-12-03T15:27:43",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-db-domain-proofs-test-db-domain-proofs-reach-no-device",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

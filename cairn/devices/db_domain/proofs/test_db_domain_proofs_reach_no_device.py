@@ -41,6 +41,9 @@ PROVES = {"7bc784d5a7de": {
     "1": "test_the_killed_minter_mints_through_the_store",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/db_domain/proofs/test_scratch_cannot_outlive_its_process.py"]
+
 FAILURES: list[str] = []
 
 

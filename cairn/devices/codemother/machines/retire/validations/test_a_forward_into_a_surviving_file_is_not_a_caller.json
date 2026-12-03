@@ -1,0 +1,88 @@
+[
+  {
+    "claim": "proof test_a_forward_into_a_surviving_file_is_not_a_caller.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-03T16:21:43",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.097,
+      "stdout_tail": "RESTORED — a caller turned red with the targets gone\n  CALLER   tickets/bbbbbbbbbbbb-a-rename.json forwards cairn/old/sieve.py\nrecord: measurements/retire/aaaaaaaaaaaa-20261203T232142413420Z.json\n  FAIL  test_a_forward_into_a_surviving_file_is_not_a_caller: AssertionError: a forward into a surviving file was named a caller: ['tickets/bbbbbbbbbbbb-a-rename.json forwards cairn/old/sieve.py']",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "test_a_forward_into_a_surviving_file_is_not_a_caller"
+      ],
+      "test": "test-439c6b7208cf",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": []
+      },
+      "conditions": {
+        "proof": "6a7427b13bd45ce36f6f172fe5e45f86115ff58f9f02c9af859e90cf57a00e3a",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-439c6b7208cf",
+      "source_fingerprint": "b7a9fe8c11112198f5df0bbc9207f485b7db872a45c53cd9ddff7590f884869b",
+      "fingerprint_closure": [
+        "cairn/devices/codemother/machines/retire/__init__.py",
+        "cairn/devices/codemother/machines/retire/proofs/test_a_forward_into_a_surviving_file_is_not_a_caller.py",
+        "cairn/devices/codemother/machines/retire/retire.py"
+      ],
+      "reached": {
+        "cairn/devices/codemother": "7401b9f2e7b023e108520a790828071f6405b42f55591ec3abdebed0ff1274c7",
+        "cairn/devices/tester": "fbb2cd19d65cfc7e02e1690dc2223f24e662571420c0488a70037f674ce0d404",
+        "cairn/tools/base": "89cc50c794a95b0cb4ba7beee190f10ff38bfa47a05186481d6c1c9122a77296",
+        "cairn/tools/scratch": "3f7e2fb549e5510e3e439d5f47f1a1e07d0a13bc307d65c19b97ca53c29b1fb5",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2515907-goiib83_/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 159770791,
+          "disk_bytes": 216227840,
+          "entries": 22119,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-439c6b7208cf/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "6a7427b13bd45ce36f6f172fe5e45f86115ff58f9f02c9af859e90cf57a00e3a",
+        "opened": "2026-12-03T16:21:44",
+        "last_red": "2026-12-03T16:21:44",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-codemother-machines-retire-proofs-test-a-forward-into-a-surviving-file-is-not-a-caller",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

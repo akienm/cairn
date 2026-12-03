@@ -146,9 +146,17 @@ def _main() -> int:
         test_a_write_into_an_emptied_folder_is_named,
         test_each_emptied_folder_is_present_and_writable,
     ]
+    failed = 0
     for check in checks:
-        check()
-        print(f"  PASS  {check.__name__}")
+        try:
+            check()
+            print(f"  PASS  {check.__name__}")
+        except Exception as exc:  # a tooth that fails prints FAIL and the next one still runs
+            failed += 1
+            print(f"  FAIL  {check.__name__}: {type(exc).__name__}: {exc}")
+    if failed:
+        print(f"red — {failed} of {len(checks)} teeth failed")
+        return 1
     print("green — the bulk folders arrive empty, writable, and a write into them is named")
     return 0
 

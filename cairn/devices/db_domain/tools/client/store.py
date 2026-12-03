@@ -299,6 +299,15 @@ def _ensure_registry(conn) -> None:
             ).format(reg=sql.Identifier(_REGISTRY)),
             (_REGISTRY, "db_domain"),
         )
+        # A holder table made before it registered itself (95b786416584, 2026-11-29) stands in
+        # pg unnamed by the registry; name it here, once, on any connect (ticket 30e17358614e).
+        cur.execute(
+            sql.SQL(
+                "INSERT INTO {reg} (table_name, owner) SELECT %s, %s "
+                "WHERE to_regclass(%s) IS NOT NULL ON CONFLICT (table_name) DO NOTHING"
+            ).format(reg=sql.Identifier(_REGISTRY)),
+            (_HOLDERS, "db_domain", _HOLDERS),
+        )
         if conn.info.dbname == TESTING_DB_NAME:
             # The set of runs that created each testing table (b7b90c36cb37). Checked before it
             # is altered: ALTER TABLE takes an exclusive lock even when the column already exists.
@@ -333,6 +342,15 @@ def _ensure_holders(conn) -> None:
                 "  CHECK (principal = (holder IS NULL))"
                 ")"
             ).format(h=sql.Identifier(_HOLDERS))
+        )
+        # db_domain owns its own bookkeeping, and the registry names every table it holds:
+        # cairn_scratch registers itself the same way (ticket 30e17358614e).
+        cur.execute(
+            sql.SQL(
+                "INSERT INTO {reg} (table_name, owner) VALUES (%s, %s) "
+                "ON CONFLICT (table_name) DO NOTHING"
+            ).format(reg=sql.Identifier(_REGISTRY)),
+            (_HOLDERS, "db_domain"),
         )
 
 

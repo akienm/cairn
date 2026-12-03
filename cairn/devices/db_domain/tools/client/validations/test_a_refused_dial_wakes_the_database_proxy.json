@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_a_refused_dial_wakes_the_database_proxy.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-03T13:28:06",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-03T15:28:59",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.516,
+      "wall_s": 0.436,
       "stdout_tail": "a refused TCP dial woke the proxy once and connected on the retry\nPASS test_a_refused_tcp_dial_wakes_once_and_retries\nsocket failures and non-refusals raise at once and never wake\nPASS test_a_socket_failure_and_a_non_refusal_never_wake\na failed wake and a standing refusal raise the refusal, naming why\nPASS test_a_failed_wake_and_a_standing_refusal_raise_naming_why\nthe wake names cairn.devices.dbproxy.shim:DatabaseProxyShim, which exists; store.py imports no dbproxy\nPASS test_the_wake_names_an_existing_shim_and_store_imports_no_dbproxy",
       "stderr_tail": "",
       "teeth_green": [
@@ -17,7 +17,7 @@
         "test_the_wake_names_an_existing_shim_and_store_imports_no_dbproxy"
       ],
       "teeth_red": [],
-      "test": "test-2c7c80664602",
+      "test": "test-a4e7805fe139",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -39,17 +39,16 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2c7c80664602",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a4e7805fe139",
       "scans": [
         "cairn/devices/dbproxy/shim.py"
       ],
-      "source_fingerprint": "488b1fc8f61626cead115e353fe0da972e33a308a104b8c50158ee9dd1b45e95",
+      "source_fingerprint": "f7c8953ec53b5c2546b7f804343c6edf57f707d76a9a0044ed2126d4e1d59156",
       "fingerprint_closure": [
         "cairn/devices/db_domain/tools/client/__init__.py",
         "cairn/devices/db_domain/tools/client/proofs/test_a_refused_dial_wakes_the_database_proxy.py",
@@ -57,15 +56,15 @@
         "cairn/devices/dbproxy/shim.py"
       ],
       "reached": {
-        "cairn/devices/db_domain": "f518754419f66dca684b26b3e10a0b52e3cb1df74844ab157b63a618231781b1",
-        "cairn/devices/tester": "a656789ddca8343ef9abcf7f7ef5384756c12e4298e4cbc0f9fa98ba097b8407",
+        "cairn/devices/db_domain": "b37a390061e20ee259cc5b360e74a85525c888589cb8f337a4dd05c6c9aa53b8",
+        "cairn/devices/tester": "fbb2cd19d65cfc7e02e1690dc2223f24e662571420c0488a70037f674ce0d404",
         "cairn/tools/base": "89cc50c794a95b0cb4ba7beee190f10ff38bfa47a05186481d6c1c9122a77296",
         "cairn/tools/bus_client": "e1ce276e4aae26ecab563e66a2e2754563b68bffb220bed37ad27ff5b4b7b5b8"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2292723-ymnf7jbb/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2452551-oawsrhr0/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -74,16 +73,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 159556432,
-          "disk_bytes": 215916544,
-          "entries": 22085,
+          "bytes": 159667886,
+          "disk_bytes": 216096768,
+          "entries": 22109,
           "builds": 1,
-          "reuses": 0
+          "reuses": 1
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2c7c80664602/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a4e7805fe139/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -1,13 +1,14 @@
 [
   {
     "claim": "proof test_ownership_is_a_holder_chain.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-11-29T14:15:04",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-03T15:30:03",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "stdout_tail": "ownership is a holder chain (run b5aaf93c)\n  PASS  test_ownership_is_asked_at_a_level  — got {'chain': ['_hc_chart_b5aaf93c', '_hc_codemother_b5aaf93c', '_hc_librarian_b5aaf93c', '_hc_principal_b5aaf93c'], 0: '_hc_chart_b5aaf93c', 1: '_hc_codemother_b5aaf93c', 2: '_hc_librarian_b5aaf93c', 3: '_hc_principal_b5aaf93c', 4: None, 'principal': '_hc_principal_b5aaf93c'}\n  PASS  test_a_holder_above_writes_and_an_outsider_does_not\n  PASS  test_an_illegal_holding_is_refused_and_changes_nothing\n  PASS  test_a_holder_above_reparents_and_the_bypassed_loses_its_write\n  PASS  test_no_chain_reads_as_before\nGREEN: 0 failing",
+      "wall_s": 2.837,
+      "stdout_tail": "ownership is a holder chain (run 9a708a84)\n  PASS  test_ownership_is_asked_at_a_level  — got {'chain': ['_hc_chart_9a708a84', '_hc_codemother_9a708a84', '_hc_librarian_9a708a84', '_hc_principal_9a708a84'], 0: '_hc_chart_9a708a84', 1: '_hc_codemother_9a708a84', 2: '_hc_librarian_9a708a84', 3: '_hc_principal_9a708a84', 4: None, 'principal': '_hc_principal_9a708a84'}\n  PASS  test_a_holder_above_writes_and_an_outsider_does_not\n  PASS  test_an_illegal_holding_is_refused_and_changes_nothing\n  PASS  test_a_holder_above_reparents_and_the_bypassed_loses_its_write\n  PASS  test_no_chain_reads_as_before\nGREEN: 0 failing",
       "stderr_tail": "",
       "teeth_green": [
         "test_ownership_is_asked_at_a_level",
@@ -18,7 +19,7 @@
         "0 failing"
       ],
       "teeth_red": [],
-      "test": "test-b7c3bd4eb985",
+      "test": "test-be9a1e0dbf65",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -40,27 +41,27 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b7c3bd4eb985",
-      "source_fingerprint": "528e91146398126e3c6acdc9c5f18846f9d271e2d9308d961244b1ff5e3256f2",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-be9a1e0dbf65",
+      "source_fingerprint": "6510022cfecf91d29e8dab37613af3b442290264d5dad5ef4fa1d89acf184a40",
       "fingerprint_closure": [
         "cairn/devices/db_domain/tools/client/__init__.py",
         "cairn/devices/db_domain/tools/client/proofs/test_ownership_is_a_holder_chain.py",
         "cairn/devices/db_domain/tools/client/store.py"
       ],
       "reached": {
-        "cairn/devices/db_domain": "1fdccefd65571b1033061235db76a98bcfb0b8d5773f364f28dd663ecc798ae5",
-        "cairn/devices/tester": "aaad107d756f4b25aa0afe370936bff94930822ec0b42044dcd72948bfd8ba70",
-        "cairn/tools/base": "bfe135856c3ba2256283dd47558ade42abdbaa2e7528e1ebe2090fb3eba5ab8c"
+        "cairn/devices/db_domain": "b37a390061e20ee259cc5b360e74a85525c888589cb8f337a4dd05c6c9aa53b8",
+        "cairn/devices/tester": "fbb2cd19d65cfc7e02e1690dc2223f24e662571420c0488a70037f674ce0d404",
+        "cairn/tools/base": "89cc50c794a95b0cb4ba7beee190f10ff38bfa47a05186481d6c1c9122a77296"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1602257-pmffpbaj/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2452551-2ge4jjlq/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -69,41 +70,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2923507492,
-          "disk_bytes": 3085938688,
-          "entries": 63096,
+          "bytes": 159667886,
+          "disk_bytes": 216096768,
+          "entries": 22109,
           "builds": 1,
-          "reuses": 0
+          "reuses": 5
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b7c3bd4eb985/sealed"
-      },
-      "hollow": {
-        "95b786416584": {
-          "cairn/devices/db_domain/tools/client/store.py": [
-            "test_a_holder_above_reparents_and_the_bypassed_loses_its_write",
-            "test_a_holder_above_writes_and_an_outsider_does_not",
-            "test_an_illegal_holding_is_refused_and_changes_nothing",
-            "test_no_chain_reads_as_before",
-            "test_ownership_is_asked_at_a_level"
-          ],
-          "cairn/devices/db_domain/tools/client/intention+why.json": {
-            "notified": "n-166825a4bfa9"
-          }
-        }
-      },
-      "hollow_fingerprint": {
-        "95b786416584": "528e91146398126e3c6acdc9c5f18846f9d271e2d9308d961244b1ff5e3256f2"
-      },
-      "hollow_anchor": {
-        "95b786416584": {
-          "anchor_rule": "journal",
-          "anchor_journal": "330104b6325ea44a512c65285000c61ff81a8a91",
-          "anchor_first_build": "0d41511d1e9fe70994ac4164f5c0d49df8c763cc",
-          "commit": "330104b6325ea44a512c65285000c61ff81a8a91"
-        }
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-be9a1e0dbf65/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

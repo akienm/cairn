@@ -32,6 +32,9 @@ PROVES = {"a22eb3c25ccd": {
 }, "3079d630ba0f": {
     "1": "test_a_wake_spawns_its_own_process_once_and_windowless_on_windows",
 }}
+
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/dbproxy/0/bin/dbproxy", "cairn/devices/dbproxy/intention+why.json"]
 T = PROVES[TICKET]
 FAILURES: list[str] = []
 PASSED: set[str] = set()

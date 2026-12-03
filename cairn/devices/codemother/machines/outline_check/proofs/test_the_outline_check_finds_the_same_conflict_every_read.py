@@ -35,7 +35,15 @@ _HERE = Path(__file__).resolve().parent
 _REPO = _HERE.parents[5]
 sys.path.insert(0, str(_REPO))
 
-PROOF_TIMEOUT_S = 1800   # 6 checks x 3 reads, about 25 s a read (measured), plus margin
+# THE BUDGET (ticket f9a4c17044c8): 6 checks x 3 reads x the measured read p90 of 135 s = 2430 s,
+# 10% under 2700. Measured 2026-12-02 on akiendelllinux over 606 recorded reads (median 92 s, about
+# 10K thinking tokens a read), CairnCommons/measurements/outline_check/
+# f9a4c17044c8-reader-read-time-2026-12-02.json. The 25 s a read this line once assumed was never
+# measured by any read, and the proof ran 1842 s against the 1800 s it set. The number is CC's
+# hypothesis (outline 0.6.1, open-5189b727c5e2): the WATCHME probe
+# probes/the_live_reader_proof_fits_its_budget.py reads it from this line and reds when 18 x the
+# live p90 outgrows it.
+PROOF_TIMEOUT_S = 2700
 
 
 class _CallTime:
@@ -55,6 +63,10 @@ from cairn.tools.scratch.scratch import scratch_dir          # noqa: E402
 PROVES = {"3f544e08a783": {
     "1": "test_the_union_of_the_checks_of_784eb_names_the_testing_database_line",
     "2": "test_every_conflict_the_control_is_named_stands_on_a_real_outline_line",
+}, "f9a4c17044c8": {
+    # the reseal fits PROOF_TIMEOUT_S: the control's tooth runs last, so its pass is the whole
+    # proof finishing inside the budget
+    "3": "test_every_conflict_the_control_is_named_stands_on_a_real_outline_line",
 }}
 N = 3
 FIXTURES = _HERE / "fixtures"

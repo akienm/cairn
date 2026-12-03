@@ -495,7 +495,7 @@ def berth_ticket_cursors(*, tickets: Path | None = None,
     if not tdir.is_dir():
         return out
     from cairn.tools.base.ticket_file import plans, read_ticket
-    from cairn.tools.base.ticket_log import field_value  # from_idea is log-bound (284798998ab0)
+    from cairn.tools.base.ticket_file import field_value  # from_idea is log-bound (284798998ab0)
     for tp in plans(tdir):
         try:
             doc = read_ticket(tp)

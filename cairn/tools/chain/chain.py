@@ -39,6 +39,7 @@ import os
 import sys
 import types
 
+from cairn.tools.base.diagnostic import DiagnosticBase
 from cairn.tools.chain import reader as _reader
 from cairn.tools.chain.reader import (  # noqa: F401 — the readers, re-exported for every caller
     BERTHS_ROOT,
@@ -77,7 +78,7 @@ from cairn.tools.chain.reader import (  # noqa: F401 — the readers, re-exporte
 _KNOBS = frozenset({"BERTHS_ROOT", "_commons_mirror", "_INDEX_BUILDS", "_INDEX_CACHE"})
 
 
-class _ForwardKnobs(types.ModuleType):
+class _ForwardKnobs(DiagnosticBase, types.ModuleType):
     def __setattr__(self, name, value):
         if name in _KNOBS:
             setattr(_reader, name, value)

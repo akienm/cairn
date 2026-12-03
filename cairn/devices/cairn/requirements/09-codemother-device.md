@@ -176,6 +176,17 @@
           WHY: encapsulation; a contract is validated once at its own address,
           and the stand-in is the small piece that isolates it. Ticket
           bd1e927fdec8. - akiendelllinux_cc_0
+        - 9.4.2.3.2.3 A build whose measured changes are only deletions is judged
+          on its retire record (1.3.7.1.1.1), not on a reversion tooth, and its
+          hollow reading says it was judged as a retirement. A deletion made
+          outside retire gets its record from retire run against the anchor's
+          bytes: restored aside, the proofs that name it run, and nothing reds.
+          WHY: the only tooth that reds when a deletion is reverted is a proof
+          that the thing stays gone, which 1.3.7.1.1 calls history kept as code.
+          A retired tooth that other tickets' proofs cite hands each citing
+          clause to the neighbour proofs' seals in the same record, and the
+          clause stays covered while those seals stand green.
+          CC's decision (ticket 7d2c7178ee9f). - akienasus_cc_0
       - 9.4.2.3.3 Seals: one current validation per proof, beside the proof. A seal
         holds while the code it measured is unchanged.
         - 9.4.2.3.3.1 A seal is host independent: one record per proof, whichever

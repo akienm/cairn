@@ -1,8 +1,8 @@
 [
   {
     "claim": "proof test_the_inspector_reaches_no_fire_path.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-02T23:38:26",
+    "caller": "cairn test",
+    "date": "2026-12-02T23:40:42",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
@@ -15,7 +15,7 @@
         "the_closure_check_bites"
       ],
       "teeth_red": [],
-      "test": "test-19090ad8074c",
+      "test": "test-c2b383b4da63",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -31,12 +31,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-19090ad8074c",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c2b383b4da63",
       "scans": [
         "cairn/devices/codemother/machines/build_inspector/inspector.py",
         "cairn/tools/question/records.py",
@@ -74,7 +75,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1341590-y456ug9t/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1378725-0mm3bi4p/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -83,28 +84,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2982137347,
-          "disk_bytes": 3150290944,
+          "bytes": 2982139442,
+          "disk_bytes": 3150311424,
           "entries": 65180,
           "builds": 1,
-          "reuses": 43
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-19090ad8074c/sealed"
-      },
-      "reseal_closed": {
-        "proof_sha256": "8ae8f32554bea5d1233f16feb0bf3f70fe292d140f4330bf7de94b8b3823c347",
-        "opened": "2026-12-02T22:56:37",
-        "last_red": "2026-12-02T22:56:37",
-        "passes": 1,
-        "rung": 3,
-        "trouble": "seal-red-cairn-devices-codemother-machines-build-inspector-proofs-test-the-inspector-reaches-no-fire-path",
-        "ruling": null,
-        "closed_at": "2026-12-02T23:38:26",
-        "closed_by": "cairn test --reseal",
-        "closed_proof_sha256": "8ae8f32554bea5d1233f16feb0bf3f70fe292d140f4330bf7de94b8b3823c347"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c2b383b4da63/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -69,6 +69,9 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/tools/base/intention+why.json"]
+
 _SCRATCH = contextlib.ExitStack()
 NOW = datetime(2026, 9, 18, 12, 0, tzinfo=timezone.utc)
 FIXTURE_DEVICES = ("fx_sleep_a", "fx_sleep_b", "fx_sleep_c")

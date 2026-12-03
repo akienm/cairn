@@ -111,6 +111,26 @@ def open_questions(entries: list[dict]) -> list[dict]:
 # ---------------------------------------------------------------------------
 # the reader (D5, D6) — injectable, so a proof never reaches this one
 
+# THE READ'S TIME, EXPLAINED (ticket f9a4c17044c8). Measured 2026-12-02: over 606 reads the median
+# was 92 s and the p90 135 s, about 10K thinking tokens a read, and the record could not show why,
+# because only cost and duration_ms were kept. The envelope also says how long the API took, how
+# many turns it ran and what it spent; a field the envelope lacks is absent here, never a raise.
+_USAGE = ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens", "output_tokens")
+
+
+def _read_time(env_doc: dict) -> dict:
+    out = {k: env_doc[k] for k in ("duration_api_ms", "num_turns") if k in env_doc}
+    u = env_doc.get("usage")
+    if isinstance(u, dict):
+        usage = {k: u[k] for k in _USAGE if k in u}
+        details = u.get("output_tokens_details")
+        if isinstance(details, dict) and "thinking_tokens" in details:
+            usage["thinking_tokens"] = details["thinking_tokens"]
+        if usage:
+            out["usage"] = usage
+    return out
+
+
 def claude_reader(prompt_text: str, schema_doc: dict) -> tuple[dict | None, dict]:
     """One read through the claude CLI, the rehearsal's cheapest model, the prompt on stdin,
     CLAUDECODE unset so it runs outside this session. Returns ``(structured_output or None,
@@ -138,6 +158,7 @@ def claude_reader(prompt_text: str, schema_doc: dict) -> tuple[dict | None, dict
         "is_error": env_doc.get("is_error"),
         "session_id": env_doc.get("session_id"),
     })
+    meta.update(_read_time(env_doc))
     if env_doc.get("is_error"):
         meta["error"] = str(env_doc.get("result"))[-300:]
         return None, meta

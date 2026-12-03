@@ -2,22 +2,21 @@
   {
     "claim": "proof test_the_reader_meta_keeps_its_usage.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-03T09:25:44",
+    "date": "2026-12-03T10:17:46",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
+      "returncode": 0,
       "wall_s": 0.187,
-      "stdout_tail": "FAIL test_the_reader_meta_carries_the_envelopes_usage AssertionError({'model': 'claude-haiku-4-5-20251001', 'rc': 0, 'cost_usd': 0.18, 'duration_ms': 131004, 'is_error': False, 'session_id': '0badc0ff-ee00-4000-8000-000000000001'})\nok test_an_envelope_without_usage_still_reads\nFAIL test_the_probe_reds_a_read_p90_that_outgrows_the_budget FileNotFoundError(2, 'No such file or directory')\n2 failed",
+      "stdout_tail": "ok test_the_reader_meta_carries_the_envelopes_usage\nok test_an_envelope_without_usage_still_reads\nok test_the_probe_reds_a_read_p90_that_outgrows_the_budget\n0 failed",
       "stderr_tail": "",
       "teeth_green": [
-        "test_an_envelope_without_usage_still_reads"
-      ],
-      "teeth_red": [
         "test_the_reader_meta_carries_the_envelopes_usage",
+        "test_an_envelope_without_usage_still_reads",
         "test_the_probe_reds_a_read_p90_that_outgrows_the_budget"
       ],
-      "test": "test-1efdbf23c5e4",
+      "teeth_red": [],
+      "test": "test-21b668677912",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -38,20 +37,16 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1efdbf23c5e4",
-      "scans_refused": [
-        {
-          "glob": "cairn/devices/codemother/machines/outline_check/probes/the_live_reader_proof_fits_its_budget.py",
-          "why": "matches no file"
-        }
-      ],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-21b668677912",
       "scans": [
+        "cairn/devices/codemother/machines/outline_check/probes/the_live_reader_proof_fits_its_budget.py",
         "cairn/devices/codemother/machines/outline_check/proofs/test_the_outline_check_finds_the_same_conflict_every_read.py"
       ],
-      "source_fingerprint": "d17421114e2b4b21e8804bf9fe0691ef6dacd94502e797e220efdf2ae2e3d5ff",
+      "source_fingerprint": "4f23365b42df9d1a4a674bf8527c7205cf4ab2a5861b373aaebe66b47eae18db",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/outline_check/__init__.py",
         "cairn/devices/codemother/machines/outline_check/outline_check.py",
+        "cairn/devices/codemother/machines/outline_check/probes/the_live_reader_proof_fits_its_budget.py",
         "cairn/devices/codemother/machines/outline_check/proofs/test_the_outline_check_finds_the_same_conflict_every_read.py",
         "cairn/devices/codemother/machines/outline_check/proofs/test_the_reader_meta_keeps_its_usage.py"
       ],
@@ -62,6 +57,9 @@
         "cairn/tools/artifact": "39bc82024fe7c74f824f220c5a8c053153f53bd4017face0d82c68571b01da56",
         "cairn/tools/base": "89cc50c794a95b0cb4ba7beee190f10ff38bfa47a05186481d6c1c9122a77296",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
+        "cairn/tools/chain": "8567963604786e108a0cbfded949197b6ef4538f5698ff7d870bdba2fef483d6",
+        "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
+        "cairn/tools/orient": "8b7a92f967add79515a266724d53fdc572e0f27204f953d3aa26e1b8f5c5cf81",
         "cairn/tools/question": "f7487a452b9fc22b5c51bbb2a56070ad618c12d666c9614372477dcdbd53db1f",
         "cairn/tools/scratch": "2ada9608199a96e4c8ce9de2da5b1d348db429a2311e4cbfa8697696fd37096c",
         "cairn/tools/system_word": "2f7b98d7dac6870a75ec1269e7b4235cfde8be35e21759f24443c25b884ed0be",
@@ -70,7 +68,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2074854-r_v7nwuc/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2110625-qml71az0/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -79,25 +77,28 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 159076640,
-          "disk_bytes": 215343104,
-          "entries": 22032,
+          "bytes": 159217676,
+          "disk_bytes": 215519232,
+          "entries": 22047,
           "builds": 1,
-          "reuses": 1
+          "reuses": 10
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-1efdbf23c5e4/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-21b668677912/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "1c338a1eac906e6ff18f876a165e58e00dd5834db772dbc74ae660597af12d3a",
         "opened": "2026-12-03T08:52:21",
         "last_red": "2026-12-03T09:25:44",
         "passes": 2,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-codemother-machines-outline-check-proofs-test-the-reader-meta-keeps-its-usage",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-03T10:17:46",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "1c338a1eac906e6ff18f876a165e58e00dd5834db772dbc74ae660597af12d3a"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

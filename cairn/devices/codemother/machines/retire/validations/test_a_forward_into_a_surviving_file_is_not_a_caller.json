@@ -1,21 +1,21 @@
 [
   {
     "claim": "proof test_a_forward_into_a_surviving_file_is_not_a_caller.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-03T16:25:35",
+    "caller": "cairn test",
+    "date": "2026-12-03T16:26:10",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.208,
-      "stdout_tail": "RETIRED\n  deleted   cairn/tools/s/sieve.py\n  green    cairn/tools/n/proofs/test_names_it.py\nnothing committed: commit the deletion by path\nrecord: measurements/retire/aaaaaaaaaaaa-20261203T232533566244Z.json\nRESTORED — a caller turned red with the targets gone\n  CALLER   tickets/bbbbbbbbbbbb-a-rename.json forwards cairn/old/sieve.py\nrecord: measurements/retire/aaaaaaaaaaaa-20261203T232533588419Z.json\n  PASS  test_a_forward_into_a_surviving_file_is_not_a_caller",
+      "wall_s": 0.183,
+      "stdout_tail": "RETIRED\n  deleted   cairn/tools/s/sieve.py\n  green    cairn/tools/n/proofs/test_names_it.py\nnothing committed: commit the deletion by path\nrecord: measurements/retire/aaaaaaaaaaaa-20261203T232609694848Z.json\nRESTORED — a caller turned red with the targets gone\n  CALLER   tickets/bbbbbbbbbbbb-a-rename.json forwards cairn/old/sieve.py\nrecord: measurements/retire/aaaaaaaaaaaa-20261203T232609715854Z.json\n  PASS  test_a_forward_into_a_surviving_file_is_not_a_caller",
       "stderr_tail": "",
       "teeth_green": [
         "cairn/tools/n/proofs/test_names_it.py",
         "test_a_forward_into_a_surviving_file_is_not_a_caller"
       ],
       "teeth_red": [],
-      "test": "test-dbe6a82526dd",
+      "test": "test-9b972eaf8d0e",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -31,12 +31,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-dbe6a82526dd",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-9b972eaf8d0e",
       "source_fingerprint": "864ed1d7420a2775b531a9b888e9a001b8fc4bd3f7cc222cc8923cbf514928a7",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/retire/__init__.py",
@@ -53,7 +54,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2533533-hyez8rql/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2534125-o_a_x9fu/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -62,8 +63,8 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 159780248,
-          "disk_bytes": 216256512,
+          "bytes": 159781670,
+          "disk_bytes": 216260608,
           "entries": 22126,
           "builds": 1,
           "reuses": 0
@@ -71,19 +72,7 @@
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-dbe6a82526dd/sealed"
-      },
-      "reseal_closed": {
-        "proof_sha256": "6a7427b13bd45ce36f6f172fe5e45f86115ff58f9f02c9af859e90cf57a00e3a",
-        "opened": "2026-12-03T16:21:44",
-        "last_red": "2026-12-03T16:21:44",
-        "passes": 1,
-        "rung": 3,
-        "trouble": "seal-red-cairn-devices-codemother-machines-retire-proofs-test-a-forward-into-a-surviving-file-is-not-a-caller",
-        "ruling": null,
-        "closed_at": "2026-12-03T16:25:35",
-        "closed_by": "cairn test --reseal",
-        "closed_proof_sha256": "6a7427b13bd45ce36f6f172fe5e45f86115ff58f9f02c9af859e90cf57a00e3a"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-9b972eaf8d0e/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

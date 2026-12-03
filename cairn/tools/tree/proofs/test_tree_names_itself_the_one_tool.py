@@ -39,6 +39,9 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/tools/tree/intention+why.json"]
+
 FAILURES: list[str] = []
 
 

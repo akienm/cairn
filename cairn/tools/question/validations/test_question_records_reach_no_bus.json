@@ -1,0 +1,95 @@
+[
+  {
+    "claim": "proof test_question_records_reach_no_bus.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-02T21:17:51",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "stdout_tail": "  FAIL  the_question_records_reach_no_bus\n        ValueError: reaches: 'cairn/tools/question/records.py' is not in the graph (1497 files) — a walk from a file the scan never read would return an empty closure that looks like a clean one\n  FAIL  question_re_exports_every_reader\n        ModuleNotFoundError: No module named 'cairn.tools.question.records'\n  PASS  the_closure_check_bites\n        fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py imports ['cairn.tools.bus_client.remote']; fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py -> cairn/tools/bus_client/remote.py imports ['socket']; fx/reader.py -> fx/writer.py imports ['cairn.devices.codemother.tools.commons_client.client']\n  PASS  fold_spells_the_forward_slash\n        'C:/Users/akien/x.json'\n2 failed",
+      "stderr_tail": "",
+      "teeth_green": [
+        "the_closure_check_bites",
+        "fold_spells_the_forward_slash"
+      ],
+      "teeth_red": [
+        "the_question_records_reach_no_bus",
+        "question_re_exports_every_reader"
+      ],
+      "test": "test-117681c3bf68",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": []
+      },
+      "conditions": {
+        "proof": "54994b713a15c4621fa74cc3ae89f3b9ea223df831b532983a4f25e99a2a07b9",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-117681c3bf68",
+      "source_fingerprint": "a6e238d5b7e9eda24a04ebbc576268f79568097e127a5c683067ffd37926dcc6",
+      "fingerprint_closure": [
+        "cairn/tools/question/__init__.py",
+        "cairn/tools/question/proofs/test_question_records_reach_no_bus.py",
+        "cairn/tools/question/question.py"
+      ],
+      "reached": {
+        "cairn/devices/tester": "d5f0a7f5e40acabcdb5d80f202c6121180dc44d0f45bd1d3303eaf8bb28d872b",
+        "cairn/tools/artifact": "39bc82024fe7c74f824f220c5a8c053153f53bd4017face0d82c68571b01da56",
+        "cairn/tools/base": "333c210278b7c238b7f515f85dd579a532024e1cb6e5b8985e08d8c3252ddd7d",
+        "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
+        "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
+        "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
+        "cairn/tools/import_sieve": "24affc98c2661117eee57acc913d97ef89ea948b25788401a1c705e61ffc9f11",
+        "cairn/tools/system_word": "2f7b98d7dac6870a75ec1269e7b4235cfde8be35e21759f24443c25b884ed0be",
+        "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1141595-t7zj1bun/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 2979204821,
+          "disk_bytes": 3147120640,
+          "entries": 65085,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-117681c3bf68/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "54994b713a15c4621fa74cc3ae89f3b9ea223df831b532983a4f25e99a2a07b9",
+        "opened": "2026-12-02T21:17:52",
+        "last_red": "2026-12-02T21:17:52",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-tools-question-proofs-test-question-records-reach-no-bus",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

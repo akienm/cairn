@@ -26,8 +26,14 @@ printed, none stopping at the first red:
        983 .py, p50 7799 vs 8436 us. With server.py alone reverted the now tree read 8598 us,
        so the gap was the walk, not the bus. ``_trees`` copies each path only one tree holds
        into the other, so the trees differ only in bytes at the paths both commits hold.
-  (e)  the bound still bites: a third tree, the now tree with a 2 ms sleep planted at the top
-       of ``_Handler.handle``, benched in the same rounds, reads p50 > pre * 1.10.
+  (e)  the bound still bites: a third tree, the now tree with a sleep planted at the top of
+       ``_Handler.handle``, reads p50 > pre * 1.10 against pre rounds benched beside it. The
+       sleep is SIZED FROM THIS RUN'S MEASUREMENT (ticket 64630aa04ad6): after (c)'s rounds,
+       plant = max(PLANT_FLOOR * p_pre, 0.10 * p_pre + PLANT_SPREADS * spread), where spread is
+       max - min of the pre rounds, so the planted p50 clears the bound by a few spreads at
+       any baseline (about two thirds of the plant reaches the p50; see PLANT_FLOOR). Measured 2026-12-03 on akiendelllinux: a fixed 2 ms plant against an
+       18-20 ms round trip sat on the bound itself; planted p50 cleared it by 0.7 ms on
+       2026-11-29 and missed by 0.4 ms on 2026-12-03 (bound 19471 us, planted 19063 us).
 
 Run:  python3 cairn/devices/cairn/machines/bus/proofs/test_the_bus_speaks_tcp.py
 """
@@ -57,6 +63,10 @@ PROVES = {
         "1": "the two latency trees hold the same set of file paths under cairn/ and bin/",
         "2": "over equal trees the now tree's Unix-socket p50 is within 10% of the pre tree's",
         "3": "a planted 2 ms sleep at the top of _Handler.handle reds the 10% bound",
+    },
+    # The key text is the red ticket's; the plant is now sized from the run's measurement (tooth e).
+    "64630aa04ad6": {
+        "1": "a planted 2 ms sleep at the top of _Handler.handle reds the 10% bound",
     },
 }
 
@@ -353,11 +363,24 @@ def _trees(base: Path) -> tuple[Path, Path]:
 
 
 _PLANT_AT = "    def handle(self) -> None:\n"
-_PLANT = "        __import__('time').sleep(0.002)  # planted by tooth (e), ticket 1bfbc0832d8c\n"
+_PLANT = "        __import__('time').sleep({s:.6f})  # planted by tooth (e), tickets 1bfbc0832d8c, 64630aa04ad6\n"
+# Measured 2026-12-03 on akiendelllinux: about two thirds of a sleep in handle reaches the p50
+# (a 3441 us plant raised it 2296 us; a 2000 us plant, 1362 us). At a 20% floor the planted p50
+# cleared the bound by 517 us against a 546 us spread of the pre rounds beside it; so the floor
+# is 30% and the spread term 5, which after the two-thirds transfer clears by about 3 spreads.
+PLANT_FLOOR = 0.30     # the plant is never under 30% of the pre-build p50
+PLANT_SPREADS = 5      # and adds five spreads of the pre rounds above the 10% bound
 
 
-def _planted(now: Path, base: Path) -> Path:
-    """A copy of the now tree with a 2 ms sleep at the top of ``_Handler.handle``."""
+def plant_seconds(pre_rounds: list[float]) -> float:
+    """The plant, from this run's pre-build rounds (microseconds): never on the bound's edge."""
+    p_pre = statistics.median(pre_rounds)
+    spread = max(pre_rounds) - min(pre_rounds)
+    return max(PLANT_FLOOR * p_pre, 0.10 * p_pre + PLANT_SPREADS * spread) / 1e6
+
+
+def _planted(now: Path, base: Path, seconds: float) -> Path:
+    """A copy of the now tree with a ``seconds`` sleep at the top of ``_Handler.handle``."""
     slow = base / "tree-slow"
     if slow.exists():
         shutil.rmtree(slow)
@@ -369,7 +392,7 @@ def _planted(now: Path, base: Path) -> Path:
     if at < 0 or i < 0:
         raise AssertionError(f"no _Handler.handle to plant in: {server}")
     i += len(_PLANT_AT)
-    server.write_text(text[:i] + _PLANT + text[i:], encoding="utf-8")
+    server.write_text(text[:i] + _PLANT.format(s=seconds) + text[i:], encoding="utf-8")
     return slow
 
 
@@ -391,11 +414,19 @@ def tooth_c_latency(base: Path) -> None:
     ok(PROVES["1bfbc0832d8c"]["1"], in_pre == in_now,
        f"pre-only {sorted(in_pre - in_now)[:5]} ({len(in_pre - in_now)}), "
        f"now-only {sorted(in_now - in_pre)[:5]} ({len(in_now - in_pre)}); {len(in_now)} paths")
-    slow_tree = _planted(now_tree, base / "c-trees")
-    pre, now, slow = [], [], []
+    pre, now, slow, pre_e = [], [], [], []
     for rnd in range(_ROUNDS):
-        for tree, out in ((pre_tree, pre), (now_tree, now), (slow_tree, slow)):
+        for tree, out in ((pre_tree, pre), (now_tree, now)):
             home = base / f"c-{tree.name}-{rnd}"
+            try:
+                out.append(_bench(home, False, repo=tree))
+            finally:
+                _stop(home)
+    plant = plant_seconds(pre) if all(x == x for x in pre) else 0.002
+    slow_tree = _planted(now_tree, base / "c-trees", plant)
+    for rnd in range(_ROUNDS):
+        for tree, out in ((pre_tree, pre_e), (slow_tree, slow)):
+            home = base / f"e-{tree.name}-{rnd}"
             try:
                 out.append(_bench(home, False, repo=tree))
             finally:
@@ -406,15 +437,19 @@ def tooth_c_latency(base: Path) -> None:
     finally:
         _stop(thome, no_unix=True)
     p_pre, p_now, p_slow = statistics.median(pre), statistics.median(now), statistics.median(slow)
-    print(f"         unix p50 pre-build {p_pre:.0f} us, now {p_now:.0f} us, planted {p_slow:.0f} us "
-          f"(rounds {[round(x) for x in pre]} / {[round(x) for x in now]} / "
+    p_pre_e = statistics.median(pre_e)
+    print(f"         unix p50 pre-build {p_pre:.0f} us, now {p_now:.0f} us "
+          f"(rounds {[round(x) for x in pre]} / {[round(x) for x in now]}, pre spread "
+          f"{max(pre) - min(pre):.0f} us); plant {plant * 1e6:.0f} us; beside it pre-build "
+          f"{p_pre_e:.0f} us, planted {p_slow:.0f} us (rounds {[round(x) for x in pre_e]} / "
           f"{[round(x) for x in slow]}); tcp loopback p50 {tcp:.0f} us")
     within = p_pre == p_pre and p_now == p_now and p_now <= p_pre * 1.10
     ok(PROVES["5183005fa134"]["c"], within and tcp == tcp,
        f"pre={p_pre:.0f}us now={p_now:.0f}us tcp={tcp:.0f}us")
     ok(PROVES["1bfbc0832d8c"]["2"], within, f"pre={p_pre:.0f}us now={p_now:.0f}us")
-    ok(PROVES["1bfbc0832d8c"]["3"], p_pre == p_pre and p_slow == p_slow and p_slow > p_pre * 1.10,
-       f"pre={p_pre:.0f}us planted={p_slow:.0f}us (bound {p_pre * 1.10:.0f}us)")
+    ok(PROVES["1bfbc0832d8c"]["3"], p_pre_e == p_pre_e and p_slow == p_slow and p_slow > p_pre_e * 1.10,
+       f"pre={p_pre_e:.0f}us planted={p_slow:.0f}us plant={plant * 1e6:.0f}us "
+       f"(bound {p_pre_e * 1.10:.0f}us)")
 
 
 def main() -> int:

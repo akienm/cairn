@@ -741,6 +741,9 @@ PROVES = {
     }
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/aider_shim/driver.py"]
+
 
 if __name__ == "__main__":
     raise SystemExit(main())

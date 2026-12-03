@@ -41,6 +41,9 @@ PROVES = {"ea19fc079c0b": {
     "2": "test_the_door_proof_asks_over_the_bus",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/aider_shim/proofs/test_no_direct_reach.py"]
+
 FAILURES: list[str] = []
 
 

@@ -45,6 +45,9 @@ PROVES = {"ab32ccdc4504": {
 }, "24f60e45304c": {"1": "test_clause_3_standing_shapes_key_as_at_head"},
    "af7a9e030bb5": {"1": "test_clause_3_standing_shapes_key_as_at_head"}}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/tools/proof_coverage/proofs/fixtures/clause_keys_at_head.json"]
+
 SNAPSHOT = Path(__file__).resolve().parent / "fixtures" / "clause_keys_at_head.json"
 
 FAILURES: list[str] = []

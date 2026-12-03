@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_clause_keys_come_from_falsifier_clauses.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-03T14:52:27",
+    "caller": "cairn test",
+    "date": "2026-12-03T16:01:03",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.47,
+      "wall_s": 0.804,
       "stdout_tail": "  PASS  test_clause_1_clause_keys_are_read_as_data  — clauses {n:1,2,3} key ['1', '2', '3'] (the '(7)' inside a claim is not a key)\n  PASS  test_clause_2_a_decide_line_still_adds_a_key  — with the decide line the keys are ['1', '2', '3', '4']\n  PASS  test_clause_3_standing_shapes_key_as_at_head  — 637 of 657 snapshot tickets compared, 0 re-keyed []; synthetic failing: []\n  PASS  test_clause_4_an_added_key_lands_once_after_the_falsifiers  — two decide lines adding (4) key ['1', '2', '3', '4']\nPASS: 0 failing",
       "stderr_tail": "",
       "teeth_green": [
@@ -18,7 +18,7 @@
         "0 failing"
       ],
       "teeth_red": [],
-      "test": "test-f26655cb79d5",
+      "test": "test-a7f075d6373b",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -28,34 +28,45 @@
         "tables": []
       },
       "conditions": {
-        "proof": "cb3de1fde7fead64eb40fe22236f89835155218e06b2276c31eb3d004611b370",
+        "proof": "4072918b44495e8770e88f340b9a581667ab3a427c59666fa0891cb60af65cbc",
         "fixtures": "c1bd78cbbf190f2f341e10c6a669eba5dcb309ade14763372b107c95d49a0324",
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-f26655cb79d5",
-      "source_fingerprint": "5dfe341dae7ec0bb2df673d30ce92ea8aea148019df6e193a252ec2cdc8c6011",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a7f075d6373b",
+      "scans": [
+        "cairn/tools/proof_coverage/proofs/fixtures/clause_keys_at_head.json"
+      ],
+      "source_fingerprint": "f94102549e39490bfc8c524a9d7a6e872eb38f4cf7f42725df20f54eb5d6b821",
       "fingerprint_closure": [
         "cairn/tools/proof_coverage/__init__.py",
         "cairn/tools/proof_coverage/proof_coverage.py",
+        "cairn/tools/proof_coverage/proofs/fixtures/clause_keys_at_head.json",
         "cairn/tools/proof_coverage/proofs/test_clause_keys_come_from_falsifier_clauses.py"
       ],
       "reached": {
         "cairn/devices/tester": "fbb2cd19d65cfc7e02e1690dc2223f24e662571420c0488a70037f674ce0d404",
         "cairn/tools/base": "89cc50c794a95b0cb4ba7beee190f10ff38bfa47a05186481d6c1c9122a77296",
-        "cairn/tools/system_word": "2f7b98d7dac6870a75ec1269e7b4235cfde8be35e21759f24443c25b884ed0be",
+        "cairn/tools/system_word": "f797803c12af24d5034ab8e463653c3ad3cad1ea99fb7a633ae32d9ee3efe80b",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2355633-ph2e0g0g/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2480891-38pdm0fm/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -64,16 +75,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 159632513,
-          "disk_bytes": 216018944,
-          "entries": 22094,
+          "bytes": 159694278,
+          "disk_bytes": 216129536,
+          "entries": 22112,
           "builds": 1,
-          "reuses": 59
+          "reuses": 1
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-f26655cb79d5/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a7f075d6373b/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

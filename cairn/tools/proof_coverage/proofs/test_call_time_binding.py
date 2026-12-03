@@ -45,6 +45,13 @@ PROVES = {
     }
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = [
+    "skills/sail/SKILL.md",
+    "cairn/tools/proof_coverage/intention+why.json",
+    "cairn/devices/tester/intention+why.json",
+]
+
 TICKET = "c5b6b128a376"
 COMMONS = REPO_ROOT.parent / "CairnCommons"
 _SCRATCH: list[tempfile.TemporaryDirectory] = []

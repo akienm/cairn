@@ -2,19 +2,19 @@
   {
     "claim": "proof test_clearance_admits_a_reading_judged_as_a_retirement.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-03T14:22:57",
+    "date": "2026-12-03T14:31:52",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.253,
-      "stdout_tail": "  FAIL test_clearance_admits_a_reading_judged_as_a_retirement: TypeError: hollow_lacks() got an unexpected keyword argument 'commons_root'\nRED (1 failed)",
+      "returncode": 0,
+      "wall_s": 0.099,
+      "stdout_tail": "  ok   test_clearance_admits_a_reading_judged_as_a_retirement\nGREEN",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_clearance_admits_a_reading_judged_as_a_retirement"
       ],
-      "test": "test-c153477d00b0",
+      "teeth_red": [],
+      "test": "test-8c86d85a2de3",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -35,8 +35,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c153477d00b0",
-      "source_fingerprint": "8c334e8283dad013f8281e957ca4a87e402ebf108860971eb1c6f838138f17a7",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8c86d85a2de3",
+      "source_fingerprint": "c03fe252b239358ec0e406dcb5a8f19172d5a1737fe830a48e564df02daddb4f",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/clearance/__init__.py",
         "cairn/devices/codemother/machines/clearance/clearance.py",
@@ -44,19 +44,19 @@
       ],
       "reached": {
         "cairn/devices/codemother": "7401b9f2e7b023e108520a790828071f6405b42f55591ec3abdebed0ff1274c7",
-        "cairn/devices/tester": "a656789ddca8343ef9abcf7f7ef5384756c12e4298e4cbc0f9fa98ba097b8407",
+        "cairn/devices/tester": "4e820ab37bc61cf2d37975589e28aad0668096ce91459e2cbb4b914f63d13b03",
         "cairn/machines/learning_block": "e15724f626a14c3e15d5df3fc8aaae785f85216dfb9cb799c64972a8f2482133",
         "cairn/tools/base": "89cc50c794a95b0cb4ba7beee190f10ff38bfa47a05186481d6c1c9122a77296",
         "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
-        "cairn/tools/proof_coverage": "5d4f42955495b4905f60594f69cbf934200fc678c5632ae72daf192e19550995",
+        "cairn/tools/proof_coverage": "108e5bbc356ef957037801f24a77dfa967a4c2e2bb6d31946dec827536722abc",
         "cairn/tools/system_word": "2f7b98d7dac6870a75ec1269e7b4235cfde8be35e21759f24443c25b884ed0be",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2334989-s95hal_p/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2355633-4z2oj0zy/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -65,25 +65,28 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 159580382,
-          "disk_bytes": 215953408,
-          "entries": 22087,
+          "bytes": 159632513,
+          "disk_bytes": 216018944,
+          "entries": 22094,
           "builds": 1,
-          "reuses": 1
+          "reuses": 6
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c153477d00b0/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8c86d85a2de3/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "78b879932fecacbbb9b71550a207c1b06269bcf0088a1011f2e027dbbc875267",
         "opened": "2026-12-03T14:22:57",
         "last_red": "2026-12-03T14:22:57",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-codemother-machines-clearance-proofs-test-clearance-admits-a-reading-judged-as-a-retirement",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-03T14:31:52",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "78b879932fecacbbb9b71550a207c1b06269bcf0088a1011f2e027dbbc875267"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

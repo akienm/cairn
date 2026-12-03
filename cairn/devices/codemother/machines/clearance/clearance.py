@@ -691,7 +691,7 @@ def _approval_holds(tid: str, qid, root) -> bool:
 
 
 def hollow_lacks(ticket: dict, named, *, repo_root=None, seal_reader=None,
-                 question_root=None) -> list[dict]:
+                 question_root=None, commons_root=None) -> list[dict]:
     """The third PROVED rule, on its own so a proof can fire it without a whole crossing.
 
     A CODE-SEAM AND NOTHING ELSE. A concept-piece is proved by people reading it — there is
@@ -769,6 +769,33 @@ def hollow_lacks(ticket: dict, named, *, repo_root=None, seal_reader=None,
                 "from the green a build with the work reverted would also print. FIX, one "
                 f"command: `cairn test --hollow {tid} --seal`",
                 proof=str(one)))
+            continue
+        if reading.get("judged_as") == "retirement":
+            # A DELETION-ONLY BUILD IS JUDGED ON ITS RETIRE RECORD (ticket 7d2c7178ee9f; outline
+            # 9.4.2.3.2.3). Covered only when the record it names stands in the commons and the
+            # reading names no caller; the record is re-read, never taken on the reading's word.
+            croot = Path(commons_root) if commons_root is not None \
+                else Path(repo_root).parent / "CairnCommons"
+            rec, callers = reading.get("record"), reading.get("callers")
+            why = None
+            if not isinstance(rec, str) or not rec or not (croot / rec).is_file():
+                why = f"the retire record {rec!r} does not resolve under {croot}"
+            elif not isinstance(callers, list) or callers:
+                why = f"the reading names callers {callers!r}"
+            else:
+                try:
+                    body = json.loads((croot / rec).read_text(encoding="utf-8"))
+                except (OSError, ValueError) as exc:
+                    body, why = None, f"the retire record {rec} does not parse ({exc})"
+                if isinstance(body, dict) and body.get("callers"):
+                    why = f"the retire record {rec} names callers {body.get('callers')!r}"
+            if why:
+                out.append(_lack(
+                    tid, "hollow_retirement_unproven",
+                    f"the retirement reading for {tid} names a retire record with no caller",
+                    f"{why}. FIX: `cairn codemother retire --restored <anchor> --ticket {tid} "
+                    f"<deleted paths>`, then `cairn test --hollow {tid} --seal`",
+                    proof=str(one), record=rec))
             continue
         if not reading:
             # A READING THAT NAMES NO FILE MEASURED NOTHING, and the instrument says so

@@ -15,7 +15,9 @@ were already on disk before anything crossed (cairn/devices/codemother/machines/
   proved  (close.sh, before the cross, exit 6): every plan-named proof whose PROVES declares this
           ticket must have a latest seal carrying a non-empty evidence.hollow[<id>]. An absent
           reading is clearance's hollow_evidence_absent; an empty one is hollow_nothing_measured.
-          An unsealed proof is skipped, as clearance skips it: other rules already red it.
+          An unsealed proof is skipped, as clearance skips it: other rules already red it. A
+          reading judged as a retirement (7d2c7178ee9f) is ready only when its retire record
+          resolves under the commons and names no caller (clearance: hollow_retirement_unproven).
 
 This reads records and crosses nothing. Clearance stays the gate (Law 6). It imports no
 codemother or tester code (RULE 1); latest_seal is a tool.
@@ -94,6 +96,23 @@ def _declares(proof: Path, tid: str) -> bool:
     return False
 
 
+def _retirement_unproven(reading: dict, commons: str) -> str | None:
+    """Why a reading judged as a retirement (ticket 7d2c7178ee9f) is not ready, or None. Its
+    record must stand under the commons and name no caller, and the reading must name none."""
+    rec, callers = reading.get("record"), reading.get("callers")
+    if not isinstance(rec, str) or not rec or not (Path(commons) / rec).is_file():
+        return f"names a retire record {rec!r} that does not resolve under {commons}"
+    if not isinstance(callers, list) or callers:
+        return f"names callers {callers!r}"
+    try:
+        body = json.loads((Path(commons) / rec).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        return f"names a retire record {rec} that does not parse ({e})"
+    if isinstance(body, dict) and body.get("callers"):
+        return f"names a retire record {rec} whose callers are {body.get('callers')!r}"
+    return None
+
+
 def proved_lacks(tid: str, commons: str) -> list[str]:
     from cairn.tools.base.validation import latest_seal
     plan = _plan(tid, commons)
@@ -111,6 +130,12 @@ def proved_lacks(tid: str, commons: str) -> list[str]:
         if not isinstance(reading, dict):
             out.append(f"{rel}: no hollow reading for {tid} on its seal (clearance: hollow_evidence_absent). "
                        f"FIX: `bin/cairn test --hollow {tid} --seal`")
+        elif reading.get("judged_as") == "retirement":
+            why = _retirement_unproven(reading, commons)
+            if why:
+                out.append(f"{rel}: the retirement reading for {tid} {why} (clearance: "
+                           f"hollow_retirement_unproven). FIX: `cairn codemother retire --restored "
+                           f"<anchor> --ticket {tid} <deleted paths>`, then re-seal the hollow")
         elif not reading:
             out.append(f"{rel}: an empty hollow reading for {tid} on its seal (clearance: "
                        f"hollow_nothing_measured). FIX: name the files the build writes, then re-seal the hollow")

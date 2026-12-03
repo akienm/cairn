@@ -1081,6 +1081,96 @@ def _link_dir(link: Path, target: Path) -> None:
         _winapi.CreateJunction(str(target), str(link))
 
 
+# ── the deletion-only build (ticket 7d2c7178ee9f) ────────────────────────────────────────────
+RETIRE_RECORDS = "measurements/retire"
+
+
+def _deletions(files: list[str], commit: str, repo_root: Path, *, instrument=frozenset(),
+               read_by: str = "") -> dict[str, str] | None:
+    """{file: "whole"|"within"} when every measured change from ``commit`` to HEAD is a deletion,
+    else None. A file gone at HEAD is a whole deletion; one still there whose diff adds no line
+    and removes some is a within-file one. A file absent at both ends changed nothing and is
+    passed over; any added line, or a file the anchor lacks and HEAD holds, is not a deletion."""
+    out: dict[str, str] = {}
+    for rel in files:
+        if _classify(rel, instrument=instrument, read_by=read_by) is not None:
+            continue
+        was, now = _at_anchor(repo_root, commit, rel), (Path(repo_root) / rel).is_file()
+        if not was:
+            if now:
+                return None
+            continue
+        if not now:
+            out[rel] = "whole"
+            continue
+        stat = _git_ok(repo_root, "diff", "--numstat", commit, "HEAD", "--", rel).stdout.split()
+        if len(stat) < 2 or not stat[0].isdigit() or not stat[1].isdigit():
+            return None
+        added, removed = int(stat[0]), int(stat[1])
+        if added or not removed:
+            return None
+        out[rel] = "within"
+    return out or None
+
+
+def latest_retire_record(tid: str, commons: Path) -> Path | None:
+    """The newest ``measurements/retire/<tid>-<UTC stamp>.json`` (the stamp sorts), or None."""
+    d = Path(commons) / RETIRE_RECORDS
+    hits = sorted(d.glob(f"{tid}-*.json")) if d.is_dir() else []
+    return hits[-1] if hits else None
+
+
+def _covers(targets: list[str], rel: str) -> bool:
+    return any(rel == t.rstrip("/") or rel.startswith(t.rstrip("/") + "/") for t in targets)
+
+
+def _judged_as_retirement(tid: str, ticket: dict, anchor: dict, record: Path | None,
+                          retiring: dict[str, str], commons: Path, proofs: list[str],
+                          unplanned: dict, dir_skips: list[dict]) -> dict:
+    """The finding for a deletion-only build: ``measured`` IS the reading the seal carries,
+    ``{judged_as: retirement, record: <commons-relative path>, callers: [...]}``. Green only on a
+    record that parses, covers every deleted file, ran clean and named no caller."""
+    files = sorted(retiring)
+    command = (f"cairn codemother retire --restored {anchor['commit'][:12]} --ticket {tid} "
+               + " ".join(files))
+    reasons: list[str] = []
+    callers: list[str] = []
+    rel = None
+    if record is None:
+        reasons.append(f"hollow: {tid}'s build only deletes ({', '.join(files)}) and no retire "
+                       f"record stands for it under {RETIRE_RECORDS}/. Measure the deletion: {command}")
+    else:
+        rel = record.relative_to(commons).as_posix()
+        try:
+            body = json.loads(record.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            body = None
+            reasons.append(f"hollow: the retire record {rel} does not parse ({exc}). Re-run: {command}")
+        if isinstance(body, dict):
+            callers = [str(c) for c in body.get("callers") or []]
+            missing = [f for f in files if not _covers(list(body.get("targets") or []), f)]
+            if callers:
+                reasons.append(f"hollow: the retire record {rel} names callers {callers}; the "
+                               f"deletion turned them red. Fix them, then re-run: {command}")
+            if missing:
+                reasons.append(f"hollow: the retire record {rel} does not cover {missing}. "
+                               f"Re-run naming every deleted file: {command}")
+            if body.get("exit") not in (0, None) and not callers:
+                reasons.append(f"hollow: the retire record {rel} exited {body.get('exit')} "
+                               f"(missing {body.get('missing')}). Re-run: {command}")
+    reading = {"judged_as": "retirement", "record": rel, "callers": callers}
+    return {"ticket": tid, "commit": anchor["commit"], "buildme_at": anchor["buildme_at"],
+            "worktree": None, "proofs": proofs, "declared": {}, "silent_proofs": [],
+            "isolation": {}, "baseline_green": {}, "measured": reading,
+            "skipped": dir_skips, "hollow": [], "unseen": {}, "unran": {}, "unchanged": [],
+            "unplanned": unplanned, "moved": {}, "move_units": [], "revert_mode": {},
+            "approved": {}, "hollow_not_run": {}, "patches": {}, "commons_commit": None,
+            "commons_worktree": None, "commons_anchor_rule": None,
+            "anchor_rule": anchor["anchor_rule"], "anchor_journal": anchor["anchor_journal"],
+            "anchor_first_build": anchor["anchor_first_build"], "judged_as": "retirement",
+            "deletions": retiring, "verdict": "red" if reasons else "green", "reasons": reasons}
+
+
 def measure(ticket_id: str, *, repo_root: Path = REPO_ROOT, commons: Path = COMMONS,
             berths_root=None, timeout: int = 120, tester=None, log=lambda _msg: None,
             proofs: list[str] | None = None, patches: list[str] | None = None) -> dict:
@@ -1138,6 +1228,21 @@ def measure(ticket_id: str, *, repo_root: Path = REPO_ROOT, commons: Path = COMM
         cfiles, cdir_skips = _expand_dirs(cfiles, ccommit, commons, tid=tid)
         dir_skips += [{**s, "file": COMMONS_KEY + s["file"]} for s in cdir_skips]
     proofs = named if named is not None else proven_by(ticket, roots)
+
+    # A DELETION-ONLY BUILD IS JUDGED ON ITS RETIRE RECORD (ticket 7d2c7178ee9f; outline
+    # 9.4.2.3.2.3). The only tooth that reds when a deletion is reverted is a proof that the
+    # thing stays gone, which 1.3.7.1.1 calls history kept as code; what retire measured in the
+    # act (the namers' proofs green with the bytes, and still green without them) is the reading.
+    retiring = _deletions(files, commit, Path(repo_root), instrument=instrument, read_by=read_by)
+    if retiring is not None and not cfiles:
+        record = latest_retire_record(tid, commons)
+        within = [f for f, how in retiring.items() if how == "within"]
+        # A WHOLE-FILE DELETION WITH NO RECORD keeps the reversion it always had (ticket
+        # 7bd839827172's teeth): restoring a file is a reversion its own tooth can read. A
+        # within-file deletion has no such tooth to earn, and a record names the act either way.
+        if record is not None or within:
+            return _judged_as_retirement(tid, ticket, anchor, record, retiring, commons,
+                                         proofs, unplanned, dir_skips)
 
     # THE DECLARED TEETH ARE THE ONLY ONES THAT COUNT, and they are read from the proof's own
     # PROVES map for THIS ticket. A proof holding teeth for three tickets would otherwise let a

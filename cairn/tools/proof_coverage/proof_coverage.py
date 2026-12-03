@@ -762,6 +762,11 @@ def lacks(ticket: dict, *, repo_root: Path, seal_reader=None, roots=None,
     for clause in want:
         holders = declaration.get(clause) or []
         if not holders:
+            repointed = _repointed(tid, clause, roots=roots, repo_root=repo_root,
+                                   seal_reader=seal_reader)
+            if repointed is not None:
+                found.extend(repointed)     # [] when every neighbour's seal stands
+                continue
             found.append(_lack(tid, "clause_declared",
                                f"clause ({clause}) has a declared tooth in {where}",
                                f"clause ({clause}) is undeclared — no tooth in the named "
@@ -1194,6 +1199,66 @@ def _proven_by(ticket: dict, roots=None) -> list[str]:
 
     return proven_by_since_buildme(str(ticket.get("id") or ""), roots)
 
+
+
+# ── a clause whose tooth was retired (ticket 7d2c7178ee9f; outline 9.4.2.3.2.3) ──────────────
+RETIRE_RECORDS = "measurements/retire"
+
+
+def _retire_records(commons: Path) -> list[Path]:
+    d = Path(commons) / RETIRE_RECORDS
+    if not d.is_dir():
+        _note_absent(d)
+        return []
+    return sorted(d.glob("*.json"), key=lambda p: p.name.split("-", 1)[-1])
+
+
+def _repointed(tid: str, clause, *, roots, repo_root: Path, seal_reader) -> list[dict] | None:
+    """None when no retire record re-points (tid, clause): the clause stays undeclared as
+    before. Otherwise the lacks of the NEWEST record's neighbours: [] when each one's latest
+    seal is green and its fingerprint current, else ``clause_repointed_to_an_unsealed_neighbour``
+    naming each neighbour that does not stand. A retired tooth hands the clause to those seals,
+    so the clause is covered exactly while they hold."""
+    from cairn.tools.base.address import ROOTS
+    commons = Path((roots or ROOTS)["commons"])
+    want = str(clause)
+    hit = None
+    for rec in _retire_records(commons):
+        try:
+            body = json.loads(rec.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for r in (body.get("repoints") or []) if isinstance(body, dict) else []:
+            if isinstance(r, dict) and str(r.get("ticket")) == tid and str(r.get("clause")) == want:
+                hit = (rec, r)
+    if hit is None:
+        return None
+    rec, r = hit
+    out = []
+    for n in r.get("neighbours") or []:
+        path = (Path(repo_root) / n) if not Path(n).is_absolute() else Path(n)
+        why = None
+        seal = seal_reader(path, artifact=False) if path.exists() else None
+        if not path.exists():
+            _note_absent(path)
+            why = "is not on disk"
+        elif seal is None:
+            why = "carries no seal"
+        elif seal.get("verdict") != "green":
+            why = f"carries a {seal.get('verdict')!r} seal"
+        else:
+            why = _fingerprint_stale(path, seal)
+        if why:
+            out.append(_lack(tid, "clause_repointed_to_an_unsealed_neighbour",
+                             f"clause ({clause})'s neighbour {n} stands sealed green and current",
+                             f"clause ({clause}) was handed by {rec.name} (tooth {r.get('tooth')}) "
+                             f"to {n}, which {why}",
+                             clause=clause, proof=n, record=rec.name))
+    if not (r.get("neighbours") or []):
+        out.append(_lack(tid, "clause_repointed_to_an_unsealed_neighbour",
+                         f"clause ({clause}) names a neighbour", f"{rec.name} re-points clause "
+                         f"({clause}) to no neighbour", clause=clause, record=rec.name))
+    return out
 
 def _latest_seal(path: Path, *, artifact: bool = False):
     from cairn.tools.base.validation import latest_seal

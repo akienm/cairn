@@ -2,22 +2,21 @@
   {
     "claim": "proof test_rehearsal_standing_reaches_no_bus.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-02T20:14:41",
+    "date": "2026-12-02T20:41:22",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "stdout_tail": "  FAIL  the_rehearsal_standing_reaches_no_bus\n        ValueError: reaches: 'cairn/machines/rehearsal/standing.py' is not in the graph (1493 files) — a walk from a file the scan never read would return an empty closure that looks like a clean one\n  FAIL  rehearsal_re_exports_every_reader\n        ModuleNotFoundError: No module named 'cairn.machines.rehearsal.standing'\n  PASS  the_closure_check_bites\n        fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py imports ['cairn.tools.bus_client.remote']; fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py -> cairn/tools/bus_client/remote.py imports ['socket']; fx/reader.py -> fx/writer.py imports ['cairn.devices.codemother.tools.commons_client.client']\n  PASS  a_rebound_commons_points_the_reads\n        records_dir -> /tmp/tmphzk2572o/rehearsals\n2 failed",
+      "returncode": 0,
+      "stdout_tail": "  PASS  the_rehearsal_standing_reaches_no_bus\n        cairn/machines/rehearsal/standing.py: closure clean\n  PASS  rehearsal_re_exports_every_reader\n        4 names\n  PASS  the_closure_check_bites\n        fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py imports ['cairn.tools.bus_client.remote']; fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py -> cairn/tools/bus_client/remote.py imports ['socket']; fx/reader.py -> fx/writer.py imports ['cairn.devices.codemother.tools.commons_client.client']\n  PASS  a_rebound_commons_points_the_reads\n        records_dir -> /tmp/tmp46h438yv/rehearsals\n0 failed",
       "stderr_tail": "",
       "teeth_green": [
+        "the_rehearsal_standing_reaches_no_bus",
+        "rehearsal_re_exports_every_reader",
         "the_closure_check_bites",
         "a_rebound_commons_points_the_reads"
       ],
-      "teeth_red": [
-        "the_rehearsal_standing_reaches_no_bus",
-        "rehearsal_re_exports_every_reader"
-      ],
-      "test": "test-54cc20ff6714",
+      "teeth_red": [],
+      "test": "test-9a28629a6c77",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -38,12 +37,13 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-54cc20ff6714",
-      "source_fingerprint": "9b4d4a63051aefb7a5508a11a78f97ba64a4f212c229fa6c818160e4cd3d2d8d",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-9a28629a6c77",
+      "source_fingerprint": "0d63bb3425b0a404ae3d27f623e739b3281c4a2374dfd0f1fabbb1269dc7bc53",
       "fingerprint_closure": [
         "cairn/machines/rehearsal/__init__.py",
         "cairn/machines/rehearsal/proofs/test_rehearsal_standing_reaches_no_bus.py",
-        "cairn/machines/rehearsal/rehearsal.py"
+        "cairn/machines/rehearsal/rehearsal.py",
+        "cairn/machines/rehearsal/standing.py"
       ],
       "reached": {
         "cairn/devices/tester": "d5f0a7f5e40acabcdb5d80f202c6121180dc44d0f45bd1d3303eaf8bb28d872b",
@@ -57,7 +57,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1060045-lek4gk0m/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1086155-zjwis07m/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -66,25 +66,28 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2978743878,
-          "disk_bytes": 3146559488,
-          "entries": 65047,
+          "bytes": 2978761611,
+          "disk_bytes": 3146592256,
+          "entries": 65055,
           "builds": 1,
-          "reuses": 0
+          "reuses": 16
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-54cc20ff6714/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-9a28629a6c77/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "e10632bab074e473790f5f72e7a55c01e28d9b4b68b44ef224c08b594ccf3016",
         "opened": "2026-12-02T20:14:41",
         "last_red": "2026-12-02T20:14:41",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-machines-rehearsal-proofs-test-rehearsal-standing-reaches-no-bus",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-02T20:41:22",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "e10632bab074e473790f5f72e7a55c01e28d9b4b68b44ef224c08b594ccf3016"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -48,6 +48,28 @@ from cairn.tools.base.diagnostic import DiagnosticBase
 from cairn.tools.system_word import fold
 from cairn.tools.windowless_spawn.windowless_spawn import windowless_kwargs  # noqa: E402
 
+from cairn.machines.rehearsal import standing as _standing  # noqa: E402
+from cairn.machines.rehearsal.standing import _collision_n, _sha, commons, design_sha  # noqa: E402,F401
+
+
+# The readers live in standing.py (ticket 9f219f88d5a2). Each name here resolves its root through
+# THIS module's ``commons`` first, so a caller that rebinds ``rehearsal.commons`` still points
+# every read at its world.
+def records_dir(root: Path | str | None = None) -> Path:
+    return _standing.records_dir(commons(root))
+
+
+def ticket_file(ticket: str, root: Path | str | None = None) -> Path | None:
+    return _standing.ticket_file(ticket, commons(root))
+
+
+def records_for(ticket: str, root: Path | str | None = None) -> list[tuple[Path, dict]]:
+    return _standing.records_for(ticket, commons(root))
+
+
+def standing(ticket: str, root: Path | str | None = None) -> dict:
+    return _standing.standing(ticket, commons(root))
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 SCHEMA_PATH = HERE / "schema.json"
@@ -128,43 +150,6 @@ def schema() -> dict:
 
 def prompt() -> str:
     return PROMPT_PATH.read_text(encoding="utf-8")
-
-
-def commons(root: Path | str | None = None) -> Path:
-    """The commons the door is pointed at — a scratch world in a proof, the live one in the
-    field. ``root`` overrides for a caller that has one in hand."""
-    if root is not None:
-        return Path(root)
-    return door.roots()["CairnCommons"]
-
-
-def records_dir(root: Path | str | None = None) -> Path:
-    return commons(root) / "rehearsals"
-
-
-def ticket_file(ticket: str, root: Path | str | None = None) -> Path | None:
-    """The ticket file an id names under the commons the door sees, or None. Rides the one
-    locator (``grammar.ticket_path``) so this and the gate cannot disagree about the file."""
-    from cairn.tools.chain.grammar import ticket_path
-    if not isinstance(ticket, str) or not ticket.strip() or "/" in ticket:
-        return None
-    hit = ticket_path(ticket.strip(), root=str(REPO), tickets_dir=str(commons(root) / "tickets"))
-    return Path(hit) if hit else None
-
-
-def _sha(blob: bytes) -> str:
-    return hashlib.sha256(blob).hexdigest()
-
-
-def design_sha(blob: bytes) -> str:
-    """The sha256 of a ticket's DESIGN: its JSON with ``workflow_and_state`` (the cursor) and
-    ``rehearsal`` (the pointer to this very record) removed, serialized with sorted keys. A
-    clean record stands over this, so the cursor moving through the workflow leaves it
-    standing and any edit to what the builder reads still makes it stale (ticket 9fb045a476dc)."""
-    doc = json.loads(blob)
-    doc.pop("workflow_and_state", None)
-    doc.pop("rehearsal", None)
-    return _sha(json.dumps(doc, sort_keys=True, ensure_ascii=False).encode("utf-8"))
 
 
 def _stamp() -> str:
@@ -681,31 +666,6 @@ def gaps(reads: list[dict], decision_ids: set[int] | None = None) -> list[dict]:
 
 # ---------------------------------------------------------------------------
 # records
-
-def _collision_n(path: Path, ticket: str) -> int:
-    """The ``n`` of ``<ticket>-<stamp>-<n>.json``; 1 for ``<ticket>-<stamp>.json``."""
-    tail = path.stem[len(ticket) + 1:].split("-")
-    return int(tail[1]) if len(tail) == 2 and tail[1].isdigit() else 1
-
-
-def records_for(ticket: str, root: Path | str | None = None) -> list[tuple[Path, dict]]:
-    """Every readable rehearsal record for the ticket, oldest first.
-
-    Order rides the record's own ``at``, then the de-collision number ``_record_path`` minted
-    (``-2`` is the second record inside one second). Not ``pass`` — a decide resets it, so a
-    gappy pass 1 and the clean pass 1 after it tie — and not the name, whose ``-2`` sorts
-    BEFORE ``.json`` (ticket 5f2e99bff577: the newest record is what the lane reads).
-    """
-    d = records_dir(root)
-    out = []
-    for p in d.glob(f"{ticket}-*.json") if d.is_dir() else []:
-        try:
-            out.append((p, json.loads(p.read_text(encoding="utf-8"))))
-        except (OSError, json.JSONDecodeError):
-            continue
-    out.sort(key=lambda pd: (str(pd[1].get("at", "")), _collision_n(pd[0], ticket), pd[0].name))
-    return out
-
 
 def _last_answer_at(ticket: str, root: Path | str | None) -> datetime | None:
     """When Akien last answered a question THIS machine opened on the ticket (D11's), or None."""
@@ -1254,42 +1214,6 @@ def scope(ticket: str, ns: list[int], *, by: str, because: str,
 
 # ---------------------------------------------------------------------------
 # the lane's question: is the ticket rehearsed clean, over these exact bytes?
-
-def standing(ticket: str, root: Path | str | None = None) -> dict:
-    """What the BUILDME lane reads: ``{ok, lack, record, clean, gaps, ticket_sha256,
-    live_sha256, design_sha256}``. ``ok`` iff a rehearsal RAN over the ticket and the newest
-    such record's ``design_sha256`` equals ``design_sha`` of the live ticket — the DESIGN, so
-    the cursor moving does not stale it (ticket 9fb045a476dc). A record written before that,
-    or a pass the ticket moved under, carries no ``design_sha256`` and stands on the whole
-    bytes (``ticket_sha256``). Clean or not: Akien 2026-11-01 (ticket 5f2e99bff577), a clean
-    rehearsal is "what we're aiming for not the minimum requirement", so the lane needs the
-    attempt recorded and the gaps stay on the record as data (``clean``, ``gaps``). A
-    ``ran: false`` record is a run that read nothing and is not a rehearsal."""
-    tk = ticket_file(ticket, root)
-    if tk is None:
-        return {"ok": False, "lack": "no ticket file", "record": None}
-    try:
-        blob = tk.read_bytes()
-        json.loads(blob)
-    except (OSError, json.JSONDecodeError) as exc:
-        return {"ok": False, "lack": f"ticket unreadable: {exc}", "record": None}
-    ran = [(p, d) for p, d in records_for(ticket, root) if d.get("ran") is not False]
-    if not ran:
-        return {"ok": False, "lack": "no rehearsal has run over the ticket — `cairn rehearse <id>`",
-                "record": None, "live_sha256": _sha(blob)}
-    path, rec = ran[-1]
-    ptr = rec.get("record") or str(path.relative_to(commons(root)))
-    if rec.get("design_sha256"):
-        stale = rec["design_sha256"] != design_sha(blob)
-    else:   # before ticket 9fb045a476dc, or the ticket moved under the read: the whole bytes
-        stale = rec.get("ticket_sha256") != _sha(blob)
-    out = {"record": ptr, "clean": bool(rec.get("clean")), "gaps": len(rec.get("gaps") or []),
-           "ticket_sha256": rec.get("ticket_sha256"), "live_sha256": _sha(blob),
-           "design_sha256": rec.get("design_sha256")}
-    if stale:
-        return {"ok": False, "lack": "the ticket was edited after its rehearsal — rehearse again", **out}
-    return {"ok": True, "lack": None, **out}
-
 
 # ---------------------------------------------------------------------------
 # after PROVED (D14): the built proof against the converged tree

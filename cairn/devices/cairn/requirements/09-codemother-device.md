@@ -187,6 +187,16 @@
           clause to the neighbour proofs' seals in the same record, and the
           clause stays covered while those seals stand green.
           CC's decision (ticket 7d2c7178ee9f). - akienasus_cc_0
+          - 9.4.2.3.2.3.1 A line that only lost words is part of a deletion: an
+            added line counts when its tokens are a strictly smaller sub-multiset
+            of one removed line's tokens in the same hunk. A line that gains a
+            token is not a deletion, and the file must still lose a whole line: a
+            build that only trims words is an edit, not a cut (763379e32e3b's
+            fixture). WHY: 27f5ad6f62dc's build cut a kind out of an
+            error message's list ("a, b or c" to "a or b"), and the hollow read
+            the whole build as no deletion (2026-12-03). Order is not asked,
+            because the words that stay move. CC's decision (ticket eda3b1f8492c).
+            - akienasus_cc_0
       - 9.4.2.3.3 Seals: one current validation per proof, beside the proof. A seal
         holds while the code it measured is unchanged.
         - 9.4.2.3.3.1 A seal is host independent: one record per proof, whichever

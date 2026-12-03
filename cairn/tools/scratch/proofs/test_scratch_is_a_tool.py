@@ -46,6 +46,9 @@ PROVES = {"9245b9cbce53": {"1": "nothing_reaches_into_the_tester_for_scratch",
                            "2": "the_old_address_is_gone",
                            "3": "the_tool_stands"}}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/tools/scratch/intention+why.json"]
+
 OLD = "cairn.devices.tester.scratch"
 TOOL = "cairn.tools.scratch.scratch"
 TOOL_DIR = _REPO_ROOT / "cairn" / "tools" / "scratch"

@@ -39,6 +39,9 @@ PROVES = {
                      "3": "test_a_rebase_meets_the_same_way_and_never_duplicates"},
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = [".gitattributes"]
+
 _REPO = Path(__file__).resolve().parents[4]
 _J = ".artifact-journal.jsonl"
 _CLOCK = [0]

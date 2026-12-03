@@ -1,22 +1,22 @@
 [
   {
     "claim": "proof test_db_domain_proofs_reach_no_device.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-03T15:27:42",
+    "caller": "cairn test",
+    "date": "2026-12-03T15:31:22",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 18.148,
-      "stdout_tail": "  PASS  test_no_db_domain_row\n  FAIL  test_the_killed_minter_mints_through_the_store  — the killed-minter tooth is red: registry and pg_tables disagree — only in registry: [], only in pg: ['cairn_holders']\n\nRED — 1 failure(s)",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-2449349-cqo2hpsj outlived its run under pid 2449384 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-2449349-cqo2hpsj --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2449349-_k_6kep1 outlived its run under pid 2449416 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "returncode": 0,
+      "wall_s": 15.373,
+      "stdout_tail": "  PASS  test_no_db_domain_row\nok test_a_killed_minter_is_swept_with_its_delivery_companion\n  PASS  test_the_killed_minter_mints_through_the_store\n\nGREEN",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-2454658-tjka15un outlived its run under pid 2454665 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-2454658-tjka15un --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2454658-pghdes1k outlived its run under pid 2454690 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
-        "test_no_db_domain_row"
-      ],
-      "teeth_red": [
+        "test_no_db_domain_row",
+        "test_a_killed_minter_is_swept_with_its_delivery_companion",
         "test_the_killed_minter_mints_through_the_store"
       ],
-      "test": "test-2f7a16b07985",
+      "teeth_red": [],
+      "test": "test-d87326d5737a",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -38,12 +38,13 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2f7a16b07985",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d87326d5737a",
       "source_fingerprint": "c0895dcdcdda2b179a28f91d59a8ca474d47ff089b31e4a83b086448667a94b8",
       "fingerprint_closure": [
         "cairn/devices/db_domain/__init__.py",
@@ -62,7 +63,7 @@
         "cairn/devices/codemother/machines/clearance": "4f71b8bcbfbd6f0e1225b6a9917812af818e74c82483aa33238887eade72d3f9",
         "cairn/devices/codemother/machines/commons": "9d3966272d0529834ca2cd08ed9a7e769dd29e1743210f17e90460e67015c992",
         "cairn/devices/codemother/machines/watchme": "def9cc8e36ef5b35947735bafb5d70bdea9687d15b2f9dfcf4259571e8ed3c3f",
-        "cairn/devices/db_domain/tools/client": "61ac7dc5ef46eea0eece7f0ec67fe8646505367859f941f2a106ff5ac75860e6",
+        "cairn/devices/db_domain/tools/client": "655c3342ad6bc1553557a151f375adbeb4842519d0aedfd47e3996c95269de7e",
         "cairn/devices/system_rackmount": "d1a571c67526f5bc7b11d3179f6db15a571f9ee95cf58cb875ed417bc52ff33a",
         "cairn/devices/system_rackmount/tools/host": "a2273b3b66a22a5ef84ff032a82329af032d6ce8e80071ed17d4609771d6fb3a",
         "cairn/devices/tester": "fbb2cd19d65cfc7e02e1690dc2223f24e662571420c0488a70037f674ce0d404",
@@ -85,7 +86,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2448965-g2nsex6n/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2454594-3ge7ad02/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -96,8 +97,8 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 159672396,
-          "disk_bytes": 216104960,
+          "bytes": 159674095,
+          "disk_bytes": 216109056,
           "entries": 22110,
           "builds": 1,
           "reuses": 0
@@ -105,16 +106,25 @@
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2f7a16b07985/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d87326d5737a/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "961a33f4de9d24ebbcb2b3e72732270a69dfc60eef24f7431ad426fb99999f33",
         "opened": "2026-12-03T15:27:43",
         "last_red": "2026-12-03T15:27:43",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-db-domain-proofs-test-db-domain-proofs-reach-no-device",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-03T15:31:22",
+        "closed_by": "cairn test --seal",
+        "closed_proof_sha256": "961a33f4de9d24ebbcb2b3e72732270a69dfc60eef24f7431ad426fb99999f33"
+      },
+      "conditions_moved": {
+        "notified": "n-7f6745811cc1",
+        "changed": [
+          "env"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

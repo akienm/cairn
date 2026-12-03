@@ -1,0 +1,85 @@
+[
+  {
+    "claim": "proof test_proof_coverage_reaches_no_bus.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-02T22:21:13",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "stdout_tail": "  FAIL  proof_coverage_reaches_no_bus\n        cairn/tools/proof_coverage/proof_coverage.py -> cairn/tools/chain/chain.py -> cairn/devices/codemother/tools/commons_client/__init__.py; cairn/tools/proof_coverage/proof_coverage.py -> cairn/tools/chain/chain.py -> cairn/devices/codemother/tools/commons_client/client.py imports ['cairn.tools.bus_client', 'cairn.tools.bus_client.reach']; cairn/tools/proof_coverage/proof_coverage.py -> cairn/tools/chain/chain.py -> cairn/devices/codemother/tools/commons_client/client.py -> cairn/tools/bus_client/__init__.py -> cairn/tools/bus_client/bus_client.py -> cairn/tools/base/shim.py imports ['cairn.tools\n  FAIL  proof_coverage_reads_chain_reader\n        reader imports 0, chain.chain imports 2\n  PASS  the_closure_check_bites\n        fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py imports ['cairn.tools.bus_client.remote']; fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py -> cairn/tools/bus_client/remote.py imports ['socket']; fx/reader.py -> fx/writer.py imports ['cairn.devices.codemother.tools.commons_client.client']\n2 failed",
+      "stderr_tail": "",
+      "teeth_green": [
+        "the_closure_check_bites"
+      ],
+      "teeth_red": [
+        "proof_coverage_reaches_no_bus",
+        "proof_coverage_reads_chain_reader"
+      ],
+      "test": "test-160e96232d3d",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": []
+      },
+      "conditions": {
+        "proof": "675d02a55b18eaf69b4bbed5ae371ffcaa2c3f0604b9ab1c99a413dde5294980",
+        "fixtures": "c1bd78cbbf190f2f341e10c6a669eba5dcb309ade14763372b107c95d49a0324",
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-160e96232d3d",
+      "source_fingerprint": "95f7a4d43d4ba09dfe857bb27d4b15aa6805225e8ecdd5e0c9cc8ed25ac546c1",
+      "fingerprint_closure": [
+        "cairn/tools/proof_coverage/proofs/test_proof_coverage_reaches_no_bus.py"
+      ],
+      "reached": {
+        "cairn/devices/tester": "d5f0a7f5e40acabcdb5d80f202c6121180dc44d0f45bd1d3303eaf8bb28d872b",
+        "cairn/tools/import_sieve": "24affc98c2661117eee57acc913d97ef89ea948b25788401a1c705e61ffc9f11"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1249890-hy4tgx40/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 2981873684,
+          "disk_bytes": 3149905920,
+          "entries": 65130,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-160e96232d3d/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "675d02a55b18eaf69b4bbed5ae371ffcaa2c3f0604b9ab1c99a413dde5294980",
+        "opened": "2026-12-02T22:21:13",
+        "last_red": "2026-12-02T22:21:13",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-tools-proof-coverage-proofs-test-proof-coverage-reaches-no-bus",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

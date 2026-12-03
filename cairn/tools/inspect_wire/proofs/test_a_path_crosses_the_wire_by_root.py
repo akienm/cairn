@@ -36,6 +36,9 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/tools/inspect_wire/intention+why.json"]
+
 
 def _roots(tmp: Path, tag: str) -> dict:
     repo, commons = tmp / tag / "cairn", tmp / tag / "CairnCommons"

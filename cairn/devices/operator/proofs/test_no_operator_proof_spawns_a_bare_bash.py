@@ -18,6 +18,9 @@ PROVES = {"e0932154c158": {
     "2": "test_the_edited_proofs_name_the_hosts_bash",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/operator/proofs/test_*.py"]
+
 EDITED = ('test_the_operator_verbs_are_in_its_bin.py',)
 
 

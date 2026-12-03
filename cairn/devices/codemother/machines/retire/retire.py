@@ -288,7 +288,10 @@ def retire_restored(repo, anchor: str, targets: list[str], *, extra_needles=(), 
                       if _git(repo, "cat-file", "-t", f"{anchor}:{t}").stdout.strip() != "blob"]
     if not targets or rep["missing"]:
         return rep
-    rep["callers"] = forwarders(commons, targets)
+    # A FORWARD INTO A FILE THAT SURVIVES still resolves (ticket bc36d116e720; outline 9.4.14.1):
+    # a within-file deletion leaves its target at HEAD, so only a target gone at HEAD breaks one.
+    gone = [t for t in targets if _git(repo, "cat-file", "-t", f"HEAD:{t}").stdout.strip() != "blob"]
+    rep["callers"] = forwarders(commons, gone)
     if rep["callers"]:
         rep["exit"] = 1
         return rep

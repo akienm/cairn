@@ -21,7 +21,7 @@ import time
 
 from cairn.tools.base import plan
 from cairn.tools.chain.grammar import CAIRN_ROOT, INSTANCE_DIR, ticket_path
-from cairn.tools.chain.chain import BERTHS_ROOT, latest_claiming_artifact, resolve_berth  # noqa: F401  (BERTHS_ROOT: a fixture seam)
+from cairn.tools.chain.reader import BERTHS_ROOT, latest_claiming_artifact, resolve_berth  # noqa: F401  (BERTHS_ROOT: a fixture seam)
 
 # THE SECOND PROVENANCE FORM (ticket watchme-emits-a-probe piece (d), 2026-07-30).
 # A verdict's obligations came from exactly one place until now: a berthed chart

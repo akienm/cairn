@@ -2,23 +2,22 @@
   {
     "claim": "proof test_chain_reader_reaches_no_bus.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-02T20:51:29",
+    "date": "2026-12-02T20:58:37",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "stdout_tail": "  FAIL  the_chain_reader_reaches_no_bus\n        ValueError: reaches: 'cairn/tools/chain/reader.py' is not in the graph (1495 files) — a walk from a file the scan never read would return an empty closure that looks like a clean one\n  FAIL  chain_re_exports_every_reader\n        FileNotFoundError: [Errno 2] No such file or directory: '/home/akien/dev/src/cairn/cairn/tools/chain/reader.py'\n  PASS  the_closure_check_bites\n        fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py imports ['cairn.tools.bus_client.remote']; fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py -> cairn/tools/bus_client/remote.py imports ['socket']; fx/reader.py -> fx/writer.py imports ['cairn.devices.codemother.tools.commons_client.client']\n  FAIL  a_knob_rebound_on_chain_reaches_the_reader\n        ImportError: cannot import name 'reader' from 'cairn.tools.chain' (/home/akien/dev/src/cairn/cairn/tools/chain/__init__.py)\n  FAIL  verdict_contract_reaches_no_bus\n        cairn/tools/chain/verdict_contract.py -> cairn/tools/chain/chain.py -> cairn/devices/codemother/tools/commons_client/__init__.py; cairn/tools/chain/verdict_contract.py -> cairn/tools/chain/chain.py -> cairn/devices/codemother/tools/commons_client/client.py imports ['cairn.tools.bus_client', 'cairn.tools.bus_client.reach']; cairn/tools/chain/verdict_contract.py -> cairn/tools/chain/chain.py -> cairn/devices/codemother/tools/commons_client/client.py -> cairn/tools/bus_client/__init__.py -> cairn/tools/bus_client/bus_client.py -> cairn/tools/base/shim.py imports ['cairn.tools.bus_client.remote', \n4 failed",
+      "returncode": 0,
+      "stdout_tail": "  PASS  the_chain_reader_reaches_no_bus\n        cairn/tools/chain/reader.py: closure clean\n  PASS  chain_re_exports_every_reader\n        18 names\n  PASS  the_closure_check_bites\n        fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py imports ['cairn.tools.bus_client.remote']; fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py -> cairn/tools/bus_client/remote.py imports ['socket']; fx/reader.py -> fx/writer.py imports ['cairn.devices.codemother.tools.commons_client.client']\n  PASS  a_knob_rebound_on_chain_reaches_the_reader\n        reader.BERTHS_ROOT=/home/akien/.cairn/devices/chart\n  PASS  verdict_contract_reaches_no_bus\n        cairn/tools/chain/verdict_contract.py: closure clean\n0 failed",
       "stderr_tail": "",
       "teeth_green": [
-        "the_closure_check_bites"
-      ],
-      "teeth_red": [
         "the_chain_reader_reaches_no_bus",
         "chain_re_exports_every_reader",
+        "the_closure_check_bites",
         "a_knob_rebound_on_chain_reaches_the_reader",
         "verdict_contract_reaches_no_bus"
       ],
-      "test": "test-1e34e7e6c405",
+      "teeth_red": [],
+      "test": "test-3d45649bacc6",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -39,13 +38,14 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1e34e7e6c405",
-      "source_fingerprint": "881f140b4bcf49de91a436dafc0e39bfd9c2c5074b0b25d09e8003c27b61bc3d",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-3d45649bacc6",
+      "source_fingerprint": "5d4de1bd88954bc5bcc5bb19fbd3640c0d294a88ef665cc18110f9afcb25c517",
       "fingerprint_closure": [
         "cairn/tools/chain/__init__.py",
         "cairn/tools/chain/chain.py",
         "cairn/tools/chain/grammar.py",
-        "cairn/tools/chain/proofs/test_chain_reader_reaches_no_bus.py"
+        "cairn/tools/chain/proofs/test_chain_reader_reaches_no_bus.py",
+        "cairn/tools/chain/reader.py"
       ],
       "reached": {
         "cairn/devices/tester": "d5f0a7f5e40acabcdb5d80f202c6121180dc44d0f45bd1d3303eaf8bb28d872b",
@@ -59,7 +59,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1104224-uxqa2mkw/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1121289-x7i6kqsp/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -68,25 +68,28 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2979022379,
-          "disk_bytes": 3146891264,
-          "entries": 65068,
+          "bytes": 2979042099,
+          "disk_bytes": 3146928128,
+          "entries": 65076,
           "builds": 1,
-          "reuses": 0
+          "reuses": 6
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-1e34e7e6c405/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-3d45649bacc6/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "cc54e692c78f82ee461f2468cff38b656b07cd7e4288f91020ea845a9a9d84e5",
         "opened": "2026-12-02T20:51:30",
         "last_red": "2026-12-02T20:51:30",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-tools-chain-proofs-test-chain-reader-reaches-no-bus",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-02T20:58:37",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "cc54e692c78f82ee461f2468cff38b656b07cd7e4288f91020ea845a9a9d84e5"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

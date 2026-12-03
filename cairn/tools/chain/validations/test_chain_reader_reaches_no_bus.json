@@ -1,0 +1,95 @@
+[
+  {
+    "claim": "proof test_chain_reader_reaches_no_bus.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-02T20:51:29",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "stdout_tail": "  FAIL  the_chain_reader_reaches_no_bus\n        ValueError: reaches: 'cairn/tools/chain/reader.py' is not in the graph (1495 files) — a walk from a file the scan never read would return an empty closure that looks like a clean one\n  FAIL  chain_re_exports_every_reader\n        FileNotFoundError: [Errno 2] No such file or directory: '/home/akien/dev/src/cairn/cairn/tools/chain/reader.py'\n  PASS  the_closure_check_bites\n        fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py imports ['cairn.tools.bus_client.remote']; fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py -> cairn/tools/bus_client/remote.py imports ['socket']; fx/reader.py -> fx/writer.py imports ['cairn.devices.codemother.tools.commons_client.client']\n  FAIL  a_knob_rebound_on_chain_reaches_the_reader\n        ImportError: cannot import name 'reader' from 'cairn.tools.chain' (/home/akien/dev/src/cairn/cairn/tools/chain/__init__.py)\n  FAIL  verdict_contract_reaches_no_bus\n        cairn/tools/chain/verdict_contract.py -> cairn/tools/chain/chain.py -> cairn/devices/codemother/tools/commons_client/__init__.py; cairn/tools/chain/verdict_contract.py -> cairn/tools/chain/chain.py -> cairn/devices/codemother/tools/commons_client/client.py imports ['cairn.tools.bus_client', 'cairn.tools.bus_client.reach']; cairn/tools/chain/verdict_contract.py -> cairn/tools/chain/chain.py -> cairn/devices/codemother/tools/commons_client/client.py -> cairn/tools/bus_client/__init__.py -> cairn/tools/bus_client/bus_client.py -> cairn/tools/base/shim.py imports ['cairn.tools.bus_client.remote', \n4 failed",
+      "stderr_tail": "",
+      "teeth_green": [
+        "the_closure_check_bites"
+      ],
+      "teeth_red": [
+        "the_chain_reader_reaches_no_bus",
+        "chain_re_exports_every_reader",
+        "a_knob_rebound_on_chain_reaches_the_reader",
+        "verdict_contract_reaches_no_bus"
+      ],
+      "test": "test-1e34e7e6c405",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": []
+      },
+      "conditions": {
+        "proof": "cc54e692c78f82ee461f2468cff38b656b07cd7e4288f91020ea845a9a9d84e5",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1e34e7e6c405",
+      "source_fingerprint": "881f140b4bcf49de91a436dafc0e39bfd9c2c5074b0b25d09e8003c27b61bc3d",
+      "fingerprint_closure": [
+        "cairn/tools/chain/__init__.py",
+        "cairn/tools/chain/chain.py",
+        "cairn/tools/chain/grammar.py",
+        "cairn/tools/chain/proofs/test_chain_reader_reaches_no_bus.py"
+      ],
+      "reached": {
+        "cairn/devices/tester": "d5f0a7f5e40acabcdb5d80f202c6121180dc44d0f45bd1d3303eaf8bb28d872b",
+        "cairn/tools/base": "333c210278b7c238b7f515f85dd579a532024e1cb6e5b8985e08d8c3252ddd7d",
+        "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
+        "cairn/tools/import_sieve": "24affc98c2661117eee57acc913d97ef89ea948b25788401a1c705e61ffc9f11",
+        "cairn/tools/orient": "8b7a92f967add79515a266724d53fdc572e0f27204f953d3aa26e1b8f5c5cf81",
+        "cairn/tools/system_word": "2f7b98d7dac6870a75ec1269e7b4235cfde8be35e21759f24443c25b884ed0be",
+        "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1104224-uxqa2mkw/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 2979022379,
+          "disk_bytes": 3146891264,
+          "entries": 65068,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-1e34e7e6c405/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "cc54e692c78f82ee461f2468cff38b656b07cd7e4288f91020ea845a9a9d84e5",
+        "opened": "2026-12-02T20:51:30",
+        "last_red": "2026-12-02T20:51:30",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-tools-chain-proofs-test-chain-reader-reaches-no-bus",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

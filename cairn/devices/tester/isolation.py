@@ -270,6 +270,21 @@ def bwrap_available() -> tuple[bool, str]:
 # whole seal already learned once (see the seven reds above).
 _LOGS = "logs"
 
+# Three more addresses arrive empty by the same rule (ticket d388aa882d62). Measured 2026-12-02
+# on akiendelllinux: the instance root was 2,969 MB in 64,085 files, 7.0-7.7 s of cp per sealed
+# proof, and 2.8 GB of it was these three: cc's scratch (hand-written by CC sessions; no code
+# names it), cc's mail (every mail proof moves shim._MAIL_DIR to a temp dir) and
+# inferenceproxy's temp (SQL dumps; its one proof writes under its own scratch home). The copy
+# without them took 2.1 s. Matched by ADDRESS, like logs/: a ``mail`` or ``scratch`` or
+# ``temp`` anywhere else is copied whole. Each directory survives, empty and writable, so a
+# write into one is still named by the run's instance writes.
+_EMPTIED = (
+    _LOGS,
+    os.path.join("devices", "cc", "0", "scratch"),
+    os.path.join("devices", "cc", "0", "mail"),
+    os.path.join("devices", "inferenceproxy", "0", "temp"),
+)
+
 
 def _skip_venv_contents(directory: str, names: list[str]) -> set:
     """copytree's ignore hook: skip a venv's CONTENTS, keep the empty directory.
@@ -282,15 +297,16 @@ def _skip_venv_contents(directory: str, names: list[str]) -> set:
 
 
 def _snapshot_ignore(directory: str, names: list[str]) -> set:
-    """The snapshot's ignore hook: venv contents (above) AND the logs tree's contents.
+    """The snapshot's ignore hook: venv contents (above) AND the contents of each _EMPTIED folder.
 
-    Two skips, one hook, because copytree takes exactly one. The logs test is an ADDRESS
-    match, not a name match: only the instance root's own ``logs/`` is emptied, so a device
-    that happens to keep a directory called ``logs`` deeper in the tree still gets copied.
+    Two skips, one hook, because copytree takes exactly one. The emptied test is an ADDRESS
+    match, not a name match: only the instance root's own ``logs/`` (and the three bulk folders
+    beside it in _EMPTIED) is emptied, so a device that keeps a same-named directory elsewhere
+    in the tree still gets copied.
     """
     if "pyvenv.cfg" in names:
         return set(names)
-    if Path(directory) == Path(_INSTANCE_ROOT) / _LOGS:
+    if any(Path(directory) == Path(_INSTANCE_ROOT) / rel for rel in _EMPTIED):
         return set(names)
     if _is_metrics_recorder(directory):
         from cairn.tools.data_recorder.data_recorder import RECORDS_FILE

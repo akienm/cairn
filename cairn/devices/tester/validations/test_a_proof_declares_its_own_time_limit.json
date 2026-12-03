@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_a_proof_declares_its_own_time_limit.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-03T07:09:34",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-03T08:22:27",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 214.286,
+      "wall_s": 92.912,
       "stdout_tail": "  ok   test_a_declared_limit_beats_the_callers_budget\n  ok   test_an_undeclared_proof_takes_the_callers_budget\n  ok   test_a_bad_declaration_reds_the_run\n  ok   test_a_timeout_alone_is_not_a_changed_condition\n       (22 tester seal(s) carry no wall_s yet: unmeasured)\n  ok   test_the_slow_tester_proofs_declare_a_limit\n  ok   test_the_conditions_notice_proof_stays_green_on_fixtures\n  ok   test_a_seal_carries_its_wall_on_both_branches\n  ok   test_a_slow_undeclared_seal_reds_and_a_declaration_greens\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
@@ -21,7 +21,7 @@
         "test_a_slow_undeclared_seal_reds_and_a_declaration_greens"
       ],
       "teeth_red": [],
-      "test": "test-80f769f661f4",
+      "test": "test-dc3c934c9051",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -43,17 +43,16 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-80f769f661f4",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-dc3c934c9051",
       "scans": [
         "cairn/devices/tester/proofs/*.py"
       ],
-      "source_fingerprint": "d5d9b8c0abd0651c080659f74972b5b9c12466565ef40d7263a0ff01a316a47b",
+      "source_fingerprint": "5c1200d2ecbeceb389153231363c5bf7edb579407e32e888d4c56fa898e9c6d3",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -97,6 +96,7 @@
         "cairn/devices/tester/proofs/test_a_sealed_snapshot_leaves_waiting_metrics_behind.py",
         "cairn/devices/tester/proofs/test_a_siblings_green_does_not_clear_a_stale_proofs_trouble.py",
         "cairn/devices/tester/proofs/test_a_sieve_seal_covers_the_folder_it_scans.py",
+        "cairn/devices/tester/proofs/test_a_snapshot_leaves_the_bulk_folders_behind.py",
         "cairn/devices/tester/proofs/test_a_subprocess_script_that_ends_normally_is_in_the_seals_closure.py",
         "cairn/devices/tester/proofs/test_a_tester_cast_red_ticket_carries_its_outline_check.py",
         "cairn/devices/tester/proofs/test_a_ticket_names_its_build_commits.py",
@@ -189,119 +189,66 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1927733-xm32ofon/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2022385-yc92mt5e/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 64,
           "paths": [
-            "logs/tester/0/20261203.140604.410144.TesterDevice.run_proof.json",
-            "logs/tester/0/20261203.140614.607303.TesterDevice.run_proof.json",
-            "logs/tester/0/20261203.140623.371648.TesterDevice.run_proof.json",
-            "logs/tester/0/20261203.140631.881208.TesterDevice.run_proof.json",
-            "logs/tester/0/20261203.140640.395459.TesterDevice.run_proof.json",
-            "logs/tester/0/20261203.140648.926246.TesterDevice.run_proof.json",
-            "logs/tester/0/20261203.140658.998596.TesterDevice.run_proof.json",
-            "logs/tester/0/20261203.140708.938715.TesterDevice.run_proof.json",
-            "logs/tester/0/20261203.140717.728113.TesterDevice.run_proof.json",
-            "logs/tester/0/20261203.140726.337958.TesterDevice.run_proof.json",
-            "logs/tester/0/20261203.140734.913448.TesterDevice.run_proof.json",
-            "logs/tester/0/20261203.140743.499888.TesterDevice.run_proof.json",
-            "logs/tester/0/20261203.140752.456140.TesterDevice.run_proof.json",
-            "logs/tester/0/20261203.140800.962793.TesterDevice.run_proof.json",
-            "logs/tester/0/20261203.140809.652295.TesterDevice.run_proof.json",
-            "logs/tester/0/20261203.140818.138533.TesterDevice.run_proof.json",
-            "logs/tester/0/20261203.140826.637593.TesterDevice.run_proof.json",
-            "logs/tester/0/20261203.140835.234162.TesterDevice.run_proof.json",
-            "logs/tester/0/20261203.140843.808885.TesterDevice.run_proof.json",
-            "logs/tester/0/20261203.140852.327536.TesterDevice.run_proof.json",
-            "logs/tester/0/20261203.140900.908361.TesterDevice.run_proof.json",
-            "logs/tester/0/20261203.140909.530010.TesterDevice.run_proof.json",
-            "logs/tester/0/20261203.140919.610280.TesterDevice.run_proof.json",
-            "logs/tester/0/20261203.140928.968843.TesterDevice.run_proof.json",
-            "logs/tester/0/runs/test-147c305805eb/stderr.txt",
-            "logs/tester/0/runs/test-147c305805eb/stdout.txt",
-            "logs/tester/0/runs/test-1eb94483b8c8/stderr.txt",
-            "logs/tester/0/runs/test-1eb94483b8c8/stdout.txt",
-            "logs/tester/0/runs/test-2ff663e0443a/stderr.txt",
-            "logs/tester/0/runs/test-2ff663e0443a/stdout.txt",
-            "logs/tester/0/runs/test-3b3c6f21925f/stderr.txt",
-            "logs/tester/0/runs/test-3b3c6f21925f/stdout.txt",
-            "logs/tester/0/runs/test-437b122b160c/stderr.txt",
-            "logs/tester/0/runs/test-437b122b160c/stdout.txt",
-            "logs/tester/0/runs/test-5e7ef856387d/stderr.txt",
-            "logs/tester/0/runs/test-5e7ef856387d/stdout.txt",
-            "logs/tester/0/runs/test-6eef8b6e71ed/stderr.txt",
-            "logs/tester/0/runs/test-6eef8b6e71ed/stdout.txt",
-            "logs/tester/0/runs/test-70b6123abfb9/stderr.txt",
-            "logs/tester/0/runs/test-70b6123abfb9/stdout.txt"
+            "logs/tester/0/20261203.152058.638373.TesterDevice.run_proof.json",
+            "logs/tester/0/20261203.152103.550669.TesterDevice.run_proof.json",
+            "logs/tester/0/20261203.152106.769002.TesterDevice.run_proof.json",
+            "logs/tester/0/20261203.152110.467147.TesterDevice.run_proof.json",
+            "logs/tester/0/20261203.152114.010797.TesterDevice.run_proof.json",
+            "logs/tester/0/20261203.152117.556003.TesterDevice.run_proof.json",
+            "logs/tester/0/20261203.152122.834304.TesterDevice.run_proof.json",
+            "logs/tester/0/20261203.152127.881084.TesterDevice.run_proof.json",
+            "logs/tester/0/20261203.152131.026270.TesterDevice.run_proof.json",
+            "logs/tester/0/20261203.152134.658981.TesterDevice.run_proof.json",
+            "logs/tester/0/20261203.152138.284059.TesterDevice.run_proof.json",
+            "logs/tester/0/20261203.152141.828692.TesterDevice.run_proof.json",
+            "logs/tester/0/20261203.152145.352567.TesterDevice.run_proof.json",
+            "logs/tester/0/20261203.152148.833186.TesterDevice.run_proof.json",
+            "logs/tester/0/20261203.152152.322532.TesterDevice.run_proof.json",
+            "logs/tester/0/20261203.152155.825971.TesterDevice.run_proof.json",
+            "logs/tester/0/20261203.152159.304806.TesterDevice.run_proof.json",
+            "logs/tester/0/20261203.152202.776392.TesterDevice.run_proof.json",
+            "logs/tester/0/20261203.152206.249591.TesterDevice.run_proof.json",
+            "logs/tester/0/20261203.152209.908391.TesterDevice.run_proof.json",
+            "logs/tester/0/20261203.152213.576011.TesterDevice.run_proof.json",
+            "logs/tester/0/20261203.152217.037966.TesterDevice.run_proof.json",
+            "logs/tester/0/20261203.152222.310877.TesterDevice.run_proof.json",
+            "logs/tester/0/20261203.152226.158878.TesterDevice.run_proof.json",
+            "logs/tester/0/runs/test-03071934ec3e/stderr.txt",
+            "logs/tester/0/runs/test-03071934ec3e/stdout.txt",
+            "logs/tester/0/runs/test-234e3c89e36a/stderr.txt",
+            "logs/tester/0/runs/test-234e3c89e36a/stdout.txt",
+            "logs/tester/0/runs/test-24d7aada4695/stderr.txt",
+            "logs/tester/0/runs/test-24d7aada4695/stdout.txt",
+            "logs/tester/0/runs/test-2f5f744e61b1/stderr.txt",
+            "logs/tester/0/runs/test-2f5f744e61b1/stdout.txt",
+            "logs/tester/0/runs/test-4017cd2ae88d/stderr.txt",
+            "logs/tester/0/runs/test-4017cd2ae88d/stdout.txt",
+            "logs/tester/0/runs/test-5c39a791ce38/stderr.txt",
+            "logs/tester/0/runs/test-5c39a791ce38/stdout.txt",
+            "logs/tester/0/runs/test-77c1178c372e/stderr.txt",
+            "logs/tester/0/runs/test-77c1178c372e/stdout.txt",
+            "logs/tester/0/runs/test-7815f2790b2e/stderr.txt",
+            "logs/tester/0/runs/test-7815f2790b2e/stdout.txt"
           ],
           "elided": 24
         },
         "scratch": {
           "measured": true,
-          "bytes": 2988925072,
-          "disk_bytes": 3158114304,
-          "entries": 65551,
+          "bytes": 159151478,
+          "disk_bytes": 215576576,
+          "entries": 22112,
           "builds": 1,
-          "reuses": 0
+          "reuses": 13
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-80f769f661f4/sealed"
-      },
-      "hollow": {
-        "df5bc66e8afa": {
-          "cairn/devices/tester/device.py": [
-            "test_a_seal_carries_its_wall_on_both_branches"
-          ],
-          "cairn/devices/tester/proofs/test_validation_store.py": [
-            "test_the_slow_tester_proofs_declare_a_limit",
-            "cairn/devices/tester/proofs/test_validation_store.py::test_CENSUS_INVARIANTS_over_the_real_corpus",
-            "cairn/devices/tester/proofs/test_validation_store.py::test_EVERY_VALIDATIONS_FILE_IN_THE_CORPUS_HOLDS_EXACTLY_ONE_RECORD",
-            "cairn/devices/tester/proofs/test_validation_store.py::test_NO_SECOND_WRITER_EXISTS_IN_THE_CORPUS",
-            "cairn/devices/tester/proofs/test_validation_store.py::test_a_CHANGED_verdict_is_ANNOUNCED_before_the_replace_lands",
-            "cairn/devices/tester/proofs/test_validation_store.py::test_a_FAILING_announcement_does_not_lose_the_NEW_measurement",
-            "cairn/devices/tester/proofs/test_validation_store.py::test_a_FIXTURE_seal_under_the_TEMP_ROOT_announces_NOTHING",
-            "cairn/devices/tester/proofs/test_validation_store.py::test_a_PRE_CLOSURE_seal_is_still_re_checked_the_way_it_was_TAKEN",
-            "cairn/devices/tester/proofs/test_validation_store.py::test_a_RERUN_REPLACES_the_standing_record",
-            "cairn/devices/tester/proofs/test_validation_store.py::test_a_closure_that_does_not_name_THIS_proof_is_DISCARDED_not_compared",
-            "cairn/devices/tester/proofs/test_validation_store.py::test_a_drifted_record_is_refused",
-            "cairn/devices/tester/proofs/test_validation_store.py::test_a_file_that_VANISHED_from_the_closure_MOVES_the_digest_rather_than_raising",
-            "cairn/devices/tester/proofs/test_validation_store.py::test_a_proof_OUTSIDE_the_repo_SEALS_no_closure_rather_than_an_EMPTY_one",
-            "cairn/devices/tester/proofs/test_validation_store.py::test_a_real_validation_round_trips_beside_its_proof",
-            "cairn/devices/tester/proofs/test_validation_store.py::test_an_AGREEING_rerun_announces_NOTHING",
-            "cairn/devices/tester/proofs/test_validation_store.py::test_an_edit_to_a_file_the_proof_never_IMPORTS_leaves_the_fingerprint_STILL",
-            "cairn/devices/tester/proofs/test_validation_store.py::test_evidence_that_is_not_a_STRUCTURE_is_refused",
-            "cairn/devices/tester/proofs/test_validation_store.py::test_standing_answers_all_FOUR_outcomes_and_says_which",
-            "cairn/devices/tester/proofs/test_validation_store.py::test_the_CLOSURE_names_only_repo_files_and_always_names_its_own_proof",
-            "cairn/devices/tester/proofs/test_validation_store.py::test_the_FINGERPRINT_is_what_a_FORCED_write_cannot_fake_and_the_LIMIT_is_asserted_too",
-            "cairn/devices/tester/proofs/test_validation_store.py::test_the_NAIVE_overwrite_cannot_land_bytes",
-            "cairn/devices/tester/proofs/test_validation_store.py::test_the_RUNNER_actually_REPORTS_a_closure_end_to_end",
-            "cairn/devices/tester/proofs/test_validation_store.py::test_the_announcement_fires_in_BOTH_directions"
-          ],
-          "cairn/devices/tester/proofs/test_a_green_over_a_red_under_other_conditions_notifies.py": [
-            "test_the_slow_tester_proofs_declare_a_limit",
-            "cairn/devices/tester/proofs/test_a_green_over_a_red_under_other_conditions_notifies.py::test_a_green_over_a_red_under_other_fixtures_posts_one_notice",
-            "cairn/devices/tester/proofs/test_a_green_over_a_red_under_other_conditions_notifies.py::test_a_green_over_a_red_under_the_same_conditions_posts_nothing",
-            "cairn/devices/tester/proofs/test_a_green_over_a_red_under_other_conditions_notifies.py::test_a_red_never_posts",
-            "cairn/devices/tester/proofs/test_a_green_over_a_red_under_other_conditions_notifies.py::test_a_red_that_predates_the_instrument_compares_nothing",
-            "cairn/devices/tester/proofs/test_a_green_over_a_red_under_other_conditions_notifies.py::test_a_reseal_green_over_a_red_under_other_conditions_notifies",
-            "cairn/devices/tester/proofs/test_a_green_over_a_red_under_other_conditions_notifies.py::test_a_sealed_run_records_its_conditions_with_env_as_digests",
-            "cairn/devices/tester/proofs/test_a_green_over_a_red_under_other_conditions_notifies.py::test_an_unsealed_run_never_posts"
-          ]
-        }
-      },
-      "hollow_fingerprint": {
-        "df5bc66e8afa": "d5d9b8c0abd0651c080659f74972b5b9c12466565ef40d7263a0ff01a316a47b"
-      },
-      "hollow_anchor": {
-        "df5bc66e8afa": {
-          "anchor_rule": "journal",
-          "anchor_journal": "7c5e3f5a51eca55b50f3a9f2358d012163d5c626",
-          "anchor_first_build": "d29daf93ba323b20441a9c2425cbbad37c2c2624",
-          "commit": "7c5e3f5a51eca55b50f3a9f2358d012163d5c626"
-        }
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-dc3c934c9051/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

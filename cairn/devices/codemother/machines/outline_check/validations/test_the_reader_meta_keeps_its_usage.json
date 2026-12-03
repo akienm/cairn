@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_the_reader_meta_keeps_its_usage.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-03T10:17:46",
+    "caller": "cairn test",
+    "date": "2026-12-03T10:18:04",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.187,
+      "wall_s": 0.188,
       "stdout_tail": "ok test_the_reader_meta_carries_the_envelopes_usage\nok test_an_envelope_without_usage_still_reads\nok test_the_probe_reds_a_read_p90_that_outgrows_the_budget\n0 failed",
       "stderr_tail": "",
       "teeth_green": [
@@ -16,7 +16,7 @@
         "test_the_probe_reds_a_read_p90_that_outgrows_the_budget"
       ],
       "teeth_red": [],
-      "test": "test-21b668677912",
+      "test": "test-8f64928d6e9c",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -32,12 +32,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-21b668677912",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8f64928d6e9c",
       "scans": [
         "cairn/devices/codemother/machines/outline_check/probes/the_live_reader_proof_fits_its_budget.py",
         "cairn/devices/codemother/machines/outline_check/proofs/test_the_outline_check_finds_the_same_conflict_every_read.py"
@@ -68,7 +69,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2110625-qml71az0/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2117998-8w3umn7_/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -77,28 +78,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 159217676,
-          "disk_bytes": 215519232,
+          "bytes": 159219675,
+          "disk_bytes": 215523328,
           "entries": 22047,
           "builds": 1,
-          "reuses": 10
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-21b668677912/sealed"
-      },
-      "reseal_closed": {
-        "proof_sha256": "1c338a1eac906e6ff18f876a165e58e00dd5834db772dbc74ae660597af12d3a",
-        "opened": "2026-12-03T08:52:21",
-        "last_red": "2026-12-03T09:25:44",
-        "passes": 2,
-        "rung": 3,
-        "trouble": "seal-red-cairn-devices-codemother-machines-outline-check-proofs-test-the-reader-meta-keeps-its-usage",
-        "ruling": null,
-        "closed_at": "2026-12-03T10:17:46",
-        "closed_by": "cairn test --reseal",
-        "closed_proof_sha256": "1c338a1eac906e6ff18f876a165e58e00dd5834db772dbc74ae660597af12d3a"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8f64928d6e9c/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

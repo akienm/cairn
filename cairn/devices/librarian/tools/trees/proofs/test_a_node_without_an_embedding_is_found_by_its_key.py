@@ -48,6 +48,9 @@ PROVES = {"e62f40f35f59": {
     "7": "the_charter_names_the_keyed_shape",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/librarian/tools/trees/intention+why.json"]
+
 CHARTER = _REPO_ROOT / "cairn" / "devices" / "librarian" / "tools" / "trees" / "intention+why.json"
 _RUN = uuid.uuid4().hex[:8]
 _SCRATCH = contextlib.ExitStack()

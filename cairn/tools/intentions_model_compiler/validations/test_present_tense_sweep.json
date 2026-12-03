@@ -1,13 +1,14 @@
 [
   {
     "claim": "proof test_present_tense_sweep.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-11-12T05:28:15",
+    "caller": "cairn test",
+    "date": "2026-12-03T13:25:18",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "stdout_tail": "tooth (i) green: planted fixture detected (3 matches, all three shapes)\nPASS test_i_scanner_detects_a_planted_narration\ntooth (ii) green: 0 matches over 97 artifacts, 124 pairs (28 cites: 27 snippets standing, 1 on an artifact a commit deleted)\nPASS test_ii_zero_live_and_every_cite_stands\ntooth (iii) green: a deletion on record stands; a never-tracked path and a lost snippet red\nPASS test_iii_a_cite_stands_only_where_its_bytes_or_their_deletion_are_on_record",
+      "wall_s": 0.952,
+      "stdout_tail": "tooth (i) green: planted fixture detected (3 matches, all three shapes)\nPASS test_i_scanner_detects_a_planted_narration\ntooth (ii) green: 0 matches over 107 artifacts, 124 pairs (28 cites: 25 snippets standing, 3 on an artifact a commit deleted)\nPASS test_ii_zero_live_and_every_cite_stands\ntooth (iii) green: a deletion on record stands; a never-tracked path and a lost snippet red\nPASS test_iii_a_cite_stands_only_where_its_bytes_or_their_deletion_are_on_record",
       "stderr_tail": "",
       "teeth_green": [
         "test_i_scanner_detects_a_planted_narration",
@@ -15,7 +16,7 @@
         "test_iii_a_cite_stands_only_where_its_bytes_or_their_deletion_are_on_record"
       ],
       "teeth_red": [],
-      "test": "test-3662cafe5a51",
+      "test": "test-2754b6d45f24",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -25,38 +26,44 @@
         "tables": []
       },
       "conditions": {
-        "proof": "5dd514860c1cfe7930b2ac37ffe441f874d8d22970ca96961c1805029a65a3ed",
+        "proof": "f012c2c38494441ebad3128cbbc5cb06f83f7a6f1bdae2f31d5d7d807c58981a",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
           "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
           "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_LOGTARGET": "ecd2f9d0ee6b",
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-3662cafe5a51",
-      "source_fingerprint": "1446d626dc56fd1f654c0a90c84bca6525e6ffb3eb5ed8bf6050c16619ed4625",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2754b6d45f24",
+      "scans": [
+        "cairn/tools/intentions_model_compiler/probes/dated_append_judgments.json"
+      ],
+      "source_fingerprint": "a8028c44343de884fb35bfb9be640eadfa0c7461c9d33b251de4be31cee21ae0",
       "fingerprint_closure": [
         "cairn/tools/intentions_model_compiler/__init__.py",
+        "cairn/tools/intentions_model_compiler/probes/dated_append_judgments.json",
         "cairn/tools/intentions_model_compiler/probes/present_tense_artifacts_carry_no_dated_appends.py",
         "cairn/tools/intentions_model_compiler/proofs/test_present_tense_sweep.py"
       ],
       "reached": {
-        "cairn/devices/tester": "b9b291d3ec425122825935019ca01bf03bacadea488239145f44050a2d6a98e4",
-        "cairn/tools/base": "974d388b82fcadfafe43a5d34b987cc3a1df1c81caba9fc43eeb3b3a2ce2c3d3",
-        "cairn/tools/system_word": "4b17e1dca968731b5db13abddbd411e856a5fad29f2a360e0a7485223ce841b6"
+        "cairn/devices/tester": "a656789ddca8343ef9abcf7f7ef5384756c12e4298e4cbc0f9fa98ba097b8407",
+        "cairn/tools/base": "89cc50c794a95b0cb4ba7beee190f10ff38bfa47a05186481d6c1c9122a77296",
+        "cairn/tools/system_word": "2f7b98d7dac6870a75ec1269e7b4235cfde8be35e21759f24443c25b884ed0be"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /tmp/cairn-instance-seal-1112830-t1i5i8uz/cairn and not in /home/akien/.cairn; all 9 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2289528-yp_f7zqm/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -65,12 +72,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 528302794,
-          "disk_bytes": 571109376,
-          "entries": 16379,
+          "bytes": 159554985,
+          "disk_bytes": 215920640,
+          "entries": 22085,
           "builds": 1,
-          "reuses": 125
+          "reuses": 0
         }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2754b6d45f24/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

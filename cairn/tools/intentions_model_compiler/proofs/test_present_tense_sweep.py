@@ -62,6 +62,9 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/tools/intentions_model_compiler/probes/dated_append_judgments.json"]
+
 GONE = "gone"
 
 

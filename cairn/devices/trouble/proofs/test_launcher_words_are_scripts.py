@@ -44,6 +44,9 @@ PROVES = {"285a8f3f7599": {
     "3": "clause_3_the_launcher_has_no_arm_for_the_words",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/trouble/0/bin/trouble"]
+
 FAILURES: list[str] = []
 
 

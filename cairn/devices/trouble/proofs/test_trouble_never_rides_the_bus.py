@@ -63,6 +63,9 @@ TAB = f"{APP}/app-org.kde.konsole-78471.scope/tab(3360690).scope"
 
 PROVES = {"ee04bb869795": {"all": "test_trouble_never_rides_the_bus"}}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/trouble/intention+why.json"]
+
 FAILURES: list[str] = []
 
 

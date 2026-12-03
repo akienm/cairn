@@ -51,6 +51,9 @@ PROVES = {"03ea6f93df03": {
     "4": "test_the_charter_declares_the_door",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/trouble/tools/store/intention+why.json"]
+
 FAILURES: list[str] = []
 
 

@@ -54,6 +54,9 @@ PROVES = {"f942a413f26d": {
     "3": "the_proof_reads_no_bin_cairn_text",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/inferenceproxy/intention+why.json"]
+
 DEVICE = _REPO / "cairn" / "devices" / "inferenceproxy"
 OLD = "inference" + "_domain"          # spelled split: tooth 1 greps the tree this file is in
 _RECORDS = re.compile(r"(history\.json|state\.json|/validations/[^/]*\.json|\.jsonl|"

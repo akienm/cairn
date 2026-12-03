@@ -38,6 +38,9 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/inferenceproxy/intention+why.json"]
+
 _SCRATCH = contextlib.ExitStack()
 _HELD: list[str] = []
 _T0 = datetime(2026, 10, 13, 12, 0, 0, tzinfo=timezone.utc)

@@ -29,6 +29,9 @@ PROVES = {"f5a344e6c629": {
     "6": "test_the_charter_names_the_answer",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/inferenceproxy/intention+why.json"]
+
 _HERE = Path(__file__).resolve().parent
 _COMPONENT = _HERE.parent
 # The commons as hollow.py resolves it: beside the repo when it is there, else the home path —

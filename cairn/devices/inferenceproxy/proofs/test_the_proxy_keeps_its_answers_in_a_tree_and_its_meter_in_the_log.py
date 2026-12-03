@@ -82,6 +82,9 @@ PROVES = {"98ab0e9db57f": {
     "2": "the_home_meter_probe_asks_home_and_posts_to_the_watch",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/inferenceproxy/**/proofs/test_*.py"]
+
 DEVICE = _REPO_ROOT / "cairn" / "devices" / "inferenceproxy"
 OLD = "inference" + "_calls"          # spelled split: tooth 1 greps this file's siblings
 MIGRATION = "migrate_answers_to_their_tree.py"

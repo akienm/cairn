@@ -1,0 +1,111 @@
+[
+  {
+    "claim": "proof test_the_inspector_reaches_no_fire_path.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-02T22:56:36",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "stdout_tail": "  FAIL  fire_path_unreachable_reads_empty\n        {'about': \"cairn/tools/bus_client/remote.py imports ['socket'] — a graph tree, a database, or a host that could answer is reachable from cairn/devices/codemother/machines/build_inspector/inspector.py ; {'about': \"cairn/tools/bus_client/tls.py imports ['socket'] — a graph tree, a database, or a host that could answer is reachable from cairn/devices/codemother/machines/build_inspector/inspector.py by \n  FAIL  the_inspector_reads_chain_reader\n        reader imports 0, chain.chain imports 4\n  PASS  the_closure_check_bites\n        fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py imports ['cairn.tools.bus_client.remote']; fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py -> cairn/tools/bus_client/remote.py imports ['socket']; fx/reader.py -> fx/writer.py imports ['cairn.devices.codemother.tools.commons_client.client']\n2 failed",
+      "stderr_tail": "",
+      "teeth_green": [
+        "the_closure_check_bites"
+      ],
+      "teeth_red": [
+        "fire_path_unreachable_reads_empty",
+        "the_inspector_reads_chain_reader"
+      ],
+      "test": "test-027e42786526",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": []
+      },
+      "conditions": {
+        "proof": "8ae8f32554bea5d1233f16feb0bf3f70fe292d140f4330bf7de94b8b3823c347",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-027e42786526",
+      "scans": [
+        "cairn/devices/codemother/machines/build_inspector/inspector.py",
+        "cairn/tools/question/records.py",
+        "cairn/machines/rehearsal/standing.py",
+        "cairn/tools/chain/reader.py",
+        "cairn/tools/base/ticket_file.py",
+        "cairn/tools/proof_coverage/proof_coverage.py",
+        "cairn/machines/skill_block/skill_block.py"
+      ],
+      "source_fingerprint": "456558993bfbe4be70625e69eda64de2a3bfcc86e8fb360e6fc3261a31f2a306",
+      "fingerprint_closure": [
+        "cairn/devices/codemother/machines/build_inspector/__init__.py",
+        "cairn/devices/codemother/machines/build_inspector/inspector.py",
+        "cairn/devices/codemother/machines/build_inspector/proofs/test_the_inspector_reaches_no_fire_path.py",
+        "cairn/machines/rehearsal/standing.py",
+        "cairn/machines/skill_block/skill_block.py",
+        "cairn/tools/base/ticket_file.py",
+        "cairn/tools/chain/reader.py",
+        "cairn/tools/proof_coverage/proof_coverage.py",
+        "cairn/tools/question/records.py"
+      ],
+      "reached": {
+        "cairn/devices/codemother": "7401b9f2e7b023e108520a790828071f6405b42f55591ec3abdebed0ff1274c7",
+        "cairn/devices/tester": "d5f0a7f5e40acabcdb5d80f202c6121180dc44d0f45bd1d3303eaf8bb28d872b",
+        "cairn/machines/nest": "0ba00ab932837370ac12531c46e0fb7d0e954bf73841446308a9a374573a7de8",
+        "cairn/tools/base": "89cc50c794a95b0cb4ba7beee190f10ff38bfa47a05186481d6c1c9122a77296",
+        "cairn/tools/chain": "8567963604786e108a0cbfded949197b6ef4538f5698ff7d870bdba2fef483d6",
+        "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
+        "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
+        "cairn/tools/import_sieve": "24affc98c2661117eee57acc913d97ef89ea948b25788401a1c705e61ffc9f11",
+        "cairn/tools/orient": "8b7a92f967add79515a266724d53fdc572e0f27204f953d3aa26e1b8f5c5cf81",
+        "cairn/tools/system_word": "2f7b98d7dac6870a75ec1269e7b4235cfde8be35e21759f24443c25b884ed0be",
+        "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1323656-asmhp0nq/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 2982122146,
+          "disk_bytes": 3150266368,
+          "entries": 65172,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-027e42786526/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "8ae8f32554bea5d1233f16feb0bf3f70fe292d140f4330bf7de94b8b3823c347",
+        "opened": "2026-12-02T22:56:37",
+        "last_red": "2026-12-02T22:56:37",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-codemother-machines-build-inspector-proofs-test-the-inspector-reaches-no-fire-path",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

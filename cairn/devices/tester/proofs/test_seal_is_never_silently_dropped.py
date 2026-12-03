@@ -32,9 +32,11 @@ Teeth a hollow build could not pass:
   1. A MEASUREMENT CANNOT BE REPLACED BY THE ABSENCE OF ONE. sealed -> open raises
      SealDowngradeRefused, and the file on disk still carries `sealed` afterwards — a
      refusal that had already written would not be a refusal.
-  2. THE ESCAPE IS RECORDED, NOT AMBIENT. With `unsealing_because` the same write lands,
-     and the reason rides permanently in the stored record's evidence. A gate whose escape
-     leaves no trace is a gate that gets used and forgotten.
+  2. THERE IS NO ESCAPE (ticket 9c2e51d7a0b4). `unsealing_because` was the escape, and the
+     tester's runner passed it on every persist, so it had become the route. The door takes
+     no such argument now: handing it one is a TypeError, and the sealed record still stands.
+     And the runner itself, sealing a proof over a standing `sealed`, is refused and writes
+     nothing — never quietly unsealed.
   3. THE GUARD DOES NOT BLOCK A NEW MEASUREMENT. sealed -> breached and sealed ->
      indeterminate both land untouched, and so does open -> sealed (the first seal of an
      unsealed proof, which is the ordinary sealing act).
@@ -100,6 +102,10 @@ PROVES = {
     # ticket 3413bea597fc: the red proof reseals green. Clause 1 is the file's founding tooth:
     # a measured seal is never replaced by the absence of one.
     "3413bea597fc": {"1": "test_a_measured_seal_cannot_be_replaced_by_the_absence_of_one"},
+    "9c2e51d7a0b4": {
+        "1": "test_the_unsealing_escape_is_gone",
+        "2": "test_the_runner_never_quietly_unseals_a_sealed_record",
+    },
     "42ddfe3b7256": {
         "1": "test_the_run_verb_ask_ignores_a_far_session_bus",
         "2": "test_the_scratch_bus_goes_with_its_home",
@@ -128,7 +134,16 @@ def _sealable(proof: str, verdict: str) -> dict:
     shape the door actually receives in life; only the seal verdict and the fingerprint are
     substituted. Without the re-fingerprint the seal would be born expired and `standing`
     would refuse it on a closed horizon — a red earned for the wrong reason."""
-    real = TesterDevice().run_proof(_GREEN_FIXTURE, sink="none", isolation="none")
+    # The shape is all this needs, so the run skips the instance snapshot, which copies the
+    # live instance root (measured 2026-12-02: 80s and more per run on the Dell; one call per
+    # tooth had put this proof past its 300s budget).
+    from cairn.devices.tester import device as dev
+    saved = dev.bwrap_available
+    dev.bwrap_available = lambda: (False, "proof fixture: no instance snapshot")
+    try:
+        real = TesterDevice().run_proof(_GREEN_FIXTURE, sink="none", isolation="none")
+    finally:
+        dev.bwrap_available = saved
     evidence = dict(real["evidence"],
                     seal=dict(real["evidence"]["seal"], verdict=verdict),
                     source_fingerprint=vs.source_fingerprint(proof))
@@ -195,7 +210,8 @@ def test_a_measured_seal_cannot_be_replaced_by_the_absence_of_one():
             # they learn to route around.
             text = str(refusal)
             assert SEALED in text and OPEN in text, f"the refusal names neither verdict: {text}"
-            assert "unsealing_because" in text, f"the refusal hides its own escape: {text}"
+            assert "codemother retire" in text, f"the refusal names no way forward: {text}"
+            assert "unsealing_because=" not in text, f"the refusal offers a retired escape: {text}"
         else:
             raise AssertionError(
                 "sealed -> open landed. This door REPLACES, so it just retired a measurement "
@@ -208,38 +224,47 @@ def test_a_measured_seal_cannot_be_replaced_by_the_absence_of_one():
             "the door refused and wrote anyway — the guard is downstream of the write")
 
 
-def test_the_escape_is_recorded_permanently_not_ambient():
+def test_the_unsealing_escape_is_gone():
     with tempfile.TemporaryDirectory() as tmp:
         proof = _fake_proof(tmp)
         vs.persist_validation(_sealable(proof, SEALED), proof_path=proof)
-        why = "the netns is unavailable on this host and the run is diagnostic"
-        path = vs.persist_validation(_sealable(proof, OPEN), proof_path=proof,
-                                     unsealing_because=why)
-
-        assert _standing_verdict(proof) == OPEN, "the stated escape did not let the write land"
-        raw = json.loads(Path(path).read_text(encoding="utf-8"))
-        assert raw[-1]["evidence"]["unsealing_because"] == why, (
-            "the reason did not ride into the record — an escape that leaves no trace on "
-            f"disk is indistinguishable from no gate at all: {raw[-1]['evidence']}")
-
-        # A BLANK REASON IS NOT A REASON. The field exists to make the choice legible; a
-        # whitespace string would satisfy a truthiness check and legible nothing.
-        #
-        # THE RE-ARM CARRIES ITS OWN REASON, AND THAT IS NOT SCAFFOLDING. The standing record is
-        # `open` at this point, so putting `sealed` back is a genuine conversion and meets the
-        # MIRROR guard built on ticket 299d4f72ae40. Before that guard existed this line was
-        # silent; the fact that it now has to say why it is converting is the ticket working on
-        # its own proof file, which is the cheapest possible demonstration that the door sees
-        # every caller.
-        vs.persist_validation(_sealable(proof, SEALED), proof_path=proof,
-                              converting_because="re-arming the fixture for the blank-reason "
-                                                 "half of this tooth")
         try:
-            vs.persist_validation(_sealable(proof, OPEN), proof_path=proof, unsealing_because="   ")
-        except vs.SealDowngradeRefused:
+            vs.persist_validation(_sealable(proof, OPEN), proof_path=proof,
+                                  unsealing_because="a stated reason")
+        except TypeError:
             pass
         else:
-            raise AssertionError("a whitespace reason passed for a stated one")
+            raise AssertionError(
+                "persist_validation still takes unsealing_because: a sealed record can still be "
+                "unsealed by saying why, which is the route the runner took on every persist")
+        assert _standing_verdict(proof) == SEALED, "the refused escape wrote anyway"
+
+
+def test_the_runner_never_quietly_unseals_a_sealed_record():
+    """The runner seals at isolation none, so its record carries `open`. Over a standing
+    `sealed` that is a downgrade, and until ticket 9c2e51d7a0b4 run_proof passed the escape
+    on every persist, so it landed with a stock reason and nobody asked.
+
+    The instance snapshot copies the live instance root (measured 2026-12-02: 80s and more
+    per run on the Dell), and the seal under test is the network one, so for this tooth the
+    runner is told bwrap is absent and skips the copy. A regression reds in seconds."""
+    from cairn.devices.tester import device as dev
+    saved = dev.bwrap_available
+    dev.bwrap_available = lambda: (False, "proof fixture: no instance snapshot")
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            proof = _fake_proof(tmp)
+            vs.persist_validation(_sealable(proof, SEALED), proof_path=proof)
+            try:
+                TesterDevice().run_proof(proof, sink="validations", isolation="none",
+                                         scratch_sweep={"skipped": "proof fixture"})
+            except vs.SealDowngradeRefused:
+                pass
+            assert _standing_verdict(proof) == SEALED, (
+                "run_proof landed an open record over a sealed one: the seal was quietly "
+                f"unsealed (now {_standing_verdict(proof)!r})")
+    finally:
+        dev.bwrap_available = saved
 
 
 def test_the_guard_does_not_block_a_NEW_measurement():
@@ -292,8 +317,10 @@ def test_the_standing_seal_is_readable_and_its_isolation_reproducible():
         assert vs.isolation_for_seal(vs.standing_seal(proof)) == "netns", (
             "a sealed proof must re-run under the isolation that produced its seal")
 
-        vs.persist_validation(_sealable(proof, OPEN), proof_path=proof,
-                              unsealing_because="proving the reader, not the guard")
+        # A second proof stands at `open` from its first seal: no seal can be dropped to
+        # `open` any more (ticket 9c2e51d7a0b4), so the reader is shown one born there.
+        proof = _fake_proof(tmp, "test_other")
+        vs.persist_validation(_sealable(proof, OPEN), proof_path=proof)
         assert vs.standing_seal(proof) == OPEN == _standing_verdict(proof)
         assert vs.isolation_for_seal(vs.standing_seal(proof)) == "none"
 

@@ -94,7 +94,6 @@ def _world(v2: str, *, bound_to: str = _V1) -> Path:
     _git(root, "add", "-A")
     _git(root, "commit", "-q", "-m", "renamed and edited")
     bound = hashlib.sha256(bound_to.encode("utf-8")).hexdigest()
-    from cairn.devices.tester.isolation import NETWORK_SEAL_RETIRED
     ladder = {"proof_sha256": bound, "opened": "2026-11-13T17:00:00",
               "last_red": "2026-11-13T17:00:00", "passes": 1, "rung": 3,
               "trouble": "seal-red-fixture-widget", "ruling": None}
@@ -104,7 +103,7 @@ def _world(v2: str, *, bound_to: str = _V1) -> Path:
         "verdict": "red", "falsifier": "the proof exits non-zero", "horizon": "until the proof changes",
         "evidence": {"source_fingerprint": source_fingerprint(str(new)), "returncode": 1,
                      "seal": {"verdict": "open"}, "reseal_ladder": ladder}},
-        proof_path=str(new), unsealing_because=NETWORK_SEAL_RETIRED)
+        proof_path=str(new))
     new.write_text(v2, encoding="utf-8", newline="\n")
     return new
 

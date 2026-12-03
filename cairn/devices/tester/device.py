@@ -64,7 +64,7 @@ from cairn.devices.tester.runs import (  # bf3c16162827: what a run owns, keyed 
 )
 from cairn.devices.tester.isolation import (
     _INSTANCE_ROOT, INDETERMINATE, OPEN, Seal, bwrap_available, check_instance_seal,
-    NETWORK_SEAL_RETIRED, get_isolation, inside_an_instance_seal,
+    get_isolation, inside_an_instance_seal,
     pristine_stats, snapshot_instance_space,
 )
 
@@ -1186,8 +1186,7 @@ class TesterDevice(BaseDevice):
             if verdict == GREEN:
                 compare(record, proof_path)
             from cairn.tools.validation_store.validation_store import persist_validation
-            persist_validation(record, proof_path=str(proof_path),
-                               unsealing_because=NETWORK_SEAL_RETIRED)
+            persist_validation(record, proof_path=str(proof_path))
         # EACH RUN TICKETS ITS NEW RED (ticket 207c4074b3d5, outline 9.4.2.3.7.5: "reds don't
         # get lost"). Every sink and caller: a red measured is a red to fix, whoever ran it. A
         # proof outside the repo (a hollow worktree's, a fixture's in scratch) is skipped inside

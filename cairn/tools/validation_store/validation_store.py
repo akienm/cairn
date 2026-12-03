@@ -690,8 +690,8 @@ class SealConversionRefused(ValueError):
     Why it is a gate and not a wall: converting IS the right act much of the time — an ``open``
     standing on a proof that should be sealed is exactly what wants fixing. What the door
     refuses is converting SILENTLY. ``converting_because`` is the escape, and the reason rides
-    inside the surviving record's evidence, mirroring ``unsealing_because`` in both shape and
-    placement. Inside rather than beside, for the same reason as its sibling: the door replaces,
+    inside the surviving record's evidence, as the retired ``unsealing_because`` once did.
+    Inside rather than beside, for the same reason: the door replaces,
     so there is no superseded record left on disk to carry one.
     """
 
@@ -860,7 +860,7 @@ def _atomic_write(path: str, data, *, why: str) -> None:
 
 def persist_validation(
     validation: dict, *, proof_path: str | None = None, artifact_path: str | None = None,
-    trouble_device=None, unsealing_because: str | None = None,
+    trouble_device=None,
     converting_because: str | None = None, host_seam_path: str | None = None,
 ) -> str:
     """The single write-door: SEAL one VALIDATION as the current record beside what it seals.
@@ -901,12 +901,13 @@ def persist_validation(
     "I could not confirm" — both are readings, and a guard that blocked them would be
     protecting an old green from a new red, which is the opposite of the job.
 
-    ``unsealing_because`` is the escape, and the escape is what keeps this a gate rather than a
-    wall: a caller who genuinely means to drop the seal says why, and the reason lands
-    PERMANENTLY inside the new record's evidence. Inside, not beside — the eight fields are
-    ratified (Akien's half of this device's ownership) and everything a run measured about
-    itself already rides in evidence. A ruling id is a legal thing to write there; the field
-    takes prose so that the cheaper case does not have to mint a ruling to get past a bug.
+    THERE IS NO ESCAPE ANY MORE (ticket 9c2e51d7a0b4, 2026-12-02). ``unsealing_because`` let a
+    caller drop a seal by saying why, and the tester's runner passed it on every persist from
+    the network seal's retirement (d80360545e91) on, so the escape had become the route: any
+    run quietly unsealed whatever sealed record stood. The migration it carried finished at
+    e4d4f7179997 (0 of 1000 standing validations read ``sealed``), so the parameter is gone
+    and a sealed record handed this door an ``open`` is refused, always. A seal that must go
+    is retired whole (``cairn codemother retire <validation>``), never overwritten.
 
     AND THE ABSENCE OF A MEASUREMENT IS NEVER REPLACED BY ONE SILENTLY (2026-09-10, ticket
     299d4f72ae40). The mirror of the guard above, and it was left open by it: a standing
@@ -914,8 +915,8 @@ def persist_validation(
     ``cairn test --seal --netns`` converted it to ``sealed`` with nothing said and nothing left
     behind. The same store refused to retire a MEASUREMENT without a written reason while
     letting a deliberate NON-measurement be retired without one — that asymmetry is what this
-    closes. ``converting_because`` is its escape and behaves exactly like ``unsealing_because``:
-    the reason rides permanently in the landed record's evidence.
+    closes. ``converting_because`` is its escape: the reason rides permanently in the landed
+    record's evidence.
 
     NEITHER GUARD FIRES WHEN NOTHING IS STANDING. A first seal — ``None`` -> anything — is the
     ordinary way a proof enters proven-space, and ``None`` is not ``open``: it is "no record",
@@ -959,17 +960,13 @@ def persist_validation(
     was = _seal_verdict_of(standing_trail[-1]) if standing_trail else None
     now = _seal_verdict_of(record)
     if was in _MEASURED_SEALS and now == OPEN:
-        if not (isinstance(unsealing_because, str) and unsealing_because.strip()):
-            raise SealDowngradeRefused(
-                f"{os.path.relpath(path)} carries a seal that was ASKED FOR ({was!r}) and this "
-                f"record carries {OPEN!r} — which is not a weaker reading, it is the ABSENCE of "
-                "one. Because this door REPLACES, landing it would retire the measurement with "
-                "nothing left on disk to say a measurement was ever taken (Law 3). Two ways "
-                "forward: re-run at the isolation the standing seal was taken at (`cairn test "
-                "--seal` now does this per proof, so the ordinary path never reaches here), or "
-                "pass unsealing_because='<why>' and the reason rides permanently in the "
-                "record's evidence.")
-        record["evidence"] = {**evidence, "unsealing_because": unsealing_because}
+        raise SealDowngradeRefused(
+            f"{os.path.relpath(path)} carries a seal that was ASKED FOR ({was!r}) and this "
+            f"record carries {OPEN!r} — which is not a weaker reading, it is the ABSENCE of "
+            "one. Because this door REPLACES, landing it would retire the measurement with "
+            "nothing left on disk to say a measurement was ever taken (Law 3). There is no "
+            "escape (ticket 9c2e51d7a0b4): a seal that must go is retired whole, with "
+            f"`cairn codemother retire {os.path.relpath(path)}`, never overwritten.")
 
     # THE MIRROR, AND IT SITS HERE RATHER THAN IN THE CLI FOR THE REASON A PROVIDER DOES NOT
     # KNOW ITS CONSUMERS. The observed conversion came through `cairn test --seal --netns`, but
@@ -1066,7 +1063,6 @@ def persist_validation(
             pass
     _atomic_write(path, [record], why=(
         f"seal {record.get('verdict', '?')} by {record.get('caller', '?')}"
-        + (f"; unsealing because {unsealing_because}" if unsealing_because else "")
         + (f"; converting because {converting_because}" if converting_because else "")))
     if change is not None and record.get("verdict") == "green" and not fixture_address:
         identity = seal_trouble_identity(_proof_path_for_validations(path))

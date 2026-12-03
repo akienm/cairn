@@ -63,9 +63,8 @@ def _record(proof: Path, *, caller: str = "the hollow fixture") -> dict:
 
 def _hollowed() -> tuple[Path, Path]:
     """A green standing seal with TID's hollow reading taken over it."""
-    from cairn.devices.tester.isolation import NETWORK_SEAL_RETIRED
     root, proof = _component()
-    persist_validation(_record(proof), proof_path=str(proof), unsealing_because=NETWORK_SEAL_RETIRED)
+    persist_validation(_record(proof), proof_path=str(proof))
     assert record_hollow(str(proof), TID, {"widget/code.py": ["test_widget"]}), "fixture: no seal"
     assert TID in read_validations(str(proof))[-1]["evidence"]["hollow"], "fixture: no hollow"
     return root, proof
@@ -76,9 +75,7 @@ class _Tester:
                   scratch_sweep=None):
         record = _record(Path(proof_path), caller="the faked seal run")
         if sink == "validations":
-            from cairn.devices.tester.isolation import NETWORK_SEAL_RETIRED
-            persist_validation(record, proof_path=str(proof_path),
-                               unsealing_because=NETWORK_SEAL_RETIRED)
+            persist_validation(record, proof_path=str(proof_path))
         return record
 
 

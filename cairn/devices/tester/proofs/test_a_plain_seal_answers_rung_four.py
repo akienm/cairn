@@ -69,9 +69,7 @@ def _open_ladder(proof: Path, bound: str) -> dict:
     ladder = {"proof_sha256": bound, "opened": "2026-10-08T10:00:00",
               "last_red": "2026-10-08T10:00:00", "passes": 1, "rung": 3,
               "trouble": "seal-red-fixture-widget", "ruling": None}
-    from cairn.devices.tester.isolation import NETWORK_SEAL_RETIRED
-    persist_validation(_record(proof, "red", {"reseal_ladder": ladder}), proof_path=str(proof),
-                       unsealing_because=NETWORK_SEAL_RETIRED)
+    persist_validation(_record(proof, "red", {"reseal_ladder": ladder}), proof_path=str(proof))
     return ladder
 
 
@@ -86,9 +84,7 @@ class _Tester:
         self.runs += 1
         record = _record(Path(proof_path), self.verdict, caller=RUN_CALLER)
         if sink == "validations":
-            from cairn.devices.tester.isolation import NETWORK_SEAL_RETIRED
-            persist_validation(record, proof_path=str(proof_path),
-                               unsealing_because=NETWORK_SEAL_RETIRED)
+            persist_validation(record, proof_path=str(proof_path))
         return record
 
 

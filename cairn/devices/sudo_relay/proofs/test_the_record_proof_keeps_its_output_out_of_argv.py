@@ -29,6 +29,9 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/sudo_relay/proofs/test_sudo_relay.py"]
+
 LIMIT = 4000  # Git bash on Windows takes ~8191; stay well inside it
 
 

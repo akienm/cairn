@@ -37,6 +37,8 @@ _LIFETIME = _REPO / "cairn/devices/db_domain/proofs/test_scratch_cannot_outlive_
 PROVES = {"7bc784d5a7de": {
     "1": "test_no_db_domain_row",
     "2": "test_the_killed_minter_mints_through_the_store",
+}, "30e17358614e": {
+    "1": "test_the_killed_minter_mints_through_the_store",
 }}
 
 FAILURES: list[str] = []

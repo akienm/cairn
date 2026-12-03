@@ -583,9 +583,21 @@ def _main() -> int:
     assert len(checks) >= 10, (
         "the derived roster collapsed — five teeth for ticket 4431cf2bc625 and five for its "
         f"mirror 299d4f72ae40, and the roster found {len(checks)}")
+    # Every tooth runs and prints PASS or FAIL, and a failure never stops the roster: the hollow
+    # reader counts a tooth only from its line, and a runner that raised at the first red printed
+    # nothing at all with validation_store.py reverted (ticket 9c2e51d7a0b4's FIXME 1).
+    failed = 0
     for check in checks:
-        check()
+        try:
+            check()
+        except Exception as exc:  # noqa: BLE001 — the tooth's own failure, printed and counted
+            failed += 1
+            print(f"  FAIL  {check.__name__}: {type(exc).__name__}: {exc}")
+            continue
         print(f"  PASS  {check.__name__}")
+    if failed:
+        print(f"red — {failed} of {len(checks)} teeth failed")
+        return 1
     print("green — a measured seal is never replaced by an unrequested one, the escape is on "
           "the record, and the summary counts what landed")
     return 0

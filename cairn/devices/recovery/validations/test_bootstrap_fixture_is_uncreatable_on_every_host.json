@@ -1,12 +1,13 @@
 [
   {
-    "claim": "proof test_bootstrap_fixture_is_uncreatable_on_every_host.py passes under python3.exe",
+    "claim": "proof test_bootstrap_fixture_is_uncreatable_on_every_host.py passes under python3",
     "caller": "cairn test",
-    "date": "2026-11-14T09:25:35",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
+    "date": "2026-12-03T16:11:43",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
+      "wall_s": 0.123,
       "stdout_tail": "  green  the_target_names_no_proc_path\n  green  uncreatable_is_beneath_a_regular_file_and_refuses_makedirs\n\n2/2 teeth green",
       "stderr_tail": "",
       "teeth_green": [
@@ -14,73 +15,71 @@
         "uncreatable_is_beneath_a_regular_file_and_refuses_makedirs"
       ],
       "teeth_red": [],
-      "test": "test-07161b117e8e",
+      "test": "test-5697634cf55e",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
-        "error": "OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n"
+        "dropped": 0,
+        "tables": []
       },
       "conditions": {
-        "proof": "487e3b09fa07abf37620ac24251349176aed52f3b72724f77533c081fd833c24",
+        "proof": "8e6107fcce8fb1e0ffffcabb8457b28da96dec4015c07b94f62d68365b46c2a1",
         "fixtures": null,
-        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
-        "isolation": "none seal=open instance-seal=indeterminate",
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_LOGTARGET": "6bd44c1c0dd9",
-          "CAIRN_TESTER_CALLER_CWD": "ad0b4de978ff",
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
-      "killed": [
-        {
-          "unit": null,
-          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
-        }
-      ],
+      "killed": [],
       "returns": [],
-      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-07161b117e8e",
-      "source_fingerprint": "790dd2dcc55ea6be570b833bb74b7e1e1031be418560bc91e304b614c9e57ddf",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-5697634cf55e",
+      "scans": [
+        "cairn/devices/recovery/proofs/test_bootstrap.py"
+      ],
+      "source_fingerprint": "f07c1b0741838c1749d8f5a32093354260e47c6747d1014de11679d8a871562a",
       "fingerprint_closure": [
+        "cairn/devices/recovery/proofs/test_bootstrap.py",
         "cairn/devices/recovery/proofs/test_bootstrap_fixture_is_uncreatable_on_every_host.py"
       ],
       "reached": {
-        "cairn/devices/tester": "7aa72a1563e16c47715d4bcdad90b16388fdc5656ea0713951d2c48837e2a1cb",
-        "cairn/tools/base": "d8d1195ae25186ca87a430f80f135ee20d8dc288a5fd87a8ab610944e144ffe5",
-        "cairn/tools/scratch": "50cada5671429209e90971cb4f6b086cdd0e132996ad1b72cf2912ee20ee7e35"
+        "cairn/devices/tester": "fbb2cd19d65cfc7e02e1690dc2223f24e662571420c0488a70037f674ce0d404",
+        "cairn/tools/base": "89cc50c794a95b0cb4ba7beee190f10ff38bfa47a05186481d6c1c9122a77296",
+        "cairn/tools/scratch": "3f7e2fb549e5510e3e439d5f47f1a1e07d0a13bc307d65c19b97ca53c29b1fb5",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
+      "seals_read": [],
       "instance_seal": {
-        "verdict": "indeterminate",
-        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2507427-jaipopav/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
-          "measured": false,
-          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
         },
         "scratch": {
-          "measured": false,
-          "why": "no instance swap was built for this run"
+          "measured": true,
+          "bytes": 159696457,
+          "disk_bytes": 216125440,
+          "entries": 22112,
+          "builds": 1,
+          "reuses": 0
         }
       },
-      "hollow": {
-        "9ee014ed1f69": {
-          "cairn/devices/recovery/proofs/test_bootstrap.py": [
-            "the_target_names_no_proc_path",
-            "uncreatable_is_beneath_a_regular_file_and_refuses_makedirs"
-          ]
-        }
-      },
-      "hollow_anchor": {
-        "9ee014ed1f69": {
-          "anchor_rule": "journal",
-          "anchor_journal": "b4ad294367eb2b7431ebc1b4e8d174324df82e41",
-          "anchor_first_build": "72829d377433cf563ebacbd042d978350b81b6d6",
-          "commit": "b4ad294367eb2b7431ebc1b4e8d174324df82e41"
-        }
-      },
-      "hollow_fingerprint": {
-        "9ee014ed1f69": "790dd2dcc55ea6be570b833bb74b7e1e1031be418560bc91e304b614c9e57ddf"
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-5697634cf55e/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

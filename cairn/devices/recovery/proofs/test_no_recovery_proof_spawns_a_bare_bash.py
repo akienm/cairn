@@ -18,6 +18,9 @@ PROVES = {"1cabffbba003": {
     "2": "test_the_edited_proofs_name_the_hosts_bash",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/recovery/proofs/test_*.py"]
+
 EDITED = ("test_bootstrap.py", "test_instance_wiring_links_every_verb.py", "test_launchers_moved_to_their_devices.py")
 
 

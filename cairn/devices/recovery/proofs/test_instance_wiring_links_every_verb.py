@@ -48,6 +48,9 @@ PROVES = {
         "5": "tooth_5_the_counts_name_their_unit",
     },
 }
+
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/recovery/bootstrap_first_run.sh"]
 BOOTSTRAP = REPO / "cairn" / "devices" / "recovery" / "bootstrap.sh"
 FIRST_RUN = REPO / "cairn" / "devices" / "recovery" / "bootstrap_first_run.sh"
 DEV = "fixture_wiring"

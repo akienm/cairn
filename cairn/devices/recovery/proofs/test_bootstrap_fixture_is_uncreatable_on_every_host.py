@@ -31,6 +31,9 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/recovery/proofs/test_bootstrap.py"]
+
 
 def the_target_names_no_proc_path():
     tree = ast.parse(TARGET.read_text(encoding="utf-8"), filename=str(TARGET))

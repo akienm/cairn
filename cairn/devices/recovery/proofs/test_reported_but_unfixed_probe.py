@@ -56,6 +56,9 @@ _spec.loader.exec_module(SUT)
 from cairn.tools.base.probe import Probe  # noqa: E402
 from cairn.tools.scratch.scratch import scratch_dir  # noqa: E402
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/recovery/probes/reported_but_unfixed_floor.py"]
+
 NOW = datetime.datetime(2026, 7, 30, tzinfo=datetime.timezone.utc)
 _failures: list[str] = []
 

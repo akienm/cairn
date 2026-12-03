@@ -38,6 +38,9 @@ _BASH = (shutil.which("bash") or "bash") if os.name == "nt" else "bash"  # ticke
 
 PROVES = {"38125c3ada38": {"all": "test_launchers_moved_to_their_devices"}}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/cc/0/bin/restart"]
+
 RECOVERY = ROOT / "cairn" / "devices" / "recovery"
 CC = ROOT / "cairn" / "devices" / "cc"
 BOOTSTRAP = RECOVERY / "bootstrap.sh"

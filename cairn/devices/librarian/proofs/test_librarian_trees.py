@@ -1087,6 +1087,9 @@ def test_ingest_asks_and_never_imports():
 
 PROVES = {"95f8c561e742": {"all": "test_an_inference_call_becomes_one_node"}}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/librarian/loop.py"]
+
 
 def _main() -> int:
     checks = [

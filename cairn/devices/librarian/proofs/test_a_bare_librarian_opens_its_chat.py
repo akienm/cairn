@@ -41,6 +41,9 @@ PROVES = {"d832a24e5144": {
     "5": "clause_5",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/librarian/0/bin/librarian"]
+
 LAUNCHER = REPO / "cairn" / "devices" / "librarian" / "0" / "bin" / "librarian"
 PROOFS = REPO / "cairn" / "devices" / "librarian" / "proofs"
 STANDING = ("test_librarian_ask.py", "test_librarian_chat.py",

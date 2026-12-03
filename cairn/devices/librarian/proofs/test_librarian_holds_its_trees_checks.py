@@ -46,6 +46,9 @@ PROVES = {"580ad3b46cd0": {"1": "nothing_in_the_tool_reaches_its_holder",
                            "2": "the_tools_proof_imports_none_of_the_librarian",
                            "3": "the_holder_keeps_one_floor"}}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/librarian/tools/trees/proofs/test_trees_is_a_published_tool.py"]
+
 TOOL_SOURCE = "cairn/devices/librarian/tools/trees"
 TREES_PROOF = _REPO_ROOT / TOOL_SOURCE / "proofs" / "test_trees_is_a_published_tool.py"
 HOLDER_MODULES = ("cairn.devices.librarian.device", "cairn.devices.librarian.loop")

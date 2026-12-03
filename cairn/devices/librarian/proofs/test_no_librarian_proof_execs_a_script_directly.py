@@ -19,6 +19,12 @@ PROVES = {"dd6be87bdb7e": {
     "2": "test_no_librarian_proof_execs_a_bin_script_directly",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = [
+    "cairn/devices/librarian/proofs/test_the_librarian_harvests_cross_domain_questions.py",
+    "cairn/devices/librarian/proofs/test_*.py",
+]
+
 
 def _trees():
     for p in sorted(HERE.glob("test_*.py")):

@@ -52,6 +52,9 @@ PROVES = {"2248911aaf05": {
     "8": "test_the_charter_names_the_module",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/librarian/intention+why.json"]
+
 CHARTER = _REPO_ROOT / "cairn" / "devices" / "librarian" / "intention+why.json"
 
 # The literal copy of UU's corpus (UnseenUniversity/devlab/runtime/memory/questions/*Q-cog-0NN*.json,

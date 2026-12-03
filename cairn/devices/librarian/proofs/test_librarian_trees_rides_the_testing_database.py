@@ -38,6 +38,9 @@ PROVES = {"a80d9ff575da": {
     "4": "test_the_source_marks_nothing_as_testing_and_deletes_nothing",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/librarian/proofs/test_librarian_trees.py"]
+
 _REL = "cairn/devices/librarian/proofs/test_librarian_trees.py"
 _SUBJECT = _REPO_ROOT / _REL
 _BASELINE = "7ade65adb"

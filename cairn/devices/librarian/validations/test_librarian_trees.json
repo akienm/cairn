@@ -2,11 +2,12 @@
   {
     "claim": "proof test_librarian_trees.py passes under python3",
     "caller": "cairn test",
-    "date": "2026-11-20T11:37:28",
+    "date": "2026-12-03T16:02:23",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
+      "wall_s": 7.05,
       "stdout_tail": "  PASS  test_hypothesis_cannot_refute_earned_via_scan\n  PASS  test_contradicts_provenance_field_is_set\n  PASS  test_device_deposit_fires_contradiction_scan\n  PASS  test_consolidation_deposits_with_source_consolidated\n  PASS  test_consolidated_node_enters_as_hypothesis\n  PASS  test_source_nodes_in_provenance\n  PASS  test_recursive_gate_blocks_unearned_consolidated_sources\n  PASS  test_consolidation_links_to_source_nodes\n  PASS  test_co_occurrence_crystallizes_into_thread\n  PASS  test_awake_thread_boosts_walk\n  PASS  test_sleeping_thread_wakes_on_deposit\n  PASS  test_important_recurring_thread_does_not_decay_to_zero\n  PASS  test_yesterday_filters_to_last_24h\n  PASS  test_pure_topic_resolves_by_plain_cosine\n  PASS  test_warm_set_is_event_driven_not_daemon\n  PASS  test_the_borrow_is_cited_not_grafted\n  PASS  test_an_inference_call_becomes_one_node\n  PASS  test_a_second_ingest_adds_nothing\n  PASS  test_ingest_asks_and_never_imports\ngreen — librarian/trees: the untraceable never lands, vectors are physics, nodes are born hypotheses, a duplicate grows nothing but its provenance lands as an attestation, links are bounded and weighted (no unbounded edge table), trees do not cross, the owner-gate holds, crossings breadcrumb, a retirement invalidates in ONE owner-gated act and never deletes, the door names every lack in one pass, the standing gate stops the guess and lets the signature through, contradiction_scan refutes via inference and leaves non-contradictory alone, the standing gate holds through the scan, the contradicts provenance links both sides, consolidation deposits with source='consolidated' at hypothesis standing with source_nodes and links, and the recursive gate blocks un-earned consolidated sources, warm-set threads crystallize from co-occurrence and boost awake nodes, sleeping threads wake on deposit, important threads preserve their importance, temporal parsing extracts time windows, pure-topic queries resolve by plain cosine, a resolved inference call lands once as a node carrying its call_id, and no daemon or timer, and the module opens no door of its own",
       "stderr_tail": "",
       "teeth_green": [
@@ -52,7 +53,7 @@
         "test_ingest_asks_and_never_imports"
       ],
       "teeth_red": [],
-      "test": "test-1d9a62e5f7f8",
+      "test": "test-8134b3c9db80",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -62,36 +63,48 @@
         "tables": []
       },
       "conditions": {
-        "proof": "780f3d624818f6d26c6a4797a1928ebb66204ac1dc764eae64a5464b8444449a",
+        "proof": "234f4c807d1e332c7468f507bdc8d09d0c7f48cb9249cb71a96f502b0e54c330",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39"
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1d9a62e5f7f8",
-      "source_fingerprint": "751fd750968d7cb611163c2ab61a0fd87fe8264ed783d145b9431f63651a70ee",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8134b3c9db80",
+      "scans": [
+        "cairn/devices/librarian/loop.py"
+      ],
+      "source_fingerprint": "3bbc6c369e2921c79bc1c039add29c1382d117e4afad85cc87ce98fc6c742db9",
       "fingerprint_closure": [
         "cairn/devices/librarian/__init__.py",
         "cairn/devices/librarian/device.py",
         "cairn/devices/librarian/ingest.py",
+        "cairn/devices/librarian/loop.py",
         "cairn/devices/librarian/proofs/test_librarian_trees.py"
       ],
       "reached": {
-        "cairn/devices/db_domain": "4b72845fe75a4d1ae9a21265f1fb3768f9cd872f1c09b861b0121e15ce7179a9",
-        "cairn/devices/db_domain/tools/client": "f6c7428b7c833aaf894353407d346d0d0e6d93ed919e58934dc79a3634adca13",
-        "cairn/devices/librarian/tools/trees": "d4adc5f24ddc51b0eeae11c24c06b149f6751e652c32733b67029d101131d624",
-        "cairn/devices/tester": "be3bcd0e47f2b15b885f650d580568997ede4eb3b0eb1079db69d25e39aa5487",
-        "cairn/tools/base": "85058f8e4372948e906d71f34120701f749a5c057e95b38d7c9c8db5f17d162f",
-        "cairn/tools/system_word": "8cd0d682c537eec85cf42a846069463e9ecf2bea204b84d28445ea42dacea3ab"
+        "cairn/devices/db_domain": "a7318e70defa16e945e51e910190d8d67fba7f7ecf03742c0d1440b60690c3a8",
+        "cairn/devices/db_domain/tools/client": "655c3342ad6bc1553557a151f375adbeb4842519d0aedfd47e3996c95269de7e",
+        "cairn/devices/librarian/tools/trees": "5b17e3c03136c2e02e4d6daa3376a734982e22df76d3e8cf0d5e22e735516695",
+        "cairn/devices/tester": "fbb2cd19d65cfc7e02e1690dc2223f24e662571420c0488a70037f674ce0d404",
+        "cairn/tools/base": "89cc50c794a95b0cb4ba7beee190f10ff38bfa47a05186481d6c1c9122a77296",
+        "cairn/tools/system_word": "f797803c12af24d5034ab8e463653c3ad3cad1ea99fb7a633ae32d9ee3efe80b"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2322371-w2e391zc/cairn and not in /home/akien/.cairn; all 10 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2489081-pdwzg9sa/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -100,16 +113,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 658066640,
-          "disk_bytes": 729112576,
-          "entries": 26307,
+          "bytes": 159690668,
+          "disk_bytes": 216129536,
+          "entries": 22112,
           "builds": 1,
-          "reuses": 0
+          "reuses": 2
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-1d9a62e5f7f8/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8134b3c9db80/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

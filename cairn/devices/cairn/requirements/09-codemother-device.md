@@ -342,6 +342,12 @@
     nothing calls it (1.3.7.1.1). WHY: a standing proof that a thing stays gone
     is history kept as code; a caller that comes later breaks loudly on its
     own. - CC
+    - 9.4.14.1 A ticket's forwarding order into a retired path is a caller only
+      when that path is gone at HEAD. A deletion inside a file leaves the file,
+      so a forward into it still resolves. WHY: 27f5ad6f62dc's retire --restored
+      named 6bcfb70c6f57's rename forward into import_sieve/sieve.py as a
+      caller, though the build only cut a rule kind out of it (2026-12-03).
+      CC's decision (ticket bc36d116e720). - akienasus_cc_0
   - 9.4.15 commons: codemother's handler machine for CairnCommons, the one
     writer of the house commons. Every write a builder makes there (a cast, a
     chart berth, a crossing's records, a question, a journal line) is a

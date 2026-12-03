@@ -51,6 +51,9 @@ PROOF_TIMEOUT_S = 900
 # NO SCANS OF THE SEALS (df5bc66e8afa). The seal-reading tooth reads every tester seal, this
 # proof's own among them, and a glob over validations/ would put each seal this proof writes into
 # its own closure: stale the moment it lands. The tooth reads the seals as they stand at its run.
+# It does read every tester proof's source as text (declared_timeout on each slow seal's proof),
+# so those are declared: a changed PROOF_TIMEOUT_S anywhere reruns it (03b4391f809b, 2026-12-03).
+SCANS = ["cairn/devices/tester/proofs/*.py"]
 
 def _proof(prefix: str, header: str = "") -> Path:
     root = scratch_dir(prefix) / "fixture_component"

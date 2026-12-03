@@ -27,6 +27,9 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/tools/bus_client/remote.py"]
+
 
 def spawn_does_not_pass_success_exit_status() -> None:
     source = REMOTE.read_text(encoding="utf-8")

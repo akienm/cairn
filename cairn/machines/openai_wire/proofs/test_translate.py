@@ -41,6 +41,9 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/machines/openai_wire/intention+why.json"]
+
 
 def _tooth(name, fn):
     global PASS, FAIL

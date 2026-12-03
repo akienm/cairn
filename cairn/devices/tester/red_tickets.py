@@ -66,6 +66,18 @@ WORKFLOW = "code-seam@v2: THINKME -> [TICKETME:waiting] -> BUILDME -> PROVEME ->
 FALLBACK_OWNER = "cairn/devices/tester/intention+why.json"
 _TREES = ("cairn", "skills")
 
+# OUTLINE 9.4.2.3.7.6, WORD FOR WORD (ticket 50cb1869ad65). A red cast's how paraphrased this line
+# and the outline check read the paraphrase as a conflict: 9 questions cite 9.4.2.3.7.6, n=2 on
+# 03b4 and 0611 (measured 2026-12-03). The quote is pinned by
+# proofs/test_a_red_cast_quotes_its_outline_line_verbatim.py, which reds when the outline's line and
+# this text part by a word, so an outline edit reaches the template through a red, never a drift.
+OUTLINE_9_4_2_3_7_6 = (
+    "A red is first a question: is the code wrong, or is the tooth measuring the wrong thing? "
+    "An LLM reads the work against the component's why, the tooth's why and CP1-CP6, because "
+    "even the Laws rest finally on the core principles. Either the code or the tooth changes, "
+    "and a tooth change carries that decision in the same act (corrosion, 17.11.6). A tooth a "
+    "hollow build could pass is worthless at every tier (Law 8).")
+
 # Where a cast lands. None is each door's own live default; a proof points them at scratch.
 ROOTS: dict = {"repo": None, "tickets": None, "berths": None, "trace": None, "commons": None,
                "raiser": None,   # "raiser": the trouble raiser's three-root world (None: live)
@@ -234,12 +246,11 @@ def _cast(item: dict, repo: Path, run_record: str | None, tickets_dir) -> Path:
     packet = {
         "skill": "sorted", "title": title,
         "assumption_check": f"Measured by the tester: {saw}. Run record: {record}.",
-        "builder_check": ((f"Find why {rel} reds. First the question outline 9.4.2.3.7.6 asks: "
-                           f"is the code wrong, or is the tooth measuring the wrong thing? Read it "
-                           f"against the component's why, the tooth's why and CP1-CP6; either the "
-                           f"code or the tooth changes, and a tooth change records its decision in "
-                           f"the same act, as a measured row on this ticket. Then fix it so that "
-                           f"{falsifier}. Keys: {', '.join(keys)}.") if red else
+        "builder_check": ((f"Find why {rel} reds. Outline 9.4.2.3.7.6: \"{OUTLINE_9_4_2_3_7_6}\" "
+                           f"For this ticket: record code-or-tooth, and why, as a measured row on "
+                           f"it; then fix it so that {falsifier}. The red proof carries a PROVES "
+                           f"key naming this ticket, and writes_to names the red proof beside its "
+                           f"validation. Keys: {', '.join(keys)}.") if red else
                           f"Find why {rel} is orphaned and fix it so that {falsifier}. "
                           f"Keys: {', '.join(keys)}."),
         "children": because, "collision_check": f"none: the tester dedups on fixes and bounds.in "

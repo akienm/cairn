@@ -21405,5 +21405,315 @@
     "fingerprint": "767e238ab01448137d25604caa9ec50ff73ccd899ef43f1e9c410a16af6997da",
     "at": "2026-12-02T18:10:49",
     "seq": 56
+  },
+  {
+    "from": "WATCHME",
+    "to": "PROVED",
+    "standing": "PROVED",
+    "workflow": "code-seam@v2: THINKME -> TICKETME -> BUILDME -> PROVEME -> WATCHME(a-kept-conflict-quotes-the-ticket) -> [PROVED]",
+    "direction": "forward",
+    "entry_gate": "not_applicable",
+    "exit_gate": "clean — no unanswered chart claim stands against ticket '5ff03ddabd17'; stones pushed: cairn ahead=0 dirty=0, CairnCommons ahead=0 dirty=0; clean — the exit_gate proved 2 check(s): the_claiming_chart_is_answered, the_stones_are_pushed",
+    "clearance_gate": "cleared by 'CC' onto ['cairn/devices/codemother/machines/outline_check/proofs/test_a_kept_conflict_quotes_the_ticket.py'] (seal 2026-12-02T17:07:47, re-read at the door); clean — the clearance_gate proved 4 check(s): the_crossing_shows_clearance_or_its_exemption, the_witness_is_whole, the_named_proof_stands_in_proven_space, the_witness_agrees_with_the_seal_it_names",
+    "emission_gate": "clean — the emission_gate proved 3 check(s): the_crossing_names_a_cast_ticket, the_ticket_carries_a_spec_for_this_watch, the_promised_probe_is_berthed_and_armed — WATCHME(a-kept-conflict-quotes-the-ticket) emitted the probe berthed at cairn/devices/codemother/machines/outline_check/probes/a_kept_conflict_quotes_the_ticket.py (ticket '5ff03ddabd17')",
+    "deposit_enqueued": "/home/akien/.cairn/devices/chart/0/packets/verdict-20261202T180933-2cd5d7f022e6.json",
+    "proved": [
+      {
+        "identity": "the_target_is_in_the_vocabulary",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_rules",
+        "expected": "'PROVED' in the code-seam@v2 vocabulary",
+        "actual": "'PROVED' in the code-seam@v2 vocabulary",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_rules",
+        "values": {
+          "target": "PROVED",
+          "vocabulary": [
+            "THINKME",
+            "TICKETME",
+            "BUILDME",
+            "PROVEME",
+            "WATCHME",
+            "PROVED"
+          ],
+          "dispositions": [
+            "DROPPED",
+            "RETIRED",
+            "SUPERSEDED"
+          ]
+        }
+      },
+      {
+        "identity": "the_crossing_moves_the_cursor",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_rules",
+        "expected": "WATCHME -> PROVED moves the cursor off position 4",
+        "actual": "WATCHME -> PROVED moves the cursor off position 4",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_rules",
+        "values": {
+          "target": "PROVED",
+          "cursor": 4,
+          "resolved": 5
+        }
+      },
+      {
+        "identity": "the_crossing_is_a_legal_edge",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_rules",
+        "expected": "WATCHME -> PROVED",
+        "actual": "WATCHME -> PROVED",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_rules",
+        "values": {
+          "target": "PROVED",
+          "legal_from_here": [
+            "BUILDME",
+            "DROPPED",
+            "PROVED",
+            "PROVEME",
+            "RETIRED",
+            "SUPERSEDED",
+            "THINKME",
+            "TICKETME"
+          ],
+          "direction": "forward"
+        }
+      },
+      {
+        "identity": "crossing_lands_on_main",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::_on_main_gate",
+        "expected": "the repo holding 'outline_check' stands on main",
+        "actual": "the repo holding 'outline_check' stands on main",
+        "fatality": "none",
+        "source": "transitions._on_main_gate",
+        "values": {
+          "component": "outline_check",
+          "repo": "/home/akien/dev/src/cairn"
+        }
+      },
+      {
+        "identity": "the_crossing_names_a_cast_ticket",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_emission",
+        "expected": "a cast ticket for the WATCHME(a-kept-conflict-quotes-the-ticket) crossing",
+        "actual": "a cast ticket for the WATCHME(a-kept-conflict-quotes-the-ticket) crossing",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_emission",
+        "values": {
+          "ticket": "5ff03ddabd17",
+          "watch_object": "a-kept-conflict-quotes-the-ticket",
+          "looked_at": "/home/akien/dev/src/CairnCommons/tickets/5ff03ddabd17-a-conflict-the-outline-check-keeps-quotes-the-ticket.json"
+        }
+      },
+      {
+        "identity": "the_ticket_carries_a_spec_for_this_watch",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_emission",
+        "expected": "ticket '5ff03ddabd17' carries a watchme spec for 'a-kept-conflict-quotes-the-ticket'",
+        "actual": "ticket '5ff03ddabd17' carries a watchme spec for 'a-kept-conflict-quotes-the-ticket'",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_emission",
+        "values": {
+          "ticket": "5ff03ddabd17",
+          "watch_object": "a-kept-conflict-quotes-the-ticket",
+          "findings": []
+        }
+      },
+      {
+        "identity": "the_promised_probe_is_berthed_and_armed",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_emission",
+        "expected": "the probe the spec promised is berthed and armed",
+        "actual": "the probe the spec promised is berthed and armed",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_emission",
+        "values": {
+          "ticket": "5ff03ddabd17",
+          "watch_object": "a-kept-conflict-quotes-the-ticket",
+          "berth": "cairn/devices/codemother/machines/outline_check/probes/a_kept_conflict_quotes_the_ticket.py",
+          "findings": []
+        }
+      },
+      {
+        "identity": "the_crossing_shows_its_ticket_or_its_exemption",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_named_ticket",
+        "expected": "a ticket named on the PROVED crossing, or 'outline_check' on _EXEMPT_ROSTER",
+        "actual": "a ticket named on the PROVED crossing, or 'outline_check' on _EXEMPT_ROSTER",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_named_ticket",
+        "values": {
+          "target": "PROVED",
+          "ticket": "5ff03ddabd17",
+          "component": "outline_check",
+          "exempt": false,
+          "roster": []
+        }
+      },
+      {
+        "identity": "the_named_ticket_is_cast",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_named_ticket",
+        "expected": "named ticket '5ff03ddabd17' is cast",
+        "actual": "named ticket '5ff03ddabd17' is cast",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_named_ticket",
+        "values": {
+          "target": "PROVED",
+          "ticket": "5ff03ddabd17",
+          "looked_at": "/home/akien/dev/src/CairnCommons/tickets/5ff03ddabd17-a-conflict-the-outline-check-keeps-quotes-the-ticket.json"
+        }
+      },
+      {
+        "identity": "the_claiming_chart_is_answered",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_exit",
+        "expected": [],
+        "actual": [],
+        "fatality": "none",
+        "source": "transitions.inspect_exit",
+        "values": {
+          "findings": [],
+          "ticket": "5ff03ddabd17"
+        }
+      },
+      {
+        "identity": "the_stones_are_pushed",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_durability",
+        "expected": "every repo this crossing's records live in has 0 commits ahead of its upstream (cairn.tools.orient.orient.repo_truth)",
+        "actual": "every repo this crossing's records live in has 0 commits ahead of its upstream (cairn.tools.orient.orient.repo_truth)",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_durability",
+        "values": {
+          "ticket": "5ff03ddabd17",
+          "repos": [
+            {
+              "repo": "cairn",
+              "head": "b118f3a7f95a498e70587327c0dd29a02dce09f2",
+              "upstream": "b118f3a7f95a498e70587327c0dd29a02dce09f2",
+              "ahead_of_upstream": 0,
+              "behind_upstream": 0,
+              "dirty_paths": 0,
+              "dirty": [],
+              "root": "/home/akien/dev/src/cairn/cairn/devices/codemother/machines/outline_check",
+              "toplevel": "/home/akien/dev/src/cairn",
+              "measured": true
+            },
+            {
+              "repo": "CairnCommons",
+              "head": "1ea69b3f0bf136a5e998227e2af6c21a3cfa492a",
+              "upstream": "1ea69b3f0bf136a5e998227e2af6c21a3cfa492a",
+              "ahead_of_upstream": 0,
+              "behind_upstream": 0,
+              "dirty_paths": 0,
+              "dirty": [],
+              "root": "/home/akien/dev/src/CairnCommons/tickets",
+              "toplevel": "/home/akien/dev/src/CairnCommons",
+              "measured": true
+            }
+          ]
+        }
+      },
+      {
+        "identity": "the_crossing_shows_clearance_or_its_exemption",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_clearance",
+        "expected": "the PROVED crossing into a rest carries the harbor's clearance witness, or 'outline_check' is on _CLEARANCE_EXEMPT_ROSTER",
+        "actual": "the PROVED crossing into a rest carries the harbor's clearance witness, or 'outline_check' is on _CLEARANCE_EXEMPT_ROSTER",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_clearance",
+        "values": {
+          "target": "PROVED",
+          "component": "outline_check",
+          "cleared_by": "CC",
+          "exempt": false,
+          "roster": []
+        }
+      },
+      {
+        "identity": "the_witness_is_whole",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_clearance",
+        "expected": "the witness carries every field the harbor's gate stamps",
+        "actual": "the witness carries every field the harbor's gate stamps",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_clearance",
+        "values": {
+          "target": "PROVED",
+          "cleared_by": "CC",
+          "missing": [],
+          "demanded": [
+            "proven_by",
+            "proven_seal_date"
+          ]
+        }
+      },
+      {
+        "identity": "the_named_proof_stands_in_proven_space",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_clearance",
+        "expected": "cairn/devices/codemother/machines/outline_check/proofs/test_a_kept_conflict_quotes_the_ticket.py stands in proven-space",
+        "actual": "cairn/devices/codemother/machines/outline_check/proofs/test_a_kept_conflict_quotes_the_ticket.py stands in proven-space",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_clearance",
+        "values": {
+          "target": "PROVED",
+          "proof": "cairn/devices/codemother/machines/outline_check/proofs/test_a_kept_conflict_quotes_the_ticket.py",
+          "named": [
+            "cairn/devices/codemother/machines/outline_check/proofs/test_a_kept_conflict_quotes_the_ticket.py"
+          ],
+          "why": ""
+        }
+      },
+      {
+        "identity": "the_witness_agrees_with_the_seal_it_names",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_clearance",
+        "expected": "the witness dates cairn/devices/codemother/machines/outline_check/proofs/test_a_kept_conflict_quotes_the_ticket.py's seal at '2026-12-02T17:07:47'",
+        "actual": "the witness dates cairn/devices/codemother/machines/outline_check/proofs/test_a_kept_conflict_quotes_the_ticket.py's seal at '2026-12-02T17:07:47'",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_clearance",
+        "values": {
+          "target": "PROVED",
+          "proof": "cairn/devices/codemother/machines/outline_check/proofs/test_a_kept_conflict_quotes_the_ticket.py",
+          "named": [
+            "cairn/devices/codemother/machines/outline_check/proofs/test_a_kept_conflict_quotes_the_ticket.py"
+          ],
+          "seal": "2026-12-02T17:07:47",
+          "claimed": "2026-12-02T17:07:47"
+        }
+      },
+      {
+        "identity": "demo_gate_binding_check",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::_require_demo",
+        "expected": false,
+        "actual": false,
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_demo",
+        "values": {
+          "ticket": "5ff03ddabd17",
+          "note": "no demo flag — the demo gate does not fire"
+        }
+      }
+    ],
+    "checks_proved": 16,
+    "certificate": "certificates/5ff03ddabd17-PROVED-20261203T011120Z-d283.cert.json",
+    "cleared_by": "CC",
+    "actor": "CC",
+    "proven_by": [
+      "cairn/devices/codemother/machines/outline_check/proofs/test_a_kept_conflict_quotes_the_ticket.py"
+    ],
+    "proven_seal_date": "2026-12-02T17:07:47",
+    "delegated": false,
+    "ticket": "5ff03ddabd17",
+    "why": "5ff03ddabd17 queued at clearance by CC",
+    "asked_by": "CC",
+    "fingerprint": "c05890b2f0481793df2761ee2bc3266d27e86f618d4e7eaa8119f18fe50af37c",
+    "at": "2026-12-02T18:11:27",
+    "seq": 57
   }
 ]

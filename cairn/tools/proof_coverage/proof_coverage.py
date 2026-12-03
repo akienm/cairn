@@ -490,7 +490,7 @@ def _world_key(repo_root: Path, roots, seal_reader) -> str:
 def _derived(tid: str, roots) -> dict:
     """The two derivations a hit re-takes rather than trusts to the file record."""
     from cairn.tools.base.crossings import crossings_for
-    from cairn.tools.chain.chain import chain_for_ticket
+    from cairn.tools.chain.reader import chain_for_ticket
     berths_root = roots.get("berths") if isinstance(roots, dict) else None
     return json.loads(json.dumps({"crossings": crossings_for(tid, roots),
                                   "chain": chain_for_ticket(tid, berths_root=berths_root)},
@@ -871,7 +871,7 @@ def _writes_to(ticket: dict, berths_root=None) -> list[str]:
     """The decompose berth's ``writes_to``, deduped, or [] when no berth claims the ticket.
     Empty is not a lack HERE: hollow already reds a ticket with no berth in its own words,
     and a second mouth for the same absence is how a reader learns to ignore both."""
-    from cairn.tools.chain.chain import chain_for_ticket
+    from cairn.tools.chain.reader import chain_for_ticket
     tid = str(ticket.get("id") or "")
     if not tid:
         return []

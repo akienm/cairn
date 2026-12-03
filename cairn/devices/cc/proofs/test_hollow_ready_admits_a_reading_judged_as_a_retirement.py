@@ -23,6 +23,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 HELPER = HERE.parent / "scripts" / "hollow_ready.py"
 
+# the helper runs as a subprocess and is never imported, so the seal's closure reaches it only here
+SCANS = ["cairn/devices/cc/scripts/hollow_ready.py"]
+
 PROVES = {"7d2c7178ee9f": {
     "5": "test_hollow_ready_admits_a_reading_judged_as_a_retirement",
 }}

@@ -1,12 +1,13 @@
 [
   {
-    "claim": "proof test_the_shim_proof_stops_what_it_started.py passes under python.exe",
+    "claim": "proof test_the_shim_proof_stops_what_it_started.py passes under python3",
     "caller": "cairn test",
-    "date": "2026-11-13T02:22:35",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
+    "date": "2026-12-03T13:16:22",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
+      "wall_s": 0.229,
       "stdout_tail": "  green  the_teardown_has_a_taskkill_branch_and_no_bare_killpg\n  green  stop_tree_runs_taskkill_tree_on_nt_and_killpg_on_posix\n\n2/2 teeth green",
       "stderr_tail": "",
       "teeth_green": [
@@ -14,7 +15,7 @@
         "stop_tree_runs_taskkill_tree_on_nt_and_killpg_on_posix"
       ],
       "teeth_red": [],
-      "test": "test-32ec34b8e18e",
+      "test": "test-4cdff0ef1961",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -24,66 +25,61 @@
         "tables": []
       },
       "conditions": {
-        "proof": "7e220e4a7c861b40ae3a369949bb2b22dc2e3e65d853fdd2a3483a7f868fb9a7",
+        "proof": "28118a6ff84bb679552c0b4e5c653f71e1b594577e807da79cf0da66c2a2add3",
         "fixtures": null,
-        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\Scripts\\python.exe 3.14.4",
-        "isolation": "none seal=open instance-seal=indeterminate",
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
           "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_LOGTARGET": "6bd44c1c0dd9",
-          "CAIRN_TESTER_CALLER_CWD": "ad0b4de978ff",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
-      "killed": [
-        {
-          "unit": null,
-          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
-        },
-        {
-          "pid": null,
-          "signal": "none: process environments cannot be enumerated on Windows"
-        }
-      ],
+      "killed": [],
       "returns": [],
-      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-32ec34b8e18e",
-      "source_fingerprint": "a1f2ae2e435c856046771c6388057e5fc4045aba7a326a3b67ba2898465f8ed9",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-4cdff0ef1961",
+      "scans": [
+        "cairn/devices/web_server/proofs/test_web_server_shim.py"
+      ],
+      "source_fingerprint": "be2d7d63afeeb9a03239cbb5af4de1393d8fc5a84651397dd581968ed5599dee",
       "fingerprint_closure": [
-        "cairn/devices/web_server/proofs/test_the_shim_proof_stops_what_it_started.py"
+        "cairn/devices/web_server/proofs/test_the_shim_proof_stops_what_it_started.py",
+        "cairn/devices/web_server/proofs/test_web_server_shim.py"
       ],
       "reached": {
-        "cairn/devices/tester": "6ae94508bdbbef885e0ccab8b2b5f1ec70f56e8524bc42e44d0b2e91aabe499d",
-        "cairn/tools/base": "f2933d5547e8eea575c2a24eab028938bf2c1b27e3b7bcb8a696e3d85a0d56ed",
-        "cairn/tools/scratch": "5eb14ed8c6749e852f2053d83991717aca98ea2f0e0c297ca7a18ce86f72cc14"
+        "cairn/devices/tester": "a656789ddca8343ef9abcf7f7ef5384756c12e4298e4cbc0f9fa98ba097b8407",
+        "cairn/tools/base": "89cc50c794a95b0cb4ba7beee190f10ff38bfa47a05186481d6c1c9122a77296",
+        "cairn/tools/scratch": "2ada9608199a96e4c8ce9de2da5b1d348db429a2311e4cbfa8697696fd37096c",
+        "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
       },
+      "seals_read": [],
       "instance_seal": {
-        "verdict": "indeterminate",
-        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2274040-p7f7sayp/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
-          "measured": false,
-          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
         },
         "scratch": {
-          "measured": false,
-          "why": "no instance swap was built for this run"
+          "measured": true,
+          "bytes": 159276808,
+          "disk_bytes": 215621632,
+          "entries": 22063,
+          "builds": 1,
+          "reuses": 0
         }
       },
-      "hollow": {
-        "3a38e2e1cfe0": {
-          "cairn/devices/web_server/proofs/test_web_server_shim.py": [
-            "stop_tree_runs_taskkill_tree_on_nt_and_killpg_on_posix",
-            "the_teardown_has_a_taskkill_branch_and_no_bare_killpg"
-          ]
-        }
-      },
-      "hollow_anchor": {
-        "3a38e2e1cfe0": {
-          "anchor_rule": "journal",
-          "anchor_journal": "fcf4be1ff485dc2cad12c9840e00fbce3d6bd4ee",
-          "anchor_first_build": "54ecee6d84bdcb3be8bc7befa9d14bef6ea0a773",
-          "commit": "fcf4be1ff485dc2cad12c9840e00fbce3d6bd4ee"
-        }
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-4cdff0ef1961/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

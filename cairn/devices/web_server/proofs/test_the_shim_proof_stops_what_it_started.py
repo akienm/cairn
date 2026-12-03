@@ -34,6 +34,9 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/web_server/proofs/test_web_server_shim.py"]
+
 
 def the_teardown_has_a_taskkill_branch_and_no_bare_killpg():
     src = SHIM_PROOF.read_text(encoding="utf-8")

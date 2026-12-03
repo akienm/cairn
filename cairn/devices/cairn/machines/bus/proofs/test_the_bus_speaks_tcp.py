@@ -53,6 +53,10 @@ _REPO = Path(__file__).resolve().parents[6]
 if str(_REPO) not in sys.path:
     sys.path.insert(0, str(_REPO))
 
+# Measured 2026-12-03 on akiendelllinux: 159 s wall with the plant benched in its own phase
+# (ticket 64630aa04ad6), past the 120 s default; the declared limit is a bit over twice that.
+PROOF_TIMEOUT_S = 360
+
 PROVES = {
     "5183005fa134": {
         "a": "with no AF_UNIX a fresh RemoteBus().list() answers from a bus it lazily started over TCP 127.0.0.1",

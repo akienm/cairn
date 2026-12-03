@@ -1,20 +1,20 @@
 [
   {
     "claim": "proof test_a_deletion_only_build_is_judged_on_its_retire_record.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-03T14:35:27",
+    "caller": "cairn test",
+    "date": "2026-12-03T14:56:38",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 1.766,
-      "stdout_tail": ".\n  ok   test_a_deletion_only_build_is_judged_on_its_retire_record\n                                                                        [100%]\n1 passed in 0.75s",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-2360096-geoa7kxe outlived its run under pid 2360112 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-2360096-geoa7kxe --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2360096-m102vgeh outlived its run under pid 2360136 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "wall_s": 1.992,
+      "stdout_tail": ".\n  ok   test_a_deletion_only_build_is_judged_on_its_retire_record\n                                                                        [100%]\n1 passed in 0.88s",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-2386910-_sfefc9y outlived its run under pid 2386927 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-2386910-_sfefc9y --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2386910-utlg683l outlived its run under pid 2386952 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
         "test_a_deletion_only_build_is_judged_on_its_retire_record"
       ],
       "teeth_red": [],
-      "test": "test-cb28de46a472",
+      "test": "test-ca18f785b424",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -30,12 +30,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 60,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-cb28de46a472",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-ca18f785b424",
       "source_fingerprint": "ed44db95defb3ac91f4e87c66933d45b01fe5c8e9c06c6022e92fa343b32bd1b",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
@@ -74,7 +75,7 @@
         "cairn/tools/import_sieve": "24affc98c2661117eee57acc913d97ef89ea948b25788401a1c705e61ffc9f11",
         "cairn/tools/inspect_wire": "26e1fa5239e35e3d4f0248385ffa803c713b52ff83a76880ca2b6d9557d970e6",
         "cairn/tools/orient": "8b7a92f967add79515a266724d53fdc572e0f27204f953d3aa26e1b8f5c5cf81",
-        "cairn/tools/proof_coverage": "108e5bbc356ef957037801f24a77dfa967a4c2e2bb6d31946dec827536722abc",
+        "cairn/tools/proof_coverage": "4a9bf18024b7a992b057fba531f288887f4f612b6da24de9f95c5a7253d2e045",
         "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
         "cairn/tools/scratch": "2ada9608199a96e4c8ce9de2da5b1d348db429a2311e4cbfa8697696fd37096c",
         "cairn/tools/system_word": "2f7b98d7dac6870a75ec1269e7b4235cfde8be35e21759f24443c25b884ed0be",
@@ -84,7 +85,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2355633-u9351w6p/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2386519-hv8f041m/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -95,28 +96,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 159637833,
-          "disk_bytes": 216027136,
-          "entries": 22095,
+          "bytes": 159640579,
+          "disk_bytes": 216031232,
+          "entries": 22096,
           "builds": 1,
-          "reuses": 19
+          "reuses": 3
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-cb28de46a472/sealed"
-      },
-      "reseal_closed": {
-        "proof_sha256": "2766e3a6150c94074751e70c0a2a2e67aa50810999e198852281f4d21032cee9",
-        "opened": "2026-12-03T14:23:17",
-        "last_red": "2026-12-03T14:23:17",
-        "passes": 1,
-        "rung": 3,
-        "trouble": "seal-red-cairn-devices-tester-proofs-test-a-deletion-only-build-is-judged-on-its-retire-record",
-        "ruling": null,
-        "closed_at": "2026-12-03T14:35:27",
-        "closed_by": "cairn test --reseal",
-        "closed_proof_sha256": "2766e3a6150c94074751e70c0a2a2e67aa50810999e198852281f4d21032cee9"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-ca18f785b424/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

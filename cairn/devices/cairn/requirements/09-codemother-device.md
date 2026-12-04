@@ -336,9 +336,10 @@
     machines, each answering a ticket that asks it (9.6, 3.3.4.3), and the
     harbor only reports (9.4.1.3). - CC
     - 9.4.10.2 A proof a crossing names that has since moved is read where its
-      forwarding order sends it: an exact-path order whose from is gone and
-      whose to stands, with no other order disagreeing. A proof gone with no
-      order is read as named, so the crossing is still refused. WHY:
+      forwarding order sends it: an exact-path order that says why, whose from
+      is gone and whose to stands, with no other order disagreeing. A proof
+      gone with no such order is read as named, so the crossing is still
+      refused. WHY:
       ee4e874a2d61's crossings name build_inspector's proof at its berth
       before 93fa3e3a6199's move, and clearance refused a sealed proof as
       never sealed (2026-12-03). CC's decision (ticket f2e25a7663a5).

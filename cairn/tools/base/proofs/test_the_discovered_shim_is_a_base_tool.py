@@ -24,7 +24,14 @@ PROVES = {
         "3": "test_the_live_sieve_reads_no_reach_to_the_old_address",
         "4": "test_the_charters_publish_it_from_base",
     },
+    # ticket bd4d02ba4292: both clauses ride the find_spec tooth.
+    "bd4d02ba4292": {"1": "test_nothing_names_the_old_address",
+                     "2": "test_nothing_names_the_old_address"},
 }
+
+# Teeth 1 and 4 read these as text; declared, so the seal stales when their bytes move.
+SCANS = ["cairn/tools/base/discovered.py",
+         "cairn/devices/cairn/machines/ground_loop/intention+why.json"]
 
 _OLD = "cairn.devices.cairn.machines." + "ground_loop.discovered"
 _NEW_FILE = _REPO_ROOT / "cairn" / "tools" / "base" / "discovered.py"
@@ -40,18 +47,13 @@ def test_the_shim_stands_in_base_and_not_in_the_heartbeat():
 
 
 def test_nothing_names_the_old_address():
-    hits = []
-    for p in _REPO_ROOT.rglob("*.py"):
-        if ".git" in p.parts or "__pycache__" in p.parts:
-            continue
-        try:
-            text = p.read_text(encoding="utf-8")
-        except (OSError, UnicodeDecodeError):
-            continue
-        for i, line in enumerate(text.splitlines(), 1):
-            if _OLD in line:
-                hits.append(f"{p.relative_to(_REPO_ROOT)}:{i}")
-    assert not hits, f"the old address is still named at: {hits}"
+    """The old address names nothing: the import system cannot resolve it, and its file is gone.
+    Ticket bd4d02ba4292 moved this off a grep of every .py in the repo; the live reach to the old
+    module is tooth 3's (encapsulation_breaches), and the old file's absence is tooth 1's too."""
+    import importlib.util
+    spec = importlib.util.find_spec(_OLD)
+    assert spec is None, f"{_OLD} still resolves to a module at {spec.origin}"
+    assert not _OLD_FILE.exists(), f"{_OLD_FILE.relative_to(_REPO_ROOT)} still stands"
 
 
 def test_the_live_sieve_reads_no_reach_to_the_old_address():

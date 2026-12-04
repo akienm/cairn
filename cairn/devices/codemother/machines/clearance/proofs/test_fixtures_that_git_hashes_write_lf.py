@@ -30,6 +30,9 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/codemother/machines/clearance/proofs/test_clearance.py"]
+
 _SRC = _HERE / "test_clearance.py"
 
 

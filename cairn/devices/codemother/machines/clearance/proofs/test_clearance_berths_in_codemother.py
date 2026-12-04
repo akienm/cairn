@@ -52,6 +52,12 @@ PROVES = {"0be964512fb0": {"1": "test_the_module_berths_in_codemother",
                            "7": "test_the_deprecation_report_runs_from_the_new_address",
                            "9": "test_the_cross_command_has_the_ticket_queue_itself"}}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = [
+    "cairn/devices/codemother/machines/clearance/intention+why.json",
+    "cairn/devices/codemother/intention+why.json",
+]
+
 NEW = "cairn/devices/codemother/machines/clearance"
 NEW_DOTTED = "cairn.devices.codemother.machines.clearance"
 _H = "harbor" + "_master"

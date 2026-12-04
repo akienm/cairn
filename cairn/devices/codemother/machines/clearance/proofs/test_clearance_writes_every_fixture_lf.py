@@ -24,6 +24,9 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/codemother/machines/clearance/proofs/test_clearance.py"]
+
 
 def _write_text_calls(tree: ast.AST) -> list[ast.Call]:
     return [n for n in ast.walk(tree)

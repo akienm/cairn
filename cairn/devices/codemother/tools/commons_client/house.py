@@ -31,6 +31,8 @@ import os
 import threading
 from pathlib import Path
 
+from cairn.tools.base.diagnostic import DiagnosticBase
+
 HOLDER = "codemother"
 VERB = "machines/commons/queueme"
 
@@ -39,7 +41,7 @@ class MisaddressedAsk(RuntimeError):
     """An ask the scratch house answers only for the commons machine reached another door."""
 
 
-class _Quiet:
+class _Quiet(DiagnosticBase):
     """The machine's participant in a scratch house: its replies are dropped, and an ask of its
     own to any gate is refused, because a scratch house has no other gate to answer it."""
 
@@ -50,10 +52,11 @@ class _Quiet:
         raise MisaddressedAsk(f"the commons machine asked a gate something in a scratch house: {kw}")
 
 
-class Answerer:
+class Answerer(DiagnosticBase):
     """A bus whose one door is codemother's real commons machine over a scratch commons."""
 
     def __init__(self, commons: str | os.PathLike) -> None:
+        super().__init__()
         from cairn.devices.codemother.machines.commons.gate import CommonsGate
         self.commons = Path(commons)
         self.requests: list[dict] = []

@@ -359,6 +359,10 @@
       before 93fa3e3a6199's move, and clearance refused a sealed proof as
       never sealed (2026-12-03). CC's decision (ticket f2e25a7663a5).
       - akienasus_cc_0
+      - 9.4.10.2.1 The forwarding rule is published by name, crossings.forwarded,
+        and every reader outside tools/base reaches it there (RULE 1); the
+        verdict is the first (9.4.8.1.3). CC's decision (ticket 86980c650f3e).
+        - akienasus_cc_0
   - 9.4.11 chart_gate: the gates a charting ticket asks, one per chart stage
     (9.4.8). Each writes its stage's packet from the ticket's own draft, or
     fails the ticket back to design by name. WHY: the ticket queues itself to

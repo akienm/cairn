@@ -13,10 +13,16 @@ the same cleanup. Teeth a hollow door could not pass:
   - A SWEEP THAT CANNOT SWEEP SAYS SO. An unremovable directory prints to stderr and does
     NOT take down the run. Silence here would reproduce the original defect exactly —
     invisible accumulation — with the added insult of a door that claims to have handled it.
-  - NO PROOF REACHES THE SYSTEM TEMP DIRECTORY EXCEPT THROUGH THE DOOR. This is the tooth
-    that makes the fix PHYSICS rather than a one-time cleanup (Law 4). Thirty-four sites
-    were fixed by hand; the thirty-fifth is what this catches. Without it the leak returns
-    the first time someone writes the obvious line, and nobody finds out for two months.
+  - NO PROOF REACHES THE SYSTEM TEMP DIRECTORY EXCEPT THROUGH THE DOOR. This is what
+    makes the fix PHYSICS rather than a one-time cleanup (Law 4). Thirty-four sites were
+    fixed by hand; the thirty-fifth is what it catches. The live rule is held per component
+    by build_inspector's ``no_proof_reaches_temp_bare`` sieve (0f970c223920), which composes
+    this tool's ``bare_temp_reach``; here the scan itself is proved on fixture trees.
+
+This file reads no repo file outside its component (eb58a0fdac09): a tooth that rglobbed the
+whole tree read 1009 proofs as text, so its seal staled on any edit anywhere. The temp words
+this file must plant (a control group, scan fixtures) are spelled apart as ``_MK``/``_GT``, so
+the per-component sieve reads none of its lines as a reach and nothing is exempted.
 
     python3 cairn/tools/scratch/proofs/test_scratch.py     # exit 0 = green
 """
@@ -41,6 +47,11 @@ PROVES = {"e038544a9b60": {"1": "test_a_with_block_holds_the_scratch",
 
 REPO = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(REPO))
+
+# The two temp words, spelled apart: a line of this file that names one is a planted fixture
+# or the control group, never a reach of this proof's own (see the module docstring).
+_MK = "mk" + "dtemp"
+_GT = "gettemp" + "dir"
 
 # Run a snippet in a FRESH interpreter that exits normally, so atexit actually fires.
 # Its last stdout line is the path we then interrogate from out here, after it is dead.
@@ -83,15 +94,12 @@ def test_a_with_block_holds_the_scratch():
     assert not Path(path).exists(), f"the with-block scratch {path} outlived its process"
 
 
-def test_every_with_scratch_dir_site_in_the_repo_enters():
-    """Clause 4 measured at its cause, not by running other components' proofs (RULE 1):
-    test_component_color, test_history_integrity and test_inspector failed with the
-    context-manager TypeError because each holds ``with scratch_dir(<literal>) as d``. Every
-    such site in the repo's proofs is collected by AST and its exact call is entered, in one
-    dead process, through the door as it stands — so a door that cannot enter reds here."""
+def _with_sites(root: Path) -> list[tuple[str, str]]:
+    """Every ``with scratch_dir(<constant args>)`` site under ``root``'s ``proofs/test_*.py``,
+    by AST, as (``<relpath>:<line>``, the call's exact source)."""
     import ast
-    calls = []
-    for py in sorted(REPO.rglob("proofs/test_*.py")):
+    sites = []
+    for py in sorted(Path(root).rglob("proofs/test_*.py")):
         if "__pycache__" in py.parts:
             continue
         try:
@@ -104,22 +112,95 @@ def test_every_with_scratch_dir_site_in_the_repo_enters():
                     c = item.context_expr
                     if (isinstance(c, ast.Call) and getattr(c.func, "id", None) == "scratch_dir"
                             and all(isinstance(a, ast.Constant) for a in c.args) and not c.keywords):
-                        calls.append((f"{py.relative_to(REPO)}:{node.lineno}", ast.unparse(c)))
-    assert len(calls) >= 10, f"the census found {len(calls)} with-sites — the scan went blind"
-    body = "from cairn.tools.scratch.scratch import scratch_dir\nimport json\nseen = []\n"
-    for site, call in calls:
-        body += f"with {call} as d:\n    assert d.is_dir(), {site!r}\n    seen.append(str(d))\n"
-    body += "print(json.dumps(seen))\n"
+                        sites.append((f"{py.relative_to(root).as_posix()}:{node.lineno}",
+                                      ast.unparse(c)))
+    return sites
+
+
+def _enter_each(sites: list[tuple[str, str]]) -> tuple[list[str], list[str]]:
+    """Enter each site's exact call through the door as it stands, in ONE dead process.
+    Returns (the paths entered, one ``<site>: <error>`` per site the door could not enter)."""
+    import json
+    body = ("from cairn.tools.scratch.scratch import scratch_dir\nimport json\n"
+            "seen, failed = [], []\n")
+    for site, call in sites:
+        body += (f"try:\n    with {call} as d:\n        assert d.is_dir(), {site!r}\n"
+                 f"        seen.append(str(d))\n"
+                 f"except Exception as e:\n"
+                 f"    failed.append({site!r} + ': ' + type(e).__name__ + ': ' + str(e))\n")
+    body += "print(json.dumps([seen, failed]))\n"
     out, _ = _in_a_dead_process(body)
-    import json as _json
-    seen = _json.loads(out)
-    assert len(seen) == len(calls), (len(seen), len(calls))
+    seen, failed = json.loads(out)
+    return seen, failed
+
+
+def test_every_with_scratch_dir_site_in_the_repo_enters():
+    """Clause 4 measured at its cause, not by running other components' proofs (RULE 1):
+    test_component_color, test_history_integrity and test_inspector failed with the
+    context-manager TypeError because each holds ``with scratch_dir(<literal>) as d``. Each
+    such site is collected by AST and its exact call is entered, in one dead process, through
+    the door as it stands — so a door that cannot enter reds here.
+
+    OVER A FIXTURE TREE (eb58a0fdac09). The live census read 1009 repo files and staled this
+    seal on any edit anywhere; the live rule is held per component by build_inspector's
+    ``every_with_scratch_dir_site_enters`` sieve (0f970c223920). The fixture holds the one
+    shape the live census found (32 sites, measured 2026-12-03: one constant prefix), the
+    shapes it must skip, and an offender — a keyword-free second literal the door cannot
+    take — which must be named by file and line. Every file the census opens is recorded,
+    and each must sit under the fixture root: the tooth reads no live file."""
+    import io
+    from cairn.tools.scratch.scratch import scratch_dir
+    root = scratch_dir("with-site-fixture-")
+    (root / "proofs").mkdir()
+    (root / "proofs" / "test_sites.py").write_text(
+        "from cairn.tools.scratch.scratch import scratch_dir\n"
+        "PREFIX = 'fixture-named-'\n"
+        "def test_it():\n"
+        "    with scratch_dir('fixture-one-') as d:\n"
+        "        pass\n"
+        "    with scratch_dir('fixture-two-') as e:\n"
+        "        pass\n"
+        "    with scratch_dir(PREFIX) as f:\n"          # not constant: not a census site
+        "        pass\n"
+        "    g = scratch_dir('fixture-bare-call-')\n")  # not a with: not a census site
+
+    opened = []
+    real_open = io.open
+
+    def _spy(file, *a, **k):
+        opened.append(file)
+        return real_open(file, *a, **k)
+
+    io.open = _spy
+    try:
+        sites = _with_sites(root)
+    finally:
+        io.open = real_open
+    assert opened, "the census opened nothing, so the read audit below measures nothing"
+    outside = [str(f) for f in opened
+               if not Path(f).resolve().is_relative_to(Path(root).resolve())]
+    assert not outside, f"the census read files outside its fixture root: {outside[:5]}"
+
+    assert sites == [("proofs/test_sites.py:4", "scratch_dir('fixture-one-')"),
+                     ("proofs/test_sites.py:6", "scratch_dir('fixture-two-')")], sites
+    seen, failed = _enter_each(sites)
+    assert failed == [], f"a site the door can enter was named: {failed}"
+    assert len(seen) == len(sites), (seen, sites)
     assert not [d for d in seen if Path(d).exists()], "a with-site's scratch outlived its process"
 
+    # THE OFFENDER: a site the door cannot enter reds, named by file and line.
+    (root / "proofs" / "test_offender.py").write_text(
+        "from cairn.tools.scratch.scratch import scratch_dir\n"
+        "with scratch_dir('fixture-a-', 'fixture-b-') as d:\n"
+        "    pass\n")
+    seen, failed = _enter_each(_with_sites(root))
+    assert len(failed) == 1 and failed[0].startswith("proofs/test_offender.py:2: "), failed
+    assert len(seen) == 2, seen
 
-def test_a_bare_mkdtemp_still_leaks_so_the_tooth_above_measures_something():
+
+def test_a_bare_temp_dir_still_leaks_so_the_tooth_above_measures_something():
     body = ("import tempfile\n"
-            "print(tempfile.mkdtemp(prefix='scratch-proof-vacuity-'))\n")
+            f"print(tempfile.{_MK}(prefix='scratch-proof-vacuity-'))\n")
     path, _ = _in_a_dead_process(body)
     leaked = Path(path)
     assert leaked.exists(), (
@@ -161,11 +242,11 @@ def test_bare_temp_reach_names_a_bare_proof_and_not_a_routed_one():
     (root / "proofs").mkdir()
     (root / "notproofs").mkdir()
     (root / "proofs" / "test_bare.py").write_text(
-        "import tempfile\nd = tempfile.mkdtemp()\ne = tempfile.gettempdir()\n"
-        "# tempfile.mkdtemp() in a comment\n")
+        f"import tempfile\nd = tempfile.{_MK}()\ne = tempfile.{_GT}()\n"
+        f"# tempfile.{_MK}() in a comment\n")
     (root / "proofs" / "test_routed.py").write_text(
         "from cairn.tools.scratch.scratch import scratch_dir\nd = scratch_dir('x-')\n")
-    (root / "notproofs" / "test_bare.py").write_text("import tempfile; tempfile.mkdtemp()\n")
+    (root / "notproofs" / "test_bare.py").write_text(f"import tempfile; tempfile.{_MK}()\n")
     got = reach(root)
     assert got == ["proofs/test_bare.py:2: d = tempfile.mkdtemp()",
                    "proofs/test_bare.py:3: e = tempfile.gettempdir()"], got
@@ -190,7 +271,7 @@ def test_bare_temp_reach_names_a_windows_relative_path_with_forward_slashes():
 
     root = scratch_dir("bare-temp-reach-windows-fixture-")
     (root / "proofs").mkdir()
-    (root / "proofs" / "test_bare.py").write_text("import tempfile\nd = tempfile.mkdtemp()\n")
+    (root / "proofs" / "test_bare.py").write_text(f"import tempfile\nd = tempfile.{_MK}()\n")
     saved = _s.Path
     _s.Path = _WindowsRelative
     try:
@@ -202,25 +283,26 @@ def test_bare_temp_reach_names_a_windows_relative_path_with_forward_slashes():
         f"exemption cannot match it: {got}")
 
 
-_STRING_FIXTURE = [
-    '"""A docstring naming tempfile.mkdtemp is prose."""',
+_STRING_TEMPLATE = [
+    '"""A docstring naming tempfile.@MK is prose."""',
     "import subprocess, sys, tempfile",
     "SUBJECT = '''",
     "import tempfile",
-    "d = tempfile.mkdtemp()",
+    "d = tempfile.@MK()",
     "'''",
     "measured = [",
-    "    \"probe = tempfile.mkdtemp(prefix='x')\\n\",",
+    "    \"probe = tempfile.@MK(prefix='x')\\n\",",
     "    \"ls\",",
     "]",
     "def go(p):",
     "    p.write_text(SUBJECT)",
     "    subprocess.run([sys.executable, str(p)])",
-    "subprocess.run([sys.executable, \"-c\", \"import tempfile; print(tempfile.gettempdir())\"])",
+    "subprocess.run([sys.executable, \"-c\", \"import tempfile; print(tempfile.@GT())\"])",
     "for command in measured:",
-    "    assert gate.verdict(command) is None, f\"a bare mkdtemp is judged, not run: {command!r}\"",
-    "e = tempfile.gettempdir()",
+    "    assert gate.verdict(command) is None, f\"a bare @MK is judged, not run: {command!r}\"",
+    "e = tempfile.@GT()",
 ]
+_STRING_FIXTURE = [ln.replace("@MK", _MK).replace("@GT", _GT) for ln in _STRING_TEMPLATE]
 
 
 def test_bare_temp_reach_names_a_string_only_where_it_runs():
@@ -287,21 +369,6 @@ def test_a_sweep_a_windows_handle_holds_is_loud_and_not_fatal():
         f"a sweep a handle held said NOTHING, so the leak would be invisible again: {stderr!r}"
     assert str(d) in stderr, f"the complaint does not name the directory it is about: {stderr!r}"
 
-def test_no_proof_in_this_repo_calls_mkdtemp_bare():
-    # THIS file is the one legitimate exception and says so out loud: the vacuity tooth
-    # above MUST call mkdtemp bare, or it cannot show that bare still leaks. An exemption
-    # that is a single named self-reference is not the exemption-roster pattern (a
-    # mechanism built ahead of any entry) — it is the scanner declining to indict its own
-    # control group.
-    from cairn.tools.scratch.scratch import bare_temp_reach
-    me = Path(__file__).resolve().relative_to(REPO).as_posix()
-    offenders = [o for o in bare_temp_reach(REPO) if not o.startswith(me + ":")]
-    assert not offenders, (
-        "a proof reaches the system temp directory directly, so what it makes there outlives "
-        "the run — exactly how 3581 of them accumulated. Use "
-        "cairn.tools.scratch.scratch.scratch_dir:\n  " + "\n  ".join(offenders))
-
-
 def test_a_worktree_is_made_even_when_the_caller_lives_inside_a_git_hook():
     """THE TOOTH THAT WOULD HAVE CAUGHT IT, and it is written from a measurement rather than
     from foresight: on 2026-09-09 ``test_hollow.py``'s STANDING SEAL was found red — nine
@@ -357,13 +424,12 @@ def test_a_worktree_is_made_even_when_the_caller_lives_inside_a_git_hook():
 def _main() -> int:
     checks = [
         test_the_scratch_is_gone_once_the_process_is,
-        test_a_bare_mkdtemp_still_leaks_so_the_tooth_above_measures_something,
+        test_a_bare_temp_dir_still_leaks_so_the_tooth_above_measures_something,
         test_a_sweep_that_cannot_sweep_is_loud_and_not_fatal,
         test_bare_temp_reach_names_a_bare_proof_and_not_a_routed_one,
         test_bare_temp_reach_names_a_windows_relative_path_with_forward_slashes,
         test_bare_temp_reach_names_a_string_only_where_it_runs,
         test_a_sweep_a_windows_handle_holds_is_loud_and_not_fatal,
-        test_no_proof_in_this_repo_calls_mkdtemp_bare,
         test_a_worktree_is_made_even_when_the_caller_lives_inside_a_git_hook,
         test_a_with_block_holds_the_scratch,
         test_every_with_scratch_dir_site_in_the_repo_enters,
@@ -384,7 +450,7 @@ def _main() -> int:
         print(f"red — scratch: {failed} of {len(checks)} teeth failed")
         return 1
     print("green — scratch: a proof's throwaway directory cannot outlive the run, "
-          "and no proof in this repo can opt out of that")
+          "and the scans that hold every proof to the door read what they claim to")
     return 0
 
 

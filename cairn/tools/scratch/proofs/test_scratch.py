@@ -35,7 +35,9 @@ PROVES = {"e038544a9b60": {"1": "test_a_with_block_holds_the_scratch",
           "b4d39f3610f3": {"all": "test_bare_temp_reach_names_a_bare_proof_and_not_a_routed_one"},
           "852b6b5fa4bd": {"1": "test_bare_temp_reach_names_a_windows_relative_path_with_forward_slashes",
                            "2": "test_a_sweep_a_windows_handle_holds_is_loud_and_not_fatal"},
-          "b563bf636e5d": {"1": "test_bare_temp_reach_names_a_string_only_where_it_runs"}}
+          "b563bf636e5d": {"1": "test_bare_temp_reach_names_a_string_only_where_it_runs"},
+          "eb58a0fdac09": {"1": "test_every_with_scratch_dir_site_in_the_repo_enters",
+                           "2": "test_every_with_scratch_dir_site_in_the_repo_enters"}}
 
 REPO = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(REPO))

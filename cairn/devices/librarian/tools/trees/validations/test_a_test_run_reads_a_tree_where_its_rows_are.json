@@ -2,20 +2,20 @@
   {
     "claim": "proof test_a_test_run_reads_a_tree_where_its_rows_are.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-03T19:38:48",
+    "date": "2026-12-03T19:43:34",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.423,
-      "stdout_tail": "  RED  test_a_run_finds_the_live_rows_of_a_tree_it_did_not_create: AssertionError: run C, which created nothing, found [] under 'Q-cog-001' in librarian_cross_domain_questions; live holds ['3ea4a5d4736d2e06']\n  RED  test_a_run_finds_its_own_testing_rows_in_a_tree_it_created: AssertionError: run B, which created nothing, found ['198c68546ca9d0fa'] under 'Q-cog-001'; live holds ['3ea4a5d4736d2e06']\nRED - 0/2 teeth",
+      "returncode": 0,
+      "wall_s": 0.504,
+      "stdout_tail": "  ok   test_a_run_finds_the_live_rows_of_a_tree_it_did_not_create\n  ok   test_a_run_finds_its_own_testing_rows_in_a_tree_it_created\nGREEN - 2/2 teeth",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_a_run_finds_the_live_rows_of_a_tree_it_did_not_create",
         "test_a_run_finds_its_own_testing_rows_in_a_tree_it_created"
       ],
-      "test": "test-8bcf14484ecb",
+      "teeth_red": [],
+      "test": "test-7c4ffd8e5425",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -36,8 +36,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8bcf14484ecb",
-      "source_fingerprint": "2c9e5feb2ef66faf7136923b3b3f0be7818860449a08ddc0baea6c056a6e0184",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-7c4ffd8e5425",
+      "source_fingerprint": "1a2f49c145f1923b44c70d2b0e1d89fe0472ef412b7a5de5f3e53e29b8122f25",
       "fingerprint_closure": [
         "cairn/devices/librarian/tools/trees/proofs/test_a_test_run_reads_a_tree_where_its_rows_are.py",
         "cairn/devices/librarian/tools/trees/trees.py"
@@ -52,7 +52,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2905755-q_sbhzhj/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2925493-t9vz_w0g/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -61,25 +61,28 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 160140818,
-          "disk_bytes": 216768512,
-          "entries": 22196,
+          "bytes": 160154763,
+          "disk_bytes": 216805376,
+          "entries": 22203,
           "builds": 1,
-          "reuses": 0
+          "reuses": 2
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8bcf14484ecb/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-7c4ffd8e5425/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "b150c3c859e3a8814f427dcb958d123f88402ffda503badf6bacb4237a75ba14",
         "opened": "2026-12-03T19:38:48",
         "last_red": "2026-12-03T19:38:48",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-librarian-tools-trees-proofs-test-a-test-run-reads-a-tree-where-its-rows-are",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-03T19:43:34",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "b150c3c859e3a8814f427dcb958d123f88402ffda503badf6bacb4237a75ba14"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

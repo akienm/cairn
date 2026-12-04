@@ -217,13 +217,25 @@ def ensure_trees(*, table: str = NODES, owner: str = OWNER, keyed: bool = False,
 _KEYED: set[str] = set()
 
 
+def _tree_stands(table: str, conn) -> bool:
+    """Do the leaf and the two shared tables a walk joins all stand? Asked through owner_of, so
+    with no conn each is asked where it is read (ticket a6b76e4621d9). A read asks this
+    instead of calling ensure_trees: creating the tables would stamp them as this test run's,
+    and the run would read its own empty copies."""
+    return all(store.owner_of(t, conn=conn) is not None
+               for t in (table, NODES_TABLE, EMBEDDINGS_TABLE))
+
+
 def _is_keyed(table: str, *, conn) -> bool:
     """A keyed leaf is recognised by its columns: a key, and no embedding_id."""
     if table in _KEYED:
         return True
+    # ``tables`` names the leaf though the template does not: with no conn, store.query routes
+    # by the tables it is told the read concerns, so the columns come from the database the
+    # leaf's rows are read from (ticket a6b76e4621d9).
     cols = {r["column_name"] for r in store.query(
         "SELECT column_name FROM information_schema.columns WHERE table_name = %s",
-        tables={}, params=(table,), conn=conn)}
+        tables={"leaf": table}, params=(table,), conn=conn)}
     keyed = "key" in cols and "embedding_id" not in cols
     if keyed:
         _KEYED.add(table)
@@ -439,24 +451,21 @@ def deposit_keyed(content: str, key: str, provenance: dict, *, table: str,
 def find(key: str, *, table: str, conn=None) -> list[dict]:
     """The nodes under ``key`` in a keyed leaf table, newest leaf first: node_id, key,
     content, provenance, standing, meta, created. [] for an unknown key or an absent table;
-    a vectored table is refused (it is walked by proximity, not found by key)."""
-    own = conn or store.connect()
-    try:
-        if store.owner_of(table, conn=own) is None:
-            return []
-        if not _is_keyed(table, conn=own):
-            raise WalkRefused(
-                f"find: {table!r} is a vectored leaf table — it is walked by proximity "
-                "(nearest), not found by key."
-            )
-        return store.query(
-            "SELECT n.node_id, l.key, n.content, n.provenance, n.standing, l.meta, l.created "
-            "FROM {leaf} l JOIN {node} n ON l.node_id = n.node_id "
-            "WHERE l.key = %s ORDER BY l.created DESC",
-            tables={"leaf": table, "node": NODES_TABLE}, params=(key,), conn=own)
-    finally:
-        if conn is None:
-            own.close()
+    a vectored table is refused (it is walked by proximity, not found by key).
+
+    A read: with no conn each step takes db_domain's read route (ticket a6b76e4621d9)."""
+    if store.owner_of(table, conn=conn) is None:
+        return []
+    if not _is_keyed(table, conn=conn):
+        raise WalkRefused(
+            f"find: {table!r} is a vectored leaf table — it is walked by proximity "
+            "(nearest), not found by key."
+        )
+    return store.query(
+        "SELECT n.node_id, l.key, n.content, n.provenance, n.standing, l.meta, l.created "
+        "FROM {leaf} l JOIN {node} n ON l.node_id = n.node_id "
+        "WHERE l.key = %s ORDER BY l.created DESC",
+        tables={"leaf": table, "node": NODES_TABLE}, params=(key,), conn=conn)
 
 
 def corroborate(node_id: str, question: str, *, promote_at: int,
@@ -829,15 +838,14 @@ def _thread_id() -> str:
 
 
 def get_threads(*, conn=None) -> list[dict]:
-    """All threads, sorted by last_touched descending."""
-    own = conn or store.connect()
-    try:
-        ensure_threads(conn=own)
-        rows = store.read(THREADS_TABLE, conn=own)
-        return sorted(rows, key=lambda t: t.get("last_touched", ""), reverse=True)
-    finally:
-        if conn is None:
-            own.close()
+    """All threads, sorted by last_touched descending. [] when no threads table stands.
+
+    A read: it creates nothing, and with no conn it takes db_domain's read route (ticket
+    a6b76e4621d9) — creating the table here would make a test run read its own empty copy."""
+    if store.owner_of(THREADS_TABLE, conn=conn) is None:
+        return []
+    rows = store.read(THREADS_TABLE, conn=conn)
+    return sorted(rows, key=lambda t: t.get("last_touched", ""), reverse=True)
 
 
 def awake_thread_node_ids(*, conn=None) -> set[str]:
@@ -1009,17 +1017,14 @@ def sleep_check(*, conn=None, _resolution_counter: dict | None = None) -> list[s
 def tree_state(tree: str, *, table: str = NODES, owner: str = OWNER, conn=None) -> dict:
     """The tree's fingerprint: ``{"digest", "nodes"}`` — same members, same digest.
 
-    Reads the leaf table to enumerate what nodes this tree contains.
+    Reads the leaf table to enumerate what nodes this tree contains. A read: it creates
+    nothing (a tree that does not stand is empty), and with no conn it takes db_domain's read
+    route (ticket a6b76e4621d9).
     """
-    own = conn or store.connect()
-    try:
-        ensure_trees(table=table, owner=owner, conn=own)
-        ids = sorted(r["node_id"] for r in _leaf_rows(table=table, conn=own))
-        digest = hashlib.sha256("\n".join(ids).encode("utf-8")).hexdigest()[:16] if ids else "empty"
-        return {"digest": digest, "nodes": len(ids)}
-    finally:
-        if conn is None:
-            own.close()
+    ids = sorted(r["node_id"] for r in _leaf_rows(table=table, conn=conn)) \
+        if _tree_stands(table, conn) else []
+    digest = hashlib.sha256("\n".join(ids).encode("utf-8")).hexdigest()[:16] if ids else "empty"
+    return {"digest": digest, "nodes": len(ids)}
 
 
 # ── attractor ────────────────────────────────────────────────────────────────
@@ -1031,26 +1036,22 @@ def attractor(*, table: str = NODES, owner: str = OWNER, conn=None) -> list[floa
     None for an empty tree (no leaves = no direction). The attractor IS the
     tree's identity in vector space — routing (ρ) compares queries to it, and
     calving triggers when the attractor stops representing its members.
+    A read: with no conn it takes db_domain's read route (ticket a6b76e4621d9).
     """
-    own = conn or store.connect()
     try:
-        try:
-            rows = _leaf_rows(table=table, conn=own)
-        except Exception:
-            return None
-        if not rows:
-            return None
-        dim = len(rows[0]["vector"])
-        centroid = [0.0] * dim
-        for r in rows:
-            v = r["vector"]
-            for i in range(dim):
-                centroid[i] += float(v[i])
-        n = len(rows)
-        return [c / n for c in centroid]
-    finally:
-        if conn is None:
-            own.close()
+        rows = _leaf_rows(table=table, conn=conn)
+    except Exception:
+        return None
+    if not rows:
+        return None
+    dim = len(rows[0]["vector"])
+    centroid = [0.0] * dim
+    for r in rows:
+        v = r["vector"]
+        for i in range(dim):
+            centroid[i] += float(v[i])
+    n = len(rows)
+    return [c / n for c in centroid]
 
 
 # ── calving and the shear ───────────────────────────────────────────────────
@@ -1254,26 +1255,24 @@ def traverse_link(source_id: str, target_id: str, *, conn=None) -> dict | None:
 
 
 def linked(node_id: str, *, conn=None) -> list[dict]:
-    """All stored links for a node, both directions, ordered by weight."""
-    own = conn or store.connect()
-    try:
-        _ensure_links(own)
-        return store.query(
-            "SELECT l.link_id, l.source_id, l.target_id, l.weight, "
-            "l.traversals, l.created, n.content, n.standing "
-            "FROM {links} l "
-            "JOIN {nodes} n ON n.node_id = CASE "
-            "  WHEN l.source_id = %s THEN l.target_id "
-            "  ELSE l.source_id END "
-            "WHERE l.source_id = %s OR l.target_id = %s "
-            "ORDER BY l.weight DESC",
-            tables={"links": LINKS_TABLE, "nodes": NODES_TABLE},
-            params=(node_id, node_id, node_id),
-            conn=own,
-        )
-    finally:
-        if conn is None:
-            own.close()
+    """All stored links for a node, both directions, ordered by weight. [] when no links
+    table stands: a read creates nothing, and with no conn it takes db_domain's read route
+    (ticket a6b76e4621d9)."""
+    if store.owner_of(LINKS_TABLE, conn=conn) is None:
+        return []
+    return store.query(
+        "SELECT l.link_id, l.source_id, l.target_id, l.weight, "
+        "l.traversals, l.created, n.content, n.standing "
+        "FROM {links} l "
+        "JOIN {nodes} n ON n.node_id = CASE "
+        "  WHEN l.source_id = %s THEN l.target_id "
+        "  ELSE l.source_id END "
+        "WHERE l.source_id = %s OR l.target_id = %s "
+        "ORDER BY l.weight DESC",
+        tables={"links": LINKS_TABLE, "nodes": NODES_TABLE},
+        params=(node_id, node_id, node_id),
+        conn=conn,
+    )
 
 
 # ── multi-tree routing ρ(q) ─────────────────────────────────────────────────
@@ -1283,24 +1282,20 @@ def route(vector, *, tables: list[str], k: int = 3, conn=None) -> list[dict]:
     """Multi-tree routing: rank trees by attractor proximity to the query vector.
 
     Each tree's attractor (centroid) is compared to the query; the top k trees
-    are returned. An empty tree (no attractor) is skipped.
+    are returned. An empty tree (no attractor) is skipped. A read: with no conn each tree
+    takes db_domain's read route (ticket a6b76e4621d9).
     """
     v = _check_vector(vector, who="route")
-    own = conn or store.connect()
-    try:
-        scored = []
-        for t in tables:
-            a = attractor(table=t, owner=OWNER, conn=own)
-            if a is not None:
-                scored.append({
-                    "table": t,
-                    "similarity": cosine(v, a),
-                })
-        scored.sort(key=lambda x: x["similarity"], reverse=True)
-        return scored[:k]
-    finally:
-        if conn is None:
-            own.close()
+    scored = []
+    for t in tables:
+        a = attractor(table=t, owner=OWNER, conn=conn)
+        if a is not None:
+            scored.append({
+                "table": t,
+                "similarity": cosine(v, a),
+            })
+    scored.sort(key=lambda x: x["similarity"], reverse=True)
+    return scored[:k]
 
 
 # ── walks ────────────────────────────────────────────────────────────────────
@@ -1316,58 +1311,53 @@ def nearest(vector, *, k: int = 5, tree: str = "commons",
     Reads the leaf table (three-table join) to get content + vector + provenance.
     When warm_node_ids is provided, those nodes get an additive WARM_BOOST to similarity.
     When time_window is provided, only nodes created in that window are considered.
+    A read: it creates nothing (a tree that does not stand has no nodes), and with no conn it
+    takes db_domain's read route (ticket a6b76e4621d9).
     """
     if not isinstance(k, int) or k < 1:
         raise WalkRefused(f"nearest: k must be a positive int, got {k!r}")
     v = _check_vector(vector, who="nearest")
-    own = conn or store.connect()
-    try:
-        ensure_trees(table=table, owner=owner, conn=own)
-        rows = _leaf_rows(table=table, conn=own, time_window=time_window)
-        if not rows:
-            return []
-        tree_dim = len(rows[0]["vector"])
-        if len(v) != tree_dim:
-            raise WalkRefused(
-                f"nearest: query dim {len(v)} vs tree {tree!r} dim {tree_dim} — "
-                "answering across dimensions would be a silent wrong answer; refused."
-            )
-        warm = warm_node_ids or set()
-        ranked = sorted(
-            ({"node_id": r["node_id"], "content": r["content"],
-              "similarity": cosine(v, [float(x) for x in r["vector"]])
-                           + (WARM_BOOST if r["node_id"] in warm else 0.0),
-              "provenance": r["provenance"], "standing": r["standing"],
-              "created": r["created"]}
-             for r in rows),
-            key=lambda n: n["similarity"], reverse=True)
-        return ranked[:k]
-    finally:
-        if conn is None:
-            own.close()
+    if not _tree_stands(table, conn):
+        return []
+    rows = _leaf_rows(table=table, conn=conn, time_window=time_window)
+    if not rows:
+        return []
+    tree_dim = len(rows[0]["vector"])
+    if len(v) != tree_dim:
+        raise WalkRefused(
+            f"nearest: query dim {len(v)} vs tree {tree!r} dim {tree_dim} — "
+            "answering across dimensions would be a silent wrong answer; refused."
+        )
+    warm = warm_node_ids or set()
+    ranked = sorted(
+        ({"node_id": r["node_id"], "content": r["content"],
+          "similarity": cosine(v, [float(x) for x in r["vector"]])
+                       + (WARM_BOOST if r["node_id"] in warm else 0.0),
+          "provenance": r["provenance"], "standing": r["standing"],
+          "created": r["created"]}
+         for r in rows),
+        key=lambda n: n["similarity"], reverse=True)
+    return ranked[:k]
 
 
 def neighbors(node_id: str, *, k: int = 5, tree: str = "commons",
               table: str = NODES, owner: str = OWNER, conn=None) -> list[dict]:
-    """A node's derived edges: its k nearest siblings in this tree, itself excluded."""
-    own = conn or store.connect()
-    try:
-        ensure_trees(table=table, owner=owner, conn=own)
-        if _is_keyed(table, conn=own):
-            raise WalkRefused(
-                f"neighbors: {table!r} is a keyed leaf table — its nodes carry no embedding, "
-                "so they have no neighborhood; find them by their key (find)."
-            )
-        emb = store.read(EMBEDDINGS_TABLE, where="node_id = %s",
-                         params=(node_id,), conn=own)
-        if not emb:
-            raise WalkRefused(
-                f"neighbors: node {node_id!r} has no embedding — a ghost has no "
-                "neighborhood (an empty [] would claim 'isolated', which is a different fact)."
-            )
-        ranked = nearest([float(x) for x in emb[0]["vector"]], k=k + 1, tree=tree,
-                         table=table, conn=own)
-        return [n for n in ranked if n["node_id"] != node_id][:k]
-    finally:
-        if conn is None:
-            own.close()
+    """A node's derived edges: its k nearest siblings in this tree, itself excluded.
+    A read: it creates nothing, and with no conn it takes db_domain's read route (ticket
+    a6b76e4621d9)."""
+    stands = _tree_stands(table, conn)
+    if stands and _is_keyed(table, conn=conn):
+        raise WalkRefused(
+            f"neighbors: {table!r} is a keyed leaf table — its nodes carry no embedding, "
+            "so they have no neighborhood; find them by their key (find)."
+        )
+    emb = store.read(EMBEDDINGS_TABLE, where="node_id = %s",
+                     params=(node_id,), conn=conn) if stands else []
+    if not emb:
+        raise WalkRefused(
+            f"neighbors: node {node_id!r} has no embedding — a ghost has no "
+            "neighborhood (an empty [] would claim 'isolated', which is a different fact)."
+        )
+    ranked = nearest([float(x) for x in emb[0]["vector"]], k=k + 1, tree=tree,
+                     table=table, conn=conn)
+    return [n for n in ranked if n["node_id"] != node_id][:k]

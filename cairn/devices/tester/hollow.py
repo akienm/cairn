@@ -94,8 +94,10 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
+from collections import Counter
 from cairn.tools.windowless_spawn.windowless_spawn import windowless_kwargs
 from datetime import datetime
 from pathlib import Path
@@ -1107,10 +1109,44 @@ def _deletions(files: list[str], commit: str, repo_root: Path, *, instrument=fro
         if len(stat) < 2 or not stat[0].isdigit() or not stat[1].isdigit():
             return None
         added, removed = int(stat[0]), int(stat[1])
-        if added or not removed:
+        if not removed or (added and not _only_lost_words(repo_root, commit, rel)):
             return None
         out[rel] = "within"
     return out or None
+
+
+_TOKEN = re.compile(r"\w+|[^\w\s]")
+
+
+def _only_lost_words(repo_root: Path, commit: str, rel: str) -> bool:
+    """True when every line ``rel`` gained from ``commit`` to HEAD only lost words (ticket
+    eda3b1f8492c; outline 9.4.2.3.2.3.1): its tokens are a strictly smaller sub-multiset of ONE
+    removed line's tokens in the same hunk, each removed line answering for one added line. Order
+    is not asked: "a, b or c" cut to "a or b" moves the words that stay. And the file must still
+    lose a whole line: a build whose every change only trims words is an edit, not a cut, so the
+    hollow reverts it as before (the fixture of 763379e32e3b drops one marker comment)."""
+    diff = _git_ok(repo_root, "diff", "-U0", "--no-color", commit, "HEAD", "--", rel)
+    if diff.returncode != 0:
+        return False
+    hunks: list[tuple[list, list]] = []
+    for line in diff.stdout.splitlines():
+        if line.startswith("@@"):
+            hunks.append(([], []))
+        elif hunks and line.startswith("-") and not line.startswith("---"):
+            hunks[-1][0].append(Counter(_TOKEN.findall(line[1:])))
+        elif hunks and line.startswith("+") and not line.startswith("+++"):
+            hunks[-1][1].append(Counter(_TOKEN.findall(line[1:])))
+    whole = 0
+    for removed, added in hunks:
+        free = list(removed)
+        for got in added:
+            hit = next((i for i, had in enumerate(free)
+                        if not (got - had) and sum(got.values()) < sum(had.values())), None)
+            if hit is None:
+                return False
+            free.pop(hit)
+        whole += len(free)
+    return whole > 0
 
 
 def latest_retire_record(tid: str, commons: Path) -> Path | None:

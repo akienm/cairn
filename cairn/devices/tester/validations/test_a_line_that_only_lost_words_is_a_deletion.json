@@ -2,19 +2,19 @@
   {
     "claim": "proof test_a_line_that_only_lost_words_is_a_deletion.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-03T19:05:02",
+    "date": "2026-12-03T19:13:19",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 1.413,
-      "stdout_tail": "        # the message lost words (and the rest moved): a deletion, judged on its record\n        repo, commons, berths, rel = _fixture(_LOST_WORDS)\n        f = _run(repo, commons, berths)\n>       assert f[\"measured\"] == {\"judged_as\": \"retirement\", \"record\": rel, \"callers\": []}, \\\n            f\"a line that only lost words made the build no deletion: {f['measured']}\"\nE       AssertionError: a line that only lost words made the build no deletion: {'sieve.py': ['test_the_branch_is_cut']}\nE       assert {'sieve.py': ...anch_is_cut']} == {'judged_as':...'callers': []}\nE         \nE         Left contains 1 more item:\nE         {'sieve.py': ['test_the_branch_is_cut']}\nE         Right contains 3 more items:\nE         {'callers': [],\nE          'judged_as': 'retirement',\nE          'record': 'measurements/retire/de1e7e0022e5-20200104T000000000000Z.json'}\nE         Use -v to get more diff\n\ntest_a_line_that_only_lost_words_is_a_deletion.py:131: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_line_that_only_lost_words_is_a_deletion.py::test_a_line_that_only_lost_words_is_a_deletion\n1 failed in 0.44s",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-2806718-8thnbqi8 outlived its run under pid 2806735 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-2806718-8thnbqi8 --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2806718-eam9l49q outlived its run under pid 2806759 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
-      "teeth_green": [],
-      "teeth_red": [
+      "returncode": 0,
+      "wall_s": 1.889,
+      "stdout_tail": ".\n  ok   test_a_line_that_only_lost_words_is_a_deletion\n                                                                        [100%]\n1 passed in 0.76s",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-2837462-v_n62wr4 outlived its run under pid 2837479 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-2837462-v_n62wr4 --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2837462-eoxbkv2q outlived its run under pid 2837505 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "teeth_green": [
         "test_a_line_that_only_lost_words_is_a_deletion"
       ],
-      "test": "test-c3c743bd0eca",
+      "teeth_red": [],
+      "test": "test-2c0a914b7806",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -35,8 +35,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c3c743bd0eca",
-      "source_fingerprint": "e35c51e01dc8972e380489a5171a2c9ea365d831262c87edfdba519416615266",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2c0a914b7806",
+      "source_fingerprint": "68fc81194087c70f9b68f9fe9687d3eb12f92373ba8ca086ad7ae8fdc624d71c",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -84,7 +84,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2806471-rq6pzzxa/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2834830-5dfzva3_/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -95,25 +95,28 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 160106081,
-          "disk_bytes": 216702976,
-          "entries": 22181,
+          "bytes": 160116040,
+          "disk_bytes": 216727552,
+          "entries": 22188,
           "builds": 1,
-          "reuses": 0
+          "reuses": 5
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c3c743bd0eca/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2c0a914b7806/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "71316234cc0739cdb01c93f65268288d453cbdb3b5a2278cb802bf7ecafb2431",
         "opened": "2026-12-03T19:05:02",
         "last_red": "2026-12-03T19:05:02",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-a-line-that-only-lost-words-is-a-deletion",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-03T19:13:19",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "71316234cc0739cdb01c93f65268288d453cbdb3b5a2278cb802bf7ecafb2431"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

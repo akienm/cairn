@@ -30,7 +30,6 @@ import importlib.util
 import json
 import shutil
 import sys
-import tempfile
 from pathlib import Path
 
 _REPO = Path(__file__).resolve().parents[4]
@@ -115,7 +114,8 @@ def test_the_answer_door_refuses_an_instance_record() -> None:
     from cairn.tools.artifact import artifact as A
     from cairn.tools.base import address
     from cairn.tools.question import question as Q  # at call time: hollow reverts the subject
-    base = Path(tempfile.mkdtemp(prefix="cairn-f99a-instance-proof-"))
+    from cairn.tools.scratch.scratch import scratch_dir
+    base = scratch_dir("cairn-f99a-instance-proof-")
     old = address.ROOTS["instance"]
     try:
         commons, inst = base / "CairnCommons", base / "instance"

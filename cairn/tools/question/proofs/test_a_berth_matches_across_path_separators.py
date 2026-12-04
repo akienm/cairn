@@ -21,7 +21,6 @@ from __future__ import annotations
 import json
 import shutil
 import sys
-import tempfile
 from pathlib import Path
 
 _REPO = Path(__file__).resolve().parents[4]
@@ -44,7 +43,8 @@ class _World:
     def __init__(self, berth: str) -> None:
         from cairn.tools.artifact import artifact as A
         self.A = A
-        self.base = Path(tempfile.mkdtemp(prefix="cairn-32a3-berth-proof-"))
+        from cairn.tools.scratch.scratch import scratch_dir
+        self.base = scratch_dir("cairn-32a3-berth-proof-")
         self.commons = self.base / "CairnCommons"
         self.qdir = self.commons / "questions"
         self.qdir.mkdir(parents=True)

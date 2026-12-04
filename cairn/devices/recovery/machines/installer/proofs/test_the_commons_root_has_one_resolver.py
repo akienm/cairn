@@ -29,24 +29,66 @@ PROVES = {
         "2": "the_sites_default_to_the_one_resolver_and_keep_their_overrides",
         "3": "install_over_an_absent_commons_is_a_named_failed_result",
     },
+    "9acf2f8f3fdc": {
+        "1": "no_production_source_spells_the_home_commons",
+        "2": "a_clean_fixture_tree_reads_no_home_spelling",
+    },
 }
 
 HOME_FORM = re.compile(r"dev/src/CairnCommons|\"dev\"\s*/\s*\"src\"\s*/\s*\"CairnCommons\"")
 _FLAGS = 0x08000000 if os.name == "nt" else 0
 
 
-def no_production_source_spells_the_home_commons():
+def _home_spellings(root: Path) -> list[str]:
+    """Every line under ``root`` that spells the home commons: a non-proof, non-probe .py line that
+    is not a comment, carries a quote, and matches HOME_FORM. The live tree is never read here;
+    the live rule is build_inspector's no_source_spells_the_home_commons sieve (ticket
+    ef43e8dd0657), which runs at every PROVEME."""
     bad = []
-    for p in (REPO / "cairn").rglob("*.py"):
-        parts = set(p.relative_to(REPO).parts)
+    for p in sorted(root.rglob("*.py")):
+        parts = set(p.relative_to(root).parts)
         if parts & {"proofs", "probes", "__pycache__", "validations"} or p.name.startswith("test_"):
             continue
         for n, line in enumerate(p.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
             if line.lstrip().startswith("#"):
                 continue
             if HOME_FORM.search(line) and ('"' in line or "'" in line):  # a path literal, not prose
-                bad.append(f"{p.relative_to(REPO).as_posix()}:{n}: {line.strip()}")
-    assert not bad, "home-relative commons default:\n" + "\n".join(bad)
+                bad.append(f"{p.relative_to(root).as_posix()}:{n}: {line.strip()}")
+    return bad
+
+
+_SPELLED = 'from pathlib import Path\n\nROOT = Path.home() / "dev" / "src" / "CairnCommons"\n'
+
+
+def _fixture(root: Path) -> None:
+    """A scratch tree holding the shapes that must read green: the words in a comment, and a
+    spelling inside a proof, a probe and a test_ module."""
+    (root / "tool").mkdir(parents=True)
+    (root / "tool" / "prose.py").write_text(
+        "# ROOT = Path.home() / \"dev/src/CairnCommons\"\n"
+        "def f():\n    return 1\n", encoding="utf-8")
+    for sub in ("proofs", "probes"):
+        (root / "tool" / sub).mkdir()
+        (root / "tool" / sub / "x.py").write_text(_SPELLED, encoding="utf-8")
+    (root / "tool" / "test_top.py").write_text(_SPELLED, encoding="utf-8")
+
+
+def no_production_source_spells_the_home_commons():
+    with tempfile.TemporaryDirectory() as t:
+        root = Path(t) / "cairn"
+        _fixture(root)
+        (root / "tool" / "default.py").write_text(_SPELLED, encoding="utf-8")
+        bad = _home_spellings(root)
+    assert len(bad) == 1 and bad[0].startswith("tool/default.py:3:"), \
+        f"the planted home-relative default was not the one finding: {bad}"
+
+
+def a_clean_fixture_tree_reads_no_home_spelling():
+    with tempfile.TemporaryDirectory() as t:
+        root = Path(t) / "cairn"
+        _fixture(root)
+        bad = _home_spellings(root)
+    assert bad == [], "a comment, a proof, a probe or a test_ module read as a spelling:\n" + "\n".join(bad)
 
 
 _PROBE = r"""
@@ -107,6 +149,7 @@ def install_over_an_absent_commons_is_a_named_failed_result():
 
 
 TEETH = [no_production_source_spells_the_home_commons,
+         a_clean_fixture_tree_reads_no_home_spelling,
          the_sites_default_to_the_one_resolver_and_keep_their_overrides,
          install_over_an_absent_commons_is_a_named_failed_result]
 

@@ -330,6 +330,14 @@
         the command; validate moves to deterministic code (9.3.2.1). CC's
         decision, Q#126, on "we are moving away from prose ... we need things
         we can check" -amm. - CC
+      - 9.4.8.1.3 A path the instrument names that has since moved is run where
+        its forwarding order sends it, by the rule crossings reads (9.4.10.2),
+        and the move is recorded on the reading. A path gone with no order is
+        run as named, so the verdict still refuses. WHY: ee4e874a2d61's chart
+        named build_inspector's proof at its berth before 93fa3e3a6199's move,
+        and the verdict re-ran it there and bounced a sealed proof to FIXME
+        (2026-12-03). CC's decision (ticket 0e2d780aa7f6).
+        - akienasus_cc_0
   - 9.4.9 skill_block, eventually (16.3).
   - 9.4.10 clearance: the gate a ticket's crossing asks. It grants the move or
     refuses it by name on the ticket's behalf. WHY: the gates are CodeMother's

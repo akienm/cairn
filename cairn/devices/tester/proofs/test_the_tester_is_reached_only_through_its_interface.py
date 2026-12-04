@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import ast
 import importlib
+import importlib.util
 import sys
 from pathlib import Path
 
@@ -40,6 +41,11 @@ PROVES = {
         "1": "test_no_foreign_row_lands_on_the_tester",
         "2": "test_the_run_verb_answers_with_the_testers_verdict",
         "3": "test_the_tool_floor_stands_on_no_device",
+    },
+    # 43111da4cc6a: the old-address tooth asks the import system, not every .py in the repo.
+    "43111da4cc6a": {
+        "1": "test_the_tool_floor_stands_on_no_device",
+        "2": "test_the_tool_floor_stands_on_no_device",
     },
     # 45c168cc1ff1 clause (1): no row from the loop proof reaches into the tester.
     "45c168cc1ff1": {"1": "test_no_foreign_row_lands_on_the_tester"},
@@ -140,21 +146,14 @@ def test_the_tool_floor_stands_on_no_device():
         validation = importlib.import_module("cairn.tools.base.validation")
         found = [Path(p).resolve() for p in validation.discover([tmp])]
         assert found == [proof.resolve()], f"validation.discover did not find the floor's proof: {found}"
-    # ... and nothing in the repo still stands on discovery's old device address — the tester's
-    # own cli included, which reached it until the move.
+    # ... and discovery's old device address is gone: the import system finds no module there
+    # and no file stands at it (ticket 43111da4cc6a). A live import of the old address would
+    # fail at import in its own proof, and encapsulation_holds reds a device reach, so this
+    # tooth no longer reads every .py in the repo to say so.
     old_address = "cairn.devices.tester." + "discovery"
-    stale = []
-    for py in sorted((_REPO_ROOT / "cairn").rglob("*.py")):
-        try:
-            tree = ast.parse(py.read_text(encoding="utf-8"))
-        except SyntaxError:
-            continue
-        for node in ast.walk(tree):
-            mods = ([a.name for a in node.names] if isinstance(node, ast.Import)
-                    else [node.module or ""] if isinstance(node, ast.ImportFrom) else [])
-            stale += [f"{py.relative_to(_REPO_ROOT)}:{node.lineno}" for m in mods
-                      if m == old_address or m.startswith(old_address + ".")]
-    assert not stale, f"code still imports discovery from the tester device: {stale}"
+    assert importlib.util.find_spec(old_address) is None, f"{old_address} still resolves"
+    old_file = _REPO_ROOT / "cairn" / "devices" / "tester" / ("discovery" + ".py")
+    assert not old_file.exists(), f"{old_file.relative_to(_REPO_ROOT)} still stands"
 
 
 def test_the_run_verb_tooth_ignores_a_far_session_bus():

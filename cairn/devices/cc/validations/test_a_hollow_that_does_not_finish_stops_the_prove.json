@@ -2,11 +2,12 @@
   {
     "claim": "proof test_a_hollow_that_does_not_finish_stops_the_prove.py passes under python3",
     "caller": "cairn test",
-    "date": "2026-11-21T22:20:35",
+    "date": "2026-12-03T17:28:51",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
+      "wall_s": 0.113,
       "stdout_tail": "a hollow exiting 124 stops prove.sh with exit 6 and 'HOLLOW DID NOT FINISH (exit 124)'\n  PASS  test_a_hollow_that_exits_nonzero_stops_the_prove_with_exit_6\na hollow exiting 0 leaves prove.sh at exit 0, showing the hollow's last lines\n  PASS  test_a_hollow_that_finishes_passes_its_last_lines_and_exits_0\nno timeout invocation carries --hollow; the verb's own per-run bound is the only one\n  PASS  test_the_prove_puts_no_wall_clock_bound_on_the_hollow",
       "stderr_tail": "",
       "teeth_green": [
@@ -15,7 +16,7 @@
         "test_the_prove_puts_no_wall_clock_bound_on_the_hollow"
       ],
       "teeth_red": [],
-      "test": "test-cee4e41d8771",
+      "test": "test-8346cea2cb4c",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -25,28 +26,40 @@
         "tables": []
       },
       "conditions": {
-        "proof": "ce577d8f7476cb254e7731bd86db75d73a0e253848635571ae8f9b8f4ce9b8b4",
+        "proof": "5de20d8cd9719b05a0cbf8c7fae5552626544ad30676a128c1eb84d348a47050",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39"
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-cee4e41d8771",
-      "source_fingerprint": "02941fac540f77d4469536ca305c6502faccef9153a0407a4fc045570d507bd2",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8346cea2cb4c",
+      "scans": [
+        "cairn/devices/cc/scripts/prove.sh"
+      ],
+      "source_fingerprint": "c25b80bdcea1444b29aeba55563c31f3b94967b99211323c01d34ef73080a53b",
       "fingerprint_closure": [
-        "cairn/devices/cc/proofs/test_a_hollow_that_does_not_finish_stops_the_prove.py"
+        "cairn/devices/cc/proofs/test_a_hollow_that_does_not_finish_stops_the_prove.py",
+        "cairn/devices/cc/scripts/prove.sh"
       ],
       "reached": {
-        "cairn/devices/tester": "c7c34a0a1c3531b9d2b345932fdbe38e2e259a6dfe9e739b43b99fa77cdfd2e8"
+        "cairn/devices/tester": "fbb2cd19d65cfc7e02e1690dc2223f24e662571420c0488a70037f674ce0d404"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-590008-sa2sq8c8/cairn and not in /home/akien/.cairn; all 10 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2576610-hnpf46kf/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -55,35 +68,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2863788890,
-          "disk_bytes": 3013533696,
-          "entries": 58677,
+          "bytes": 159871701,
+          "disk_bytes": 216350720,
+          "entries": 22132,
           "builds": 1,
-          "reuses": 0
+          "reuses": 5
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-cee4e41d8771/sealed"
-      },
-      "hollow": {
-        "ae531c6b49db": {
-          "cairn/devices/cc/scripts/prove.sh": [
-            "test_a_hollow_that_exits_nonzero_stops_the_prove_with_exit_6",
-            "test_the_prove_puts_no_wall_clock_bound_on_the_hollow"
-          ]
-        }
-      },
-      "hollow_fingerprint": {
-        "ae531c6b49db": "02941fac540f77d4469536ca305c6502faccef9153a0407a4fc045570d507bd2"
-      },
-      "hollow_anchor": {
-        "ae531c6b49db": {
-          "anchor_rule": "journal",
-          "anchor_journal": "885dd2bc54cc7249f99079e6b84716110bd27b55",
-          "anchor_first_build": "1eb5b1c8b188eda7f5dd1cf479826fdc84cc7d56",
-          "commit": "885dd2bc54cc7249f99079e6b84716110bd27b55"
-        }
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8346cea2cb4c/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

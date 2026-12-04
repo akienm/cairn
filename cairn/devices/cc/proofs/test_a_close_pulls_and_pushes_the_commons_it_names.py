@@ -44,6 +44,14 @@ PROVES = {"eb583e674939": {
     "4": "test_a_house_in_sync_closes_as_before",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = [
+    "cairn/devices/cc/scripts/close.sh",
+    "cairn/devices/cc/scripts/prove.sh",
+    "cairn/devices/cc/scripts/house_paths.py",
+    "cairn/devices/cc/scripts/sync_repo.sh",
+]
+
 TID = "aaaaaaaaaaaa"
 OWN = "x/" + "validations" + "/test_x.json"  # the seal of x/proofs/test_x.py, which the plan names
 PLAN = '{"bounds": {"in": ["x/proofs/test_x.py"], "out": []}}\n'

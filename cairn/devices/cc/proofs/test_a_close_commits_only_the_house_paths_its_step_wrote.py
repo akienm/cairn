@@ -29,6 +29,9 @@ PROVES = {"91908f3b3bb3": {
     "3": "test_a_step_still_commits_its_own_seals",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/cc/scripts/house_paths.py"]
+
 OWN, FOREIGN = "aaaaaaaaaaaa", "bbbbbbbbbbbb"
 JOURNAL = ".artifact-journal.jsonl"
 SELECTOR = "cairn/devices/cc/scripts/house_paths.py"

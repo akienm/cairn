@@ -35,6 +35,9 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/cc/scripts/close.sh"]
+
 _HERE = Path(__file__).resolve().parent
 _CLOSE = _REPO_ROOT / "cairn" / "devices" / "cc" / "scripts" / "close.sh"
 

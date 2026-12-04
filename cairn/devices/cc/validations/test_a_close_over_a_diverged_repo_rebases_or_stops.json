@@ -1,12 +1,13 @@
 [
   {
     "claim": "proof test_a_close_over_a_diverged_repo_rebases_or_stops.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-02T09:07:48",
+    "caller": "cairn test",
+    "date": "2026-12-03T17:28:26",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
+      "wall_s": 2.812,
       "stdout_tail": "    diverged house rebased and pushed (rc 0, 0 ahead)\n  PASS  test_a_diverged_house_is_rebased_and_pushed_or_named\n    failed pull: rc 5, named, no crossing, 1 ahead, no rebase left open\n  PASS  test_a_pull_that_fails_stops_the_close_before_any_crossing\n    in sync: rc 0, crossed, both repos level with origin\n  PASS  test_a_repo_in_sync_closes_as_before\n    commit refused: rc 5, the record named, no crossing asked\n  PASS  test_a_commit_that_does_not_land_stops_prove_before_proveme\ngreen",
       "stderr_tail": "",
       "teeth_green": [
@@ -16,7 +17,7 @@
         "test_a_commit_that_does_not_land_stops_prove_before_proveme"
       ],
       "teeth_red": [],
-      "test": "test-4c14ba0956a5",
+      "test": "test-abf5a6832bd8",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -26,7 +27,7 @@
         "tables": []
       },
       "conditions": {
-        "proof": "4707a1f1ad2e23a2002ff8af51bf9af9ecf7914a5a46d61e36eccabc2fe32d9f",
+        "proof": "b01f24d1c74ccfc0b537ce15b099d9e7f2ad325fbed05d9453175757a84ede9a",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
@@ -38,24 +39,35 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-4c14ba0956a5",
-      "source_fingerprint": "8fa215a1823c7dcfc39e535ef5948b7fb8b7fa0509c0a80e607094af80014713",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-abf5a6832bd8",
+      "scans": [
+        "cairn/devices/cc/scripts/close.sh",
+        "cairn/devices/cc/scripts/prove.sh",
+        "cairn/devices/cc/scripts/house_paths.py",
+        "cairn/devices/cc/scripts/sync_repo.sh"
+      ],
+      "source_fingerprint": "c924d3cddf8cb77dbfb02affd3417d08119db19b087656e554ed59c6d9fd3e75",
       "fingerprint_closure": [
-        "cairn/devices/cc/proofs/test_a_close_over_a_diverged_repo_rebases_or_stops.py"
+        "cairn/devices/cc/proofs/test_a_close_over_a_diverged_repo_rebases_or_stops.py",
+        "cairn/devices/cc/scripts/close.sh",
+        "cairn/devices/cc/scripts/house_paths.py",
+        "cairn/devices/cc/scripts/prove.sh",
+        "cairn/devices/cc/scripts/sync_repo.sh"
       ],
       "reached": {
-        "cairn/devices/tester": "eb702f623217e9e1863f57f2aaf6081898e65db2c79cb89daadfe66c11e66e9c",
-        "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
+        "cairn/devices/tester": "fbb2cd19d65cfc7e02e1690dc2223f24e662571420c0488a70037f674ce0d404",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-412720-gcs2i2ek/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2576610-k2on9hve/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -64,16 +76,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2970233312,
-          "disk_bytes": 3137245184,
-          "entries": 64757,
+          "bytes": 159871701,
+          "disk_bytes": 216350720,
+          "entries": 22132,
           "builds": 1,
-          "reuses": 0
+          "reuses": 3
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-4c14ba0956a5/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-abf5a6832bd8/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

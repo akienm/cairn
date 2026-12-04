@@ -28,6 +28,9 @@ PROVES = {"ae531c6b49db": {
     "3": "test_the_prove_puts_no_wall_clock_bound_on_the_hollow",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/cc/scripts/prove.sh"]
+
 ID = "aaaaaaaaaaaa"
 STUB_CAIRN = """#!/bin/bash
 echo "$*" >> "$PROOF_CAIRN_LOG"

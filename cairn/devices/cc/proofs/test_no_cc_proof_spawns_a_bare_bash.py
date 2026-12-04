@@ -18,6 +18,9 @@ PROVES = {"f2a3b90c2931": {
     "2": "test_the_edited_proofs_name_the_hosts_bash",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/cc/proofs/test_*.py"]
+
 EDITED = ('test_tmux_mode.py',)
 
 

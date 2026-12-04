@@ -55,6 +55,9 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/cc/scripts/sail.py"]
+
 _SCRIPTS = _REPO_ROOT / "cairn" / "devices" / "cc" / "scripts"
 _SAIL = _SCRIPTS / "sail.py"
 _TID = "fixture91a2a"

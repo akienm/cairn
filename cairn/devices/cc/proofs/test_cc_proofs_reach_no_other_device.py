@@ -27,6 +27,9 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/cc/**/*.py"]
+
 _DEVICE = _REPO_ROOT / "cairn" / "devices" / "cc"
 LOADERS = (
     "cairn.devices.cc.proofs.test_cc_device",

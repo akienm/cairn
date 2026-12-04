@@ -31,6 +31,9 @@ PROVES = {"3f515c7e1d31": {
     "4": "test_preflight_reverts_through_revert_build_and_checks_out_nothing_itself",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/cc/scripts/preflight.sh"]
+
 _BASH = (shutil.which("bash") or "bash") if os.name == "nt" else "bash"  # ticket f2a3b90c2931
 _SCRIPTS = ROOT / "cairn/devices/cc/scripts"
 _REVERT = _SCRIPTS / "revert_build.sh"

@@ -132,6 +132,12 @@
             is not, and the read raised UndefinedTable (2026-12-03). CC's decision
             (ticket 78a0424b63a9).
             - akienasus_cc_0
+          - 4.3.1.5.1.5.2.2 A trees read that joins a leaf to the shared tables is
+            routed by the leaf, because a leaf and its nodes are written in one
+            act. WHY: a scratch leaf earlier in a run made the shared tables the
+            run's own, and find then read a live leaf in testing (2026-12-03).
+            CC's decision (ticket cf1536959653).
+            - akienasus_cc_0
         - 4.3.1.5.1.6 The node schema, with a flexible metadata field. WHY: nodes have to be
           really fast, and row ids are fastest; a payload can be anything,
           so a node points into blobs and lists.

@@ -299,7 +299,66 @@ def proven_by_since_buildme(ticket_id: str, roots: dict[str, Path] | None = None
         for one in entry["proofs"]:
             if one not in out:
                 out.append(one)
+    return _forwarded(out, roots)
+
+
+def _forwarded(named: list[str], roots: dict[str, Path] | None = None) -> list[str]:
+    """Each named proof that is gone, read through the forwarding order that says where it went.
+
+    Ticket ee4e874a2d61's crossings name build_inspector's proof at its berth before 93fa3e3a6199
+    moved the machine under codemother, and clearance refused it for "no VALIDATION has ever
+    sealed" a path where nothing stands any more, while the moved proof is sealed (measured
+    2026-12-03). The journals stay as written (Law 7), so the move is read here, at the one rule
+    every consumer reads. An order counts only when it is well shaped, its ``from`` is gone and its
+    ``to`` stands (the rule of ``watchme_spec.forwarded_paths``), and a ``from`` two tickets
+    forward to different places is left as named, as the inspector's hand-order index does.
+    Exact paths only, one hop. A proof that is gone with no order stays as named, so the gate
+    still refuses it."""
+    r = _roots(roots)
+    repo = Path(r["repo"])
+
+    def there(path: str) -> bool:
+        return (repo / path).exists() or Path(path).expanduser().exists()
+
+    gone = [p for p in named if not there(p)]
+    if not gone:
+        return named
+    pin_key = ("forwards",) + _pin_key(r)
+    orders = _PINNED.get(pin_key) if _PINNED is not None else None
+    if orders is None:
+        orders = _forward_orders(r, there)
+        if _PINNED is not None:
+            _PINNED[pin_key] = orders  # type: ignore[assignment]  # held for one pinned sweep
+    out: list[str] = []
+    for one in named:
+        got = orders.get(one, one) if one in gone else one
+        if got not in out:
+            out.append(got)
     return out
+
+
+def _forward_orders(r: dict[str, Path], there) -> dict[str, str]:
+    """``{from: to}`` over every valid forwarding order in the commons' tickets."""
+    from cairn.tools.base.ticket_file import plans, read_ticket
+    tickets = Path(r["commons"]) / "tickets"
+    seen: dict[str, set[str]] = {}
+    for plan in plans(tickets) if tickets.is_dir() else []:
+        try:
+            ticket = read_ticket(plan)
+        except (OSError, ValueError):
+            continue
+        order = ticket.get("forwarding") if isinstance(ticket, dict) else None
+        if not isinstance(order, dict):
+            continue
+        for old, entry in order.items():
+            if not (isinstance(old, str) and old.strip() and isinstance(entry, dict)):
+                continue
+            to, why = entry.get("to"), entry.get("why")
+            if not all(isinstance(v, str) and v.strip() for v in (to, why)):
+                continue
+            if not there(old) and there(to):
+                seen.setdefault(old, set()).add(to)
+    return {old: next(iter(tos)) for old, tos in seen.items() if len(tos) == 1}
 
 
 # --------------------------------------------------------------------------------------

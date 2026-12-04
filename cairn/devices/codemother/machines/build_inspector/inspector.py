@@ -3579,6 +3579,65 @@ def no_proof_drops_a_table_by_hand(row: dict, comp_dir: Path) -> list[dict]:
     return findings
 
 
+
+_HOME_SKIP_DIRS = {"proofs", "probes", "__pycache__", "validations"}
+
+
+def _home_form() -> re.Pattern:
+    """The home-commons spelling, read from this sieve's seed dial ``home_form``. It is data,
+    never a literal in this file: a production source that spelled it would be the very site
+    the sieve reds. A seed that is missing, unreadable or without the dial raises, and the
+    sieve turns that into a finding."""
+    seed = sieve_seeds().get("no_source_spells_the_home_commons") or {}
+    pattern = (seed.get("dials") or {}).get("home_form")
+    if not isinstance(pattern, str) or not pattern:
+        raise ValueError(f"seed has no home_form dial: {seed}")
+    return re.compile(pattern)
+
+
+def no_source_spells_the_home_commons(row: dict, comp_dir: Path) -> list[dict]:
+    """This component's production sources ask the resolver for the commons root and never
+    spell the home path, or each spelling reds naming file and line (ticket ef43e8dd0657).
+
+    Provenance: c7dc2ccdd9ad gave the commons root one resolver, and its proof
+    ``cairn/devices/recovery/machines/installer/proofs/test_the_commons_root_has_one_resolver.py``
+    held the rule by reading every .py under ``cairn/``, 1383 files measured 2026-12-03, so its
+    seal staled on any edit anywhere. This seat holds it one component at a time, at its
+    inspection.
+
+    The rule is the installer tooth's, restated and not imported (RULE 1): a line of a
+    non-proof, non-probe, non-validation .py that is not a comment, carries a quote, and matches
+    the home form. Prose that names the path without a quote is not a spelling. The pattern is
+    this sieve's seed dial. Attribution is by deepest owner."""
+    try:
+        form = _home_form()
+    except (ValueError, re.error) as e:
+        return [_finding(
+            "no_source_spells_the_home_commons", row["component"], "home form readable",
+            expected=True, actual=False, refusal=f"{type(e).__name__}: {e}",
+        )]
+    findings = []
+    for py in sorted(comp_dir.rglob("*.py")):
+        rel_parts = py.relative_to(comp_dir).parts
+        if set(rel_parts) & _HOME_SKIP_DIRS or py.name.startswith("test_"):
+            continue
+        if not _owned_here(py, row, comp_dir):
+            continue
+        rel = py.relative_to(comp_dir).as_posix()
+        for n, line in enumerate(py.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+            if line.lstrip().startswith("#"):
+                continue
+            if form.search(line) and ('"' in line or "'" in line):
+                site = f"{row['dir']}/{rel}:{n}"
+                findings.append(_finding(
+                    "no_source_spells_the_home_commons", row["component"],
+                    f"source spells the home commons: {site}", expected=True, actual=False,
+                    site=site, line=line.strip()[:200],
+                    door="cairn.tools.base.address.ROOTS[\"commons\"]",
+                ))
+    return findings
+
+
 _HONEST_ABSENCE = re.compile(
     r"FIRST CROSSING|\bonce (?:its|the|a|this)\b|"
     r"until a ticket crosses|NONE,? and",
@@ -5697,6 +5756,7 @@ SIEVES = {
     "every_with_scratch_dir_site_enters": every_with_scratch_dir_site_enters,
     "no_proof_reaches_temp_bare": no_proof_reaches_temp_bare,
     "no_proof_drops_a_table_by_hand": no_proof_drops_a_table_by_hand,
+    "no_source_spells_the_home_commons": no_source_spells_the_home_commons,
 }
 
 

@@ -40,6 +40,8 @@ PROVES = {"ed3d02b24675": {
     "1": "clause_1_each_word_is_a_named_executable_in_the_bin",
     "2": "clause_2_each_word_prints_as_before_through_its_own_script",
     "3": "clause_3_the_launcher_keeps_no_arm_for_the_five",
+}, "393b55347168": {
+    "1": "clause_2_each_word_prints_as_before_through_its_own_script",
 }}
 
 # The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
@@ -94,8 +96,22 @@ def _wire(root: Path) -> None:
 
 def _via_cairn(root: Path, argv: list[str]) -> subprocess.CompletedProcess:
     env = {**os.environ, "CAIRN_INSTANCE_ROOT": str(root), "PYTHONPATH": str(_REPO)}
-    return subprocess.run([_BASH, "-x", str(_REPO / "bin" / "cairn"), "codemother", *argv],
+    return subprocess.run([_BASH, str(_REPO / "bin" / "cairn"), "codemother", *argv],
                           capture_output=True, text=True, env=env, cwd=str(_REPO), timeout=300)
+
+
+def _record_runs(entry: Path, log: Path) -> None:
+    """Swap the scratch instance entry for a script that notes it ran, then execs the real word.
+
+    The launcher's own trace cannot show the word's exec: since 8b94ca4536c9 bin/cairn hands
+    off to bin/cairn.py once and cairn.py runs the word. So the entry itself says it was run,
+    whatever language the launcher dispatches in (ticket 393b55347168)."""
+    real = entry.resolve()
+    entry.unlink()
+    entry.write_text("#!/usr/bin/env bash\n"
+                     f"printf '%s\\n' \"$*\" >> '{log}'\n"
+                     f"exec '{real}' \"$@\"\n", encoding="utf-8")
+    entry.chmod(0o755)
 
 
 def _shim(argv: list[str]) -> subprocess.CompletedProcess:
@@ -116,14 +132,21 @@ def clause_2_each_word_prints_as_before_through_its_own_script() -> None:
         cases = [(["show"], "show", _shim(["show"])),
                  (["show", "settings"], "show", _shim(["show", "settings"]))]
         cases += [([w], w, None) for w in USAGE]
-        for argv, word, before in cases:
-            r = _via_cairn(root, argv)
+        for word in {w for _, w, _ in cases}:
             entry = root / "codemother" / "0" / "bin" / word
-            execs = [l for l in r.stderr.splitlines() if l.startswith("+") and " exec " in f" {l.lstrip('+ ')}"]
-            if not any(str(entry) in l for l in execs):
-                lacks.append(f"{' '.join(argv)}: bin/cairn never execs {entry}: {execs[-2:]}")
             if entry.resolve() != (_BIN / word).resolve():
                 lacks.append(f"{entry} resolves to {entry.resolve()}, not {_BIN / word}")
+            else:
+                _record_runs(entry, root / f"ran-{word}.log")
+        for argv, word, before in cases:
+            log = root / f"ran-{word}.log"
+            seen = log.read_text(encoding="utf-8").splitlines() if log.exists() else []
+            r = _via_cairn(root, argv)
+            entry = root / "codemother" / "0" / "bin" / word
+            now = log.read_text(encoding="utf-8").splitlines() if log.exists() else []
+            if now[len(seen):] != [" ".join(argv[1:])]:
+                lacks.append(f"{' '.join(argv)}: bin/cairn never ran {entry} "
+                             f"(it recorded {now[len(seen):]!r}); stderr {r.stderr[-200:]!r}")
             want = USAGE[word] if before is None else before.stdout
             if r.stdout != want:
                 lacks.append(f"{' '.join(argv)}: stdout {r.stdout[:200]!r} != before {want[:200]!r}")

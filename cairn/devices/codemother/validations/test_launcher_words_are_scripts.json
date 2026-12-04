@@ -1,23 +1,22 @@
 [
   {
     "claim": "proof test_launcher_words_are_scripts.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-03T17:16:31",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-04T01:26:13",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 2.115,
-      "stdout_tail": "ed3d02b24675 — codemother's launcher words become scripts in its bin\n  PASS  clause_1_each_word_is_a_named_executable_in_the_bin\n  FAIL  clause_2_each_word_prints_as_before_through_its_own_script\n        show: bin/cairn never execs /tmp/ed3d-inst-snyf_smo/codemother/0/bin/show: ['+ exec /home/akien/.cairn/venv/bin/python3 /home/akien/dev/src/cairn/bin/cairn.py codemother show']; show settings: bin/cairn never execs /tmp/ed3d-inst-snyf_smo/codemother/0/bin/show: ['+ exec /home/akien/.cairn/venv/bin/python3 /home/akien/dev/src/cairn/bin/cairn.py codemother show settings']; cross: bin/cairn never execs /tmp/ed3d-inst-snyf_smo/codemother/0/bin/cross: ['+ exec /home/akien/.cairn/venv/bin/python3 /home/akien/dev/src/cairn/bin/cairn.py codemother cross']; watch: bin/cairn never execs /tmp/ed3d-inst-snyf_smo/codemother/0/bin/watch: ['+ exec /home/akien/.cairn/venv/bin/python3 /home/akien/dev/src/cairn/bin/cairn.py codemother watch']; question: bin/cairn never execs /tmp/ed3d-inst-snyf_smo/codemother/0/bin/question: ['+ exec /home/akien/.cairn/venv/bin/python3 /home/akien/dev/src/cairn/bin/cairn.py codemother question']\n  PASS  clause_3_the_launcher_keeps_no_arm_for_the_five\n\nRED — 1 failure(s)",
+      "returncode": 0,
+      "wall_s": 3.02,
+      "stdout_tail": "ed3d02b24675 — codemother's launcher words become scripts in its bin\n  PASS  clause_1_each_word_is_a_named_executable_in_the_bin\n  PASS  clause_2_each_word_prints_as_before_through_its_own_script\n  PASS  clause_3_the_launcher_keeps_no_arm_for_the_five\n\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
         "clause_1_each_word_is_a_named_executable_in_the_bin",
+        "clause_2_each_word_prints_as_before_through_its_own_script",
         "clause_3_the_launcher_keeps_no_arm_for_the_five"
       ],
-      "teeth_red": [
-        "clause_2_each_word_prints_as_before_through_its_own_script"
-      ],
-      "test": "test-5395e5ba4dfa",
+      "teeth_red": [],
+      "test": "test-587b2f05dfd9",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -27,55 +26,49 @@
         "tables": []
       },
       "conditions": {
-        "proof": "cbc23249ccd14362069ca9ce8c9cf67703d5ca8bb4b2840e1c6834e912ef0d37",
+        "proof": "c7165d1d282bf949b8d59017d84e034e11c5c178b0d673bcb1c8bf336f1a950e",
         "fixtures": "b1a86a57a9f6eb282dadd684ac52ac29b70590fd7ead3fd6ec183d02a3049688",
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
           "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [
         {
-          "pid": 2562944,
+          "pid": 3594777,
           "cmdline": "/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /home/akien/.cairn/devices/cairn/machines/bus/0 --scratch",
           "signal": "TERM"
         },
         {
-          "pid": 2563004,
+          "pid": 3594803,
           "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
           "signal": "TERM"
         }
       ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-5395e5ba4dfa",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-587b2f05dfd9",
       "scans": [
         "cairn/devices/codemother/0/bin/codemother"
       ],
-      "source_fingerprint": "dc04cd561f8b483dd98c0a87cc9ed73102904f54dbbb358f2fd236b77f8edb37",
+      "source_fingerprint": "bfb651595da053c97e60ee572a69e289e9c750e1c12964bf8a8c059c310860c0",
       "fingerprint_closure": [
         "cairn/devices/codemother/0/bin/codemother",
         "cairn/devices/codemother/proofs/test_launcher_words_are_scripts.py"
       ],
       "reached": {
-        "cairn/devices/tester": "fbb2cd19d65cfc7e02e1690dc2223f24e662571420c0488a70037f674ce0d404",
+        "cairn/devices/tester": "7c2a1859cc87d158b71bea64d4b58efdc0c8c6ca0f2ea525c5f56056e582d011",
         "cairn/machines/learning_block": "e15724f626a14c3e15d5df3fc8aaae785f85216dfb9cb799c64972a8f2482133",
-        "cairn/tools/base": "89cc50c794a95b0cb4ba7beee190f10ff38bfa47a05186481d6c1c9122a77296",
+        "cairn/tools/base": "9df299f76a93cf72975dd6f5c5cdfee0eb56f941f57fa0f56b4d4482de21a9fd",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
         "cairn/tools/system_word": "f797803c12af24d5034ab8e463653c3ad3cad1ea99fb7a633ae32d9ee3efe80b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2555305-813c6ine/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3594470-qhtb2fwn/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 11,
@@ -89,23 +82,30 @@
             "devices/cairn/machines/bus/0/stops.jsonl",
             "logs/boot",
             "logs/bus.log",
-            "logs/bus/0/20261204.001628.636353.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261204.082609.232863.BusDevice.transit_table_ensured.json",
             "logs/ground_loop_nohup.log"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 159799363,
-          "disk_bytes": 216289280,
-          "entries": 22132,
+          "bytes": 160484586,
+          "disk_bytes": 217444352,
+          "entries": 22314,
           "builds": 1,
-          "reuses": 6
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-5395e5ba4dfa/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-587b2f05dfd9/sealed"
+      },
+      "conditions_moved": {
+        "notified": "n-8820f2003dcb",
+        "changed": [
+          "env",
+          "proof"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -124,6 +124,14 @@
             proxy when it is built. WHY: a context the proof sets is a
             context a proof can forget; the runner is the one place every
             proof passes through. - akiendelllinux_orchestrator -amm
+          - 4.3.1.5.1.5.2.1 A read that names several tables may say which of them
+            decides its route (route_by), and the rest are read beside them. A
+            route_by the read does not name is refused by name, and with none the
+            route is as in (4). WHY: a test run that made its own copy of
+            cairn_nodes routed a join of a live leaf into testing, where the leaf
+            is not, and the read raised UndefinedTable (2026-12-03). CC's decision
+            (ticket 78a0424b63a9).
+            - akienasus_cc_0
         - 4.3.1.5.1.6 The node schema, with a flexible metadata field. WHY: nodes have to be
           really fast, and row ids are fastest; a payload can be anything,
           so a node points into blobs and lists.

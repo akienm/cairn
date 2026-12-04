@@ -21,7 +21,6 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 _REPO = Path(__file__).resolve().parents[4]
@@ -74,7 +73,8 @@ class _World:
 
     def __init__(self, label: str) -> None:
         from cairn.tools.base.ticket_log import _LIVE_CHARTER
-        self.base = Path(tempfile.mkdtemp(prefix=f"cairn-log-line-proof-{label}-"))
+        from cairn.tools.scratch.scratch import scratch_dir
+        self.base = scratch_dir(f"cairn-log-line-proof-{label}-")
         self.origin = self.base / "origin.git"
         self.commons = self.base / "CairnCommons"
         self.tickets = self.commons / "tickets"

@@ -1,12 +1,13 @@
 [
   {
     "claim": "proof test_shutdown_ends_the_sessions_after_their_slates_then_stops.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-11-30T12:41:03",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-03T19:10:34",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
+      "wall_s": 11.786,
       "stdout_tail": "session box_cc_weather: asked to save its slate\nsession box_cc_orchestrator: asked to save its slate\nsession box_cc_weather: ended (pid 5001; its loop will not relaunch it (weather))\nsession box_cc_orchestrator: ended (pid 6001; its loop will not relaunch it (orchestrator))\nsession box_cc_0: this one, ending last\nsession box_cc_0: ended (pid 7001; its loop will not relaunch it (0))\nok   test_the_do_not_restart_flag_stands_before_the_kill\nsession box_cc_weather: asked to save its slate\nsession box_cc_orchestrator: asked to save its slate\nsession box_cc_weather: ended (pid 5001; its loop will not relaunch it (weather))\nsession box_cc_orchestrator: ended (pid 6001; its loop will not relaunch it (orchestrator))\nsession box_cc_0: this one, ending last\nsession box_cc_0: ended (pid 7001; its loop will not relaunch it (0))\nsession box_cc_weather: asked to save its slate\nsession box_cc_orchestrator: asked to save its slate\nsession box_cc_weather: ended (pid 5001; its loop will not relaunch it (weather))\nsession box_cc_orchestrator: ended (pid 6001; its loop will not relaunch it (orchestrator))\nok   test_others_then_stop_then_the_caller_last\nok   test_the_wrapper_reaches_the_verb_and_refuses_what_it_does_not_know\n5 passed, 0 failed",
       "stderr_tail": "cairn shutdown: REFUSED — no slate landed in 900s from: box_cc_orchestrator. Nothing was ended and the system was not stopped.\ncairn shutdown: REFUSED — this session (box_cc_0) has no slate written in the last 30 minutes; run /saveslate first. Nothing was asked or ended.",
       "teeth_green": [
@@ -17,7 +18,7 @@
         "test_the_wrapper_reaches_the_verb_and_refuses_what_it_does_not_know"
       ],
       "teeth_red": [],
-      "test": "test-286b768c55c4",
+      "test": "test-1d8382949f4f",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -27,7 +28,7 @@
         "tables": []
       },
       "conditions": {
-        "proof": "d78c4cb7469fbad647c8ae9fc7a0a72b0f5efaf7f9bab07c4c3479cc99b6aeb3",
+        "proof": "ec2aafce6b9874e0daf7c138ea3fd58d8b75d200ffbb95cae619c131675089ba",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
@@ -39,14 +40,13 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-286b768c55c4",
-      "source_fingerprint": "ae096493747825eb9eed77798997eb06933fde85472cffc0d2661022edb46ae9",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1d8382949f4f",
+      "source_fingerprint": "77216c811ba3cf6428e8b5f709e9e6607d1d6175d656e419e12fb6b5623828ae",
       "fingerprint_closure": [
         "cairn/devices/cairn/__init__.py",
         "cairn/devices/cairn/bin/shutdown",
@@ -55,18 +55,20 @@
         "cairn/devices/cairn/proofs/test_shutdown_ends_the_sessions_after_their_slates_then_stops.py"
       ],
       "reached": {
-        "cairn/devices/cairn/machines/ground_loop": "2becb19960b885024fb20b59c3389f4f14603b860fb76f3e68fcb4d7fc25fb29",
-        "cairn/devices/tester": "9903c8c8deb33fa19c8c39b6b5fa4a455097187062353943022f6578bac2b1a7",
+        "cairn/devices/cairn/machines/ground_loop": "838e3b9f0a0ce91bae6cec6fb27e3c718616bc7834d85d2f100304bc00ab0fc0",
+        "cairn/devices/tester": "27059edd57d97883c5153cf163940f62c3d28585dbb0afff7b259d4b3900ff43",
         "cairn/machines/learning_block": "e15724f626a14c3e15d5df3fc8aaae785f85216dfb9cb799c64972a8f2482133",
-        "cairn/tools/base": "2005f07b41029e1abd061ef974c901f9db62220ce3d13818a21b92036ca7708f",
+        "cairn/tools/base": "c2956f38f740278eead3f5f37c919388e013db2d52515ba2726bdb4f27981f3a",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
         "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
-        "cairn/tools/system_word": "2f7b98d7dac6870a75ec1269e7b4235cfde8be35e21759f24443c25b884ed0be",
-        "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
+        "cairn/tools/scratch": "3f7e2fb549e5510e3e439d5f47f1a1e07d0a13bc307d65c19b97ca53c29b1fb5",
+        "cairn/tools/system_word": "f797803c12af24d5034ab8e463653c3ad3cad1ea99fb7a633ae32d9ee3efe80b",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2299108-3yldic6q/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2822793-wacezp9c/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -75,41 +77,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2936680305,
-          "disk_bytes": 3100975104,
-          "entries": 63787,
+          "bytes": 160107437,
+          "disk_bytes": 216707072,
+          "entries": 22184,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-286b768c55c4/sealed"
-      },
-      "hollow": {
-        "00ced7595a95": {
-          "cairn/devices/cairn/cycle.py": [
-            "test_no_session_ends_before_its_slate_and_a_missing_slate_ends_nothing",
-            "test_others_then_stop_then_the_caller_last",
-            "test_the_callers_own_session_is_not_asked_and_without_a_fresh_slate_nothing_happens",
-            "test_the_do_not_restart_flag_stands_before_the_kill",
-            "test_the_wrapper_reaches_the_verb_and_refuses_what_it_does_not_know"
-          ],
-          "cairn/devices/cairn/bin/shutdown": [
-            "test_the_wrapper_reaches_the_verb_and_refuses_what_it_does_not_know"
-          ]
-        }
-      },
-      "hollow_fingerprint": {
-        "00ced7595a95": "ae096493747825eb9eed77798997eb06933fde85472cffc0d2661022edb46ae9"
-      },
-      "hollow_anchor": {
-        "00ced7595a95": {
-          "anchor_rule": "journal",
-          "anchor_journal": "13fe1a35016708e818f04856ac94662ff02b10ce",
-          "anchor_first_build": "f20417f6e01692b2b986475723bc248a739654b8",
-          "commit": "13fe1a35016708e818f04856ac94662ff02b10ce"
-        }
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-1d8382949f4f/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

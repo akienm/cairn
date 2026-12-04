@@ -19,7 +19,6 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -46,7 +45,8 @@ class _World:
     runs inside, or None for Akien's own shell."""
 
     def __init__(self, sessions: dict, caller: str | None = None) -> None:
-        self.base = Path(tempfile.mkdtemp(prefix="cairn-shutdown-proof-"))
+        from cairn.tools.scratch.scratch import scratch_dir
+        self.base = scratch_dir("cairn-shutdown-proof-")
         self.home = self.base / "home"
         self.slates = self.base / "slates"
         self.slates.mkdir(parents=True)
@@ -195,7 +195,8 @@ def test_others_then_stop_then_the_caller_last():
 
 
 def test_the_wrapper_reaches_the_verb_and_refuses_what_it_does_not_know():
-    base = Path(tempfile.mkdtemp(prefix="cairn-shutdown-proof-bin-"))
+    from cairn.tools.scratch.scratch import scratch_dir
+    base = scratch_dir("cairn-shutdown-proof-bin-")
     try:
         env = {**os.environ, "HOME": str(base)}       # no session records here: nothing to end
         for argv in (["shutdown", "-h"], ["cairn", "shutdown", "--help"]):

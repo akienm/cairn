@@ -1,0 +1,90 @@
+[
+  {
+    "claim": "proof test_a_test_run_asks_the_owner_where_it_reads.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-03T19:28:59",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.481,
+      "stdout_tail": "  RED  test_a_run_that_created_nothing_reads_the_live_owner: AssertionError: run C asked the owner of live bus_traffic and got None; live records 'bus'\n  RED  test_the_creator_reads_its_copys_owner_and_another_run_reads_live: AssertionError: run B, which created nothing, read 'tester'; live records 'bus'\n  ok   test_the_write_gate_still_reads_the_database_it_writes\n  RED  test_a_scratch_table_is_scratch_only_to_the_run_that_made_it: AssertionError: run B, which made nothing, read run A's testing scratch ownroute_2872360_1928574936 as scratch\nRED - 1/4 teeth",
+      "stderr_tail": "",
+      "teeth_green": [
+        "test_the_write_gate_still_reads_the_database_it_writes"
+      ],
+      "teeth_red": [
+        "test_a_run_that_created_nothing_reads_the_live_owner",
+        "test_the_creator_reads_its_copys_owner_and_another_run_reads_live",
+        "test_a_scratch_table_is_scratch_only_to_the_run_that_made_it"
+      ],
+      "test": "test-0d012fa5cefa",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": []
+      },
+      "conditions": {
+        "proof": "e223a829d0bda2bc01cb162fd329841bd73dd012825bcfd4818dd9e24593fe63",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-0d012fa5cefa",
+      "source_fingerprint": "222c873f4a4609403bad933e9d705c4f9e5123a434644468299474a0c876bdc4",
+      "fingerprint_closure": [
+        "cairn/devices/db_domain/tools/client/__init__.py",
+        "cairn/devices/db_domain/tools/client/proofs/test_a_test_run_asks_the_owner_where_it_reads.py",
+        "cairn/devices/db_domain/tools/client/store.py"
+      ],
+      "reached": {
+        "cairn/devices/db_domain": "dc04963c1142ec4ab368a3b995afcec0793769a017e635b243a9144aaeb0b679",
+        "cairn/devices/tester": "7c2a1859cc87d158b71bea64d4b58efdc0c8c6ca0f2ea525c5f56056e582d011",
+        "cairn/tools/base": "c2956f38f740278eead3f5f37c919388e013db2d52515ba2726bdb4f27981f3a"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2872193-5iss0rkd/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 160118057,
+          "disk_bytes": 216727552,
+          "entries": 22188,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-0d012fa5cefa/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "e223a829d0bda2bc01cb162fd329841bd73dd012825bcfd4818dd9e24593fe63",
+        "opened": "2026-12-03T19:28:59",
+        "last_red": "2026-12-03T19:28:59",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-db-domain-tools-client-proofs-test-a-test-run-asks-the-owner-where-it-reads",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

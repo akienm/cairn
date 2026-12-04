@@ -335,6 +335,14 @@
     refuses it by name on the ticket's behalf. WHY: the gates are CodeMother's
     machines, each answering a ticket that asks it (9.6, 3.3.4.3), and the
     harbor only reports (9.4.1.3). - CC
+    - 9.4.10.2 A proof a crossing names that has since moved is read where its
+      forwarding order sends it: an exact-path order whose from is gone and
+      whose to stands, with no other order disagreeing. A proof gone with no
+      order is read as named, so the crossing is still refused. WHY:
+      ee4e874a2d61's crossings name build_inspector's proof at its berth
+      before 93fa3e3a6199's move, and clearance refused a sealed proof as
+      never sealed (2026-12-03). CC's decision (ticket f2e25a7663a5).
+      - akienasus_cc_0
   - 9.4.11 chart_gate: the gates a charting ticket asks, one per chart stage
     (9.4.8). Each writes its stage's packet from the ticket's own draft, or
     fails the ticket back to design by name. WHY: the ticket queues itself to

@@ -37,6 +37,8 @@ PROVES = {"d12fd9781fb6": {
     "4": "test_an_unknown_held_id_is_loud",
     "5": "test_seed_reaches_the_corpus_only_through_the_module",
     "6": "test_every_held_entry_carries_its_origin",
+}, "4bdf82bab680": {
+    "1": "test_every_held_id_resolves_and_the_five_missing_are_held",
 }}
 
 # The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).

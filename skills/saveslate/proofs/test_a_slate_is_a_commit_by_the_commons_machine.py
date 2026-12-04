@@ -11,7 +11,7 @@ client writes locally and asks nothing.
 
 Teeth 1 and 2 fire the door's LIVE boundary (``slates_dir=None``), with the door's ``_REPO``,
 ``_COMMONS`` and ``_SLATES`` pointed at a scratch cairn repo and a scratch commons, each with a
-bare origin; the real ``CommonsGate`` answers behind a stub bus. The world is the one
+bare origin; codemother's published answerer runs her commons machine. The world is the one
 test_a_ticket_log_line_is_a_commit_by_the_commons_machine.py builds. Every patch is restored
 in ``close``.
 
@@ -36,9 +36,8 @@ PROVES = {"d0008ea14504": {
     "1": "test_a_house_slate_is_one_ask_of_its_own_path_and_the_commit_holds_it_alone",
     "2": "test_an_unrelated_dirty_file_stays_out_of_the_commit_and_stays_dirty",
     "3": "test_a_scratch_slate_writes_locally_and_sends_no_ask",
-}}
+}, "388a9136c70b": {"1": "test_a_house_slate_is_one_ask_of_its_own_path_and_the_commit_holds_it_alone"}}
 
-_VERB = "machines/commons/queueme"
 # The artifact door journals every record it writes, so the machine's commit carries the
 # journal's line for the slate beside the slate: that line is the write's own record, not
 # another writer's dirt (outline 9.4.15.1: the machine writes through the record's door).
@@ -65,11 +64,6 @@ def _good(slate_id: str) -> dict:
             "instruments_read": {"git_heads": dict(HEADS)},
             "bullets": [{"text": "fixture close", "stratum": "code"}],
             "exit": "routed_forward"}
-
-
-class _Participant:
-    def post(self, **kw):
-        return {"id": "post"}
 
 
 class _Bus:
@@ -130,17 +124,10 @@ class _World:
         bus_client.reach = lambda holder: self.bus
 
     def machine(self) -> None:
-        """The real commons machine answers over the scratch commons."""
-        from cairn.devices.codemother.machines.commons.gate import CommonsGate
-        gate = CommonsGate(participant=_Participant(), roots={"commons": str(self.commons)})
-
-        def answer(kw):
-            assert kw.get("to") == "codemother" and kw.get("verb") == _VERB, kw
-            envelope = {"id": f"ask-{len(self.bus.requests)}", "sender": kw.get("sender"),
-                        "verb": kw["verb"], "body": kw.get("body")}
-            return {"body": gate.queueme(envelope)}
-
-        self.bus = _Bus(answer)
+        """The real commons machine answers over the scratch commons, through codemother's
+        published answerer (commons_client.house)."""
+        from cairn.devices.codemother.tools.commons_client.house import answerer
+        self.bus = answerer(self.commons)
 
     def fire(self, slate_id: str, *, slates_dir=None) -> dict:
         return self._door.fire(_good(slate_id), session="sid-proof", heads=HEADS,

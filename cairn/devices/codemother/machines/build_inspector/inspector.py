@@ -3638,6 +3638,131 @@ def no_source_spells_the_home_commons(row: dict, comp_dir: Path) -> list[dict]:
     return findings
 
 
+_TP_SKIP_DIRS = {"__pycache__"}
+
+
+def _tp_import_names(pkg_spec: str, pkg_to_import: dict) -> set[str]:
+    """A requirement spec's import names: the dial's measured name when the package and import
+    names differ, and the package name with dashes folded either way."""
+    raw = re.split(r"[<>=!~;\[ ]", pkg_spec.strip(), maxsplit=1)[0].strip().lower()
+    names = {raw.replace("-", "_")}
+    if raw in pkg_to_import:
+        names.add(pkg_to_import[raw])
+    return names
+
+
+def _tp_installed(name: str) -> bool:
+    """True when ``name`` resolves to an installed package: its spec's origin or search locations
+    lie under site-packages or dist-packages."""
+    import importlib.util
+    try:
+        spec = importlib.util.find_spec(name)
+    except (ImportError, ValueError):
+        return False
+    if spec is None:
+        return False
+    places = [spec.origin or ""] + list(spec.submodule_search_locations or [])
+    return any(part in ("site-packages", "dist-packages") for p in places for part in Path(p).parts)
+
+
+def _tp_declared(repo: Path) -> set[str]:
+    """Every import name the repo's pyproject.toml declares, core or in any optional group.
+    Raises on an unreadable pyproject or an unreadable dial, which the sieve reports (Law 7)."""
+    import tomllib
+    seed = sieve_seeds().get("every_third_party_import_is_declared") or {}
+    pkg_to_import = (seed.get("dials") or {}).get("pkg_to_import")
+    if not isinstance(pkg_to_import, dict):
+        raise ValueError(f"seed dial pkg_to_import is not a mapping: {pkg_to_import!r}")
+    toml = tomllib.loads((repo / "pyproject.toml").read_text(encoding="utf-8"))
+    project = toml.get("project", {})
+    specs = list(project.get("dependencies", []))
+    for group in (project.get("optional-dependencies") or {}).values():
+        specs += list(group)
+    declared: set[str] = set()
+    for s in specs:
+        declared |= _tp_import_names(s, pkg_to_import)
+    return declared
+
+
+def every_third_party_import_is_declared(row: dict, comp_dir: Path) -> list[dict]:
+    """Each third-party module this component imports is declared in the repo's pyproject.toml,
+    or the file reds naming file, line and module (ticket 03a17226540c).
+
+    Provenance: psycopg2 was imported at module scope and declared nowhere; it worked only on a
+    box that happened to have it (2026-07-30). ``cairn/devices/recovery/proofs/test_bootstrap.py``
+    held the rule by reading every .py in the repo, 1387 files measured 2026-12-03, so its seal
+    staled on any edit anywhere. This seat holds it one component at a time, at its inspection.
+
+    The classification is the bootstrap tooth's, restated and not imported (RULE 1): a top-level
+    name from ``import x`` or an absolute ``from x import``, less ``cairn``, the standard library,
+    the names the pyproject declares (core or any optional group), and the names local to this
+    component (its .py stems and dirs), to the repo root, or naming a module elsewhere in the
+    repo (asked by file name for the leftovers only, never read) when that name does not also
+    resolve to an installed package (a collision reds). The package-to-import names
+    that differ are the seed's ``pkg_to_import`` dial. Attribution is by deepest owner."""
+    # The repo is the nearest ancestor holding pyproject.toml, not a depth recovered from
+    # row["dir"]: the gate inspects with root=comp_dir.parent, so the row's depth says nothing
+    # about where the repo is (measured 2026-12-04, transitions.inspect_build).
+    repo = next((p for p in comp_dir.resolve().parents if (p / "pyproject.toml").is_file()), None)
+    try:
+        if repo is None:
+            raise FileNotFoundError(f"no pyproject.toml above {comp_dir}")
+        declared = _tp_declared(repo)
+    except Exception as e:  # noqa: BLE001 — any unreadable input is the finding (Law 7)
+        return [_finding(
+            "every_third_party_import_is_declared", row["component"], "pyproject readable",
+            expected=True, actual=False, refusal=f"{type(e).__name__}: {e}",
+        )]
+    local = {p.stem for p in comp_dir.rglob("*.py")}
+    local |= {d.name for d in comp_dir.rglob("*") if d.is_dir()}
+    local |= {p.stem if p.suffix == ".py" else p.name for p in repo.iterdir()}
+    elsewhere: dict[str, bool] = {}
+    findings = []
+    for py in sorted(comp_dir.rglob("*.py")):
+        if set(py.relative_to(comp_dir).parts) & _TP_SKIP_DIRS:
+            continue
+        if not _owned_here(py, row, comp_dir):
+            continue
+        try:
+            tree = ast.parse(py.read_text(encoding="utf-8", errors="replace"))
+        except SyntaxError:
+            continue
+        hits: dict[str, int] = {}
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                mods = [a.name.split(".")[0] for a in node.names]
+            elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                mods = [node.module.split(".")[0]]
+            else:
+                continue
+            for m in mods:
+                if m == "cairn" or m in sys.stdlib_module_names or m in declared or m in local:
+                    continue
+                if m not in elsewhere:
+                    # A bare import a proof reaches through sys.path is repo-local, not third
+                    # party. Measured 2026-12-04: devices/tester's proof imports base's
+                    # test_composition. Asked by name for the leftovers only; no file is read.
+                    # A repo file of the same name as an installed package is a collision, not
+                    # a local module, so it counts only when the name does not resolve into
+                    # site-packages or dist-packages.
+                    elsewhere[m] = ((any(repo.glob(f"**/{m}.py")) or any(repo.glob(f"**/{m}/__init__.py")))
+                                    and not _tp_installed(m))
+                if elsewhere[m]:
+                    continue
+                hits[m] = min(hits.get(m, node.lineno), node.lineno)
+        if hits:
+            first = min(hits.values())
+            site = f"{row['dir']}/{py.relative_to(comp_dir).as_posix()}:{first}"
+            findings.append(_finding(
+                "every_third_party_import_is_declared", row["component"],
+                f"undeclared third-party import: {site} ({', '.join(sorted(hits))})",
+                expected=True, actual=False, site=site,
+                modules={m: hits[m] for m in sorted(hits)},
+                door="pyproject.toml [project.dependencies] or [project.optional-dependencies]",
+            ))
+    return findings
+
+
 _HONEST_ABSENCE = re.compile(
     r"FIRST CROSSING|\bonce (?:its|the|a|this)\b|"
     r"until a ticket crosses|NONE,? and",
@@ -5757,6 +5882,7 @@ SIEVES = {
     "no_proof_reaches_temp_bare": no_proof_reaches_temp_bare,
     "no_proof_drops_a_table_by_hand": no_proof_drops_a_table_by_hand,
     "no_source_spells_the_home_commons": no_source_spells_the_home_commons,
+    "every_third_party_import_is_declared": every_third_party_import_is_declared,
 }
 
 

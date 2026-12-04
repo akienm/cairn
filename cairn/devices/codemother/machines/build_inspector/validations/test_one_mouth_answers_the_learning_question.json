@@ -2,23 +2,19 @@
   {
     "claim": "proof test_one_mouth_answers_the_learning_question.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-04T05:25:16",
+    "date": "2026-12-04T08:23:05",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "wall_s": 4.978,
-      "stdout_tail": "  ok    learning_declared reads how_it_learns: blank or absent reds, populated passes\n  ok    learning_declared refuses the retired field\n  ok    learning_declared reds an unparseable charter\n  ok    the one-mouth probe reads offenders and the falsification run\n  ok    every live charter answers the learning question with one mouth\none mouth answers the learning question: all teeth green",
-      "stderr_tail": "",
-      "teeth_green": [
-        "learning_declared reads how_it_learns: blank or absent reds, populated passes",
-        "learning_declared refuses the retired field",
-        "learning_declared reds an unparseable charter",
-        "the one-mouth probe reads offenders and the falsification run",
-        "every live charter answers the learning question with one mouth"
+      "returncode": 1,
+      "wall_s": 1.459,
+      "stdout_tail": "  FAIL  learning_declared reads how_it_learns: blank or absent reds, populated passes\n        AssertionError: a charter with a populated how_it_learns and no learns must pass",
+      "stderr_tail": "Traceback (most recent call last):\n  File \"<string>\", line 90, in <module>\n    runpy.run_path(_proof, run_name=\"__main__\")\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/akien/dev/src/cairn/cairn/devices/codemother/machines/build_inspector/proofs/test_one_mouth_answers_the_learning_question.py\", line 181, in <module>\n    main()\n    ~~~~^^\n  File \"/home/akien/dev/src/cairn/cairn/devices/codemother/machines/build_inspector/proofs/test_one_mouth_answers_the_learning_question.py\", line 101, in main\n    assert inspect(root=root, component=\"healthy\")[\"clean\"], \\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^\nAssertionError: a charter with a populated how_it_learns and no learns must pass",
+      "teeth_green": [],
+      "teeth_red": [
+        "learning_declared reads how_it_learns: blank or absent reds, populated passes"
       ],
-      "teeth_red": [],
-      "test": "test-601b77664f19",
+      "test": "test-b15aa868b80d",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -39,8 +35,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-601b77664f19",
-      "source_fingerprint": "889c1848b67034aec4eafae43cecf756b30ec93d5a85e6b79198edf56c00e51e",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b15aa868b80d",
+      "source_fingerprint": "e48fc98118e146af520d7e34c3326afa5b5fc7e403a7d8c4cc342f76711b5c83",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/build_inspector/__init__.py",
         "cairn/devices/codemother/machines/build_inspector/inspector.py",
@@ -53,8 +49,8 @@
         "cairn/devices/system_rackmount/tools/host": "a2273b3b66a22a5ef84ff032a82329af032d6ce8e80071ed17d4609771d6fb3a",
         "cairn/devices/tester": "7c2a1859cc87d158b71bea64d4b58efdc0c8c6ca0f2ea525c5f56056e582d011",
         "cairn/machines/nest": "0ba00ab932837370ac12531c46e0fb7d0e954bf73841446308a9a374573a7de8",
-        "cairn/tools/base": "9df299f76a93cf72975dd6f5c5cdfee0eb56f941f57fa0f56b4d4482de21a9fd",
-        "cairn/tools/chain": "9bb474e4fdae7ba14f65872e2ced254d4f29578caca0c10374960a80e3c9c2cd",
+        "cairn/tools/base": "f147d78b2fbdaea56aaf686d8c9de6784c3065eab3ae19f5d30afc921aaa3895",
+        "cairn/tools/chain": "368c919a7caa40a2d4a45bf6392c37b76ac1c4700eacaf08c3829c5eee6e5132",
         "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
         "cairn/tools/import_sieve": "24affc98c2661117eee57acc913d97ef89ea948b25788401a1c705e61ffc9f11",
@@ -67,7 +63,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-4063261-8k2uuhm0/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-379115-8nexks6a/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -76,16 +72,25 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 160823451,
-          "disk_bytes": 218087424,
-          "entries": 22420,
+          "bytes": 161339800,
+          "disk_bytes": 219066368,
+          "entries": 22588,
           "builds": 1,
-          "reuses": 37
+          "reuses": 38
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-601b77664f19/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b15aa868b80d/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "4629bc7f1058c651b650628a52191d0f70eea789a209dd475fcab78607e2c5f4",
+        "opened": "2026-12-04T08:30:01",
+        "last_red": "2026-12-04T08:30:01",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-codemother-machines-build-inspector-proofs-test-one-mouth-answers-the-learning-question",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

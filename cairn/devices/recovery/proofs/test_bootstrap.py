@@ -41,6 +41,14 @@ REPO = Path(__file__).resolve().parents[4]
 BOOTSTRAP = REPO / "cairn" / "devices" / "recovery" / "bootstrap.sh"
 SUPERCLAUDE = REPO / "cairn" / "devices" / "cc" / "superclaude.py"
 
+# ticket c5a11d080b13: both falsifier clauses ride the fixture tooth.
+PROVES = {
+    "c5a11d080b13": {
+        "1": "test_every_third_party_import_is_declared",
+        "2": "test_every_third_party_import_is_declared",
+    },
+}
+
 # A path that cannot be created on any host: beneath a regular file, so a mkdir is refused
 # (ticket 9ee014ed1f69; /proc is C:\proc on Windows, where it exists).
 _BLOCK_DIR = str(scratch_dir("cairn-uncreatable-"))   # the scratch tool sweeps it; no bare temp call
@@ -280,115 +288,69 @@ def test_the_declared_dependency_is_actually_installed() -> None:
     )
 
 
-def test_every_third_party_import_is_declared() -> None:
-    """The GENERALISATION of the defect that started this, made physics (Law 4).
+def _undeclared_imports(repo: Path) -> set[tuple[str, str]]:
+    """The classification, run over ``repo``: every top-level imported name under repo/cairn that
+    is not cairn, the standard library, a name the repo's pyproject declares (core or any
+    optional group), or a module of the repo itself. Returns {(module, repo-relative file)}."""
+    import tomllib  # requires-python >= 3.12: always stdlib
 
-    psycopg2 was imported at module scope and declared nowhere; it worked only because this
-    box happened to have it. That is not a psycopg2 bug, it is a class of bug — the next
-    undeclared import will be added by someone who never reads this file. So the rule stops
-    being prose: scan what cairn/ actually imports, subtract the standard library and our own
-    package, and require the remainder to appear in pyproject's dependencies.
+    # Package name -> import name, where they differ. Every entry is a measured gap.
+    pkg_to_import = {"psycopg2-binary": "psycopg2", "aider-chat": "aider"}
 
-    Answerable RIGHT NOW, deterministically, from files in git — which is exactly why it is a
-    proof and not a probe. A watch is for a question that needs time to answer; using one here
-    would be waiting to discover something already knowable (Law 3 cuts both ways).
+    def names(spec: str) -> set[str]:
+        raw = spec.split(">=")[0].split("==")[0].split("[")[0].strip().lower()
+        return {raw.replace("-", "_")} | ({pkg_to_import[raw]} if raw in pkg_to_import else set())
 
-    DECOMPOSED 2026-08-20: the original sieve said 'undeclared' and stopped. That is the
-    file-exists test that failed to check the field — the KIND of undeclared determines the
-    fix. Four layers, each its own assertion with its own message:
-      1. production code, core dep not in [project.dependencies] — hard red, the original defect
-      2. production code, optional device dep not in [project.optional-dependencies] — needs a group
-      3. proof/test code, dev dep not in [project.optional-dependencies.dev] — needs dev group
-      4. anything not in ANY group — truly unknown, the catchall
-    The most useful error message is the one that names what to do, not just what is wrong."""
-    import ast
-    import tomllib  # requires-python >= 3.12: always stdlib (the tomli fallback was dead, and redded the scan once this proof moved under cairn/)
+    project = tomllib.loads((repo / "pyproject.toml").read_text()).get("project", {})
+    specs = list(project.get("dependencies", []))
+    for group in (project.get("optional-dependencies") or {}).values():
+        specs += list(group)
+    declared = set().union(*(names(s) for s in specs)) if specs else set()
+    local = {p.stem for p in repo.rglob("*.py")} | {d.name for d in repo.rglob("*") if d.is_dir()}
 
-    # Package name → import name, for the cases where they differ. Every entry here is a
-    # measured gap: the sieve redded on a real import that a declared package satisfies.
-    _PKG_TO_IMPORT = {
-        "psycopg2-binary": "psycopg2",
-        "aider-chat": "aider",
-    }
-
-    def _import_names(pkg_spec: str) -> set[str]:
-        raw = pkg_spec.split(">=")[0].split("==")[0].split("[")[0].strip().lower()
-        names = set()
-        if raw in _PKG_TO_IMPORT:
-            names.add(_PKG_TO_IMPORT[raw])
-        names.add(raw.replace("-", "_"))
-        return names
-
-    toml = tomllib.loads((REPO / "pyproject.toml").read_text())
-    core_deps: set[str] = set()
-    for d in toml.get("project", {}).get("dependencies", []):
-        core_deps |= _import_names(d)
-    opt_groups = toml.get("project", {}).get("optional-dependencies", {})
-    dev_deps: set[str] = set()
-    for d in opt_groups.get("dev", []):
-        dev_deps |= _import_names(d)
-    all_opt: set[str] = set()
-    for group, pkgs in opt_groups.items():
-        for p in pkgs:
-            all_opt |= _import_names(p)
-    all_declared = core_deps | all_opt
-
-    local = {p.stem for p in REPO.rglob("*.py") if "__pycache__" not in p.parts}
-    local |= {d.name for d in REPO.rglob("*") if d.is_dir() and (d / "__init__.py").exists()}
-
-    # Collect every third-party import with its file and classification
-    imports: list[tuple[str, str, bool]] = []  # (module, rel_path, is_proof)
-    for py in (REPO / "cairn").rglob("*.py"):
+    found: set[tuple[str, str]] = set()
+    for py in (repo / "cairn").rglob("*.py"):
         if "__pycache__" in py.parts:
             continue
-        try:
-            tree = ast.parse(py.read_text())
-        except SyntaxError:
-            continue
-        is_proof = "proofs" in py.parts
-        for node in ast.walk(tree):
-            mods = []
+        for node in ast.walk(ast.parse(py.read_text())):
             if isinstance(node, ast.Import):
                 mods = [a.name.split(".")[0] for a in node.names]
             elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
                 mods = [node.module.split(".")[0]]
+            else:
+                continue
             for m in mods:
-                if m == "cairn" or m in sys.stdlib_module_names or m in all_declared or m in local:
+                if m == "cairn" or m in sys.stdlib_module_names or m in declared or m in local:
                     continue
-                imports.append((m, str(py.relative_to(REPO)), is_proof))
+                found.add((m, py.relative_to(repo).as_posix()))
+    return found
 
-    if not imports:
-        return
 
-    # Layer 1: production imports not in core deps (the original defect — hardest red)
-    prod_undeclared = {(m, p) for m, p, is_proof in imports if not is_proof}
-    # Layer 2: proof imports not in any optional group
-    proof_undeclared = {(m, p) for m, p, is_proof in imports if is_proof}
+def test_every_third_party_import_is_declared() -> None:
+    """The GENERALISATION of the defect that started this: psycopg2 was imported at module scope
+    and declared nowhere, and worked only because this box happened to have it. The class of bug
+    is an import the pyproject does not declare.
 
-    parts = []
-    if prod_undeclared:
-        by_mod: dict[str, str] = {}
-        for m, p in prod_undeclared:
-            by_mod.setdefault(m, p)
-        parts.append(
-            "PRODUCTION imports not declared in [project.dependencies] or "
-            "[project.optional-dependencies] — the original defect; these work only if "
-            "this host happens to have them. Fix: add to dependencies (core) or add an "
-            "optional-dependencies group (optional device): "
-            + "; ".join(f"{m} (first seen {p})" for m, p in sorted(by_mod.items()))
-        )
-    if proof_undeclared:
-        by_mod_proof: dict[str, str] = {}
-        for m, p in proof_undeclared:
-            by_mod_proof.setdefault(m, p)
-        parts.append(
-            "PROOF/TEST imports not declared in [project.optional-dependencies.dev] — "
-            "proofs that import undeclared packages fail on a clean install. "
-            "Fix: add to [project.optional-dependencies] dev group: "
-            + "; ".join(f"{m} (first seen {p})" for m, p in sorted(by_mod_proof.items()))
-        )
+    The contract, measured on a scratch tree with its own pyproject.toml: a declared import, a
+    dialled one (psycopg2-binary imports as psycopg2), a stdlib one and a repo-local one read
+    green, and only the planted undeclared import reds, naming its file. The live rule, over each
+    component at its inspection, is build_inspector's every_third_party_import_is_declared sieve
+    (ticket 03a17226540c); this tooth no longer reads the whole repo (ticket c5a11d080b13)."""
+    tree = scratch_dir("cairn-third-party-")
+    (tree / "pyproject.toml").write_text(
+        '[project]\nname = "fixture"\ndependencies = ["psycopg2-binary>=2.9"]\n'
+        '[project.optional-dependencies]\ndev = ["zz-declared-pkg"]\n')
+    pkg = tree / "cairn" / "tools" / "thing"
+    (pkg / "proofs").mkdir(parents=True)
+    (pkg / "helper.py").write_text("X = 1\n")
+    (pkg / "clean.py").write_text(
+        "import json\nimport psycopg2\nimport zz_declared_pkg.sub\nimport helper\nfrom cairn.tools import x\n")
+    assert _undeclared_imports(tree) == set(), "the clean fixture redded"
 
-    assert not parts, "\n".join(parts)
+    (pkg / "proofs" / "test_bad.py").write_text("def t():\n    import zz_undeclared_pkg\n")
+    got = _undeclared_imports(tree)
+    assert got == {("zz_undeclared_pkg", "cairn/tools/thing/proofs/test_bad.py")}, (
+        f"the planted undeclared import, and only it, should red, naming its file: {sorted(got)}")
 
 
 # --- CONTAINMENT: the proof must not become the evidence --------------------

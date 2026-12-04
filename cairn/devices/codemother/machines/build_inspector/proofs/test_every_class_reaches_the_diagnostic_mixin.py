@@ -43,6 +43,9 @@ _inspector = _Late("cairn.devices.codemother.machines.build_inspector.inspector"
 # markers, so its one clause is "all", held by the tooth that runs every narrow tooth end to end.
 PROVES = {
     "339a45cee6a1": {"all": "the_sieve_holds_every_clause_of_the_falsifier"},
+    # ticket 9cac3fdfb175: both clauses ride the fixture census tooth.
+    "9cac3fdfb175": {"1": "the_live_findings_equal_an_independent_census",
+                     "2": "the_live_findings_equal_an_independent_census"},
 }
 
 SIEVE = "every_class_reaches_the_diagnostic_mixin"
@@ -165,14 +168,15 @@ def an_outside_base_does_not_reach_but_the_mixin_beside_it_does():
     assert _red(found) == [("E", "no route"), ("G", "no route")], found
 
 
-def _census() -> set[tuple[str, int]]:
-    """An INDEPENDENT reading of the live tree: a global fixpoint over class NAMES, never over
+def _census(root: Path) -> set[tuple[str, int]]:
+    """An INDEPENDENT reading of a tree: a global fixpoint over class NAMES, never over
     imports. A class reaches when any base's last dotted name is a class name that reaches,
     seeded at DiagnosticBase. It shares no code with the sieve, so agreement is evidence."""
     from cairn.tools.base.address import component_of
+    pkg = root / "cairn"
     classes: dict[str, list] = {}
-    for p in sorted((_REPO_ROOT / "cairn").rglob("*.py")):
-        rel = p.relative_to(_REPO_ROOT).as_posix()
+    for p in sorted(pkg.rglob("*.py")):
+        rel = p.relative_to(root).as_posix()
         if "/proofs/" in rel or "__pycache__" in rel:
             continue
         for n in ast.walk(ast.parse(p.read_text())):
@@ -192,27 +196,70 @@ def _census() -> set[tuple[str, int]]:
     exempt = {("cairn/tools/base/diagnostic.py", "DiagnosticBase"),
               ("cairn/tools/base/probe.py", "Probe")}
     return {(rel, line) for name, defs in classes.items() for p, rel, line, bases, code in defs
-            if code and (rel, name) not in exempt and component_of(p) is not None
+            if code and (rel, name) not in exempt and component_of(p, pkg) is not None
             and not (set(bases) & reach)}
 
 
-def the_live_findings_equal_an_independent_census():
-    """Clause: live, on cairn/, the findings equal the census set — as an invariant, never a pinned
-    count, so it holds at every commit while the sibling tickets drain the list."""
+# A fixture tree that mirrors the repo: the mixin and the exempt Probe root in tools/base, a chain
+# that reaches across three components (by plain name, then by dotted module alias), a class under
+# proofs/, and one planted offender. Ticket 9cac3fdfb175 moved this tooth off the live tree: the
+# live rule is the sieve itself, which runs on every component at PROVEME.
+_OFFENDER = ("cairn/tools/b/b.py", 9)
+_CENSUS_TREE = {
+    "cairn/tools/base/probe.py": "class Probe:\n    def carry(self):\n        return 1\n",
+    "cairn/tools/a/intention+why.json": _CHARTER,
+    "cairn/tools/a/a.py": "from cairn.tools.base.diagnostic import DiagnosticBase\n\n\n"
+                          "class A(DiagnosticBase):\n    def go(self):\n        return 1\n",
+    "cairn/tools/b/intention+why.json": _CHARTER,
+    "cairn/tools/b/b.py": "from cairn.tools.a.a import A\n\n\n"
+                          "class B(A):\n    def go(self):\n        return 2\n\n\n"
+                          "class Bad:\n    def go(self):\n        return 3\n",
+    "cairn/tools/b/proofs/x.py": "class Fixture:\n    def go(self):\n        return 4\n",
+    "cairn/machines/m/intention+why.json": _CHARTER,
+    "cairn/machines/m/m.py": "import cairn.tools.b.b as bmod\n\n\n"
+                             "class M(bmod.B):\n    def go(self):\n        return 5\n",
+}
+
+
+def _census_fixture(files: dict[str, str]) -> Path:
+    root = Path(str(scratch_dir("diagnostic_mixin_census_")))
+    _TMP.append(str(root))
+    for rel, text in {**_BASE, **files}.items():
+        p = root / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text)
+    return root
+
+
+def _sieve_over(root: Path) -> list[dict]:
+    """The sieve over every component of a tree, each row as the census gives it."""
     from cairn.tools.orient.orient import device_census
-    rows = device_census(root=_REPO_ROOT / "cairn")["measured"]["components"]
     found = []
-    for row in rows:
-        found += _inspector.every_class_reaches_the_diagnostic_mixin(
-            row, _REPO_ROOT / "cairn" / row["dir"])
+    for row in device_census(root=root / "cairn")["measured"]["components"]:
+        found += _inspector.every_class_reaches_the_diagnostic_mixin(row, root / "cairn" / row["dir"])
+    return found
+
+
+def the_live_findings_equal_an_independent_census():
+    """Clause: over a fixture tree mirroring the repo, the sieve's findings equal the census set.
+    With the offender planted both name exactly it; with it taken away both read empty. The tree
+    is a fixture, so the proof reads no repo file outside its component (ticket 9cac3fdfb175)."""
+    root = _census_fixture(_CENSUS_TREE)
+    found = _sieve_over(root)
     for f in found:
         v = f["values"]
         assert f["about"].startswith(f"{v['file']}:{v['line']} class {v['cls']} "), f
     got = {(f["values"]["file"], f["values"]["line"]) for f in found}
     assert len(got) == len(found), "a class was judged twice (attribution is by deepest owner)"
-    want = _census()
+    want = _census(root)
     assert got == want, {"sieve_only": sorted(got - want), "census_only": sorted(want - got)}
-    print(f"        live: {len(got)} classes with code do not reach DiagnosticBase")
+    assert got == {_OFFENDER}, {"want": [_OFFENDER], "got": sorted(got)}
+
+    clean = dict(_CENSUS_TREE)
+    clean["cairn/tools/b/b.py"] = clean["cairn/tools/b/b.py"].split("\n\n\nclass Bad")[0] + "\n"
+    root = _census_fixture(clean)
+    got = {(f["values"]["file"], f["values"]["line"]) for f in _sieve_over(root)}
+    assert got == set() == _census(root), {"sieve": sorted(got), "census": sorted(_census(root))}
 
 
 def the_sieve_is_registered():

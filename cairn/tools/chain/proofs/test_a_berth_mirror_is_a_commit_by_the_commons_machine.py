@@ -7,9 +7,9 @@ one committed. It now lands the same bytes through ``commons_client.write``: und
 commons one ask and one commit on main; a berth outside the default store is never carried and
 asks nothing; a refused ask raises from ``carry_berth`` and the stage's own berth stands.
 
-The world is the one test_a_ticket_log_line_is_a_commit_by_the_commons_machine.py builds: a
-scratch commons on ``main`` with a bare origin, the artifact door pointed at it, and the real
-``CommonsGate`` over it behind a stub bus; here with a scratch default berth store that
+The world is the one test_a_ticket_log_line_is_a_commit_by_the_commons_machine.py builds: a scratch
+commons on ``main`` with a bare origin, the artifact door pointed at it, and codemother's published
+answerer running her real commons machine over it; here with a scratch default berth store that
 ``chain.BERTHS_ROOT`` is repointed to. Every patch is restored in ``finally``.
 
     bin/cairn test --exec 'python3 cairn/tools/chain/proofs/test_a_berth_mirror_is_a_commit_by_the_commons_machine.py'
@@ -31,9 +31,8 @@ PROVES = {"e1d118bf3aca": {
     "1": "test_a_carried_berth_is_one_ask_and_the_reply_commit_carries_the_mirror",
     "2": "test_a_berth_outside_the_default_store_is_not_carried_and_asks_nothing",
     "3": "test_a_refused_ask_raises_from_carry_berth_and_the_stage_berth_stands",
-}}
+}, "5724bc66cea4": {"1": "test_a_carried_berth_is_one_ask_and_the_reply_commit_carries_the_mirror"}}
 
-_VERB = "machines/commons/queueme"
 _TICKET = "e1d100000001"
 _NAME = "survey-20261130T000001-e1d100000001.json"
 
@@ -44,11 +43,6 @@ def _git(cwd, *args) -> str:
                          encoding="utf-8", errors="replace", env=env)
     assert out.returncode == 0, f"git {args}: {out.stderr}"
     return out.stdout
-
-
-class _Participant:
-    def post(self, **kw):
-        return {"id": "post"}
 
 
 class _Bus:
@@ -105,17 +99,10 @@ class _World:
         self.bus = _Bus(answer)
 
     def machine(self) -> None:
-        """The real commons machine answers over the scratch commons."""
-        from cairn.devices.codemother.machines.commons.gate import CommonsGate
-        gate = CommonsGate(participant=_Participant(), roots={"commons": str(self.commons)})
-
-        def answer(kw):
-            assert kw.get("to") == "codemother" and kw.get("verb") == _VERB, kw
-            envelope = {"id": f"ask-{len(self.bus.requests)}", "sender": kw.get("sender"),
-                        "verb": kw["verb"], "body": kw.get("body")}
-            return {"body": gate.queueme(envelope)}
-
-        self.answer_with(answer)
+        """The real commons machine answers over the scratch commons, through codemother's
+        published answerer (commons_client.house)."""
+        from cairn.devices.codemother.tools.commons_client.house import answerer
+        self.bus = answerer(self.commons)
 
     def berth(self, where: Path, name: str = _NAME) -> Path:
         where.mkdir(parents=True, exist_ok=True)

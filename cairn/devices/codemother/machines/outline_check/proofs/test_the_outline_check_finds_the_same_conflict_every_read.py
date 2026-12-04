@@ -68,6 +68,9 @@ PROVES = {"3f544e08a783": {
     # proof finishing inside the budget
     "3": "test_every_conflict_the_control_is_named_stands_on_a_real_outline_line",
 }}
+
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/codemother/machines/outline_check/proofs/fixtures/*.ticket.json"]
 N = 3
 FIXTURES = _HERE / "fixtures"
 REQUIREMENTS = "cairn/devices/cairn/requirements"

@@ -65,6 +65,9 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/cairn/requirements/TOC.md"]
+
 PIECE_A = """\
 # 1 THE HOUSE
 - 1.1 The house has one door.

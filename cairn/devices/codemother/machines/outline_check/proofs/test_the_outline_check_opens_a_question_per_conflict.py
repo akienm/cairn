@@ -65,6 +65,9 @@ PROVES = {
         "charter": "test_the_charter_names_its_owner_and_both_public_mouths",
     },
 }
+
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/codemother/machines/outline_check/intention+why.json"]
 TID = "0badc0ffee02"
 STEM = f"{TID}-a-fixture-ticket-the-outline-check-reads"
 TICKET = {"id": TID, "title": "a fixture ticket the outline check reads",

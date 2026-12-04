@@ -24,7 +24,6 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 _REPO = Path(__file__).resolve().parents[3]
@@ -109,7 +108,8 @@ class _World:
     ``close``."""
 
     def __init__(self, label: str) -> None:
-        self.base = Path(tempfile.mkdtemp(prefix=f"cairn-slate-commons-proof-{label}-"))
+        from cairn.tools.scratch.scratch import scratch_dir
+        self.base = scratch_dir(f"cairn-slate-commons-proof-{label}-")
         self.cairn = _repo(self.base, "cairn")
         self.commons = _repo(self.base, "CairnCommons")
         self.slates = self.commons / "slates"

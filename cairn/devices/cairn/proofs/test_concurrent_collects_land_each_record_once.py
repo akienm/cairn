@@ -44,6 +44,9 @@ PROVES = {"a0016627c71e": {
     "4": "the_charter_says_collect_is_single_flight",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/cairn/intention+why.json"]
+
 CHARTER = _REPO / "cairn" / "devices" / "cairn" / "intention+why.json"
 PASS = 0
 FAIL = 0

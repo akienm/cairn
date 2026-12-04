@@ -32,6 +32,12 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = [
+    "cairn/devices/cairn/requirements/TOC.md",
+    "cairn/devices/cairn/requirements/19-the-roots.md",
+]
+
 # the names folded, by stem. A scratch fixture that writes its own copy joins the folder
 # name and the file name with os.path.join or '/', so the pattern never matches it.
 FOLDED = [

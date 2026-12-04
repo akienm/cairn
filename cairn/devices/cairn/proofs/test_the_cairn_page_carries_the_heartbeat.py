@@ -41,6 +41,9 @@ PROVES = {"229ee25ff6f0": {
     "7": "the_charter_says_it_carries_the_heartbeat",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/cairn/intention+why.json"]
+
 CHARTER = _REPO / "cairn" / "devices" / "cairn" / "intention+why.json"
 _T0 = datetime(2026, 8, 9, 12, 0, 0, tzinfo=timezone.utc)
 

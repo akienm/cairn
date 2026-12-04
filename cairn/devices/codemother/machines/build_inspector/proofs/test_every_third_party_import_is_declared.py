@@ -58,10 +58,19 @@ def _found(root: Path, component: str) -> list[dict]:
     return [f for f in r["findings"] if f["method"] == SIEVE]
 
 
-def _tree(pyproject: str = _PYPROJECT) -> Path:
+def _tree(pyproject: str | None = _PYPROJECT) -> Path:
     from cairn.tools.scratch.scratch import scratch_dir
+    import subprocess
     top = scratch_dir("third-party-proof-")
-    (top / "pyproject.toml").write_text(pyproject)
+    # A real repo: an initialised .git with a HEAD, beside a cairn/ package. A bare .git dir is
+    # not enough: sieves that read the repo (no_iou_stands' git grep, repo_truth's HEAD) refuse
+    # a .git git cannot open or a repo with no commit (measured 2026-12-04, the worktree run).
+    for args in (["init", "-q"], ["config", "user.email", "test@test"],
+                 ["config", "user.name", "test"], ["commit", "-q", "--allow-empty", "-m", "fixture"]):
+        subprocess.run(["git", "-C", str(top), *args], check=True, capture_output=True)
+    (top / "cairn").mkdir()
+    if pyproject is not None:
+        (top / "pyproject.toml").write_text(pyproject)
     return top / "cairn"
 
 
@@ -87,6 +96,16 @@ def test_an_undeclared_import_reds_naming_file_line_and_module():
     assert any("tools/bad/proofs/test_uses.py:2" in a and "zz_other_pkg" in a for a in abouts), abouts
     assert not any("psycopg2" in a or "json" in a for a in abouts), (
         f"a declared (dialled) or stdlib import was counted: {abouts}")
+    # In a real repo, a pyproject that is unparseable or absent is the finding itself (Law 7),
+    # never a green: a live repo that lost its pyproject must not go silent.
+    (root.parent / "pyproject.toml").write_text("[project\nname = \n")
+    found = _found(root, "bad")
+    assert [f["about"] for f in found] == ["pyproject readable"], (
+        f"an unparseable pyproject should be the one finding: {found}")
+    (root.parent / "pyproject.toml").unlink()
+    found = _found(root, "bad")
+    assert [f["about"] for f in found] == ["pyproject readable"], (
+        f"a real repo with no pyproject should be the one finding: {found}")
 
 
 def test_the_same_import_declared_reads_green():
@@ -101,6 +120,14 @@ def test_the_same_import_declared_reads_green():
     # Non-vacuity: the same component reds once it imports a name the fixture does not declare.
     (good / "late.py").write_text("import zz_late_pkg\n")
     assert len(_found(root, "good")) == 1
+    # A fixture tree (no .git beside a cairn/ package above it) is not a repo and has no
+    # declaration surface, so nothing reds: every other build_inspector proof builds such a
+    # tree and expects its healthy component CLEAN.
+    from cairn.tools.scratch.scratch import scratch_dir
+    bare = scratch_dir("third-party-bare-") / "cairn"
+    plain = _component(bare, "tools/plain")
+    (plain / "uses.py").write_text("import zz_unjudged_pkg\n")
+    assert _found(bare, "plain") == [], "a fixture tree with no repo above it redded"
 
 
 def test_a_repo_file_named_like_an_installed_package_does_not_mask_it():

@@ -3700,13 +3700,18 @@ def every_third_party_import_is_declared(row: dict, comp_dir: Path) -> list[dict
     repo (asked by file name for the leftovers only, never read) when that name does not also
     resolve to an installed package (a collision reds). The package-to-import names
     that differ are the seed's ``pkg_to_import`` dial. Attribution is by deepest owner."""
-    # The repo is the nearest ancestor holding pyproject.toml, not a depth recovered from
-    # row["dir"]: the gate inspects with root=comp_dir.parent, so the row's depth says nothing
-    # about where the repo is (measured 2026-12-04, transitions.inspect_build).
-    repo = next((p for p in comp_dir.resolve().parents if (p / "pyproject.toml").is_file()), None)
+    # The repo is the nearest ancestor holding .git beside a cairn/ package (_repo_of's test),
+    # not a depth recovered from row["dir"]: the gate inspects with root=comp_dir.parent, so the
+    # row's depth says nothing about where the repo is (measured 2026-12-04,
+    # transitions.inspect_build). No such ancestor means a fixture tree, not a repo: there is no
+    # declaration surface to judge against, so nothing reds (measured 2026-12-04: three sibling
+    # proofs' healthy fixtures under /tmp redded on a finding here). A real repo whose
+    # pyproject.toml is absent, unreadable or unparseable is the finding (Law 7).
+    repo = next((p for p in (comp_dir.resolve(), *comp_dir.resolve().parents)
+                 if (p / ".git").exists() and (p / "cairn").is_dir()), None)
+    if repo is None:
+        return []
     try:
-        if repo is None:
-            raise FileNotFoundError(f"no pyproject.toml above {comp_dir}")
         declared = _tp_declared(repo)
     except Exception as e:  # noqa: BLE001 — any unreadable input is the finding (Law 7)
         return [_finding(

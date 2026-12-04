@@ -68,6 +68,9 @@ PROVES = {"632edb992aa3": {
 }, "d81baa1b5cb8": {"all": "test_the_grammar_loads_nothing_that_posts"},
     "6f2c9a181948": {"1": "test_the_ticket_file_never_reaches_the_crossing"}}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/tools/base/intention+why.json"]
+
 FAILURES: list[str] = []
 
 

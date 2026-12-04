@@ -33,6 +33,9 @@ if str(_REPO_ROOT) not in sys.path:
 
 from cairn.tools.base.core_values import CORE_VALUES, CoreValue, CoreValuesMixin
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/cairn/requirements/19-the-roots.md"]
+
 EXPECTED_IDS = ["CP1", "CP2", "CP3", "CP4", "CP5", "CP6"]
 
 # The canonical words live in the schematic, outline 19.3.

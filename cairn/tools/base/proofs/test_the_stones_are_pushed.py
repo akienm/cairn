@@ -47,6 +47,9 @@ from cairn.tools.charter import projector  # noqa: E402
 PROVES = {"c2460ae6c3d1": {"all": "test_a_proved_crossing_over_unpushed_stones_is_refused_and_dirt_is_journaled"},
           "3e08102ef35a": {"3": "test_a_proved_crossing_over_unpushed_stones_is_refused_and_dirt_is_journaled"}}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["skills/commit/intention+why.json"]
+
 _AT_LEARN = "code-seam@v1: THINKME -> TICKETME -> BUILDME -> PROVEME -> [LEARNME] -> PROVED"
 _LANE = "the_stones_are_pushed"
 _FIXTURE_SEAL_DATE = "2026-08-10T00:00:00"

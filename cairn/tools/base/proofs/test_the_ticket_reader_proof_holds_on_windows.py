@@ -27,6 +27,9 @@ PROVES = {"349584bb8f69": {
     "3": "test_skill_block_looks_for_the_resolved_path",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/tools/base/proofs/test_the_ticket_is_three_files.py"]
+
 
 def _fn(name):
     src = TARGET.read_text(encoding="utf-8")

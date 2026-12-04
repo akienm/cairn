@@ -43,6 +43,9 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/tools/base/intention+why.json"]
+
 FAILURES: list[str] = []
 WORKFLOW = "code-seam@v2: THINKME -> [TICKETME:waiting] -> BUILDME -> PROVEME -> PROVED"
 READ = "cairn/tools/base/transitions.py"

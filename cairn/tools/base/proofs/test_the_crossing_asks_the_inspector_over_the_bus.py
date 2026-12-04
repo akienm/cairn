@@ -37,6 +37,9 @@ PROVES = {"17d570c10390": {
     "3": "test_with_codemother_absent_the_crossing_refuses_and_moves_nothing",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/cc/scripts/preflight.sh"]
+
 _SITES = (
     "cairn/tools/base/transitions.py",
     "cairn/devices/tester/hollow.py",

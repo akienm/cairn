@@ -47,6 +47,9 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["press_office/WorkflowDefinition.md", "**/history.json"]
+
 # THE COMMONS, BESIDE THE REPO ELSE UNDER $HOME — the rule hollow itself resolves by. Hollow
 # runs this file whole in a /tmp worktree with no CairnCommons beside it, where transitions'
 # repo-relative class table points at nothing and the first emitting tooth crashed the run

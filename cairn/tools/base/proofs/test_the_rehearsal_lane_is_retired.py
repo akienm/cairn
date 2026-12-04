@@ -30,6 +30,9 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["skills/sail/SKILL.md", "cairn/machines/rehearsal/intention+why.json"]
+
 RETIRED = "retired until a learner reads the records"
 
 

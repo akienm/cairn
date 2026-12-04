@@ -2,12 +2,13 @@
   {
     "claim": "proof test_the_ticket_reader_proof_holds_on_windows.py passes under python3",
     "caller": "cairn test",
-    "date": "2026-11-13T22:45:40",
+    "date": "2026-12-03T17:26:31",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "stdout_tail": ".\n  ok   test_whatsnext_runs_the_hosts_bash_on_a_posix_path\n.\n  ok   test_inbox_names_the_source_by_path\n.\n  ok   test_skill_block_looks_for_the_resolved_path\n                                                                      [100%]\n3 passed in 0.06s",
+      "wall_s": 0.741,
+      "stdout_tail": ".\n  ok   test_whatsnext_runs_the_hosts_bash_on_a_posix_path\n.\n  ok   test_inbox_names_the_source_by_path\n.\n  ok   test_skill_block_looks_for_the_resolved_path\n                                                                      [100%]\n3 passed in 0.12s",
       "stderr_tail": "",
       "teeth_green": [
         "test_whatsnext_runs_the_hosts_bash_on_a_posix_path",
@@ -15,7 +16,7 @@
         "test_skill_block_looks_for_the_resolved_path"
       ],
       "teeth_red": [],
-      "test": "test-1db75892627e",
+      "test": "test-0069ecb380f4",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -25,32 +26,46 @@
         "tables": []
       },
       "conditions": {
-        "proof": "9f2a10dc026df82ae95cb734b4446346996a00d489b0f5e6c80b756a59dd750e",
+        "proof": "987104fe4eee03345e74a063c55123b99c6f662bb851596ba8352b6b88af1d34",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39"
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1db75892627e",
-      "source_fingerprint": "6cae562e16eb325fb5b957e9e62ebe26ec88e7ef0f18f0bddda298ce85b68840",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-0069ecb380f4",
+      "scans": [
+        "cairn/tools/base/proofs/test_the_ticket_is_three_files.py"
+      ],
+      "source_fingerprint": "d9cea9c174d662c43f42ccfaf6b48830ef0f972374d027bba194acbe897214d8",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
         "cairn/tools/base/diagnostic.py",
+        "cairn/tools/base/plan.py",
+        "cairn/tools/base/proofs/test_the_ticket_is_three_files.py",
         "cairn/tools/base/proofs/test_the_ticket_reader_proof_holds_on_windows.py"
       ],
       "reached": {
-        "cairn/devices/tester": "0b8a4f5d1adb04430ae7ef0759f508961101a05552b13543d5df294dc207de79",
-        "cairn/tools/proof_coverage": "a0682a6f8e75121034dc0bb8ab211660b8242e8762b36a2b41a2885da8e991de",
-        "cairn/tools/system_word": "d44bf553fdce091091ced1c1f098c0eb6674edb607fec338f6e13f762df9d631"
+        "cairn/devices/tester": "fbb2cd19d65cfc7e02e1690dc2223f24e662571420c0488a70037f674ce0d404",
+        "cairn/tools/proof_coverage": "f8597aef8e79a4d459b72106f2745c33948b10c439ef4462e0cf3015d48d283f",
+        "cairn/tools/system_word": "f797803c12af24d5034ab8e463653c3ad3cad1ea99fb7a633ae32d9ee3efe80b",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /tmp/cairn-instance-seal-308537-wyz0x4ce/cairn and not in /home/akien/.cairn; all 10 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2571147-2krcwgdl/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -59,32 +74,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 533550175,
-          "disk_bytes": 579215360,
-          "entries": 17476,
+          "bytes": 159835526,
+          "disk_bytes": 216317952,
+          "entries": 22130,
           "builds": 1,
-          "reuses": 0
+          "reuses": 8
         }
       },
-      "hollow": {
-        "349584bb8f69": {
-          "cairn/tools/base/proofs/test_the_ticket_is_three_files.py": [
-            "test_inbox_names_the_source_by_path",
-            "test_skill_block_looks_for_the_resolved_path",
-            "test_whatsnext_runs_the_hosts_bash_on_a_posix_path"
-          ]
-        }
-      },
-      "hollow_anchor": {
-        "349584bb8f69": {
-          "anchor_rule": "first-build-commit",
-          "anchor_journal": "50eec5005489a8d250110dc53e8aa8d22c64e319",
-          "anchor_first_build": "ec5e6730cd6cea1a2fca4bfccc2872ccf2b34713",
-          "commit": "c5e065da7be35d4753895e5a87cea179bec5d1a7"
-        }
-      },
-      "hollow_fingerprint": {
-        "349584bb8f69": "6cae562e16eb325fb5b957e9e62ebe26ec88e7ef0f18f0bddda298ce85b68840"
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-0069ecb380f4/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -43,6 +43,13 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = [
+    "skills/sorted/SKILL.md",
+    "cairn/tools/base/watchme_spec.py",
+    "skills/sorted/intention+why.json",
+]
+
 FAILURES: list[str] = []
 
 

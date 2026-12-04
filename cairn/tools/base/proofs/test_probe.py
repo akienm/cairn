@@ -30,6 +30,9 @@ if str(_REPO_ROOT) not in sys.path:
 
 from cairn.tools.base.probe import Probe
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["**/probes/*.py"]
+
 
 def test_a_trigger_is_any_predicate_evaluated_where_owned():
     # Genuinely shared data (the moment) read from now/context.

@@ -5014,6 +5014,9 @@ def _repo_of(census_root: Path) -> Path:
     repo root (the gate hands bin's crossing the repo, which is named cairn), and its parent is
     ~/dev/src: import_sites parsed all 85 worktrees there and the clearance never answered."""
     census_root = Path(census_root)
+    for here in (census_root, *census_root.parents):
+        if (here / ".git").exists() and (here / "cairn").is_dir():
+            return here
     if (census_root / "cairn").is_dir():
         return census_root
     return census_root.parent if census_root.name == "cairn" else census_root
@@ -5129,9 +5132,15 @@ def encapsulation_holds(row: dict, comp_dir: Path) -> list[dict]:
         return os.path.relpath(root / d, repo_root).replace(os.sep, "/")
 
     here = _rel(row["dir"])
-    census = {_rel(r["dir"]) for r in device_census(root=root)["measured"]["components"]} \
-        if repo_root not in _CENSUS_DIRS else _CENSUS_DIRS[repo_root]
-    _CENSUS_DIRS[repo_root] = census
+    key = (repo_root, str(root))
+    if key not in _CENSUS_DIRS:
+        census = {_rel(r["dir"]) for r in device_census(root=root)["measured"]["components"]}
+        full = Path(repo_root) / "cairn"
+        if full.is_dir() and full.resolve() != root:
+            census |= {os.path.relpath(full / r["dir"], repo_root).replace(os.sep, "/")
+                       for r in device_census(root=full)["measured"]["components"]}
+        _CENSUS_DIRS[key] = census
+    census = _CENSUS_DIRS[key]
     return [_finding("encapsulation_holds", row["component"],
                      f"{b['file']}:{b['line']} imports {b['module']} — {b['reason']}: {b['target']}",
                      expected=True, actual=False, file=b["file"], source=b["source"],
@@ -5140,7 +5149,7 @@ def encapsulation_holds(row: dict, comp_dir: Path) -> list[dict]:
             if b["source"] == here or (b["source"] not in census and b["target"] == here)]
 
 
-_CENSUS_DIRS: dict[str, set[str]] = {}
+_CENSUS_DIRS: dict[tuple[str, str], set[str]] = {}
 
 
 # The one class every class with code must reach, and the one root that decides per subclass —
@@ -5539,7 +5548,7 @@ def class_verbs_are_executable(row: dict, comp_dir: Path) -> list[dict]:
     for _ in row["dir"].split("/"):
         root = root.parent                       # the census root: <repo_root>/cairn
     repo_root = _repo_of(root)
-    here = "cairn/" + row["dir"]
+    here = os.path.relpath(Path(comp_dir).resolve(), repo_root).replace(os.sep, "/")
     parts = here.split("/")
     if not (len(parts) == 3 and parts[1] == "devices"):
         return []                                # only a device row holds class verbs
@@ -5579,7 +5588,7 @@ def no_iou_stands(row: dict, comp_dir: Path) -> list[dict]:
     for _ in row["dir"].split("/"):
         root = root.parent                       # the census root: <repo_root>/cairn
     repo_root = str(_repo_of(root))
-    here = "cairn/" + row["dir"]
+    here = os.path.relpath(Path(comp_dir).resolve(), repo_root).replace(os.sep, "/")
     return [_finding("no_iou_stands", row["component"],
                      f"{s['file']}:{s['line']} says {s['said']!r} — a rule resting as policy; "
                      "cite the enforcing address or the ticket instead",

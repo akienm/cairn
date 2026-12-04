@@ -2,21 +2,21 @@
   {
     "claim": "proof test_a_gate_root_reads_the_whole_repo.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-04T01:33:36",
+    "date": "2026-12-04T01:45:33",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.197,
-      "stdout_tail": "a sieve run at the crossing gate's root reads the whole repo (ticket dade8be3433f)\n  RED   encapsulation_reads_the_repo_at_the_gate_root: AssertionError: the cross-device import in m.py did not red on row m at the gate root: []\n  RED   class_verbs_reads_git_at_the_gate_root: AssertionError: the 100644 class verb did not red on row x at the gate root: []\n  RED   no_iou_reads_tracked_files_at_the_gate_root: AssertionError: the planted word in m.py did not red on row m at the gate root: []\nRED — 0 passed, 3 failed",
+      "returncode": 0,
+      "wall_s": 0.184,
+      "stdout_tail": "a sieve run at the crossing gate's root reads the whole repo (ticket dade8be3433f)\n  green encapsulation_reads_the_repo_at_the_gate_root\n  green class_verbs_reads_git_at_the_gate_root\n  green no_iou_reads_tracked_files_at_the_gate_root\nGREEN — 3 passed, 0 failed",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
-        "encapsulation_reads_the_repo_at_the_gate_root: AssertionError: the cross-device import in m.py did not red on row m at the gate root: []",
-        "class_verbs_reads_git_at_the_gate_root: AssertionError: the 100644 class verb did not red on row x at the gate root: []",
-        "no_iou_reads_tracked_files_at_the_gate_root: AssertionError: the planted word in m.py did not red on row m at the gate root: []"
+      "teeth_green": [
+        "encapsulation_reads_the_repo_at_the_gate_root",
+        "class_verbs_reads_git_at_the_gate_root",
+        "no_iou_reads_tracked_files_at_the_gate_root"
       ],
-      "test": "test-1c9cb8833d34",
+      "teeth_red": [],
+      "test": "test-fbd1f8a5ce64",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -43,8 +43,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1c9cb8833d34",
-      "source_fingerprint": "b6f8de4a479b5ac2660deeb61d4fad1c6c18f7c43b3e697b6b936dc95df22c8d",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-fbd1f8a5ce64",
+      "source_fingerprint": "9e39f22c01553d9a024e56db4aef4f0400dfaac5d4f86772891dfd10bdc1ccce",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/build_inspector/__init__.py",
         "cairn/devices/codemother/machines/build_inspector/inspector.py",
@@ -67,7 +67,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3613735-c23iiqlt/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3651314-t68w388m/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -76,25 +76,28 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 160519068,
-          "disk_bytes": 217473024,
-          "entries": 22313,
+          "bytes": 160529102,
+          "disk_bytes": 217505792,
+          "entries": 22320,
           "builds": 1,
-          "reuses": 0
+          "reuses": 4
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-1c9cb8833d34/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-fbd1f8a5ce64/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "ed15c3c137b37635e6aeaaa05ab8875e4edb64b459b0a9c1dfc72cf5fb689626",
         "opened": "2026-12-04T01:33:36",
         "last_red": "2026-12-04T01:33:36",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-codemother-machines-build-inspector-proofs-test-a-gate-root-reads-the-whole-repo",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-04T01:45:33",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "ed15c3c137b37635e6aeaaa05ab8875e4edb64b459b0a9c1dfc72cf5fb689626"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

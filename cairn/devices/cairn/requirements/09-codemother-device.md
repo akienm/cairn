@@ -335,6 +335,13 @@
     refuses it by name on the ticket's behalf. WHY: the gates are CodeMother's
     machines, each answering a ticket that asks it (9.6, 3.3.4.3), and the
     harbor only reports (9.4.1.3). - CC
+    - 9.4.10.1 A code-seam crosses into PROVEME only with its build on HEAD:
+      clearance refuses the crossing when every non-proof writes_to file is
+      byte-identical between the ticket's BUILDME anchor (the hollow's rule,
+      read through a tool the tester publishes) and HEAD. WHY: 27f5ad6f62dc
+      crossed with its build only on a branch, and its proof sealed green over
+      a tree without it (2026-12-01). CC's decision (ticket d9342bf82434).
+      - akienasus_cc_0
     - 9.4.10.2 A proof a crossing names that has since moved is read where its
       forwarding order sends it: an exact-path order that says why, whose from
       is gone and whose to stands, with no other order disagreeing. A proof

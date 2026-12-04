@@ -474,8 +474,13 @@ def owner_of(table: str, *, conn=None, level: int | str = 0) -> str | None:
     """The owner of `table` asked at a level (19.4.2), or None if db_domain never created it.
 
     ``level`` 0 is the recorded owner; an int k is the kth holder above it, or None past the
-    top; ``'principal'`` is the top of the chain when that top is a principal, else None."""
-    own_conn = conn or connect()
+    top; ``'principal'`` is the top of the chain when that top is a principal, else None.
+
+    With no ``conn`` it is routed like read(): under a test run, cairn_testing's registry for a
+    table the run created, else live's, read-only. Measured 2026-12-03: a test run asked the
+    owner of a live table it never created and read None from cairn_testing. The owner-gated
+    writes do not ask here; they read the registry of the database they write (_gate_owner)."""
+    own_conn = conn or _read_connection([table])
     try:
         with own_conn.cursor() as cur:
             cur.execute(
@@ -495,6 +500,17 @@ def owner_of(table: str, *, conn=None, level: int | str = 0) -> str | None:
         if not isinstance(level, int) or level < 0:
             raise ValueError(f"level is an int >= 0 or 'principal', not {level!r}")
         return chain[level] if level < len(chain) else None
+    finally:
+        if conn is None:
+            own_conn.close()
+
+
+def _gate_owner(table: str, conn) -> str | None:
+    """The owner an owner-gated write checks: read in the database the write lands in
+    (connect(): cairn_testing under a test run), never routed to live like owner_of()."""
+    own_conn = conn or connect()
+    try:
+        return owner_of(table, conn=own_conn)
     finally:
         if conn is None:
             own_conn.close()
@@ -552,7 +568,7 @@ def add_owned_constraint(table: str, owner: str, name: str, expression: str, *, 
     Takes a NAME and an EXPRESSION, never a statement. That bound keeps the one door from
     becoming a DDL passthrough.
     """
-    recorded = owner_of(table, conn=conn)
+    recorded = _gate_owner(table, conn)
     if recorded is None:
         raise OwnershipError(f"{table!r} was not created through db_domain — it has no owner to gate a constraint")
     if not _may_write(recorded, owner, conn):
@@ -591,7 +607,7 @@ def add_owned_index(table: str, owner: str, name: str, columns, *, conn=None) ->
     create_owned_table on a table that may already carry it. Takes a NAME and column NAMES,
     each quoted as an identifier — never a statement, never an expression.
     """
-    recorded = owner_of(table, conn=conn)
+    recorded = _gate_owner(table, conn)
     if recorded is None:
         raise OwnershipError(f"{table!r} was not created through db_domain — it has no owner to gate an index")
     if not _may_write(recorded, owner, conn):
@@ -622,7 +638,7 @@ def write(table: str, owner: str, row: dict, *, conn=None) -> None:
     Law 6: the owner alone gates writes. A write by anyone else is refused, loudly. A write
     to a table db_domain never created is refused too (it has no owner to gate it).
     """
-    recorded = owner_of(table, conn=conn)
+    recorded = _gate_owner(table, conn)
     if recorded is None:
         raise OwnershipError(f"{table!r} was not created through db_domain — it has no owner to gate a write")
     if not _may_write(recorded, owner, conn):
@@ -658,7 +674,7 @@ def update(table: str, owner: str, changes: dict, *, where: str, params: tuple =
     writes `standing`, corroboration appends ride `provenance`), which mutates rows that
     already exist — INSERT can never say that.
     """
-    recorded = owner_of(table, conn=conn)
+    recorded = _gate_owner(table, conn)
     if recorded is None:
         raise OwnershipError(f"{table!r} was not created through db_domain — it has no owner to gate a write")
     if not _may_write(recorded, owner, conn):
@@ -731,7 +747,7 @@ def delete(table: str, owner: str, *, where: str | None = None, params: tuple = 
     Without ``where``, deletes ALL rows (the caller said so explicitly). Returns the
     count of rows removed.
     """
-    recorded = owner_of(table, conn=conn)
+    recorded = _gate_owner(table, conn)
     if recorded is None:
         raise OwnershipError(f"{table!r} was not created through db_domain — it has no owner to gate a delete")
     if not _may_write(recorded, owner, conn):
@@ -756,7 +772,7 @@ def drop_table(table: str, owner: str, *, conn=None) -> bool:
     Returns True if the table existed, False if it was already gone. The registry
     entry is removed either way (idempotent cleanup).
     """
-    recorded = owner_of(table, conn=conn)
+    recorded = _gate_owner(table, conn)
     if recorded is not None and not _may_write(recorded, owner, conn):
         raise OwnershipError(f"{owner!r} may not drop {table!r} — its owner is {recorded!r} (Law 6)")
 
@@ -913,11 +929,16 @@ def minter_alive(pid: int, created: datetime) -> bool:
 
 
 def is_scratch(table: str, *, conn=None) -> bool:
-    """Does ``table`` have a cairn_scratch row — parent or companion?"""
-    own_conn = conn or connect()
+    """Does ``table`` have a cairn_scratch row — parent or companion?
+
+    With no ``conn`` it is routed like read() (see owner_of), and it only reads: a registry
+    that does not stand holds no row, so nothing is created down a read path."""
+    own_conn = conn or _read_connection([table])
     try:
-        _ensure_scratch_registry(own_conn)
         with own_conn.cursor() as cur:
+            cur.execute("SELECT to_regclass(%s) IS NOT NULL", (_SCRATCH,))
+            if not cur.fetchone()[0]:
+                return False
             cur.execute(
                 sql.SQL("SELECT 1 FROM {reg} WHERE table_name = %s").format(
                     reg=sql.Identifier(_SCRATCH)),

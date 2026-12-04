@@ -2,12 +2,12 @@
   {
     "claim": "proof test_a_live_minter_survives_the_sweep_on_every_host.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-03T15:28:50",
+    "date": "2026-12-03T19:33:34",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.229,
+      "wall_s": 0.21,
       "stdout_tail": "  ok   test_a_running_process_has_a_start_time_and_is_a_live_minter\n  ok   test_an_exited_process_has_none_and_is_not_a_live_minter\n  ok   test_the_sweep_leaves_this_process_own_live_scratch_table\nGREEN - 3/3 teeth",
       "stderr_tail": "",
       "teeth_green": [
@@ -16,7 +16,7 @@
         "test_the_sweep_leaves_this_process_own_live_scratch_table"
       ],
       "teeth_red": [],
-      "test": "test-b8f130ca974c",
+      "test": "test-37ee459a48a4",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -32,33 +32,27 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b8f130ca974c",
-      "source_fingerprint": "070f02894a27e9d025f308f4ba6b4be235a8c55381d1f14fc721db8bfe4e19be",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-37ee459a48a4",
+      "source_fingerprint": "c35d7e0ab94924f598e6e0e93a9c148529d7734f5191a76c6ae369a854f4c465",
       "fingerprint_closure": [
         "cairn/devices/db_domain/tools/client/__init__.py",
         "cairn/devices/db_domain/tools/client/proofs/test_a_live_minter_survives_the_sweep_on_every_host.py",
         "cairn/devices/db_domain/tools/client/store.py"
       ],
       "reached": {
-        "cairn/devices/db_domain": "b37a390061e20ee259cc5b360e74a85525c888589cb8f337a4dd05c6c9aa53b8",
-        "cairn/devices/tester": "fbb2cd19d65cfc7e02e1690dc2223f24e662571420c0488a70037f674ce0d404",
-        "cairn/tools/base": "89cc50c794a95b0cb4ba7beee190f10ff38bfa47a05186481d6c1c9122a77296"
+        "cairn/devices/db_domain": "dc04963c1142ec4ab368a3b995afcec0793769a017e635b243a9144aaeb0b679",
+        "cairn/devices/tester": "7c2a1859cc87d158b71bea64d4b58efdc0c8c6ca0f2ea525c5f56056e582d011",
+        "cairn/tools/base": "c2956f38f740278eead3f5f37c919388e013db2d52515ba2726bdb4f27981f3a"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2452551-xc2wjkzw/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2892218-y7d1eixd/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -67,16 +61,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 159667886,
-          "disk_bytes": 216096768,
-          "entries": 22109,
+          "bytes": 160132499,
+          "disk_bytes": 216760320,
+          "entries": 22195,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b8f130ca974c/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-37ee459a48a4/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

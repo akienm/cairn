@@ -2,12 +2,12 @@
   {
     "claim": "proof test_the_passfile_survives_a_repointed_instance_root.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-03T15:30:19",
+    "date": "2026-12-03T19:34:53",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.315,
+      "wall_s": 0.121,
       "stdout_tail": "repointed root: passfile names the startup pgpass\n  PASS  test_a_repointed_root_still_finds_the_startup_passfile\na pgpass under the current root still wins\n  PASS  test_an_untouched_root_names_its_own_passfile\na scratch-HOME child finds the box's pgpass\n  PASS  test_a_scratch_home_child_finds_the_box_passfile",
       "stderr_tail": "",
       "teeth_green": [
@@ -16,7 +16,7 @@
         "test_a_scratch_home_child_finds_the_box_passfile"
       ],
       "teeth_red": [],
-      "test": "test-1828b706f6a4",
+      "test": "test-b1b8ce464ca5",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -32,35 +32,29 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1828b706f6a4",
-      "source_fingerprint": "349fbc94185218f878db78ebce032cc44705c6192d4919865cb66df0514a7087",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b1b8ce464ca5",
+      "source_fingerprint": "8df3ffed9d83f333cc26cb2acfef166d7d24841680c17f3c62dd4ff4f3a292c4",
       "fingerprint_closure": [
         "cairn/devices/db_domain/tools/client/__init__.py",
         "cairn/devices/db_domain/tools/client/proofs/test_the_passfile_survives_a_repointed_instance_root.py",
         "cairn/devices/db_domain/tools/client/store.py"
       ],
       "reached": {
-        "cairn/devices/db_domain": "b37a390061e20ee259cc5b360e74a85525c888589cb8f337a4dd05c6c9aa53b8",
-        "cairn/devices/tester": "fbb2cd19d65cfc7e02e1690dc2223f24e662571420c0488a70037f674ce0d404",
-        "cairn/tools/base": "89cc50c794a95b0cb4ba7beee190f10ff38bfa47a05186481d6c1c9122a77296",
-        "cairn/tools/scratch": "2ada9608199a96e4c8ce9de2da5b1d348db429a2311e4cbfa8697696fd37096c",
+        "cairn/devices/db_domain": "dc04963c1142ec4ab368a3b995afcec0793769a017e635b243a9144aaeb0b679",
+        "cairn/devices/tester": "7c2a1859cc87d158b71bea64d4b58efdc0c8c6ca0f2ea525c5f56056e582d011",
+        "cairn/tools/base": "c2956f38f740278eead3f5f37c919388e013db2d52515ba2726bdb4f27981f3a",
+        "cairn/tools/scratch": "3f7e2fb549e5510e3e439d5f47f1a1e07d0a13bc307d65c19b97ca53c29b1fb5",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2452551-m2n5pao5/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2892218-m208__zw/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -69,16 +63,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 159667886,
-          "disk_bytes": 216096768,
-          "entries": 22109,
+          "bytes": 160132499,
+          "disk_bytes": 216764416,
+          "entries": 22195,
           "builds": 1,
-          "reuses": 6
+          "reuses": 7
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-1828b706f6a4/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b1b8ce464ca5/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

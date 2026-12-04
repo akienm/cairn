@@ -3431,6 +3431,103 @@ def address_is_resolved_never_spelled(row: dict, comp_dir: Path) -> list[dict]:
     return findings
 
 
+def _owned_here(site_path: Path, row: dict, comp_dir: Path) -> bool:
+    """True when ``comp_dir`` is the DEEPEST component owning ``site_path`` — the attribution
+    ``address_is_resolved_never_spelled`` uses, composed through ``address.component_of`` with the
+    package root recovered from ``row["dir"]`` (a fixture root is not the repo)."""
+    pkg_root = comp_dir
+    for _ in Path(row["dir"]).parts:
+        pkg_root = pkg_root.parent
+    owner = address.component_of(site_path, pkg_root=pkg_root)
+    return owner is None or owner.resolve() == comp_dir.resolve()
+
+
+def every_with_scratch_dir_site_enters(row: dict, comp_dir: Path) -> list[dict]:
+    """Each ``with scratch_dir(<constant args>)`` site in this component's proofs enters
+    through the scratch door, or reds naming file and line (ticket 0f970c223920).
+
+    Provenance: Python 3.13 removed Path's context-manager methods, and three proofs failed
+    with a TypeError because each held ``with scratch_dir(<literal>) as d`` (e038544a9b60,
+    clause 4). ``cairn/tools/scratch/proofs/test_scratch.py`` held that rule by reading every
+    proof in the repo, 1009 files measured 2026-12-03, so its seal staled on any edit
+    anywhere. This seat holds the same rule one component at a time, at its inspection.
+
+    The census is RESTATED here, never imported from the scratch tool's proof (RULE 1: a proof
+    is not a public interface). Each site's exact call is entered in ONE fresh interpreter
+    through the door as it stands, so a door that cannot enter reds here. Attribution is by
+    deepest owner. A census subprocess that fails to report reads red, not green (Law 9)."""
+    sites = []
+    for py in sorted(comp_dir.rglob("proofs/test_*.py")):
+        if "__pycache__" in py.parts or not _owned_here(py, row, comp_dir):
+            continue
+        try:
+            tree = ast.parse(py.read_text(errors="replace"))
+        except SyntaxError:
+            continue
+        rel = f"{row['dir']}/{py.relative_to(comp_dir).as_posix()}"
+        for node in ast.walk(tree):
+            if isinstance(node, ast.With):
+                for item in node.items:
+                    c = item.context_expr
+                    if (isinstance(c, ast.Call) and getattr(c.func, "id", None) == "scratch_dir"
+                            and all(isinstance(a, ast.Constant) for a in c.args)
+                            and not c.keywords):
+                        sites.append((f"{rel}:{node.lineno}", ast.unparse(c)))
+    if not sites:
+        return []
+    import subprocess
+    body = ["import json, sys", f"sys.path.insert(0, {str(_REPO_ROOT)!r})",
+            "from cairn.tools.scratch.scratch import scratch_dir", "failed = []"]
+    for site, call in sites:
+        body += ["try:", f"    with {call} as d:", "        assert d.is_dir()",
+                 "except Exception as e:", f"    failed.append([{site!r}, {call!r}, repr(e)])"]
+    body.append("print(json.dumps(failed))")
+    r = None
+    try:
+        r = subprocess.run([sys.executable, "-c", "\n".join(body)], capture_output=True,
+                           text=True, timeout=120, **windowless_kwargs())
+        failed = json.loads(r.stdout.strip().splitlines()[-1])
+    except (subprocess.TimeoutExpired, ValueError, IndexError) as e:
+        return [_finding(
+            "every_with_scratch_dir_site_enters", row["component"],
+            "with scratch_dir sites entered", expected=True, actual=False,
+            sites=len(sites), refusal=f"{type(e).__name__}: {e}",
+            stderr=r.stderr[-2000:] if r is not None else "",
+        )]
+    return [_finding(
+        "every_with_scratch_dir_site_enters", row["component"],
+        f"with scratch_dir site enters: {site}", expected=True, actual=False,
+        site=site, call=call, error=err, door="cairn/tools/scratch/scratch.py",
+    ) for site, call, err in failed]
+
+
+def no_proof_reaches_temp_bare(row: dict, comp_dir: Path) -> list[dict]:
+    """This component's proofs reach the system temp directory only through the scratch door
+    (ticket 0f970c223920, D4).
+
+    Provenance: 3581 leaked entries and 33M in /tmp on 2026-08-03, from thirty-one sites that
+    each forgot the same cleanup (e038544a9b60). ``test_scratch.py``'s
+    ``test_no_proof_in_this_repo_calls_mkdtemp_bare`` held the rule over the whole tree; this
+    seat holds it at each component's inspection.
+
+    THE RULE IS NOT HERE — the scratch tool's public ``bare_temp_reach`` owns what a reach is
+    (a run ``mkdtemp`` or ``gettempdir``; a string nothing runs is data), and this seat composes
+    it. It exempts nothing: a component whose proof must reach bare (a control group) reads red
+    until it spells the reach apart. Attribution is by deepest owner."""
+    from cairn.tools.scratch.scratch import bare_temp_reach
+    findings = []
+    for entry in bare_temp_reach(comp_dir):
+        rel = entry.split(":", 1)[0]
+        if not _owned_here(comp_dir / rel, row, comp_dir):
+            continue
+        findings.append(_finding(
+            "no_proof_reaches_temp_bare", row["component"],
+            f"no proof reaches temp bare: {row['dir']}/{entry}", expected=True, actual=False,
+            site=f"{row['dir']}/{entry}", door="cairn.tools.scratch.scratch.scratch_dir",
+        ))
+    return findings
+
+
 _HONEST_ABSENCE = re.compile(
     r"FIRST CROSSING|\bonce (?:its|the|a|this)\b|"
     r"until a ticket crosses|NONE,? and",
@@ -5537,6 +5634,8 @@ SIEVES = {
     "green_seal_names_a_tooth": green_seal_names_a_tooth,
     "a_run_that_fails_to_run_leaves_a_trail": a_run_that_fails_to_run_leaves_a_trail,
     "no_iou_stands": no_iou_stands,
+    "every_with_scratch_dir_site_enters": every_with_scratch_dir_site_enters,
+    "no_proof_reaches_temp_bare": no_proof_reaches_temp_bare,
 }
 
 

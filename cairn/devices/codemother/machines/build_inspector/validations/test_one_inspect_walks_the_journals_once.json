@@ -2,12 +2,13 @@
   {
     "claim": "proof test_one_inspect_walks_the_journals_once.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-02T23:33:53",
+    "date": "2026-12-04T00:22:37",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "stdout_tail": "  PASS  test_clause_2_with_no_scope_a_new_journal_is_seen  — before [], after [PosixPath('/tmp/tmptd7mux4h/repo/a/history.json')]\n  PASS  test_clause_3_inside_a_scope_changed_bytes_are_reparsed  — crossings before 1, after 2\n  PASS  test_clause_1_one_inspect_walks_each_root_once  — rglob('history.json') per root {'/home/akien/dev/src/cairn/cairn': 1, '/home/akien/dev/src/cairn': 1, '/home/akien/dev/src/CairnCommons': 1}; whole-tree inspect() wall 362.4 s\nall teeth green",
+      "wall_s": 454.748,
+      "stdout_tail": "  PASS  test_clause_2_with_no_scope_a_new_journal_is_seen  — before [], after [PosixPath('/tmp/tmpy64kw7ng/repo/a/history.json')]\n  PASS  test_clause_3_inside_a_scope_changed_bytes_are_reparsed  — crossings before 1, after 2\n  PASS  test_clause_1_one_inspect_walks_each_root_once  — rglob('history.json') per root {'/home/akien/dev/src/cairn/cairn': 1, '/home/akien/dev/src/cairn': 1, '/home/akien/dev/src/CairnCommons': 1}; whole-tree inspect() wall 454.1 s\nall teeth green",
       "stderr_tail": "",
       "teeth_green": [
         "test_clause_2_with_no_scope_a_new_journal_is_seen",
@@ -15,7 +16,7 @@
         "test_clause_1_one_inspect_walks_each_root_once"
       ],
       "teeth_red": [],
-      "test": "test-f357b305095e",
+      "test": "test-43c4a90fa2d2",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -31,50 +32,56 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 900,
         "env": {
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-f357b305095e",
-      "source_fingerprint": "f43b2af102a39626b9bfdb8db1022fd019ae9eb94ef7373e412b974e1f41657c",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-43c4a90fa2d2",
+      "source_fingerprint": "62e702eb02de06015edbc77fbb0197561efc7f96a3fe4e421e7ab460451173c3",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/build_inspector/__init__.py",
         "cairn/devices/codemother/machines/build_inspector/inspector.py",
         "cairn/devices/codemother/machines/build_inspector/proofs/test_one_inspect_walks_the_journals_once.py"
       ],
       "reached": {
-        "cairn/devices/codemother": "7401b9f2e7b023e108520a790828071f6405b42f55591ec3abdebed0ff1274c7",
+        "cairn/devices/codemother": "db7117c2c86f32b03f53856092c8024a8099922dfe49f33e94fe2a03ddfe2a16",
         "cairn/devices/system_rackmount": "d1a571c67526f5bc7b11d3179f6db15a571f9ee95cf58cb875ed417bc52ff33a",
-        "cairn/devices/system_rackmount/tools/host": "76c250f05145823d26998a057777fa1d4fd1f66075d97e75c7b2a6c7a9985669",
-        "cairn/devices/tester": "d5f0a7f5e40acabcdb5d80f202c6121180dc44d0f45bd1d3303eaf8bb28d872b",
+        "cairn/devices/system_rackmount/tools/host": "a2273b3b66a22a5ef84ff032a82329af032d6ce8e80071ed17d4609771d6fb3a",
+        "cairn/devices/tester": "7c2a1859cc87d158b71bea64d4b58efdc0c8c6ca0f2ea525c5f56056e582d011",
         "cairn/machines/corrosion": "fb4c4b76ee95fb1f21fffb14afeaa63125f3e0080685d5f6dd9f08cc9d7262b5",
-        "cairn/machines/exemptions": "d0c98880def2b37c7c84c9be0e118f4e79315e165b1cbcf3f5a10d8349f7e689",
+        "cairn/machines/exemptions": "17ba2f32d84b927df15373b58e9844a18ba16837a741dab27d6d006a854e7d50",
         "cairn/machines/nest": "0ba00ab932837370ac12531c46e0fb7d0e954bf73841446308a9a374573a7de8",
-        "cairn/machines/rehearsal": "d8486c8c971d8d5e336a6abd42193e6b2aa0a2be1ed78b553a6b43b9267864e1",
-        "cairn/tools/artifact": "39bc82024fe7c74f824f220c5a8c053153f53bd4017face0d82c68571b01da56",
-        "cairn/tools/base": "89cc50c794a95b0cb4ba7beee190f10ff38bfa47a05186481d6c1c9122a77296",
+        "cairn/machines/rehearsal": "7dd96f2c6e81615460979301d4aaee8e0732c7000dd60652cbc0773066d855ec",
+        "cairn/tools/artifact": "d01036b2fe30dc6703f23f927c7f8a9057d36d6cb964e44e00743699fb891ce4",
+        "cairn/tools/base": "9df299f76a93cf72975dd6f5c5cdfee0eb56f941f57fa0f56b4d4482de21a9fd",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
-        "cairn/tools/chain": "8567963604786e108a0cbfded949197b6ef4538f5698ff7d870bdba2fef483d6",
+        "cairn/tools/chain": "9bb474e4fdae7ba14f65872e2ced254d4f29578caca0c10374960a80e3c9c2cd",
         "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
         "cairn/tools/import_sieve": "24affc98c2661117eee57acc913d97ef89ea948b25788401a1c705e61ffc9f11",
         "cairn/tools/orient": "8b7a92f967add79515a266724d53fdc572e0f27204f953d3aa26e1b8f5c5cf81",
-        "cairn/tools/proof_coverage": "5d4f42955495b4905f60594f69cbf934200fc678c5632ae72daf192e19550995",
+        "cairn/tools/proof_coverage": "f8597aef8e79a4d459b72106f2745c33948b10c439ef4462e0cf3015d48d283f",
         "cairn/tools/proof_discovery": "df3d5e971e360eff7d3e9a61ec60660b40c984af77e09bb0c3c131b3f297a3f3",
-        "cairn/tools/question": "f7487a452b9fc22b5c51bbb2a56070ad618c12d666c9614372477dcdbd53db1f",
-        "cairn/tools/scratch": "2ada9608199a96e4c8ce9de2da5b1d348db429a2311e4cbfa8697696fd37096c",
-        "cairn/tools/system_word": "2f7b98d7dac6870a75ec1269e7b4235cfde8be35e21759f24443c25b884ed0be",
+        "cairn/tools/question": "01623076e5e609dc3f182dc4629113a490dbdc5d6a98205b82e501892db90724",
+        "cairn/tools/scratch": "964532f69db72ba7ca85d2538422cd496713d86421edfc3fe7f2ad53c9ab4821",
+        "cairn/tools/system_word": "f797803c12af24d5034ab8e463653c3ad3cad1ea99fb7a633ae32d9ee3efe80b",
         "cairn/tools/validation_store": "30ce1a66e0b258eb2499dbb933a2a930e5a2fe74f19d4c675b13e3e32e5e1c71",
-        "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1341590-kjk2u8q9/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3329640-l9xk7c9h/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
-          "count": 1190,
+          "count": 1210,
           "paths": [
             "devices/codemother/0/tools/proof_coverage/0/lacks_cache/004f68fe1038.json",
             "devices/codemother/0/tools/proof_coverage/0/lacks_cache/0069ce6b8681.json",
@@ -90,6 +97,7 @@
             "devices/codemother/0/tools/proof_coverage/0/lacks_cache/02a7583655a0.json",
             "devices/codemother/0/tools/proof_coverage/0/lacks_cache/02f0e9eee497.json",
             "devices/codemother/0/tools/proof_coverage/0/lacks_cache/0354c0269ff7.json",
+            "devices/codemother/0/tools/proof_coverage/0/lacks_cache/03b4391f809b.json",
             "devices/codemother/0/tools/proof_coverage/0/lacks_cache/03b7e5d1a4c2.json",
             "devices/codemother/0/tools/proof_coverage/0/lacks_cache/03c41a2f00e2.json",
             "devices/codemother/0/tools/proof_coverage/0/lacks_cache/03ea6f93df03.json",
@@ -107,30 +115,29 @@
             "devices/codemother/0/tools/proof_coverage/0/lacks_cache/05662f9e9bc9.json",
             "devices/codemother/0/tools/proof_coverage/0/lacks_cache/05a287de75de.json",
             "devices/codemother/0/tools/proof_coverage/0/lacks_cache/060d2146618c.json",
+            "devices/codemother/0/tools/proof_coverage/0/lacks_cache/06116b679dd4.json",
             "devices/codemother/0/tools/proof_coverage/0/lacks_cache/0615d8cdc998.json",
             "devices/codemother/0/tools/proof_coverage/0/lacks_cache/0682e51ab011.json",
             "devices/codemother/0/tools/proof_coverage/0/lacks_cache/06cfbed24cd9.json",
             "devices/codemother/0/tools/proof_coverage/0/lacks_cache/06f0445e7a63.json",
             "devices/codemother/0/tools/proof_coverage/0/lacks_cache/06f4cff87495.json",
             "devices/codemother/0/tools/proof_coverage/0/lacks_cache/070c5fc9624c.json",
-            "devices/codemother/0/tools/proof_coverage/0/lacks_cache/072a482e6dd7.json",
-            "devices/codemother/0/tools/proof_coverage/0/lacks_cache/075cccec5b5d.json",
-            "devices/codemother/0/tools/proof_coverage/0/lacks_cache/078476729bca.json"
+            "devices/codemother/0/tools/proof_coverage/0/lacks_cache/072a482e6dd7.json"
           ],
-          "elided": 1150
+          "elided": 1170
         },
         "scratch": {
           "measured": true,
-          "bytes": 2998516130,
-          "disk_bytes": 3169116160,
-          "entries": 66377,
+          "bytes": 180784364,
+          "disk_bytes": 240062464,
+          "entries": 23468,
           "builds": 1,
-          "reuses": 33
+          "reuses": 34
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-f357b305095e/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-43c4a90fa2d2/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

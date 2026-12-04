@@ -21,7 +21,6 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
 import threading
 from pathlib import Path
 
@@ -93,7 +92,8 @@ class _World:
 
     def __init__(self, label: str) -> None:
         from cairn.tools.base.ticket_log import _LIVE_CHARTER
-        self.base = Path(tempfile.mkdtemp(prefix=f"cairn-90ee-rehearsal-proof-{label}-"))
+        from cairn.tools.scratch.scratch import scratch_dir
+        self.base = scratch_dir(f"cairn-90ee-rehearsal-proof-{label}-")
         self.origin = self.base / "origin.git"
         self.commons = self.base / "CairnCommons"
         self.tickets = self.commons / "tickets"

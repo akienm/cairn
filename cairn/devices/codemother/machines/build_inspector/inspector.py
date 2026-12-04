@@ -3528,6 +3528,57 @@ def no_proof_reaches_temp_bare(row: dict, comp_dir: Path) -> list[dict]:
     return findings
 
 
+_HAND_DROP_TABLE = re.compile(r"\bDROP\s+TABLE\b", re.IGNORECASE)
+_HAND_EXECUTES = ("execute", "executemany")
+
+
+def no_proof_drops_a_table_by_hand(row: dict, comp_dir: Path) -> list[dict]:
+    """This component's proofs neither drop a table by hand nor mint their own nonce, or each
+    leak reds naming file and line (ticket d927ecb6f3c4).
+
+    Provenance: 9,773 tables in the cairn database on 2026-09-06, every one but 21 minted by a
+    proof under a ``_NONCE`` and left when the proof was killed before its ``finally``
+    (201a37bf1613). ``test_scratch_cannot_outlive_its_process.py`` held the rule by reading
+    every ``proofs/*.py`` under ``cairn/``, 945 files measured 2026-12-04, so its seal staled on
+    any edit anywhere. This seat holds it one component at a time, at its inspection.
+
+    The two shapes are RESTATED here, never imported from db_domain's proof (RULE 1: a proof
+    is not a public interface), and asked of the AST (ticket 74b4209b71ee): a call to
+    ``.execute``/``.executemany`` whose first argument holds a string saying DROP TABLE, and an
+    assignment to the name ``_NONCE``. A string that only mentions them is data. A proof that
+    does not parse is itself a finding: a seat that cannot read a proof has not measured it.
+    Attribution is by deepest owner."""
+    findings = []
+    for py in sorted(comp_dir.rglob("proofs/*.py")):
+        if not _owned_here(py, row, comp_dir):
+            continue
+        rel = py.relative_to(comp_dir).as_posix()
+        try:
+            tree = ast.parse(py.read_text(encoding="utf-8", errors="replace"))
+        except SyntaxError as e:
+            hits = [(e.lineno or 0, "unparseable")]
+        else:
+            hits = []
+            for n in ast.walk(tree):
+                if (isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)
+                        and n.func.attr in _HAND_EXECUTES and n.args
+                        and any(isinstance(c, ast.Constant) and isinstance(c.value, str)
+                                and _HAND_DROP_TABLE.search(c.value) for c in ast.walk(n.args[0]))):
+                    hits.append((n.lineno, f"{n.func.attr} DROP TABLE"))
+                targets = (n.targets if isinstance(n, ast.Assign)
+                           else [n.target] if isinstance(n, (ast.AnnAssign, ast.AugAssign)) else [])
+                if any(isinstance(t, ast.Name) and t.id == "_NONCE" for t in targets):
+                    hits.append((n.lineno, "_NONCE assigned"))
+        for line, shape in sorted(hits):
+            site = f"{row['dir']}/{rel}:{line}"
+            findings.append(_finding(
+                "no_proof_drops_a_table_by_hand", row["component"],
+                f"proof drops a table by hand: {site}: {shape}", expected=True, actual=False,
+                site=site, shape=shape, door="cairn.devices.db_domain.tools.client.store (scratch tables)",
+            ))
+    return findings
+
+
 _HONEST_ABSENCE = re.compile(
     r"FIRST CROSSING|\bonce (?:its|the|a|this)\b|"
     r"until a ticket crosses|NONE,? and",
@@ -5645,6 +5696,7 @@ SIEVES = {
     "no_iou_stands": no_iou_stands,
     "every_with_scratch_dir_site_enters": every_with_scratch_dir_site_enters,
     "no_proof_reaches_temp_bare": no_proof_reaches_temp_bare,
+    "no_proof_drops_a_table_by_hand": no_proof_drops_a_table_by_hand,
 }
 
 

@@ -9,8 +9,9 @@ the state through ``_write``, both locally.
 
 The world is 73b68bf50b28's: a scratch git commons with a bare origin and the live ticket charter,
 the artifact door, the ticket store, the client's house and ``bus_client.reach`` pointed at it,
-restored in ``finally``. The stub bus answers by running the real ``CommonsGate.queueme`` on a
-joined thread. A ticket outside the house (the same world, the house left real) is written locally.
+restored in ``finally``. Codemother's published answerer (``commons_client.house``) runs her real
+commons machine on a joined thread. A ticket outside the house (the same world, the house left real)
+is written locally.
 
     bin/cairn test cairn/machines/ticket/proofs/test_a_chart_draft_and_berth_are_commits_by_the_commons_machine.py
 """
@@ -21,7 +22,6 @@ import os
 import shutil
 import subprocess
 import sys
-import threading
 from pathlib import Path
 
 _REPO = Path(__file__).resolve().parents[4]
@@ -33,11 +33,10 @@ PROVES = {"9f807bd43818": {
     "2": "test_a_berthed_is_one_ask_and_one_commit",
     "3": "test_a_scratch_ticket_drafts_and_berths_locally_and_asks_nothing",
     "4": "test_the_machine_lands_the_bytes_the_local_write_lands",
-}}
+}, "6c4e3f5d6470": {"1": "test_a_draft_is_one_ask_and_one_commit"}}
 
 _TID = "9f80c4a7d000"
 _SLUG = "a-fixture-charted-ticket"
-_VERB = "machines/commons/queueme"
 _TRAILER = "Commons-Writer: codemother"
 _WF = "code-seam@v2: THINKME -> [TICKETME:waiting] -> BUILDME -> PROVEME -> PROVED"
 _PACKET = {"stage": "orient", "said": "a fixture draft, ü"}
@@ -51,14 +50,6 @@ def _git(cwd, *args) -> str:
                          encoding="utf-8", errors="replace", env=env)
     assert out.returncode == 0, f"git {args}: {out.stderr}"
     return out.stdout
-
-
-class _Participant:
-    def post(self, **kw):
-        return {"id": "post"}
-
-    def request(self, **kw):
-        raise AssertionError(f"the ticket asked a gate something: {kw}")
 
 
 class _Bus:
@@ -127,31 +118,11 @@ class _World:
         bus_client.reach = lambda holder: self.bus
 
     def house(self) -> None:
-        """The scratch commons is the house; the real machine answers on its own thread."""
-        from cairn.devices.codemother.machines.commons.gate import CommonsGate
-        gate = CommonsGate(participant=_Participant(), roots={"commons": str(self.commons)})
-
-        def answer(kw):
-            assert kw.get("to") == "codemother" and kw.get("verb") == _VERB, kw
-            envelope = {"id": f"ask-{len(self.bus.requests)}", "sender": kw.get("sender"),
-                        "verb": kw["verb"], "body": kw.get("body")}
-            box: dict = {}
-
-            def run():
-                try:
-                    box["body"] = gate.queueme(envelope)
-                except BaseException as exc:  # noqa: BLE001 — carried back to the asker
-                    box["error"] = exc
-
-            t = threading.Thread(target=run, name="commons-machine")
-            t.start()
-            t.join()
-            if "error" in box:
-                raise box["error"]
-            return {"body": box["body"]}
-
+        """The scratch commons is the house; codemother's published answerer runs her real
+        commons machine over it on its own thread (commons_client.house)."""
+        from cairn.devices.codemother.tools.commons_client import house
         self._client.HOUSE = self.commons
-        self.bus = _Bus(answer)
+        self.bus = house.answerer(self.commons)
 
     def ticket(self):
         from cairn.machines.ticket.ticket import Ticket

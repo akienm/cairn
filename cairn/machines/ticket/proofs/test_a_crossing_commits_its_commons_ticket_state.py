@@ -8,9 +8,10 @@ until someone committed it by hand.
 The world is two scratch git repos: ``repo`` (the component, as in 79875's proof) and
 ``commons`` (holding ``tickets/`` and another ticket's dirty file). Since ticket 73b68bf50b28 the
 crossing's state lands through codemother's commons machine, so a git commons is made the house
-for the run: the client's ``HOUSE`` and ``bus_client.reach`` point at it, and the stub bus answers
-by running the real ``CommonsGate.queueme`` on a joined thread, all restored in ``finally``. The
-bare-directory commons of clause 3 is outside the house and is written locally, asking nothing.
+for the run: the client's ``HOUSE`` and ``bus_client.reach`` point at it, and codemother's
+published answerer (``commons_client.house``) runs her real commons machine on a joined thread,
+all restored in ``finally``. The bare-directory commons of clause 3 is outside the house and is
+written locally, asking nothing.
 
     python3 cairn/machines/ticket/proofs/test_a_crossing_commits_its_commons_ticket_state.py
 """
@@ -22,7 +23,6 @@ import os
 import shutil
 import subprocess
 import sys
-import threading
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -36,7 +36,7 @@ PROVES = {"db1475029939": {
     "1": "test_a_crossing_leaves_the_commons_state_committed",
     "2": "test_another_tickets_commons_dirt_is_not_committed",
     "3": "test_a_scratch_commons_outside_git_does_not_raise",
-}}
+}, "6c4e3f5d6470": {"1": "test_a_crossing_leaves_the_commons_state_committed"}}
 
 _TID = "fixturedb147"
 _LIVE_STORE_CHARTER = _REPO_ROOT.parent / "CairnCommons" / "tickets" / "_charter+why.json"
@@ -63,34 +63,6 @@ class _Spy:
 
     def post(self, *, to, **_):
         return {"id": "post"}
-
-
-class _House:
-    """The stub bus a house commons answers on: every ask runs the real commons machine."""
-
-    def __init__(self, commons: Path) -> None:
-        from cairn.devices.codemother.machines.commons.gate import CommonsGate
-        self.gate = CommonsGate(participant=_Spy(), roots={"commons": str(commons)})
-        self.requests: list[dict] = []
-
-    def request(self, **kw):
-        self.requests.append(kw)
-        envelope = {"id": f"ask-{len(self.requests)}", "sender": kw.get("sender"),
-                    "verb": kw["verb"], "body": kw.get("body")}
-        box: dict = {}
-
-        def run():
-            try:
-                box["body"] = self.gate.queueme(envelope)
-            except BaseException as exc:  # noqa: BLE001 — carried back to the asker
-                box["error"] = exc
-
-        t = threading.Thread(target=run, name="commons-machine")
-        t.start()
-        t.join()
-        if "error" in box:
-            raise box["error"]
-        return {"body": box["body"]}
 
 
 def _never(holder):
@@ -154,7 +126,8 @@ def _world(cursor: str, commons_in_git: bool = True):
         artifact.set_diagnostic_roots({"CairnCommons": commons, "cairn": _REPO_ROOT,
                                        "trail": tmp / "trail"})
         client.HOUSE = commons
-        bus = _House(commons)
+        from cairn.devices.codemother.tools.commons_client.house import answerer
+        bus = answerer(commons)
         bus_client.reach = lambda holder: bus
     else:
         bus_client.reach = _never

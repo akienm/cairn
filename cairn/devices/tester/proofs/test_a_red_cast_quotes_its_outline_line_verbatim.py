@@ -33,6 +33,9 @@ PROVES = {"50cb1869ad65": {
     "2": "test_a_one_word_change_parts_the_quote",
     "3": "test_a_red_cast_names_its_proves_key_and_writes_to"}}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/cairn/requirements/09-codemother-device.md"]
+
 OUTLINE = _REPO_ROOT / "cairn" / "devices" / "cairn" / "requirements" / "09-codemother-device.md"
 NUMBER = "9.4.2.3.7.6"
 _SIBLING = Path(__file__).with_name("test_a_red_cast_asks_code_or_tooth_and_names_its_writes.py")

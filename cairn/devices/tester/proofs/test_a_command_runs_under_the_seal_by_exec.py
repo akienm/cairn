@@ -55,6 +55,9 @@ PROVES = {"2c9eeab2da87": {
     "5": "test_the_charter_publishes_the_entry",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/tester/intention+why.json"]
+
 
 def _exec(command: str, *extra: str) -> subprocess.CompletedProcess:
     return subprocess.run([*bash_script_argv(_CAIRN), "test", "--exec", command, *extra],

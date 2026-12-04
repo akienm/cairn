@@ -38,6 +38,9 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/tester/intention+why.json"]
+
 FAILURES: list[str] = []
 HOLDER = Path("devices") / "fixture_holder" / "0"
 

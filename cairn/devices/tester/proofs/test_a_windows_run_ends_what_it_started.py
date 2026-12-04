@@ -32,6 +32,9 @@ PROVES = {"715d2205a2ec": {
     "1": "test_device_has_no_bare_subprocess_run_left",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/tester/device.py"]
+
 
 class _K32:
     def __init__(self):

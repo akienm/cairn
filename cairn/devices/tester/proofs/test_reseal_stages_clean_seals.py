@@ -45,6 +45,9 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/tester/hooks/pre-commit"]
+
 _PROOF = "widget/proofs/test_widget.py"
 _VALIDATION = "widget/validations/test_widget.json"
 _JOURNAL = ".artifact-journal.jsonl"

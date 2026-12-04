@@ -247,8 +247,8 @@ def _cast(item: dict, repo: Path, run_record: str | None, tickets_dir) -> Path:
         "skill": "sorted", "title": title,
         "assumption_check": f"Measured by the tester: {saw}. Run record: {record}.",
         "builder_check": ((f"Find why {rel} reds. Outline 9.4.2.3.7.6: \"{OUTLINE_9_4_2_3_7_6}\" "
-                           f"For this ticket: record code-or-tooth, and why, as a measured row on "
-                           f"it; then fix it so that {falsifier}. The red proof carries a PROVES "
+                           f"For this ticket: record code-or-tooth, and why, as a measured row in "
+                           f"the same act as the fix, so that {falsifier}. The red proof carries a PROVES "
                            f"key naming this ticket, and writes_to names the red proof beside its "
                            f"validation. Keys: {', '.join(keys)}.") if red else
                           f"Find why {rel} is orphaned and fix it so that {falsifier}. "

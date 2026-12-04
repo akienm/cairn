@@ -35,6 +35,9 @@ PROVES = {"b0e65cf8a77e": {
     "4": "test_the_cli_and_the_hook_go_through_the_door",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/tester/hooks/pre-commit"]
+
 
 class _FakeRaiser:
     def __init__(self, *a, **k):

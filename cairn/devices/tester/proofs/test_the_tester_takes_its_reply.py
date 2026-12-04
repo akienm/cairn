@@ -54,6 +54,9 @@ PROVES = {"cff5a197b3c4": {
     "5": "the_standing_pile_is_drained_by_the_shim",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/tester/cli.py"]
+
 _SCRATCH = contextlib.ExitStack()
 NOW = datetime(2026, 10, 2, 12, 0, tzinfo=timezone.utc)
 _INBOUND = (Path.home() / ".cairn" / "devices" / "tester" / "0" / "tools"

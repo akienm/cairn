@@ -37,6 +37,9 @@ from cairn.tools.base.device import BaseDevice
 from cairn.tools.validation_store import validation_store as vs
 from cairn.devices.tester.device import GREEN, RED, VALIDATION_FIELDS, TesterDevice
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/tester/proofs/fixtures/green_proof.py"]
+
 EXPECTED_IDS = ["CP1", "CP2", "CP3", "CP4", "CP5", "CP6"]
 _FIXTURES = Path(__file__).resolve().parent / "fixtures"
 _GREEN_FIXTURE = _FIXTURES / "green_proof.py"

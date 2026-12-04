@@ -16,10 +16,13 @@ falsifier markers):
     (store.register_scratch_companion, the call the bus's _ensure makes), and
     the next ``sweep_scratch()`` drops both — gone from pg_tables and from both registries;
 (3) a normal exit — and an exception exit — leaves neither table nor row;
-(4) no proof under any ``proofs/`` drops a table by hand or mints its own nonce: an AST
-    question for the two shapes the leak was made of (an ``execute`` whose SQL drops a table,
-    an assignment to ``_NONCE``) comes back empty — a mention in a string is not a catch
-    (ticket 74b4209b71ee; the text grep this replaced redded an injection payload);
+(4) the detector for the leak's two shapes (an ``execute`` whose SQL drops a table, an
+    assignment to ``_NONCE``) is an AST question, so a mention in a string is not a catch
+    (ticket 74b4209b71ee; the text grep this replaced redded an injection payload). Over a
+    scratch fixture tree it names exactly the planted offenders and reads a clean proof green.
+    The live rule over every component's proofs is build_inspector's
+    ``no_proof_drops_a_table_by_hand`` sieve (d927ecb6f3c4); this tooth stopped reading the
+    whole repo (bd3779145423);
 (5) the proofs the move touched stay green: test_db_domain, test_bus, test_delivery,
     test_librarian_trees, test_inspector_nexus — each run as the tester runs it, exit 0;
 (6) the sweep never touches a live table (the WRONG INTENT clause): the live set is the
@@ -75,6 +78,10 @@ PROVES = {"201a37bf1613": {
                      "2": "test_the_minters_run_where_os_has_no_fork",
                      # not a falsifier clause: declared so the hollow reader measures this tooth
                      "real_minter": "test_a_killed_minters_real_process_is_dead"},
+    # bd3779145423: tooth 4 reads a scratch fixture tree, not the repo; clause 1 the planted
+    # offenders are named by file, clause 2 the clean proof reads green
+    "bd3779145423": {"1": "test_no_proof_drops_a_table_by_hand",
+                     "2": "test_the_detector_reads_a_clean_proof_green"},
 }
 
 _OWNER = "tester"
@@ -337,16 +344,58 @@ def test_a_normal_exit_leaves_neither_table_nor_row() -> None:
     print("ok test_a_normal_exit_leaves_neither_table_nor_row")
 
 
-def test_no_proof_drops_a_table_by_hand() -> None:
+# Tooth 4's fixture (ticket bd3779145423): three planted offenders, one per shape the detector
+# names, and one clean proof whose strings only MENTION the shapes. Held as data, so this file's
+# own AST carries none of them.
+_PLANTED = {
+    "test_hand_drop.py": "def test_it(cur):\n    cur.execute('DROP TABLE IF EXISTS \"t\"')\n",
+    "test_hand_nonce.py": "import os\n\n_NONCE = os.getpid()\n",
+    "test_unparseable.py": "def test_it(:\n    pass\n",
+}
+_CLEAN = ('"""A docstring saying DROP TABLE and _NONCE = 1 is prose."""\n'
+          "PAYLOAD = \"x'; DROP TABLE users; --\"\n"
+          "def test_it(cur):\n    cur.execute('SELECT 1')\n")
+
+
+def _fixture_offenders() -> dict[str, list[str]]:
+    """Plant the fixture tree in scratch and ask _hand_leaks of each file; returns hits by file name."""
+    from cairn.tools.scratch.scratch import scratch_dir
+    proofs = scratch_dir("hand-leak-fixture-") / "cairn" / "devices" / "fixture" / "proofs"
+    proofs.mkdir(parents=True)
+    for name, body in {**_PLANTED, "test_clean.py": _CLEAN}.items():
+        (proofs / name).write_text(body, encoding="utf-8")
     offenders: dict[str, list[str]] = {}
-    for path in sorted((ROOT / "cairn").rglob("proofs/*.py")):
+    for path in sorted(proofs.glob("*.py")):
         hits = _hand_leaks(path.read_text(encoding="utf-8", errors="replace"))
         if hits:
-            offenders[str(path.relative_to(ROOT))] = hits
-    assert not offenders, (
-        f"{len(offenders)} proof(s) still mint their own nonce or drop a table by hand — "
-        f"the leak's two shapes: {json.dumps(offenders, indent=1)}")
+            offenders[path.name] = hits
+    return offenders
+
+
+def test_no_proof_drops_a_table_by_hand() -> None:
+    """_hand_leaks over a scratch fixture tree names each of the three planted offenders, by file and
+    by shape. The live rule over every component's proofs is held by build_inspector's
+    ``no_proof_drops_a_table_by_hand`` sieve (ticket d927ecb6f3c4); this tooth no longer reads the
+    repo (ticket bd3779145423)."""
+    offenders = _fixture_offenders()
+    missed = sorted(set(_PLANTED) - set(offenders))
+    assert not missed, (
+        f"the detector missed planted offender(s) {missed}; it named: {json.dumps(offenders, indent=1)}")
+    assert offenders["test_hand_drop.py"] == ["execute DROP TABLE @ 2"], offenders
+    assert offenders["test_hand_nonce.py"] == ["_NONCE assigned @ 3"], offenders
+    assert offenders["test_unparseable.py"][0].startswith("unparseable @ "), offenders
     print("ok test_no_proof_drops_a_table_by_hand")
+
+
+def test_the_detector_reads_a_clean_proof_green() -> None:
+    """The clean fixture proof only MENTIONS the shapes (a docstring, an injection payload) and
+    executes a SELECT: the detector names nothing in it, and names nothing beyond the planted
+    three (ticket bd3779145423, clause 2)."""
+    assert _hand_leaks(_CLEAN) == [], _hand_leaks(_CLEAN)
+    offenders = _fixture_offenders()
+    extra = sorted(set(offenders) - set(_PLANTED))
+    assert not extra, f"the detector named file(s) it should read green: {extra} -> {offenders}"
+    print("ok test_the_detector_reads_a_clean_proof_green")
 
 
 def test_the_moved_proofs_stay_green() -> None:

@@ -46,6 +46,9 @@ PROVES = {"edea73e1b281": {"1": "a_verb_at_100644_reads_a_finding_naming_path_an
                            "3": "cc_superclaude_at_100644_reds_cc_the_same_way",
                            "4": "the_sieve_is_registered_and_has_its_descriptor"}}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/codemother/machines/build_inspector/sieves/class_verbs_are_executable.json"]
+
 PASS = 0
 FAIL = 0
 

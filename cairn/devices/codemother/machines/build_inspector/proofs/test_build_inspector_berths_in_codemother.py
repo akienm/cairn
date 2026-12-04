@@ -37,6 +37,9 @@ PROVES = {"93fa3e3a6199": {
     "3": "encapsulation_names_no_build_inspector_finding",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/codemother/machines/build_inspector/intention+why.json"]
+
 OLD = "cairn/machines/build_inspector"
 NEW = "cairn/devices/codemother/machines/build_inspector"
 _MODULES = ("cairn.machines.build_inspector", "cairn.devices.codemother.machines.build_inspector")

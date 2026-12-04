@@ -69,6 +69,12 @@ PROVES = {
     "135a905eac3c": {"all": "the_build_inspector_reaches_no_device_and_the_old_sieves_stay_retired"},
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = [
+    "cairn/devices/codemother/machines/build_inspector/finding_baseline.json",
+    "**/intention+why.json",
+]
+
 PASS = 0
 FAIL = 0
 _TMP: list[str] = []

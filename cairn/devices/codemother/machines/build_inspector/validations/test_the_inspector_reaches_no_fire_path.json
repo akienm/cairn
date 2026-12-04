@@ -1,12 +1,13 @@
 [
   {
     "claim": "proof test_the_inspector_reaches_no_fire_path.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-02T23:40:42",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-03T17:04:03",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
+      "wall_s": 4.23,
       "stdout_tail": "  PASS  fire_path_unreachable_reads_empty\n  PASS  the_inspector_reads_chain_reader\n        reader imports 4, chain.chain imports 0\n  PASS  the_closure_check_bites\n        fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py imports ['cairn.tools.bus_client.remote']; fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py -> cairn/tools/bus_client/remote.py imports ['socket']; fx/reader.py -> fx/writer.py imports ['cairn.devices.codemother.tools.commons_client.client']\n0 failed",
       "stderr_tail": "",
       "teeth_green": [
@@ -15,7 +16,7 @@
         "the_closure_check_bites"
       ],
       "teeth_red": [],
-      "test": "test-c2b383b4da63",
+      "test": "test-6fdd7482618f",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -31,13 +32,18 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c2b383b4da63",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-6fdd7482618f",
       "scans": [
         "cairn/devices/codemother/machines/build_inspector/inspector.py",
         "cairn/tools/question/records.py",
@@ -47,7 +53,7 @@
         "cairn/tools/proof_coverage/proof_coverage.py",
         "cairn/machines/skill_block/skill_block.py"
       ],
-      "source_fingerprint": "e3e3ec1a2377fa62149eee3a12c4d55f5037b1faf684693806a7b9c447e37eef",
+      "source_fingerprint": "a08509484d22d08f93cb80332d212e0ad948ca5d2c7cb79e3d3a2488ed0826a8",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/build_inspector/__init__.py",
         "cairn/devices/codemother/machines/build_inspector/inspector.py",
@@ -61,7 +67,7 @@
       ],
       "reached": {
         "cairn/devices/codemother": "7401b9f2e7b023e108520a790828071f6405b42f55591ec3abdebed0ff1274c7",
-        "cairn/devices/tester": "d5f0a7f5e40acabcdb5d80f202c6121180dc44d0f45bd1d3303eaf8bb28d872b",
+        "cairn/devices/tester": "fbb2cd19d65cfc7e02e1690dc2223f24e662571420c0488a70037f674ce0d404",
         "cairn/machines/nest": "0ba00ab932837370ac12531c46e0fb7d0e954bf73841446308a9a374573a7de8",
         "cairn/tools/base": "89cc50c794a95b0cb4ba7beee190f10ff38bfa47a05186481d6c1c9122a77296",
         "cairn/tools/chain": "8567963604786e108a0cbfded949197b6ef4538f5698ff7d870bdba2fef483d6",
@@ -69,13 +75,13 @@
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
         "cairn/tools/import_sieve": "24affc98c2661117eee57acc913d97ef89ea948b25788401a1c705e61ffc9f11",
         "cairn/tools/orient": "8b7a92f967add79515a266724d53fdc572e0f27204f953d3aa26e1b8f5c5cf81",
-        "cairn/tools/system_word": "2f7b98d7dac6870a75ec1269e7b4235cfde8be35e21759f24443c25b884ed0be",
-        "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
+        "cairn/tools/system_word": "f797803c12af24d5034ab8e463653c3ad3cad1ea99fb7a633ae32d9ee3efe80b",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1378725-0mm3bi4p/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2554576-q2xq2c5q/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -84,35 +90,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2982139442,
-          "disk_bytes": 3150311424,
-          "entries": 65180,
+          "bytes": 159789709,
+          "disk_bytes": 216268800,
+          "entries": 22127,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c2b383b4da63/sealed"
-      },
-      "hollow": {
-        "e9ccd629cead": {
-          "cairn/devices/codemother/machines/build_inspector/inspector.py": [
-            "fire_path_unreachable_reads_empty",
-            "the_inspector_reads_chain_reader"
-          ]
-        }
-      },
-      "hollow_fingerprint": {
-        "e9ccd629cead": "e3e3ec1a2377fa62149eee3a12c4d55f5037b1faf684693806a7b9c447e37eef"
-      },
-      "hollow_anchor": {
-        "e9ccd629cead": {
-          "anchor_rule": "journal",
-          "anchor_journal": "09ceff08129cf571dbe8bdbf059bdcf112af41cb",
-          "anchor_first_build": "5b77ce41562a765733d5e1cfd4d671c927f89531",
-          "commit": "09ceff08129cf571dbe8bdbf059bdcf112af41cb"
-        }
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-6fdd7482618f/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

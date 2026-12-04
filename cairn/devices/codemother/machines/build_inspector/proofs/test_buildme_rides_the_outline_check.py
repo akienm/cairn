@@ -39,6 +39,9 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["skills/sorted/SKILL.md"]
+
 TID = "a1b2c3d4e5f6"
 LANE = "the_ticket_was_checked_against_the_outline"
 

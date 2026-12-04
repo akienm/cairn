@@ -36,10 +36,12 @@ from cairn.devices.librarian.tools.trees import trees  # noqa: E402
 PROVES = {"a6b76e4621d9": {
     "1": "test_a_run_finds_the_live_rows_of_a_tree_it_did_not_create",
     "2": "test_a_run_finds_its_own_testing_rows_in_a_tree_it_created",
-}}
+},
+    "56de9244c0df": {"1": "test_the_cleanup_drops_through_the_owner_gate"}}
 
 _VAR = "CAIRN_TESTER_TEST_ID"
 _RUN = uuid.uuid4().hex[:8]
+_OWNER = "tester"
 _A, _B, _C = (f"test-tree{_RUN}{x}" for x in "abc")
 PROV = {"source": "testing: a6b76e4621d9 proof"}
 
@@ -83,7 +85,7 @@ def _a_live_keyed_tree() -> tuple[str, str, str]:
     raise AssertionError("live holds no keyed leaf with rows outside cairn_testing")
 
 
-def _drop_testing(name: str) -> None:
+def _drop_testing(name: str, owner: str) -> None:
     """Forget the copy's nodes from cairn_testing's shared tables, then drop the copy and its
     registry row. Live is never touched."""
     with _as(_A):
@@ -93,8 +95,7 @@ def _drop_testing(name: str) -> None:
             with conn.cursor() as cur:
                 cur.execute("SELECT current_database()")
                 assert cur.fetchone()[0] == store.TESTING_DB_NAME
-                cur.execute(f'DROP TABLE IF EXISTS "{name}"')
-                cur.execute("DELETE FROM cairn_owned WHERE table_name = %s", (name,))
+            store.drop_table(name, owner, conn=conn)
         finally:
             conn.close()
     trees._KEYED.discard(name)
@@ -124,10 +125,35 @@ def test_a_run_finds_its_own_testing_rows_in_a_tree_it_created():
         assert mine == want, f"run A created a testing {name} and deposited {want} under {key!r}; it found {mine}"
         assert other == live, f"run B, which created nothing, found {other} under {key!r}; live holds {live}"
     finally:
-        _drop_testing(name)
+        _drop_testing(name, owner)
 
 
-TEETH = [test_a_run_finds_the_live_rows_of_a_tree_it_did_not_create,
+def test_the_cleanup_drops_through_the_owner_gate():
+    """56de9244c0df: the cleanup drops a testing copy through the client's owner-gated door
+    (``store.drop_table``), never by hand: a wrong owner is refused and the copy stands; its owner
+    drops it, and the run's registry no longer knows it."""
+    name = f"treegate{_RUN}"
+    with _as(_A):
+        store.create_owned_table(name, _OWNER, {"k": "text"})
+    refused = False
+    try:
+        try:
+            _drop_testing(name, f"not-an-owner-{_RUN}")
+        except store.OwnershipError:
+            refused = True
+        with _as(_A):
+            stands = store.owner_of(name)
+        assert refused, f"a wrong owner dropped the testing copy {name}: the cleanup is not owner-gated"
+        assert stands == _OWNER, f"the refused drop left {name} owned by {stands!r}"
+    finally:
+        _drop_testing(name, _OWNER)
+    with _as(_A):
+        gone = store.owner_of(name)
+    assert gone is None, f"{name} still has an owner ({gone!r}) after its owner dropped it"
+
+
+TEETH = [test_the_cleanup_drops_through_the_owner_gate,
+         test_a_run_finds_the_live_rows_of_a_tree_it_did_not_create,
          test_a_run_finds_its_own_testing_rows_in_a_tree_it_created]
 
 

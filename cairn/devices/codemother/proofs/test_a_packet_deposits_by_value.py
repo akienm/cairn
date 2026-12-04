@@ -38,6 +38,9 @@ PROVES = {"99ef0135b9b6": {
     "3": "clause_3_a_bad_body_is_refused_by_name",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/codemother/proofs/fixtures/orient-testing-e8fe361a5b2f.json"]
+
 FIXTURE = Path(__file__).resolve().parent / "fixtures" / "orient-testing-e8fe361a5b2f.json"
 SENDER = "testing-99ef0135b9b6-proof"
 _VEC = [1.0, 0.0, 0.0]

@@ -21,6 +21,9 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/codemother/proofs/test_codemother.py"]
+
 _PROOF = _REPO_ROOT / "cairn" / "devices" / "codemother" / "proofs" / "test_codemother.py"
 _MEASURED_S = 169
 

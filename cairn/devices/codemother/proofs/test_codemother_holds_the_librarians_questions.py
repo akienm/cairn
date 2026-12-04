@@ -39,6 +39,9 @@ PROVES = {"d12fd9781fb6": {
     "6": "test_every_held_entry_carries_its_origin",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/codemother/cognition_questions.json"]
+
 HERE = _REPO_ROOT / "cairn" / "devices" / "codemother"
 QFILE = HERE / "cognition_questions.json"
 SEED = HERE / "seed_trees.py"

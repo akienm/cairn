@@ -35,6 +35,9 @@ PROVES = {
     },
 }
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["skills/sail/SKILL.md"]
+
 _TICKET = "68f563403c8f"
 
 

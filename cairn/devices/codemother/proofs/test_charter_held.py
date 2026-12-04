@@ -59,6 +59,9 @@ PROVES = {"65b34c57ab71": {
     "4": "test_charter_stays_a_tool",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/codemother/0/tools/charter/intention+why.json"]
+
 NOW = datetime(2026, 9, 18, 12, 0, 0)
 _RUN = uuid.uuid4().hex[:8]     # names this run in message text; never a table name
 _SCRATCH = contextlib.ExitStack()   # every bus this run minted rides store.scratch(): dropped at close, swept by pid if not

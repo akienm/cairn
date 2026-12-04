@@ -42,6 +42,9 @@ PROVES = {"ed3d02b24675": {
     "3": "clause_3_the_launcher_keeps_no_arm_for_the_five",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/codemother/0/bin/codemother"]
+
 # The no-argument usage lines of the old arms, copied from the launcher at HEAD 38293f63 (cross's since 0be964512fb0).
 USAGE = {
     # Ticket 0be964512fb0 (outline 9.7): the ticket queues itself, so the mouth takes the ticket only.

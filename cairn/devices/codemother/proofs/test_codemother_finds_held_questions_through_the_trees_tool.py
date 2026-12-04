@@ -35,6 +35,9 @@ PROVES = {"6ba77d0e0c32": {
     "3": "test_every_held_id_is_found_in_the_live_corpus_tree",
 }}
 
+# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
+SCANS = ["cairn/devices/codemother/cognition_questions.json"]
+
 HERE = _REPO_ROOT / "cairn" / "devices" / "codemother"
 QFILE = HERE / "cognition_questions.json"
 

@@ -24,7 +24,6 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 _REPO_ROOT = Path(__file__).resolve().parents[6]
@@ -65,7 +64,8 @@ class _World:
     """A scratch commons on main with a bare origin, the door pointed at it."""
 
     def __init__(self) -> None:
-        self.base = Path(tempfile.mkdtemp(prefix="cairn-commons-proof-"))
+        from cairn.tools.scratch.scratch import scratch_dir
+        self.base = scratch_dir("cairn-commons-proof-")
         self.origin = self.base / "origin.git"
         self.commons = self.base / "CairnCommons"
         _git(self.base, "init", "-q", "--bare", "-b", "main", str(self.origin))

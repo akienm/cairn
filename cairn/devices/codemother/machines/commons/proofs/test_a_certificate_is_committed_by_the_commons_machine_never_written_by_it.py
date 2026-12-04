@@ -21,7 +21,6 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
 import threading
 from pathlib import Path
 
@@ -85,7 +84,8 @@ class _World:
     real one until ``house()``, so a world never housed is a scratch commons."""
 
     def __init__(self, label: str) -> None:
-        self.base = Path(tempfile.mkdtemp(prefix=f"cairn-cert-commit-proof-{label}-"))
+        from cairn.tools.scratch.scratch import scratch_dir
+        self.base = scratch_dir(f"cairn-cert-commit-proof-{label}-")
         self.origin = self.base / "origin.git"
         self.commons = self.base / "CairnCommons"
         _git(self.base, "init", "-q", "--bare", "-b", "main", str(self.origin))

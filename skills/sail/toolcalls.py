@@ -40,6 +40,7 @@ _REPO = Path(__file__).resolve().parents[2]
 if str(_REPO) not in sys.path:
     sys.path.insert(0, str(_REPO))
 
+from cairn.tools.base import address  # noqa: E402
 from cairn.tools.base import plan as _plan  # noqa: E402
 
 WRITES = ("Write", "Edit", "NotebookEdit")
@@ -97,11 +98,11 @@ def window(calls: list[dict], ticket: str, since: str | None = None,
 
 def _roots() -> dict[str, str]:
     """Absolute prefix -> the spelling a ticket uses for it: the cairn repo is repo-relative,
-    the commons is ``CairnCommons/...``."""
+    the commons is ``CairnCommons/...``, its root read from ``address.ROOTS["commons"]``."""
     cairn = {str(_REPO), os.path.realpath(str(_REPO)),
              os.path.expanduser("~/dev/src/cairn"), os.path.expanduser("~/cairn")}
-    commons = {os.path.expanduser("~/dev/src/CairnCommons"), os.path.expanduser("~/CairnCommons"),
-               os.path.realpath(os.path.expanduser("~/dev/src/CairnCommons"))}
+    home = str(address.ROOTS["commons"])
+    commons = {home, os.path.realpath(home)}
     out = {r.rstrip("/") + "/": "" for r in cairn}
     out.update({r.rstrip("/") + "/": "CairnCommons/" for r in commons})
     return dict(sorted(out.items(), key=lambda kv: len(kv[0]), reverse=True))

@@ -9,7 +9,8 @@ house commons.
 
 The world is 53bc5a4f001b's: a scratch git commons with a bare origin and the live ticket charter,
 the artifact door, the client's house and ``bus_client.reach`` pointed at it, restored in
-``finally``. The stub bus answers by running the real ``CommonsGate.queueme`` on a joined thread.
+``finally``. Codemother's published answerer (``commons_client.house``) runs her real commons
+machine on a joined thread.
 
     bin/cairn test cairn/tools/question/proofs/test_an_inline_question_move_is_one_ask_of_the_commons_machine.py
 """
@@ -20,7 +21,6 @@ import os
 import shutil
 import subprocess
 import sys
-import threading
 from pathlib import Path
 
 _REPO = Path(__file__).resolve().parents[4]
@@ -30,11 +30,10 @@ if str(_REPO) not in sys.path:
 PROVES = {"6fafdbe6045d": {
     "1": "test_a_house_move_is_one_ask_and_one_commit",
     "2": "test_a_scratch_move_writes_locally_and_asks_nothing",
-}}
+}, "1254a7c30346": {"1": "test_a_house_move_is_one_ask_and_one_commit"}}
 
 _TID = "6faff0a7e000"
 _SLUG = "testing-6fafdbe6045d-inline-question-fixture"
-_VERB = "machines/commons/queueme"
 _TRAILER = "Commons-Writer: codemother"
 _OPEN = "open-6faff0a7e001"
 _INLINE = [{"q": "testing: which door?", "a": "the one door"}, _OPEN]
@@ -53,14 +52,6 @@ def _git(cwd, *args) -> str:
                          encoding="utf-8", errors="replace", env=env)
     assert out.returncode == 0, f"git {args}: {out.stderr}"
     return out.stdout
-
-
-class _Participant:
-    def post(self, **kw):
-        return {"id": "post"}
-
-    def request(self, **kw):
-        raise AssertionError(f"the machine asked a gate something: {kw}")
 
 
 class _Bus:
@@ -119,31 +110,11 @@ class _World:
         bus_client.reach = lambda holder: self.bus
 
     def house(self) -> None:
-        """The scratch commons is the house; the real machine answers on its own thread."""
-        from cairn.devices.codemother.machines.commons.gate import CommonsGate
-        gate = CommonsGate(participant=_Participant(), roots={"commons": str(self.commons)})
-
-        def answer(kw):
-            assert kw.get("to") == "codemother" and kw.get("verb") == _VERB, kw
-            envelope = {"id": f"ask-{len(self.bus.requests)}", "sender": kw.get("sender"),
-                        "verb": kw["verb"], "body": kw.get("body")}
-            box: dict = {}
-
-            def run():
-                try:
-                    box["body"] = gate.queueme(envelope)
-                except BaseException as exc:  # noqa: BLE001 — carried back to the asker
-                    box["error"] = exc
-
-            t = threading.Thread(target=run, name="commons-machine")
-            t.start()
-            t.join()
-            if "error" in box:
-                raise box["error"]
-            return {"body": box["body"]}
-
+        """The scratch commons is the house; codemother's published answerer runs her real
+        commons machine over it on its own thread (commons_client.house)."""
+        from cairn.devices.codemother.tools.commons_client import house
         self._client.HOUSE = self.commons
-        self.bus = _Bus(answer)
+        self.bus = house.answerer(self.commons)
 
     def log(self) -> Path:
         from cairn.tools.base.ticket_log import log_path

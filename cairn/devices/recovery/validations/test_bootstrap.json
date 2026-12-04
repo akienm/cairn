@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_bootstrap.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-04T10:43:50",
+    "caller": "cairn test",
+    "date": "2026-12-04T12:58:51",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 6.429,
+      "wall_s": 5.165,
       "stdout_tail": "proof: the preflight floor — repo=/home/akien/dev/src/cairn\n  PASS  test_the_negative_fixture_is_genuinely_absent\n  PASS  test_verify_refuses_an_absent_venv_and_names_the_repair\n  PASS  test_apply_cannot_fake_a_floor_it_did_not_lay\n  PASS  test_a_finding_never_asserts_a_cause_it_did_not_measure\n  PASS  test_a_half_built_venv_is_rebuilt_not_installed_into\n  PASS  test_the_report_is_silent_when_the_floor_is_up\n  PASS  test_the_report_is_loud_when_it_is_not\n  PASS  test_the_report_leaves_a_durable_record\n  PASS  test_bootstrap_sets_no_errexit_because_it_is_sourced\n  PASS  test_a_broken_preflight_still_reaches_claude\n  PASS  test_a_working_preflight_adds_nothing_to_the_launch\n  PASS  test_the_live_floor_is_up\n  PASS  test_cairn_imports_from_outside_the_repo\n  PASS  test_the_declared_dependency_is_actually_installed\n  PASS  test_every_third_party_import_is_declared\n  PASS  test_this_proof_wrote_nothing_into_the_real_flight_recorder\n\nall green",
       "stderr_tail": "",
       "teeth_green": [
@@ -29,7 +29,7 @@
         "test_this_proof_wrote_nothing_into_the_real_flight_recorder"
       ],
       "teeth_red": [],
-      "test": "test-e9fc36b12206",
+      "test": "test-3c6b33207c0f",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -51,7 +51,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e9fc36b12206",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-3c6b33207c0f",
       "source_fingerprint": "dd927b3b52af2d90164ad55c26f30ee7930409dbbf2345431b876e7e2b74168e",
       "fingerprint_closure": [
         "cairn/devices/recovery/proofs/test_bootstrap.py"
@@ -72,15 +72,15 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-606645-rkn2v53m/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-57325-_1yryq7o/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 6,
           "paths": [
             "devices/cairn/0/machines/learning_block/traces/logger_for_bash.jsonl",
-            "launchers/superclaude/0/flags/COMMAND_DO_NOT_RESTART.flag",
-            "launchers/superclaude/0/flags/COMMAND_RESTART.flag",
-            "launchers/superclaude/0/flags/COMMAND_RESTART_FRESH.flag",
+            "launchers/superclaude/1/flags/COMMAND_DO_NOT_RESTART.flag",
+            "launchers/superclaude/1/flags/COMMAND_RESTART.flag",
+            "launchers/superclaude/1/flags/COMMAND_RESTART_FRESH.flag",
             "logs/boot/floor.log",
             "logs/preflight.json"
           ],
@@ -88,8 +88,8 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 161448403,
-          "disk_bytes": 219250688,
+          "bytes": 161451715,
+          "disk_bytes": 219242496,
           "entries": 22617,
           "builds": 1,
           "reuses": 0
@@ -97,7 +97,7 @@
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e9fc36b12206/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-3c6b33207c0f/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

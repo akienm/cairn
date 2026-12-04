@@ -9,7 +9,7 @@ tickets dir the client writes locally and asks nothing.
 
 The world is the one test_a_cast_is_a_commit_by_the_commons_machine.py builds: a scratch commons
 on ``main`` with a bare origin and the live ticket charter, here with one plan and a one-line log
-committed; the artifact door pointed at it; the real ``CommonsGate`` over it behind a stub bus.
+committed; the artifact door pointed at it; codemother's published answerer over it.
 The client's house and ``bus_client.reach`` are restored in ``finally``.
 
     bin/cairn test --exec 'python3 cairn/tools/base/proofs/test_a_ticket_log_line_is_a_commit_by_the_commons_machine.py'
@@ -32,9 +32,8 @@ PROVES = {"f023e1cfead6": {
     "2": "test_a_scratch_log_line_writes_locally_and_sends_no_ask",
     "3": "test_two_lines_in_a_row_both_survive_in_the_committed_log_in_order",
     "4": "test_the_text_append_log_lands_is_the_text_log_write_returns",
-}}
+}, "b9667eb3a37b": {"1": "test_a_house_log_line_is_one_ask_of_the_old_log_plus_that_line_and_the_commit_carries_it"}}
 
-_VERB = "machines/commons/queueme"
 _PLAN = "f02300000001-a-fixture-ticket-for-the-log-line-proof.json"
 _SEED = {"kind": "field", "at": "2026-11-30T00:00:00", "actor": "seed", "field": "seed", "value": "é"}
 
@@ -45,11 +44,6 @@ def _git(cwd, *args) -> str:
                          encoding="utf-8", errors="replace", env=env)
     assert out.returncode == 0, f"git {args}: {out.stderr}"
     return out.stdout
-
-
-class _Participant:
-    def post(self, **kw):
-        return {"id": "post"}
 
 
 class _Bus:
@@ -107,18 +101,11 @@ class _World:
         bus_client.reach = lambda holder: self.bus
 
     def house(self) -> None:
-        """The scratch commons is the house, and the real machine answers over it."""
-        from cairn.devices.codemother.machines.commons.gate import CommonsGate
-        gate = CommonsGate(participant=_Participant(), roots={"commons": str(self.commons)})
-
-        def answer(kw):
-            assert kw.get("to") == "codemother" and kw.get("verb") == _VERB, kw
-            envelope = {"id": f"ask-{len(self.bus.requests)}", "sender": kw.get("sender"),
-                        "verb": kw["verb"], "body": kw.get("body")}
-            return {"body": gate.queueme(envelope)}
-
+        """The scratch commons is the house, and codemother's published answerer runs her
+        real commons machine over it (commons_client.house)."""
+        from cairn.devices.codemother.tools.commons_client.house import answerer
         self._client.HOUSE = self.commons
-        self.bus = _Bus(answer)
+        self.bus = answerer(self.commons)
 
     def head_count(self) -> int:
         return int(_git(self.commons, "rev-list", "--count", "HEAD").strip())

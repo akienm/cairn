@@ -42,7 +42,8 @@ PROVES = {"b7b90c36cb37": {
     "2": "test_another_run_reads_that_table_live_and_cannot_write_it",
     "3": "test_a_table_no_run_created_routes_no_run_to_testing",
     "4": "test_two_creators_both_read_testing_and_a_third_reads_live",
-}}
+},
+    "3b3c3be53161": {"1": "test_the_cleanup_drops_through_the_owner_gate"}}
 
 _VAR = "CAIRN_TESTER_TEST_ID"
 _OWNER = "tester"
@@ -107,15 +108,14 @@ def _testing_copy(name: str, creator: str) -> None:
             conn.close()
 
 
-def _drop_testing(name: str) -> None:
+def _drop_testing(name: str, owner: str = _OWNER) -> None:
     """Drop the testing copy and its testing registry row only; live is never touched."""
     with _as(_A):
         conn = store.connect()
         try:
             with conn.cursor() as cur:
                 assert _dbname(conn) == store.TESTING_DB_NAME
-                cur.execute(f'DROP TABLE IF EXISTS "{name}"')
-                cur.execute("DELETE FROM cairn_owned WHERE table_name = %s", (name,))
+            store.drop_table(name, owner, conn=conn)
         finally:
             conn.close()
 
@@ -194,7 +194,32 @@ def test_two_creators_both_read_testing_and_a_third_reads_live():
         _drop_testing(name)
 
 
-TEETH = [test_a_run_reads_its_own_table_from_testing,
+def test_the_cleanup_drops_through_the_owner_gate():
+    """3b3c3be53161: the cleanup drops a testing copy through the client's owner-gated door
+    (``store.drop_table``), never by hand: a wrong owner is refused and the copy stands; its owner
+    drops it, and the run's registry no longer knows it."""
+    name = f"b7b9gate{_RUN}"
+    with _as(_A):
+        store.create_owned_table(name, _OWNER, {"k": "text"})
+    refused = False
+    try:
+        try:
+            _drop_testing(name, f"not-an-owner-{_RUN}")
+        except store.OwnershipError:
+            refused = True
+        with _as(_A):
+            stands = store.owner_of(name)
+        assert refused, f"a wrong owner dropped the testing copy {name}: the cleanup is not owner-gated"
+        assert stands == _OWNER, f"the refused drop left {name} owned by {stands!r}"
+    finally:
+        _drop_testing(name, _OWNER)
+    with _as(_A):
+        gone = store.owner_of(name)
+    assert gone is None, f"{name} still has an owner ({gone!r}) after its owner dropped it"
+
+
+TEETH = [test_the_cleanup_drops_through_the_owner_gate,
+         test_a_run_reads_its_own_table_from_testing,
          test_another_run_reads_that_table_live_and_cannot_write_it,
          test_a_table_no_run_created_routes_no_run_to_testing,
          test_two_creators_both_read_testing_and_a_third_reads_live]

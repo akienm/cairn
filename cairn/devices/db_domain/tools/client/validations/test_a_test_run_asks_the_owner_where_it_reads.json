@@ -1,23 +1,24 @@
 [
   {
     "claim": "proof test_a_test_run_asks_the_owner_where_it_reads.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-03T19:35:11",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-04T04:02:19",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.4,
-      "stdout_tail": "  ok   test_a_run_that_created_nothing_reads_the_live_owner\n  ok   test_the_creator_reads_its_copys_owner_and_another_run_reads_live\n  ok   test_the_write_gate_still_reads_the_database_it_writes\n  ok   test_a_scratch_table_is_scratch_only_to_the_run_that_made_it\nGREEN - 4/4 teeth",
+      "wall_s": 0.519,
+      "stdout_tail": "  ok   test_the_cleanup_drops_through_the_owner_gate\n  ok   test_a_run_that_created_nothing_reads_the_live_owner\n  ok   test_the_creator_reads_its_copys_owner_and_another_run_reads_live\n  ok   test_the_write_gate_still_reads_the_database_it_writes\n  ok   test_a_scratch_table_is_scratch_only_to_the_run_that_made_it\nGREEN - 5/5 teeth",
       "stderr_tail": "",
       "teeth_green": [
+        "test_the_cleanup_drops_through_the_owner_gate",
         "test_a_run_that_created_nothing_reads_the_live_owner",
         "test_the_creator_reads_its_copys_owner_and_another_run_reads_live",
         "test_the_write_gate_still_reads_the_database_it_writes",
         "test_a_scratch_table_is_scratch_only_to_the_run_that_made_it"
       ],
       "teeth_red": [],
-      "test": "test-a805c19bc911",
+      "test": "test-01a732f3c809",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -27,7 +28,7 @@
         "tables": []
       },
       "conditions": {
-        "proof": "e223a829d0bda2bc01cb162fd329841bd73dd012825bcfd4818dd9e24593fe63",
+        "proof": "0afb06fb13cdafc9d5f9c17e72957f93f1ea562f1f08867f9b1f136593e7d228",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
@@ -39,22 +40,22 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a805c19bc911",
-      "source_fingerprint": "ffd1e453ec3e169c4e28fca62b474230631d259f3fe59295e3bfaf23a0b66481",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-01a732f3c809",
+      "source_fingerprint": "a87873e896b102acc998b83daef07341eaad23d2e86bee589cece1e046ccacb3",
       "fingerprint_closure": [
         "cairn/devices/db_domain/tools/client/__init__.py",
         "cairn/devices/db_domain/tools/client/proofs/test_a_test_run_asks_the_owner_where_it_reads.py",
         "cairn/devices/db_domain/tools/client/store.py"
       ],
       "reached": {
-        "cairn/devices/db_domain": "dc04963c1142ec4ab368a3b995afcec0793769a017e635b243a9144aaeb0b679",
+        "cairn/devices/db_domain": "5fc87458830351bf8b2f4604046d1f0b743313a71f7218b03c430df14ab8e762",
         "cairn/devices/tester": "7c2a1859cc87d158b71bea64d4b58efdc0c8c6ca0f2ea525c5f56056e582d011",
-        "cairn/tools/base": "c2956f38f740278eead3f5f37c919388e013db2d52515ba2726bdb4f27981f3a"
+        "cairn/tools/base": "9df299f76a93cf72975dd6f5c5cdfee0eb56f941f57fa0f56b4d4482de21a9fd"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2894286-f098ipj6/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3907012-0v7ddv1i/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -63,36 +64,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 160133805,
-          "disk_bytes": 216764416,
-          "entries": 22195,
+          "bytes": 160685405,
+          "disk_bytes": 217817088,
+          "entries": 22376,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a805c19bc911/sealed"
-      },
-      "hollow": {
-        "51a85a5c6f43": {
-          "cairn/devices/db_domain/tools/client/store.py": [
-            "test_a_run_that_created_nothing_reads_the_live_owner",
-            "test_a_scratch_table_is_scratch_only_to_the_run_that_made_it",
-            "test_the_creator_reads_its_copys_owner_and_another_run_reads_live"
-          ]
-        }
-      },
-      "hollow_fingerprint": {
-        "51a85a5c6f43": "ffd1e453ec3e169c4e28fca62b474230631d259f3fe59295e3bfaf23a0b66481"
-      },
-      "hollow_anchor": {
-        "51a85a5c6f43": {
-          "anchor_rule": "journal",
-          "anchor_journal": "00043f6b397a7f351045e7ec3c3a3f26c76a1e44",
-          "anchor_first_build": "b9a14c22fac2662853ec4961761e78b944ab485f",
-          "commit": "00043f6b397a7f351045e7ec3c3a3f26c76a1e44"
-        }
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-01a732f3c809/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

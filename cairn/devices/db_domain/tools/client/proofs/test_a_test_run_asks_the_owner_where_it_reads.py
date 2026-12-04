@@ -36,7 +36,8 @@ PROVES = {"51a85a5c6f43": {
     "2": "test_the_creator_reads_its_copys_owner_and_another_run_reads_live",
     "3": "test_the_write_gate_still_reads_the_database_it_writes",
     "4": "test_a_scratch_table_is_scratch_only_to_the_run_that_made_it",
-}}
+},
+    "3b3c3be53161": {"1": "test_the_cleanup_drops_through_the_owner_gate"}}
 
 _VAR = "CAIRN_TESTER_TEST_ID"
 _OWNER = "tester"
@@ -85,7 +86,7 @@ def _testing_copy(name: str, creator: str) -> None:
         store.create_owned_table(name, _OWNER, {"k": "text"})
 
 
-def _drop_testing(name: str) -> None:
+def _drop_testing(name: str, owner: str = _OWNER) -> None:
     """Drop the testing copy and its testing registry row only; live is never touched."""
     with _as(_A):
         conn = store.connect()
@@ -93,8 +94,7 @@ def _drop_testing(name: str) -> None:
             with conn.cursor() as cur:
                 cur.execute("SELECT current_database()")
                 assert cur.fetchone()[0] == store.TESTING_DB_NAME
-                cur.execute(f'DROP TABLE IF EXISTS "{name}"')
-                cur.execute("DELETE FROM cairn_owned WHERE table_name = %s", (name,))
+            store.drop_table(name, owner, conn=conn)
         finally:
             conn.close()
 
@@ -147,7 +147,32 @@ def test_a_scratch_table_is_scratch_only_to_the_run_that_made_it():
     assert not other, f"run B, which made nothing, read run A's testing scratch {name} as scratch"
 
 
-TEETH = [test_a_run_that_created_nothing_reads_the_live_owner,
+def test_the_cleanup_drops_through_the_owner_gate():
+    """3b3c3be53161: the cleanup drops a testing copy through the client's owner-gated door
+    (``store.drop_table``), never by hand: a wrong owner is refused and the copy stands; its owner
+    drops it, and the run's registry no longer knows it."""
+    name = f"owngate{_RUN}"
+    with _as(_A):
+        store.create_owned_table(name, _OWNER, {"k": "text"})
+    refused = False
+    try:
+        try:
+            _drop_testing(name, f"not-an-owner-{_RUN}")
+        except store.OwnershipError:
+            refused = True
+        with _as(_A):
+            stands = store.owner_of(name)
+        assert refused, f"a wrong owner dropped the testing copy {name}: the cleanup is not owner-gated"
+        assert stands == _OWNER, f"the refused drop left {name} owned by {stands!r}"
+    finally:
+        _drop_testing(name, _OWNER)
+    with _as(_A):
+        gone = store.owner_of(name)
+    assert gone is None, f"{name} still has an owner ({gone!r}) after its owner dropped it"
+
+
+TEETH = [test_the_cleanup_drops_through_the_owner_gate,
+         test_a_run_that_created_nothing_reads_the_live_owner,
          test_the_creator_reads_its_copys_owner_and_another_run_reads_live,
          test_the_write_gate_still_reads_the_database_it_writes,
          test_a_scratch_table_is_scratch_only_to_the_run_that_made_it]

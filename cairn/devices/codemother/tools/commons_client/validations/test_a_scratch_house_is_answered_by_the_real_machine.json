@@ -1,22 +1,22 @@
 [
   {
     "claim": "proof test_a_scratch_house_is_answered_by_the_real_machine.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-04T04:20:18",
+    "caller": "cairn test",
+    "date": "2026-12-04T04:32:11",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.067,
-      "stdout_tail": "FAIL test_a_house_write_through_the_answerer_is_one_ask_and_one_machine_commit_on_main: ImportError: cannot import name 'house' from 'cairn.devices.codemother.tools.commons_client' (/home/akien/dev/src/cairn/cairn/devices/codemother/tools/commons_client/__init__.py)\nFAIL test_an_ask_of_any_other_door_is_refused_and_lands_nothing: ImportError: cannot import name 'house' from 'cairn.devices.codemother.tools.commons_client' (/home/akien/dev/src/cairn/cairn/devices/codemother/tools/commons_client/__init__.py)\nFAIL test_the_machines_refusal_reaches_the_asker_and_lands_nothing: ImportError: cannot import name 'house' from 'cairn.devices.codemother.tools.commons_client' (/home/akien/dev/src/cairn/cairn/devices/codemother/tools/commons_client/__init__.py)\n0 passed, 3 failed",
+      "returncode": 0,
+      "wall_s": 0.316,
+      "stdout_tail": "ok   test_a_house_write_through_the_answerer_is_one_ask_and_one_machine_commit_on_main\nok   test_an_ask_of_any_other_door_is_refused_and_lands_nothing\nok   test_the_machines_refusal_reaches_the_asker_and_lands_nothing\n3 passed, 0 failed",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_a_house_write_through_the_answerer_is_one_ask_and_one_machine_commit_on_main",
         "test_an_ask_of_any_other_door_is_refused_and_lands_nothing",
         "test_the_machines_refusal_reaches_the_asker_and_lands_nothing"
       ],
-      "test": "test-8204e3b70825",
+      "teeth_red": [],
+      "test": "test-29b4633c3574",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -38,26 +38,34 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8204e3b70825",
-      "source_fingerprint": "f2c3891815e0d9f7024aaf70a78269ea2073479e0de0aab1a1f2189bf052c429",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-29b4633c3574",
+      "source_fingerprint": "3ba3772b7e39b800894248b78f17d6157cfcedf75fb5540478306c026965a873",
       "fingerprint_closure": [
         "cairn/devices/codemother/tools/commons_client/__init__.py",
         "cairn/devices/codemother/tools/commons_client/client.py",
+        "cairn/devices/codemother/tools/commons_client/house.py",
         "cairn/devices/codemother/tools/commons_client/proofs/test_a_scratch_house_is_answered_by_the_real_machine.py"
       ],
       "reached": {
         "cairn/devices/codemother": "6576580d666b22b412ca40918a2de506fd41c9e4c76c730fc39feb2d622e9d29",
-        "cairn/devices/tester": "7c2a1859cc87d158b71bea64d4b58efdc0c8c6ca0f2ea525c5f56056e582d011"
+        "cairn/devices/codemother/machines/commons": "fe1ed21520f192245d16ca29b814c84e01953aa2c77fcc6b93568fb8f013c910",
+        "cairn/devices/tester": "7c2a1859cc87d158b71bea64d4b58efdc0c8c6ca0f2ea525c5f56056e582d011",
+        "cairn/tools/artifact": "d01036b2fe30dc6703f23f927c7f8a9057d36d6cb964e44e00743699fb891ce4",
+        "cairn/tools/base": "9df299f76a93cf72975dd6f5c5cdfee0eb56f941f57fa0f56b4d4482de21a9fd",
+        "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
+        "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3969070-zd_i59ze/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3998646-i2zms54k/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -66,25 +74,35 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 160766125,
-          "disk_bytes": 217960448,
-          "entries": 22395,
+          "bytes": 160775386,
+          "disk_bytes": 217989120,
+          "entries": 22402,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8204e3b70825/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-29b4633c3574/sealed"
       },
-      "reseal_ladder": {
+      "reseal_ruling": "51ce796a806b",
+      "reseal_closed": {
         "proof_sha256": "356adb73b6077d1796ff0e7fa6b1958d9bb50630698cf25576d0bfa33d3204e0",
         "opened": "2026-12-04T04:20:18",
         "last_red": "2026-12-04T04:20:18",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-codemother-tools-commons-client-proofs-test-a-scratch-house-is-answered-by-the-real-machine",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-04T04:32:12",
+        "closed_by": "cairn test --seal",
+        "closed_proof_sha256": "356adb73b6077d1796ff0e7fa6b1958d9bb50630698cf25576d0bfa33d3204e0"
+      },
+      "conditions_moved": {
+        "notified": "n-2b8b58cf9624",
+        "changed": [
+          "env"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -1,0 +1,35 @@
+{
+  "component": "proof_reads",
+  "runtime_role": "tool",
+  "role": "charter",
+  "schema_version": "v0 — component-charter shape; migrates into the intention envelope when MAP.md Q6 lands",
+  "node_class": "tool",
+  "public_interface": [
+    "cairn.tools.proof_reads.proof_reads"
+  ],
+  "what": "Names each repo file a proof reads as text (read_text, read_bytes, open for reading, a loop over .glob/.rglob) whose path resolves statically, and that no SCANS glob of the proof matches, the proof does not import, and its latest seal's runtime closure does not hold: uncovered_reads(proof) -> {repo-relative path: line}. Empty means every text read is declared. A path built at runtime is never named. Standard library, plus validation_store for a seal's closure.",
+  "why": "A seal stales when the bytes in its closure move, and a file a proof reads as text sits outside that closure unless SCANS names it (ticket 76a5e369f7b6), so an edit to it leaves a green standing (measured 2026-12-02: 190 of 909 proofs read a repo file as text, 0 declared one). Two users need the same reader: build_inspector's a_proof_declares_what_it_reads_as_text sieve (d6b28bb73a08), and each proof's own tooth that its SCANS is whole. RULE 1 lets neither reach into the other, so the reader berths on the tool rung, one copy for both (orchestrator, 2026-12-05: every tooth calls one helper).",
+  "entry": "GRAFTED from the d6b28bb73a08 build of build_inspector's inspector.py (the _text_read_* functions), unchanged but for the public uncovered_reads and repo_of, ticket d039c5541d1a, 2026-12-05",
+  "invoke": "from cairn.tools.proof_reads.proof_reads import uncovered_reads; uncovered_reads(path_to_proof) or, in a proof, assert uncovered_reads(__file__) == {}. Prove: python3 cairn/tools/proof_reads/proofs/test_proof_reads.py",
+  "state_and_history": "A tool holds no state of its own (Law 6). It reads a proof's source and its seal; it writes nothing.",
+  "proof": "proofs/test_proof_reads.py — an undeclared read named with its line, a read declared in SCANS or imported not named, a read built at runtime never named",
+  "gates": "encapsulation_holds in build_inspector; the tester seal",
+  "falsifier": "Red if an undeclared text read of an existing repo file is not named, if a read a SCANS glob matches or an import covers is named, or if a read whose path is built at runtime is named.",
+  "how_it_learns": "It does not; it is a fixed static reader. A shape of read it misses shows up as a proof that stales nothing when the file it reads moves, and is fixed here, in one place.",
+  "traces_to": [
+    "Law 8 (a hollow green is worse than a red)",
+    "RULE 1 (outline 19.6)",
+    "Law 4 (a rule that matters is enforced by physics)"
+  ],
+  "owner": "None — a tool has users (Law 6)",
+  "gated_by": [
+    "CC"
+  ],
+  "claim_provenance": {
+    "role": "cc-read",
+    "what": "cc-read",
+    "why": "cc-read",
+    "public_interface": "cc-read",
+    "traces_to": "akien"
+  }
+}

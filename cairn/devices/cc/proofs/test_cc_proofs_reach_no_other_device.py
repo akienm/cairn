@@ -2,7 +2,9 @@
 
 RULE 1: a device's public interface is the bus. Three cc proofs reached into the cairn device's
 ground loop's device-folder module to load cc's own probes and to ask whether cc is on the roster; this
-proof holds that no cc file imports another device, and that the loader each of those three
+proof holds that no cc file imports another device except through a tool that device publishes
+(outline 19.6.1; ticket 58af23a92b7c: the charter beside the tool says published_by_device, the
+same rule build_inspector's encapsulation_holds reads), and that the loader each of those three
 proofs now carries still JUDGES (a PROBE-less file and a raising file are failures, a private
 file is never read) and still loads every cc probe.
 """
@@ -11,6 +13,7 @@ from __future__ import annotations
 
 import ast
 import importlib
+import json
 import shutil
 import sys
 from pathlib import Path
@@ -25,10 +28,16 @@ PROVES = {
         "2": "test_each_loader_still_judges",
         "3": "test_each_loader_loads_ccs_probes",
     },
+    # ticket 58af23a92b7c: a published tool is admitted, an unpublished reach still reds.
+    "58af23a92b7c": {
+        "1": "test_no_cc_file_imports_another_device",
+        "2": "test_a_reach_past_a_published_tool_still_reds",
+    },
 }
 
 # The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
-SCANS = ["cairn/devices/cc/**/*.py"]
+# A tool charter is read for its one key, published_by_device (outline 19.6.1).
+SCANS = ["cairn/devices/cc/**/*.py", "cairn/devices/*/tools/*/intention+why.json"]
 
 _DEVICE = _REPO_ROOT / "cairn" / "devices" / "cc"
 LOADERS = (
@@ -38,9 +47,21 @@ LOADERS = (
 )
 
 
-def _crossings() -> list[str]:
+def _published_tool(parts: list[str], root: Path) -> bool:
+    """cairn.devices.<y>.tools.<t>...: does the charter at cairn/devices/<y>/tools/<t>/ say
+    published_by_device true? Only that one key of that one charter is read (outline 19.6.1)."""
+    if len(parts) < 5 or parts[3] != "tools":
+        return False
+    charter = root.joinpath(*parts[:5], "intention+why.json")
+    try:
+        return json.loads(charter.read_text()).get("published_by_device") is True
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
+def _crossings(device: Path = _DEVICE, root: Path = _REPO_ROOT) -> list[str]:
     out = []
-    for path in sorted(_DEVICE.rglob("*.py")):
+    for path in sorted(device.rglob("*.py")):
         if "__pycache__" in path.parts:
             continue
         tree = ast.parse(path.read_text(), filename=str(path))
@@ -53,14 +74,37 @@ def _crossings() -> list[str]:
                 continue
             for name in names:
                 parts = name.split(".")
-                if len(parts) >= 3 and parts[:2] == ["cairn", "devices"] and parts[2] != "cc":
-                    out.append(f"{path.relative_to(_REPO_ROOT)}:{node.lineno} imports {name}")
+                if (len(parts) >= 3 and parts[:2] == ["cairn", "devices"] and parts[2] != device.name
+                        and not _published_tool(parts, root)):
+                    out.append(f"{path.relative_to(root)}:{node.lineno} imports {name}")
     return out
 
 
 def test_no_cc_file_imports_another_device():
     crossings = _crossings()
     assert not crossings, "cc reaches into another device: " + "; ".join(crossings)
+
+
+def test_a_reach_past_a_published_tool_still_reds():
+    """A hollow guard (one that admits everything) cannot pass: in a scratch tree, a cc file's
+    import of an unpublished module of another device reds, and its import through a tool whose
+    charter says published_by_device does not."""
+    from cairn.tools.scratch.scratch import scratch_dir
+
+    root = Path(scratch_dir("testing-58af23a92b7c-"))
+    cc = root / "cairn" / "devices" / "cc"
+    cc.mkdir(parents=True)
+    for tool, flag in (("pub", True), ("unpub", False)):
+        d = root / "cairn" / "devices" / "other" / "tools" / tool
+        d.mkdir(parents=True)
+        (d / "intention+why.json").write_text(json.dumps({"published_by_device": flag}))
+    (cc / "a.py").write_text("import cairn.devices.other.tools.pub.pub\n"
+                             "from cairn.devices.other.tools.unpub import x\n"
+                             "import cairn.devices.other.core\n"
+                             "import cairn.devices.cc.own\n")
+    got = _crossings(cc, root)
+    assert got == ["cairn/devices/cc/a.py:2 imports cairn.devices.other.tools.unpub",
+                   "cairn/devices/cc/a.py:3 imports cairn.devices.other.core"], got
 
 
 def test_each_loader_still_judges():

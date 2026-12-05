@@ -62,18 +62,21 @@ def test_the_intent_skill_pokes_its_own_checkouts_gate():
 
 
 def _main() -> int:
-    try:
-        test_the_intent_skill_pokes_its_own_checkouts_gate()
-    except AssertionError as exc:
-        print(f"  RED    test_the_intent_skill_pokes_its_own_checkouts_gate: {exc}")
-        return 1
-    print("  PASS   test_the_intent_skill_pokes_its_own_checkouts_gate")
-    print("green — /intent pokes its own checkout's recompile gate")
-    return 0
+    # Collected at call time, so every test_* in the file runs, the ones below this def included.
+    teeth = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
+    reds = 0
+    for tooth in teeth:
+        try:
+            tooth()
+        except AssertionError as exc:
+            reds += 1
+            print(f"  RED    {tooth.__name__}: {exc}")
+            continue
+        print(f"  PASS   {tooth.__name__}")
+    if not reds:
+        print("green — /intent pokes its own checkout's recompile gate")
+    return 1 if reds else 0
 
-
-if __name__ == "__main__":
-    raise SystemExit(_main())
 
 
 def test_it_declares_every_file_it_reads_as_text():
@@ -84,3 +87,7 @@ def test_it_declares_every_file_it_reads_as_text():
     from cairn.tools.proof_reads.proof_reads import uncovered_reads
     got = uncovered_reads(__file__)
     assert got == {}, f"read as text and declared nowhere: {got}"
+
+
+if __name__ == "__main__":
+    raise SystemExit(_main())

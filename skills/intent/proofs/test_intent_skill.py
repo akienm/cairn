@@ -361,11 +361,6 @@ def _main() -> int:
               "real contract refuses an incomplete packet naming every lack at once")
     return 1 if reds else 0
 
-
-if __name__ == "__main__":
-    raise SystemExit(_main())
-
-
 def test_it_declares_every_file_it_reads_as_text():
     """Ticket e19de769db1b clause 1: every repo file this proof reads as text is declared, in SCANS or by
     import, so an edit to it stales this proof's seal (76a5e369f7b6). Read through the one shared
@@ -374,3 +369,7 @@ def test_it_declares_every_file_it_reads_as_text():
     from cairn.tools.proof_reads.proof_reads import uncovered_reads
     got = uncovered_reads(__file__)
     assert got == {}, f"read as text and declared nowhere: {got}"
+
+
+if __name__ == "__main__":
+    raise SystemExit(_main())

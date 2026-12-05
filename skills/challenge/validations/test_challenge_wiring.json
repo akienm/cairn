@@ -1,22 +1,25 @@
 [
   {
     "claim": "proof test_challenge_wiring.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-11-19T19:08:24",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-05T15:50:56",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "stdout_tail": "  green  test_no_live_clock_is_claimed\n  green  test_the_door_this_skill_rides_actually_requires_it\n  green  test_the_two_skills_question_sets_cannot_drift\n  green  test_this_skill_names_its_own_firing_event\n\n4/4 teeth green",
+      "wall_s": 0.082,
+      "stdout_tail": "  green  test_it_declares_every_file_it_reads_as_text\n  green  test_it_reads_only_its_own_component\n  green  test_no_live_clock_is_claimed\n  green  test_the_door_this_skill_rides_actually_requires_it\n  green  test_the_two_skills_question_sets_cannot_drift\n  green  test_this_skill_names_its_own_firing_event\n\n6/6 teeth green",
       "stderr_tail": "",
       "teeth_green": [
+        "test_it_declares_every_file_it_reads_as_text",
+        "test_it_reads_only_its_own_component",
         "test_no_live_clock_is_claimed",
         "test_the_door_this_skill_rides_actually_requires_it",
         "test_the_two_skills_question_sets_cannot_drift",
         "test_this_skill_names_its_own_firing_event"
       ],
       "teeth_red": [],
-      "test": "test-599174031ff0",
+      "test": "test-2f04e1813cb4",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -26,39 +29,42 @@
         "tables": []
       },
       "conditions": {
-        "proof": "5572fd10005f5228e314f1c31b4e60ecfb3d9edf8b5b5beaeb6795cc80b7abf2",
+        "proof": "f9ebad0de578ebf66a038933f96d28ed305bf18a023d1d079094cb52422b8414",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_LOGTARGET": "ecd2f9d0ee6b",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_TESTER_CALLER_CWD": "196fa34355f2",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-599174031ff0",
-      "source_fingerprint": "9520aec3709b0bfda7db42ead7683b12aac725770b56a7f4884cf16d1dfe806b",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2f04e1813cb4",
+      "scans": [
+        "skills/challenge/SKILL.md"
+      ],
+      "source_fingerprint": "95006976932065696d0edc8534be8e382379b525ac4ec39b19e3b613adf87539",
       "fingerprint_closure": [
+        "skills/challenge/SKILL.md",
         "skills/challenge/proofs/test_challenge_wiring.py"
       ],
       "reached": {
-        "cairn/devices/tester": "160941f561f79f23cace4cd6400735d1e8a4d38912b36a4caa63e211c31e86e1",
-        "cairn/machines/learning_block": "88e27f6875a3119b52425d0792c53dca38348acd70acf9465ff823b8bbb5a5a0",
-        "cairn/machines/skill_block": "7bcf6ac71b4115fe096127bfb0ff13c9e4345f7e947ed97727b2915ec001c139",
-        "cairn/tools/base": "7297161f93db54349818dd3be665162a33fc7537e41a34d920da6fd769b445cd",
-        "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61"
+        "cairn/devices/system_rackmount": "d1a571c67526f5bc7b11d3179f6db15a571f9ee95cf58cb875ed417bc52ff33a",
+        "cairn/devices/system_rackmount/tools/host": "a2273b3b66a22a5ef84ff032a82329af032d6ce8e80071ed17d4609771d6fb3a",
+        "cairn/devices/tester": "7c2a1859cc87d158b71bea64d4b58efdc0c8c6ca0f2ea525c5f56056e582d011",
+        "cairn/machines/learning_block": "e15724f626a14c3e15d5df3fc8aaae785f85216dfb9cb799c64972a8f2482133",
+        "cairn/machines/skill_block": "92c31986a43060046d24e02ef916b405edf64dbe2f7aa985246bba96d318fed1",
+        "cairn/tools/base": "885130ac09f53ef66e39b3e78b4cd95f8d20340fa3ddd5f14646247c6dfbfd18",
+        "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
+        "cairn/tools/proof_reads": "ecf476b6b410a8421d272f0c757d73b42cca8d1c4eea6ede523ab5614d8423ee",
+        "cairn/tools/validation_store": "30ce1a66e0b258eb2499dbb933a2a930e5a2fe74f19d4c675b13e3e32e5e1c71"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /tmp/cairn-instance-seal-697957-fo5iaagh/cairn and not in /home/akien/.cairn; all 10 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-734288-rmku5vab/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -67,43 +73,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 630588686,
-          "disk_bytes": 695934976,
-          "entries": 24522,
+          "bytes": 162266058,
+          "disk_bytes": 220618752,
+          "entries": 22812,
           "builds": 1,
-          "reuses": 1
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-599174031ff0/sealed"
-      },
-      "hollow": {
-        "f144131dee34": {
-          "skills/challenge/proofs/test_challenge_door.py": {
-            "approved": "plan"
-          },
-          "skills/challenge/proofs/test_challenge_wiring.py": {
-            "approved": "plan"
-          },
-          "skills/challenge/validations/test_challenge_door.json": {
-            "approved": "plan"
-          },
-          "skills/challenge/validations/test_challenge_wiring.json": {
-            "approved": "plan"
-          }
-        }
-      },
-      "hollow_fingerprint": {
-        "f144131dee34": "9520aec3709b0bfda7db42ead7683b12aac725770b56a7f4884cf16d1dfe806b"
-      },
-      "hollow_anchor": {
-        "f144131dee34": {
-          "anchor_rule": "journal",
-          "anchor_journal": "a61009024e156b682719a472760ea79033e82e0b",
-          "anchor_first_build": null,
-          "commit": "a61009024e156b682719a472760ea79033e82e0b"
-        }
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2f04e1813cb4/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

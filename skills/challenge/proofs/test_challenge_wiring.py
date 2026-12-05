@@ -29,13 +29,17 @@ sys.path.insert(0, str(REPO))
 
 from cairn.machines.skill_block import skill_block as sb  # noqa: E402
 
+# What this proof reads as text, declared so its seal stales when those bytes move
+# (a_proof_declares_what_it_reads_as_text, ticket d6b28bb73a08).
+SCANS = ["skills/challenge/SKILL.md"]
+
 # PROVES joined in f144131dee34: the proof had no seal standing over it (never sealed, or its
 # horizon closed), and that ticket seals it; clause 1 is the seal standing green over
 # the working tree, carried by every tooth below. No tooth removed.
-PROVES = {"f144131dee34": {"1": "test_the_door_this_skill_rides_actually_requires_it"}}
+PROVES = {"4b537fca8c64": {"1": "test_it_declares_every_file_it_reads_as_text", "2": "test_it_reads_only_its_own_component"},
+    "f144131dee34": {"1": "test_the_door_this_skill_rides_actually_requires_it"}}
 
 SKILL_MD = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
-INTENT_MD = (REPO / "skills" / "intent" / "SKILL.md").read_text(encoding="utf-8")
 
 # The five challenge questions as this skill asks them, mapped to the answer key
 # each one lands in inside the intent packet's `challenge` field. Written down
@@ -74,13 +78,13 @@ def test_no_live_clock_is_claimed():
 
 def test_the_two_skills_question_sets_cannot_drift():
     """This skill asks five questions; the intent packet carries five answer keys.
-    Two files, one meaning — nothing but this tooth holds them together, and an
-    answer key with no question behind it is a field nobody will ever fill honestly."""
+    Every question stands in this skill's text; that each key stands in the contract the
+    answers ride is the last tooth's, read through skill_block's public load_contract.
+    That /intent's SKILL.md names each key is skills/intent's own tooth since ticket
+    4b537fca8c64: a proof measures only its own component (RULE 1, outline 19.6; Q#222)."""
     for question, key in ANSWERS.items():
         assert re.search(re.escape(question), SKILL_MD, re.I), \
             f"question {question!r} vanished from this skill's text"
-        assert re.search(rf"`?{key}`?", INTENT_MD), \
-            f"answer key {key!r} is never named where /intent fills the packet"
 
 
 def test_the_door_this_skill_rides_actually_requires_it():
@@ -93,6 +97,23 @@ def test_the_door_this_skill_rides_actually_requires_it():
     for key in ANSWERS.values():
         assert key in c["requires"]["challenge"], \
             f"the contract's why no longer names answer key {key!r}"
+
+
+def test_it_declares_every_file_it_reads_as_text():
+    """Ticket 4b537fca8c64 clause 1: every repo file this proof reads as text is declared, in SCANS or by
+    import, so an edit to it stales this proof's seal (76a5e369f7b6). Read through the one shared
+    reader, cairn/tools/proof_reads (d039c5541d1a), the same one build_inspector's
+    a_proof_declares_what_it_reads_as_text sieve calls."""
+    from cairn.tools.proof_reads.proof_reads import uncovered_reads
+    got = uncovered_reads(__file__)
+    assert got == {}, f"read as text and declared nowhere: {got}"
+
+
+def test_it_reads_only_its_own_component():
+    """Ticket 4b537fca8c64 clause 2: every file this proof declares it reads lies in its own component,
+    skills/challenge/ (RULE 1, outline 19.6). With test_it_declares_every_file_it_reads_as_text (every read declared), no read leaves it."""
+    outside = [s for s in SCANS if not s.startswith("skills/challenge/")]
+    assert outside == [], f"declared reads outside skills/challenge/: {outside}"
 
 
 TEETH = [v for k, v in sorted(globals().items()) if k.startswith("test_")]

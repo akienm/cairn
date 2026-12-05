@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_cc_proofs_reach_no_other_device.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-03T17:29:08",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-05T12:49:54",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "red",
     "evidence": {
       "returncode": 1,
-      "wall_s": 0.483,
+      "wall_s": 0.386,
       "stdout_tail": "FAIL test_no_cc_file_imports_another_device: cc reaches into another device: cairn/devices/cc/proofs/test_a_launch_moves_off_a_held_instance.py:54 imports cairn.devices.system_rackmount.tools.host.host; cairn/devices/cc/proofs/test_an_idle_cc_session_is_told_it_has_mail.py:107 imports cairn.devices.system_rackmount.tools.host.host; cairn/devices/cc/proofs/test_superclaude_sets_cairn_user.py:115 imports cairn.devices.system_rackmount.tools.host.host; cairn/devices/cc/proofs/test_the_cc_device_names_its_host_through_the_system_device.py:103 imports cairn.devices.system_rackmount.tools.host.host; cairn/devices/cc/scripts/memory_sync.py:54 imports cairn.devices.system_rackmount.tools.host.host; cairn/devices/cc/shim.py:100 imports cairn.devices.system_rackmount.tools.host.host; cairn/devices/cc/superclaude.py:41 imports cairn.devices.system_rackmount.tools.host.host; cairn/devices/cc/superclaude.py:42 imports cairn.devices.system_rackmount.tools.launch\nPASS test_each_loader_still_judges\nPASS test_each_loader_loads_ccs_probes",
       "stderr_tail": "",
       "teeth_green": [
@@ -17,7 +17,7 @@
       "teeth_red": [
         "test_no_cc_file_imports_another_device"
       ],
-      "test": "test-7350102397c5",
+      "test": "test-d8c3a8ee25f9",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -33,23 +33,16 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-7350102397c5",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d8c3a8ee25f9",
       "scans": [
         "cairn/devices/cc/**/*.py"
       ],
-      "source_fingerprint": "a029bd1abf9ff0f6f54bdd2107b877ae7c5c4921b86ef2f45b80a54663e919bb",
+      "source_fingerprint": "7fc04cb23fbe8f5bb226b529645cf8e41a49b8deed5f5b59633ff25ae655feec",
       "fingerprint_closure": [
         "cairn/devices/cc/__init__.py",
         "cairn/devices/cc/learning.py",
@@ -89,6 +82,7 @@
         "cairn/devices/cc/proofs/test_the_bash_superclaude_is_gone.py",
         "cairn/devices/cc/proofs/test_the_cc_device_names_its_host_through_the_system_device.py",
         "cairn/devices/cc/proofs/test_the_prove_and_close_refuse_an_unready_hollow_before_crossing.py",
+        "cairn/devices/cc/proofs/test_the_restart_probe_is_armed.py",
         "cairn/devices/cc/proofs/test_the_shim_delivers_mail.py",
         "cairn/devices/cc/proofs/test_the_voyage_scripts_leave_the_commons_to_its_writer.py",
         "cairn/devices/cc/proofs/test_tmux_mode.py",
@@ -101,16 +95,16 @@
         "cairn/devices/cc/superclaude.py"
       ],
       "reached": {
-        "cairn/devices/tester": "fbb2cd19d65cfc7e02e1690dc2223f24e662571420c0488a70037f674ce0d404",
-        "cairn/tools/base": "ff865339c8dd561cd5bb47073058b1e17e1fdcc473e7e0b1b7932895520a73db",
+        "cairn/devices/tester": "7c2a1859cc87d158b71bea64d4b58efdc0c8c6ca0f2ea525c5f56056e582d011",
+        "cairn/tools/base": "885130ac09f53ef66e39b3e78b4cd95f8d20340fa3ddd5f14646247c6dfbfd18",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
-        "cairn/tools/scratch": "3f7e2fb549e5510e3e439d5f47f1a1e07d0a13bc307d65c19b97ca53c29b1fb5",
+        "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2576610-fpkgu3pz/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-465773-49nz_ywd/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -119,16 +113,25 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 159871701,
-          "disk_bytes": 216350720,
-          "entries": 22132,
+          "bytes": 162040536,
+          "disk_bytes": 220114944,
+          "entries": 22719,
           "builds": 1,
-          "reuses": 7
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-7350102397c5/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d8c3a8ee25f9/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "636e2fdeece8db7a8a4147f3042be0ddc46951847a5b937add06856a4b5b9889",
+        "opened": "2026-12-05T12:49:54",
+        "last_red": "2026-12-05T12:49:54",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-cc-proofs-test-cc-proofs-reach-no-other-device",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

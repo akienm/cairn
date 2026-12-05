@@ -16,10 +16,15 @@ import sys
 import tempfile
 from pathlib import Path
 
+# What this proof reads as text, declared so its seal stales when those bytes move
+# (a_proof_declares_what_it_reads_as_text, ticket d6b28bb73a08).
+SCANS = ["skills/intent/SKILL.md"]
+
 SKILL_MD = Path(__file__).resolve().parents[1] / "SKILL.md"
 GATE = "cairn/tools/intentions_model_compiler/recompile_gate.sh"
 
-PROVES = {"40e40e8e5d53": {"1": "test_the_intent_skill_pokes_its_own_checkouts_gate"}}
+PROVES = {"e19de769db1b": {"1": "test_it_declares_every_file_it_reads_as_text"},
+    "40e40e8e5d53": {"1": "test_the_intent_skill_pokes_its_own_checkouts_gate"}}
 
 
 def gate_commands(text: str) -> list[str]:
@@ -69,3 +74,13 @@ def _main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(_main())
+
+
+def test_it_declares_every_file_it_reads_as_text():
+    """Ticket e19de769db1b clause 1: every repo file this proof reads as text is declared, in SCANS or by
+    import, so an edit to it stales this proof's seal (76a5e369f7b6). Read through the one shared
+    reader, cairn/tools/proof_reads (d039c5541d1a), the same one build_inspector's
+    a_proof_declares_what_it_reads_as_text sieve calls."""
+    from cairn.tools.proof_reads.proof_reads import uncovered_reads
+    got = uncovered_reads(__file__)
+    assert got == {}, f"read as text and declared nowhere: {got}"

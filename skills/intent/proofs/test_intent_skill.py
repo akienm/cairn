@@ -44,6 +44,11 @@ from cairn.machines.learning_block.learning_block import DoorRefused, trace_path
 from cairn.machines.skill_block import skill_block as sb  # noqa: E402
 from cairn.tools.scratch.scratch import scratch_dir  # noqa: E402
 
+# What this proof reads as text, declared so its seal stales when those bytes move
+# (a_proof_declares_what_it_reads_as_text, ticket d6b28bb73a08).
+SCANS = ["skills/intent/SKILL.md",
+         "skills/intent/intention+why.json"]
+
 SKILL_MD = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
 CHARTER = json.loads((SKILL_DIR / "intention+why.json").read_text(encoding="utf-8"))
 CONTRACT = CHARTER["input_contract"]
@@ -91,6 +96,9 @@ GOOD = {
 # command lane and retired with it (ticket d547b4859f9a); clause (3) retired with the
 # ruling intake (ticket 640a7a48e1c5).
 PROVES = {
+    # e19de769db1b clause 2: the challenge answer keys are named here, read by this component
+    # (relocated from skills/challenge, RULE 1, Q#222).
+    "e19de769db1b": {"1": "test_it_declares_every_file_it_reads_as_text", "2": "test_the_five_challenge_keys_are_named_where_the_packet_is_filled"},
     # d23e1221c499: the trace is read through learning_block's name for it (a9709b744bf5).
     "d23e1221c499": {"2": "test_a_real_firing_against_the_REAL_charter_traces_and_finds"},
     # 0472a9aa9647: operator_inbox's own invoke names `cairn operator_inbox` with usage again.
@@ -175,6 +183,23 @@ def test_the_markdown_and_the_charter_cannot_drift():
     assert not extra, f"contract fields with no question behind them: {sorted(extra)}"
     assert re.search(r"\*\*challenge\*\*", SKILL_MD), \
         "contract field 'challenge' is never named in the packet section"
+
+
+def test_the_five_challenge_keys_are_named_where_the_packet_is_filled():
+    """The door requires five answers in `challenge`; an executor reading SKILL.md fills them only
+    if each key is named there. The key set is the door's own (_CHALLENGE_FIELDS), so a key
+    the door gains with no name in the markdown reds here. This read stood in
+    skills/challenge's proof until ticket e19de769db1b: a proof measures only its own
+    component (RULE 1, outline 19.6; Q#222), and SKILL.md is this one's."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("_intent_door", SKILL_DIR / "door.py")
+    door = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(door)
+    keys = tuple(door._CHALLENGE_FIELDS)
+    assert len(keys) == 5, f"the door requires {len(keys)} challenge answers, not five: {keys}"
+    for key in keys:
+        assert re.search(rf"\*\*{key}\*\*", SKILL_MD), \
+            f"answer key {key!r} is never named where /intent fills the packet"
 
 
 def test_every_contract_field_carries_its_why():
@@ -339,3 +364,13 @@ def _main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(_main())
+
+
+def test_it_declares_every_file_it_reads_as_text():
+    """Ticket e19de769db1b clause 1: every repo file this proof reads as text is declared, in SCANS or by
+    import, so an edit to it stales this proof's seal (76a5e369f7b6). Read through the one shared
+    reader, cairn/tools/proof_reads (d039c5541d1a), the same one build_inspector's
+    a_proof_declares_what_it_reads_as_text sieve calls."""
+    from cairn.tools.proof_reads.proof_reads import uncovered_reads
+    got = uncovered_reads(__file__)
+    assert got == {}, f"read as text and declared nowhere: {got}"

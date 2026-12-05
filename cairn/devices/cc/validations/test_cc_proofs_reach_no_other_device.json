@@ -2,22 +2,22 @@
   {
     "claim": "proof test_cc_proofs_reach_no_other_device.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-05T12:49:54",
+    "date": "2026-12-05T13:20:34",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.386,
-      "stdout_tail": "FAIL test_no_cc_file_imports_another_device: cc reaches into another device: cairn/devices/cc/proofs/test_a_launch_moves_off_a_held_instance.py:54 imports cairn.devices.system_rackmount.tools.host.host; cairn/devices/cc/proofs/test_an_idle_cc_session_is_told_it_has_mail.py:107 imports cairn.devices.system_rackmount.tools.host.host; cairn/devices/cc/proofs/test_superclaude_sets_cairn_user.py:115 imports cairn.devices.system_rackmount.tools.host.host; cairn/devices/cc/proofs/test_the_cc_device_names_its_host_through_the_system_device.py:103 imports cairn.devices.system_rackmount.tools.host.host; cairn/devices/cc/scripts/memory_sync.py:54 imports cairn.devices.system_rackmount.tools.host.host; cairn/devices/cc/shim.py:100 imports cairn.devices.system_rackmount.tools.host.host; cairn/devices/cc/superclaude.py:41 imports cairn.devices.system_rackmount.tools.host.host; cairn/devices/cc/superclaude.py:42 imports cairn.devices.system_rackmount.tools.launch\nPASS test_each_loader_still_judges\nPASS test_each_loader_loads_ccs_probes",
+      "returncode": 0,
+      "wall_s": 0.243,
+      "stdout_tail": "PASS test_no_cc_file_imports_another_device\nPASS test_a_reach_past_a_published_tool_still_reds\nPASS test_each_loader_still_judges\nPASS test_each_loader_loads_ccs_probes",
       "stderr_tail": "",
       "teeth_green": [
+        "test_no_cc_file_imports_another_device",
+        "test_a_reach_past_a_published_tool_still_reds",
         "test_each_loader_still_judges",
         "test_each_loader_loads_ccs_probes"
       ],
-      "teeth_red": [
-        "test_no_cc_file_imports_another_device"
-      ],
-      "test": "test-d8c3a8ee25f9",
+      "teeth_red": [],
+      "test": "test-2c1225aa76d2",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -27,23 +27,26 @@
         "tables": []
       },
       "conditions": {
-        "proof": "636e2fdeece8db7a8a4147f3042be0ddc46951847a5b937add06856a4b5b9889",
+        "proof": "d6f18b3b03493ce7174bf31eca789a49c7f6f7b9ad29b1dcfab8dd9857c9d6fd",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d8c3a8ee25f9",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2c1225aa76d2",
       "scans": [
-        "cairn/devices/cc/**/*.py"
+        "cairn/devices/cc/**/*.py",
+        "cairn/devices/*/tools/*/intention+why.json"
       ],
-      "source_fingerprint": "7fc04cb23fbe8f5bb226b529645cf8e41a49b8deed5f5b59633ff25ae655feec",
+      "source_fingerprint": "d8d0043c8b2c3c74c2052d3bd202bf1c643019e5cae7dca29757c475426f95f6",
       "fingerprint_closure": [
+        "cairn/devices/cairn/tools/scratch_bus/intention+why.json",
         "cairn/devices/cc/__init__.py",
         "cairn/devices/cc/learning.py",
         "cairn/devices/cc/probes/a_restart_leaves_a_slate_behind_it.py",
@@ -92,7 +95,13 @@
         "cairn/devices/cc/scripts/memory_sync.py",
         "cairn/devices/cc/scripts/sail.py",
         "cairn/devices/cc/shim.py",
-        "cairn/devices/cc/superclaude.py"
+        "cairn/devices/cc/superclaude.py",
+        "cairn/devices/codemother/tools/commons_client/intention+why.json",
+        "cairn/devices/db_domain/tools/client/intention+why.json",
+        "cairn/devices/librarian/tools/trees/intention+why.json",
+        "cairn/devices/system_rackmount/tools/host/intention+why.json",
+        "cairn/devices/system_rackmount/tools/launch/intention+why.json",
+        "cairn/devices/trouble/tools/store/intention+why.json"
       ],
       "reached": {
         "cairn/devices/tester": "7c2a1859cc87d158b71bea64d4b58efdc0c8c6ca0f2ea525c5f56056e582d011",
@@ -104,7 +113,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-465773-49nz_ywd/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-559380-_fsz6tcc/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -113,43 +122,36 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 162040536,
-          "disk_bytes": 220114944,
-          "entries": 22719,
+          "bytes": 162095207,
+          "disk_bytes": 220282880,
+          "entries": 22755,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d8c3a8ee25f9/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2c1225aa76d2/sealed"
       },
-      "reseal_ladder": {
+      "reseal_ruling": "58af23a92b7c",
+      "reseal_closed": {
         "proof_sha256": "636e2fdeece8db7a8a4147f3042be0ddc46951847a5b937add06856a4b5b9889",
         "opened": "2026-12-05T12:49:54",
         "last_red": "2026-12-05T12:49:54",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-cc-proofs-test-cc-proofs-reach-no-other-device",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-05T13:20:34",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "d6f18b3b03493ce7174bf31eca789a49c7f6f7b9ad29b1dcfab8dd9857c9d6fd"
       },
-      "hollow": {
-        "58af23a92b7c": {
-          "cairn/devices/cc/proofs/test_cc_proofs_reach_no_other_device.py": {
-            "approved": "plan"
-          }
-        }
-      },
-      "hollow_fingerprint": {
-        "58af23a92b7c": "7c00facff60cd12f943de303855b141f7f093d9342bbb239c7063d73a148752e"
-      },
-      "hollow_anchor": {
-        "58af23a92b7c": {
-          "anchor_rule": "journal",
-          "anchor_journal": "2326712d024bfdc95e81e879072d385f408d310e",
-          "anchor_first_build": null,
-          "commit": "2326712d024bfdc95e81e879072d385f408d310e"
-        }
+      "conditions_moved": {
+        "notified": "n-7c727688d00a",
+        "changed": [
+          "env",
+          "proof"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

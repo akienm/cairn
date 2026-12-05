@@ -1,0 +1,92 @@
+[
+  {
+    "claim": "proof test_an_answered_conflict_is_not_reopened.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-05T11:21:40",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "green",
+    "evidence": {
+      "returncode": 0,
+      "wall_s": 0.193,
+      "stdout_tail": "  PASS  test_an_answered_conflict_opens_no_question_and_is_named_answered\n  PASS  test_a_new_line_still_opens_and_an_open_question_is_still_reused\ngreen — 2 teeth: an answered conflict question stands for its outline line on a recheck, and only that line",
+      "stderr_tail": "",
+      "teeth_green": [
+        "test_an_answered_conflict_opens_no_question_and_is_named_answered",
+        "test_a_new_line_still_opens_and_an_open_question_is_still_reused"
+      ],
+      "teeth_red": [],
+      "test": "test-bc81aacd8368",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": []
+      },
+      "conditions": {
+        "proof": "db641deb3ad76084285523aa8289ed65c901d7731b782e0934ff4ce67d9f23f7",
+        "fixtures": "4d2354571af3798fabd15372218727e69cbb1ab5a6fc9ea01cfc7846ad28fe53",
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-bc81aacd8368",
+      "source_fingerprint": "e3c3d99a02ffbdea08520f3e9174e3757b20a6b7df19d8812a7833d4e9f6372c",
+      "fingerprint_closure": [
+        "cairn/devices/codemother/machines/outline_check/__init__.py",
+        "cairn/devices/codemother/machines/outline_check/joined.py",
+        "cairn/devices/codemother/machines/outline_check/outline_check.py",
+        "cairn/devices/codemother/machines/outline_check/proofs/test_an_answered_conflict_is_not_reopened.py",
+        "cairn/devices/codemother/machines/outline_check/proofs/test_the_outline_check_opens_a_question_per_conflict.py"
+      ],
+      "reached": {
+        "cairn/devices/codemother": "6576580d666b22b412ca40918a2de506fd41c9e4c76c730fc39feb2d622e9d29",
+        "cairn/devices/codemother/tools/commons_client": "28347061e4f4870de3b716494524889cc4b39d0f2680ae96e7481278ed803acb",
+        "cairn/devices/tester": "7c2a1859cc87d158b71bea64d4b58efdc0c8c6ca0f2ea525c5f56056e582d011",
+        "cairn/machines/rehearsal": "e2481257a76ba2c00dd041f31fa44907f5d47440e4e7457cbe70db95f0682c0f",
+        "cairn/tools/artifact": "d01036b2fe30dc6703f23f927c7f8a9057d36d6cb964e44e00743699fb891ce4",
+        "cairn/tools/base": "885130ac09f53ef66e39b3e78b4cd95f8d20340fa3ddd5f14646247c6dfbfd18",
+        "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
+        "cairn/tools/chain": "368c919a7caa40a2d4a45bf6392c37b76ac1c4700eacaf08c3829c5eee6e5132",
+        "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
+        "cairn/tools/orient": "8b7a92f967add79515a266724d53fdc572e0f27204f953d3aa26e1b8f5c5cf81",
+        "cairn/tools/question": "c515de47c6f355455cc9c50694f0099b4fb6253ef57a6bdc47602b348df69922",
+        "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
+        "cairn/tools/system_word": "f797803c12af24d5034ab8e463653c3ad3cad1ea99fb7a633ae32d9ee3efe80b",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-396288-dlyrpn47/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 161879307,
+          "disk_bytes": 219881472,
+          "entries": 22695,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-bc81aacd8368/sealed"
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

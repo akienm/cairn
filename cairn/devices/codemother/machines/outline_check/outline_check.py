@@ -341,7 +341,8 @@ def check(ticket: str, *, reader: Callable = claude_reader, root: Path | str | N
               "outline_path": str(outline_path), "outline_sha256": _sha(o_bytes),
               "ticket_sha256": _sha(ticket_bytes), "touches": [], "conflicts": [],
               "open_questions": [], "unresolved": [], "questions_opened": [],
-              "questions_already_open": [], "misquoted": []}
+              "questions_already_open": [], "questions_already_answered": [],
+              "misquoted": []}
     qids: list[str] = []
     if doc is None:
         record["lacks"] = lacks
@@ -414,14 +415,21 @@ def _open_what_stands(ticket: str, record: dict, qroot: Path) -> list[str]:
     ticket. A conflict reuses only a question this check opened (its marker is the outline
     line as quoted). An open Q#n reuses any open question on the ticket naming that Q#n,
     whoever opened it (ticket e1d3fd0f2aab: Q#119 and Q#116 each stood twice, once by hand).
+    A conflict whose question this check opened is already answered stands on that answer
+    and opens nothing (ticket a0648e1d1477: Q#225 re-opened the line Q#221 had answered).
     Returns the question id standing for each, in order."""
     open_now = Q.open_for(ticket, root=qroot)
     standing = [q for q in open_now if q.get("source") == SOURCE]
+    settled = [q for q in Q.for_ticket(ticket, root=qroot)
+               if q.get("resolved") and q.get("source") == SOURCE]
 
     qids: list[str] = []
 
     def already(marker: str) -> str | None:
         return next((q["id"] for q in standing if marker in q.get("question", "")), None)
+
+    def answered(marker: str) -> str | None:
+        return next((q["id"] for q in settled if marker in q.get("question", "")), None)
 
     def names(n: int) -> str | None:
         pat = re.compile(rf"Q#{n}(?!\d)")
@@ -431,6 +439,11 @@ def _open_what_stands(ticket: str, record: dict, qroot: Path) -> list[str]:
         qid = already(f'"{c["text"]}"')
         if qid:
             record["questions_already_open"].append(qid)
+            qids.append(qid)
+            continue
+        qid = answered(f'"{c["text"]}"')
+        if qid:
+            record.setdefault("questions_already_answered", []).append(qid)
             qids.append(qid)
             continue
         q = Q.open_question(ticket, _conflict_q(ticket, c),

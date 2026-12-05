@@ -26,7 +26,8 @@ def uncovered_reads(proof):
 PROVES = {"d039c5541d1a": {
     "1": "test_an_undeclared_read_is_named_with_its_line",
     "2": "test_a_read_declared_in_scans_or_imported_is_not_named",
-    "3": "test_a_read_built_at_runtime_is_never_named"}}
+    "3": "test_a_read_built_at_runtime_is_never_named"},
+    "83fb22369c2d": {"1": "test_a_read_through_a_local_name_inside_a_def_is_named"}}
 
 
 def _repo(root: Path, proof_body: str) -> Path:
@@ -78,6 +79,22 @@ def test_a_read_built_at_runtime_is_never_named():
         proof = _repo(Path(tmp).resolve(), body)
         got = uncovered_reads(proof)
         assert got == {}, got
+
+
+def test_a_read_through_a_local_name_inside_a_def_is_named():
+    """Ticket 83fb22369c2d clause 1: a path bound to a local name inside a def, then read through that
+    name, is named with its line. Measured 2026-12-05: the reader walked each def's body in
+    module scope, where the local name did not resolve, and marked the call seen there, so the
+    def's own scope never judged it and the read was named nowhere."""
+    with tempfile.TemporaryDirectory() as tmp:
+        body = ("from pathlib import Path\n"
+                "HERE = Path(__file__).resolve().parent.parent\n"
+                "def test_it():\n"
+                "    data = HERE / 'data.json'\n"
+                "    assert data.read_text()\n")
+        proof = _repo(Path(tmp).resolve(), body)
+        got = uncovered_reads(proof)
+        assert got == {"cairn/tools/thing/data.json": 5}, got
 
 
 if __name__ == "__main__":

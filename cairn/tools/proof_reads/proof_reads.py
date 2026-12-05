@@ -183,7 +183,9 @@ def _text_reads_of(source: str, proof: str) -> tuple[list[tuple[int, tuple]], in
     reads, residue, seen = [], 0, set()
     for scope, env in scopes:
         body = scope.body
-        stack = list(body)
+        # A def in this scope is its own scope: walked here, its calls would be judged with this
+        # scope's names and marked seen before its own locals could resolve them.
+        stack = [n for n in body if not isinstance(n, (_ast.FunctionDef, _ast.AsyncFunctionDef))]
         nodes = []
         while stack:                       # this scope's nodes, never a nested function's
             n = stack.pop(0)

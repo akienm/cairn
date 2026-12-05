@@ -17,7 +17,11 @@ from pathlib import Path
 _REPO_ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(_REPO_ROOT))
 
-from cairn.tools.proof_reads.proof_reads import uncovered_reads
+def uncovered_reads(proof):
+    """The tool, resolved at call time: a hollow reading that reverts it reds each tooth
+    with a FAIL line rather than crashing this proof's import block."""
+    from cairn.tools.proof_reads.proof_reads import uncovered_reads as _reader
+    return _reader(proof)
 
 PROVES = {"d039c5541d1a": {
     "1": "test_an_undeclared_read_is_named_with_its_line",

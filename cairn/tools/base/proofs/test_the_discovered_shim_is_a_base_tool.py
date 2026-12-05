@@ -18,6 +18,7 @@ if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 PROVES = {
+    "cb5990ef620d": {"1": "test_it_declares_every_file_it_reads_as_text", "2": "test_it_reads_only_its_own_component"},
     "2438292fae7c": {
         "1": "test_the_shim_stands_in_base_and_not_in_the_heartbeat",
         "2": "test_nothing_names_the_old_address",
@@ -31,11 +32,12 @@ PROVES = {
 
 # Teeth 1 and 4 read these as text; declared, so the seal stales when their bytes move.
 SCANS = ["cairn/tools/base/discovered.py",
-         "cairn/devices/cairn/machines/ground_loop/intention+why.json"]
+         "cairn/tools/base/intention+why.json"]
 
 _OLD = "cairn.devices.cairn.machines." + "ground_loop.discovered"
 _NEW_FILE = _REPO_ROOT / "cairn" / "tools" / "base" / "discovered.py"
 _OLD_FILE = _REPO_ROOT / "cairn" / "devices" / "cairn" / "machines" / "ground_loop" / "discovered.py"
+_BASE_CHARTER = _REPO_ROOT / "cairn" / "tools" / "base" / "intention+why.json"
 
 
 def test_the_shim_stands_in_base_and_not_in_the_heartbeat():
@@ -64,17 +66,30 @@ def test_the_live_sieve_reads_no_reach_to_the_old_address():
     assert not rows, f"reaches into the heartbeat for the shim: {rows}"
 
 
-def _interface(rel: str) -> list:
-    return json.loads((_REPO_ROOT / rel / "intention+why.json").read_text(encoding="utf-8")).get(
-        "public_interface", [])
-
-
 def test_the_charters_publish_it_from_base():
-    base = _interface("cairn/tools/base")
+    """Base's own charter publishes the shim. Its other half, that ground_loop's charter no longer
+    lists it, left with ticket cb5990ef620d: it read another component's file (Q#223, RULE 1), and
+    stands as ground_loop's own proof,
+    cairn/devices/cairn/machines/ground_loop/proofs/test_ground_loop_publishes_no_shim.py."""
+    base = json.loads(_BASE_CHARTER.read_text(encoding="utf-8")).get("public_interface", [])
     assert "cairn.tools.base.discovered" in base, "base's public_interface does not list discovered"
-    loop = _interface("cairn/devices/cairn/machines/ground_loop")
-    stale = [m for m in loop if m in (_OLD, "cairn.devices.cairn.machines.ground_loop" + ".loop")]
-    assert not stale, f"ground_loop's public_interface still lists {stale}"
+
+
+def test_it_declares_every_file_it_reads_as_text():
+    """Ticket cb5990ef620d clause 1: every repo file this proof reads as text is declared, in SCANS or by
+    import, so an edit to it stales this proof's seal (76a5e369f7b6). Read through the one shared
+    reader, cairn/tools/proof_reads (d039c5541d1a), the same one build_inspector's
+    a_proof_declares_what_it_reads_as_text sieve calls."""
+    from cairn.tools.proof_reads.proof_reads import uncovered_reads
+    got = uncovered_reads(__file__)
+    assert got == {}, f"read as text and declared nowhere: {got}"
+
+
+def test_it_reads_only_its_own_component():
+    """Ticket cb5990ef620d clause 2: every file this proof declares it reads lies in its own component,
+    cairn/tools/base/ (RULE 1, outline 19.6). With test_it_declares_every_file_it_reads_as_text (every read declared), no read leaves it."""
+    outside = [s for s in SCANS if not s.startswith("cairn/tools/base/")]
+    assert outside == [], f"declared reads outside cairn/tools/base/: {outside}"
 
 
 if __name__ == "__main__":

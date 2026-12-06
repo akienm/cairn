@@ -19,7 +19,13 @@ from pathlib import Path
 SKILL_MD = Path(__file__).resolve().parents[1] / "SKILL.md"
 GATE = "cairn/tools/intentions_model_compiler/recompile_gate.sh"
 
-PROVES = {"40e40e8e5d53": {"3": "test_the_design_skill_pokes_its_own_checkouts_gate"}}
+# What this proof reads as text, declared so its seal stales when those bytes move
+# (ticket 192419604286; the reader is cairn/tools/proof_reads).
+SCANS = ["skills/design/SKILL.md"]
+
+PROVES = {
+    "192419604286": {"1": "test_it_declares_every_file_it_reads_as_text", "2": "test_it_reads_only_its_own_component"},
+    "40e40e8e5d53": {"3": "test_the_design_skill_pokes_its_own_checkouts_gate"}}
 
 
 def gate_commands(text: str) -> list[str]:
@@ -67,5 +73,31 @@ def _main() -> int:
     return 0
 
 
+def test_it_declares_every_file_it_reads_as_text():
+    """Ticket 192419604286 clause 1: every repo file this proof reads as text is declared, in SCANS or by
+    import, so an edit to it stales this proof's seal. Read through the one shared reader,
+    cairn/tools/proof_reads (d039c5541d1a), the same one build_inspector's
+    a_proof_declares_what_it_reads_as_text sieve calls."""
+    from cairn.tools.proof_reads.proof_reads import uncovered_reads
+    got = uncovered_reads(__file__)
+    assert got == {}, f"read as text and declared nowhere: {got}"
+
+
+def test_it_reads_only_its_own_component():
+    """Ticket 192419604286 clause 2: every file this proof declares it reads lies in its own component,
+    skills/design/ (RULE 1, outline 19.6). With test_it_declares_every_file_it_reads_as_text (every read declared), no read leaves it."""
+    outside = [s for s in SCANS if not s.startswith("skills/design/")]
+    assert outside == [], f"declared reads outside skills/design/: {outside}"
+
+
 if __name__ == "__main__":
-    raise SystemExit(_main())
+    _rc = _main()
+    # The SCANS teeth run here, after the runner above, which calls a fixed list and would never reach them.
+    for _tooth in (test_it_declares_every_file_it_reads_as_text, test_it_reads_only_its_own_component):
+        try:
+            _tooth()
+            print(f"  PASS   {_tooth.__name__}")
+        except AssertionError as _exc:
+            print(f"  RED    {_tooth.__name__}: {_exc}")
+            _rc = 1
+    raise SystemExit(_rc)

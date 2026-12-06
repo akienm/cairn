@@ -16,7 +16,14 @@ _REPO_ROOT = Path(__file__).resolve().parents[3]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
+# What this proof reads as text, declared so its seal stales when those bytes move
+# (ticket 62aa183d602c; the reader is cairn/tools/proof_reads).
+SCANS = ["skills/tellmeabout/__init__.py",
+         "skills/tellmeabout/proofs/test_tellmeabout.py",
+         "skills/tellmeabout/tellmeabout.py"]
+
 PROVES = {
+    "62aa183d602c": {"1": "test_it_declares_every_file_it_reads_as_text", "2": "test_it_reads_only_its_own_component"},
     "def08e6af7cb": {
         "1": "test_no_file_reaches_trouble_but_its_tool",
         "2": "test_the_live_sieve_reads_no_row_under_tellmeabout",
@@ -55,6 +62,23 @@ def test_the_store_named_is_the_tools_store():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     assert mod._trouble_store() == store_root(), (mod._trouble_store(), store_root())
+
+
+def test_it_declares_every_file_it_reads_as_text():
+    """Ticket 62aa183d602c clause 1: every repo file this proof reads as text is declared, in SCANS or by
+    import, so an edit to it stales this proof's seal. Read through the one shared reader,
+    cairn/tools/proof_reads (d039c5541d1a), the same one build_inspector's
+    a_proof_declares_what_it_reads_as_text sieve calls."""
+    from cairn.tools.proof_reads.proof_reads import uncovered_reads
+    got = uncovered_reads(__file__)
+    assert got == {}, f"read as text and declared nowhere: {got}"
+
+
+def test_it_reads_only_its_own_component():
+    """Ticket 62aa183d602c clause 2: every file this proof declares it reads lies in its own component,
+    skills/tellmeabout/ (RULE 1, outline 19.6). With test_it_declares_every_file_it_reads_as_text (every read declared), no read leaves it."""
+    outside = [s for s in SCANS if not s.startswith("skills/tellmeabout/")]
+    assert outside == [], f"declared reads outside skills/tellmeabout/: {outside}"
 
 
 if __name__ == "__main__":

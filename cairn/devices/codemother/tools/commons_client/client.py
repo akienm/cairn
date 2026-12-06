@@ -13,7 +13,8 @@ the house commons (Law 6). This is the one call a builder's code makes in its pl
 An act that writes several records (a cast: its plan, state, log and the berths it carries) calls
 ``write_all`` so they land as one commit or not at all (outline 9.4.15.1, ticket 9e3cdcd69897).
 
-UNDER THE HOUSE COMMONS (the repo's sibling CairnCommons, or ``house=`` a proof names) the write is
+UNDER THE HOUSE COMMONS (``house()``: the box's house, whatever checkout this code runs from; or
+``house=`` / ``HOUSE`` a proof names) the write is
 one ask of ``devices/codemother/0/machines/commons/queueme`` over ``bus_client.reach('codemother')``
 with ``{writes: [{path relative to the commons root, verb, content}], why}``. The caller writes
 nothing to the tree; the machine writes it through the artifact door, commits, pushes, and the sha
@@ -32,6 +33,8 @@ may import it (RULE 1). It imports nothing of codemother's own: it speaks to her
 
 from __future__ import annotations
 
+import importlib.metadata
+import json
 import os
 from pathlib import Path
 
@@ -40,7 +43,37 @@ VERB = "machines/commons/queueme"
 SENDER = "commons_client"
 TIMEOUT_S = 120.0
 _REPO = Path(__file__).resolve().parents[5]
-HOUSE = _REPO.parent / "CairnCommons"
+HOUSE: Path | None = None    # a proof names its scratch house here; None reads house()
+HOUSE_ENV = "CAIRN_COMMONS_CLIENT_HOUSE"
+
+
+def house() -> Path:
+    """The box's house commons, whatever checkout this code runs from (ticket 0f0ef29552ee).
+
+    ``CAIRN_COMMONS_CLIENT_HOUSE`` when set; else the sibling CairnCommons of the checkout the
+    installed ``cairn`` package points at (its editable install's ``direct_url.json``, the anchor
+    the bus reads its house root from, ticket 3deafc9e36de); else this code's own sibling.
+    Measured 2026-12-06: with the code's sibling as the house, a retire run from a worktree's
+    module wrote the real house by hand, unjournaled, because the house read as "anywhere else"."""
+    env = os.environ.get(HOUSE_ENV)
+    if env:
+        return Path(env).expanduser().resolve()
+    try:
+        doc = json.loads(importlib.metadata.distribution("cairn").read_text("direct_url.json") or "{}")
+    except (importlib.metadata.PackageNotFoundError, OSError, ValueError):
+        doc = {}
+    url = str(doc.get("url") or "")
+    if (doc.get("dir_info") or {}).get("editable") and url.startswith("file://"):
+        from urllib.parse import urlparse
+        from urllib.request import url2pathname
+        return Path(url2pathname(urlparse(url).path)).resolve().parent / "CairnCommons"
+    return _REPO.parent / "CairnCommons"
+
+
+def _house_root(named) -> Path:
+    if named is not None:
+        return Path(named).resolve()
+    return Path(HOUSE if HOUSE is not None else house()).resolve()
 
 
 class CommonsAskRefused(RuntimeError):
@@ -70,7 +103,7 @@ def write_all(writes, why: str, *, bus=None, house: str | os.PathLike | None = N
     writes any, so a refusal of one is a refusal of all. The writes under any other root go through
     the artifact door only after that ask is accepted, so a refused, bounced or silent ask leaves
     nothing written anywhere. With no house write there is no ask and the return is None."""
-    root = Path(house if house is not None else HOUSE).resolve()
+    root = _house_root(house)
     asked: list[dict] = []
     local: list[tuple[Path, str, str]] = []
     for path, verb, content in writes:
@@ -102,7 +135,7 @@ def commit_all(commits, why: str, *, bus=None, house: str | os.PathLike | None =
     journaled with that verb by that writer, and refuses the whole ask otherwise. Paths under
     the house commons ride one commit-only ask and the commit's sha is returned; anywhere else
     there is nothing to commit, no ask is sent and the return is None."""
-    root = Path(house if house is not None else HOUSE).resolve()
+    root = _house_root(house)
     asked: list[dict] = []
     for path, verb, writer in commits:
         p = Path(path)

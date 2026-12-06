@@ -1,0 +1,85 @@
+[
+  {
+    "claim": "proof test_a_join_to_the_nodes_is_read_where_the_leaf_is.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-06T02:57:01",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "green",
+    "evidence": {
+      "returncode": 0,
+      "wall_s": 1.177,
+      "stdout_tail": "  ok   test_find_over_a_live_leaf_reads_live_after_a_scratch_leaf\n  ok   test_nearest_over_a_live_leaf_reads_live_after_a_scratch_leaf\n  ok   test_a_leaf_this_run_created_reads_its_own_rows\n  ok   test_every_leaf_and_node_join_routes_by_its_leaf\nGREEN - 4/4 teeth",
+      "stderr_tail": "",
+      "teeth_green": [
+        "test_find_over_a_live_leaf_reads_live_after_a_scratch_leaf",
+        "test_nearest_over_a_live_leaf_reads_live_after_a_scratch_leaf",
+        "test_a_leaf_this_run_created_reads_its_own_rows",
+        "test_every_leaf_and_node_join_routes_by_its_leaf"
+      ],
+      "teeth_red": [],
+      "test": "test-b38ffccbe6f7",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": []
+      },
+      "conditions": {
+        "proof": "e81d6ae105d12b3c16aa48081d9a1c8656c7da507c20e210df09d2b30a6faca9",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b38ffccbe6f7",
+      "scans": [
+        "cairn/devices/librarian/tools/trees/trees.py"
+      ],
+      "source_fingerprint": "d5357ed79eabb55b127cada00508fae963b6edbc8dabb2b8ac47a1a532c7f091",
+      "fingerprint_closure": [
+        "cairn/devices/librarian/tools/trees/proofs/test_a_join_to_the_nodes_is_read_where_the_leaf_is.py",
+        "cairn/devices/librarian/tools/trees/trees.py"
+      ],
+      "reached": {
+        "cairn/devices/db_domain": "5fc87458830351bf8b2f4604046d1f0b743313a71f7218b03c430df14ab8e762",
+        "cairn/devices/db_domain/tools/client": "b0814db618f238e9ebf2d3bca0255bf1a5e38fc74df16f04989f0c779a2d7a3e",
+        "cairn/devices/librarian": "564cbf3076f6008472bbd5bbf86d89b72947d7ea4d857cfe83e2a67363ef690a",
+        "cairn/devices/tester": "7c2a1859cc87d158b71bea64d4b58efdc0c8c6ca0f2ea525c5f56056e582d011",
+        "cairn/tools/base": "d8fde540c1bcd730f16b049dba2f42ef5e4feca49ccb5b0d4e9ecae6bd677ff4"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1854606-udg62ml5/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 163062818,
+          "disk_bytes": 222433280,
+          "entries": 23144,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b38ffccbe6f7/sealed"
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

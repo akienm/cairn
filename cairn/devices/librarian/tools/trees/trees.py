@@ -306,6 +306,7 @@ def _leaf_rows(*, table: str, conn,
         params = (time_window[0], time_window[1])
     return store.query(sql,
         tables={"leaf": table, "embed": EMBEDDINGS_TABLE, "node": NODES_TABLE},
+        route_by={table},
         params=params, conn=conn,
     )
 
@@ -465,7 +466,8 @@ def find(key: str, *, table: str, conn=None) -> list[dict]:
         "SELECT n.node_id, l.key, n.content, n.provenance, n.standing, l.meta, l.created "
         "FROM {leaf} l JOIN {node} n ON l.node_id = n.node_id "
         "WHERE l.key = %s ORDER BY l.created DESC",
-        tables={"leaf": table, "node": NODES_TABLE}, params=(key,), conn=conn)
+        tables={"leaf": table, "node": NODES_TABLE}, params=(key,), conn=conn,
+        route_by={table})
 
 
 def corroborate(node_id: str, question: str, *, promote_at: int,

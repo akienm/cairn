@@ -36,6 +36,7 @@ from __future__ import annotations
 import importlib.metadata
 import json
 import os
+import re
 from pathlib import Path
 
 HOLDER = "codemother"
@@ -64,10 +65,17 @@ def house() -> Path:
         doc = {}
     url = str(doc.get("url") or "")
     if (doc.get("dir_info") or {}).get("editable") and url.startswith("file://"):
-        from urllib.parse import urlparse
-        from urllib.request import url2pathname
-        return Path(url2pathname(urlparse(url).path)).resolve().parent / "CairnCommons"
+        return Path(_file_url_path(url)).resolve().parent / "CairnCommons"
     return _REPO.parent / "CairnCommons"
+
+
+def _file_url_path(url: str) -> str:
+    """The local path a ``file://`` URL names, read with urllib.parse alone (urllib's request module is the
+    inference door's import, which sole_path_holds keeps to one place). A Windows drive URL,
+    ``file:///C:/Users/...``, parses to ``/C:/Users/...``; the slash before the drive is dropped."""
+    from urllib.parse import unquote, urlparse
+    p = unquote(urlparse(url).path)
+    return p[1:] if re.match(r"/[A-Za-z]:", p) else p
 
 
 def _house_root(named) -> Path:

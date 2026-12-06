@@ -89,6 +89,12 @@ def test_a_write_under_the_named_house_asks_and_a_write_elsewhere_rides_the_door
 
 def test_with_no_name_the_house_is_the_installed_checkouts_sibling():
     client = _client()
+    # the install URL's three forms, as strings: no Windows box needed to measure the Windows one
+    for url, path in (("file:///C:/Users/akien/dev/src/cairn", "C:/Users/akien/dev/src/cairn"),
+                      ("file:///home/akien/dev/src/cairn", "/home/akien/dev/src/cairn"),
+                      ("file:///home/a%20b/cairn", "/home/a b/cairn")):
+        got = client._file_url_path(url)
+        assert got == path, f"{url} reads as {got!r}, not {path!r}"
     was_env = os.environ.pop(_ENV, None)
     try:
         try:
@@ -97,9 +103,11 @@ def test_with_no_name_the_house_is_the_installed_checkouts_sibling():
             doc = {}
         url = str(doc.get("url") or "")
         if (doc.get("dir_info") or {}).get("editable") and url.startswith("file://"):
-            from urllib.parse import urlparse
-            from urllib.request import url2pathname
-            want = Path(url2pathname(urlparse(url).path)).resolve().parent / "CairnCommons"
+            from urllib.parse import unquote, urlsplit
+            local = unquote(urlsplit(url).path)
+            if len(local) > 2 and local[0] == "/" and local[2] == ":":
+                local = local[1:]
+            want = Path(local).resolve().parent / "CairnCommons"
         else:
             want = _REPO_ROOT.parent / "CairnCommons"
         got = client.house()

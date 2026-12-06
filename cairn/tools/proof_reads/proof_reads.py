@@ -158,6 +158,116 @@ def _text_read_glob(node, env: dict, proof: str):
     return None
 
 
+_TEXT_READ_CAP = 256   # roots a read may stand for before it is left in the residue unjudged
+
+
+def _text_read_many(node, env: dict) -> list:
+    """``[(name, candidates)]`` for each name ``node`` reads, directly or through the local names
+    it reads, that a loop binds to several roots."""
+    import ast as _ast
+    out, seen, stack = [], set(), [(node, 0)]
+    while stack:
+        n, depth = stack.pop()
+        if depth > 20:
+            continue
+        for c in _ast.walk(n):
+            if isinstance(c, _ast.Name) and c.id not in seen:
+                seen.add(c.id)
+                b = env.get(c.id)
+                if isinstance(b, tuple) and b and b[0] == "many":
+                    out.append((c.id, b[1]))
+                elif isinstance(b, _ast.AST):
+                    stack.append((b, depth + 1))
+    return out
+
+
+def _text_read_envs(node, env: dict) -> list:
+    """One env per combination of the roots the names in ``node`` stand for; ``[env]`` when none
+    stands for several, ``[]`` past _TEXT_READ_CAP combinations."""
+    import itertools
+    many = _text_read_many(node, env)
+    if not many:
+        return [env]
+    count = 1
+    for _name, cands in many:
+        count *= len(cands)
+    if count > _TEXT_READ_CAP:
+        return []
+    envs = []
+    for combo in itertools.product(*[c for _n, c in many]):
+        e = dict(env)
+        e.update({name: v for (name, _c), v in zip(many, combo)})
+        envs.append(e)
+    return envs
+
+
+def _text_read_iter(node, env: dict, proof: str, depth: int = 0) -> list:
+    """Every path, glob or string a loop's iterable reaches, statically: ``<path>.glob/rglob(pat)``
+    and ``glob.glob(<path>)`` (_text_read_glob), ``<path>.iterdir()``, a literal list, tuple or
+    set, a name bound to one, either branch of a conditional, and the file names os.walk yields
+    (``*``); wrapped in sorted/list/set/tuple/reversed or not. Empty when nothing resolves."""
+    import ast as _ast
+    if depth > 20:
+        return []
+    while isinstance(node, _ast.Call) and isinstance(node.func, _ast.Name) \
+            and node.func.id in ("sorted", "list", "set", "tuple", "reversed") and node.args:
+        node = node.args[0]
+    if isinstance(node, _ast.IfExp):
+        return (_text_read_iter(node.body, env, proof, depth + 1)
+                + _text_read_iter(node.orelse, env, proof, depth + 1))
+    if isinstance(node, (_ast.List, _ast.Tuple, _ast.Set)):
+        out = []
+        for elt in node.elts:
+            for e in _text_read_envs(elt, env):
+                v = _text_read_resolve(elt, e, proof)
+                if v is not None and v[0] in ("path", "glob", "str") and v[1]:
+                    out.append(v)
+        return out
+    if isinstance(node, _ast.Name):
+        b = env.get(node.id)
+        if b == ("walkfiles",):
+            return [("str", "*")]
+        if isinstance(b, _ast.AST):
+            return _text_read_iter(b, env, proof, depth + 1)
+        return []
+    if isinstance(node, _ast.Call) and isinstance(node.func, _ast.Attribute) \
+            and node.func.attr == "iterdir" and not node.args:
+        out = []
+        for e in _text_read_envs(node.func.value, env):
+            base = _text_read_resolve(node.func.value, e, proof)
+            if base is not None and base[0] in ("path", "glob"):
+                out.append(("glob", base[1] + "/*"))
+        return out
+    out = []
+    for e in _text_read_envs(node, env):
+        g = _text_read_glob(node, e, proof)
+        if g is not None:
+            out.append(g)
+    return out
+
+
+def _text_read_walk(node, env: dict, proof: str) -> list:
+    """The roots ``os.walk(<root>)`` walks, when the iterable is that call over a resolvable root."""
+    import ast as _ast
+    while isinstance(node, _ast.Call) and isinstance(node.func, _ast.Name) \
+            and node.func.id in ("sorted", "list") and node.args:
+        node = node.args[0]
+    if not (isinstance(node, _ast.Call) and node.args):
+        return []
+    f = node.func
+    if not ((isinstance(f, _ast.Attribute) and f.attr == "walk" and isinstance(f.value, _ast.Name)
+             and f.value.id == "os") or (isinstance(f, _ast.Name) and f.id == "walk")):
+        return []
+    out = []
+    for e in _text_read_envs(node.args[0], env):
+        v = _text_read_resolve(node.args[0], e, proof)
+        if v is not None and v[0] == "path":
+            out.append(v[1])
+        elif v is not None and v[0] == "str" and os.path.isabs(v[1]):
+            out.append(os.path.normpath(v[1]))
+    return out
+
+
 _TEXT_READ_ATTRS = ("read_text", "read_bytes")
 
 
@@ -198,11 +308,25 @@ def _text_reads_of(source: str, proof: str) -> tuple[list[tuple[int, tuple]], in
                     and isinstance(n.targets[0], _ast.Name):
                 env[n.targets[0].id] = n.value
             if isinstance(n, (_ast.For, _ast.comprehension)) and isinstance(n.target, _ast.Name):
-                g = _text_read_glob(n.iter, env, proof)
-                if g is not None:
-                    env[n.target.id] = g
+                cands = list(dict.fromkeys(_text_read_iter(n.iter, env, proof)))
+                if len(cands) == 1:
+                    env[n.target.id] = cands[0]
+                elif cands:            # a loop over several roots: each read is judged once per root
+                    env[n.target.id] = ("many", cands)
                 else:
                     env.pop(n.target.id, None)
+            elif isinstance(n, (_ast.For, _ast.comprehension)) and isinstance(n.target, _ast.Tuple):
+                names = [x.id if isinstance(x, _ast.Name) else None for x in n.target.elts]
+                for name in names:
+                    if name:
+                        env.pop(name, None)
+                roots = list(dict.fromkeys(_text_read_walk(n.iter, env, proof)))
+                if roots and len(names) == 3:   # for dirpath, dirs, files in os.walk(<root>)
+                    tops = [("glob", r + "/**") for r in roots]
+                    if names[0]:
+                        env[names[0]] = tops[0] if len(tops) == 1 else ("many", tops)
+                    if names[2]:
+                        env[names[2]] = ("walkfiles",)
         for n in nodes:
             if not isinstance(n, _ast.Call) or id(n) in seen:
                 continue
@@ -220,11 +344,16 @@ def _text_reads_of(source: str, proof: str) -> tuple[list[tuple[int, tuple]], in
             if target is None:
                 continue
             seen.add(id(n))
-            v = _text_read_resolve(target, env, proof)
-            if v is None or v[0] == "str" and not v[1]:
+            vals = []
+            for e in _text_read_envs(target, env):
+                v = _text_read_resolve(target, e, proof)
+                if v is not None and v[0] in ("path", "glob", "str") and v[1]:
+                    vals.append(v)
+            if not vals:
                 residue += 1
                 continue
-            reads.append((n.lineno, v))
+            for v in dict.fromkeys(vals):
+                reads.append((n.lineno, v))
     return reads, residue
 
 

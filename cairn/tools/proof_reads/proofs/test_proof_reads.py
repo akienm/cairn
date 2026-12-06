@@ -1,7 +1,8 @@
 """The proof_reads tool names each repo file a proof reads as text and declares nowhere, measured
 over a scratch repo, never over the live one.
 
-Three teeth, one per clause of the ticket that moved the reader here from build_inspector's
+Teeth for ticket 419c7ef64dad (a read through a walker over a literal root) follow the first
+four. The first three are one per clause of the ticket that moved the reader here from build_inspector's
 d6b28bb73a08 build: an undeclared read is named with its line; the same read declared in SCANS,
 or imported, is not; and a read whose path is built at runtime is never named (it cannot be
 resolved statically, so naming it would be a guess).
@@ -27,7 +28,12 @@ PROVES = {"d039c5541d1a": {
     "1": "test_an_undeclared_read_is_named_with_its_line",
     "2": "test_a_read_declared_in_scans_or_imported_is_not_named",
     "3": "test_a_read_built_at_runtime_is_never_named"},
-    "83fb22369c2d": {"1": "test_a_read_through_a_local_name_inside_a_def_is_named"}}
+    "83fb22369c2d": {"1": "test_a_read_through_a_local_name_inside_a_def_is_named"},
+    "419c7ef64dad": {
+        "1": "test_a_read_through_rglob_or_iterdir_over_a_root_names_its_files",
+        "2": "test_a_read_over_a_list_of_roots_or_a_conditional_names_each_root",
+        "3": "test_a_read_through_os_walk_names_the_files_under_its_root",
+        "4": "test_a_walked_root_declared_by_a_scans_glob_is_not_named"}}
 
 
 def _repo(root: Path, proof_body: str) -> Path:
@@ -95,6 +101,79 @@ def test_a_read_through_a_local_name_inside_a_def_is_named():
         proof = _repo(Path(tmp).resolve(), body)
         got = uncovered_reads(proof)
         assert got == {"cairn/tools/thing/data.json": 5}, got
+
+
+def _walk_repo(root: Path, proof_body: str) -> Path:
+    """The scratch repo with two directories under the component and one in another component."""
+    proof = _repo(root, proof_body)
+    comp = root / "cairn" / "tools" / "thing"
+    for rel in ("docs/a.md", "notes/b.md"):
+        (comp / rel).parent.mkdir(parents=True, exist_ok=True)
+        (comp / rel).write_text("x", encoding="utf-8")
+    (root / "skills" / "other").mkdir(parents=True)
+    (root / "skills" / "other" / "SKILL.md").write_text("x", encoding="utf-8")
+    return proof
+
+
+_WALKS = (
+    "from pathlib import Path\n"
+    "HERE = Path(__file__).resolve().parent.parent\n"
+    "def test_it():\n"
+    "    for p in sorted((HERE / 'docs').rglob('*.md')):\n"
+    "        assert p.read_text()\n"
+    "    for q in (HERE / 'notes').iterdir():\n"
+    "        assert q.read_text()\n"
+)
+
+
+def test_a_read_through_rglob_or_iterdir_over_a_root_names_its_files():
+    """Ticket 419c7ef64dad clause 1: a read through a loop over ``<root>.rglob(pat)`` or ``<root>.iterdir()``
+    names each file it reaches under that root, with the read's line."""
+    with tempfile.TemporaryDirectory() as tmp:
+        proof = _walk_repo(Path(tmp).resolve(), _WALKS)
+        got = uncovered_reads(proof)
+        assert got == {"cairn/tools/thing/docs/a.md": 5, "cairn/tools/thing/notes/b.md": 7}, got
+
+
+def test_a_read_over_a_list_of_roots_or_a_conditional_names_each_root():
+    """Ticket 419c7ef64dad clause 2: the shape a wording sweep uses (measured 2026-12-06 in
+    cairn/tools/question's proof, where the reader named none of it): a loop over a literal list
+    of roots, each walked by rglob when a directory and read itself when a file."""
+    with tempfile.TemporaryDirectory() as tmp:
+        body = ("from pathlib import Path\n"
+                "REPO = Path(__file__).resolve().parents[4]\n"
+                "def test_it():\n"
+                "    surfaces = [REPO / 'skills/other', REPO / 'cairn/tools/thing/thing.py']\n"
+                "    for base in surfaces:\n"
+                "        for p in sorted(base.rglob('*')) if base.is_dir() else [base]:\n"
+                "            assert p.read_text()\n")
+        proof = _walk_repo(Path(tmp).resolve(), body)
+        got = uncovered_reads(proof)
+        assert got == {"cairn/tools/thing/thing.py": 7, "skills/other/SKILL.md": 7}, got
+
+
+def test_a_read_through_os_walk_names_the_files_under_its_root():
+    """Ticket 419c7ef64dad clause 3: a read through ``os.walk(<root>)`` names each file under that root."""
+    with tempfile.TemporaryDirectory() as tmp:
+        body = ("import os\n"
+                "HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))\n"
+                "def test_it():\n"
+                "    for dirpath, _dirs, files in os.walk(os.path.join(HERE, 'docs')):\n"
+                "        for f in files:\n"
+                "            with open(os.path.join(dirpath, f)) as fh:\n"
+                "                assert fh.read()\n")
+        proof = _walk_repo(Path(tmp).resolve(), body)
+        got = uncovered_reads(proof)
+        assert got == {"cairn/tools/thing/docs/a.md": 6}, got
+
+
+def test_a_walked_root_declared_by_a_scans_glob_is_not_named():
+    """Ticket 419c7ef64dad clause 4: the same walks, their roots declared by SCANS globs, name nothing."""
+    with tempfile.TemporaryDirectory() as tmp:
+        body = "SCANS = ['cairn/tools/thing/docs/**', 'cairn/tools/thing/notes/*']\n" + _WALKS
+        proof = _walk_repo(Path(tmp).resolve(), body)
+        got = uncovered_reads(proof)
+        assert got == {}, got
 
 
 if __name__ == "__main__":

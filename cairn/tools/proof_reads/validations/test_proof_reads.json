@@ -1,23 +1,27 @@
 [
   {
     "claim": "proof test_proof_reads.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-05T16:47:20",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-06T11:15:15",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.074,
-      "stdout_tail": "PASS test_a_read_built_at_runtime_is_never_named\nPASS test_a_read_declared_in_scans_or_imported_is_not_named\nPASS test_a_read_through_a_local_name_inside_a_def_is_named\nPASS test_an_undeclared_read_is_named_with_its_line",
+      "wall_s": 0.084,
+      "stdout_tail": "PASS test_a_read_built_at_runtime_is_never_named\nPASS test_a_read_declared_in_scans_or_imported_is_not_named\nPASS test_a_read_over_a_list_of_roots_or_a_conditional_names_each_root\nPASS test_a_read_through_a_local_name_inside_a_def_is_named\nPASS test_a_read_through_os_walk_names_the_files_under_its_root\nPASS test_a_read_through_rglob_or_iterdir_over_a_root_names_its_files\nPASS test_a_walked_root_declared_by_a_scans_glob_is_not_named\nPASS test_an_undeclared_read_is_named_with_its_line",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_read_built_at_runtime_is_never_named",
         "test_a_read_declared_in_scans_or_imported_is_not_named",
+        "test_a_read_over_a_list_of_roots_or_a_conditional_names_each_root",
         "test_a_read_through_a_local_name_inside_a_def_is_named",
+        "test_a_read_through_os_walk_names_the_files_under_its_root",
+        "test_a_read_through_rglob_or_iterdir_over_a_root_names_its_files",
+        "test_a_walked_root_declared_by_a_scans_glob_is_not_named",
         "test_an_undeclared_read_is_named_with_its_line"
       ],
       "teeth_red": [],
-      "test": "test-8675efcc8e21",
+      "test": "test-7e6da4b641dc",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -27,7 +31,7 @@
         "tables": []
       },
       "conditions": {
-        "proof": "9311efb87dddb7d4b43db0450190f1057861567b0c18f88f4f9eba9fcfccb7b4",
+        "proof": "10ac26a8e8c80a522b4e92fdb91b6fdc9142d6470d11801f9f9dd1641653e906",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
@@ -39,8 +43,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8675efcc8e21",
-      "source_fingerprint": "1b84205309c9ba5ec95a79383dae6800e528c5d5ddecb2f06ef4c44c3d60e483",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-7e6da4b641dc",
+      "source_fingerprint": "a5f71005dca56cca25a43e89995c2fc7e3c462f12a5a3d550b92db9831eb187f",
       "fingerprint_closure": [
         "cairn/tools/proof_reads/__init__.py",
         "cairn/tools/proof_reads/proof_reads.py",
@@ -55,7 +59,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-786030-hch6g81y/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2840593-nctlj3tb/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -64,54 +68,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 162289434,
-          "disk_bytes": 220688384,
-          "entries": 22827,
+          "bytes": 163998201,
+          "disk_bytes": 224329728,
+          "entries": 23466,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8675efcc8e21/sealed"
-      },
-      "hollow": {
-        "83fb22369c2d": {
-          "cairn/tools/proof_reads/proof_reads.py": [
-            "test_a_read_through_a_local_name_inside_a_def_is_named"
-          ]
-        },
-        "d039c5541d1a": {
-          "cairn/tools/proof_reads/proof_reads.py": [
-            "test_a_read_built_at_runtime_is_never_named",
-            "test_a_read_declared_in_scans_or_imported_is_not_named",
-            "test_an_undeclared_read_is_named_with_its_line"
-          ],
-          "cairn/tools/proof_reads/__init__.py": {
-            "notified": "n-e62d45735fce"
-          },
-          "cairn/tools/proof_reads/intention+why.json": {
-            "notified": "n-364a92f6652a"
-          }
-        }
-      },
-      "hollow_fingerprint": {
-        "83fb22369c2d": "1b84205309c9ba5ec95a79383dae6800e528c5d5ddecb2f06ef4c44c3d60e483",
-        "d039c5541d1a": "1b84205309c9ba5ec95a79383dae6800e528c5d5ddecb2f06ef4c44c3d60e483"
-      },
-      "hollow_anchor": {
-        "83fb22369c2d": {
-          "anchor_rule": "journal",
-          "anchor_journal": "a5a5ada5c5b75a35fe253f8c64f567b9fec8c1ac",
-          "anchor_first_build": "59a80b255e266067327f5818e66b16f695941e01",
-          "commit": "a5a5ada5c5b75a35fe253f8c64f567b9fec8c1ac"
-        },
-        "d039c5541d1a": {
-          "anchor_rule": "first-build-commit",
-          "anchor_journal": "51ab5c0584a07fb0215db2b47c282e22c3e6779c",
-          "anchor_first_build": "3720e9531539301883db4fc9047519718a2db7ee",
-          "commit": "4d0e7b06c4e78ecd2b15e766284ca045a5eb2cc1"
-        }
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-7e6da4b641dc/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -1,14 +1,14 @@
 [
   {
     "claim": "proof test_bootstrap.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-04T12:58:51",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-06T10:05:25",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 5.165,
-      "stdout_tail": "proof: the preflight floor — repo=/home/akien/dev/src/cairn\n  PASS  test_the_negative_fixture_is_genuinely_absent\n  PASS  test_verify_refuses_an_absent_venv_and_names_the_repair\n  PASS  test_apply_cannot_fake_a_floor_it_did_not_lay\n  PASS  test_a_finding_never_asserts_a_cause_it_did_not_measure\n  PASS  test_a_half_built_venv_is_rebuilt_not_installed_into\n  PASS  test_the_report_is_silent_when_the_floor_is_up\n  PASS  test_the_report_is_loud_when_it_is_not\n  PASS  test_the_report_leaves_a_durable_record\n  PASS  test_bootstrap_sets_no_errexit_because_it_is_sourced\n  PASS  test_a_broken_preflight_still_reaches_claude\n  PASS  test_a_working_preflight_adds_nothing_to_the_launch\n  PASS  test_the_live_floor_is_up\n  PASS  test_cairn_imports_from_outside_the_repo\n  PASS  test_the_declared_dependency_is_actually_installed\n  PASS  test_every_third_party_import_is_declared\n  PASS  test_this_proof_wrote_nothing_into_the_real_flight_recorder\n\nall green",
+      "wall_s": 6.578,
+      "stdout_tail": "  PASS  test_the_negative_fixture_is_genuinely_absent\n  PASS  test_verify_refuses_an_absent_venv_and_names_the_repair\n  PASS  test_apply_cannot_fake_a_floor_it_did_not_lay\n  PASS  test_a_finding_never_asserts_a_cause_it_did_not_measure\n  PASS  test_a_half_built_venv_is_rebuilt_not_installed_into\n  PASS  test_the_report_is_silent_when_the_floor_is_up\n  PASS  test_the_report_is_loud_when_it_is_not\n  PASS  test_the_report_leaves_a_durable_record\n  PASS  test_bootstrap_sets_no_errexit_because_it_is_sourced\n  PASS  test_a_broken_preflight_still_reaches_claude\n  PASS  test_a_working_preflight_adds_nothing_to_the_launch\n  PASS  test_the_live_floor_is_up\n  PASS  test_cairn_imports_from_outside_the_repo\n  PASS  test_the_declared_dependency_is_actually_installed\n  PASS  test_every_third_party_import_is_declared\n  PASS  test_this_proof_wrote_nothing_into_the_real_flight_recorder\n  PASS  test_it_declares_every_file_it_reads_as_text\n  PASS  test_it_reads_only_its_own_component\n\nall green",
       "stderr_tail": "",
       "teeth_green": [
         "test_the_negative_fixture_is_genuinely_absent",
@@ -26,10 +26,12 @@
         "test_cairn_imports_from_outside_the_repo",
         "test_the_declared_dependency_is_actually_installed",
         "test_every_third_party_import_is_declared",
-        "test_this_proof_wrote_nothing_into_the_real_flight_recorder"
+        "test_this_proof_wrote_nothing_into_the_real_flight_recorder",
+        "test_it_declares_every_file_it_reads_as_text",
+        "test_it_reads_only_its_own_component"
       ],
       "teeth_red": [],
-      "test": "test-3c6b33207c0f",
+      "test": "test-7c6238c8282c",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -39,7 +41,7 @@
         "tables": []
       },
       "conditions": {
-        "proof": "c7c3a195772819797dc40189b2ac2ee14e2b4275759720d06ab015f2117bb053",
+        "proof": "cce6a54e9dacb1f2dac48f56993d4fac6841a490726fc7dbd9a20cd45bb291a0",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
@@ -51,28 +53,34 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-3c6b33207c0f",
-      "source_fingerprint": "dd927b3b52af2d90164ad55c26f30ee7930409dbbf2345431b876e7e2b74168e",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-7c6238c8282c",
+      "scans": [
+        "cairn/devices/recovery/bootstrap.sh"
+      ],
+      "source_fingerprint": "5a72d558bfd272c8c353702ff9dd0fc1017c282e599f2409319b77e28023ed6b",
       "fingerprint_closure": [
+        "cairn/devices/recovery/bootstrap.sh",
         "cairn/devices/recovery/proofs/test_bootstrap.py"
       ],
       "reached": {
-        "cairn/devices/cc": "0976a31798f466696fdb5252dec31662f655b83644813bb22cc5be24b7e88bcc",
+        "cairn/devices/cc": "b759b8c3f21095dbbc1f68cdd32673d8a7aed317957b07acbe0cbc52b49ecd34",
         "cairn/devices/system_rackmount": "d1a571c67526f5bc7b11d3179f6db15a571f9ee95cf58cb875ed417bc52ff33a",
         "cairn/devices/system_rackmount/tools/host": "a2273b3b66a22a5ef84ff032a82329af032d6ce8e80071ed17d4609771d6fb3a",
         "cairn/devices/system_rackmount/tools/launch": "6e581400a5fdcd14ffcfefd27f6119c2ec3e4d730d6a9245fdc82b271de48e8c",
         "cairn/devices/tester": "7c2a1859cc87d158b71bea64d4b58efdc0c8c6ca0f2ea525c5f56056e582d011",
-        "cairn/machines/learning_block": "e15724f626a14c3e15d5df3fc8aaae785f85216dfb9cb799c64972a8f2482133",
-        "cairn/tools/base": "f147d78b2fbdaea56aaf686d8c9de6784c3065eab3ae19f5d30afc921aaa3895",
+        "cairn/machines/learning_block": "b59baac0d7b6d2d2e9c7fb57fc59bf161bb9e67b38dd2a81eea20bdfcd0d78ed",
+        "cairn/tools/base": "6eaaa858c77f4f0c71b261371973064ce8e4d2e0b6473d5f0e9d273bc1a34cbf",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
+        "cairn/tools/proof_reads": "e21d54cdd6b4649815d36dcdd5cfcd566a3d2f7288e31e86d905e8c354af8c29",
         "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
         "cairn/tools/system_word": "f797803c12af24d5034ab8e463653c3ad3cad1ea99fb7a633ae32d9ee3efe80b",
+        "cairn/tools/validation_store": "30ce1a66e0b258eb2499dbb933a2a930e5a2fe74f19d4c675b13e3e32e5e1c71",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-57325-_1yryq7o/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2679689-y9j4fbmf/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 6,
@@ -88,34 +96,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 161451715,
-          "disk_bytes": 219242496,
-          "entries": 22617,
+          "bytes": 163900243,
+          "disk_bytes": 224059392,
+          "entries": 23413,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-3c6b33207c0f/sealed"
-      },
-      "hollow": {
-        "c5a11d080b13": {
-          "cairn/devices/recovery/proofs/test_bootstrap.py": {
-            "approved": "plan"
-          }
-        }
-      },
-      "hollow_fingerprint": {
-        "c5a11d080b13": "dd927b3b52af2d90164ad55c26f30ee7930409dbbf2345431b876e7e2b74168e"
-      },
-      "hollow_anchor": {
-        "c5a11d080b13": {
-          "anchor_rule": "journal",
-          "anchor_journal": "58cb268edd57bebc47d2c79ed7b6f4e8748ebe45",
-          "anchor_first_build": null,
-          "commit": "58cb268edd57bebc47d2c79ed7b6f4e8748ebe45"
-        }
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-7c6238c8282c/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_shim_starts_the_loop.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-06T09:30:02",
+    "caller": "cairn test",
+    "date": "2026-12-06T09:31:13",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 21.697,
+      "wall_s": 21.678,
       "stdout_tail": "ok test_check_lives_in_the_base_only\n  PASS  test_check_lives_in_the_base_only\nok test_ground_loop_package_untouched\n  PASS  test_ground_loop_package_untouched\nok test_a_held_lock_spawns_nothing\n  PASS  test_a_held_lock_spawns_nothing\nok test_dead_to_live_one_shim\n  PASS  test_dead_to_live_one_shim\nok test_two_shims_one_loop  (attempts ['setsid', 'setsid'], one pid)\n  PASS  test_two_shims_one_loop\nok test_the_setsid_path_leaves_no_scratch_process\n  PASS  test_the_setsid_path_leaves_no_scratch_process\ntest_shim_starts_the_loop: green\n  PASS   test_it_declares_every_file_it_reads_as_text\n  PASS   test_it_reads_only_its_own_component",
       "stderr_tail": "",
       "teeth_green": [
@@ -21,7 +21,7 @@
         "test_it_reads_only_its_own_component"
       ],
       "teeth_red": [],
-      "test": "test-e2a59018389a",
+      "test": "test-46c2f26d9ab5",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -43,7 +43,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e2a59018389a",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-46c2f26d9ab5",
       "scans": [
         "cairn/tools/base/shim.py"
       ],
@@ -68,7 +68,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2578324-0mnletqh/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2579792-962kfthr/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -77,16 +77,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 163844196,
+          "bytes": 163844938,
           "disk_bytes": 223903744,
           "entries": 23380,
           "builds": 1,
-          "reuses": 0
+          "reuses": 2
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e2a59018389a/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-46c2f26d9ab5/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

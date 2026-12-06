@@ -26,7 +26,13 @@ from cairn.tools.operator_inbox.inbox import (
 # The reader's own label derivation (cursor_of, status_label, with_derived_phase) is bound
 # at CALL time inside the tooth that checks it — 3feb201c84ea added those names, and a
 # proof that binds them at import cannot reach its first tooth under a hollow reading.
+# What this proof reads as text, declared so its seal stales when those bytes move
+# (ticket d6f0b65925e7; the reader is cairn/tools/proof_reads).
+SCANS = ["cairn/tools/operator_inbox/proofs/fixtures/v1_render_baseline.txt",
+         "cairn/tools/operator_inbox/proofs/fixtures/v1_ticket.json"]
+
 PROVES = {
+    "d6f0b65925e7": {"1": "test_it_declares_every_file_it_reads_as_text", "2": "test_it_reads_only_its_own_component"},
     # 8bd8b0f0b92e — the relayed-path tooth renders its own fixture path
     "8bd8b0f0b92e": {
         "1": "test_an_indented_relayed_line_naming_an_inbox_path_passes_the_operator_word_check",
@@ -601,6 +607,23 @@ def test_format_ticket_v1_byte_identical():
     got = _format_ticket(doc, Path("/fixture")).replace("\\fixture", "/fixture")
     want = (fx / "v1_render_baseline.txt").read_text(encoding="utf-8").replace("\\fixture", "/fixture")
     assert got == want, "the v1 render drifted from its baseline"
+
+
+def test_it_declares_every_file_it_reads_as_text():
+    """Ticket d6f0b65925e7 clause 1: every repo file this proof reads as text is declared, in SCANS or by
+    import, so an edit to it stales this proof's seal. Read through the one shared reader,
+    cairn/tools/proof_reads (d039c5541d1a), the same one build_inspector's
+    a_proof_declares_what_it_reads_as_text sieve calls."""
+    from cairn.tools.proof_reads.proof_reads import uncovered_reads
+    got = uncovered_reads(__file__)
+    assert got == {}, f"read as text and declared nowhere: {got}"
+
+
+def test_it_reads_only_its_own_component():
+    """Ticket d6f0b65925e7 clause 2: every file this proof declares it reads lies in its own component,
+    cairn/tools/operator_inbox/ (RULE 1, outline 19.6). With test_it_declares_every_file_it_reads_as_text (every read declared), no read leaves it."""
+    outside = [s for s in SCANS if not s.startswith("cairn/tools/operator_inbox/")]
+    assert outside == [], f"declared reads outside cairn/tools/operator_inbox/: {outside}"
 
 
 if __name__ == "__main__":

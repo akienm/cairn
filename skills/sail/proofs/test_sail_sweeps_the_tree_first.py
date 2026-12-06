@@ -26,7 +26,12 @@ PROOF_TIMEOUT_S = 120
 
 from cairn.tools.proof_coverage.proof_coverage import print_teeth_main  # noqa: E402
 
+# What this proof reads as text, declared so its seal stales when those bytes move
+# (ticket fa90a440617d; the reader is cairn/tools/proof_reads).
+SCANS = ["skills/sail/SKILL.md"]
+
 PROVES = {
+    "fa90a440617d": {"1": "test_it_declares_every_file_it_reads_as_text", "2": "test_it_reads_only_its_own_component"},
     "92e0d158b1bc": {
         "1": "test_dirt_in_both_repos_is_stashed_and_named_in_one_trouble",
         "2": "test_each_stash_restores_its_paths_byte_identical",
@@ -202,6 +207,23 @@ def test_skill_md_sweeps_before_it_charts():
     assert _sweep_order_problem(moved) == "after /chart", _sweep_order_problem(moved)
     headless = "\n".join(line for line in lines if not line.startswith(_CHART_HEADING))
     assert _sweep_order_problem(headless) == "no /chart heading", _sweep_order_problem(headless)
+
+
+def test_it_declares_every_file_it_reads_as_text():
+    """Ticket fa90a440617d clause 1: every repo file this proof reads as text is declared, in SCANS or by
+    import, so an edit to it stales this proof's seal. Read through the one shared reader,
+    cairn/tools/proof_reads (d039c5541d1a), the same one build_inspector's
+    a_proof_declares_what_it_reads_as_text sieve calls."""
+    from cairn.tools.proof_reads.proof_reads import uncovered_reads
+    got = uncovered_reads(__file__)
+    assert got == {}, f"read as text and declared nowhere: {got}"
+
+
+def test_it_reads_only_its_own_component():
+    """Ticket fa90a440617d clause 2: every file this proof declares it reads lies in its own component,
+    skills/sail/ (RULE 1, outline 19.6). With test_it_declares_every_file_it_reads_as_text (every read declared), no read leaves it."""
+    outside = [s for s in SCANS if not s.startswith("skills/sail/")]
+    assert outside == [], f"declared reads outside skills/sail/: {outside}"
 
 
 if __name__ == "__main__":

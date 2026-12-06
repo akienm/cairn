@@ -1,22 +1,24 @@
 [
   {
     "claim": "proof test_the_host_tool_names_the_box.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-03T13:15:52",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-06T14:14:17",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.104,
-      "stdout_tail": "  PASS  test_the_published_tool_names_the_box_without_os_uname\n  PASS  test_rackmount_keeps_neither_host_function\n  PASS  test_the_system_device_charter_publishes_the_host_tool\nGREEN",
+      "wall_s": 0.07,
+      "stdout_tail": "  PASS  test_it_declares_every_file_it_reads_as_text\n  PASS  test_it_reads_only_its_own_component\n  PASS  test_the_published_tool_names_the_box_without_os_uname\n  PASS  test_rackmount_keeps_neither_host_function\n  PASS  test_the_system_device_charter_publishes_the_host_tool\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
+        "test_it_declares_every_file_it_reads_as_text",
+        "test_it_reads_only_its_own_component",
         "test_the_published_tool_names_the_box_without_os_uname",
         "test_rackmount_keeps_neither_host_function",
         "test_the_system_device_charter_publishes_the_host_tool"
       ],
       "teeth_red": [],
-      "test": "test-c62eb9ca4aca",
+      "test": "test-c461ded8aa94",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -26,44 +28,42 @@
         "tables": []
       },
       "conditions": {
-        "proof": "6b59707d9618249003ca845fe0a73c7b95c67cc8fbe422905653accabb4d8b5a",
+        "proof": "51e44ffe2cb8e439cc69320def81fba34698377eec56d9037e7f2e6c00bafcad",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
           "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c62eb9ca4aca",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c461ded8aa94",
       "scans": [
         "cairn/devices/system_rackmount/intention+why.json",
-        "cairn/devices/system_rackmount/tools/host/intention+why.json"
+        "cairn/devices/system_rackmount/tools/host/intention+why.json",
+        "cairn/devices/system_rackmount/rackmount.py"
       ],
-      "source_fingerprint": "dc76720eb3a8c4c7d1605917f484dd01f635757076f1a137c73949983e308bd3",
+      "source_fingerprint": "1af16ccdf1479adbe6bb386a3586d428fe4a1fd49aa6af686b090e470f8e8251",
       "fingerprint_closure": [
         "cairn/devices/system_rackmount/intention+why.json",
+        "cairn/devices/system_rackmount/rackmount.py",
         "cairn/devices/system_rackmount/tools/host/host.py",
         "cairn/devices/system_rackmount/tools/host/intention+why.json",
         "cairn/devices/system_rackmount/tools/host/proofs/test_the_host_tool_names_the_box.py"
       ],
       "reached": {
         "cairn/devices/system_rackmount": "d1a571c67526f5bc7b11d3179f6db15a571f9ee95cf58cb875ed417bc52ff33a",
-        "cairn/devices/tester": "a656789ddca8343ef9abcf7f7ef5384756c12e4298e4cbc0f9fa98ba097b8407"
+        "cairn/devices/tester": "7c2a1859cc87d158b71bea64d4b58efdc0c8c6ca0f2ea525c5f56056e582d011",
+        "cairn/tools/proof_reads": "d3e95068737eff1322592788e451ab7a110f95a655dba80dbfb1d2116ee0c47b",
+        "cairn/tools/validation_store": "30ce1a66e0b258eb2499dbb933a2a930e5a2fe74f19d4c675b13e3e32e5e1c71"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2273531-rexi3ki9/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3191274-8gmu504o/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -72,16 +72,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 159272355,
-          "disk_bytes": 215617536,
-          "entries": 22063,
+          "bytes": 164555457,
+          "disk_bytes": 225234944,
+          "entries": 23602,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c62eb9ca4aca/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c461ded8aa94/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

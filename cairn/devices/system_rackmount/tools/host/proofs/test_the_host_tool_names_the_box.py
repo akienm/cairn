@@ -29,17 +29,17 @@ if str(_REPO) not in sys.path:
 _TOOL_DIR = _REPO / "cairn" / "devices" / "system_rackmount" / "tools" / "host"
 _MODULE = "cairn.devices.system_rackmount.tools.host.host"
 
-PROVES = {"5ccc7f05c932": {
+PROVES = {
+    "b765110037cb": {"1": "test_it_declares_every_file_it_reads_as_text", "2": "test_it_reads_only_its_own_component"},
+    "5ccc7f05c932": {
     "3": "test_the_published_tool_names_the_box_without_os_uname",
     "4": "test_rackmount_keeps_neither_host_function",
     "5": "test_the_system_device_charter_publishes_the_host_tool",
 }}
 
 # The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
-SCANS = [
-    "cairn/devices/system_rackmount/intention+why.json",
-    "cairn/devices/system_rackmount/tools/host/intention+why.json",
-]
+# ticket b765110037cb adds what the shared reader (cairn/tools/proof_reads) found undeclared.
+SCANS = ["cairn/devices/system_rackmount/intention+why.json", "cairn/devices/system_rackmount/tools/host/intention+why.json", "cairn/devices/system_rackmount/rackmount.py"]
 
 
 def _without_uname(fn):
@@ -107,7 +107,7 @@ def test_the_system_device_charter_publishes_the_host_tool() -> None:
 
 def _main() -> int:
     failed = []
-    for name in PROVES["5ccc7f05c932"].values():
+    for name in [n for teeth in PROVES.values() for n in teeth.values()]:
         try:
             globals()[name]()
             print(f"  PASS  {name}")
@@ -116,6 +116,23 @@ def _main() -> int:
             failed.append(name)
     print("RED" if failed else "GREEN")
     return 1 if failed else 0
+
+
+def test_it_declares_every_file_it_reads_as_text():
+    """Ticket b765110037cb clause 1: every repo file this proof reads as text is declared, in SCANS or by
+    import, so an edit to it stales this proof's seal. Read through the one shared reader,
+    cairn/tools/proof_reads (d039c5541d1a), the same one build_inspector's
+    a_proof_declares_what_it_reads_as_text sieve calls."""
+    from cairn.tools.proof_reads.proof_reads import uncovered_reads
+    got = uncovered_reads(__file__)
+    assert got == {}, f"read as text and declared nowhere: {got}"
+
+
+def test_it_reads_only_its_own_component():
+    """Ticket b765110037cb clause 2: every file this proof declares it reads lies in its own component,
+    cairn/devices/system_rackmount/ (RULE 1, outline 19.6). With test_it_declares_every_file_it_reads_as_text (every read declared), no read leaves it."""
+    outside = [s for s in SCANS if not s.startswith("cairn/devices/system_rackmount/")]
+    assert outside == [], f"declared reads outside cairn/devices/system_rackmount/: {outside}"
 
 
 if __name__ == "__main__":

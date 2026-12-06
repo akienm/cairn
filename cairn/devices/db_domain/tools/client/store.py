@@ -94,6 +94,27 @@ class OwnershipError(Exception):
     """A write or a creation that the owner-gate refused. Loud, never swallowed (Law 7)."""
 
 
+class RouteNotNamed(ValueError):
+    """A read's ``route_by`` named a table the read does not name, or named none (ticket 78a0424b63a9).
+    Refused before any connection opens; never a silent fall back to every named table (Law 7)."""
+
+
+def _route_by(named, route_by) -> list[str]:
+    """The tables a read routes by: every named table when ``route_by`` is None, else ``route_by``,
+    which must be a non-empty subset of ``named`` (ticket 78a0424b63a9, outline 4.3.1.5.1.5.2.1)."""
+    named = [t for t in named if t]
+    if route_by is None:
+        return named
+    want = [route_by] if isinstance(route_by, str) else list(route_by)
+    if not want:
+        raise RouteNotNamed(f"route_by names no table; the read names {sorted(set(named))}")
+    stray = sorted({t for t in want if t not in named})
+    if stray:
+        raise RouteNotNamed(f"route_by names {stray}, which the read does not name "
+                            f"(it names {sorted(set(named))})")
+    return want
+
+
 # ── connection: the one door to 5432 ─────────────────────────────────────────
 
 
@@ -703,10 +724,13 @@ def update(table: str, owner: str, changes: dict, *, where: str, params: tuple =
             own_conn.close()
 
 
-def read(table: str, *, where: str | None = None, params: tuple = (), conn=None) -> list[dict]:
+def read(table: str, *, where: str | None = None, params: tuple = (), conn=None,
+         route_by=None) -> list[dict]:
     """Read rows from `table` as dicts. Reads are not owner-gated (Law 6 gates writes).
-    Under a test run the read is routed by _read_connection."""
-    own_conn = conn or _read_connection([table])
+    Under a test run the read is routed by _read_connection; ``route_by``, if given, must name
+    ``table`` (RouteNotNamed otherwise), so read and query take the same thing (78a0424b63a9)."""
+    route = _route_by([table], route_by)
+    own_conn = conn or _read_connection(route)
     try:
         stmt = sql.SQL("SELECT * FROM {tbl}").format(tbl=sql.Identifier(table))
         if where:
@@ -719,7 +743,8 @@ def read(table: str, *, where: str | None = None, params: tuple = (), conn=None)
             own_conn.close()
 
 
-def query(template: str, *, tables: dict[str, str], params: tuple = (), conn=None) -> list[dict]:
+def query(template: str, *, tables: dict[str, str], params: tuple = (), conn=None,
+          route_by=None) -> list[dict]:
     """Execute a SELECT with safely-quoted table identifiers, returning dicts.
 
     ``template`` is a SQL string with ``{name}`` placeholders for table identifiers.
@@ -728,9 +753,13 @@ def query(template: str, *, tables: dict[str, str], params: tuple = (), conn=Non
 
     Reads are not owner-gated (Law 6 gates writes). This is the door for JOINs and
     other multi-table reads that ``read()`` cannot express. Under a test run the read is routed
-    by _read_connection over the named tables.
+    by _read_connection over the named tables, or over ``route_by`` alone when it is given: a
+    set of table names (not placeholders) the read names, which decide its route while the rest
+    are read beside them. A route_by the read does not name raises RouteNotNamed before any
+    connection opens (ticket 78a0424b63a9, outline 4.3.1.5.1.5.2.1).
     """
-    own_conn = conn or _read_connection(tables.values())
+    route = _route_by(tables.values(), route_by)
+    own_conn = conn or _read_connection(route)
     try:
         stmt = sql.SQL(template).format(**{k: sql.Identifier(v) for k, v in tables.items()})
         with own_conn.cursor(cursor_factory=RealDictCursor) as cur:

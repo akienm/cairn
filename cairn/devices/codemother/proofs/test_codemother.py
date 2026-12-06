@@ -151,7 +151,13 @@ def _main_tree():
 # cairn/tools/proof_coverage, never by importing this module. The join is the
 # intersection of three things already on disk: the ticket's clauses, this
 # declaration, and the teeth the seal records as actually printed.
+# What this proof reads as text, declared so its seal stales when those bytes move
+# (ticket 67e4fe740c19; the reader is cairn/tools/proof_reads).
+SCANS = ["cairn/devices/codemother/**/*.py",
+         "cairn/devices/codemother/intention+why.json"]
+
 PROVES = {
+    "67e4fe740c19": {"1": "test_it_declares_every_file_it_reads_as_text", "2": "test_it_reads_only_its_own_component"},
     # A SEAL MAKES BOATS READY; IT MOVES NONE (ticket a19e05ff6647, outline 9.6). This ticket
     # supersedes 1accdc1781aa (a green seal crosses the boat it proves) and b984567d8c05 (a
     # seal waits for its hollow reading), whose keys left this map with the crossing.
@@ -1281,6 +1287,23 @@ def test_the_scratch_bus_goes_with_its_home():
     print("PASS: test_the_scratch_bus_goes_with_its_home")
 
 
+def test_it_declares_every_file_it_reads_as_text():
+    """Ticket 67e4fe740c19 clause 1: every repo file this proof reads as text is declared, in SCANS or by
+    import, so an edit to it stales this proof's seal. Read through the one shared reader,
+    cairn/tools/proof_reads (d039c5541d1a), the same one build_inspector's
+    a_proof_declares_what_it_reads_as_text sieve calls."""
+    from cairn.tools.proof_reads.proof_reads import uncovered_reads
+    got = uncovered_reads(__file__)
+    assert got == {}, f"read as text and declared nowhere: {got}"
+
+
+def test_it_reads_only_its_own_component():
+    """Ticket 67e4fe740c19 clause 2: every file this proof declares it reads lies in its own component,
+    cairn/devices/codemother/ (RULE 1, outline 19.6). With test_it_declares_every_file_it_reads_as_text (every read declared), no read leaves it."""
+    outside = [s for s in SCANS if not s.startswith("cairn/devices/codemother/")]
+    assert outside == [], f"declared reads outside cairn/devices/codemother/: {outside}"
+
+
 if __name__ == "__main__":
     tests = [
         test_shim_imports_and_has_correct_device_id,
@@ -1315,6 +1338,9 @@ if __name__ == "__main__":
         test_a_seal_with_NO_HOLLOW_READING_waits_at_PROVEME,
         test_the_seal_ignores_a_far_session_bus,
         test_the_scratch_bus_goes_with_its_home,
+        # The SCANS teeth run here, in the runner's list: the runner calls a fixed list and would never reach them.
+        test_it_declares_every_file_it_reads_as_text,
+        test_it_reads_only_its_own_component,
     ]
     passed = 0
     failed = 0

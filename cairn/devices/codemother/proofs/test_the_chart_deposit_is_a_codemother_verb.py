@@ -28,7 +28,13 @@ _REPO_ROOT = Path(__file__).resolve().parents[4]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-PROVES = {"e8fe361a5b2f": {"1": "the_skill_holds_no_reach",
+# What this proof reads as text, declared so its seal stales when those bytes move
+# (ticket 67e4fe740c19; the reader is cairn/tools/proof_reads).
+SCANS = ["cairn/devices/codemother/proofs/fixtures/orient-testing-e8fe361a5b2f.json"]
+
+PROVES = {
+    "67e4fe740c19": {"1": "test_it_declares_every_file_it_reads_as_text", "2": "test_it_reads_only_its_own_component"},
+    "e8fe361a5b2f": {"1": "the_skill_holds_no_reach",
                            "2": "codemother_answers_deposit_and_drain",
                            "3": "the_code_moved_once",
                            "4": "a_real_deposit_rides_the_bus"},
@@ -135,8 +141,26 @@ def a_real_deposit_rides_the_bus():
 TEETH = [the_skill_holds_no_reach, codemother_answers_deposit_and_drain, the_code_moved_once,
          a_real_deposit_rides_the_bus]
 
+def test_it_declares_every_file_it_reads_as_text():
+    """Ticket 67e4fe740c19 clause 1: every repo file this proof reads as text is declared, in SCANS or by
+    import, so an edit to it stales this proof's seal. Read through the one shared reader,
+    cairn/tools/proof_reads (d039c5541d1a), the same one build_inspector's
+    a_proof_declares_what_it_reads_as_text sieve calls."""
+    from cairn.tools.proof_reads.proof_reads import uncovered_reads
+    got = uncovered_reads(__file__)
+    assert got == {}, f"read as text and declared nowhere: {got}"
+
+
+def test_it_reads_only_its_own_component():
+    """Ticket 67e4fe740c19 clause 2: every file this proof declares it reads lies in its own component,
+    cairn/devices/codemother/ (RULE 1, outline 19.6). With test_it_declares_every_file_it_reads_as_text (every read declared), no read leaves it."""
+    outside = [s for s in SCANS if not s.startswith("cairn/devices/codemother/")]
+    assert outside == [], f"declared reads outside cairn/devices/codemother/: {outside}"
+
+
 if __name__ == "__main__":
-    for fn in TEETH:
+    # The SCANS teeth run here, in the runner's list: the runner calls a fixed list and would never reach them.
+    for fn in TEETH + [test_it_declares_every_file_it_reads_as_text, test_it_reads_only_its_own_component]:
         _tooth(fn.__name__, fn)
     print(f"{PASS} passed, {FAIL} failed out of {PASS + FAIL}")
     sys.exit(1 if FAIL else 0)

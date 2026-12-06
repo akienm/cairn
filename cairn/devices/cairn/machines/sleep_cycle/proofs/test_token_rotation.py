@@ -61,6 +61,7 @@ _TICKET = "bf146e9e3967"
 # One clause, one declarable tooth (proof_coverage: an unnumbered falsifier is clause "all").
 # A LITERAL, not ``_TICKET``: ``proof_coverage.declared`` reads this with ``ast.literal_eval``.
 PROVES = {
+    "8f4e9f16f3e4": {"1": "test_it_declares_every_file_it_reads_as_text"},
     "bf146e9e3967": {
         "all": "test_the_token_rotates_through_the_roster_and_returns_to_cairn",
     },
@@ -70,7 +71,8 @@ PROVES = {
 }
 
 # The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
-SCANS = ["cairn/tools/base/intention+why.json"]
+# ticket 8f4e9f16f3e4 adds what the shared reader (cairn/tools/proof_reads) found undeclared.
+SCANS = ["cairn/tools/base/intention+why.json", "cairn/devices/cairn/machines/sleep_cycle/intention+why.json"]
 
 _SCRATCH = contextlib.ExitStack()
 NOW = datetime(2026, 9, 18, 12, 0, tzinfo=timezone.utc)
@@ -353,6 +355,16 @@ def _run_all() -> int:
     finally:
         _SCRATCH.close()
     return rc
+
+
+def test_it_declares_every_file_it_reads_as_text():
+    """Ticket 8f4e9f16f3e4 clause 1: every repo file this proof reads as text is declared, in SCANS or by
+    import, so an edit to it stales this proof's seal. Read through the one shared reader,
+    cairn/tools/proof_reads (d039c5541d1a), the same one build_inspector's
+    a_proof_declares_what_it_reads_as_text sieve calls."""
+    from cairn.tools.proof_reads.proof_reads import uncovered_reads
+    got = uncovered_reads(__file__)
+    assert got == {}, f"read as text and declared nowhere: {got}"
 
 
 if __name__ == "__main__":

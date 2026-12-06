@@ -17,6 +17,14 @@ import pytest
 DEVICE_DIR = Path(__file__).resolve().parent.parent
 
 
+# What this proof reads as text, declared so its seal stales when those bytes move
+# (ticket 28763189eb28; the reader is cairn/tools/proof_reads).
+SCANS = ["cairn/devices/cc/intention+why.json"]
+PROVES = {
+    "28763189eb28": {"1": "test_it_declares_every_file_it_reads_as_text", "2": "test_it_reads_only_its_own_component"},
+}
+
+
 def _load_own_probes(folder):
     """``(probes, failures)`` for one probes/ folder: the judgement the ground loop's
     ProbeCache makes (imports, declares a module-level PROBE, PROBE is a Probe), made here so
@@ -115,6 +123,23 @@ def test_the_probe_module_declares_a_probe():
     assert isinstance(PROBE, Probe)
     assert callable(PROBE.trigger)
     assert PROBE.to == "codemother"
+
+def test_it_declares_every_file_it_reads_as_text():
+    """Ticket 28763189eb28 clause 1: every repo file this proof reads as text is declared, in SCANS or by
+    import, so an edit to it stales this proof's seal. Read through the one shared reader,
+    cairn/tools/proof_reads (d039c5541d1a), the same one build_inspector's
+    a_proof_declares_what_it_reads_as_text sieve calls."""
+    from cairn.tools.proof_reads.proof_reads import uncovered_reads
+    got = uncovered_reads(__file__)
+    assert got == {}, f"read as text and declared nowhere: {got}"
+
+
+def test_it_reads_only_its_own_component():
+    """Ticket 28763189eb28 clause 2: every file this proof declares it reads lies in its own component,
+    cairn/devices/cc/ (RULE 1, outline 19.6). With test_it_declares_every_file_it_reads_as_text (every read declared), no read leaves it."""
+    outside = [s for s in SCANS if not s.startswith("cairn/devices/cc/")]
+    assert outside == [], f"declared reads outside cairn/devices/cc/: {outside}"
+
 
 if __name__ == "__main__":
     from cairn.tools.proof_coverage import print_teeth_main

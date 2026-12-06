@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_artifact_gate.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-06T01:17:40",
+    "caller": "cairn test",
+    "date": "2026-12-06T01:20:29",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.411,
+      "wall_s": 0.415,
       "stdout_tail": "  PASS  refused: 'mv CairnCommons/tickets/a.json CairnCommons/tickets/b.json'\n  PASS  refused: 'rm CairnCommons/slates/2026-x.json'\n  PASS  refused: 'python3 - <<EOF\\nopen(\"cairn/tools/x/state.json\",\"w\").write(\"{}\")\\nEOF'\n  PASS  refused: 'python3 -c \"import json;json.dump({}, open(\\'CairnCommons/ideas/x.json\\''\n  PASS  refused: 'python3 -c \"from pathlib import Path; Path(\\'cairn/tools/x/validations/'\n  PASS  an empty command is allowed\n  PASS  an unrelated tool is allowed\nWHERE A REDIRECT LANDS (a55a82b351c6)\n  PASS  test_a_redirect_into_a_worktree_copy_is_allowed  — cd-form=allowed hook-cwd-form rc=0\n  PASS  test_a_redirect_that_lands_on_a_record_is_still_refused  — refused=[True, True, True, True]\nTHE HOOK CONTRACT\n  PASS  test_the_pretooluse_gate_refuses_a_write_to_a_record\n  PASS  exit 0 to allow\n  PASS  unreadable stdin allows and says so\nTHE WIRING — the gate stands at PreToolUse for every tool that can write a record\n  PASS  test_the_gate_is_wired_at_pretooluse_for_every_writing_tool  — matchers=['Bash', 'Edit', 'MultiEdit', 'Write']\n\nGREEN\n  PASS   test_it_declares_every_file_it_reads_as_text\n  PASS   test_it_reads_only_its_own_component",
       "stderr_tail": "",
       "teeth_green": [
@@ -65,7 +65,7 @@
         "test_it_reads_only_its_own_component"
       ],
       "teeth_red": [],
-      "test": "test-a7be76640bf0",
+      "test": "test-2db87804e332",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -87,7 +87,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a7be76640bf0",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2db87804e332",
       "scans": [
         ".claude/settings.json"
       ],
@@ -110,7 +110,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1601872-p_o9krwk/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1610695-i5vpz2tf/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -119,16 +119,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 162893012,
-          "disk_bytes": 222031872,
+          "bytes": 162894018,
+          "disk_bytes": 222040064,
           "entries": 23073,
           "builds": 1,
-          "reuses": 0
+          "reuses": 1
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a7be76640bf0/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2db87804e332/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

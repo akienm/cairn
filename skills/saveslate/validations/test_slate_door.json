@@ -2,12 +2,13 @@
   {
     "claim": "proof test_slate_door.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-11-30T22:55:35",
+    "date": "2026-12-05T22:07:11",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "stdout_tail": "  ok the backdate refusal wrote no slate\n  ok id collision refused\n  ok both edges traced\n  ok the coined convention is written down\n  ok live heads provider reads the world\n  ok live trace untouched by the proof\n  ok generic CLI exits 0 for saveslate\n  ok generic CLI berths saveslate\n  ok generic CLI writes the slate file\n  ok the fixture's slate landed in the FIXTURE store\n  ok the real slates store never saw the fixture id\n  ok the slate carries the template keys\n  ok non-composing skill fires through generic path\n  ok non-composing skill berths normally\n  ok non-composing skill has no slate key\n  ok the fixture's berth landed in the FIXTURE berth root\n  ok the LIVE berth root never saw the fixture firing\n  ok fixture fires left cairn HEAD unmoved\n  ok fixture fires left CairnCommons HEAD unmoved\nGREEN — 35 teeth",
+      "wall_s": 1.503,
+      "stdout_tail": "  ok both edges traced\n  ok the coined convention is written down\n  ok live heads provider reads the world\n  ok live trace untouched by the proof\n  ok generic CLI exits 0 for saveslate\n  ok generic CLI berths saveslate\n  ok generic CLI writes the slate file\n  ok the fixture's slate landed in the FIXTURE store\n  ok the real slates store never saw the fixture id\n  ok the slate carries the template keys\n  ok non-composing skill fires through generic path\n  ok non-composing skill berths normally\n  ok non-composing skill has no slate key\n  ok the fixture's berth landed in the FIXTURE berth root\n  ok the LIVE berth root never saw the fixture firing\n  ok fixture fires left cairn HEAD unmoved\n  ok fixture fires left CairnCommons HEAD unmoved\nGREEN — 35 teeth\n  PASS   test_it_declares_every_file_it_reads_as_text\n  PASS   test_it_reads_only_its_own_component",
       "stderr_tail": "",
       "teeth_green": [
         "stale heads refused (pass 1)",
@@ -44,10 +45,12 @@
         "the fixture's berth landed in the FIXTURE berth root",
         "the LIVE berth root never saw the fixture firing",
         "fixture fires left cairn HEAD unmoved",
-        "fixture fires left CairnCommons HEAD unmoved"
+        "fixture fires left CairnCommons HEAD unmoved",
+        "test_it_declares_every_file_it_reads_as_text",
+        "test_it_reads_only_its_own_component"
       ],
       "teeth_red": [],
-      "test": "test-e87045dfb2ab",
+      "test": "test-36e446530c7d",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -57,63 +60,71 @@
         "tables": []
       },
       "conditions": {
-        "proof": "ac9863935a9fe95803ed4f0cd39d32093bd1e9ea5108bae738e6b89c74822bf5",
+        "proof": "f08a865d21151a8be216a99be3ea53ab6ff527533be33134004eba01bc510f81",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e87045dfb2ab",
-      "source_fingerprint": "93e6943c161d542ef37426d987a6dd57e6fb24643f23294a2e20d0e01a5f801c",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-36e446530c7d",
+      "scans": [
+        "skills/saveslate/intention+why.json"
+      ],
+      "source_fingerprint": "7198b74905efb6ccc0257e4b95dc8b06cc10be18fe3976b7f1d80b124dba0bac",
       "fingerprint_closure": [
         "skills/saveslate/door.py",
+        "skills/saveslate/intention+why.json",
         "skills/saveslate/proofs/test_slate_door.py"
       ],
       "reached": {
-        "cairn/devices/codemother": "7401b9f2e7b023e108520a790828071f6405b42f55591ec3abdebed0ff1274c7",
-        "cairn/devices/codemother/tools/commons_client": "18b9b2bf06d8e9bd757d923795b73fe792bfef1452386d9dd04ab6a70d93c8bb",
+        "cairn/devices/codemother": "6576580d666b22b412ca40918a2de506fd41c9e4c76c730fc39feb2d622e9d29",
+        "cairn/devices/codemother/tools/commons_client": "7eb61180b7b5bc66beb0b11bc7ee7ea28b7c242415b55cbfd90e33c0c953ae89",
         "cairn/devices/system_rackmount": "d1a571c67526f5bc7b11d3179f6db15a571f9ee95cf58cb875ed417bc52ff33a",
-        "cairn/devices/system_rackmount/tools/host": "76c250f05145823d26998a057777fa1d4fd1f66075d97e75c7b2a6c7a9985669",
-        "cairn/devices/tester": "f9bced1887ada2220099b2ebc33614a565eb66022e5d10f125c700f8a665041b",
+        "cairn/devices/system_rackmount/tools/host": "a2273b3b66a22a5ef84ff032a82329af032d6ce8e80071ed17d4609771d6fb3a",
+        "cairn/devices/tester": "7c2a1859cc87d158b71bea64d4b58efdc0c8c6ca0f2ea525c5f56056e582d011",
         "cairn/machines/learning_block": "e15724f626a14c3e15d5df3fc8aaae785f85216dfb9cb799c64972a8f2482133",
-        "cairn/machines/skill_block": "0b42cfb80e9265b0230d36580b288184b6209a62b09b9242f4567af8e5184f6a",
-        "cairn/tools/artifact": "39bc82024fe7c74f824f220c5a8c053153f53bd4017face0d82c68571b01da56",
-        "cairn/tools/base": "820dcfcc2bcb2aa7a9edcbb8704d684a2fcc2bfff2094407ee44e87d75697309",
-        "cairn/tools/cgroup": "d9c305774b216b543b40f0834adf35e45bb340bb22f27e238b74a0f8c20fd18a",
+        "cairn/machines/skill_block": "92c31986a43060046d24e02ef916b405edf64dbe2f7aa985246bba96d318fed1",
+        "cairn/tools/artifact": "2eebba796f1d07b3b337f2f0ffcfa532a9b3d642bac4b333616e5374ab272440",
+        "cairn/tools/base": "d8fde540c1bcd730f16b049dba2f42ef5e4feca49ccb5b0d4e9ecae6bd677ff4",
+        "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
-        "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
+        "cairn/tools/proof_reads": "e21d54cdd6b4649815d36dcdd5cfcd566a3d2f7288e31e86d905e8c354af8c29",
+        "cairn/tools/validation_store": "30ce1a66e0b258eb2499dbb933a2a930e5a2fe74f19d4c675b13e3e32e5e1c71",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2649455-07bo5c2a/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1299971-w0w4z6bq/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 4,
           "paths": [
             "devices/cc/0/machines/learning_block/traces/skill__intent.jsonl",
             "devices/cc/0/machines/learning_block/traces/skill__saveslate.jsonl",
-            "devices/skill_block/0/berths/saveslate/saveslate-20261130T225527-d4f2639f563e.json",
+            "devices/skill_block/0/berths/saveslate/saveslate-20261205T220708-559525fc2592.json",
             "logs/bus.log"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 2940036989,
-          "disk_bytes": 3104743424,
-          "entries": 63945,
+          "bytes": 162724517,
+          "disk_bytes": 221691904,
+          "entries": 23009,
           "builds": 1,
-          "reuses": 2
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e87045dfb2ab/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-36e446530c7d/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -22,6 +22,14 @@ sys.path.insert(0, str(_REPO / "skills" / "saveslate"))
 import door  # noqa: E402
 
 PASSES = 0
+# What this proof reads as text, declared so its seal stales when those bytes move
+# (ticket 9a256ba13753; the reader is cairn/tools/proof_reads).
+SCANS = ["skills/saveslate/intention+why.json"]
+PROVES = {
+    "9a256ba13753": {"1": "test_it_declares_every_file_it_reads_as_text", "2": "test_it_reads_only_its_own_component"},
+}
+
+
 def ok(name, cond, detail=""):
     global PASSES
     if not cond:
@@ -296,5 +304,31 @@ def main() -> int:
     return 0
 
 
+def test_it_declares_every_file_it_reads_as_text():
+    """Ticket 9a256ba13753 clause 1: every repo file this proof reads as text is declared, in SCANS or by
+    import, so an edit to it stales this proof's seal. Read through the one shared reader,
+    cairn/tools/proof_reads (d039c5541d1a), the same one build_inspector's
+    a_proof_declares_what_it_reads_as_text sieve calls."""
+    from cairn.tools.proof_reads.proof_reads import uncovered_reads
+    got = uncovered_reads(__file__)
+    assert got == {}, f"read as text and declared nowhere: {got}"
+
+
+def test_it_reads_only_its_own_component():
+    """Ticket 9a256ba13753 clause 2: every file this proof declares it reads lies in its own component,
+    skills/saveslate/ (RULE 1, outline 19.6). With test_it_declares_every_file_it_reads_as_text (every read declared), no read leaves it."""
+    outside = [s for s in SCANS if not s.startswith("skills/saveslate/")]
+    assert outside == [], f"declared reads outside skills/saveslate/: {outside}"
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    _rc = main()
+    # The SCANS teeth run here, after the runner above, which calls a fixed list and would never reach them.
+    for _tooth in (test_it_declares_every_file_it_reads_as_text, test_it_reads_only_its_own_component):
+        try:
+            _tooth()
+            print(f"  PASS   {_tooth.__name__}")
+        except AssertionError as _exc:
+            print(f"  RED    {_tooth.__name__}: {_exc}")
+            _rc = 1
+    raise SystemExit(_rc)

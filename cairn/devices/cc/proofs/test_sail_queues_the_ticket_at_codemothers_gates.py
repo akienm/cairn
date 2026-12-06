@@ -28,6 +28,7 @@ if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 PROVES = {
+    "133942e8e610": {"1": "test_it_declares_every_file_it_reads_as_text", "2": "test_it_reads_only_its_own_component"},
     "91a27edfdd81": {
         "1": "test_sail_imports_no_device_and_the_old_helpers_are_gone",
         "2": "test_draft_writes_each_stage_without_claim_or_refs",
@@ -56,7 +57,8 @@ PROVES = {
 }
 
 # The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
-SCANS = ["cairn/devices/cc/scripts/sail.py"]
+# ticket 133942e8e610 adds what the shared reader (cairn/tools/proof_reads) found undeclared.
+SCANS = ["cairn/devices/cc/scripts/sail.py", "cairn/devices/cc/scripts/close.sh", "cairn/devices/cc/scripts/prove.sh"]
 
 _SCRIPTS = _REPO_ROOT / "cairn" / "devices" / "cc" / "scripts"
 _SAIL = _SCRIPTS / "sail.py"
@@ -409,6 +411,23 @@ def test_close_and_prove_cross_only_at_the_clearance_gate():
                 f"{name} crosses by something other than 'sail.py cross $ID': {ln.strip()}")
     gone = _REPO_ROOT / "cairn" / "devices" / "cc" / "proofs" / "test_cross_asks_the_harbor_over_the_bus.py"
     assert not gone.exists(), f"5e11fadd63b3's proof still stands: {gone}"
+
+
+def test_it_declares_every_file_it_reads_as_text():
+    """Ticket 133942e8e610 clause 1: every repo file this proof reads as text is declared, in SCANS or by
+    import, so an edit to it stales this proof's seal. Read through the one shared reader,
+    cairn/tools/proof_reads (d039c5541d1a), the same one build_inspector's
+    a_proof_declares_what_it_reads_as_text sieve calls."""
+    from cairn.tools.proof_reads.proof_reads import uncovered_reads
+    got = uncovered_reads(__file__)
+    assert got == {}, f"read as text and declared nowhere: {got}"
+
+
+def test_it_reads_only_its_own_component():
+    """Ticket 133942e8e610 clause 2: every file this proof declares it reads lies in its own component,
+    cairn/devices/cc/ (RULE 1, outline 19.6). With test_it_declares_every_file_it_reads_as_text (every read declared), no read leaves it."""
+    outside = [s for s in SCANS if not s.startswith("cairn/devices/cc/")]
+    assert outside == [], f"declared reads outside cairn/devices/cc/: {outside}"
 
 
 if __name__ == "__main__":

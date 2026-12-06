@@ -24,7 +24,12 @@ import pytest
 # function once per heartbeat is reciting, not measuring). So the clause is served by
 # proofs, each owner timing its own seam (RULE 1, ticket 6d324d26343d): raise → store in
 # trouble's, store → pane here, pane → HTML in the web server's.
+# What this proof reads as text, declared so its seal stales when those bytes move
+# (ticket fd6e0bcecee4; the reader is cairn/tools/proof_reads).
+SCANS = ["cairn/devices/cairn/**/*.py"]
+
 PROVES = {
+    "fd6e0bcecee4": {"1": "test_it_declares_every_file_it_reads_as_text", "2": "test_it_reads_only_its_own_component"},
     "9579a6f9cec6": {
         "5": "test_a_stored_trouble_reaches_the_PANE_inside_the_budget",
     },
@@ -299,6 +304,23 @@ def test_probe_enough_returns_bool():
     ctx = {}
     e = PROBE.enough(ctx)
     assert isinstance(e, bool)
+
+
+def test_it_declares_every_file_it_reads_as_text():
+    """Ticket fd6e0bcecee4 clause 1: every repo file this proof reads as text is declared, in SCANS or by
+    import, so an edit to it stales this proof's seal. Read through the one shared reader,
+    cairn/tools/proof_reads (d039c5541d1a), the same one build_inspector's
+    a_proof_declares_what_it_reads_as_text sieve calls."""
+    from cairn.tools.proof_reads.proof_reads import uncovered_reads
+    got = uncovered_reads(__file__)
+    assert got == {}, f"read as text and declared nowhere: {got}"
+
+
+def test_it_reads_only_its_own_component():
+    """Ticket fd6e0bcecee4 clause 2: every file this proof declares it reads lies in its own component,
+    cairn/devices/cairn/ (RULE 1, outline 19.6). With test_it_declares_every_file_it_reads_as_text (every read declared), no read leaves it."""
+    outside = [s for s in SCANS if not s.startswith("cairn/devices/cairn/")]
+    assert outside == [], f"declared reads outside cairn/devices/cairn/: {outside}"
 
 
 if __name__ == "__main__":

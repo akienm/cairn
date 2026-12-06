@@ -185,6 +185,24 @@ def _fidelity_keywords(value) -> set[str]:
             if w not in FIDELITY_STOPWORDS}
 
 
+# A build that writes only under proofs/ or validations/ changes how the component is MEASURED, not what
+# it does, so its falsifier is not one the charter translates, and it leaves the pairs (ticket bc50868b53ac;
+# open-98a650d5e654, answered by measurement 2026-12-05: 4c338c755b0a, a SCANS backfill and whatslefttodo's only
+# ticket, red that charter over-hedging 0.031 and over-claiming 0.978 at PROVED). A ticket that names
+# no writes at all stays in: nothing says it only measured.
+FIDELITY_MEASURE_ONLY_DIRS = frozenset(("proofs", "validations"))
+
+
+def _fidelity_measures_only(t: dict) -> bool:
+    """True when every path the ticket writes (top-level writes_to and each plan step's) lies under a
+    proofs/ or validations/ directory, and it writes at least one."""
+    top = t.get("writes_to")
+    paths = list(top) if isinstance(top, list) else []
+    paths += [p for step in _plan.steps(t) for p in step["writes_to"]]
+    paths = [p for p in paths if isinstance(p, str) and p.strip()]
+    return bool(paths) and all(FIDELITY_MEASURE_ONLY_DIRS & set(Path(p).parts[:-1]) for p in paths)
+
+
 def intention_fidelity(row: dict, comp_dir: Path) -> list[dict]:
     """A charter whose falsifier no longer translates the falsifiers of the tickets that built it.
 
@@ -196,8 +214,9 @@ def intention_fidelity(row: dict, comp_dir: Path) -> list[dict]:
     the charter says that no ticket did). The component's best pair is judged: best coverage
     under the floor is over-hedging, best invented over the ceiling is over-claiming.
 
-    Absent or unparseable charter → [] (charter_on_disk owns absence). No commons beside the
-    repo, or no ticket naming this charter → [] (nothing to be faithful to).
+    A ticket that writes only under proofs/ or validations/ is not paired (see
+    _fidelity_measures_only). Absent or unparseable charter → [] (charter_on_disk owns absence). No
+    commons beside the repo, or no paired ticket naming this charter → [] (nothing to be faithful to).
     """
     charter_path = comp_dir / "intention+why.json"
     try:
@@ -222,6 +241,8 @@ def intention_fidelity(row: dict, comp_dir: Path) -> list[dict]:
         except Exception:  # noqa: BLE001 — an unreadable ticket names no charter we can pair
             continue
         if not isinstance(t, dict) or str(t.get("owning_intention", "")).strip() != key:
+            continue
+        if _fidelity_measures_only(t):
             continue
         # An outcomes plan carries its clauses as claims (ticket d07c3f9a2b58): read through the
         # plan view and keyed in the falsifier-clauses shape, so the same content yields the same

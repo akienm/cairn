@@ -296,13 +296,15 @@ def _text_reads_of(source: str, proof: str) -> tuple[list[tuple[int, tuple]], in
         # A def in this scope is its own scope: walked here, its calls would be judged with this
         # scope's names and marked seen before its own locals could resolve them.
         stack = [n for n in body if not isinstance(n, (_ast.FunctionDef, _ast.AsyncFunctionDef))]
-        nodes = []
+        nodes, parent = [], {}
         while stack:                       # this scope's nodes, never a nested function's
             n = stack.pop(0)
             nodes.append(n)
             for c in _ast.iter_child_nodes(n):
                 if not isinstance(c, (_ast.FunctionDef, _ast.AsyncFunctionDef, _ast.ClassDef, _ast.Lambda)):
+                    parent[id(c)] = n
                     stack.append(c)
+        loopbind: dict = {}                # id(loop) -> the names that loop binds, as it binds them
         for n in nodes:                    # bind locals and loop variables first
             if scope is not tree and isinstance(n, _ast.Assign) and len(n.targets) == 1 \
                     and isinstance(n.targets[0], _ast.Name):
@@ -315,6 +317,7 @@ def _text_reads_of(source: str, proof: str) -> tuple[list[tuple[int, tuple]], in
                     env[n.target.id] = ("many", cands)
                 else:
                     env.pop(n.target.id, None)
+                loopbind[id(n)] = {n.target.id: env.get(n.target.id)}
             elif isinstance(n, (_ast.For, _ast.comprehension)) and isinstance(n.target, _ast.Tuple):
                 names = [x.id if isinstance(x, _ast.Name) else None for x in n.target.elts]
                 for name in names:
@@ -327,6 +330,7 @@ def _text_reads_of(source: str, proof: str) -> tuple[list[tuple[int, tuple]], in
                         env[names[0]] = tops[0] if len(tops) == 1 else ("many", tops)
                     if names[2]:
                         env[names[2]] = ("walkfiles",)
+                loopbind[id(n)] = {name: env.get(name) for name in names if name}
         for n in nodes:
             if not isinstance(n, _ast.Call) or id(n) in seen:
                 continue
@@ -344,8 +348,24 @@ def _text_reads_of(source: str, proof: str) -> tuple[list[tuple[int, tuple]], in
             if target is None:
                 continue
             seen.add(id(n))
+            enclosing, a = [], parent.get(id(n))
+            while a is not None:           # the loops around this read, innermost first
+                if isinstance(a, (_ast.For, _ast.AsyncFor)) and id(a) in loopbind:
+                    enclosing.append(loopbind[id(a)])
+                elif isinstance(a, (_ast.ListComp, _ast.SetComp, _ast.GeneratorExp, _ast.DictComp)):
+                    for g in reversed(a.generators):
+                        if id(g) in loopbind:
+                            enclosing.append(loopbind[id(g)])
+                a = parent.get(id(a))
+            here = dict(env)
+            for bound in reversed(enclosing):
+                for name, v in bound.items():
+                    if v is None:
+                        here.pop(name, None)
+                    else:
+                        here[name] = v
             vals = []
-            for e in _text_read_envs(target, env):
+            for e in _text_read_envs(target, here):
                 v = _text_read_resolve(target, e, proof)
                 if v is not None and v[0] in ("path", "glob", "str") and v[1]:
                     vals.append(v)

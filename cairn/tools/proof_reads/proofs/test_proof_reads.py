@@ -33,7 +33,10 @@ PROVES = {"d039c5541d1a": {
         "1": "test_a_read_through_rglob_or_iterdir_over_a_root_names_its_files",
         "2": "test_a_read_over_a_list_of_roots_or_a_conditional_names_each_root",
         "3": "test_a_read_through_os_walk_names_the_files_under_its_root",
-        "4": "test_a_walked_root_declared_by_a_scans_glob_is_not_named"}}
+        "4": "test_a_walked_root_declared_by_a_scans_glob_is_not_named"},
+    "f8bd86751cfe": {
+        "1": "test_a_name_reused_by_successive_loops_reads_each_loops_root",
+        "2": "test_a_name_reused_in_a_comprehension_reads_its_own_root"}}
 
 
 def _repo(root: Path, proof_body: str) -> Path:
@@ -174,6 +177,41 @@ def test_a_walked_root_declared_by_a_scans_glob_is_not_named():
         proof = _walk_repo(Path(tmp).resolve(), body)
         got = uncovered_reads(proof)
         assert got == {}, got
+
+
+def test_a_name_reused_by_successive_loops_reads_each_loops_root():
+    """Ticket f8bd86751cfe clause 1: three loops reuse one name over three roots, and each read names the
+    files of the loop around it. Measured 2026-12-06: the binding pass met every loop before any
+    read, so all three reads resolved to the last loop's root and the first two roots went unnamed."""
+    with tempfile.TemporaryDirectory() as tmp:
+        body = ("from pathlib import Path\n"
+                "HERE = Path(__file__).resolve().parent.parent\n"
+                "def test_it():\n"
+                "    for p in sorted((HERE / 'docs').glob('*.md')):\n"
+                "        assert p.read_text()\n"
+                "    for p in sorted((HERE / 'notes').glob('*.md')):\n"
+                "        assert p.read_text()\n"
+                "    for p in sorted(HERE.glob('*.py')):\n"
+                "        assert p.read_text()\n")
+        proof = _walk_repo(Path(tmp).resolve(), body)
+        got = uncovered_reads(proof)
+        assert got == {"cairn/tools/thing/docs/a.md": 5, "cairn/tools/thing/notes/b.md": 7,
+                        "cairn/tools/thing/thing.py": 9, "cairn/tools/thing/__init__.py": 9}, got
+
+
+def test_a_name_reused_in_a_comprehension_reads_its_own_root():
+    """Ticket f8bd86751cfe clause 2: a comprehension that reuses a loop's name reads its own root, and the
+    loop's read reads the loop's."""
+    with tempfile.TemporaryDirectory() as tmp:
+        body = ("from pathlib import Path\n"
+                "HERE = Path(__file__).resolve().parent.parent\n"
+                "def test_it():\n"
+                "    texts = [p.read_text() for p in (HERE / 'docs').glob('*.md')]\n"
+                "    for p in (HERE / 'notes').glob('*.md'):\n"
+                "        assert p.read_text() and texts\n")
+        proof = _walk_repo(Path(tmp).resolve(), body)
+        got = uncovered_reads(proof)
+        assert got == {"cairn/tools/thing/docs/a.md": 4, "cairn/tools/thing/notes/b.md": 6}, got
 
 
 if __name__ == "__main__":

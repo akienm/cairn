@@ -30,7 +30,13 @@ _REPO_ROOT = Path(__file__).resolve().parents[6]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-PROVES = {"cbbb651f4552": {
+# What this proof reads as text, declared so its seal stales when those bytes move
+# (ticket b50c8bba3585; the reader is cairn/tools/proof_reads).
+SCANS = ["cairn/devices/codemother/machines/harbor_master/intention+why.json"]
+
+PROVES = {
+    "b50c8bba3585": {"1": "test_it_declares_every_file_it_reads_as_text", "2": "test_it_reads_only_its_own_component"},
+    "cbbb651f4552": {
     "1": "test_fixture_map_rows_wear_the_reader_label",
     "2": "test_fixture_map_groups_are_the_inbox_header",
     "3": "test_fixture_prose_standing_is_a_finding_not_a_status",
@@ -268,6 +274,23 @@ def _main() -> int:
             print(f"  FAIL  {name}: {type(exc).__name__}: {exc}")
     print(f"\n{len(tests) - failed}/{len(tests)} green")
     return 1 if failed else 0
+
+
+def test_it_declares_every_file_it_reads_as_text():
+    """Ticket b50c8bba3585 clause 1: every repo file this proof reads as text is declared, in SCANS or by
+    import, so an edit to it stales this proof's seal. Read through the one shared reader,
+    cairn/tools/proof_reads (d039c5541d1a), the same one build_inspector's
+    a_proof_declares_what_it_reads_as_text sieve calls."""
+    from cairn.tools.proof_reads.proof_reads import uncovered_reads
+    got = uncovered_reads(__file__)
+    assert got == {}, f"read as text and declared nowhere: {got}"
+
+
+def test_it_reads_only_its_own_component():
+    """Ticket b50c8bba3585 clause 2: every file this proof declares it reads lies in its own component,
+    cairn/devices/codemother/machines/harbor_master/ (RULE 1, outline 19.6). With test_it_declares_every_file_it_reads_as_text (every read declared), no read leaves it."""
+    outside = [s for s in SCANS if not s.startswith("cairn/devices/codemother/machines/harbor_master/")]
+    assert outside == [], f"declared reads outside cairn/devices/codemother/machines/harbor_master/: {outside}"
 
 
 if __name__ == "__main__":

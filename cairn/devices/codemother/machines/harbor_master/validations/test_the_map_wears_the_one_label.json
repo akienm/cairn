@@ -1,13 +1,14 @@
 [
   {
     "claim": "proof test_the_map_wears_the_one_label.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-11-14T15:57:23",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-06T07:53:39",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "stdout_tail": "  PASS  test_a_windows_path_keys_and_points_posix_on_every_host\n  PASS  test_crossing_patch_reloads_the_ticket_not_the_target\n  PASS  test_fixture_map_groups_are_the_inbox_header\n  PASS  test_fixture_map_rows_wear_the_reader_label\n  PASS  test_fixture_prose_standing_is_a_finding_not_a_status\n    (live: 222 open tickets, the map wears the reader's label on each)\n  PASS  test_live_map_rows_wear_the_reader_label\n\n6/6 green",
+      "wall_s": 1.797,
+      "stdout_tail": "  PASS  test_a_windows_path_keys_and_points_posix_on_every_host\n  PASS  test_crossing_patch_reloads_the_ticket_not_the_target\n  PASS  test_fixture_map_groups_are_the_inbox_header\n  PASS  test_fixture_map_rows_wear_the_reader_label\n  PASS  test_fixture_prose_standing_is_a_finding_not_a_status\n  PASS  test_it_declares_every_file_it_reads_as_text\n  PASS  test_it_reads_only_its_own_component\n    (live: 285 open tickets, the map wears the reader's label on each)\n  PASS  test_live_map_rows_wear_the_reader_label\n\n8/8 green",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_windows_path_keys_and_points_posix_on_every_host",
@@ -15,10 +16,12 @@
         "test_fixture_map_groups_are_the_inbox_header",
         "test_fixture_map_rows_wear_the_reader_label",
         "test_fixture_prose_standing_is_a_finding_not_a_status",
+        "test_it_declares_every_file_it_reads_as_text",
+        "test_it_reads_only_its_own_component",
         "test_live_map_rows_wear_the_reader_label"
       ],
       "teeth_red": [],
-      "test": "test-adae6e1935da",
+      "test": "test-5dddc8ae2caa",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -28,71 +31,67 @@
         "tables": []
       },
       "conditions": {
-        "proof": "fc6f6c1a40490cb825ef120f167a59187bb4b037f7d1529a47a208f6e2702cf0",
+        "proof": "8cc216d5f2bbfc24e86a91eb40871c83be25cf636fd094ec25e3ad2a04c9b04f",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39"
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-adae6e1935da",
-      "source_fingerprint": "3b7c21f94f9d54d415cad71041b0e79ee0d5f4432beb3c3de997aa2b39f5c0b9",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-5dddc8ae2caa",
+      "scans": [
+        "cairn/devices/codemother/machines/harbor_master/intention+why.json"
+      ],
+      "source_fingerprint": "74fa0d32aa127b99488f400c2924fce11a661a1ac4942ad32a402d163167cc78",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/harbor_master/__init__.py",
         "cairn/devices/codemother/machines/harbor_master/device.py",
+        "cairn/devices/codemother/machines/harbor_master/intention+why.json",
         "cairn/devices/codemother/machines/harbor_master/proofs/test_the_map_wears_the_one_label.py",
         "cairn/devices/codemother/machines/harbor_master/register.py"
       ],
       "reached": {
-        "cairn/devices/codemother": "eaec6816fe3534d9741b631f7efcd5fe38163c8baacf3bef8231130e691dae06",
-        "cairn/devices/tester": "7aa72a1563e16c47715d4bcdad90b16388fdc5656ea0713951d2c48837e2a1cb",
-        "cairn/tools/base": "d8d1195ae25186ca87a430f80f135ee20d8dc288a5fd87a8ab610944e144ffe5",
-        "cairn/tools/charter": "1b128c33c7b9a3a7713447a4c4a224d79f296600f7bbfc6e2864a9a62b62e3e2",
+        "cairn/devices/codemother": "86e8948d944853a471b16fe36bb809ac56475a93d97cad5ed2f3460ed0bb2b25",
+        "cairn/devices/system_rackmount": "d1a571c67526f5bc7b11d3179f6db15a571f9ee95cf58cb875ed417bc52ff33a",
+        "cairn/devices/system_rackmount/tools/host": "a2273b3b66a22a5ef84ff032a82329af032d6ce8e80071ed17d4609771d6fb3a",
+        "cairn/devices/tester": "7c2a1859cc87d158b71bea64d4b58efdc0c8c6ca0f2ea525c5f56056e582d011",
+        "cairn/tools/base": "d8fde540c1bcd730f16b049dba2f42ef5e4feca49ccb5b0d4e9ecae6bd677ff4",
+        "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
-        "cairn/tools/operator_inbox": "006d71c70411a053f93ea4f35bdb94cf5bb4446b777705d0d3ab7620ebd70eb2",
-        "cairn/tools/system_word": "b0111867efe3215cc07aca8d13fbc11fc06d1e272f893bb85b3c58f48927e01a"
+        "cairn/tools/operator_inbox": "3b8c4a90e1e638405fc395dfb4ecd4f486d57714267849e6b33d878362a422f6",
+        "cairn/tools/proof_reads": "e21d54cdd6b4649815d36dcdd5cfcd566a3d2f7288e31e86d905e8c354af8c29",
+        "cairn/tools/system_word": "f797803c12af24d5034ab8e463653c3ad3cad1ea99fb7a633ae32d9ee3efe80b",
+        "cairn/tools/validation_store": "30ce1a66e0b258eb2499dbb933a2a930e5a2fe74f19d4c675b13e3e32e5e1c71"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /tmp/cairn-instance-seal-1615057-fgrvhmte/cairn and not in /home/akien/.cairn; all 10 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2351017-3mfscmxd/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
           "paths": [
-            "logs/harbor_master/0/20261114.225721.636748.HarborMasterDevice.reconciled.json"
+            "logs/harbor_master/0/20261206.145337.565429.HarborMasterDevice.reconciled.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 541475611,
-          "disk_bytes": 590659584,
-          "entries": 18729,
+          "bytes": 163763471,
+          "disk_bytes": 223629312,
+          "entries": 23323,
           "builds": 1,
           "reuses": 0
         }
       },
-      "hollow": {
-        "f1d1ebc0c4d0": {
-          "cairn/devices/codemother/machines/harbor_master/register.py": [
-            "test_a_windows_path_keys_and_points_posix_on_every_host"
-          ]
-        }
-      },
-      "hollow_anchor": {
-        "f1d1ebc0c4d0": {
-          "anchor_rule": "first-build-commit",
-          "anchor_journal": "38c1ae4e93b5a0b501508bdca378d8ceed7d67ad",
-          "anchor_first_build": "a97fe29f0f5743b5180a71a70b4619ac0e17f009",
-          "commit": "776cee8dfb9b6af6b1a0eddfb4ebcfd0742a07d8"
-        }
-      },
-      "hollow_fingerprint": {
-        "f1d1ebc0c4d0": "3b7c21f94f9d54d415cad71041b0e79ee0d5f4432beb3c3de997aa2b39f5c0b9"
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-5dddc8ae2caa/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

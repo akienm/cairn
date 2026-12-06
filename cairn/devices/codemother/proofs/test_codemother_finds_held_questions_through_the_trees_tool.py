@@ -33,6 +33,8 @@ PROVES = {"6ba77d0e0c32": {
     "1": "test_codemother_reaches_the_librarian_only_through_its_tools",
     "2": "test_a_dry_seed_takes_held_questions_from_the_tree",
     "3": "test_every_held_id_is_found_in_the_live_corpus_tree",
+}, "52e84d87b9c9": {
+    "1": "test_every_held_id_is_found_in_the_live_corpus_tree",
 }}
 
 # The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).

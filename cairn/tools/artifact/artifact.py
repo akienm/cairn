@@ -943,11 +943,12 @@ def _refuse_dropped_entries(p: Path, blob: bytes) -> None:
                       "(a742af217819)")
 
 
-def _refuse_by_rule(name: str, rel: Path, p: Path, verb: str, exists: bool) -> None:
+def _refuse_by_rule(name: str, rel: Path, p: Path, verb: str, exists: bool,
+                    depth: int = 2) -> None:
     """A record set may name the verbs it takes, the one writer it takes them from, and that
-    each member is written once (5dc4d8a0b4d2). The writer is the frame two above this one —
-    the caller of ``write``/``remove`` — read as ``<repo path>:<qualname>``, so a write from
-    anywhere else bumps its nose here. A ``certify`` onto a set that does not take it is
+    each member is written once (5dc4d8a0b4d2). The writer is the frame ``depth`` above this
+    one — the caller of ``write``/``judge``/``remove`` — read as ``<repo path>:<qualname>``, so
+    a write from anywhere else bumps its nose here. A ``certify`` onto a set that does not take it is
     refused too: the verb is a claim about who wrote the record."""
     rule = next((r for r in jurisdiction()["roots"].get(name, {}).get("records", [])
                  if _rule_matches(r, rel)), None) or {}
@@ -959,7 +960,7 @@ def _refuse_by_rule(name: str, rel: Path, p: Path, verb: str, exists: bool) -> N
         raise Refused(f"{p}: verb 'certify' writes only a record set that names it; this one "
                       "does not; nothing written (5dc4d8a0b4d2)")
     if "writer" in rule:
-        frame = sys._getframe(2)
+        frame = sys._getframe(depth)
         try:
             where = Path(frame.f_code.co_filename).resolve().relative_to(_REPO).as_posix()
         except ValueError:
@@ -973,6 +974,42 @@ def _refuse_by_rule(name: str, rel: Path, p: Path, verb: str, exists: bool) -> N
                       "stands; nothing written (5dc4d8a0b4d2)")
 
 
+def _judge(p: Path, blob: bytes, verb: str) -> tuple[str, Path, Path] | None:
+    """Every refusal a write of ``blob`` to ``p`` meets, raised as Refused; the ``locate`` hit,
+    or None for a path outside the jurisdiction. Called only by ``judge`` and ``write``, so the
+    one-writer rule reads the frame three above ``_refuse_by_rule``: their caller."""
+    hit = locate(p)
+    if hit is None:
+        return None
+    name, root, rel = hit
+    _refuse_by_rule(name, rel, p, verb, p.exists(), depth=3)
+    if p.suffix == ".json":
+        _refuse_non_canonical(p, blob)
+        if p.name == "history.json":
+            _refuse_history_without_floor(p, blob)
+        _refuse_undeclared_keys(name, root, rel, p, blob)
+        if verb == "append":
+            _refuse_dropped_entries(p, blob)
+    if p.suffix == ".jsonl":
+        _refuse_non_append(p, blob)
+    return hit
+
+
+def judge(path: str | os.PathLike, content: str | bytes, *, verb: str) -> dict:
+    """Judge a write of ``content`` to ``path`` without making it (ticket 85972dc944bd).
+
+    Raises the very Refused ``write`` would raise, and writes and journals nothing either way,
+    so an act of several writes can be judged whole before any lands (codemother's commons
+    machine). Returns ``{"path", "journaled", "root"}``: what ``write`` would do now. The
+    standing bytes are read as they are; a judge of the second write to one path cannot see
+    the first."""
+    p = Path(path)
+    p = (p if p.is_absolute() else Path.cwd() / p).resolve()
+    blob = content.encode("utf-8") if isinstance(content, str) else bytes(content)
+    hit = _judge(p, blob, verb)
+    return {"path": str(p), "journaled": hit is not None, "root": hit[0] if hit else None}
+
+
 def write(path: str | os.PathLike, content: str | bytes, *, verb: str, why: str,
           count: int = 1, mode: int | None = None) -> dict:
     """Write ``content`` to ``path``; journal it when ``path`` is a record of truth.
@@ -983,21 +1020,11 @@ def write(path: str | os.PathLike, content: str | bytes, *, verb: str, why: str,
     p = Path(path)
     p = (p if p.is_absolute() else Path.cwd() / p).resolve()
     blob = content.encode("utf-8") if isinstance(content, str) else bytes(content)
-    hit = locate(p)
+    hit = _judge(p, blob, verb)
     if hit is None:
         _atomic_write(p, blob, mode)
         return {"path": str(p), "journaled": False, "root": None, "entry": None}
     name, root, rel = hit
-    _refuse_by_rule(name, rel, p, verb, p.exists())
-    if p.suffix == ".json":
-        _refuse_non_canonical(p, blob)
-        if p.name == "history.json":
-            _refuse_history_without_floor(p, blob)
-        _refuse_undeclared_keys(name, root, rel, p, blob)
-        if verb == "append":
-            _refuse_dropped_entries(p, blob)
-    if p.suffix == ".jsonl":
-        _refuse_non_append(p, blob)
     with door_lock(root):        # the record and its line, never split by a git rewrite (0f8aefbba1d0)
         before = p.read_bytes() if p.exists() else None
         if before == blob:

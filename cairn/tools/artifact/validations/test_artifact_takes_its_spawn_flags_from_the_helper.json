@@ -1,12 +1,13 @@
 [
   {
     "claim": "proof test_artifact_takes_its_spawn_flags_from_the_helper.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-11-24T08:00:42",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-05T19:47:58",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
+      "wall_s": 0.082,
       "stdout_tail": "  PASS  test_artifact_still_imports_and_names_the_helper_keywords\n  PASS  test_no_artifact_site_spawns_without_the_helper\n\n2/2 green",
       "stderr_tail": "",
       "teeth_green": [
@@ -14,7 +15,7 @@
         "test_no_artifact_site_spawns_without_the_helper"
       ],
       "teeth_red": [],
-      "test": "test-48808602004e",
+      "test": "test-16128cd42790",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -28,18 +29,15 @@
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
-        "timeout": 300,
+        "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2",
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
-          "CAIRN_TESTER_INSTANCE_SEALED": "6b86b273ff34",
-          "CAIRN_TESTER_PROOF_BUDGET": "983bd614bb5a"
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-48808602004e",
-      "source_fingerprint": "557c0fadcec2ca12078f38fe1f47a1b4b68c7708de03c09b32cb82b99188824b",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-16128cd42790",
+      "source_fingerprint": "854fbc374a09bd4f1c247e1caa4c5d903536b2782a665012fc93922209040d2e",
       "fingerprint_closure": [
         "cairn/tools/artifact/__init__.py",
         "cairn/tools/artifact/artifact.py",
@@ -47,58 +45,33 @@
         "cairn/tools/artifact/proofs/test_artifact_takes_its_spawn_flags_from_the_helper.py"
       ],
       "reached": {
-        "cairn/devices/tester": "b9eb734bccb13ec6fce04d6eb041b2def2c7d3b857c375ced1c9d8b6b989e252",
-        "cairn/tools/base": "94ed5a9a9eaa49afff66adb838e9804bd9fb01c7aa0dd21295cff5b082b8f46e",
-        "cairn/tools/cgroup": "d9c305774b216b543b40f0834adf35e45bb340bb22f27e238b74a0f8c20fd18a",
-        "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
+        "cairn/devices/tester": "7c2a1859cc87d158b71bea64d4b58efdc0c8c6ca0f2ea525c5f56056e582d011",
+        "cairn/tools/base": "d8fde540c1bcd730f16b049dba2f42ef5e4feca49ccb5b0d4e9ecae6bd677ff4",
+        "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /home/akien/.cairn, the instance swap this run INHERITED (a mount point here, bound by an outer tester run that measured it against the live root); the live root is not visible from inside, so the outer run's own wrote_to_instance is the host-side witness",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-988919-cokqbaoe/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
-          "count": 2,
-          "paths": [
-            "logs/tester/0/runs/test-48808602004e/stderr.txt",
-            "logs/tester/0/runs/test-48808602004e/stdout.txt"
-          ],
+          "count": 0,
+          "paths": [],
           "elided": 0
         },
         "scratch": {
-          "measured": false,
-          "why": "no instance swap was built for this run"
+          "measured": true,
+          "bytes": 162438637,
+          "disk_bytes": 221040640,
+          "entries": 22891,
+          "builds": 1,
+          "reuses": 15
         }
       },
       "run_log_carried": {
         "carried": [],
-        "skipped": "this run made no swap"
-      },
-      "hollow": {
-        "1d9839da8c58": {
-          "cairn/tools/artifact/__main__.py": [
-            "test_artifact_still_imports_and_names_the_helper_keywords",
-            "test_no_artifact_site_spawns_without_the_helper"
-          ],
-          "cairn/tools/artifact/artifact.py": [
-            "test_artifact_still_imports_and_names_the_helper_keywords",
-            "test_no_artifact_site_spawns_without_the_helper"
-          ],
-          "cairn/tools/artifact/outside_readers.py": [
-            "test_artifact_still_imports_and_names_the_helper_keywords",
-            "test_no_artifact_site_spawns_without_the_helper"
-          ]
-        }
-      },
-      "hollow_anchor": {
-        "1d9839da8c58": {
-          "anchor_rule": "journal",
-          "anchor_journal": "f002207251622d49d0d6a572c135e31431106dbb",
-          "anchor_first_build": "d2185501e8c7ffb71226b3b99e3540d771db305b",
-          "commit": "f002207251622d49d0d6a572c135e31431106dbb"
-        }
-      },
-      "hollow_fingerprint": {
-        "1d9839da8c58": "557c0fadcec2ca12078f38fe1f47a1b4b68c7708de03c09b32cb82b99188824b"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-16128cd42790/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

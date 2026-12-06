@@ -2,11 +2,12 @@
   {
     "claim": "proof test_a_terminal_tab_scope_is_akiens_hand.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-11-24T07:53:57",
+    "date": "2026-12-05T19:47:13",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
+      "wall_s": 0.08,
       "stdout_tail": "  PASS  test_a_konsole_tab_is_akien  — {'class': 'akien', 'cgroup': '/user.slice/user-1000.slice/user@1000.service/app.slice/app-org.kde.konsole-78471.scope/tab(3360690).scope', 'unit': 'app-org.kde.konsole-78471.scope'}\n  PASS  test_nested_scopes_keep_their_class  — cc: {'class': 'cc', 'cgroup': '/user.slice/user-1000.slice/user@1000.service/app.slice/superclaude-42.scope/tab(1).scope', 'unit': 'superclaude-42.scope'}; gate: {'class': 'gate', 'cgroup': '/user.slice/user-1000.slice/user@1000.service/app.slice/cairn-web-server.service/worker.scope', 'unit': 'cairn-web-server.service'}\n  PASS  test_the_existing_cases_stand  — wrong: []\n\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
@@ -15,7 +16,7 @@
         "test_the_existing_cases_stand"
       ],
       "teeth_red": [],
-      "test": "test-e3e1d8575e9f",
+      "test": "test-84782a3e2857",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -36,21 +37,22 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e3e1d8575e9f",
-      "source_fingerprint": "1b807e7f3c7e55ea415fe7914e79c41252135a469b6d5f5b71f36e9f16ee4748",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-84782a3e2857",
+      "source_fingerprint": "258a016745909dc779d288974517b91a5fbf64b3fa3e7f51b93d2e760a7a33b6",
       "fingerprint_closure": [
         "cairn/tools/artifact/__init__.py",
         "cairn/tools/artifact/artifact.py",
         "cairn/tools/artifact/proofs/test_a_terminal_tab_scope_is_akiens_hand.py"
       ],
       "reached": {
-        "cairn/devices/tester": "b9eb734bccb13ec6fce04d6eb041b2def2c7d3b857c375ced1c9d8b6b989e252",
-        "cairn/tools/cgroup": "d9c305774b216b543b40f0834adf35e45bb340bb22f27e238b74a0f8c20fd18a",
-        "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
+        "cairn/devices/tester": "7c2a1859cc87d158b71bea64d4b58efdc0c8c6ca0f2ea525c5f56056e582d011",
+        "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-4076277-j_9xjmtj/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-988919-vn_m2m8d/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -59,16 +61,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2900955211,
-          "disk_bytes": 3060129792,
-          "entries": 61937,
+          "bytes": 162438637,
+          "disk_bytes": 221040640,
+          "entries": 22891,
           "builds": 1,
           "reuses": 9
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e3e1d8575e9f/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-84782a3e2857/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

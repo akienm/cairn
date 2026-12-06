@@ -81,6 +81,7 @@ REAL_SET = REPO / "cairn" / "machines" / "exemptions" / "exemption_set.json"
 # content tooth because that is the one aimed at the falsifier's subject rather than at
 # the sieve's logic.
 PROVES = {
+    "d2e3a92e6b2d": {"1": "test_it_declares_every_file_it_reads_as_text", "2": "test_it_reads_only_its_own_component"},
     "892a0f9cd925": {
         "all": "test_THE_LIVE_SET_CARRIES_THE_SEVEN_MEASURED_SITES",
         "the set exists and is read": "test_AN_ABSENT_SET_REDS",
@@ -105,7 +106,8 @@ PROVES = {
 }
 
 # The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
-SCANS = ["cairn/machines/exemptions/exemption_set.json"]
+# ticket d2e3a92e6b2d adds what the shared reader (cairn/tools/proof_reads) found undeclared.
+SCANS = ["cairn/machines/exemptions/exemption_set.json", "cairn/machines/exemptions/intention+why.json"]
 
 
 def _check(name, ok, detail=""):
@@ -514,5 +516,31 @@ def main():
     return 1 if FAIL else 0
 
 
+def test_it_declares_every_file_it_reads_as_text():
+    """Ticket d2e3a92e6b2d clause 1: every repo file this proof reads as text is declared, in SCANS or by
+    import, so an edit to it stales this proof's seal. Read through the one shared reader,
+    cairn/tools/proof_reads (d039c5541d1a), the same one build_inspector's
+    a_proof_declares_what_it_reads_as_text sieve calls."""
+    from cairn.tools.proof_reads.proof_reads import uncovered_reads
+    got = uncovered_reads(__file__)
+    assert got == {}, f"read as text and declared nowhere: {got}"
+
+
+def test_it_reads_only_its_own_component():
+    """Ticket d2e3a92e6b2d clause 2: every file this proof declares it reads lies in its own component,
+    cairn/machines/exemptions/ (RULE 1, outline 19.6). With test_it_declares_every_file_it_reads_as_text (every read declared), no read leaves it."""
+    outside = [s for s in SCANS if not s.startswith("cairn/machines/exemptions/")]
+    assert outside == [], f"declared reads outside cairn/machines/exemptions/: {outside}"
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    _rc = main()
+    # The SCANS teeth run here, after the runner above, which calls a fixed list and would never reach them.
+    for _tooth in (test_it_declares_every_file_it_reads_as_text, test_it_reads_only_its_own_component):
+        try:
+            _tooth()
+            print(f"  PASS   {_tooth.__name__}")
+        except AssertionError as _exc:
+            print(f"  RED    {_tooth.__name__}: {_exc}")
+            _rc = 1
+    raise SystemExit(_rc)

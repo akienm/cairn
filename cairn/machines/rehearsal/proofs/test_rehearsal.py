@@ -41,8 +41,11 @@ The teeth, each against the charter's falsifier:
      builds|stopped by c9897770efe6 D10) replay through
      ``gaps`` and ``validate`` to the recorded numbers — clause 6's evidence without the
      reader (D15);
- 12. the package init exists and skills/sail/SKILL.md sends the builder to `cairn rehearse`
-     before the BUILDME crossing, naming the lane and both dispositions of a gap.
+ 12. the package init exists. (Its other half, over skills/sail/SKILL.md, is dropped: RULE 1,
+     ticket 52c31c6aa876. skills/sail's own proof holds what is still spec (b89085a2f28a); the
+     `cairn question open` wording it also asserted is deprecated, outline 0.6.2.)
+ 13. every repo file this proof reads as text is declared, and every declared read lies in
+     cairn/machines/rehearsal/ (ticket 52c31c6aa876).
 """
 from __future__ import annotations
 
@@ -82,6 +85,8 @@ REPO = Path(__file__).resolve().parents[4]
 # ``clearance.hollow_lacks`` through ``cairn test --hollow``; plain literals, ast-parsed).
 # Clause 6 is the live fire itself; its tooth replays the fire's recorded reads (D15).
 PROVES = {
+    "52c31c6aa876": {"1": "test_it_declares_every_file_it_reads_as_text",
+                     "2": "test_it_reads_only_its_own_component"},
     "cf80bdb57205": {
         "1": "test_an_underspecified_ticket_returns_gaps_naming_the_step_in_every_read",
         "2": "test_a_decision_line_answers_the_gap_and_the_next_pass_writes_a_clean_record_over_the_live_bytes",
@@ -96,7 +101,7 @@ PROVES = {
         "cap": "test_the_sixth_pass_opens_one_question_naming_the_standing_gaps_and_reads_nothing",
         "probe": "test_the_probe_is_armed_and_measures_enough_at_eight_of_ten_and_fires_at_seven",
         "cli": "test_the_cli_answers_help_and_speaks_standing_as_json_through_the_subprocess_seam",
-        "skill": "test_the_machine_is_a_package_and_the_sail_skill_sends_the_builder_to_rehearse_before_buildme",
+        "skill": "test_the_machine_is_a_package",
     },
     # ticket 79718ec09198: the entry-gate tooth's CodeMother reads the store it patched
     "79718ec09198": {
@@ -107,12 +112,12 @@ PROVES = {
     "5f2e99bff577": {
         "1": "test_the_sieve_reds_no_run_and_a_stale_design_by_name_and_reads_an_unclean_current_one_green",
         "2": "test_the_entry_gate_lists_five_lanes_and_the_fifth_is_the_rehearsal",
-        "3": "test_the_machine_is_a_package_and_the_sail_skill_sends_the_builder_to_rehearse_before_buildme",
+        "3": "test_the_machine_is_a_package",
     },
 }
 
 # The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
-SCANS = ["skills/sail/SKILL.md"]
+SCANS = ["cairn/machines/rehearsal/proofs/fixtures/live_fire_pass1.json", "cairn/machines/rehearsal/proofs/fixtures/live_fire_pass4.json"]
 TID = "0badc0ffee01"
 STEM = f"{TID}-a-fixture-ticket-that-leaves-one-step-unsaid"
 TICKET = {
@@ -625,20 +630,29 @@ def test_the_live_fires_recorded_reads_replay_through_the_diff_gappy_first_and_c
 
 # 12 -----------------------------------------------------------------------
 
-def test_the_machine_is_a_package_and_the_sail_skill_sends_the_builder_to_rehearse_before_buildme():
-    """The build's two non-code writes: the package init that makes ``cairn.machines.rehearsal``
-    importable as a machine (not a namespace accident), and the /sail step that is the only
-    mouth telling a builder about the lane. Both were hollow on the first reading (2026-09-15).
-    Re-aimed 2026-11-02 (ticket a0b0231dde70): the skill now says the lane is retired until a
-    learner reads the records, and still says how to rehearse and dispose a gap when one runs."""
+def test_the_machine_is_a_package():
+    """The package init that makes ``cairn.machines.rehearsal`` importable as a machine (not a
+    namespace accident); hollow on the first reading (2026-09-15). Its /sail half is dropped: a
+    ticket's proofs measure only its own component (RULE 1, outline 19.6; ticket 52c31c6aa876).
+    skills/sail/proofs/test_sail_sends_the_builder_to_rehearse_before_buildme.py holds what is still
+    spec (b89085a2f28a); `cairn question open` is deprecated wording (outline 0.6.2)."""
     assert (REPO / "cairn" / "machines" / "rehearsal" / "__init__.py").is_file()
-    skill = (REPO / "skills" / "sail" / "SKILL.md").read_text(encoding="utf-8")
-    assert "cairn rehearse <ticket-id>" in skill, "the skill never tells the builder to rehearse"
-    assert "the_ticket_was_rehearsed" in skill and "retired until a learner reads the records" in skill, \
-        "the skill never says the rehearsal lane is retired"
-    assert "--decide" in skill and "cairn question open" in skill, "the skill never says how a gap is disposed"
-    assert skill.index("cairn rehearse <ticket-id>") < skill.index("## 1. Journal BUILDME"), \
-        "the rehearsal step must come before the BUILDME crossing"
+
+
+
+def test_it_declares_every_file_it_reads_as_text():
+    """Ticket 52c31c6aa876 clause 1: every repo file this proof reads as text is declared, in SCANS or by
+    import, so an edit to it stales this proof's seal. Read through the one shared reader,
+    cairn/tools/proof_reads (d039c5541d1a)."""
+    from cairn.tools.proof_reads.proof_reads import uncovered_reads
+    got = uncovered_reads(__file__)
+    assert got == {}, f"read as text and declared nowhere: {got}"
+
+
+def test_it_reads_only_its_own_component():
+    """Ticket 52c31c6aa876 clause 2: every file this proof declares it reads lies in cairn/machines/rehearsal/ (RULE 1, outline 19.6)."""
+    outside = [x for x in SCANS if not x.startswith("cairn/machines/rehearsal/")]
+    assert outside == [], f"declared reads outside cairn/machines/rehearsal/: {outside}"
 
 
 def main() -> int:

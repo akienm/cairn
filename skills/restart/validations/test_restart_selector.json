@@ -2,14 +2,17 @@
   {
     "claim": "proof test_restart_selector.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-11-18T18:08:35",
+    "date": "2026-12-05T19:23:04",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "stdout_tail": "  ok  (a) a held session selects now\n  ok  (b) an unheld session selects spawn\n  ok  (c) empty status selects spawn\n  ok  (d) garbled status selects spawn\n  ok  (e) the word HOLDING in another line does not select now\n  ok  (f) a lowercase holding still selects now\n  ok  (range) every input answers with one of the two words, and none raises\n  ok  (g) the skill orders measure, save, hand off; aborts on refusal; spawn kills nothing\n  ok  (h) the charter parses and names its owner and its proof\n  ok  (i) the WATCHME probe is a Probe carrying why, carry and enough\n  ok   test_only_holding_selects_the_session_ending_verb\nGREEN",
+      "wall_s": 0.078,
+      "stdout_tail": "  ok   test_it_declares_every_file_it_reads_as_text\n  ok   test_it_reads_only_its_own_component\n  ok  (a) a held session selects now\n  ok  (b) an unheld session selects spawn\n  ok  (c) empty status selects spawn\n  ok  (d) garbled status selects spawn\n  ok  (e) the word HOLDING in another line does not select now\n  ok  (f) a lowercase holding still selects now\n  ok  (range) every input answers with one of the two words, and none raises\n  ok  (g) the skill orders measure, save, hand off; aborts on refusal; spawn kills nothing\n  ok  (h) the charter parses and names its owner and its proof\n  ok   test_only_holding_selects_the_session_ending_verb\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
+        "test_it_declares_every_file_it_reads_as_text",
+        "test_it_reads_only_its_own_component",
         "(a) a held session selects now",
         "(b) an unheld session selects spawn",
         "(c) empty status selects spawn",
@@ -19,11 +22,10 @@
         "(range) every input answers with one of the two words, and none raises",
         "(g) the skill orders measure, save, hand off; aborts on refusal; spawn kills nothing",
         "(h) the charter parses and names its owner and its proof",
-        "(i) the WATCHME probe is a Probe carrying why, carry and enough",
         "test_only_holding_selects_the_session_ending_verb"
       ],
       "teeth_red": [],
-      "test": "test-22ea64e200d2",
+      "test": "test-1223a048cd19",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -33,29 +35,42 @@
         "tables": []
       },
       "conditions": {
-        "proof": "6fc8207ca6045400e7d8ea9f802d9e4707682042aeb9a22afe629bee5f9387ba",
+        "proof": "d3b3ea83188f45c6679ec2932f8d5759fe8b378f9bf177a1e00731b13a737469",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
-        "env": {}
+        "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_USER": "836de6cab5e5"
+        }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-22ea64e200d2",
-      "source_fingerprint": "b140a206798c491c7985de291a15373957190de946caeb38d2e57a6109b4fb6c",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1223a048cd19",
+      "scans": [
+        "skills/restart/SKILL.md",
+        "skills/restart/intention+why.json"
+      ],
+      "source_fingerprint": "26412b39d8d7f84a7a64d675861f70d2585abed7ace2753d5caee5940315f305",
       "fingerprint_closure": [
+        "skills/restart/SKILL.md",
+        "skills/restart/intention+why.json",
         "skills/restart/proofs/test_restart_selector.py",
         "skills/restart/selector.py"
       ],
       "reached": {
-        "cairn/devices/tester": "4ed2ea062b4037457a5844a74f46abe9d99a1acc708660c25df851560e8a8271",
-        "cairn/tools/base": "8c1b4651fb7aa769dc81f5c2a7aa744576f0cfd27990ddaf6eeff2034ae6c9c8",
-        "cairn/tools/system_word": "8cd0d682c537eec85cf42a846069463e9ecf2bea204b84d28445ea42dacea3ab"
+        "cairn/devices/system_rackmount": "d1a571c67526f5bc7b11d3179f6db15a571f9ee95cf58cb875ed417bc52ff33a",
+        "cairn/devices/system_rackmount/tools/host": "a2273b3b66a22a5ef84ff032a82329af032d6ce8e80071ed17d4609771d6fb3a",
+        "cairn/devices/tester": "7c2a1859cc87d158b71bea64d4b58efdc0c8c6ca0f2ea525c5f56056e582d011",
+        "cairn/tools/proof_reads": "e21d54cdd6b4649815d36dcdd5cfcd566a3d2f7288e31e86d905e8c354af8c29",
+        "cairn/tools/system_word": "f797803c12af24d5034ab8e463653c3ad3cad1ea99fb7a633ae32d9ee3efe80b",
+        "cairn/tools/validation_store": "30ce1a66e0b258eb2499dbb933a2a930e5a2fe74f19d4c675b13e3e32e5e1c71"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /tmp/cairn-instance-seal-1281332-euqgmlkk/cairn and not in /home/akien/.cairn; all 10 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-942872-xrtmd8s0/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -64,16 +79,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 590246221,
-          "disk_bytes": 648450048,
-          "entries": 21975,
+          "bytes": 162381306,
+          "disk_bytes": 220921856,
+          "entries": 22874,
           "builds": 1,
-          "reuses": 2
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-22ea64e200d2/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-1223a048cd19/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

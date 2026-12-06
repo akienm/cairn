@@ -1,17 +1,17 @@
-"""The restart skill's proof reaches no device (ticket e9c29538b7fb) — teeth a hollow build could not pass.
+"""The restart skill's proof reaches no device (ticket e9c29538b7fb) — a tooth a hollow build could not pass.
 
-RULE 1: nothing outside a device reaches into its code, skills included. The selector proof's
-tooth (i) imported the cc device's probe module to check the skill's WATCHME probe; it now asks
-the WATCHME gate's own public measure, ``cairn.tools.base.watchme_spec.armed_error``, by berth
-path. This proof holds that no skills/restart file imports a device (an ``import_module`` string
-included), that the selector proof's ``_probe_armed`` still JUDGES (a PROBE with no ``enough``
-and a file with no PROBE are both refused), and that it passes the real probe.
+RULE 1: nothing outside a device reaches into its code, skills included. This proof holds that no
+skills/restart file imports a device (an ``import_module`` string included).
+
+Its two teeth on the probe's armed measure (e9c29538b7fb clauses 2 and 3) left with ticket
+bfbac037938b: they read cc's probe berth, another component's file (Q#223). That measure is cc's own
+proof, cairn/devices/cc/proofs/test_the_restart_probe_is_armed.py (d43799d274d0), and the two clauses
+stand on its seal through the retire door's re-point (CairnCommons retire record for bfbac037938b).
 """
 
 from __future__ import annotations
 
 import ast
-import importlib.util
 import sys
 from pathlib import Path
 
@@ -21,25 +21,15 @@ if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
 PROVES = {
+    "bfbac037938b": {"1": "test_it_declares_every_file_it_reads_as_text", "2": "test_it_reads_only_its_own_component"},
     "e9c29538b7fb": {
         "1": "test_no_restart_file_reaches_a_device",
-        "2": "test_the_armed_check_reds_an_unarmed_berth",
-        "3": "test_the_armed_check_passes_the_real_probe",
     },
 }
 
-_BERTH = _ROOT / "cairn" / "devices" / "cc" / "probes" / "a_restart_leaves_a_slate_behind_it.py"
-
-
-def _selector_proof():
-    """The sibling proof module, loaded at call time: a build without _probe_armed reds a tooth."""
-    if str(_SKILL) not in sys.path:
-        sys.path.insert(0, str(_SKILL))
-    spec = importlib.util.spec_from_file_location(
-        "_restart_selector_proof", _SKILL / "proofs" / "test_restart_selector.py")
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
+# What this proof reads as text, declared so its seal stales when those bytes move (d6b28bb73a08).
+# It parses skills/restart's own *.py, found by walking (this proof excepted), and no other file.
+SCANS = ["skills/restart/proofs/test_restart_selector.py", "skills/restart/selector.py"]
 
 
 def _reaches() -> list[str]:
@@ -74,27 +64,21 @@ def test_no_restart_file_reaches_a_device():
     assert not reaches, "skills/restart reaches into a device: " + "; ".join(reaches)
 
 
-def test_the_armed_check_reds_an_unarmed_berth():
-    from cairn.tools.scratch.scratch import scratch_dir
-
-    mod = _selector_proof()
-    folder = Path(scratch_dir("testing-e9c29538b7fb-"))
-    unarmed = folder / "unarmed.py"
-    unarmed.write_text(_BERTH.read_text(encoding="utf-8")
-                       + "\nimport dataclasses\nPROBE = dataclasses.replace(PROBE, enough=None)\n",
-                       encoding="utf-8")
-    noprobe = folder / "noprobe.py"
-    noprobe.write_text("X = 1\n", encoding="utf-8")
-    for path in (unarmed, noprobe):
-        err = mod._probe_armed(path)
-        assert isinstance(err, str) and err, f"_probe_armed passed {path.name}, which is not armed"
-    assert "enough" in mod._probe_armed(unarmed), "the unarmed berth's refusal does not name its missing enough"
+def test_it_declares_every_file_it_reads_as_text():
+    """Ticket bfbac037938b clause 1: every repo file this proof reads as text is declared, in SCANS or by
+    import, so an edit to it stales this proof's seal (76a5e369f7b6). Read through the one shared
+    reader, cairn/tools/proof_reads (d039c5541d1a), the same one build_inspector's
+    a_proof_declares_what_it_reads_as_text sieve calls."""
+    from cairn.tools.proof_reads.proof_reads import uncovered_reads
+    got = uncovered_reads(__file__)
+    assert got == {}, f"read as text and declared nowhere: {got}"
 
 
-def test_the_armed_check_passes_the_real_probe():
-    mod = _selector_proof()
-    err = mod._probe_armed()
-    assert err is None, f"the real probe is not armed: {err}"
+def test_it_reads_only_its_own_component():
+    """Ticket bfbac037938b clause 2: every file this proof declares it reads lies in its own component,
+    skills/restart/ (RULE 1, outline 19.6). With test_it_declares_every_file_it_reads_as_text (every read declared), no read leaves it."""
+    outside = [s for s in SCANS if not s.startswith("skills/restart/")]
+    assert outside == [], f"declared reads outside skills/restart/: {outside}"
 
 
 if __name__ == "__main__":

@@ -14,9 +14,10 @@ it as one is a hang-up.
 The same composite tooth also holds the three files the selector is useless without, each
 read so its absence reds here (the 2026-09-24 hollow reading found all three unchecked):
 (g) SKILL.md orders MEASURE -> SAVE -> HAND OFF, aborts on any slate refusal, and says the
-spawn branch kills nothing; (h) the charter parses and names its owner and its proof; (i)
-the WATCHME gate's armed_error passes the probe's berth (a Probe carrying why, carry and
-enough). The selector is reached at call
+spawn branch kills nothing; (h) the charter parses and names its owner and its proof. Check (i), the WATCHME probe
+armed, left with ticket bfbac037938b: it read cc's probe berth, another component's file (Q#223),
+and stands as cc's own proof, cairn/devices/cc/proofs/test_the_restart_probe_is_armed.py
+(d43799d274d0). The selector is reached at call
 time, not import time, so a build reverted to before selector.py reds a tooth instead of
 crashing the proof before its first check.
 
@@ -43,16 +44,11 @@ def _selector():
     except ImportError as exc:
         raise AssertionError(f"skills/restart/selector.py is not importable: {exc!r}") from exc
 
-PROVES = {"15b80c0c393c": {"all": "test_only_holding_selects_the_session_ending_verb"}}
+PROVES = {"bfbac037938b": {"1": "test_it_declares_every_file_it_reads_as_text", "2": "test_it_reads_only_its_own_component"},
+    "15b80c0c393c": {"all": "test_only_holding_selects_the_session_ending_verb"}}
 
-_PROBE_BERTH = "cairn/devices/cc/probes/a_restart_leaves_a_slate_behind_it.py"
-
-
-def _probe_armed(berth=_PROBE_BERTH):
-    """The WATCHME gate's own measure of this skill's probe, by berth path: None when armed,
-    else the refusal (RULE 1, ticket e9c29538b7fb)."""
-    from cairn.tools.base.watchme_spec import armed_error
-    return armed_error({"probe": str(berth)}, root=_ROOT)
+# What this proof reads as text, declared so its seal stales when those bytes move (d6b28bb73a08).
+SCANS = ["skills/restart/SKILL.md", "skills/restart/intention+why.json"]
 
 
 # The captured shapes. (a) and (b) are the FULL output of `cairn cc restart status`, six
@@ -132,9 +128,22 @@ def test_only_holding_selects_the_session_ending_verb() -> None:
         "(h) the charter does not name its owner and this proof")
     print("  ok  (h) the charter parses and names its owner and its proof")
 
-    err = _probe_armed()
-    assert err is None, f"(i) the WATCHME probe is not armed: {err}"
-    print("  ok  (i) the WATCHME probe is a Probe carrying why, carry and enough")
+
+def test_it_declares_every_file_it_reads_as_text():
+    """Ticket bfbac037938b clause 1: every repo file this proof reads as text is declared, in SCANS or by
+    import, so an edit to it stales this proof's seal (76a5e369f7b6). Read through the one shared
+    reader, cairn/tools/proof_reads (d039c5541d1a), the same one build_inspector's
+    a_proof_declares_what_it_reads_as_text sieve calls."""
+    from cairn.tools.proof_reads.proof_reads import uncovered_reads
+    got = uncovered_reads(__file__)
+    assert got == {}, f"read as text and declared nowhere: {got}"
+
+
+def test_it_reads_only_its_own_component():
+    """Ticket bfbac037938b clause 2: every file this proof declares it reads lies in its own component,
+    skills/restart/ (RULE 1, outline 19.6). With test_it_declares_every_file_it_reads_as_text (every read declared), no read leaves it."""
+    outside = [s for s in SCANS if not s.startswith("skills/restart/")]
+    assert outside == [], f"declared reads outside skills/restart/: {outside}"
 
 
 def main() -> int:

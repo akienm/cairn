@@ -33,7 +33,12 @@ REPO = Path(__file__).resolve().parents[4]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
+# What this proof reads as text, declared so its seal stales when those bytes move
+# (ticket f3e97490a04e; the reader is cairn/tools/proof_reads).
+SCANS = ["cairn/tools/base/proofs/test_root_verb_vocabulary.py"]
+
 PROVES = {
+    "f3e97490a04e": {"1": "test_it_declares_every_file_it_reads_as_text", "2": "test_it_reads_only_its_own_component"},
     "2d6c1c36f3bd": {
         "1": "clause_1_help_is_in_the_semantics",
         "2": "clause_2_help_answers_as_list",
@@ -270,7 +275,32 @@ def main() -> int:
     return 1 if FAILURES else 0
 
 
+def test_it_declares_every_file_it_reads_as_text():
+    """Ticket f3e97490a04e clause 1: every repo file this proof reads as text is declared, in SCANS or by
+    import, so an edit to it stales this proof's seal. Read through the one shared reader,
+    cairn/tools/proof_reads (d039c5541d1a), the same one build_inspector's
+    a_proof_declares_what_it_reads_as_text sieve calls."""
+    from cairn.tools.proof_reads.proof_reads import uncovered_reads
+    got = uncovered_reads(__file__)
+    assert got == {}, f"read as text and declared nowhere: {got}"
+
+
+def test_it_reads_only_its_own_component():
+    """Ticket f3e97490a04e clause 2: every file this proof declares it reads lies in its own component,
+    cairn/tools/base/ (RULE 1, outline 19.6). With test_it_declares_every_file_it_reads_as_text (every read declared), no read leaves it."""
+    outside = [s for s in SCANS if not s.startswith("cairn/tools/base/")]
+    assert outside == [], f"declared reads outside cairn/tools/base/: {outside}"
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[1] == "--drive":
         sys.exit(_drive_main(sys.argv[2]))
+    # The SCANS teeth (ticket f3e97490a04e) run here: the runner above calls a fixed list and never reaches them.
+    for _tooth in (test_it_declares_every_file_it_reads_as_text, test_it_reads_only_its_own_component):
+        try:
+            _tooth()
+            print(f"  PASS   {_tooth.__name__}")
+        except AssertionError as _exc:
+            print(f"  RED    {_tooth.__name__}: {_exc}")
+            raise SystemExit(1)
     raise SystemExit(main())

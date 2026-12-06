@@ -47,7 +47,12 @@ from cairn.tools.scratch.scratch import scratch_dir
 
 # The falsifier's four DONE clauses, one tooth each (the coverage reader's contract:
 # {ticket: {clause: tooth}}); the resting case is a fifth tooth beyond the clauses.
+# What this proof reads as text, declared so its seal stales when those bytes move
+# (ticket f3e97490a04e; the reader is cairn/tools/proof_reads).
+SCANS = ["cairn/tools/base/shim.py"]
+
 PROVES = {
+    "f3e97490a04e": {"1": "test_it_declares_every_file_it_reads_as_text", "2": "test_it_reads_only_its_own_component"},
     "d6eb399ab6ad": {
         "1": "test_dead_to_live_one_shim",        # lock free before, one shim, a loop holding it and beating within one beat plus spawn
         "2": "test_two_shims_one_loop",           # two shims inside 100ms leave exactly one loop
@@ -335,6 +340,23 @@ def test_the_setsid_path_leaves_no_scratch_process() -> None:
         shutil.rmtree(home, ignore_errors=True)
 
 
+def test_it_declares_every_file_it_reads_as_text():
+    """Ticket f3e97490a04e clause 1: every repo file this proof reads as text is declared, in SCANS or by
+    import, so an edit to it stales this proof's seal. Read through the one shared reader,
+    cairn/tools/proof_reads (d039c5541d1a), the same one build_inspector's
+    a_proof_declares_what_it_reads_as_text sieve calls."""
+    from cairn.tools.proof_reads.proof_reads import uncovered_reads
+    got = uncovered_reads(__file__)
+    assert got == {}, f"read as text and declared nowhere: {got}"
+
+
+def test_it_reads_only_its_own_component():
+    """Ticket f3e97490a04e clause 2: every file this proof declares it reads lies in its own component,
+    cairn/tools/base/ (RULE 1, outline 19.6). With test_it_declares_every_file_it_reads_as_text (every read declared), no read leaves it."""
+    outside = [s for s in SCANS if not s.startswith("cairn/tools/base/")]
+    assert outside == [], f"declared reads outside cairn/tools/base/: {outside}"
+
+
 if __name__ == "__main__":
     # The house runner: every tooth runs and prints PASS or FAIL by name, so a hollow reading
     # that takes shim.py's build away reads each tooth failing rather than one crash (UNREAD).
@@ -349,4 +371,12 @@ if __name__ == "__main__":
             rc = 1
             print(f"  FAIL  {t.__name__}: {type(exc).__name__}: {exc}", flush=True)
     print("test_shim_starts_the_loop: green" if rc == 0 else "test_shim_starts_the_loop: RED")
+    # The SCANS teeth (ticket f3e97490a04e) run here: the runner above calls a fixed list and never reaches them.
+    for _tooth in (test_it_declares_every_file_it_reads_as_text, test_it_reads_only_its_own_component):
+        try:
+            _tooth()
+            print(f"  PASS   {_tooth.__name__}")
+        except AssertionError as _exc:
+            print(f"  RED    {_tooth.__name__}: {_exc}")
+            raise SystemExit(1)
     sys.exit(rc)

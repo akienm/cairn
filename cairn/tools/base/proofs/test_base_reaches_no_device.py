@@ -26,7 +26,13 @@ _ROOT = Path(__file__).resolve().parents[4]
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
-PROVES = {"d81baa1b5cb8": {"all": "test_the_four_files_carry_no_breach"}}
+# What this proof reads as text, declared so its seal stales when those bytes move
+# (ticket f3e97490a04e; the reader is cairn/tools/proof_reads).
+SCANS = ["cairn/tools/base/proofs/test_device_logs_unwired.py"]
+
+PROVES = {
+    "f3e97490a04e": {"1": "test_it_declares_every_file_it_reads_as_text", "2": "test_it_reads_only_its_own_component"},
+    "d81baa1b5cb8": {"all": "test_the_four_files_carry_no_breach"}}
 
 _BASE = _ROOT / "cairn" / "tools" / "base"
 _FOUR = (
@@ -101,6 +107,23 @@ def test_the_class_tooth_reads_bases_by_ast():
     src = ast.get_source_segment(path.read_text(encoding="utf-8"), fn) or ""
     assert "ast.parse" in src and "BaseDevice" in src, (
         "the device-class tooth must read each class's bases by AST")
+
+
+def test_it_declares_every_file_it_reads_as_text():
+    """Ticket f3e97490a04e clause 1: every repo file this proof reads as text is declared, in SCANS or by
+    import, so an edit to it stales this proof's seal. Read through the one shared reader,
+    cairn/tools/proof_reads (d039c5541d1a), the same one build_inspector's
+    a_proof_declares_what_it_reads_as_text sieve calls."""
+    from cairn.tools.proof_reads.proof_reads import uncovered_reads
+    got = uncovered_reads(__file__)
+    assert got == {}, f"read as text and declared nowhere: {got}"
+
+
+def test_it_reads_only_its_own_component():
+    """Ticket f3e97490a04e clause 2: every file this proof declares it reads lies in its own component,
+    cairn/tools/base/ (RULE 1, outline 19.6). With test_it_declares_every_file_it_reads_as_text (every read declared), no read leaves it."""
+    outside = [s for s in SCANS if not s.startswith("cairn/tools/base/")]
+    assert outside == [], f"declared reads outside cairn/tools/base/: {outside}"
 
 
 if __name__ == "__main__":

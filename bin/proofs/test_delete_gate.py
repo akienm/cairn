@@ -161,7 +161,13 @@ def test_the_match_is_by_CO_OCCURRENCE_and_the_over_refusal_is_a_measured_proper
 
 # Ticket 76d35575aead: a data heredoc's body is data, not a command. Measured 2026-10-08,
 # n>=5 — an append to a ~/.cairn note whose prose said "rm" was refused by co-occurrence.
-PROVES = {"76d35575aead": {
+# What this proof reads as text, declared so its seal stales when those bytes move
+# (ticket 0b0e12ba2521; the reader is cairn/tools/proof_reads).
+SCANS = [".claude/settings.json"]
+
+PROVES = {
+    "0b0e12ba2521": {"1": "test_it_declares_every_file_it_reads_as_text", "2": "test_it_reads_only_its_own_component"},
+    "76d35575aead": {
     "1": "test_a_data_heredocs_body_is_not_read_as_a_command",
     "2": "test_a_heredoc_fed_to_a_shell_is_still_judged",
     "3": "test_a_plain_guarded_delete_is_still_refused_beside_the_narrowing",
@@ -535,5 +541,39 @@ def _main() -> int:
     return 0
 
 
+def test_it_declares_every_file_it_reads_as_text():
+    """Ticket 0b0e12ba2521 clause 1: every repo file this proof reads as text is declared, in SCANS or by
+    import, so an edit to it stales this proof's seal. Read through the one shared reader,
+    cairn/tools/proof_reads (d039c5541d1a), the same one build_inspector's
+    a_proof_declares_what_it_reads_as_text sieve calls."""
+    from cairn.tools.proof_reads.proof_reads import uncovered_reads
+    got = uncovered_reads(__file__)
+    assert got == {}, f"read as text and declared nowhere: {got}"
+
+
+# The one path outside bin/ a bin proof may read: the host-seam bin's hooks register into. It is not a
+# component; it is where bin's gates (artifactgate, deletegate, proofgate) are registered with Claude
+# Code, so a proof that a gate is wired reads it. CLAUDE.md's standing approval names hook registrations
+# in it. Admitted by name, never a pattern (ticket 0b0e12ba2521, answered as open-4e5513758a35).
+BIN_HOOK_SEAM = ".claude/settings.json"
+
+
+def test_it_reads_only_its_own_component():
+    """Ticket 0b0e12ba2521 clause 2: every file this proof declares it reads lies in bin/ or is
+    BIN_HOOK_SEAM, the host-seam bin's hooks register into (RULE 1, outline 19.6). With
+    test_it_declares_every_file_it_reads_as_text (every read declared), no other read leaves it."""
+    outside = [s for s in SCANS if not s.startswith("bin/") and s != BIN_HOOK_SEAM]
+    assert outside == [], f"declared reads outside bin/ and BIN_HOOK_SEAM: {outside}"
+
+
 if __name__ == "__main__":
-    raise SystemExit(_main())
+    _rc = _main()
+    # The SCANS teeth run here, after the runner above, which calls a fixed list and would never reach them.
+    for _tooth in (test_it_declares_every_file_it_reads_as_text, test_it_reads_only_its_own_component):
+        try:
+            _tooth()
+            print(f"  PASS   {_tooth.__name__}")
+        except AssertionError as _exc:
+            print(f"  RED    {_tooth.__name__}: {_exc}")
+            _rc = 1
+    raise SystemExit(_rc)

@@ -2,19 +2,22 @@
   {
     "claim": "proof test_the_instance_address_proof_compares_posix.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-11-22T13:36:55",
+    "date": "2026-12-06T01:18:34",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "stdout_tail": "  green  every_expected_path_is_spelled_posix\n  green  every_resolved_path_is_compared_posix\n\n2/2 teeth green",
+      "wall_s": 0.086,
+      "stdout_tail": "  green  every_expected_path_is_spelled_posix\n  green  every_resolved_path_is_compared_posix\n\n2/2 teeth green\n  PASS   test_it_declares_every_file_it_reads_as_text\n  PASS   test_it_reads_only_its_own_component",
       "stderr_tail": "",
       "teeth_green": [
         "every_expected_path_is_spelled_posix",
-        "every_resolved_path_is_compared_posix"
+        "every_resolved_path_is_compared_posix",
+        "test_it_declares_every_file_it_reads_as_text",
+        "test_it_reads_only_its_own_component"
       ],
       "teeth_red": [],
-      "test": "test-226ce6fa332e",
+      "test": "test-96ac9cd1f093",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -24,26 +27,38 @@
         "tables": []
       },
       "conditions": {
-        "proof": "82f35d7288e4ab0078a4c0faac15d283b7770eb0e20d17e521d1439bdcc694f0",
+        "proof": "c416abe2cae48ee5b55667423dcabcdc63ae732ea192ecc1a775aaa9458f9328",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
-        "env": {}
+        "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_USER": "836de6cab5e5"
+        }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-226ce6fa332e",
-      "source_fingerprint": "0dd6546340279452a6e57d2b9dddf76f1f065137d1919238c66ae42803181653",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-96ac9cd1f093",
+      "scans": [
+        "bin/proofs/test_cairn_instance_address.py"
+      ],
+      "source_fingerprint": "2c045bfa295e52b8dcc2deecbdbb13f8734626f9013bd9fb901c325450e58fda",
       "fingerprint_closure": [
+        "bin/proofs/test_cairn_instance_address.py",
         "bin/proofs/test_the_instance_address_proof_compares_posix.py"
       ],
       "reached": {
-        "cairn/devices/tester": "c7c34a0a1c3531b9d2b345932fdbe38e2e259a6dfe9e739b43b99fa77cdfd2e8"
+        "cairn/devices/system_rackmount": "d1a571c67526f5bc7b11d3179f6db15a571f9ee95cf58cb875ed417bc52ff33a",
+        "cairn/devices/system_rackmount/tools/host": "a2273b3b66a22a5ef84ff032a82329af032d6ce8e80071ed17d4609771d6fb3a",
+        "cairn/devices/tester": "7c2a1859cc87d158b71bea64d4b58efdc0c8c6ca0f2ea525c5f56056e582d011",
+        "cairn/tools/proof_reads": "e21d54cdd6b4649815d36dcdd5cfcd566a3d2f7288e31e86d905e8c354af8c29",
+        "cairn/tools/validation_store": "30ce1a66e0b258eb2499dbb933a2a930e5a2fe74f19d4c675b13e3e32e5e1c71"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-745847-iwxilxtc/cairn and not in /home/akien/.cairn; all 10 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1602348-yf96ddk0/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -52,38 +67,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2864899727,
-          "disk_bytes": 3016773632,
-          "entries": 59362,
+          "bytes": 162893012,
+          "disk_bytes": 222040064,
+          "entries": 23073,
           "builds": 1,
-          "reuses": 2
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-226ce6fa332e/sealed"
-      },
-      "hollow": {
-        "f695fac922cd": {
-          "bin/proofs/test_cairn_instance_address.py": [
-            "every_expected_path_is_spelled_posix",
-            "every_resolved_path_is_compared_posix",
-            "bin/proofs/test_cairn_instance_address.py::(b) all 56 mirrored devices still resolve instance 0, byte for byte",
-            "bin/proofs/test_cairn_instance_address.py::test_every_bare_address_still_resolves_instance_zero",
-            "bin/proofs/test_cairn_instance_address.py::test_the_instance_is_part_of_the_address"
-          ]
-        }
-      },
-      "hollow_fingerprint": {
-        "f695fac922cd": "0dd6546340279452a6e57d2b9dddf76f1f065137d1919238c66ae42803181653"
-      },
-      "hollow_anchor": {
-        "f695fac922cd": {
-          "anchor_rule": "first-build-commit",
-          "anchor_journal": "f834e0b49d330333afee31e56054a706b0271768",
-          "anchor_first_build": "d5d60ab2a4d2fcf59a0b70a0a362d0bdaaf01fd4",
-          "commit": "41086203a041135fc34583059fecf98500f10550"
-        }
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-96ac9cd1f093/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

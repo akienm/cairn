@@ -28,7 +28,13 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 GATE = REPO / "bin" / "cmd" / "artifactgate"
 
-PROVES = {"7989bb520e14": {
+# What this proof reads as text, declared so its seal stales when those bytes move
+# (ticket 0b0e12ba2521; the reader is cairn/tools/proof_reads).
+SCANS = [".claude/settings.json"]
+
+PROVES = {
+    "0b0e12ba2521": {"1": "test_it_declares_every_file_it_reads_as_text", "2": "test_it_reads_only_its_own_component"},
+    "7989bb520e14": {
     "1": "test_a_script_file_write_passes_before_and_is_named_after",
     "2": "test_a_door_write_is_not_named_and_a_hand_write_after_it_is",
     "3": "test_a_non_record_is_not_named_beside_a_record_that_is",
@@ -126,6 +132,31 @@ def test_the_gate_is_registered_after_bash():
     hit = [e for e in after if "Bash" in (e.get("matcher") or "").split("|")
            and any(h.get("command", "").endswith("bin/cmd/artifactgate") for h in e.get("hooks", []))]
     assert hit, after
+
+
+def test_it_declares_every_file_it_reads_as_text():
+    """Ticket 0b0e12ba2521 clause 1: every repo file this proof reads as text is declared, in SCANS or by
+    import, so an edit to it stales this proof's seal. Read through the one shared reader,
+    cairn/tools/proof_reads (d039c5541d1a), the same one build_inspector's
+    a_proof_declares_what_it_reads_as_text sieve calls."""
+    from cairn.tools.proof_reads.proof_reads import uncovered_reads
+    got = uncovered_reads(__file__)
+    assert got == {}, f"read as text and declared nowhere: {got}"
+
+
+# The one path outside bin/ a bin proof may read: the host-seam bin's hooks register into. It is not a
+# component; it is where bin's gates (artifactgate, deletegate, proofgate) are registered with Claude
+# Code, so a proof that a gate is wired reads it. CLAUDE.md's standing approval names hook registrations
+# in it. Admitted by name, never a pattern (ticket 0b0e12ba2521, answered as open-4e5513758a35).
+BIN_HOOK_SEAM = ".claude/settings.json"
+
+
+def test_it_reads_only_its_own_component():
+    """Ticket 0b0e12ba2521 clause 2: every file this proof declares it reads lies in bin/ or is
+    BIN_HOOK_SEAM, the host-seam bin's hooks register into (RULE 1, outline 19.6). With
+    test_it_declares_every_file_it_reads_as_text (every read declared), no other read leaves it."""
+    outside = [s for s in SCANS if not s.startswith("bin/") and s != BIN_HOOK_SEAM]
+    assert outside == [], f"declared reads outside bin/ and BIN_HOOK_SEAM: {outside}"
 
 
 if __name__ == "__main__":

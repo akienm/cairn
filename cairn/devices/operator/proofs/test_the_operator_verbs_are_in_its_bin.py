@@ -51,9 +51,11 @@ ALLOWED = {"cairn.tools.operator_inbox.inbox", "cairn.tools.question", "cairn.to
 
 # What this proof reads as text, declared so its seal stales when those bytes move
 # (ticket cfacad08032f; the reader is cairn/tools/proof_reads).
-SCANS = ["cairn/devices/operator/intention+why.json"]
+SCANS = ["cairn/devices/operator/intention+why.json", "cairn/devices/operator/0/bin/answer",
+         "cairn/devices/operator/0/bin/operator", "cairn/devices/operator/0/bin/show"]
 
 PROVES = {
+    "c22a58dc3a7a": {"1": "test_it_declares_every_file_it_reads_as_text"},
     "cfacad08032f": {"1": "test_it_declares_every_file_it_reads_as_text", "2": "test_it_reads_only_its_own_component"},
     "fd597e74056f": {
     "1": "clause_1_the_charter_stands_and_the_instance_bin_resolves",

@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_the_operator_verbs_are_in_its_bin.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-06T10:51:32",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-06T14:49:38",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 11.122,
+      "wall_s": 11.404,
       "stdout_tail": "fd597e74056f — the operator is a device whose bin carries the operator's verbs\n  PASS  clause_1_the_charter_stands_and_the_instance_bin_resolves\n  PASS  clause_2_show_inbox_runs_through_the_device_bin\n  PASS  clause_3_answer_records_the_words_as_the_question_door_does\n  PASS  clause_4_no_script_reaches_past_the_two_interfaces\n        {\"operator\": [\"cairn.tools.operator_inbox.inbox\"], \"show\": [\"cairn.tools.operator_inbox.inbox\"], \"answer\": [\"cairn.tools.question\"]}\n\nGREEN\n  PASS   test_it_declares_every_file_it_reads_as_text\n  PASS   test_it_reads_only_its_own_component",
       "stderr_tail": "",
       "teeth_green": [
@@ -19,7 +19,7 @@
         "test_it_reads_only_its_own_component"
       ],
       "teeth_red": [],
-      "test": "test-d38564ba916f",
+      "test": "test-52ed61ca0384",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -29,7 +29,7 @@
         "tables": []
       },
       "conditions": {
-        "proof": "cb04a8272ac198b45007d34f22d32effa021db9223b823fc02aa970fd9706f54",
+        "proof": "d1e938ab52c4799b622ec31b43af80d1b4509aa31bc4033691a5da54bb664a0d",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
@@ -41,38 +41,44 @@
       },
       "killed": [
         {
-          "pid": 2793714,
+          "pid": 3278423,
           "cmdline": "/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /home/akien/.cairn/devices/cairn/machines/bus/0 --scratch",
           "signal": "TERM"
         },
         {
-          "pid": 2793745,
+          "pid": 3278454,
           "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
           "signal": "TERM"
         }
       ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d38564ba916f",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-52ed61ca0384",
       "scans": [
-        "cairn/devices/operator/intention+why.json"
+        "cairn/devices/operator/intention+why.json",
+        "cairn/devices/operator/0/bin/answer",
+        "cairn/devices/operator/0/bin/operator",
+        "cairn/devices/operator/0/bin/show"
       ],
-      "source_fingerprint": "4e1e54968834a339946013cc8a0369a12188221d4405f2ec3e7b6c27e3a1aac6",
+      "source_fingerprint": "d13b035bbaedf971c4abba65c4e9f99a401d15715ceeeb1a7eb74d371dd6a6a9",
       "fingerprint_closure": [
+        "cairn/devices/operator/0/bin/answer",
+        "cairn/devices/operator/0/bin/operator",
+        "cairn/devices/operator/0/bin/show",
         "cairn/devices/operator/intention+why.json",
         "cairn/devices/operator/proofs/test_the_operator_verbs_are_in_its_bin.py"
       ],
       "reached": {
         "cairn/devices/system_rackmount": "d1a571c67526f5bc7b11d3179f6db15a571f9ee95cf58cb875ed417bc52ff33a",
-        "cairn/devices/system_rackmount/tools/host": "a2273b3b66a22a5ef84ff032a82329af032d6ce8e80071ed17d4609771d6fb3a",
+        "cairn/devices/system_rackmount/tools/host": "a1fc4f03112dbd4a560c4fcdddc025d2f3de98f1ffc33723bbdeddb1e93c7e09",
         "cairn/devices/tester": "7c2a1859cc87d158b71bea64d4b58efdc0c8c6ca0f2ea525c5f56056e582d011",
-        "cairn/tools/base": "6eaaa858c77f4f0c71b261371973064ce8e4d2e0b6473d5f0e9d273bc1a34cbf",
-        "cairn/tools/proof_reads": "e21d54cdd6b4649815d36dcdd5cfcd566a3d2f7288e31e86d905e8c354af8c29",
+        "cairn/tools/base": "b98edf645ca111c8c33e06390cdbfe1ddd5e973ad585370ea2d8e92fbd8b2a2e",
+        "cairn/tools/proof_reads": "d3e95068737eff1322592788e451ab7a110f95a655dba80dbfb1d2116ee0c47b",
         "cairn/tools/validation_store": "30ce1a66e0b258eb2499dbb933a2a930e5a2fe74f19d4c675b13e3e32e5e1c71"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2793521-ggp6vp9f/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3278237-9v2jrpl2/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 23,
@@ -87,52 +93,34 @@
             "devices/tester/0/last_known.json",
             "logs/boot",
             "logs/bus.log",
-            "logs/bus/0/20261206.175119.720644.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261206.175120.995392.BusDevice.post.json",
-            "logs/bus/0/20261206.175121.016267.BusDevice.post.json",
-            "logs/bus/0/20261206.175121.314379.BusDevice.post.json",
-            "logs/bus/0/20261206.175121.314707.BusDevice.delivered.json",
-            "logs/bus/0/20261206.175121.322298.BusDevice.delivered.json",
-            "logs/bus/0/20261206.175125.785975.BusDevice.post.json",
-            "logs/bus/0/20261206.175126.026561.BusDevice.post.json",
-            "logs/bus/0/20261206.175126.026870.BusDevice.delivered.json",
-            "logs/bus/0/20261206.175126.028609.BusDevice.delivered.json",
+            "logs/bus/0/20261206.214924.995392.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261206.214926.339931.BusDevice.post.json",
+            "logs/bus/0/20261206.214926.361594.BusDevice.post.json",
+            "logs/bus/0/20261206.214926.654103.BusDevice.post.json",
+            "logs/bus/0/20261206.214926.654475.BusDevice.delivered.json",
+            "logs/bus/0/20261206.214926.661618.BusDevice.delivered.json",
+            "logs/bus/0/20261206.214931.211071.BusDevice.post.json",
+            "logs/bus/0/20261206.214931.481478.BusDevice.post.json",
+            "logs/bus/0/20261206.214931.481803.BusDevice.delivered.json",
+            "logs/bus/0/20261206.214931.483169.BusDevice.delivered.json",
             "logs/ground_loop_nohup.log",
-            "logs/tester/0/20261206.175121.319357.TesterShim.clear_trouble.json",
-            "logs/tester/0/20261206.175121.320972.TesterShim.clear_trouble.json"
+            "logs/tester/0/20261206.214926.658781.TesterShim.clear_trouble.json",
+            "logs/tester/0/20261206.214926.660316.TesterShim.clear_trouble.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 163969935,
-          "disk_bytes": 224305152,
-          "entries": 23467,
+          "bytes": 164620784,
+          "disk_bytes": 225443840,
+          "entries": 23650,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d38564ba916f/sealed"
-      },
-      "hollow": {
-        "cfacad08032f": {
-          "cairn/devices/operator/proofs/test_the_operator_verbs_are_in_its_bin.py": {
-            "approved": "plan"
-          }
-        }
-      },
-      "hollow_fingerprint": {
-        "cfacad08032f": "4e1e54968834a339946013cc8a0369a12188221d4405f2ec3e7b6c27e3a1aac6"
-      },
-      "hollow_anchor": {
-        "cfacad08032f": {
-          "anchor_rule": "journal",
-          "anchor_journal": "d9c16deee9e15f6c62263b365117b6c24b1e5f52",
-          "anchor_first_build": null,
-          "commit": "d9c16deee9e15f6c62263b365117b6c24b1e5f52"
-        }
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-52ed61ca0384/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

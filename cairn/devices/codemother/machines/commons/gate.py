@@ -152,6 +152,15 @@ class CommonsGate(DiagnosticBase):
         if head != BRANCH:
             raise Refused(f"the commons at {root} has HEAD {head or '(detached)'}, not {BRANCH}; "
                           "the machine commits only onto main, so nothing written")
+        # Every write is judged by the artifact door's own refusals before ``_run`` writes the
+        # first, so one refused write refuses the ask and nothing lands (ticket dd91c1b39456; a
+        # retire record stood orphaned on 2026-12-06 when its ticket was refused second).
+        from cairn.tools.artifact import artifact
+        for p, verb, content in out:
+            try:
+                artifact.judge(p, content, verb=verb)
+            except artifact.Refused as exc:
+                raise Refused(str(exc)) from None
         return out
 
     def _judge_commits(self, root: Path, commits) -> list[str]:

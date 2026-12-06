@@ -10,16 +10,17 @@ falsifier clause:
      ~/.cairn/devices/operator/0/bin resolves to cairn/devices/operator/0/bin — the directory
      itself, or (as cairn_wire_instances wires it) every script of the class bin reached through
      it resolves to that script;
-  2. `cairn operator show inbox` prints the inbox through the device bin: bin/cairn's own trace
-     execs <instance root>/operator/0/bin/show and never bin/cmd/operator, exit 0, and the
-     inbox's header line is the one operator_inbox prints itself;
+  2. `cairn operator show inbox` prints the inbox through the device bin: run against a scratch
+     instance root, the dispatcher execs that root's operator/0/bin/show (a stub that records
+     its run, ticket 6a9d9cdbdb7b) and never bin/cmd/operator, exit 0, and the inbox's header
+     line is the one operator_inbox prints itself;
   3. `cairn operator answer <id> "<words>" --spawned none` on a scratch open question records
      the words verbatim exactly as `cairn question answer` does on its twin;
   4. no script in the bin imports or runs any module outside the public interfaces of
      operator_inbox and the question door.
 
 The question corpus of tooth 3 is scratch (CAIRN_QUESTIONS_DIR + CAIRN_ARTIFACT_ROOTS); tooth 2
-reads the live inbox and writes nothing.
+reads the live inbox and writes only under its scratch instance root.
 
     python3 cairn/devices/operator/proofs/test_the_operator_verbs_are_in_its_bin.py
 """
@@ -53,7 +54,10 @@ PROVES = {"fd597e74056f": {
     "2": "clause_2_show_inbox_runs_through_the_device_bin",
     "3": "clause_3_answer_records_the_words_as_the_question_door_does",
     "4": "clause_4_no_script_reaches_past_the_two_interfaces",
-}}
+},
+    # ticket 6a9d9cdbdb7b: clause 2 sees the device-bin exec where bin/cairn.py makes it; the other teeth stand unchanged
+    "6a9d9cdbdb7b": {"1": "clause_2_show_inbox_runs_through_the_device_bin",
+                     "2": "clause_1_the_charter_stands_and_the_instance_bin_resolves"}}
 
 FAILURES: list[str] = []
 
@@ -107,18 +111,32 @@ def _first_line(text: str) -> str:
 
 
 def clause_2_show_inbox_runs_through_the_device_bin() -> None:
-    env = {**os.environ, "PYTHONPATH": str(_REPO)}
-    r = subprocess.run([_BASH, "-x", str(_REPO / "bin" / "cairn"), "operator", "show", "inbox"],
-                       capture_output=True, text=True, env=env, cwd=str(_REPO), timeout=600)
-    direct = subprocess.run([sys.executable, "-m", "cairn.tools.operator_inbox.inbox", "show", "inbox"],
-                            capture_output=True, text=True, env=env, cwd=str(_REPO), timeout=600)
-    trace = [l for l in r.stderr.splitlines() if l.startswith("+") and " exec " in f" {l[1:].lstrip('+ ')}"]
-    want = str(_INSTANCE_ROOT / "operator" / "0" / "bin" / "show")
+    # Where the exec happens (ticket 6a9d9cdbdb7b): since 70d6b7749 bin/cairn execs bin/cairn.py once and the Python
+    # makes the device-bin exec, which a bash -x trace cannot see. So the tooth observes the exec itself: a scratch
+    # instance root (CAIRN_INSTANCE_ROOT, read by bin/cairn.py) whose operator/0/bin/show is a stub that records its
+    # own path and words, then execs the class show. A hand-placed file is left standing by the wiring
+    # (bin/cairn.py _wire_link), so the stub is what the dispatcher must reach. The live inbox is read; nothing written
+    # outside the scratch root.
+    with tempfile.TemporaryDirectory(prefix="operator-clause2-") as tmp:
+        root = Path(tmp) / "devices"
+        stub = root / "operator" / "0" / "bin" / "show"
+        stub.parent.mkdir(parents=True)
+        marker = Path(tmp) / "show-ran"
+        stub.write_text("#!/usr/bin/env bash\n"
+                        f'printf "%s %s\\n" "$0" "$*" >> {str(marker)!r}\n'
+                        f'exec {str(_BIN / "show")!r} "$@"\n', encoding="utf-8")
+        stub.chmod(0o755)
+        env = {**os.environ, "PYTHONPATH": str(_REPO), "CAIRN_INSTANCE_ROOT": str(root)}
+        r = subprocess.run([_BASH, "-x", str(_REPO / "bin" / "cairn"), "operator", "show", "inbox"],
+                           capture_output=True, text=True, env=env, cwd=str(_REPO), timeout=600)
+        direct = subprocess.run([sys.executable, "-m", "cairn.tools.operator_inbox.inbox", "show", "inbox"],
+                                capture_output=True, text=True, env=env, cwd=str(_REPO), timeout=600)
+        ran = marker.read_text(encoding="utf-8").splitlines() if marker.is_file() else []
     lacks = []
     if r.returncode != 0:
         lacks.append(f"rc={r.returncode}")
-    if not any(want in l for l in trace):
-        lacks.append(f"bin/cairn never execs {want}: {trace[-3:]}")
+    if ran != [f"{stub} inbox"]:
+        lacks.append(f"bin/cairn never execs {stub} with 'inbox': the stub recorded {ran}")
     if "bin/cmd/operator" in r.stderr:
         lacks.append("bin/cmd/operator was reached")
     if not r.stdout.strip() or _first_line(r.stdout) != _first_line(direct.stdout):

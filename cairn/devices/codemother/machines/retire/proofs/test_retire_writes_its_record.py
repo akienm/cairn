@@ -51,6 +51,9 @@ PROVES = {
         "2": "test_restored_judges_a_deletion_already_made",
         "6": "test_tooth_repoints_every_citing_clause_in_one_write",
     },
+    "6f63e10ee261": {
+        "1": "test_the_citing_ticket_and_the_record_land_in_the_canonical_form",
+    },
 }
 
 GREEN = "import sys\nsys.exit(0)\n"
@@ -214,9 +217,31 @@ def test_tooth_repoints_every_citing_clause_in_one_write():
         assert (root / old).exists(), "retire --tooth deletes nothing; the build does"
 
 
+def test_the_citing_ticket_and_the_record_land_in_the_canonical_form():
+    """Ticket 6f63e10ee261: every body retire --tooth hands the commons door is the canonical JSON form
+    the artifact door admits (f9ba6c89844d): json.dumps(doc, indent=2) plus a newline. Measured
+    2026-12-06: an indent=1 citing ticket was refused by codemother's commons machine, so the
+    retire bfbac037938b needed could not land."""
+    with tempfile.TemporaryDirectory() as td:
+        root, commons = _world(td)
+        old, near = "cairn/tools/o/proofs/test_old.py", "cairn/tools/o/proofs/test_near.py"
+        _put(root, old, 'PROVES = {"bbbbbbbbbbbb": {"1": "test_x"}}\n')
+        _put(root, near, GREEN)
+        _commit(root, "fixture")
+        _put(commons, "tickets/bbbbbbbbbbbb-x.json", json.dumps({"id": "bbbbbbbbbbbb", "measured": []}))
+        w = _Writes()
+        rc = R.main(["--tooth", f"{old}::test_x", "--to", near, "--ticket", TID],
+                    repo=root, commons=commons, writer=w)
+        assert rc == 0, (rc, w)
+        assert sorted(v for _, v, _ in w) == ["cast", "measurement"], w
+        for p, v, c in w:
+            canon = json.dumps(json.loads(c), indent=2, ensure_ascii=False) + "\n"
+            assert c == canon, f"{v} {Path(p).name} is not canonical: {c[:60]!r}"
+
+
 def main() -> int:
     teeth = [fn for name, fn in sorted(globals().items()) if name.startswith("test_") and callable(fn)]
-    assert len(teeth) == 3, len(teeth)
+    assert len(teeth) == 4, len(teeth)
     failed = []
     for tooth in teeth:
         try:
@@ -229,9 +254,9 @@ def main() -> int:
     if failed:
         print(f"red — {len(failed)} of {len(teeth)} teeth: {', '.join(failed)}")
         return 1
-    print("green — 3 teeth: a ticketed retire writes its record through the commons door, "
-          "--restored judges a deletion already made, and --tooth re-points every citing clause "
-          "in one write")
+    print("green — 4 teeth: a ticketed retire writes its record through the commons door, "
+          "--restored judges a deletion already made, --tooth re-points every citing clause "
+          "in one write, and every body it writes is canonical")
     return 0
 
 

@@ -250,7 +250,7 @@ def write_record(rep: dict, *, ticket: str, commons: Path, anchor: str, head: st
     path = record_path(commons, ticket)
     body = record_body(rep, ticket=ticket, anchor=anchor, head=head, mode=mode)
     rep["record"] = path.relative_to(commons).as_posix()
-    writes = [(str(path), "measurement", json.dumps(body, indent=1, sort_keys=True) + "\n")]
+    writes = [(str(path), "measurement", json.dumps(body, indent=2, sort_keys=True) + "\n")]
     writes += list(also or [])
     (writer if writer is not None else _default_writer())(writes, f"retire record for {ticket} ({mode}): callers "
                                           f"{rep.get('callers') or 'none'}")
@@ -412,13 +412,13 @@ def retire_tooth(repo, spec: str, to: list[str], *, ticket: str, commons=None, w
                          "how": f"cairn codemother retire --tooth, record {rel}; the neighbours' "
                                 f"seals: {', '.join(seals)}"})
         doc["measured"] = rows
-        also.append((str(plan), "cast", json.dumps(doc, indent=1, ensure_ascii=False) + "\n"))
+        also.append((str(plan), "cast", json.dumps(doc, indent=2, ensure_ascii=False) + "\n"))
     rep["exit"] = 0
     head = _head(repo)
     body = record_body(rep, ticket=ticket, anchor=head, head=head, mode="tooth")
     rep["record"] = rel
     (writer if writer is not None else _default_writer())(
-        [(str(path), "measurement", json.dumps(body, indent=1, sort_keys=True) + "\n")] + also,
+        [(str(path), "measurement", json.dumps(body, indent=2, sort_keys=True) + "\n")] + also,
         f"retire record for {ticket}: {spec} re-pointed for {len(pairs)} citing clause(s)")
     return rep
 

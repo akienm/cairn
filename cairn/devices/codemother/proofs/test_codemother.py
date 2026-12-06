@@ -1347,6 +1347,8 @@ if __name__ == "__main__":
     for t in tests:
         try:
             t()
+            # Each tooth named by its function, so the tester reads which teeth went green (67e4fe740c19).
+            print(f"  PASS   {t.__name__}")
             passed += 1
         except Exception as e:
             print(f"FAIL: {t.__name__}: {e}")

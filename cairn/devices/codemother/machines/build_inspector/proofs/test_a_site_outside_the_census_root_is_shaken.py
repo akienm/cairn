@@ -1,5 +1,5 @@
 """Proof that a site outside the census root (bin/, skills/, press_office/) is shaken: the retired
-spelling, file lane and IOU sieves each red it on build_inspector's row, never on a row no
+spelling, file lane and resting-debt sieves each red it on build_inspector's row, never on a row no
 inspection reads.
 
 Ticket b862f6ca7be4. Measured 2026-12-07: bin/ and skills/<x>/ carry charters, so ``_components``

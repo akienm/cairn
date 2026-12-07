@@ -69,7 +69,8 @@ def test_the_shortcut_hands_off_through_the_launcher_and_imports_no_codemother()
 
 
 def test_the_launcher_lists_no_legacy_outlinecheck():
-    r = _cairn()
+    # An unknown word reaches bin/cairn.py _usage, which lists bin/cmd; no words launches the librarian instead.
+    r = _cairn("testing-no-such-word-for-the-legacy-listing")
     assert "legacy verbs" in r.stderr, ("the launcher printed no legacy listing", r.returncode, r.stderr[-400:])
     legacy = r.stderr.split("legacy verbs", 1)[1].splitlines()[1:]
     names = [ln.strip() for ln in legacy if ln.startswith("  ")]

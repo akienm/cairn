@@ -51,6 +51,11 @@ from pathlib import Path
 # Measured 2026-12-03 on akiendelllinux: 310 s alone (df5bc66e8afa), past the 120 s reseal default;
 # its closure takes in the tester seals, so every tester seal commit reruns it at this limit.
 PROOF_TIMEOUT_S = 900
+
+# Ticket 32c8ed738da9: the corpus teeth read fixtures; the live rules are build_inspector's (ticket eadc004b7aef):
+# the second writer is a row of a_retired_spelling_stays_retired, and component_color reds a seal
+# file that is not one record.
+PROVES = {"32c8ed738da9": {"1": "test_the_corpus_teeth_read_no_live_tree"}}
 _REPO_ROOT = Path(__file__).resolve().parents[4]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
@@ -97,16 +102,6 @@ def _raised(tmp: str) -> list[dict]:
             for p in sorted(home.glob("*.raise_trouble.json"))]
 
 _GREEN_FIXTURE = _REPO_ROOT / "cairn" / "devices" / "tester" / "proofs" / "fixtures" / "green_proof.py"
-
-# A POPULATION FLOOR, NOT A CENSUS. The corpus-wide tooth below asserts a property over
-# every real validations file, and the failure mode it is most exposed to is passing
-# because it found nothing to check — a broken glob and a clean corpus look identical from
-# the outside. 90 files were measured on 2026-08-16; the floor sits under that with room
-# for ordinary churn, so it bites on a lost population rather than on a deleted component.
-# It is deliberately NOT the count: asserting 90 would red the moment a legitimate new
-# validations file appeared, which is the snapshot-instead-of-invariant failure.
-_CORPUS_FLOOR = 70
-
 
 def _fake_proof(tmp: str) -> str:
     """A stand-in proof at <tmp>/somecomp/proofs/test_thing.py — its parent tree is real dirs
@@ -491,21 +486,18 @@ def test_a_FIXTURE_seal_under_the_TEMP_ROOT_announces_NOTHING():
             "above would pass by blindness")
 
 
-def test_NO_SECOND_WRITER_EXISTS_IN_THE_CORPUS():
-    """The layer that keeps the mode bit honest over time: the mode bit acts at RUNTIME, on a
-    bypass that already happened. This one refuses the bypass at BUILD time — a module that
-    writes a validations/ path and is not the store itself reds the corpus on arrival.
-
-    Censused by the SHAPE OF USE, not by an identifier: what is scanned for is an open/write
-    aimed at a ``validations/`` address, however it is spelled. A scan keyed on a constant's
-    NAME misses every instance that wrote the path inline as a literal."""
-    repo = Path(__file__).resolve().parents[4]
-    store = (repo / "cairn" / "devices" / "tester" / "validation_store.py").resolve()
+def _second_writers(root: Path) -> tuple[list[str], int]:
+    """-> (lines under ``root`` that open or json.dump at a validations/ path outside the store and
+    proofs, .py files that mention validations). Censused by the SHAPE OF USE, not by an identifier:
+    a scan keyed on a constant's NAME misses every instance that wrote the path inline. The live
+    tree is never read here: the live rule is a row of build_inspector's
+    a_retired_spelling_stays_retired (ticket eadc004b7aef), held at every component's inspection."""
+    store = (root / "cairn" / "tools" / "validation_store" / "validation_store.py").resolve()
     offenders, scanned = [], 0
-    for path in sorted(repo.glob("**/*.py")):
+    for path in sorted(root.glob("**/*.py")):
         if "__pycache__" in str(path) or path.resolve() == store:
             continue
-        if "/proofs/" in str(path):
+        if "/proofs/" in path.as_posix():
             continue          # a proof MUST be able to forge one — that is how it proves this
         src = path.read_text(encoding="utf-8", errors="replace")
         if "validations" not in src:
@@ -515,28 +507,41 @@ def test_NO_SECOND_WRITER_EXISTS_IN_THE_CORPUS():
             if "validations" not in line or line.lstrip().startswith("#"):
                 continue
             if re.search(r'open\s*\([^)]*validations|json\.dump\s*\([^)]*validations', line):
-                offenders.append(f"{path.relative_to(repo)}:{lineno}: {line.strip()}")
-    assert scanned >= 3, f"only {scanned} file(s) mention validations — the scan lost its corpus"
-    assert not offenders, (
-        "a second writer to the validation record exists in the corpus — persist_validation is "
-        "not the only path (Law 6):\n" + "\n".join(offenders))
+                offenders.append(f"{path.relative_to(root).as_posix()}:{lineno}")
+    return offenders, scanned
+
+
+def test_NO_SECOND_WRITER_EXISTS_IN_THE_CORPUS():
+    """The layer that keeps the mode bit honest over time: the mode bit acts at RUNTIME, on a
+    bypass that already happened. This one refuses the bypass at BUILD time — a module that
+    writes a validations/ path and is not the store itself reds on arrival. Measured over a
+    fixture tree; the live rule is build_inspector's (ticket eadc004b7aef)."""
+    write = 'json.dump(record, open("validations/a.json", "w"))\n'
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        files = {"cairn/tools/validation_store/validation_store.py": write,
+                 "cairn/x/proofs/test_forge.py": write,
+                 "cairn/x/reader.py": 'PATH = "validations/a.json"\n',
+                 "cairn/x/commented.py": "# " + write}
+        for rel, text in files.items():
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (root / rel).write_text(text, encoding="utf-8")
+        offenders, scanned = _second_writers(root)
+        assert offenders == [] and scanned == 2, (offenders, scanned)
+        (root / "cairn/x/writer.py").write_text("X = 1\n" + write, encoding="utf-8")
+        offenders, scanned = _second_writers(root)
+    assert offenders == ["cairn/x/writer.py:2"] and scanned == 3, (
+        f"the planted second writer went unnamed: {offenders} ({scanned} read)")
 
 
 def test_EVERY_VALIDATIONS_FILE_IN_THE_CORPUS_HOLDS_EXACTLY_ONE_RECORD():
-    """THE CLAUSE-(3) CENSUS — the tooth that measures the WORLD rather than a fixture, over
-    the exact property the collapse claims.
+    """THE CLAUSE-(3) CENSUS, over fixtures: the live rule is build_inspector's component_color,
+    which reds a seal file of any other shape at every component's inspection (ticket eadc004b7aef).
 
     ``persist_validation`` writes a one-element list, always. So a validations file holding two
     or more records is a write that did not come through this door — and unlike a hash link,
     that is not a number a bypassing hand can compute its way past: producing it requires doing
-    the exact thing being watched for. This is strictly harder to fake than what it replaced.
-
-    THE VACUOUS GREEN IS THE REAL RISK HERE, not the assertion: a corpus scan that passes
-    because it found nothing looks identical to one that passed on the merits. So the
-    population floor is asserted, and the check is first pointed at a known-bad fixture corpus
-    and an empty one, and required to red on both."""
-    repo = Path(__file__).resolve().parents[4]
-
+    the exact thing being watched for. This is strictly harder to fake than what it replaced."""
     def multi_record(root: Path) -> tuple[list[str], int]:
         """-> (files holding more than one record, files read)."""
         bad, seen = [], 0
@@ -567,89 +572,6 @@ def test_EVERY_VALIDATIONS_FILE_IN_THE_CORPUS_HOLDS_EXACTLY_ONE_RECORD():
         assert seen == 2, f"the fixture corpus should hold 2 files, read {seen}"
         assert len(found) == 1 and "bad/" in found[0], (
             f"the census must find the planted file and name it: {found}")
-
-    # (2) AN EMPTY CORPUS MUST NOT PASS. A glob that matched nothing is not evidence that
-    # everything holds one record — it is evidence the scan lost its population, and the two
-    # look exactly alike from the outside.
-    with tempfile.TemporaryDirectory() as tmp:
-        _, seen = multi_record(Path(tmp))
-        assert seen == 0, "sanity: an empty tree holds no validations files"
-        try:
-            assert seen >= _CORPUS_FLOOR
-        except AssertionError:
-            pass
-        else:
-            raise AssertionError("an empty corpus passed the population floor — vacuous green")
-
-    # (3) THE REAL CORPUS.
-    found, seen = multi_record(repo)
-    assert seen >= _CORPUS_FLOOR, (
-        f"only {seen} validations file(s) read in class-space — the census lost its "
-        f"population, and a census that passes by finding nothing proves nothing")
-    assert not found, (
-        "a validations file in class-space holds more than one record — a shape "
-        "persist_validation cannot produce, so something wrote around the door:\n  "
-        + "\n  ".join(found))
-    print(f"    ({seen} validations files; every one holds exactly one current record)")
-
-
-def test_CENSUS_INVARIANTS_over_the_real_corpus():
-    """THE CENSUS TOOTH — asserts invariants over every proof in class-space, not snapshot values.
-
-    The ticket's falsifier (proves_green clause i): the census asserts INVARIANTS rather than
-    the snapshot value 6, because the number legitimately moves. Two invariants:
-
-      (1) Every non-standing proof carries a non-empty ``why`` naming which of the four ways it
-          failed (never_sealed, fingerprint_stale, red_seal, other). A standing() that refuses
-          without saying why makes clearance.py's Unproven refusal uninvestigable.
-
-      (2) Every standing proof has a non-None seal — standing is a subset of sealed. This is by
-          design (standing() checks the seal's verdict and fingerprint), but the tooth asserts
-          the output rather than trusting the design, because the whole ticket is about trusting
-          outputs rather than designs.
-
-    VACUOUS GREEN GUARD: the population floor catches a broken glob that finds nothing to check.
-    An empty corpus passes both invariants trivially, which is why the floor is NOT vacuous."""
-    from cairn.devices.tester.probes.proven_space_stays_populated import survey_the_corpus
-
-    # (1) Run the census
-    s = survey_the_corpus()
-    total = s["total"]
-    assert total >= _CORPUS_FLOOR, (
-        f"only {total} proofs found in class-space — the census lost its population "
-        f"(floor is {_CORPUS_FLOOR}), and invariants over nothing are vacuously true")
-
-    # (2) Every non-standing proof carries a non-empty why
-    for entry in s["not_proven"]:
-        assert entry.get("why"), (
-            f"proof {entry['proof']} is not standing but carries no why — "
-            "standing() must explain every refusal")
-        assert entry.get("category") in ("never_sealed", "fingerprint_stale", "red_seal", "other"), (
-            f"proof {entry['proof']} has unrecognized category {entry.get('category')!r}")
-
-    # (3) Every standing proof has a seal (standing subset of sealed)
-    in_proven = s["in_proven"]
-    not_proven_count = len(s["not_proven"])
-    assert in_proven + not_proven_count == total, (
-        f"census arithmetic: {in_proven} standing + {not_proven_count} not standing != {total} total")
-    standing_proofs = total - not_proven_count
-    assert standing_proofs == in_proven, (
-        f"standing count mismatch: {standing_proofs} by subtraction vs {in_proven} by census")
-
-    # (4) Verify standing subset of sealed by spot-checking via standing() directly
-    all_proofs = sorted(_REPO_ROOT.glob("**/proofs/test_*.py"))
-    all_proofs = [p for p in all_proofs if "__pycache__" not in str(p)]
-    standing_with_no_seal = []
-    for p in all_proofs:
-        result = vs.standing(str(p))
-        if result["proven"] and result["seal"] is None:
-            standing_with_no_seal.append(os.path.relpath(p, _REPO_ROOT))
-    assert not standing_with_no_seal, (
-        "proofs standing without a seal — standing is not a subset of sealed:\n  "
-        + "\n  ".join(standing_with_no_seal))
-
-    print(f"    ({total} proofs censused; {in_proven} standing ({s['fraction']*100:.1f}%); "
-          f"every non-standing carries a why; standing is subset of sealed)")
 
 
 # ---------------------------------------------------------------------------------------
@@ -874,6 +796,23 @@ def test_the_RUNNER_actually_REPORTS_a_closure_end_to_end():
         str(_GREEN_FIXTURE), closure=closure), (
         "the sealed fingerprint is not the hash of the closure the seal records — the two "
         "halves of the pair disagree at the moment they are written")
+
+
+def test_the_corpus_teeth_read_no_live_tree():
+    """The corpus teeth measure fixtures, never the repo: a proof reads only its own component
+    (RULE 1), and the repo-wide rules are build_inspector's, held one component at a time."""
+    import ast
+    src = Path(__file__).read_text(encoding="utf-8")
+    fns = {n.name: n for n in ast.walk(ast.parse(src)) if isinstance(n, ast.FunctionDef)}
+    assert "test_CENSUS_INVARIANTS_over_the_real_corpus" not in fns, (
+        "the census tooth still reads every proof in class-space")
+    reach = [f"{name}: {n.attr if isinstance(n, ast.Attribute) else n.id}"
+             for name in ("test_NO_SECOND_WRITER_EXISTS_IN_THE_CORPUS", "_second_writers",
+                          "test_EVERY_VALIDATIONS_FILE_IN_THE_CORPUS_HOLDS_EXACTLY_ONE_RECORD")
+             if name in fns for n in ast.walk(fns[name])
+             if (isinstance(n, ast.Attribute) and n.attr == "parents")
+             or (isinstance(n, ast.Name) and n.id == "_REPO_ROOT")]
+    assert not reach, f"a corpus tooth still reads the live tree: {reach}"
 
 
 def _main() -> int:

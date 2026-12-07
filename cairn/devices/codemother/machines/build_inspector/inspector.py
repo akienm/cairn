@@ -5736,6 +5736,23 @@ _IOU_HOME = "cairn/devices/codemother/machines/build_inspector"
 _IOU_CACHE: dict[str, list[dict]] = {}
 
 
+_OUTSIDE_TOPS = ("bin", "skills", "press_office")
+_HOME_CACHE: dict[str, list[str]] = {}
+
+
+def _census_home(repo_root: str, path: str) -> str:
+    """The census row a repo-relative site lands on: the deepest component under the census root
+    (``cairn/``) holding it, else build_inspector's. bin/ and skills/<x>/ carry charters, so
+    ``_components`` lists them, but no inspection runs a row outside the census root, and a site
+    homed there would never be shaken (ticket b862f6ca7be4, measured 2026-12-07: the lane and retired
+    spelling sieves went silent on bin/ and on a skills dir with a charter)."""
+    if repo_root not in _HOME_CACHE:
+        census = _IOU_HOME.split("/", 1)[0] + "/"
+        _HOME_CACHE[repo_root] = sorted((c for c in _components(repo_root) if c.startswith(census)),
+                                        key=len, reverse=True)
+    return next((r for r in _HOME_CACHE[repo_root] if path.startswith(r + "/")), _IOU_HOME)
+
+
 def _iou_is_record(path: str) -> bool:
     name = path.rsplit("/", 1)[-1]
     return (name in _IOU_RECORD_NAMES or name.endswith(".jsonl")
@@ -5767,11 +5784,6 @@ def _iou_sites(repo_root: str) -> list[dict]:
     holding it, else build_inspector."""
     if repo_root in _IOU_CACHE:
         return _IOU_CACHE[repo_root]
-    rows = sorted(_components(repo_root), key=len, reverse=True)
-
-    def home(path: str) -> str:
-        return next((r for r in rows if path.startswith(r + "/")), _IOU_HOME)
-
     sites = [{"file": p, "line": n, "text": t.strip()[:200], "kind": "word", "said": _IOU_WORD}
              for p, n, t in _iou_grep(repo_root, "-w", "-e", _IOU_WORD)
              if p not in _IOU_ALLOW and not _iou_is_record(p)]
@@ -5788,7 +5800,7 @@ def _iou_sites(repo_root: str) -> list[dict]:
             sites.append({"file": p, "line": n, "text": t.strip()[:200], "kind": "synonym",
                           "said": said})
     for s in sites:
-        s["row"] = home(s["file"])
+        s["row"] = _census_home(repo_root, s["file"])
     _IOU_CACHE[repo_root] = sites
     return sites
 
@@ -5881,6 +5893,38 @@ def _retired_rows() -> list[dict]:
     return out
 
 
+def _retired_live(f: Path, rel_parts: tuple, rows: list[dict]) -> list[dict]:
+    """The retired rows that read file ``f``, given its path parts under the tree being read."""
+    live = []
+    for r in rows:
+        skip = set(r.get("skip_parts") or ("proofs", "validations", "__pycache__"))
+        if skip & set(rel_parts[:-1]):
+            continue
+        if r.get("within_part") and r["within_part"] not in rel_parts[:-1]:
+            continue
+        if any(x in f.name for x in r.get("skip_name_contains") or []):
+            continue
+        live.append(r)
+    return live
+
+
+def _retired_hits(f: Path, live: list[dict]) -> list[tuple[dict, int, str]]:
+    """Each (row, line, text) of file ``f`` spelling a live retired row; line 0 is its name."""
+    hits, text = [], None
+    for r in live:
+        if r["_re"].search(f.name):
+            hits.append((r, 0, f.name))
+        if f.suffix in r["suffixes"]:
+            if text is None:
+                try:
+                    text = "" if f.stat().st_size > 2_000_000 else f.read_text(encoding="utf-8")
+                except (UnicodeDecodeError, OSError):
+                    text = ""
+            if not r["_with"] or r["_with"].search(text):
+                hits += [(r, n, ln) for n, ln in enumerate(text.splitlines(), 1) if r["_re"].search(ln)]
+    return hits
+
+
 def a_retired_spelling_stays_retired(row: dict, comp_dir: Path) -> list[dict]:
     """No file this component owns spells a retired spelling, or each one reds naming file, line
     and the ticket that retired it (ticket 7ce64198f7b4).
@@ -5899,52 +5943,49 @@ def a_retired_spelling_stays_retired(row: dict, comp_dir: Path) -> list[dict]:
     hold), ``except`` (component addresses, as path tails, that may spell it: its own home),
     ``skip_name_contains``, ``retired_by`` and ``example`` (a line the spelling matches, which
     the proof plants). A file whose NAME matches the spelling reds too: a retired file is a
-    retired spelling. Attribution is by deepest owner."""
+    retired spelling. Attribution is by deepest owner; a file under bin/, skills/ or
+    press_office/ reds on build_inspector's row, where no ``except`` applies (ticket b862f6ca7be4)."""
     try:
         rows = _retired_rows()
     except (ValueError, re.error) as e:
         return [_finding(_RETIRED, row["component"], "retired spellings readable",
                          expected=True, actual=False, refusal=f"{type(e).__name__}: {e}")]
     here = comp_dir.resolve().as_posix()
+    every = rows
     rows = [r for r in rows if not any(here.endswith("/" + x.strip("/")) for x in r.get("except") or [])]
     findings = []
+
+    def red(r, site, ln):
+        findings.append(_finding(
+            _RETIRED, row["component"],
+            f"spells a spelling {r['retired_by']} retired: {site}", expected=True, actual=False,
+            site=site, line=ln.strip()[:200], retired_by=r["retired_by"],
+        ))
+
     for f in sorted(comp_dir.rglob("*")):
         if not f.is_file():
             continue
-        rel_parts = f.relative_to(comp_dir).parts
-        live = []
-        for r in rows:
-            skip = set(r.get("skip_parts") or ("proofs", "validations", "__pycache__"))
-            if skip & set(rel_parts[:-1]):
-                continue
-            if r.get("within_part") and r["within_part"] not in rel_parts[:-1]:
-                continue
-            if any(s in f.name for s in r.get("skip_name_contains") or []):
-                continue
-            live.append(r)
+        live = _retired_live(f, f.relative_to(comp_dir).parts, rows)
         if not live or not _owned_here(f, row, comp_dir):
             continue
         rel = f.relative_to(comp_dir).as_posix()
-        text = None
-        for r in live:
-            hits = []
-            if r["_re"].search(f.name):
-                hits.append((0, f.name))
-            if f.suffix in r["suffixes"]:
-                if text is None:
-                    try:
-                        text = "" if f.stat().st_size > 2_000_000 else f.read_text(encoding="utf-8")
-                    except (UnicodeDecodeError, OSError):
-                        text = ""
-                if not r["_with"] or r["_with"].search(text):
-                    hits += [(n, ln) for n, ln in enumerate(text.splitlines(), 1) if r["_re"].search(ln)]
-            for n, ln in hits:
-                site = f"{row['dir']}/{rel}:{n}" if n else f"{row['dir']}/{rel} (its name)"
-                findings.append(_finding(
-                    _RETIRED, row["component"],
-                    f"spells a spelling {r['retired_by']} retired: {site}", expected=True, actual=False,
-                    site=site, line=ln.strip()[:200], retired_by=r["retired_by"],
-                ))
+        for r, n, ln in _retired_hits(f, live):
+            red(r, f"{row['dir']}/{rel}:{n}" if n else f"{row['dir']}/{rel} (its name)", ln)
+    # Outside the census root (bin/, skills/, press_office/) no row is inspected, so build_inspector's
+    # row reads it (ticket b862f6ca7be4): the proofs this sieve retired read those trees too.
+    root = Path(comp_dir).resolve()
+    for _ in row["dir"].split("/"):
+        root = root.parent                       # the census root: <repo_root>/cairn
+    repo_root = _repo_of(root)
+    if Path(comp_dir).resolve() == (repo_root / _IOU_HOME).resolve():
+        for top in _OUTSIDE_TOPS:
+            for f in sorted((repo_root / top).rglob("*")):
+                if not f.is_file():
+                    continue
+                live = _retired_live(f, f.relative_to(repo_root).parts, every)
+                rel = f.relative_to(repo_root).as_posix()
+                for r, n, ln in _retired_hits(f, live):
+                    red(r, f"{rel}:{n}" if n else f"{rel} (its name)", ln)
     return findings
 
 
@@ -6019,7 +6060,6 @@ def _lane_sites(repo_root: str, rows: list[dict]) -> list[dict]:
     read too, and land there when no row holds them)."""
     if repo_root in _LANE_CACHE:
         return _LANE_CACHE[repo_root]
-    comps = sorted(_components(repo_root), key=len, reverse=True)
     sites = []
     for dirpath, dirnames, filenames in os.walk(repo_root):
         dirnames[:] = sorted(d for d in dirnames if d not in import_sieve.SKIP_DIRS
@@ -6037,8 +6077,8 @@ def _lane_sites(repo_root: str, rows: list[dict]) -> list[dict]:
             except (UnicodeDecodeError, OSError):
                 continue                          # not text: no Python rides in it
             rel = os.path.relpath(path, repo_root).replace(os.sep, "/")
-            home = next((c for c in comps if rel.startswith(c + "/")), _IOU_HOME)
-            sites += [{**a, "file": rel, "row": home} for a in lane_asks(text, suffix, rows)]
+            sites += [{**a, "file": rel, "row": _census_home(repo_root, rel)}
+                      for a in lane_asks(text, suffix, rows)]
     _LANE_CACHE[repo_root] = sites
     return sites
 
@@ -6208,6 +6248,7 @@ def _inspect(*, root: Path | None = None, component: str | None = None,
     _CENSUS_DIRS.clear()
     _IOU_CACHE.clear()
     _LANE_CACHE.clear()
+    _HOME_CACHE.clear()
     census = device_census(root=root)  # refuses bad roots loudly — inherited, not re-built
     rows = census["measured"]["components"]
     if component is not None:
@@ -6557,6 +6598,7 @@ def recheck(identities: list[str], *, root: Path | None = None,
     _CENSUS_DIRS.clear()
     _IOU_CACHE.clear()
     _LANE_CACHE.clear()
+    _HOME_CACHE.clear()
     rows = device_census(root=root)["measured"]["components"]
     findings = []
     for name in names:

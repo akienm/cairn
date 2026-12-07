@@ -25,7 +25,8 @@ Teeth, each importing the code under test at call time:
   (7) the deprecation report runs from the new address;
   (8) lives at the Ticket's own address: cairn/machines/ticket/proofs/
       test_a_passed_ticket_crosses_through_the_gates_door.py;
-  (9) `cairn codemother cross <ticket>` has the ticket queue itself at clearance.
+  (9) lives at codemother's own address (RULE 1, ticket 025095f44db2: clearance's charter does not name the
+      mouth): cairn/devices/codemother/proofs/test_the_cross_mouth_has_the_ticket_queue_itself.py.
 
     bin/cairn test cairn/devices/codemother/machines/clearance/proofs/test_clearance_berths_in_codemother.py
 """
@@ -49,8 +50,7 @@ PROVES = {"0be964512fb0": {"1": "test_the_module_berths_in_codemother",
                            "4": "test_the_gate_answers_queueme_with_a_clearance_refusal",
                            "5": "test_no_breach_joins_codemother_and_the_harbor_over_clearance",
                            "6": "test_the_probe_tickets_name_the_new_berth",
-                           "7": "test_the_deprecation_report_runs_from_the_new_address",
-                           "9": "test_the_cross_command_has_the_ticket_queue_itself"}}
+                           "7": "test_the_deprecation_report_runs_from_the_new_address"}}
 
 # The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
 SCANS = [
@@ -272,29 +272,12 @@ def test_the_deprecation_report_runs_from_the_new_address() -> None:
           f"exit {r.returncode}: " + (r.stderr.strip().splitlines() or r.stdout.strip().splitlines() or [""])[-1])
 
 
-def test_the_cross_command_has_the_ticket_queue_itself() -> None:
-    from cairn.tools.base.script_argv import bash_script_argv
-    mouth = _REPO / "cairn/devices/codemother/0/bin/cross"
-    text = mouth.read_text(encoding="utf-8")
-    bad = []
-    if re.search(r"verb\s*=\s*['\"]cross['\"]", text):
-        bad.append("the mouth still sends verb 'cross'")
-    if not re.search(r"\.queueme\(\s*['\"]clearance['\"]", text):
-        bad.append("the mouth does not have the ticket queue itself at clearance")
-    r = subprocess.run([*bash_script_argv(mouth)], cwd=_REPO, capture_output=True, text=True, timeout=60)
-    usage = r.stdout + r.stderr
-    if r.returncode == 0 or "cross <ticket>" not in usage or "<target>" in usage:
-        bad.append(f"bare mouth: exit {r.returncode}, said {usage.strip()[:200]!r}")
-    check("test_the_cross_command_has_the_ticket_queue_itself", not bad, "; ".join(bad))
-
-
 TEETH = (test_the_module_berths_in_codemother,
          test_no_class_space_file_names_the_old_berth,
          test_the_gate_answers_queueme_with_a_clearance_refusal,
          test_no_breach_joins_codemother_and_the_harbor_over_clearance,
          test_the_probe_tickets_name_the_new_berth,
-         test_the_deprecation_report_runs_from_the_new_address,
-         test_the_cross_command_has_the_ticket_queue_itself)
+         test_the_deprecation_report_runs_from_the_new_address)
 
 
 def main() -> int:

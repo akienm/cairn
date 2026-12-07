@@ -8,6 +8,7 @@ runs this file with the venv's python; nothing here names bash. It is the same d
     <device> help             -> one device's cold list, or its live answer over a running bus
     <word>   (not a device)   -> the cairn device's bin beside its code, then bin/cmd/<word>
     <device>[.<n>] [verb]     -> the instance's bin, else the class bin, else the bus (script else bus)
+    <device> <machine>.. <w>  -> the innermost machine's bin/<w>, else the device's bus (5.4.3.2)
 
 Running a target: a Python script runs under this interpreter; a shell script is the shell's, so
 it runs under a bash only if one is on PATH and is otherwise refused by name (exit 126) — the
@@ -331,6 +332,22 @@ def main(argv: list[str]) -> int:
     device_bin = INSTANCE_ROOT / device / instance / "bin"
     first = rest[0].lower() if rest else ""
     _wire_addressed_instance(device, instance, first)
+    # THE MACHINE WALK (outline 5.4.3.2, ticket 1e62c1529f4c): "is the next word a machine here? Step into it
+    # and take the next word." Each word naming a folder under this level's machines/ steps in, for every
+    # instance (a machine is class code, 2.3.4.2). A word the instance bin holds keeps its precedence, as below.
+    # Stepped in, a script in that level's bin/ runs with the words after it; any other word is a bus verb to
+    # that level, and a machine's bus is its device instance (5.5.3.10, 2.3.2.1), so the words go to the
+    # device's bus mouth unchanged, machine words first.
+    level, words = CLASS_ROOT / device, list(rest)
+    if not (first and _is_script(device_bin / first)):
+        while words and not words[0].startswith("-") and (level / "machines" / words[0].lower()).is_dir():
+            level, words = level / "machines" / words[0].lower(), words[1:]
+    if level != CLASS_ROOT / device:
+        word = level / "bin" / words[0].lower() if words and not words[0].startswith("-") else None
+        if word is not None and _is_script(word):
+            return _run(word, words[1:])
+        return _bus(bus_name, rest)
+
     class_word = CLASS_ROOT / device / "bin" / first
     if (instance == "0" and rest and not rest[0].startswith("-") and not _is_script(device_bin / first)
             and _is_script(class_word) and not class_word.is_dir()):

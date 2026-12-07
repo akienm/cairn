@@ -6130,6 +6130,75 @@ def a_file_lane_is_never_asked_over_the_bus(row: dict, comp_dir: Path) -> list[d
             for s in _lane_sites(repo_root, rows) if s["row"] == here]
 
 
+_CARRY = "a_probe_carries_its_ticket_as_a_path"
+_CARRY_NAME = re.compile(r'"ticket":\s*(_[A-Z_]+)')
+_CARRY_LITERAL = re.compile(r'"ticket":\s*"([^"/]+)"')
+_CARRY_CACHE: dict[str, list[dict]] = {}
+
+
+def carry_offenders(text: str) -> list[dict]:
+    """What one probe's text carries as a bare id: ``[{line, what, how}]``. A probe that never
+    says ``carry=`` carries nothing and reads clean. A name carried as ``"ticket": _NAME`` must
+    be bound in the same file by ``_NAME = owning_ticket(``, which resolves the ticket's path
+    wherever it berths; a name bound any other way is ``unbound``. A string literal carried as
+    ``"ticket": "<no slash>"`` is a bare id, ``literal``."""
+    if "carry=" not in text:
+        return []
+
+    def line(m):
+        return text.count("\n", 0, m.start()) + 1
+
+    out = [{"line": line(m), "what": m.group(1), "how": "unbound"}
+           for m in _CARRY_NAME.finditer(text) if f"{m.group(1)} = owning_ticket(" not in text]
+    return out + [{"line": line(m), "what": m.group(1), "how": "literal"}
+                  for m in _CARRY_LITERAL.finditer(text)]
+
+
+def _carry_sites(repo_root: str) -> list[dict]:
+    """Every bare id carried by a probe under ``**/probes/*.py`` in the repo (``_``-named files
+    and ``__pycache__`` aside). A probe that cannot be read as text is ``unreadable``, never
+    skipped (Law 7). Each carries the row it lands on, ``_census_home``: bin/, skills/ and
+    press_office/ land on build_inspector's row, never on a row no inspection reads."""
+    if repo_root in _CARRY_CACHE:
+        return _CARRY_CACHE[repo_root]
+    sites = []
+    for path in sorted(Path(repo_root).glob("**/probes/*.py")):
+        if "__pycache__" in path.parts or path.name.startswith("_"):
+            continue
+        rel = path.relative_to(repo_root).as_posix()
+        try:
+            found = carry_offenders(path.read_text(encoding="utf-8"))
+        except (UnicodeDecodeError, OSError) as e:
+            found = [{"line": 0, "what": type(e).__name__, "how": "unreadable"}]
+        home = _census_home(repo_root, rel)
+        sites += [{**f, "file": rel, "row": home} for f in found]
+    _CARRY_CACHE[repo_root] = sites
+    return sites
+
+
+def a_probe_carries_its_ticket_as_a_path(row: dict, comp_dir: Path) -> list[dict]:
+    """Every probe that carries a ticket carries its path, resolved by ``owning_ticket``, never a
+    bare id: each bare id lands on the row holding the probe, naming file, line and what it
+    carried (ticket 768f4c460f4a).
+
+    Provenance: Akien's ruling, recorded at ``cairn/tools/base/probe.py`` ``owning_ticket``: the
+    receiver had to know where tickets live, so a probe carries the address, and a ticket that
+    migrates beside its code keeps resolving. Base's test_probe_carry held this by walking every
+    probe in the repo (census 2026-12-06: test_probe_carry.py read 107 files outside base),
+    test_every_live_probe_carries_its_ticket_as_a_PATH_not_an_id; this seat holds it per
+    component."""
+    root = Path(comp_dir).resolve()
+    for _ in row["dir"].split("/"):
+        root = root.parent                       # the census root: <repo_root>/cairn
+    repo_root = str(_repo_of(root))
+    here = os.path.relpath(Path(comp_dir).resolve(), repo_root).replace(os.sep, "/")
+    return [_finding(_CARRY, row["component"],
+                     f"{s['file']}:{s['line']} carries {s['what']} as a bare id ({s['how']}), "
+                     "not a path owning_ticket resolved", expected=0, actual=1,
+                     file=s["file"], line=s["line"], how=s["how"])
+            for s in _carry_sites(repo_root) if s["row"] == here]
+
+
 SIEVES = {
     "charter_on_disk": charter_on_disk,
     "intention_fidelity": intention_fidelity,
@@ -6182,6 +6251,7 @@ SIEVES = {
     "no_source_spells_the_home_commons": no_source_spells_the_home_commons,
     "every_third_party_import_is_declared": every_third_party_import_is_declared,
     "a_retired_spelling_stays_retired": a_retired_spelling_stays_retired,
+    "a_probe_carries_its_ticket_as_a_path": a_probe_carries_its_ticket_as_a_path,
     "a_file_lane_is_never_asked_over_the_bus": a_file_lane_is_never_asked_over_the_bus,
 }
 
@@ -6264,6 +6334,7 @@ def _inspect(*, root: Path | None = None, component: str | None = None,
     _BREACH_CACHE.clear()
     _CENSUS_DIRS.clear()
     _IOU_CACHE.clear()
+    _CARRY_CACHE.clear()
     _LANE_CACHE.clear()
     _HOME_CACHE.clear()
     census = device_census(root=root)  # refuses bad roots loudly — inherited, not re-built
@@ -6614,6 +6685,7 @@ def recheck(identities: list[str], *, root: Path | None = None,
     _BREACH_CACHE.clear()
     _CENSUS_DIRS.clear()
     _IOU_CACHE.clear()
+    _CARRY_CACHE.clear()
     _LANE_CACHE.clear()
     _HOME_CACHE.clear()
     rows = device_census(root=root)["measured"]["components"]

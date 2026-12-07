@@ -5948,6 +5948,131 @@ def a_retired_spelling_stays_retired(row: dict, comp_dir: Path) -> list[dict]:
     return findings
 
 
+_LANES = "a_file_lane_is_never_asked_over_the_bus"
+_LANE_ROW_KEYS = ("to", "retired_by", "example")
+_LANE_SKIP = {"proofs", "validations"}
+_LANE_CACHE: dict[str, list[dict]] = {}
+
+
+def _lane_rows() -> list[dict]:
+    """The declared file lanes, read from this sieve's seed dial ``lanes``: data, never a literal in
+    this file. A seed that is missing, unreadable, or holds a row without to, retired_by and
+    example raises, and the sieve turns that into a finding (Law 7)."""
+    seed = sieve_seeds().get(_LANES) or {}
+    rows = (seed.get("dials") or {}).get("lanes")
+    if not isinstance(rows, list) or not rows:
+        raise ValueError(f"seed has no lanes dial: {seed}")
+    for i, r in enumerate(rows):
+        lacks = [k for k in _LANE_ROW_KEYS if not r.get(k)] if isinstance(r, dict) else ["row"]
+        if lacks:
+            raise ValueError(f"lane row {i} lacks {lacks}: {r}")
+    return rows
+
+
+def lane_asks(text: str, suffix: str, rows: list[dict]) -> list[dict]:
+    """The bus asks one file's text makes of a declared lane: ``[{line, to, how}]``. A .py is read
+    as an AST: a call carrying ``to=`` and ``verb=`` whose destination is the lane, as a literal or
+    a module-level string constant, is ``asks``; a call carrying one of the row's ``send_verbs``
+    to a destination no static read resolves is ``unresolved`` (a scan that passes what it could
+    not read is the hollow green). A .py that does not parse is ``unparseable``, never skipped.
+    Any other file carries its Python as text, so ``to="<lane>"`` there is ``asks``."""
+    if suffix != ".py":
+        out = []
+        for r in rows:
+            pat = re.compile(r"""\bto\s*=\s*['"]""" + re.escape(r["to"]) + r"""['"]""")
+            out += [{"line": text.count("\n", 0, m.start()) + 1, "to": r["to"], "how": "asks"}
+                    for m in pat.finditer(text)]
+        return out
+    try:
+        tree = ast.parse(text)
+    except (SyntaxError, ValueError):
+        return [{"line": 0, "to": r["to"], "how": "unparseable"} for r in rows[:1]]
+    consts = {t.id: n.value.value for n in tree.body if isinstance(n, ast.Assign)
+              and isinstance(n.value, ast.Constant) and isinstance(n.value.value, str)
+              for t in n.targets if isinstance(t, ast.Name)}
+
+    def _str(node):
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            return node.value
+        return consts.get(node.id) if isinstance(node, ast.Name) else None
+
+    out = []
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        kw = {k.arg: k.value for k in node.keywords if k.arg}
+        if "to" not in kw or "verb" not in kw:
+            continue
+        dest, verb = _str(kw["to"]), _str(kw["verb"])
+        for r in rows:
+            if dest == r["to"]:
+                out.append({"line": node.lineno, "to": r["to"], "how": "asks"})
+            elif dest is None and verb in (r.get("send_verbs") or []):
+                out.append({"line": node.lineno, "to": r["to"], "how": "unresolved"})
+    return out
+
+
+def _lane_sites(repo_root: str, rows: list[dict]) -> list[dict]:
+    """Every ask of a declared lane in the repo's .py, .sh and suffix-less files, proofs and
+    validations aside (a proof plants one to prove the scan). Each carries the census row it
+    lands on: the deepest component holding it, else build_inspector's (bin/ and skills/ are
+    read too, and land there when no row holds them)."""
+    if repo_root in _LANE_CACHE:
+        return _LANE_CACHE[repo_root]
+    comps = sorted(_components(repo_root), key=len, reverse=True)
+    sites = []
+    for dirpath, dirnames, filenames in os.walk(repo_root):
+        dirnames[:] = sorted(d for d in dirnames if d not in import_sieve.SKIP_DIRS
+                             and d not in _LANE_SKIP and not d.startswith("."))
+        for fn in sorted(filenames):
+            suffix = os.path.splitext(fn)[1]
+            if suffix not in (".py", ".sh", ""):
+                continue
+            path = os.path.join(dirpath, fn)
+            try:
+                if os.path.getsize(path) > 2_000_000:
+                    continue
+                with open(path, encoding="utf-8") as fh:
+                    text = fh.read()
+            except (UnicodeDecodeError, OSError):
+                continue                          # not text: no Python rides in it
+            rel = os.path.relpath(path, repo_root).replace(os.sep, "/")
+            home = next((c for c in comps if rel.startswith(c + "/")), _IOU_HOME)
+            sites += [{**a, "file": rel, "row": home} for a in lane_asks(text, suffix, rows)]
+    _LANE_CACHE[repo_root] = sites
+    return sites
+
+
+def a_file_lane_is_never_asked_over_the_bus(row: dict, comp_dir: Path) -> list[dict]:
+    """No code asks a file lane over the bus: each ask lands on the row that holds it, naming file,
+    line and the ticket that made the lane a file (ticket c4f97c7f1e2c).
+
+    Provenance: 2026-12-07. Trouble's two proofs held this by walking the whole tree (census
+    2026-12-06: test_trouble.py read 1407 files outside trouble): nothing_asks_trouble_over_the_bus
+    and SENDING_to_the_trouble_lane_NEVER_DIALS_THE_BUS. Their import teeth were already
+    encapsulation_holds' (measured: a device, machine or tool importing trouble's non-published
+    code, and a tool re-exporting TroubleDevice, each red there), so this seat holds only the ask,
+    the one reach an import scan cannot see. A row of the seed's ``lanes`` dial is the rule:
+    ``to`` (the lane's bus name), ``send_verbs`` (verbs whose unreadable destination reds),
+    ``retired_by`` and ``example`` (an ask the proof plants)."""
+    try:
+        rows = _lane_rows()
+    except ValueError as e:
+        return [_finding(_LANES, row["component"], "file lanes readable",
+                         expected=True, actual=False, refusal=f"{type(e).__name__}: {e}")]
+    root = Path(comp_dir).resolve()
+    for _ in row["dir"].split("/"):
+        root = root.parent                       # the census root: <repo_root>/cairn
+    repo_root = str(_repo_of(root))
+    here = os.path.relpath(Path(comp_dir).resolve(), repo_root).replace(os.sep, "/")
+    by = {r["to"]: r["retired_by"] for r in rows}
+    return [_finding(_LANES, row["component"],
+                     f"{s['file']}:{s['line']} {s['how']} the {s['to']} lane over the bus, a file lane "
+                     f"since {by[s['to']]}", expected=0, actual=1, file=s["file"], line=s["line"],
+                     lane=s["to"], how=s["how"], retired_by=by[s["to"]])
+            for s in _lane_sites(repo_root, rows) if s["row"] == here]
+
+
 SIEVES = {
     "charter_on_disk": charter_on_disk,
     "intention_fidelity": intention_fidelity,
@@ -6000,6 +6125,7 @@ SIEVES = {
     "no_source_spells_the_home_commons": no_source_spells_the_home_commons,
     "every_third_party_import_is_declared": every_third_party_import_is_declared,
     "a_retired_spelling_stays_retired": a_retired_spelling_stays_retired,
+    "a_file_lane_is_never_asked_over_the_bus": a_file_lane_is_never_asked_over_the_bus,
 }
 
 
@@ -6081,6 +6207,7 @@ def _inspect(*, root: Path | None = None, component: str | None = None,
     _BREACH_CACHE.clear()
     _CENSUS_DIRS.clear()
     _IOU_CACHE.clear()
+    _LANE_CACHE.clear()
     census = device_census(root=root)  # refuses bad roots loudly — inherited, not re-built
     rows = census["measured"]["components"]
     if component is not None:
@@ -6429,6 +6556,7 @@ def recheck(identities: list[str], *, root: Path | None = None,
     _BREACH_CACHE.clear()
     _CENSUS_DIRS.clear()
     _IOU_CACHE.clear()
+    _LANE_CACHE.clear()
     rows = device_census(root=root)["measured"]["components"]
     findings = []
     for name in names:

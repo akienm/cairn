@@ -158,8 +158,18 @@ class _InFlight(DiagnosticBase):
         super().__init__()
         self._cv = threading.Condition()
         self._held: dict[int, str] = {}
+        self._open: set[int] = set()   # connections accepted and not yet closed (ticket ffc5f97a4382)
         self._next = 0
         self.deadline: float | None = None
+
+    def opened(self, key: int) -> None:
+        with self._cv:
+            self._open.add(key)
+
+    def closed(self, key: int) -> None:
+        with self._cv:
+            self._open.discard(key)
+            self._cv.notify_all()
 
     def enter(self, op: str) -> int:
         with self._cv:
@@ -189,15 +199,44 @@ class _InFlight(DiagnosticBase):
             self.deadline = time.monotonic() + cap
             return True
 
-    def wait(self) -> list[str]:
-        """Block until nothing is held or the cap passes; the ops still held when it returns."""
+    def wait(self, *, asks=None, door_shut: bool = False) -> list[str]:
+        """Block until nothing is held or the cap passes; what is still held when it returns.
+
+        A STALE DRAIN STRANDS NOTHING (ticket ffc5f97a4382). Measured 2026-12-07: the drain
+        waited on requests alone, so codemother's commons machine, mid-write for an ask, died
+        with the process. ``asks`` counts the asks the bus holds unanswered (its ask book, which
+        holds an ask until its reply); while any stands, the wait goes on. With ``door_shut``
+        the listener is already closed, so every connection accepted counts too, and nothing
+        held must stay true for ``_DOOR_SETTLE_S`` so a dial already in the kernel's backlog is
+        accepted and answered before the exit."""
+        quiet = None
         with self._cv:
-            while self._held:
-                left = self.deadline - time.monotonic()
+            while True:
+                now = time.monotonic()
+                standing = list(self._held.values())
+                unread = len(self._open) - len(self._held) if door_shut else 0
+                if unread > 0:   # accepted, its request not yet entered
+                    standing.append(f"{unread} connection(s) not yet read")
+                n = asks() if asks is not None else 0
+                if n:
+                    standing.append(f"{n} ask(s) unanswered")
+                if standing:
+                    quiet = None
+                elif not door_shut:
+                    return []
+                elif quiet is None:
+                    quiet = now
+                elif now - quiet >= _DOOR_SETTLE_S:
+                    return []
+                left = self.deadline - now
                 if left <= 0:
-                    break
-                self._cv.wait(left)
-            return list(self._held.values())
+                    return standing
+                self._cv.wait(min(left, 0.05) if (n or door_shut) else left)
+
+
+# HYPOTHESIS (ticket ffc5f97a4382): serve_forever's select wakes at once on a ready accept, so a
+# dial in the backlog when the door shuts is accepted well inside this quiet window.
+_DOOR_SETTLE_S = 0.25
 
 
 def _drain_cap() -> float:
@@ -782,7 +821,18 @@ class _Handler(DiagnosticBase, socketserver.StreamRequestHandler):
         threading.Thread(target=self._drain_then_stop, daemon=True).start()
 
     def _drain_then_stop(self) -> None:
-        cut = self.server.process.in_flight.wait()
+        # Held work first, door open: a newer caller is still served (ticket 1029d5146152). Then
+        # the door shuts and the last look counts every connection accepted (ffc5f97a4382).
+        process = self.server.process
+        bus = process.bus
+
+        def asks() -> int:
+            return len(getattr(bus, "_asked", None) or {})
+        cut = process.in_flight.wait(asks=asks)
+        shut = getattr(self.server, "shut_door", None)
+        if shut is not None:
+            shut()
+            cut = process.in_flight.wait(asks=asks, door_shut=True)
         if cut:
             print(f"bus: drain cut {len(cut)} request(s): {', '.join(cut)}", flush=True)
         try:
@@ -897,6 +947,35 @@ class _HomeWatch(DiagnosticBase):
     scratch: bool = False
     idle: "_Idle | None" = None
     idle_n: float = IDLE_DEFAULT_S
+    door: tuple = ()   # the paths a dial finds this bus by; a drain shuts them (ffc5f97a4382)
+
+    # A CONNECTION IS HELD FROM ACCEPT (ticket ffc5f97a4382). Measured 2026-12-07: a request
+    # accepted after the drain's last look but before its exit was dropped with the process
+    # ('the bus process closed the socket without an answer'). Keyed by the socket object, so a
+    # close with no accept (a refused verify) discards nothing it did not add.
+    def process_request(self, request, client_address):
+        process = getattr(self, "process", None)
+        if process is not None:
+            process.in_flight.opened(id(request))
+        super().process_request(request, client_address)
+
+    def shutdown_request(self, request):
+        try:
+            super().shutdown_request(request)
+        finally:
+            process = getattr(self, "process", None)
+            if process is not None:
+                process.in_flight.closed(id(request))
+
+    def shut_door(self) -> None:
+        """Stop new dials from finding this bus: a dial after this meets a refused connect,
+        which the client's ensure_bus answers by spawning. Connections already accepted are
+        served on; the listener itself closes at the exit."""
+        for path in self.door:
+            try:
+                path.unlink(missing_ok=True)
+            except OSError as exc:
+                print(f"bus: could not shut the door {path}: {exc}", file=sys.stderr, flush=True)
 
     def service_actions(self) -> None:
         """A bus whose home folder is gone has no address left to answer at — a proof's
@@ -1323,6 +1402,7 @@ def serve(home: Path, bus: BusDevice, *, tcp: bool = False, lan: int | None = No
         server.key = secrets.token_hex(16)
         where = f"127.0.0.1:{server.server_address[1]}"
     server.process = process
+    server.door = (sock, link) if unix else (home / PORT_FILE,)
     process.serves_stale = not scratch   # the live home's bus ends itself when stale (ticket 503a3f419f29)
     server.home = home
     server.stop = stop

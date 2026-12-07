@@ -2,13 +2,13 @@
   {
     "claim": "proof test_trouble_panel.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-07T14:54:17",
+    "date": "2026-12-07T15:58:07",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.396,
-      "stdout_tail": ".\n  ok   test_the_pane_and_its_probe_read_with_no_bus\n.\n  ok   test_the_30_day_sweep_reaches_the_trouble_store\n.\n  ok   test_the_panel_owns_no_route_of_its_own\n.\n  ok   test_probe_importable\n.\n  ok   test_probe_carry_returns_data\n.\n  ok   test_an_UNHEALTHY_probe_NAMES_ITS_FINDING\n.\n  ok   test_probe_enough_returns_bool\n.\n  ok   test_it_declares_every_file_it_reads_as_text\n.\n  ok   test_it_reads_only_its_own_component\n                                                          [100%]\n15 passed in 0.08s",
+      "wall_s": 0.575,
+      "stdout_tail": ".\n  ok   test_the_pane_and_its_probe_read_with_no_bus\n.\n  ok   test_the_30_day_sweep_reaches_the_trouble_store\n.\n  ok   test_the_panel_owns_no_route_of_its_own\n.\n  ok   test_probe_importable\n.\n  ok   test_probe_carry_returns_data\n.\n  ok   test_an_UNHEALTHY_probe_NAMES_ITS_FINDING\n.\n  ok   test_probe_enough_returns_bool\n.\n  ok   test_it_declares_every_file_it_reads_as_text\n.\n  ok   test_it_reads_only_its_own_component\n                                                          [100%]\n15 passed in 0.12s",
       "stderr_tail": "",
       "teeth_green": [
         "test_declared_panes_has_trouble",
@@ -28,7 +28,7 @@
         "test_it_reads_only_its_own_component"
       ],
       "teeth_red": [],
-      "test": "test-175779bc0f9c",
+      "test": "test-2027288752c0",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -44,16 +44,17 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-175779bc0f9c",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2027288752c0",
       "scans": [
         "cairn/devices/cairn/**/*.py"
       ],
-      "source_fingerprint": "9defb856a63a6f51f38504fb0dd55a4ca7f04743363022cfde5b3da820303891",
+      "source_fingerprint": "98f0cefab45e993896b4a1b5b341af56808b0f56460209f7885b84b04d94a586",
       "fingerprint_closure": [
         "cairn/devices/cairn/__init__.py",
         "cairn/devices/cairn/__main__.py",
@@ -82,6 +83,7 @@
         "cairn/devices/cairn/machines/bus/proofs/test_a_scratch_bus_with_no_caller_ends_itself.py",
         "cairn/devices/cairn/machines/bus/proofs/test_a_second_bus_exits_quietly_and_force_replaces_it.py",
         "cairn/devices/cairn/machines/bus/proofs/test_a_shutdown_drains_what_it_holds.py",
+        "cairn/devices/cairn/machines/bus/proofs/test_a_stale_drain_strands_nothing.py",
         "cairn/devices/cairn/machines/bus/proofs/test_a_stale_live_bus_ends_itself_when_drained.py",
         "cairn/devices/cairn/machines/bus/proofs/test_a_test_bounce_is_disposed_not_raised.py",
         "cairn/devices/cairn/machines/bus/proofs/test_a_wake_never_waits_under_the_hold_lock.py",
@@ -173,7 +175,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1386548-0pqbw23g/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1459135-a0wyyryj/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -182,16 +184,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 189350530,
-          "disk_bytes": 253902848,
-          "entries": 25463,
+          "bytes": 189408306,
+          "disk_bytes": 253992960,
+          "entries": 25479,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-175779bc0f9c/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2027288752c0/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -4377,6 +4377,23 @@ def component_color(row: dict, comp_dir: Path) -> list[dict]:
     if not proof_files:
         return []
     findings = []
+    # ONE RECORD PER SEAL FILE (ticket eadc004b7aef, 2026-12-07). persist_validation writes a
+    # one-element list, always (a48f95c51a41), so any other shape in validations/ is a write that
+    # came around the door. Every file is read, a seal whose proof is gone included; an unreadable
+    # one is reported below, by the proof it seals.
+    for val in sorted(vals_dir.glob("*.json")) if vals_dir.is_dir() else []:
+        try:
+            records = json.loads(val.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            continue
+        if not (isinstance(records, list) and len(records) == 1):
+            findings.append(_finding(
+                "component_color", row["component"],
+                f"seal file {val.name} holds one record",
+                expected=True, actual=False, seal=val.name,
+                records=len(records) if isinstance(records, list) else type(records).__name__,
+                reason="the store writes a one-record list; any other shape came around the door",
+            ))
     for proof in proof_files:
         val_file = vals_dir / (proof.stem + ".json")
         if not val_file.exists():

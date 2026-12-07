@@ -18,7 +18,11 @@
       {"spelling": "to\\s*=\\s*[\"']harbor_master[\"']", "with": "verb\\s*=\\s*[\"']watch[\"']",
        "suffixes": [".py"], "skip_parts": ["__pycache__"], "within_part": "probes",
        "retired_by": "386ea8131006", "example": "PROBE = Probe(to=\"harbor_master\", verb=\"watch\")",
-       "why": "codemother holds the watch; no standing probe posts watch to the harbor"}
+       "why": "codemother holds the watch; no standing probe posts watch to the harbor"},
+      {"spelling": "(?:\\bopen|json\\.dump)\\s*\\([^)]*validations", "suffixes": [".py"],
+       "except": ["cairn/tools/validation_store"], "retired_by": "a48f95c51a41",
+       "example": "json.dump(record, open(\"validations/test_x.json\", \"w\"))",
+       "why": "persist_validation is the one writer of a validation record; a module that opens or dumps at a validations path writes around it (ticket eadc004b7aef)"}
     ]
   }
 }

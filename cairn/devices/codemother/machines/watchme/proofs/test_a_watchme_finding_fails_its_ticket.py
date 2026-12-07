@@ -35,6 +35,9 @@ if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 PROVES = {
+    # Ticket 70e31a14aa01: the probe scan reads a fixture; the live rule is build_inspector's
+    # a_retired_spelling_stays_retired sieve (7ce64198f7b4), whose watchme row this is.
+    "70e31a14aa01": {"1": "test_the_probe_scan_reads_no_live_tree"},
     "386ea8131006": {
         "1": "test_codemother_holds_the_watch_and_the_harbor_does_not",
         "2": "test_a_red_finding_fails_the_ticket_into_the_trouble_lane",
@@ -260,14 +263,35 @@ _TO_HARBOR = re.compile(r"""to\s*=\s*["']harbor_master["']""")
 _VERB_WATCH = re.compile(r"""verb\s*=\s*["']watch["']""")
 
 
-def test_no_standing_probe_still_posts_to_the_harbor():
+def _harbor_probes(root: Path) -> list[str]:
+    """Every probes/*.py under ``root`` that posts watch to harbor_master. The live tree is never
+    read here: the live rule is build_inspector's a_retired_spelling_stays_retired sieve (ticket
+    7ce64198f7b4), which holds it at every component's inspection."""
     stale = []
     for top in ("cairn", "bin", "skills", "press_office"):
-        for p in sorted((_REPO_ROOT / top).rglob("probes/*.py")):
+        for p in sorted((root / top).rglob("probes/*.py")):
             text = p.read_text("utf-8", errors="replace")
             if _TO_HARBOR.search(text) and _VERB_WATCH.search(text):
-                stale.append(str(p.relative_to(_REPO_ROOT)))
-    assert not stale, f"{len(stale)} probe(s) still post watch to harbor_master: {stale[:8]}"
+                stale.append(p.relative_to(root).as_posix())
+    return stale
+
+
+def test_no_standing_probe_still_posts_to_the_harbor():
+    import tempfile
+    both = 'PROBE = Probe(to="harbor_master", verb="watch")\n'
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        for rel, text in (("cairn/x/probes/to_only.py", 'PROBE = Probe(to="harbor_master", verb="ask")\n'),
+                          ("cairn/x/probes/codemother.py", 'PROBE = Probe(to="codemother", verb="watch")\n'),
+                          ("cairn/x/not_a_probe.py", both)):
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (root / rel).write_text(text, encoding="utf-8")
+        assert _harbor_probes(root) == [], f"a green probe read as posting to the harbor: {_harbor_probes(root)}"
+        for rel in ("cairn/x/probes/stale.py", "skills/s/probes/stale.py"):
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (root / rel).write_text(both, encoding="utf-8")
+        stale = _harbor_probes(root)
+    assert stale == ["cairn/x/probes/stale.py", "skills/s/probes/stale.py"], stale
 
     from cairn.tools.base.ticket_file import plans, read_ticket
     from cairn.tools.base.transitions import parse_workflow
@@ -300,6 +324,20 @@ def test_no_standing_probe_still_posts_to_the_harbor():
     assert checked >= 50, f"only {checked} standing watch probes read — the population vanished"
 
 
+def test_the_probe_scan_reads_no_live_tree():
+    """The probe scan measures a fixture, never the repo: a proof reads only its own component
+    (RULE 1), and the repo-wide rule is the sieve's, held one component at a time."""
+    import ast
+    src = Path(__file__).read_text(encoding="utf-8")
+    fns = {n.name: n for n in ast.walk(ast.parse(src)) if isinstance(n, ast.FunctionDef)}
+    walks = [n for name in ("test_no_standing_probe_still_posts_to_the_harbor", "_harbor_probes") if name in fns
+             for n in ast.walk(fns[name]) if isinstance(n, ast.Attribute) and n.attr == "rglob"
+             and any(isinstance(m, ast.Name) and m.id == "_REPO_ROOT" for m in ast.walk(n.value))]
+    named = "_harbor_probes" in fns and any(isinstance(n, ast.Name) and n.id == "_REPO_ROOT"
+                                            for n in ast.walk(fns["_harbor_probes"]))
+    assert not walks and not named, "the probe scan still walks the live tree"
+
+
 if __name__ == "__main__":
     checks = [
         test_codemother_holds_the_watch_and_the_harbor_does_not,
@@ -308,6 +346,7 @@ if __name__ == "__main__":
         test_a_green_finding_or_a_ticket_not_at_rest_moves_nothing,
         test_a_malformed_watch_is_refused_by_name,
         test_no_standing_probe_still_posts_to_the_harbor,
+        test_the_probe_scan_reads_no_live_tree,
     ]
     failures = 0
     for check in checks:

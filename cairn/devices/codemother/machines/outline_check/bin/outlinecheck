@@ -1,0 +1,9 @@
+#!/usr/bin/env python3
+"""cairn codemother outline_check outlinecheck <ticket> — CodeMother's outline check: the cheapest reader reads a ticket beside the component outline (tickets 6541ccd1594c, c0684f4335ff). The shortcut lives in the bin of the machine it serves (outline 5.4.3.2, 5.4.3.3, 5.4.3.7); the launcher walks into the machine to reach it (ticket 1e62c1529f4c)."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[6]))
+from cairn.devices.codemother.machines.outline_check.outline_check import run  # noqa: E402
+
+sys.exit(run(sys.argv[1:]))

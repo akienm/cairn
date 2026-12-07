@@ -64,6 +64,9 @@ PROVES = {
         "cli": "test_the_machine_is_a_package_and_answers_help_through_both_mouths",
         "charter": "test_the_charter_names_its_owner_and_both_public_mouths",
     },
+    "c0684f4335ff": {"1": "test_the_machine_is_a_package_and_answers_help_through_both_mouths",
+                     "2": "test_it_declares_every_file_it_reads_as_text",
+                     "3": "test_it_reads_only_its_own_component"},
 }
 
 # The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
@@ -259,17 +262,22 @@ MODULE = "cairn.devices.codemother.machines.outline_check"
 
 
 def test_the_machine_is_a_package_and_answers_help_through_both_mouths():
-    """The build's non-code writes: the package init, the ``-m`` entry and the bin verb.
-    All three read hollow on the first reading (2026-10-27, FIXME 1)."""
+    """The build's non-code writes: the package init, the ``-m`` entry and the shortcut.
+    All three read hollow on the first reading (2026-10-27, FIXME 1). Ticket c0684f4335ff (outline 5.4.3.7):
+    the shortcut berths in the bin of the machine it serves, cairn/devices/codemother/machines/outline_check/bin/outlinecheck, and this
+    tooth reaches it only through the CLI, ``cairn codemother outline_check outlinecheck``, which the
+    launcher's machine walk resolves (ticket 1e62c1529f4c), with the launcher's bin/cmd fallback
+    pointed at an empty folder, so the old repo-root verb cannot answer for it, and the bus mouth
+    pointed at nothing, so a word that misses the bin reds here instead of dialing the live bus.
+    The bare word ``cairn outlinecheck`` is the cairn device's shortcut (ticket f7400b0ddb15)."""
     assert (MACHINE / "__init__.py").is_file(), "the machine is not a package"
-    verb = REPO / "bin" / "cmd" / "outlinecheck"
-    assert verb.is_file() and os.access(verb, os.X_OK), "bin/cmd/outlinecheck is missing or not executable"
-    assert MODULE in verb.read_text(encoding="utf-8"), "bin/cmd/outlinecheck never names the module"
+    no_cmd = scratch_dir("outline-check-no-cmd-")
     bash = [shutil.which("bash") or "bash"] if os.name == "nt" else []   # a shebang script cannot be exec'd on Windows
-    for cli in (bash + [(REPO / "bin" / "cairn").as_posix() if bash else str(REPO / "bin" / "cairn"), "outlinecheck", "--help"],
+    for cli in (bash + [(REPO / "bin" / "cairn").as_posix() if bash else str(REPO / "bin" / "cairn"), "codemother", "outline_check", "outlinecheck", "--help"],
                 [sys.executable, "-m", MODULE, "--help"]):
         r = subprocess.run(cli, capture_output=True, text=True, cwd=REPO, timeout=120,
-                           env={**os.environ, "PYTHONPATH": str(REPO)})
+                           env={**os.environ, "PYTHONPATH": str(REPO), "CAIRN_CMD_DIR": str(no_cmd),
+                                "CAIRN_BUS_MOUTH": str(no_cmd / "no-bus-mouth")})
         assert r.returncode == 0 and "ticket" in r.stdout, (cli, r.returncode, r.stdout[-200:], r.stderr[-300:])
 
 
@@ -279,6 +287,20 @@ def test_the_charter_names_its_owner_and_both_public_mouths():
     assert c["ticket"] == "6541ccd1594c", c.get("ticket")
     pi = " ".join(c["public_interface"])
     assert f"{MODULE}.outline_check" in pi and "cairn outlinecheck" in pi, pi
+
+
+def test_it_declares_every_file_it_reads_as_text():
+    """Ticket c0684f4335ff clause 2: every repo file this proof reads as text is declared, in SCANS or by
+    import, read through the one shared reader, cairn/tools/proof_reads (d039c5541d1a)."""
+    from cairn.tools.proof_reads.proof_reads import uncovered_reads
+    got = uncovered_reads(__file__)
+    assert got == {}, f"read as text and declared nowhere: {got}"
+
+
+def test_it_reads_only_its_own_component():
+    """Ticket c0684f4335ff clause 3: every file this proof declares it reads lies in cairn/devices/codemother/machines/outline_check/ (RULE 1, outline 19.6)."""
+    outside = [x for x in SCANS if not x.startswith("cairn/devices/codemother/machines/outline_check/")]
+    assert outside == [], f"declared reads outside cairn/devices/codemother/machines/outline_check/: {outside}"
 
 
 def main() -> int:

@@ -219,6 +219,14 @@ class BusProcess(DiagnosticBase):
         self.roster = DeviceRoster(bus)
         self.stamp = code_stamp()
         self.in_flight = _InFlight()
+        # THE LIVE BUS ENDS ITSELF WHEN STALE (ticket 503a3f419f29). At the live home (serve()
+        # sets ``serves_stale`` for a non-scratch bus) a bus stale only by its code serves on and
+        # flags ``code_stale`` in the answer; when the requests it holds reach zero it ends itself
+        # through the shutdown verb's own path, cause "stale, drained", and the next client's
+        # ensure_bus spawns the new code. Measured 2026-12-07: a client replacing the live bus on
+        # ``stale`` cut 0131bceeb193's crossing; only the server sees what it holds (Law 6).
+        self.serves_stale = False
+        self.code_stale = False
         self.started = datetime.now(timezone.utc).isoformat(timespec="milliseconds")
         self.started_ticks = _proc_starttime()
         # Guards the roster lookup and shim construction only, never _wire: holding it while
@@ -641,16 +649,23 @@ class BusProcess(DiagnosticBase):
         local = not in_process and not remote and not self.in_flight.draining
         if local and root is not None and str(root) != str(ROOT):
             return {"ok": False, "stale": True, "root": str(ROOT)}
+        found_stale = False
         if (local and req.get("op") not in ("shutdown", "flush")
                 and code_stamp() > self.stamp):
-            return {"ok": False, "stale": True, "root": str(ROOT)}
+            if not self.serves_stale:
+                return {"ok": False, "stale": True, "root": str(ROOT)}
+            # Never "stale" in a served answer: the client replaces on that key (ticket 503a3f419f29).
+            self.code_stale = found_stale = True
         handler = getattr(self, f"op_{req.get('op')}", None)
         if handler is None:
             return {"ok": False, "error": f"no op {req.get('op')!r} on the bus process"}
         try:
-            return handler(req)
+            reply = handler(req)
         except Exception as exc:  # noqa: BLE001 — every failure is an answer, never a hang
-            return {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+            reply = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+        if found_stale and isinstance(reply, dict):
+            reply = {**reply, "code_stale": True}
+        return reply
 
 
 _GONE = select.POLLHUP | select.POLLERR | getattr(select, "POLLRDHUP", 0) if hasattr(select, "poll") else 0
@@ -733,6 +748,7 @@ class _Handler(DiagnosticBase, socketserver.StreamRequestHandler):
             return
         if req.get("op") == "stats":
             self._send(self.reply_to(req))
+            self._end_if_stale_and_drained()
             return
         process = self.server.process
         held = process.in_flight
@@ -744,6 +760,26 @@ class _Handler(DiagnosticBase, socketserver.StreamRequestHandler):
             process._local.client = None
             held.leave(ticket)
         self._send(reply)
+        self._end_if_stale_and_drained()
+
+    def _end_if_stale_and_drained(self) -> None:
+        """A live bus stale by its code ends itself once nothing is held (ticket 503a3f419f29):
+        the drain begins at zero, so a caller arriving in the same moment is served and waited
+        for, and the exit is the shutdown verb's own (final_flush, then serve_forever ends)."""
+        process = getattr(self.server, "process", None)
+        if process is None or not process.code_stale:
+            return
+        held = process.in_flight
+        if held.count or held.draining:
+            return
+        if not held.begin(_drain_cap()):
+            return
+        stop = getattr(self.server, "stop", None)
+        if stop is not None:
+            stop.set("stale, drained", {"stamp": process.stamp, "code_stamp": code_stamp()})
+        print("bus: stale by its code and nothing held — exiting for the new code",
+              file=sys.stderr, flush=True)
+        threading.Thread(target=self._drain_then_stop, daemon=True).start()
 
     def _drain_then_stop(self) -> None:
         cut = self.server.process.in_flight.wait()
@@ -1287,6 +1323,7 @@ def serve(home: Path, bus: BusDevice, *, tcp: bool = False, lan: int | None = No
         server.key = secrets.token_hex(16)
         where = f"127.0.0.1:{server.server_address[1]}"
     server.process = process
+    process.serves_stale = not scratch   # the live home's bus ends itself when stale (ticket 503a3f419f29)
     server.home = home
     server.stop = stop
     server.scratch = scratch

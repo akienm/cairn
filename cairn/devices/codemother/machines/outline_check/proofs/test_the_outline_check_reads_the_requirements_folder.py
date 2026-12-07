@@ -58,6 +58,11 @@ PROVES = {
         "1": "test_the_live_pieces_are_one_outline_numbered_by_their_filenames",
         "2": "test_the_txt_is_gone_and_nothing_outside_proofs_names_it",
     },
+    # Ticket 740a76eb89dc: the .txt tooth reads a fixture; the live rule is build_inspector's
+    # a_retired_spelling_stays_retired sieve (7ce64198f7b4), whose outline row this is.
+    "740a76eb89dc": {
+        "1": "test_the_txt_tooth_reads_no_live_tree",
+    },
     # Ticket b0969b2315bb: the pieces are read as LF text, so a CRLF folder (write_text on
     # Windows) hashes as Linux does. Its seal is taken on Windows, the only box it can red on.
     "b0969b2315bb": {
@@ -183,26 +188,59 @@ def test_the_scratch_outline_proofs_write_a_requirements_piece():
         assert not re.search(rf'/ "{re.escape(NAME)}"\)?\.write_text', src), rel
 
 
-def test_the_txt_is_gone_and_nothing_outside_proofs_names_it():
-    assert not (REPO / "press_office" / NAME).exists()
-    hits = []
+def _txt_sites(root: Path) -> list[str]:
+    """The retired outline file under ``root``'s press_office, and every file that names it: a .py
+    under cairn, anything under bin and skills, a .md under press_office, proofs and validations
+    aside. The live tree is never read here: the live rule is build_inspector's
+    a_retired_spelling_stays_retired sieve (ticket 7ce64198f7b4), which holds it, the file name
+    included, at every component's inspection."""
+    hits = [f"press_office/{NAME}"] if (root / "press_office" / NAME).exists() else []
     for top in ("cairn", "bin", "skills", "press_office"):
-        for p in (REPO / top).rglob("*"):
-            if not p.is_file() or {"proofs", "validations", "__pycache__"} & set(p.parts):
+        for p in sorted((root / top).rglob("*")):
+            if not p.is_file() or {"proofs", "validations", "__pycache__"} & set(p.relative_to(root).parts):
                 continue
             if (top == "cairn" and p.suffix != ".py") or (top == "press_office" and p.suffix != ".md"):
                 continue
             try:
                 if NAME in p.read_text(encoding="utf-8"):
-                    hits.append(str(p.relative_to(REPO)))
+                    hits.append(p.relative_to(root).as_posix())
             except (UnicodeDecodeError, OSError):
                 continue
-    assert hits == [], hits
+    return hits
+
+
+def test_the_txt_is_gone_and_nothing_outside_proofs_names_it():
+    import tempfile
+    named = f'OUTLINE = "press_office/{NAME}"\n'
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        for rel in ("cairn/x/proofs/test_x.py", "cairn/x/notes.md", "press_office/notes.txt", "cairn/x/x.py"):
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (root / rel).write_text("A = 1\n" if rel == "cairn/x/x.py" else named, encoding="utf-8")
+        assert _txt_sites(root) == [], f"a clean or excepted file read as naming it: {_txt_sites(root)}"
+        for rel in ("cairn/x/y.py", "bin/z", "skills/s/SKILL.md", "press_office/INDEX.md"):
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (root / rel).write_text(named, encoding="utf-8")
+        (root / "press_office" / NAME).write_text("1. the old outline\n", encoding="utf-8")
+        hits = sorted(_txt_sites(root))
+    assert hits == sorted([f"press_office/{NAME}", "cairn/x/y.py", "bin/z", "skills/s/SKILL.md",
+                           "press_office/INDEX.md"]), hits
+
+
+def test_the_txt_tooth_reads_no_live_tree():
+    """The .txt tooth measures a fixture, never the repo: a proof reads only its own component
+    (RULE 1), and the repo-wide rule is the sieve's, held one component at a time."""
+    import ast
+    src = Path(__file__).read_text(encoding="utf-8")
+    fns = {n.name: n for n in ast.walk(ast.parse(src)) if isinstance(n, ast.FunctionDef)}
+    reach = {n.id for name in ("test_the_txt_is_gone_and_nothing_outside_proofs_names_it", "_txt_sites")
+             if name in fns for n in ast.walk(fns[name]) if isinstance(n, ast.Name)}
+    assert "REPO" not in reach, "the .txt tooth still reads the live tree"
 
 
 def main() -> int:
     teeth = [fn for name, fn in sorted(globals().items()) if name.startswith("test_") and callable(fn)]
-    assert len(teeth) == 5, len(teeth)
+    assert len(teeth) == 6, len(teeth)
     failed = []
     for tooth in teeth:
         try:
@@ -215,8 +253,9 @@ def main() -> int:
     if failed:
         print(f"red — {len(failed)} of {len(teeth)} teeth: {', '.join(failed)}")
         return 1
-    print("green — 5 teeth: the requirements pieces are one numbered outline the TOC names, the "
-          "check reads the folder in filename order, the scratch proofs write a piece, and the .txt is gone")
+    print("green — 6 teeth: the requirements pieces are one numbered outline the TOC names, the "
+          "check reads the folder in filename order, the scratch proofs write a piece, the .txt scan finds "
+          "a planted name, and that scan reads no live tree")
     return 0
 
 

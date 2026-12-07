@@ -3,7 +3,8 @@
 PROVES: falsifier clauses (1) with no loop running (its lock free), one shim construction leaves
 a loop holding the lock and beating within one beat plus spawn cost; (2) two shims started inside
 100ms leave exactly one loop; (3) the ground loop package gains no line; (4) the check lives in
-exactly one place, the base — and in no device launcher (D19). Plus the resting case: a held lock
+the base. That no device shim or launcher starts the loop beside it (D19) is build_inspector's
+the_ground_loop_starts_only_in_the_base, one device at a time (ticket 303ff0ff7bf5). Plus the resting case: a held lock
 means no spawn at all (ticket 6208d0a27d6e clause 5).
 
 "IS THE LOOP UP" IS ITS HELD LOCK (ticket 6208d0a27d6e, Q#53). The shim once read the loop's
@@ -61,6 +62,7 @@ PROVES = {
         "resting": "test_a_held_lock_spawns_nothing",  # a held lock spawns nothing
     },
     "6208d0a27d6e": {"5": "test_a_held_lock_spawns_nothing"},
+    "16c8b4436369": {"1": "test_no_tooth_here_reads_another_device"},
     "ea6e465680a3": {"1": "test_the_setsid_path_leaves_no_scratch_process",
                      "2": "test_the_setsid_path_leaves_no_scratch_process"},
 }
@@ -268,18 +270,25 @@ def test_check_lives_in_the_base_only() -> None:
     base = ROOT / "cairn" / "tools" / "base" / "shim.py"
     assert "def ensure_ground_loop(" in base.read_text()
     assert base.read_text().count("ensure_ground_loop(") >= 2  # the def and the one call
-    others = [p for p in (ROOT / "cairn" / "devices").glob("*/shim.py") if "ensure_ground_loop(" in p.read_text()]
-    assert others == [], others
-    # Widened under D19: a device launcher (cairn/devices/<d>/<i>/bin/*) is a second starter if it
-    # spawns the loop module itself — the librarian's _ensure_loop was one, and it started a module
-    # path that no longer resolved, so it silently started nothing.
-    starts = ("-m cairn.devices.ground_loop", "-m cairn.devices.cairn.machines.ground_loop", "_ensure_loop")
-    launchers = [p for p in (ROOT / "cairn" / "devices").glob("*/*/bin/*") if p.is_file()]
-    assert any(p.name == "librarian" for p in launchers), "the librarian launcher is in the population"
-    starters = [str(p.relative_to(ROOT)) for p in launchers
-                if any(s in p.read_text(errors="replace") for s in starts)]
-    assert starters == [], f"a device launcher starts the ground loop beside the shim: {starters}"
     print("ok test_check_lives_in_the_base_only")
+
+
+def test_no_tooth_here_reads_another_device() -> None:
+    """Whether a device shim or launcher starts the ground loop beside the base is build_inspector's
+    to hold (the_ground_loop_starts_only_in_the_base, ticket 303ff0ff7bf5), one device at a time: this file's
+    teeth read base. Reds if any tooth here globs, or builds a repo path through cairn/devices
+    (a scratch HOME's .cairn/devices is instance-space under the proof's own scratch, not a device)."""
+    import ast
+    tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
+    globs = [n.lineno for n in ast.walk(tree)
+             if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr in ("glob", "rglob")]
+    devices = [n.lineno for n in ast.walk(tree)
+               if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Div)
+               and isinstance(n.right, ast.Constant) and n.right.value == "devices"
+               and isinstance(n.left, ast.BinOp) and isinstance(n.left.right, ast.Constant)
+               and n.left.right.value == "cairn"]
+    assert not globs and not devices, f"a tooth reads past base: glob at {globs}, cairn/devices at {devices}"
+    print("ok test_no_tooth_here_reads_another_device")
 
 
 def _path_without_systemd_run(where: Path) -> str:
@@ -361,7 +370,7 @@ if __name__ == "__main__":
     # The house runner: every tooth runs and prints PASS or FAIL by name, so a hollow reading
     # that takes shim.py's build away reads each tooth failing rather than one crash (UNREAD).
     rc = 0
-    for t in (test_check_lives_in_the_base_only, test_ground_loop_package_untouched,
+    for t in (test_no_tooth_here_reads_another_device, test_check_lives_in_the_base_only, test_ground_loop_package_untouched,
               test_a_held_lock_spawns_nothing, test_dead_to_live_one_shim, test_two_shims_one_loop,
               test_the_setsid_path_leaves_no_scratch_process):
         try:

@@ -11,7 +11,7 @@ Code (empty when the floor is up: the tool is silent when it works). None of the
 a finding, because the launch must always reach Claude Code (the rescue ethos, recovery charter).
 
 RULE 1: device cc may not import this module, so the door is the command line:
-``python floor.py verify|apply|report`` prints JSON and exits 0 when the floor is up, 1 when not, 2 for
+``python floor.py verify|apply|report|declare`` prints JSON and exits 0 when the floor is up, 1 when not, 2 for
 an unknown verb. ``report`` reads the findings as a JSON list on stdin and prints
 ``{"floor_up", "text"}``. The module puts its own repo root on sys.path, so the command runs from any
 cwd and before the venv exists.
@@ -144,6 +144,82 @@ def lay_posix_names(venv: Path) -> str | None:
     return None if _has_posix_names(venv) else f"{venv / 'bin'} does not hold python3 after the link"
 
 
+# ── the house root — one declared checkout owns the house venv (ticket 9376fc60cdcf) ──
+# Measured 2026-12-06 on akiendelllinux: a bare bin/cairn run from a worktree with a scratch
+# CAIRN_INSTANCE_ROOT reached bootstrap_first_run, whose apply pip-installed the WORKTREE into the
+# real ~/.cairn/venv, and the live bus and every launcher then imported the worktree's code. The fix
+# is a fact with one owner: house_root.json in recovery's own instance-space ({root, venv, at, by, ticket}) names
+# the checkout that owns a venv. A launcher from any other checkout verifies against it and never repoints it. declare() is
+# the one writer; nothing else writes the file.
+# The file is named and read only through recovery's published reader (clauses 7, 8).
+from cairn.devices.recovery.tools.house_root.house_root import house_file, read as _read_declaration  # noqa: E402
+
+
+def _same(a, b) -> bool:
+    """One checkout or venv however it is reached: compared after resolve() on both sides, because
+    a box reaches one clone through a symlink and its target (akienasus: ~/dev/src/cairn -> ~/cairn)."""
+    try:
+        return Path(a).resolve() == Path(b).resolve()
+    except (OSError, ValueError):
+        return False
+
+
+def is_linked_worktree(root) -> bool:
+    return (Path(root) / ".git").is_file()
+
+
+def _read_house() -> tuple:
+    """(declaration, "") ; (None, "") when none ; (None, why) when the file cannot be read."""
+    try:
+        return _read_declaration(), ""
+    except ValueError as e:
+        return None, str(e)
+
+
+def _foreign() -> tuple:
+    """(house, None) when a declaration governs this venv and names another checkout; (None, finding)
+    when the declaration cannot be read; (None, None) otherwise. A declaration governs only the venv
+    it names, so a proof's scratch CAIRN_VENV is never governed."""
+    d, err = _read_house()
+    if err:
+        return None, _finding("house-unreadable", f"HOUSE DECLARATION UNREADABLE at {house_file()} ({err}). Which checkout owns {venv_dir()} cannot be known, so nothing is repointed. Repair by hand: fix or remove the file, then `python <house checkout>/cairn/devices/recovery/floor.py declare` (ticket 9376fc60cdcf).")
+    if d and _same(d["venv"], venv_dir()) and not _same(d["root"], _ROOT):
+        return d, None
+    return None, None
+
+
+def declare(move: bool = False, auto: bool = False) -> dict:
+    """The one writer of the house declaration: this checkout owns venv_dir(). Refuses a linked
+    worktree, refuses to replace another root unless ``move``; ``auto`` (after a successful apply)
+    writes only where none stands and only for the default venv, and never moves."""
+    root = _ROOT.resolve()
+    venv = venv_dir()
+    if is_linked_worktree(root):
+        return {"declared": False, "why": f"{root} is a linked worktree (its .git is a file): a worktree is "
+                                          "never the house, it borrows the house venv or brings its own"}
+    if auto and not _same(venv, _home() / ".cairn" / "venv"):
+        return {"declared": False, "why": f"auto declares only the default venv, not {venv}"}
+    d, err = _read_house()
+    if err:
+        return {"declared": False, "why": f"HOUSE DECLARATION UNREADABLE at {house_file()} ({err}): fix or remove it by hand"}
+    if d:
+        if _same(d["root"], root) and _same(d["venv"], venv):
+            return {**d, "declared": True, "unchanged": True}
+        if auto or not move:
+            return {"declared": False, "why": f"{house_file()} already declares {d['root']} (venv {d['venv']}); "
+                                              "a different root replaces it only through `declare --move`"}
+    rec = {"root": root.as_posix(), "venv": Path(venv).resolve().as_posix(),
+           "at": datetime.datetime.now().isoformat(timespec="seconds"),
+           "by": os.environ.get("CAIRN_USER") or "unknown", "ticket": "9376fc60cdcf"}
+    f = house_file()
+    f.parent.mkdir(parents=True, exist_ok=True)
+    tmp = f.with_name(f.name + ".tmp")
+    tmp.write_text(json.dumps(rec) + "\n", encoding="utf-8")
+    os.replace(tmp, f)
+    _log(f"declare: {rec['root']} owns {rec['venv']}{' (moved from ' + d['root'] + ')' if d else ''}")
+    return {**rec, "declared": True}
+
+
 # ── verify — re-runnable, measures, repairs nothing ─────────────────────────
 def verify() -> list:
     try:
@@ -157,6 +233,11 @@ def _verify() -> list:
     vpy = venv_python(venv)
     pip = f"{venv_bin_dir(venv) / 'pip'} install -e {_ROOT}"
     _log(f"verify: begin — venv={venv} root={_ROOT}")
+    house, bad = _foreign()
+    if bad:
+        _log("verify: FAIL house-unreadable")
+        return [bad]
+    owner = Path(house["root"]) if house else _ROOT   # a foreign launcher measures the house's floor
 
     if host_python() is None:
         _log("verify: FAIL no-python3")
@@ -173,12 +254,12 @@ def _verify() -> list:
     if rc != 0:
         return [_finding("import-broken", f"IMPORT ROOT BROKEN — `{vpy} -c 'import cairn'` run from {_ROOT.anchor} exited {rc}. Output: {out.replace(chr(10), ' | ')}. The venv exists but the editable install is missing or points elsewhere. Repair: {pip}")]
     try:
-        here = _ROOT.resolve() in Path(out.splitlines()[-1]).resolve().parents
+        here = owner.resolve() in Path(out.splitlines()[-1]).resolve().parents
     except (OSError, IndexError):
         here = False
     if not here:
         _log(f"verify: FAIL import-points-elsewhere — {out}")
-        return [_finding("import-elsewhere", f"IMPORT ROOT POINTS ELSEWHERE — `import cairn` resolves to {out} but this launcher lives under {_ROOT}. The venv is installed against a different checkout. Repair: {pip}")]
+        return [_finding("import-elsewhere", f"IMPORT ROOT POINTS ELSEWHERE — `import cairn` resolves to {out} but it must resolve under {owner}{' (the declared house; this launcher lives under ' + str(_ROOT) + ')' if house else ''}. The venv is installed against a different checkout. Repair: {pip}")]
 
     rc, out = _run([vpy, "-c", "import psycopg2; print(psycopg2.__version__)"], cwd=str(_ROOT.anchor), env=probe_env, timeout=120)
     _log(f"verify: probe import-psycopg2 -> rc={rc} out={out.replace(chr(10), ' | ')}")
@@ -189,7 +270,7 @@ def _verify() -> list:
         have = stamp_file(venv).read_text(encoding="utf-8").strip()
     except OSError:
         have = ""
-    if have != stamp_want().strip():
+    if house is None and have != stamp_want().strip():   # the house's stamp names the house, not this checkout
         _log("verify: FAIL stamp-mismatch — a rebuild is owed")
         return [_finding("stale", "FLOOR IS STALE — the venv works but its stamp does not match the current pyproject.toml / python / checkout path. Dependencies may have moved since it was built. Repair: apply")]
 
@@ -224,6 +305,12 @@ def _apply() -> list:
     venv = venv_dir()
     vpy = venv_python(venv)
     _log("apply: begin — the floor was not up")
+    house, bad = _foreign()
+    if bad:
+        return [bad]
+    if house is not None:
+        _log(f"apply: REFUSED foreign-checkout — {_ROOT} is not the declared house {house['root']}")
+        return [_finding("foreign-checkout", f"FOREIGN CHECKOUT — NOT REPOINTED: {venv} belongs to the house checkout {house['root']} (declared in {house_file()}); this launcher lives under {_ROOT} and never pip-installs into it (ticket 9376fc60cdcf). Measured 2026-12-06: a worktree's bare bin/cairn repointed the live venv through this path. The house venv's own floor: run apply from {house['root']}. A floor for this checkout: CAIRN_VENV=<a scratch venv>.")]
 
     hpy = host_python()
     if hpy is None:
@@ -285,6 +372,8 @@ def _apply() -> list:
     except OSError as e:
         _log(f"apply: stamp not written: {e}")
     left = verify()
+    if not left:
+        _log(f"apply: declare --auto -> {declare(auto=True)}")
     _log(f"apply: end -> {len(left)} finding(s) (0 = the floor is up after repair)")
     return left
 
@@ -342,7 +431,11 @@ def main(argv: list | None = None) -> int:
         text = report(given)
         print(json.dumps({"floor_up": not given, "text": text}))
         return 1 if given else 0
-    print(json.dumps({"error": "usage: floor.py verify|apply|report", "got": verb}))
+    if verb == "declare":
+        out = declare(move="--move" in argv[1:], auto="--auto" in argv[1:])
+        print(json.dumps(out))
+        return 0 if out.get("declared") else 1
+    print(json.dumps({"error": "usage: floor.py verify|apply|report|declare [--move|--auto]", "got": verb}))
     return 2
 
 

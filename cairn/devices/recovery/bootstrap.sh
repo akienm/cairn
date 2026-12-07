@@ -160,6 +160,26 @@ _cairn_stamp_want() {
 
 _cairn_stamp_file() { echo "$(cairn_venv_dir)/.cairn-stamp"; }
 
+# ── the house root (ticket 9376fc60cdcf) — one declared checkout owns the house venv ──
+# floor.py declare is the one writer of the file; this mirror only reads it. A launcher from
+# another checkout verifies against the house and never pip-installs into its venv (measured
+# 2026-12-06: a worktree's bare bin/cairn repointed the live venv through apply).
+_cairn_house_file() { echo "$HOME/.cairn/devices/recovery/0/house_root.json"; }
+_cairn_house_field() { sed -n "s/.*\"$1\": *\"\([^\"]*\)\".*/\1/p" "$(_cairn_house_file)" 2>/dev/null | head -n 1; }
+_cairn_phys() { (cd "$1" 2>/dev/null && pwd -P) || echo "$1"; }
+_cairn_same() { [[ "$(_cairn_phys "$1")" == "$(_cairn_phys "$2")" ]]; }
+# Echoes the house root when a declaration governs this venv and names another checkout (rc 0);
+# rc 1 when none governs; rc 2 when the file stands but cannot be read.
+_cairn_foreign_house() {
+  local root venv
+  [[ -e "$(_cairn_house_file)" ]] || return 1
+  root="$(_cairn_house_field root)"; venv="$(_cairn_house_field venv)"
+  [[ -n "$root" && -n "$venv" ]] || return 2
+  _cairn_same "$venv" "$(cairn_venv_dir)" || return 1
+  _cairn_same "$root" "$CAIRN_REPO_ROOT" && return 1
+  echo "$root"
+}
+
 # ── the POSIX names on a Windows venv ────────────────────────────────────────
 # Every device launcher (cairn/devices/*/0/bin/*, bin/cmd/*) is written the POSIX way:
 # `export PATH="$CAIRN_VENV/bin:$PATH"; exec python3 ...`. A Windows venv has neither name —
@@ -190,6 +210,13 @@ cairn_bootstrap_verify() {
   venv="$(cairn_venv_dir)"
   vpy="$(_cairn_venv_python)"
   _cairn_boot_log "verify: begin — venv=$venv root=$CAIRN_REPO_ROOT"
+  local house hrc
+  house="$(_cairn_foreign_house)"; hrc=$?
+  if [[ $hrc -eq 2 ]]; then
+    CAIRN_BOOTSTRAP_FINDINGS+=("HOUSE DECLARATION UNREADABLE at $(_cairn_house_file) — which checkout owns $venv cannot be known, so nothing is repointed. Repair by hand: fix or remove the file, then python <house checkout>/cairn/devices/recovery/floor.py declare")
+    _cairn_boot_log "verify: FAIL house-unreadable"
+    return 1
+  fi
 
   if ! _cairn_host_python >/dev/null; then
     CAIRN_BOOTSTRAP_FINDINGS+=("NO RUNNABLE PYTHON 3 ON PATH (tried python3, python, py) — nothing below can be measured. PATH=$PATH")
@@ -215,8 +242,12 @@ cairn_bootstrap_verify() {
   # A venv that imports SOME OTHER checkout's cairn is a subtler wrong than none at all.
   # Git Bash: python prints C:\... while the launcher's root is /c/...; compare in one spelling.
   if command -v cygpath >/dev/null 2>&1; then out="$(cygpath -u "$out")"; fi
+  local want="$CAIRN_REPO_ROOT"
+  if [[ -n "$house" ]]; then   # a foreign launcher measures the declared house's floor, physically
+    want="$(_cairn_phys "$house")"; out="$(readlink -f "$out" 2>/dev/null || echo "$out")"
+  fi
   case "$out" in
-    "$CAIRN_REPO_ROOT"/*) : ;;
+    "$want"/*) : ;;
     *) CAIRN_BOOTSTRAP_FINDINGS+=("IMPORT ROOT POINTS ELSEWHERE — \`import cairn\` resolves to $out but this launcher lives under $CAIRN_REPO_ROOT. The venv is installed against a different checkout. Repair: $venv/bin/pip install -e $CAIRN_REPO_ROOT")
        _cairn_boot_log "verify: FAIL import-points-elsewhere — $out is not under $CAIRN_REPO_ROOT"
        return 1 ;;
@@ -229,7 +260,7 @@ cairn_bootstrap_verify() {
     return 1
   fi
 
-  if [[ "$(cat "$(_cairn_stamp_file)" 2>/dev/null)" != "$(_cairn_stamp_want)" ]]; then
+  if [[ -z "$house" && "$(cat "$(_cairn_stamp_file)" 2>/dev/null)" != "$(_cairn_stamp_want)" ]]; then
     CAIRN_BOOTSTRAP_FINDINGS+=("FLOOR IS STALE — the venv works but its stamp does not match the current pyproject.toml / python / checkout path. Dependencies may have moved since it was built. Repair: cairn_bootstrap_apply")
     _cairn_boot_log "verify: FAIL stamp-mismatch — a rebuild is owed"
     return 1
@@ -254,6 +285,17 @@ cairn_bootstrap_apply() {
   # The probe's sharpest signal: apply running AT ALL means the previous launch's floor did
   # not survive. Two applies in a row for the same reason is a repair that is not repairing.
   _cairn_boot_log "apply: begin — the floor was not up"
+  local house hrc
+  house="$(_cairn_foreign_house)"; hrc=$?
+  if [[ $hrc -eq 2 ]]; then
+    CAIRN_BOOTSTRAP_FINDINGS+=("HOUSE DECLARATION UNREADABLE at $(_cairn_house_file) — nothing is repointed. Repair by hand: fix or remove the file, then python <house checkout>/cairn/devices/recovery/floor.py declare")
+    return 1
+  fi
+  if [[ -n "$house" ]]; then
+    CAIRN_BOOTSTRAP_FINDINGS+=("FOREIGN CHECKOUT — NOT REPOINTED: $venv belongs to the house checkout $house (declared in $(_cairn_house_file)); this launcher lives under $CAIRN_REPO_ROOT and never pip-installs into it (ticket 9376fc60cdcf). The house venv's own floor: run apply from $house. A floor for this checkout: CAIRN_VENV=<a scratch venv>.")
+    _cairn_boot_log "apply: REFUSED foreign-checkout — $CAIRN_REPO_ROOT is not the declared house $house"
+    return 1
+  fi
 
   local hpy
   if ! hpy="$(_cairn_host_python)"; then
@@ -340,6 +382,9 @@ cairn_bootstrap_apply() {
 
   cairn_bootstrap_verify
   rc=$?
+  if [[ $rc -eq 0 ]]; then   # the one writer declares; it no-ops unless none stands (ticket 9376fc60cdcf)
+    _cairn_boot_log "apply: declare --auto -> $("$vpy" "$CAIRN_RECOVERY_DIR/floor.py" declare --auto 2>&1 | tail -n 1)"
+  fi
   _cairn_boot_log "apply: end -> rc=$rc (0 = the floor is up after repair)"
   return $rc
 }

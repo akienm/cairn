@@ -1,0 +1,35 @@
+{
+  "component": "house_root",
+  "runtime_role": "tool",
+  "role": "charter",
+  "schema_version": "v0 \u2014 component-charter shape; migrates into the intention envelope when MAP.md Q6 lands",
+  "node_class": "tool",
+  "node_class_role": "house-declaration reader",
+  "published_by_device": true,
+  "public_interface": [
+    "cairn.devices.recovery.tools.house_root.house_root"
+  ],
+  "what": "recovery's one reader of the house declaration: house_file(cairn_home=None) names where it stands, read(cairn_home=None) returns it ({root, venv, at, by, ticket}) or None when none stands, and raises ValueError naming the file when one stands unreadable. floor.py reads through it; every caller outside recovery imports it and never joins the path.",
+  "why": "Measured 2026-12-06 on akiendelllinux: a worktree's bare bin/cairn pip-installed the worktree into the house venv (~/.cairn/logs/boot lines 10153-10157). Ticket 9376fc60cdcf makes the house root a declared fact with one writer, floor.py declare, in recovery's own instance-space (outline 2.3.4, 2.3.5). The bus client reads it to decide whether it may spawn the live bus, so a bus verb would be circular; recovery publishes a tool instead (orchestrator 2026-12-07, RULE 1).",
+  "claim_provenance": {
+    "role": "cc-read",
+    "what": "cc-read",
+    "why": "orchestrator"
+  },
+  "entry": "BUILT by ticket 9376fc60cdcf, 2026-12-07.",
+  "invoke": "`from cairn.devices.recovery.tools.house_root import house_root; house_root.read()`. Prove: `bin/cairn test cairn/devices/recovery/tools/house_root/proofs/test_the_house_root_reader_reads_what_floor_declared.py`.",
+  "state_and_history": "A TOOL HOLDS NO STATE OF ITS OWN (Law 6): it reads the declaration recovery's floor.py writes and writes nothing. Its first voyage, ticket 9376fc60cdcf, is owned by cairn/devices/recovery/, so the voyage records stand there.",
+  "proof": "proofs/test_the_house_root_reader_reads_what_floor_declared.py (ticket 9376fc60cdcf clauses 7, 8): read() returns what floor.declare wrote and floor names the file through this tool; None with none standing; ValueError on an unreadable one; this charter publishes exactly its one module.",
+  "gates": "Import gate: encapsulation_holds in build_inspector (RULE 1) admits a reach into recovery only through a published tool, and this charter says published_by_device. Seal: the tester seals the proof into validations/ beside it.",
+  "falsifier": "Red if read() differs from what floor.declare wrote; if it answers anything but None with no file; if an unreadable or rootless file reads as None; if floor.py spells the file's path itself; or if this charter stops declaring published_by_device and exactly its one module.",
+  "how_it_learns": "It does not; it reads one file, deliberately dumb physics.",
+  "traces_to": [
+    "RULE 1 (a device's public interface is the bus plus any client tool it publishes)",
+    "Law 6 (a tool has users; recovery holds the code and floor.py is the declaration's one writer)",
+    "Law 7 (an unreadable record of truth is loud, never None)"
+  ],
+  "owner": "None of its own \u2014 a tool has users (Law 6): recovery's floor.py first, then bus_client (ticket 08597a245068). Its code is held by recovery, which publishes it; CC gates writes to that code and its proofs.",
+  "gated_by": [
+    "CC"
+  ]
+}

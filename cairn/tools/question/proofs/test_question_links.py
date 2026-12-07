@@ -54,6 +54,8 @@ BERTH = "/home/akien/.cairn/devices/skill_block/0/berths/intent/intent-20260101T
 FAILURES: list[str] = []
 
 PROVES = {
+    "5f23134d0c19": {"1": "test_it_declares_every_file_it_reads_as_text",
+                     "2": "test_it_reads_only_its_own_component"},
     "bc7b64626405": {
         "1": "test_opening_a_question_writes_both_ends_in_one_act",
         "2": "test_an_answer_says_what_it_spawned_or_is_refused",
@@ -74,7 +76,9 @@ PROVES = {
 }
 
 # The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
-SCANS = ["skills/sorted/SKILL.md"]
+# ticket 5f23134d0c19: the wording tooth walks these and the charter tooth reads the charter; every read
+# outside cairn/tools/question/ is dropped, each surface held by its own proof (RULE 1, outline 19.6).
+SCANS = ["cairn/tools/question/*.py", "cairn/tools/question/probes/*.py", "cairn/tools/question/intention+why.json"]
 
 _FIXTURE_TICKET = "f99f8775482c"
 
@@ -348,16 +352,17 @@ def teeth_beside() -> None:
     # except a reader of pre-build records that says so on the same line. The librarian's
     # own follow-up questions are another word and out of this scope.
     word = re.compile(r"follow[-_]ups?\b", re.IGNORECASE)
-    surfaces = [REPO / "cairn/tools/question", REPO / "skills/sorted",
-                REPO / "cairn/tools/operator_inbox/inbox.py", REPO / "bin/cmd/question"]
-    # the inspector's slice is proven at codemother's address (ticket 93fa3e3a6199):
-    # cairn/devices/codemother/machines/build_inspector/proofs/test_the_inspectors_own_source_answers_what_outside_proofs_asked.py, the_inspector_never_says_follow_up
+    # Its own files only (ticket 5f23134d0c19, RULE 1): every other surface this tooth once walked is held
+    # by a proof at its own address --
+    #   skills/sorted: skills/sorted/proofs/test_sorted_never_says_follow_up.py (5ee0ecc4cea0)
+    #   bin/cmd/question: bin/proofs/test_the_question_verb_never_says_follow_up.py
+    #   operator_inbox: cairn/tools/operator_inbox/proofs/test_the_inbox_never_says_follow_up.py
+    #   the inspector: codemother's build_inspector proofs (ticket 93fa3e3a6199)
+    # The three globs below are the component's code, probes and charter; SCANS names the same three.
     tellers = []
-    for base in surfaces:
-        for p in sorted(base.rglob("*")) if base.is_dir() else [base]:
-            if not p.is_file() or p.suffix not in (".py", ".md", ".sh", ".json", "") \
-                    or "/proofs/" in str(p) or "/validations/" in str(p) \
-                    or p.name in ("history.json", "state.json"):
+    for pat in ("*.py", "probes/*.py", "intention+why.json"):
+        for p in sorted((REPO / "cairn/tools/question").glob(pat)):
+            if not p.is_file():
                 continue
             try:
                 text = p.read_text(encoding="utf-8")
@@ -366,10 +371,10 @@ def teeth_beside() -> None:
             for n, line in enumerate(text.splitlines(), 1):
                 if word.search(line) and "pre-build" not in line and "pre-2026-09-14" not in line:
                     tellers.append(f"{p.relative_to(REPO)}:{n}")
-    sorted_md = (REPO / "skills" / "sorted" / "SKILL.md").read_text(encoding="utf-8")
-    tells_rebind = "cairn question rebind" in sorted_md and "--spawned" in sorted_md
-    check(PROVES[TICKET]["wording"], not tellers and tells_rebind,
-          f"tellers={tellers[:6]} sorted_tells_rebind={tells_rebind}")
+    # It no longer reads skills/sorted/SKILL.md for `cairn question rebind` and `--spawned` (ticket
+    # 5f23134d0c19): a proof measures only its own component (RULE 1, outline 19.6), and that wording is
+    # what outline 0.6.2 deprecates (00-how-to-read-this.md), so nothing re-homes the assertion.
+    check(PROVES[TICKET]["wording"], not tellers, f"tellers={tellers[:6]}")
     # clause (5): the hollow reading is the tester's to take (`cairn test --hollow`), and this
     # tooth reads what stands about it — the binding sieve's prediction (no proof this ticket
     # names binds an added name at import, so nothing reads UNRAN), and, once a reading has
@@ -472,5 +477,29 @@ def main() -> int:
     return 1 if FAILURES else 0
 
 
+
+def test_it_declares_every_file_it_reads_as_text():
+    """Ticket 5f23134d0c19 clause 1: every repo file this proof reads as text is declared, in SCANS or by
+    import, so an edit to it stales this proof's seal. Read through the one shared reader,
+    cairn/tools/proof_reads (d039c5541d1a)."""
+    from cairn.tools.proof_reads.proof_reads import uncovered_reads
+    got = uncovered_reads(__file__)
+    assert got == {}, f"read as text and declared nowhere: {got}"
+
+
+def test_it_reads_only_its_own_component():
+    """Ticket 5f23134d0c19 clause 2: every file this proof declares it reads lies in cairn/tools/question/ (RULE 1, outline 19.6)."""
+    outside = [x for x in SCANS if not x.startswith("cairn/tools/question/")]
+    assert outside == [], f"declared reads outside cairn/tools/question/: {outside}"
+
+
 if __name__ == "__main__":
+    # The SCANS teeth (ticket 5f23134d0c19) run here: the runner above calls a fixed list and never reaches them.
+    for _tooth in (test_it_declares_every_file_it_reads_as_text, test_it_reads_only_its_own_component):
+        try:
+            _tooth()
+            print(f"  PASS   {_tooth.__name__}")
+        except AssertionError as _exc:
+            print(f"  RED    {_tooth.__name__}: {_exc}")
+            raise SystemExit(1)
     sys.exit(main())

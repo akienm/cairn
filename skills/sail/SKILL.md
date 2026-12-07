@@ -115,8 +115,17 @@ disposed one of two ways:
 
 - decidable from the ticket's own decisions → write the decision line:
   `cairn rehearse <ticket-id> --decide "<step>" "<the one-line decision>" --by "<who>"`
-- it needs Akien → `cairn question open --ticket <ticket-id> --why "<why>" "<q?>"`;
-  the lane `the_ticket_has_every_answer_it_needs` holds the crossing until he answers.
+- a choice CC can answer is not a question; it is a hypothesis (outline 0.6.1): the
+  ticket carries CC's answer as its hypothesis, and its WATCHME feeds it back;
+- a spec choice only Akien can settle → a `[Q#n]` line at the outline line it bears
+  on, numbered by `cairn outlinecheck --next-qnum` (outline 0.6; 0.6.2: questions
+  live in the outline and nowhere else).
+
+A door that still opens an inbox question (`cairn outlinecheck`, and the BUILDME
+lane `the_ticket_has_every_answer_it_needs` that holds the crossing on it) is
+answered with `cairn question answer <id> "<words>" --spawned none --measured <path>`, because the
+door requires it. Name that as a red against a deprecated mechanism (outline 0.6.2: the questions/
+inbox and `cairn question` are deprecated for now), not as the route; never open one.
 
 Where the build itself gets stuck, record it in the reflection packet (step 3b).
 That record is where "what did the ticket leave unsaid" is measured now.
@@ -155,7 +164,7 @@ never had.
 ## 2. Build inside the berths
 
 - **constrain's bounds are hard edges** — `out` is out; wanting something out
-  is a question for Akien, never a silent widening.
+  is a `[Q#n]` line for Akien at the outline line it bears on, never a silent widening.
 - **survey's holdings are what you COMPOSE** — a holding rebuilt in parallel is
   the stone-1 failure with the survey sitting right there.
 - **survey's absences are what you may BUILD** — each was measured absent;

@@ -1,0 +1,24 @@
+{
+  "name": "a_retired_spelling_stays_retired",
+  "band": 1,
+  "band_name": "record",
+  "dials": {
+    "retired": [
+      {"spelling": "devices/learning_block", "suffixes": [".py", ".sh", ""],
+       "skip_name_contains": ["history"], "except": ["cairn/machines/learning_block"],
+       "retired_by": "17d4d1899545", "example": "DOOR = \"cairn/devices/learning_block/0/traces\"",
+       "why": "learning_block is a machine; its traces berth under their holder, never at the flat device address"},
+      {"spelling": "\\b(?:CAIRN_CONSTRAIN_FLOOR_RUNNING|_PERSISTED)\\b", "suffixes": [".py"],
+       "skip_parts": ["__pycache__"], "retired_by": "446e42bb2b17",
+       "example": "if os.environ.get(\"CAIRN_CONSTRAIN_FLOOR_RUNNING\"):",
+       "why": "the stage gates' floor guard was deleted; nothing under cairn/ names it, proofs included"},
+      {"spelling": "CairnComponentOutline\\.txt", "suffixes": [".py", ".sh", "", ".md"],
+       "retired_by": "e4a12d8e0cbf", "example": "OUTLINE = \"press_office/CairnComponentOutline.txt\"",
+       "why": "the outline is the requirements folder of markdown pieces; the single .txt is gone"},
+      {"spelling": "to\\s*=\\s*[\"']harbor_master[\"']", "with": "verb\\s*=\\s*[\"']watch[\"']",
+       "suffixes": [".py"], "skip_parts": ["__pycache__"], "within_part": "probes",
+       "retired_by": "386ea8131006", "example": "PROBE = Probe(to=\"harbor_master\", verb=\"watch\")",
+       "why": "codemother holds the watch; no standing probe posts watch to the harbor"}
+    ]
+  }
+}

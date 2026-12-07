@@ -5858,6 +5858,96 @@ def no_iou_stands(row: dict, comp_dir: Path) -> list[dict]:
             for s in _iou_sites(repo_root) if s["row"] == here]
 
 
+_RETIRED = "a_retired_spelling_stays_retired"
+_RETIRED_ROW_KEYS = ("spelling", "suffixes", "retired_by", "example")
+
+
+def _retired_rows() -> list[dict]:
+    """The declared list of retired spellings, read from this sieve's seed dial ``retired``. Each
+    row is data, never a literal in this file: a source that spelled one would be the very site
+    the sieve reds. A seed that is missing, unreadable, or holds a row without spelling,
+    suffixes, retired_by and example raises, and the sieve turns that into a finding (Law 7)."""
+    seed = sieve_seeds().get(_RETIRED) or {}
+    rows = (seed.get("dials") or {}).get("retired")
+    if not isinstance(rows, list) or not rows:
+        raise ValueError(f"seed has no retired dial: {seed}")
+    out = []
+    for i, r in enumerate(rows):
+        lacks = [k for k in _RETIRED_ROW_KEYS if not r.get(k)] if isinstance(r, dict) else ["row"]
+        if lacks:
+            raise ValueError(f"retired row {i} lacks {lacks}: {r}")
+        out.append({**r, "_re": re.compile(r["spelling"]),
+                    "_with": re.compile(r["with"]) if r.get("with") else None})
+    return out
+
+
+def a_retired_spelling_stays_retired(row: dict, comp_dir: Path) -> list[dict]:
+    """No file this component owns spells a retired spelling, or each one reds naming file, line
+    and the ticket that retired it (ticket 7ce64198f7b4).
+
+    Provenance: four proofs each held one retired spelling by reading the whole tree, so each
+    seal staled on any edit anywhere (census 2026-12-06): learning_block's flat trace address
+    (17d4d1899545, 2050 files), chart_gate's deleted floor guard (446e42bb2b17, 1399),
+    outline_check's retired outline file name (e4a12d8e0cbf) and watchme's probes that posted
+    watch to the harbor (386ea8131006). This seat holds every one of them, one component at a
+    time, at its inspection, so a component spells nothing retired when it crosses.
+
+    A row of the seed's ``retired`` dial is the rule: ``spelling`` (a regex), ``suffixes`` (the
+    file kinds read; "" is a file with none), ``skip_parts`` (directory names under the
+    component never read; default proofs, validations, __pycache__), ``within_part`` (read only
+    files under a directory of that name), ``with`` (a second regex the same file must also
+    hold), ``except`` (component addresses, as path tails, that may spell it: its own home),
+    ``skip_name_contains``, ``retired_by`` and ``example`` (a line the spelling matches, which
+    the proof plants). A file whose NAME matches the spelling reds too: a retired file is a
+    retired spelling. Attribution is by deepest owner."""
+    try:
+        rows = _retired_rows()
+    except (ValueError, re.error) as e:
+        return [_finding(_RETIRED, row["component"], "retired spellings readable",
+                         expected=True, actual=False, refusal=f"{type(e).__name__}: {e}")]
+    here = comp_dir.resolve().as_posix()
+    rows = [r for r in rows if not any(here.endswith("/" + x.strip("/")) for x in r.get("except") or [])]
+    findings = []
+    for f in sorted(comp_dir.rglob("*")):
+        if not f.is_file():
+            continue
+        rel_parts = f.relative_to(comp_dir).parts
+        live = []
+        for r in rows:
+            skip = set(r.get("skip_parts") or ("proofs", "validations", "__pycache__"))
+            if skip & set(rel_parts[:-1]):
+                continue
+            if r.get("within_part") and r["within_part"] not in rel_parts[:-1]:
+                continue
+            if any(s in f.name for s in r.get("skip_name_contains") or []):
+                continue
+            live.append(r)
+        if not live or not _owned_here(f, row, comp_dir):
+            continue
+        rel = f.relative_to(comp_dir).as_posix()
+        text = None
+        for r in live:
+            hits = []
+            if r["_re"].search(f.name):
+                hits.append((0, f.name))
+            if f.suffix in r["suffixes"]:
+                if text is None:
+                    try:
+                        text = "" if f.stat().st_size > 2_000_000 else f.read_text(encoding="utf-8")
+                    except (UnicodeDecodeError, OSError):
+                        text = ""
+                if not r["_with"] or r["_with"].search(text):
+                    hits += [(n, ln) for n, ln in enumerate(text.splitlines(), 1) if r["_re"].search(ln)]
+            for n, ln in hits:
+                site = f"{row['dir']}/{rel}:{n}" if n else f"{row['dir']}/{rel} (its name)"
+                findings.append(_finding(
+                    _RETIRED, row["component"],
+                    f"spells a spelling {r['retired_by']} retired: {site}", expected=True, actual=False,
+                    site=site, line=ln.strip()[:200], retired_by=r["retired_by"],
+                ))
+    return findings
+
+
 SIEVES = {
     "charter_on_disk": charter_on_disk,
     "intention_fidelity": intention_fidelity,
@@ -5909,6 +5999,7 @@ SIEVES = {
     "no_proof_drops_a_table_by_hand": no_proof_drops_a_table_by_hand,
     "no_source_spells_the_home_commons": no_source_spells_the_home_commons,
     "every_third_party_import_is_declared": every_third_party_import_is_declared,
+    "a_retired_spelling_stays_retired": a_retired_spelling_stays_retired,
 }
 
 

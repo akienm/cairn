@@ -84347,5 +84347,93 @@
     "fingerprint": "c1660053c6c583e66f3bf75209c35d71d6e48d07c7525d8b782c070f9873eb49",
     "at": "2026-12-07T10:58:14",
     "seq": 289
+  },
+  {
+    "from": "TICKETME",
+    "to": "SUPERSEDED",
+    "standing": "SUPERSEDED",
+    "workflow": "code-seam@v2: THINKME -> TICKETME -> BUILDME -> PROVEME -> PROVED -> [SUPERSEDED]",
+    "direction": "disposition",
+    "entry_gate": "not_applicable",
+    "proved": [
+      {
+        "identity": "the_target_is_in_the_vocabulary",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_rules",
+        "expected": "'SUPERSEDED' in the code-seam@v2 vocabulary",
+        "actual": "'SUPERSEDED' in the code-seam@v2 vocabulary",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_rules",
+        "values": {
+          "target": "SUPERSEDED",
+          "vocabulary": [
+            "THINKME",
+            "TICKETME",
+            "BUILDME",
+            "PROVEME",
+            "PROVED"
+          ],
+          "dispositions": [
+            "DROPPED",
+            "RETIRED",
+            "SUPERSEDED"
+          ]
+        }
+      },
+      {
+        "identity": "the_crossing_moves_the_cursor",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_rules",
+        "expected": "TICKETME -> SUPERSEDED moves the cursor off position 1",
+        "actual": "TICKETME -> SUPERSEDED moves the cursor off position 1",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_rules",
+        "values": {
+          "target": "SUPERSEDED",
+          "cursor": 1,
+          "resolved": 5
+        }
+      },
+      {
+        "identity": "the_crossing_is_a_legal_edge",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_rules",
+        "expected": "TICKETME -> SUPERSEDED",
+        "actual": "TICKETME -> SUPERSEDED",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_rules",
+        "values": {
+          "target": "SUPERSEDED",
+          "legal_from_here": [
+            "BUILDME",
+            "DROPPED",
+            "RETIRED",
+            "SUPERSEDED",
+            "THINKME"
+          ],
+          "direction": "forward"
+        }
+      },
+      {
+        "identity": "crossing_lands_on_main",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::_on_main_gate",
+        "expected": "the repo holding 'build_inspector' stands on main",
+        "actual": "the repo holding 'build_inspector' stands on main",
+        "fatality": "none",
+        "source": "transitions._on_main_gate",
+        "values": {
+          "component": "build_inspector",
+          "repo": "/home/akien/dev/src/cairn"
+        }
+      }
+    ],
+    "checks_proved": 4,
+    "ticket": "4dab538ae85f",
+    "actor": "CC",
+    "why": "withdrawn: outline 1.3.7.1.1 rules out a standing stays-gone check for a deleted module; dc4621b0e018 deletes bus_client's tooth 4 instead (the orchestrator, 2026-12-07)",
+    "fingerprint": "8fbad136789a13190a258b046f4f3ded2814f964e4c961b8a90c7eb79cc3547d",
+    "at": "2026-12-07T14:51:17",
+    "seq": 290
   }
 ]

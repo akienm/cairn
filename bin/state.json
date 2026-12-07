@@ -1,24 +1,22 @@
 {
   "cursor": {
-    "from": "BUILDME",
-    "to": "PROVEME",
-    "standing": "PROVEME",
-    "workflow": "code-seam@v2: THINKME -> TICKETME -> BUILDME -> [PROVEME:waiting] -> PROVED",
-    "direction": "forward",
-    "entry_gate": "clean — a berthed chart chain claims ticket '3154f87c6199', the ticket names its /intent firing and its /sorted door firing, and no open question stands against it; clean — the entry_gate proved 6 check(s): a_berthed_chart_chain_claims_the_ticket, the_ticket_names_its_intent_firing, the_ticket_names_its_sorted_door_firing, the_ticket_has_every_answer_it_needs, every_outcome_has_its_claim, the_ticket_was_checked_against_the_outline",
-    "proof_gate": "clean — proof named: bin/proofs/test_no_bin_proof_spawns_a_bare_bash.py",
-    "tree_gate": "clean — both trees committed at the PROVEME entry of bin",
+    "from": "TICKETME",
+    "to": "SUPERSEDED",
+    "standing": "SUPERSEDED",
+    "workflow": "code-seam@v2: THINKME -> TICKETME -> BUILDME -> PROVEME -> PROVED -> [SUPERSEDED]",
+    "direction": "disposition",
+    "entry_gate": "not_applicable",
     "proved": [
       {
         "identity": "the_target_is_in_the_vocabulary",
         "location": "cairn/tools/base/transitions.py",
         "code": "transitions.py::inspect_rules",
-        "expected": "'PROVEME' in the code-seam@v2 vocabulary",
-        "actual": "'PROVEME' in the code-seam@v2 vocabulary",
+        "expected": "'SUPERSEDED' in the code-seam@v2 vocabulary",
+        "actual": "'SUPERSEDED' in the code-seam@v2 vocabulary",
         "fatality": "none",
         "source": "build_inspector.inspector.crossing_rules",
         "values": {
-          "target": "PROVEME",
+          "target": "SUPERSEDED",
           "vocabulary": [
             "THINKME",
             "TICKETME",
@@ -37,33 +35,32 @@
         "identity": "the_crossing_moves_the_cursor",
         "location": "cairn/tools/base/transitions.py",
         "code": "transitions.py::inspect_rules",
-        "expected": "BUILDME -> PROVEME moves the cursor off position 2",
-        "actual": "BUILDME -> PROVEME moves the cursor off position 2",
+        "expected": "TICKETME -> SUPERSEDED moves the cursor off position 1",
+        "actual": "TICKETME -> SUPERSEDED moves the cursor off position 1",
         "fatality": "none",
         "source": "build_inspector.inspector.crossing_rules",
         "values": {
-          "target": "PROVEME",
-          "cursor": 2,
-          "resolved": 3
+          "target": "SUPERSEDED",
+          "cursor": 1,
+          "resolved": 5
         }
       },
       {
         "identity": "the_crossing_is_a_legal_edge",
         "location": "cairn/tools/base/transitions.py",
         "code": "transitions.py::inspect_rules",
-        "expected": "BUILDME -> PROVEME",
-        "actual": "BUILDME -> PROVEME",
+        "expected": "TICKETME -> SUPERSEDED",
+        "actual": "TICKETME -> SUPERSEDED",
         "fatality": "none",
         "source": "build_inspector.inspector.crossing_rules",
         "values": {
-          "target": "PROVEME",
+          "target": "SUPERSEDED",
           "legal_from_here": [
+            "BUILDME",
             "DROPPED",
-            "PROVEME",
             "RETIRED",
             "SUPERSEDED",
-            "THINKME",
-            "TICKETME"
+            "THINKME"
           ],
           "direction": "forward"
         }
@@ -80,365 +77,17 @@
           "component": "bin",
           "repo": "/home/akien/dev/src/cairn"
         }
-      },
-      {
-        "identity": "a_berthed_chart_chain_claims_the_ticket",
-        "location": "cairn/tools/base/transitions.py",
-        "code": "transitions.py::inspect_entry",
-        "expected": [],
-        "actual": [],
-        "fatality": "none",
-        "source": "transitions.inspect_entry",
-        "values": {
-          "findings": [],
-          "ticket": "3154f87c6199"
-        }
-      },
-      {
-        "identity": "the_ticket_names_its_intent_firing",
-        "location": "cairn/tools/base/transitions.py",
-        "code": "transitions.py::inspect_entry",
-        "expected": [],
-        "actual": [],
-        "fatality": "none",
-        "source": "transitions.inspect_entry",
-        "values": {
-          "findings": [],
-          "ticket": "3154f87c6199"
-        }
-      },
-      {
-        "identity": "the_ticket_names_its_sorted_door_firing",
-        "location": "cairn/tools/base/transitions.py",
-        "code": "transitions.py::inspect_entry",
-        "expected": [],
-        "actual": [],
-        "fatality": "none",
-        "source": "transitions.inspect_entry",
-        "values": {
-          "findings": [],
-          "ticket": "3154f87c6199"
-        }
-      },
-      {
-        "identity": "the_ticket_has_every_answer_it_needs",
-        "location": "cairn/tools/base/transitions.py",
-        "code": "transitions.py::inspect_entry",
-        "expected": [],
-        "actual": [],
-        "fatality": "none",
-        "source": "transitions.inspect_entry",
-        "values": {
-          "findings": [],
-          "ticket": "3154f87c6199"
-        }
-      },
-      {
-        "identity": "every_outcome_has_its_claim",
-        "location": "cairn/tools/base/transitions.py",
-        "code": "transitions.py::inspect_entry",
-        "expected": [],
-        "actual": [],
-        "fatality": "none",
-        "source": "transitions.inspect_entry",
-        "values": {
-          "findings": [],
-          "ticket": "3154f87c6199"
-        }
-      },
-      {
-        "identity": "the_ticket_was_checked_against_the_outline",
-        "location": "cairn/tools/base/transitions.py",
-        "code": "transitions.py::inspect_entry",
-        "expected": [],
-        "actual": [],
-        "fatality": "none",
-        "source": "transitions.inspect_entry",
-        "values": {
-          "findings": [],
-          "ticket": "3154f87c6199"
-        }
-      },
-      {
-        "identity": "the_proveme_crossing_names_its_proof",
-        "location": "cairn/tools/base/transitions.py",
-        "code": "transitions.py::inspect_proof_named",
-        "expected": "the PROVEME crossing of ticket '3154f87c6199' names a proof — on this crossing (proven_by) or on one since its latest forward BUILDME",
-        "actual": "the PROVEME crossing of ticket '3154f87c6199' names a proof — on this crossing (proven_by) or on one since its latest forward BUILDME",
-        "fatality": "none",
-        "source": "build_inspector.inspector.crossing_proof_named",
-        "values": {
-          "ticket": "3154f87c6199",
-          "named": [
-            "bin/proofs/test_no_bin_proof_spawns_a_bare_bash.py"
-          ],
-          "since_buildme": [
-            "bin/proofs/test_no_bin_proof_spawns_a_bare_bash.py"
-          ],
-          "dead": []
-        }
-      },
-      {
-        "identity": "working_tree_clean",
-        "location": "cairn/tools/base/transitions.py",
-        "code": "transitions.py::inspect_clean_tree",
-        "expected": "both trees are committed at the PROVEME entry of 'bin' (no uncommitted changes in its repo or the sibling CairnCommons)",
-        "actual": "both trees are committed at the PROVEME entry of 'bin' (no uncommitted changes in its repo or the sibling CairnCommons)",
-        "fatality": "none",
-        "source": "transitions.inspect_clean_tree",
-        "values": {
-          "component": "bin",
-          "dirty": {}
-        }
       }
     ],
-    "checks_proved": 12,
-    "certificate": "certificates/3154f87c6199-PROVEME-20261206T222658Z-d7b7.cert.json",
-    "cleared_by": "CC",
+    "checks_proved": 4,
+    "ticket": "30edc81cb902",
     "actor": "CC",
-    "proven_by": [
-      "bin/proofs/test_no_bin_proof_spawns_a_bare_bash.py"
-    ],
-    "proven_seal_date": "2026-12-06T15:26:32",
-    "delegated": false,
-    "ticket": "3154f87c6199",
-    "why": "3154f87c6199 queued at clearance by CC",
-    "asked_by": "CC",
-    "fingerprint": "9cc4e1c4cf1b66bf8e6de6b67b7a2ca8bce732cfd6372c58730147eac36aa513",
-    "at": "2026-12-06T15:27:05",
-    "seq": 212
+    "why": "superseded by c0684f4335ff and f7400b0ddb15: outline 5.4.3.7 puts the outlinecheck shortcut beside what it serves, not a proof in repo-root bin (the orchestrator, 2026-12-06)",
+    "fingerprint": "000687ae1854d234198a59fa120bf75a91eabdff88be21f6bc8d47c980818154",
+    "at": "2026-12-06T18:00:14",
+    "seq": 213
   },
   "window": [
-    {
-      "from": "BUILDME",
-      "to": "PROVEME",
-      "standing": "PROVEME",
-      "workflow": "code-seam@v2: THINKME -> TICKETME -> BUILDME -> [PROVEME:waiting] -> PROVED",
-      "direction": "forward",
-      "entry_gate": "clean — a berthed chart chain claims ticket '0b0e12ba2521', the ticket names its /intent firing and its /sorted door firing, and no open question stands against it; clean — the entry_gate proved 6 check(s): a_berthed_chart_chain_claims_the_ticket, the_ticket_names_its_intent_firing, the_ticket_names_its_sorted_door_firing, the_ticket_has_every_answer_it_needs, every_outcome_has_its_claim, the_ticket_was_checked_against_the_outline",
-      "proof_gate": "clean — proof named: bin/proofs/test_a_bash_write_around_the_door_is_named_after_it_runs.py, bin/proofs/test_artifact_gate.py, bin/proofs/test_delete_gate.py, bin/proofs/test_no_bin_proof_spawns_a_bare_bash.py, bin/proofs/test_proof_gate.py, bin/proofs/test_retention_window_probe.py, bin/proofs/test_the_instance_address_proof_compares_posix.py, bin/proofs/test_the_linux_launcher_execs_the_python_dispatcher.py",
-      "tree_gate": "clean — both trees committed at the PROVEME entry of bin",
-      "proved": [
-        {
-          "identity": "the_target_is_in_the_vocabulary",
-          "location": "cairn/tools/base/transitions.py",
-          "code": "transitions.py::inspect_rules",
-          "expected": "'PROVEME' in the code-seam@v2 vocabulary",
-          "actual": "'PROVEME' in the code-seam@v2 vocabulary",
-          "fatality": "none",
-          "source": "build_inspector.inspector.crossing_rules",
-          "values": {
-            "target": "PROVEME",
-            "vocabulary": [
-              "THINKME",
-              "TICKETME",
-              "BUILDME",
-              "PROVEME",
-              "PROVED"
-            ],
-            "dispositions": [
-              "DROPPED",
-              "RETIRED",
-              "SUPERSEDED"
-            ]
-          }
-        },
-        {
-          "identity": "the_crossing_moves_the_cursor",
-          "location": "cairn/tools/base/transitions.py",
-          "code": "transitions.py::inspect_rules",
-          "expected": "BUILDME -> PROVEME moves the cursor off position 2",
-          "actual": "BUILDME -> PROVEME moves the cursor off position 2",
-          "fatality": "none",
-          "source": "build_inspector.inspector.crossing_rules",
-          "values": {
-            "target": "PROVEME",
-            "cursor": 2,
-            "resolved": 3
-          }
-        },
-        {
-          "identity": "the_crossing_is_a_legal_edge",
-          "location": "cairn/tools/base/transitions.py",
-          "code": "transitions.py::inspect_rules",
-          "expected": "BUILDME -> PROVEME",
-          "actual": "BUILDME -> PROVEME",
-          "fatality": "none",
-          "source": "build_inspector.inspector.crossing_rules",
-          "values": {
-            "target": "PROVEME",
-            "legal_from_here": [
-              "DROPPED",
-              "PROVEME",
-              "RETIRED",
-              "SUPERSEDED",
-              "THINKME",
-              "TICKETME"
-            ],
-            "direction": "forward"
-          }
-        },
-        {
-          "identity": "crossing_lands_on_main",
-          "location": "cairn/tools/base/transitions.py",
-          "code": "transitions.py::_on_main_gate",
-          "expected": "the repo holding 'bin' stands on main",
-          "actual": "the repo holding 'bin' stands on main",
-          "fatality": "none",
-          "source": "transitions._on_main_gate",
-          "values": {
-            "component": "bin",
-            "repo": "/home/akien/dev/src/cairn"
-          }
-        },
-        {
-          "identity": "a_berthed_chart_chain_claims_the_ticket",
-          "location": "cairn/tools/base/transitions.py",
-          "code": "transitions.py::inspect_entry",
-          "expected": [],
-          "actual": [],
-          "fatality": "none",
-          "source": "transitions.inspect_entry",
-          "values": {
-            "findings": [],
-            "ticket": "0b0e12ba2521"
-          }
-        },
-        {
-          "identity": "the_ticket_names_its_intent_firing",
-          "location": "cairn/tools/base/transitions.py",
-          "code": "transitions.py::inspect_entry",
-          "expected": [],
-          "actual": [],
-          "fatality": "none",
-          "source": "transitions.inspect_entry",
-          "values": {
-            "findings": [],
-            "ticket": "0b0e12ba2521"
-          }
-        },
-        {
-          "identity": "the_ticket_names_its_sorted_door_firing",
-          "location": "cairn/tools/base/transitions.py",
-          "code": "transitions.py::inspect_entry",
-          "expected": [],
-          "actual": [],
-          "fatality": "none",
-          "source": "transitions.inspect_entry",
-          "values": {
-            "findings": [],
-            "ticket": "0b0e12ba2521"
-          }
-        },
-        {
-          "identity": "the_ticket_has_every_answer_it_needs",
-          "location": "cairn/tools/base/transitions.py",
-          "code": "transitions.py::inspect_entry",
-          "expected": [],
-          "actual": [],
-          "fatality": "none",
-          "source": "transitions.inspect_entry",
-          "values": {
-            "findings": [],
-            "ticket": "0b0e12ba2521"
-          }
-        },
-        {
-          "identity": "every_outcome_has_its_claim",
-          "location": "cairn/tools/base/transitions.py",
-          "code": "transitions.py::inspect_entry",
-          "expected": [],
-          "actual": [],
-          "fatality": "none",
-          "source": "transitions.inspect_entry",
-          "values": {
-            "findings": [],
-            "ticket": "0b0e12ba2521"
-          }
-        },
-        {
-          "identity": "the_ticket_was_checked_against_the_outline",
-          "location": "cairn/tools/base/transitions.py",
-          "code": "transitions.py::inspect_entry",
-          "expected": [],
-          "actual": [],
-          "fatality": "none",
-          "source": "transitions.inspect_entry",
-          "values": {
-            "findings": [],
-            "ticket": "0b0e12ba2521"
-          }
-        },
-        {
-          "identity": "the_proveme_crossing_names_its_proof",
-          "location": "cairn/tools/base/transitions.py",
-          "code": "transitions.py::inspect_proof_named",
-          "expected": "the PROVEME crossing of ticket '0b0e12ba2521' names a proof — on this crossing (proven_by) or on one since its latest forward BUILDME",
-          "actual": "the PROVEME crossing of ticket '0b0e12ba2521' names a proof — on this crossing (proven_by) or on one since its latest forward BUILDME",
-          "fatality": "none",
-          "source": "build_inspector.inspector.crossing_proof_named",
-          "values": {
-            "ticket": "0b0e12ba2521",
-            "named": [
-              "bin/proofs/test_a_bash_write_around_the_door_is_named_after_it_runs.py",
-              "bin/proofs/test_artifact_gate.py",
-              "bin/proofs/test_delete_gate.py",
-              "bin/proofs/test_no_bin_proof_spawns_a_bare_bash.py",
-              "bin/proofs/test_proof_gate.py",
-              "bin/proofs/test_retention_window_probe.py",
-              "bin/proofs/test_the_instance_address_proof_compares_posix.py",
-              "bin/proofs/test_the_linux_launcher_execs_the_python_dispatcher.py"
-            ],
-            "since_buildme": [
-              "bin/proofs/test_a_bash_write_around_the_door_is_named_after_it_runs.py",
-              "bin/proofs/test_artifact_gate.py",
-              "bin/proofs/test_delete_gate.py",
-              "bin/proofs/test_no_bin_proof_spawns_a_bare_bash.py",
-              "bin/proofs/test_proof_gate.py",
-              "bin/proofs/test_retention_window_probe.py",
-              "bin/proofs/test_the_instance_address_proof_compares_posix.py",
-              "bin/proofs/test_the_linux_launcher_execs_the_python_dispatcher.py"
-            ],
-            "dead": []
-          }
-        },
-        {
-          "identity": "working_tree_clean",
-          "location": "cairn/tools/base/transitions.py",
-          "code": "transitions.py::inspect_clean_tree",
-          "expected": "both trees are committed at the PROVEME entry of 'bin' (no uncommitted changes in its repo or the sibling CairnCommons)",
-          "actual": "both trees are committed at the PROVEME entry of 'bin' (no uncommitted changes in its repo or the sibling CairnCommons)",
-          "fatality": "none",
-          "source": "transitions.inspect_clean_tree",
-          "values": {
-            "component": "bin",
-            "dirty": {}
-          }
-        }
-      ],
-      "checks_proved": 12,
-      "certificate": "certificates/0b0e12ba2521-PROVEME-20261206T082242Z-e7db.cert.json",
-      "cleared_by": "CC",
-      "actor": "CC",
-      "proven_by": [
-        "bin/proofs/test_a_bash_write_around_the_door_is_named_after_it_runs.py",
-        "bin/proofs/test_artifact_gate.py",
-        "bin/proofs/test_delete_gate.py",
-        "bin/proofs/test_no_bin_proof_spawns_a_bare_bash.py",
-        "bin/proofs/test_proof_gate.py",
-        "bin/proofs/test_retention_window_probe.py",
-        "bin/proofs/test_the_instance_address_proof_compares_posix.py",
-        "bin/proofs/test_the_linux_launcher_execs_the_python_dispatcher.py"
-      ],
-      "proven_seal_date": "2026-12-06T01:20:22",
-      "delegated": false,
-      "ticket": "0b0e12ba2521",
-      "why": "0b0e12ba2521 queued at clearance by CC",
-      "asked_by": "CC",
-      "fingerprint": "2dafbef9ee2dd994f87735b1b92e69bb9db7527fc2615f5c188708b0b1a40e74",
-      "at": "2026-12-06T01:22:49",
-      "seq": 208
-    },
     {
       "from": "TICKETME",
       "to": "BUILDME",
@@ -1264,7 +913,95 @@
       "fingerprint": "9cc4e1c4cf1b66bf8e6de6b67b7a2ca8bce732cfd6372c58730147eac36aa513",
       "at": "2026-12-06T15:27:05",
       "seq": 212
+    },
+    {
+      "from": "TICKETME",
+      "to": "SUPERSEDED",
+      "standing": "SUPERSEDED",
+      "workflow": "code-seam@v2: THINKME -> TICKETME -> BUILDME -> PROVEME -> PROVED -> [SUPERSEDED]",
+      "direction": "disposition",
+      "entry_gate": "not_applicable",
+      "proved": [
+        {
+          "identity": "the_target_is_in_the_vocabulary",
+          "location": "cairn/tools/base/transitions.py",
+          "code": "transitions.py::inspect_rules",
+          "expected": "'SUPERSEDED' in the code-seam@v2 vocabulary",
+          "actual": "'SUPERSEDED' in the code-seam@v2 vocabulary",
+          "fatality": "none",
+          "source": "build_inspector.inspector.crossing_rules",
+          "values": {
+            "target": "SUPERSEDED",
+            "vocabulary": [
+              "THINKME",
+              "TICKETME",
+              "BUILDME",
+              "PROVEME",
+              "PROVED"
+            ],
+            "dispositions": [
+              "DROPPED",
+              "RETIRED",
+              "SUPERSEDED"
+            ]
+          }
+        },
+        {
+          "identity": "the_crossing_moves_the_cursor",
+          "location": "cairn/tools/base/transitions.py",
+          "code": "transitions.py::inspect_rules",
+          "expected": "TICKETME -> SUPERSEDED moves the cursor off position 1",
+          "actual": "TICKETME -> SUPERSEDED moves the cursor off position 1",
+          "fatality": "none",
+          "source": "build_inspector.inspector.crossing_rules",
+          "values": {
+            "target": "SUPERSEDED",
+            "cursor": 1,
+            "resolved": 5
+          }
+        },
+        {
+          "identity": "the_crossing_is_a_legal_edge",
+          "location": "cairn/tools/base/transitions.py",
+          "code": "transitions.py::inspect_rules",
+          "expected": "TICKETME -> SUPERSEDED",
+          "actual": "TICKETME -> SUPERSEDED",
+          "fatality": "none",
+          "source": "build_inspector.inspector.crossing_rules",
+          "values": {
+            "target": "SUPERSEDED",
+            "legal_from_here": [
+              "BUILDME",
+              "DROPPED",
+              "RETIRED",
+              "SUPERSEDED",
+              "THINKME"
+            ],
+            "direction": "forward"
+          }
+        },
+        {
+          "identity": "crossing_lands_on_main",
+          "location": "cairn/tools/base/transitions.py",
+          "code": "transitions.py::_on_main_gate",
+          "expected": "the repo holding 'bin' stands on main",
+          "actual": "the repo holding 'bin' stands on main",
+          "fatality": "none",
+          "source": "transitions._on_main_gate",
+          "values": {
+            "component": "bin",
+            "repo": "/home/akien/dev/src/cairn"
+          }
+        }
+      ],
+      "checks_proved": 4,
+      "ticket": "30edc81cb902",
+      "actor": "CC",
+      "why": "superseded by c0684f4335ff and f7400b0ddb15: outline 5.4.3.7 puts the outlinecheck shortcut beside what it serves, not a proof in repo-root bin (the orchestrator, 2026-12-06)",
+      "fingerprint": "000687ae1854d234198a59fa120bf75a91eabdff88be21f6bc8d47c980818154",
+      "at": "2026-12-06T18:00:14",
+      "seq": 213
     }
   ],
-  "count": 213
+  "count": 214
 }

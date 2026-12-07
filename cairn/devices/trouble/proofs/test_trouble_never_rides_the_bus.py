@@ -67,7 +67,8 @@ PROVES = {
 
 # The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
 # ticket 934c49138048 adds what the shared reader (cairn/tools/proof_reads) found undeclared.
-SCANS = ["cairn/devices/trouble/intention+why.json", "cairn/devices/trouble/tools/store/intention+why.json"]
+SCANS = ["cairn/devices/trouble/intention+why.json", "cairn/devices/trouble/tools/store/intention+why.json",
+         "cairn/devices/trouble/**/*.py"]
 
 FAILURES: list[str] = []
 

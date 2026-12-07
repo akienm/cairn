@@ -6199,6 +6199,64 @@ def a_probe_carries_its_ticket_as_a_path(row: dict, comp_dir: Path) -> list[dict
             for s in _carry_sites(repo_root) if s["row"] == here]
 
 
+_LOOPSTART = "the_ground_loop_starts_only_in_the_base"
+_LOOPSTART_CALL = "ensure_ground_loop("
+_LOOPSTART_STARTS = ("-m cairn.devices.ground_loop", "-m cairn.devices.cairn.machines.ground_loop", "_ensure_loop")
+_LOOPSTART_CACHE: dict[str, list[dict]] = {}
+
+
+def _loopstart_sites(repo_root: str) -> list[dict]:
+    """Every place outside the base that starts the ground loop: a device shim
+    (``cairn/devices/<d>/shim.py``) that calls ``ensure_ground_loop(``, and a device launcher
+    (``cairn/devices/<d>/<i>/bin/*``) that spawns the loop module itself or carries
+    ``_ensure_loop``. A file that cannot be read is ``unreadable``, never skipped (Law 7). Each
+    site carries the row it lands on, ``_census_home``."""
+    if repo_root in _LOOPSTART_CACHE:
+        return _LOOPSTART_CACHE[repo_root]
+    devices = Path(repo_root) / "cairn" / "devices"
+    sites = []
+    for path, needles, how in ([(p, (_LOOPSTART_CALL,), "shim") for p in sorted(devices.glob("*/shim.py"))]
+                               + [(p, _LOOPSTART_STARTS, "launcher") for p in sorted(devices.glob("*/*/bin/*"))
+                                  if p.is_file()]):
+        rel = path.relative_to(repo_root).as_posix()
+        home = _census_home(repo_root, rel)
+        try:
+            text = path.read_text(encoding="utf-8", errors="replace")
+        except OSError as e:
+            sites.append({"file": rel, "line": 0, "what": type(e).__name__, "how": "unreadable", "row": home})
+            continue
+        for needle in needles:
+            at = text.find(needle)
+            while at >= 0:
+                sites.append({"file": rel, "line": text.count("\n", 0, at) + 1, "what": needle, "how": how,
+                              "row": home})
+                at = text.find(needle, at + 1)
+    _LOOPSTART_CACHE[repo_root] = sites
+    return sites
+
+
+def the_ground_loop_starts_only_in_the_base(row: dict, comp_dir: Path) -> list[dict]:
+    """The ground loop is started from one place, the base shim (``cairn/tools/base/shim.py``,
+    ``ensure_ground_loop``): no device shim calls it beside the base, and no device launcher spawns
+    the loop module itself. Each second starter lands on the row holding it, naming file, line and
+    what it carried (ticket 303ff0ff7bf5).
+
+    Provenance: ticket d6eb399ab6ad clause 4 and D19. The librarian's launcher once carried its own
+    ``_ensure_loop`` and started a module path that no longer resolved, so it silently started
+    nothing. Base's test_shim_starts_the_loop held this by reading every device's shim and launcher
+    (test_check_lives_in_the_base_only); this seat holds it per component."""
+    root = Path(comp_dir).resolve()
+    for _ in row["dir"].split("/"):
+        root = root.parent                       # the census root: <repo_root>/cairn
+    repo_root = str(_repo_of(root))
+    here = os.path.relpath(Path(comp_dir).resolve(), repo_root).replace(os.sep, "/")
+    return [_finding(_LOOPSTART, row["component"],
+                     f"{s['file']}:{s['line']} starts the ground loop beside the base shim "
+                     f"({s['how']}: {s['what']})", expected=0, actual=1,
+                     file=s["file"], line=s["line"], how=s["how"])
+            for s in _loopstart_sites(repo_root) if s["row"] == here]
+
+
 SIEVES = {
     "charter_on_disk": charter_on_disk,
     "intention_fidelity": intention_fidelity,
@@ -6251,6 +6309,7 @@ SIEVES = {
     "no_source_spells_the_home_commons": no_source_spells_the_home_commons,
     "every_third_party_import_is_declared": every_third_party_import_is_declared,
     "a_retired_spelling_stays_retired": a_retired_spelling_stays_retired,
+    "the_ground_loop_starts_only_in_the_base": the_ground_loop_starts_only_in_the_base,
     "a_probe_carries_its_ticket_as_a_path": a_probe_carries_its_ticket_as_a_path,
     "a_file_lane_is_never_asked_over_the_bus": a_file_lane_is_never_asked_over_the_bus,
 }
@@ -6334,6 +6393,7 @@ def _inspect(*, root: Path | None = None, component: str | None = None,
     _BREACH_CACHE.clear()
     _CENSUS_DIRS.clear()
     _IOU_CACHE.clear()
+    _LOOPSTART_CACHE.clear()
     _CARRY_CACHE.clear()
     _LANE_CACHE.clear()
     _HOME_CACHE.clear()
@@ -6685,6 +6745,7 @@ def recheck(identities: list[str], *, root: Path | None = None,
     _BREACH_CACHE.clear()
     _CENSUS_DIRS.clear()
     _IOU_CACHE.clear()
+    _LOOPSTART_CACHE.clear()
     _CARRY_CACHE.clear()
     _LANE_CACHE.clear()
     _HOME_CACHE.clear()

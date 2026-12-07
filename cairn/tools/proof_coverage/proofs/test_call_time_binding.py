@@ -41,13 +41,13 @@ PROVES = {
         "2": "test_a_transitive_binding_is_red_naming_the_chain",
         "3": "test_the_three_historical_shapes_red_at_the_line_the_hand_fix_touched",
         "4": "test_the_sieve_names_the_file_hollow_reads_unran_and_without_it_the_ticket_reaches_hollow",
-        "5": "test_the_sail_liturgy_carries_the_rule_and_the_sail_proof_declares_it",
-    }
+    },
+    "84bfb9dbe032": {"1": "test_it_declares_every_file_it_reads_as_text",
+                     "2": "test_it_reads_nothing_of_the_sail_skill"},
 }
 
 # The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
 SCANS = [
-    "skills/sail/SKILL.md",
     "cairn/tools/proof_coverage/intention+why.json",
     "cairn/devices/tester/intention+why.json",
 ]
@@ -194,21 +194,11 @@ def _probe_is_armed():
     return carried
 
 
-# ── clause 5 ──────────────────────────────────────────────────────────────────────────
-
-def test_the_sail_liturgy_carries_the_rule_and_the_sail_proof_declares_it():
-    skill = (REPO_ROOT / "skills/sail/SKILL.md").read_text(encoding="utf-8")
-    step3 = skill.split("## 3. Prove")[1].split("\n## ")[0]
-    assert "at call time" in step3 and "proof_binds_its_subject_at_call_time" in step3, step3
-    proof = REPO_ROOT / "skills/sail/proofs/test_sail_pins_its_refusals.py"
-    declared = pc.proof_coverage.declared(proof)
-    assert declared.get(TICKET, {}).get("5"), declared
-    tooth = declared[TICKET]["5"]
-    assert tooth in proof.read_text(encoding="utf-8")
-    run = subprocess.run([sys.executable, str(proof)], capture_output=True, text=True, timeout=120)
-    assert run.returncode == 0, run.stdout + run.stderr
-    assert f"ok   {tooth}" in run.stdout, run.stdout
-    return True
+# ── clause 5 is sail's ────────────────────────────────────────────────────────────────
+# Clause 5 (the sail liturgy carries the call-time rule) is proved by sail's own proof,
+# skills/sail/proofs/test_sail_pins_its_refusals.py (test_step_3_names_the_call_time_binding_rule),
+# which declares c5b6b128a376 "5". This proof read SKILL.md and ran that proof; ticket 84bfb9dbe032
+# dropped both reads (RULE 1, outline 19.6).
 
 
 # ── extras — not clauses, still teeth ────────────────────────────────────────────────
@@ -264,6 +254,25 @@ def test_every_live_corpus_lack_is_a_module_level_import_of_something_absent_at_
             checked += 1
     print(f"       (live corpus: {checked} lack(s) each anchored on a module-level import "
           f"of something absent at pre)")
+    return True
+
+
+def test_it_declares_every_file_it_reads_as_text():
+    """Ticket 84bfb9dbe032 clause 1: every repo file this proof reads as text is declared, in SCANS or by
+    import, read through the one shared reader, cairn/tools/proof_reads (d039c5541d1a)."""
+    from cairn.tools.proof_reads.proof_reads import uncovered_reads
+    got = uncovered_reads(__file__)
+    assert got == {}, f"read as text and declared nowhere: {got}"
+    return True
+
+
+def test_it_reads_nothing_of_the_sail_skill():
+    """Ticket 84bfb9dbe032 clause 2: no file this proof declares it reads lies under the sail skill (RULE 1,
+    outline 19.6). Clause 5 of c5b6b128a376 is sail's to prove, and sail's own proof declares it:
+    skills/sail/proofs/test_sail_pins_its_refusals.py, tooth test_step_3_names_the_call_time_binding_rule."""
+    sail = "/".join(("skills", "sail")) + "/"
+    outside = [x for x in SCANS if x.startswith(sail)]
+    assert outside == [], f"declared reads under {sail}: {outside}"
     return True
 
 

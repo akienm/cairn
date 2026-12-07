@@ -43,16 +43,19 @@ from cairn.devices.trouble.trouble import CLEARED, LIVE, OCCURRENCE_TAIL, Troubl
 # component.
 PROVES = {
     "9579a6f9cec6": {
-        "1": "test_the_isolation_sieve_reports_nothing_over_the_live_tree",
-        "2": "test_no_device_reaches_this_one_by_import",
+        "1": "test_the_trouble_seam_reds_at_the_inspector",
+        "2": "test_the_trouble_seam_reds_at_the_inspector",
         # CLAUSE (2) HAS TWO TEETH because the clause has two halves the same string-grep
         # cannot hold: the direct path, and the one-hop re-export the ticket DELETED and
         # nothing guarded. The suffixed key is how one clause names both — the reader maps
         # key -> ONE tooth, and collapsing them would drop whichever came second.
-        "2b": "test_the_holding_class_is_not_re_exported_from_anywhere_outside_this_device",
+        "2b": "test_the_trouble_seam_reds_at_the_inspector",
         "4": "test_two_processes_raising_ONE_identity_fold_to_ONE_ticket",
         "6": "test_the_inspector_troubles_were_cleared_through_the_door",
-    }
+    },
+    # Ticket 511077659235: the seam's teeth read fixtures; the live rules are build_inspector's
+    # (encapsulation_holds for an import, a_file_lane_is_never_asked_over_the_bus for an ask, c4f97c7f1e2c).
+    "511077659235": {"1": "test_the_seam_teeth_read_no_live_tree"},
 }
 
 IDENT = "append-door-has-no-schema-gate"
@@ -524,155 +527,49 @@ def test_a_SECOND_drain_does_not_re_fold_what_it_already_folded():
         assert second["folded"] == [], second
 
 
-def test_the_isolation_sieve_reports_nothing_over_the_live_tree():
-    """CLAUSE (1) OF 9579a6f9cec6, and it is a live-corpus tooth on purpose. The claim is
-    not that the sieve works — the inspector's own proofs own that — it is that the tree it
-    reads over is CLEAN, which is a fact about this repo today and can only be measured
-    here. The tooth is the invariant, not a count: zero findings, whatever the census size.
-
-    IT ASKS THE SIEVE, NOT THE WHOLE NEST — and the difference was 35 SECONDS, measured
-    2026-09-09. This tooth used to call ``inspect()``, which shakes EVERY sieve over EVERY
-    census row, and then threw away everything whose method did not contain "isolation".
-    That is Law 1 at its plainest: ~20 settled answers re-derived to read one. Timed over
-    the live tree on this box: the full shake 44.40s, the census plus this one sieve 9.45s
-    (0.71s + 8.69s), 54 rows and 0 findings BOTH ways. 44.40s of a 45.41s proof file — the
-    other 36 teeth cost 1.0s between them — so this single call WAS test_trouble.py's cost.
-    It was also, transitively, the cost of ``cairn test --hollow``: that verb re-runs each
-    named proof once per reverted file, and on ticket 9579a6f9cec6 nine passes over this
-    file put the run at 364-417s against d0f2b03952e3's own five-minute WRONG INTENT bound.
-    Its falsifier guessed the loop was to blame and prescribed one shared worktree and one
-    shared instance swap; the verb already did both, and the measurement named this line
-    instead. So the bound fired correctly and pointed somewhere its author did not expect.
-
-    THE ANSWER IS THE SAME ANSWER, not a cheaper approximation, and that is checkable
-    rather than asserted: ``inspect()`` reaches the sieve through ``SIEVES[name](row,
-    root / row["dir"])`` over exactly ``device_census(root=root)["measured"]["components"]``,
-    which is what the loop below is. ``device_isolation_holds`` is the only member of the
-    nest whose name carries "isolation", so the old filter selected precisely this sieve's
-    findings and nothing else. The one behavioural difference is in the honest direction: a
-    sieve that RAISES is wrapped by the nest into an "unreadable" finding, and here it
-    propagates — a measurement that could not be taken stops being reported as clean (Law 7).
-
-    NOT FIXED BY GIVING ``inspect()`` A ``sieves=`` ARGUMENT, though that is the shape the
-    beat's own tail wants (trouble beat-tail-re-walks-corpora-no-sieve-counts). A partial
-    shake returns a partial GRADATION, and what a score of "min() over the sieves we felt
-    like running" means is a real question about the nest's contract, owned by
-    build_inspector and not settleable from inside a consumer's proof. A caller that wants
-    one sieve's findings can compose the sieve; that needs no new contract.
-        -> trouble beat-tail-re-walks-corpora-no-sieve-counts
-    """
-    from pathlib import Path as _P
+def test_the_trouble_seam_reds_at_the_inspector():
+    """CLAUSES (1), (2) AND (2b) OF 9579a6f9cec6, over a fixture (ticket 511077659235). The three teeth that
+    held them read the whole tree (census 2026-12-06: 1407 files outside trouble), so their seal
+    staled on any edit anywhere. The live rule is build_inspector's encapsulation_holds, held at
+    every component's inspection, and measured 2026-12-07 to red each shape they held: another
+    device importing trouble, a machine or a tool importing it (by name, or by a literal handed to
+    importlib), and a tool re-exporting TroubleDevice, the one hop 9579a6f9cec6 deleted. This tooth
+    asks the inspector those shapes over a scratch repo, beside a reader of the tool trouble
+    publishes (ee04bb869795), which must read clean."""
+    import json as _json
     from cairn.tools.inspect_wire.inspect_wire import ask
-    encapsulation_breaches = (lambda *a, **k: ask("encapsulation_breaches", *a, **k))
-    _REPO_ROOT = _P(__file__).resolve().parents[4]   # this repo, the one the inspector reads
+    from cairn.tools.scratch.scratch import scratch_dir
+    root = Path(scratch_dir("testing-511077659235-trouble-seam-"))
+    (root / ".git").mkdir()
+    charter = "intention" + "+why.json"
 
-    # 2026-10-02, ticket 56d1aff4455e: device_isolation_holds retired into the one
-    # encapsulation_holds sieve, so the same question is asked of its breach list — a
-    # device's own code (proofs and proofs_disabled aside, as before) landing in another
-    # device. The retired sieve exempted db_domain; ticket 4cbf6e28126e moved every caller
-    # onto db_domain's published client tool, which the breach list admits, so no exemption.
-    def _dev(c):
-        return c.split("/")[2] if c.startswith("cairn/devices/") else None
+    def put(rel, text, card=None):
+        p = root / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding="utf-8")
+        if card is not None:
+            (p.parent / charter).write_text(_json.dumps(card), encoding="utf-8")
 
-    findings = [b for b in encapsulation_breaches(str(_REPO_ROOT))
-                if _dev(b["source"]) and _dev(b["target"])
-                and _dev(b["source"]) != _dev(b["target"])
-                and "/proofs/" not in b["file"] and "/proofs_disabled/" not in b["file"]]
-    assert findings == [], (
-        "a device imports another device — the seam this ticket closed has re-opened: "
-        + "; ".join(f"{f['file']}:{f['line']} imports {f['module']}" for f in findings[:5]))
-
-
-def test_no_device_reaches_this_one_by_import():
-    """CLAUSE (2). The sieve above is the physics; this is the same question asked of the
-    text, because the two can disagree — a sieve with an allowlist reports clean about
-    exactly the imports its allowlist forgives, and reading the tree independently is what
-    makes that forgiveness visible instead of invisible.
-
-    THE ALLOWED HOMES ARE THREE SHAPES, and each is a different reason:
-      - under cairn/devices/trouble/ — the device itself;
-      - a TOOL (cairn/tools/...) — operator_inbox reads the store; tools may import devices,
-        devices may not import each other, and that asymmetry is the isolation rule;
-      - a PROOF or PROBE — an instrument reads what it measures, and an instrument that
-        had to go through the bus to observe the bus would be measuring its own transport;
-      - the TOOL THIS DEVICE PUBLISHES, cairn.devices.trouble.tools.store (ticket
-        ee04bb869795) — the one reach into trouble RULE 1 admits, and the only name a
-        reader may carry. A file that names any other trouble module is still named.
-    Any other importer is the defect, and it is named rather than counted."""
-    root = Path(__file__).resolve().parents[4] / "cairn"
-    offenders = []
-    for path in root.rglob("*.py"):
-        rel = path.relative_to(root.parent).as_posix()
-        if rel.startswith("cairn/devices/trouble/"):
-            continue
-        text = path.read_text(encoding="utf-8", errors="replace")
-        if "cairn.devices.trouble" not in text.replace("cairn.devices.trouble.tools.store", ""):
-            continue
-        if rel.startswith("cairn/tools/") or "/proofs/" in rel or "/probes/" in rel:
-            continue
-        offenders.append(rel)
-    assert offenders == [], (
-        "these reach the trouble device by import instead of over the bus: " + str(offenders))
-
-
-def test_the_holding_class_is_not_re_exported_from_anywhere_outside_this_device():
-    """CLAUSE (2) AGAIN, ONE HOP OUT — and the tooth exists because the hollow verb found the
-    hole on 2026-09-09, not because anyone reasoned their way to it.
-
-    THE SIBLING TOOTH ABOVE READS FOR THE STRING ``cairn.devices.trouble``, so it goes quiet
-    the moment somebody reaches the same class by a DIFFERENT name. That is not hypothetical:
-    ``cairn/tools/trouble.py`` was exactly that module, its whole body re-exported
-    ``TroubleDevice``, and 9579a6f9cec6 DELETED it for the stated reason that it "moved the
-    import one hop and satisfied grep rather than physics (Law 4)". The deletion shipped; the
-    tooth guarding it did not. So the seam was one re-export away from re-opening with every
-    check in the system still green — which is Law 8's hollow shape, in the ticket that was
-    supposed to close it.
-
-    HOW IT SURFACED, and it is the point worth keeping: ``cairn test --hollow 9579a6f9cec6``
-    reverted ``cairn/tools/validation_store/validation_store.py`` — whose change under that ticket was
-    precisely swapping ``from cairn.tools.trouble import TroubleDevice`` for a ``ModuleRaiser``
-    and a bus request — and NO declared tooth redded. HOLLOW, measured, on an instrument built
-    to ask that question. The file's contribution to that ticket was unproven for two days.
-
-    IT READS IMPORTS, NOT TEXT. ``TroubleDevice`` appears in a dozen comments and docstrings
-    across the corpus (this device's history is written down beside the code that changed), and
-    a grep tooth would either drown in those or be tuned until it stopped biting. The AST sees
-    only what actually BINDS the name, which is the only thing that can reach the store.
-
-    THE ALLOWED HOMES ARE THE SAME THREE SHAPES as the sibling tooth, for the same three
-    reasons — the device itself, a TOOL, or an instrument (proof/probe). Any other binder is
-    the defect, by whatever path it spelled it.
-    """
-    import ast
-
-    root = Path(__file__).resolve().parents[4] / "cairn"
-    offenders = []
-    for path in root.rglob("*.py"):
-        rel = path.relative_to(root.parent).as_posix()
-        if rel.startswith("cairn/devices/trouble/"):
-            continue
-        if rel.startswith("cairn/tools/") or "/proofs/" in rel or "/probes/" in rel:
-            continue
-        text = path.read_text(encoding="utf-8", errors="replace")
-        if "TroubleDevice" not in text and "trouble" not in text:
-            continue
-        try:
-            tree = ast.parse(text)
-        except SyntaxError:
-            continue
-        for node in ast.walk(tree):
-            if isinstance(node, ast.ImportFrom):
-                names = [a.name for a in node.names]
-                if "TroubleDevice" in names or (node.module or "").endswith(".trouble"):
-                    offenders.append(f"{rel}:{node.lineno} from {node.module} import "
-                                     f"{', '.join(names)}")
-            elif isinstance(node, ast.Import):
-                for a in node.names:
-                    if a.name.endswith(".trouble") or a.name.split(".")[-1] == "trouble":
-                        offenders.append(f"{rel}:{node.lineno} import {a.name}")
-    assert offenders == [], (
-        "these BIND the trouble-holding class outside the device that owns it — by whatever "
-        "name they spelled it, which is the hole a string-grep leaves open: " + str(offenders))
+    for pkg in ("cairn", "cairn/devices", "cairn/devices/trouble", "cairn/devices/trouble/tools",
+                "cairn/devices/trouble/tools/store", "cairn/devices/other", "cairn/machines",
+                "cairn/machines/m", "cairn/tools", "cairn/tools/t", "cairn/tools/u"):
+        put(pkg + "/__init__.py", "")
+    put("cairn/devices/trouble/trouble.py", "class TroubleDevice:\n    pass\n", {"component": "trouble"})
+    put("cairn/devices/trouble/tools/store/store.py", "from cairn.devices.trouble.trouble import TroubleDevice\n",
+        {"component": "store", "published_by_device": True})
+    reachers = {
+        "cairn/devices/other/code.py": "from cairn.devices.trouble.trouble import TroubleDevice\n",
+        "cairn/machines/m/code.py": "import cairn.devices.trouble.trouble\n",
+        "cairn/machines/m/dyn.py": "import importlib\nM = importlib.import_module('cairn.devices.trouble.trouble')\n",
+        "cairn/tools/u/code.py": "from cairn.devices.trouble import trouble\n",
+        "cairn/tools/t/trouble.py": "from cairn.devices.trouble.trouble import TroubleDevice  # the one hop\n",
+    }
+    for rel, text in reachers.items():
+        put(rel, text, {"component": Path(rel).parent.name})
+    put("cairn/machines/m/reader.py", "from cairn.devices.trouble.tools.store.store import TroubleDevice\n")
+    red = sorted({b["file"] for b in ask("encapsulation_breaches", str(root))})
+    assert red == sorted(reachers), (
+        f"the inspector no longer reds every reach into trouble, or reds the published tool: {red}")
 
 
 def _live_commons() -> Path:
@@ -1084,144 +981,32 @@ def test_the_THREE_LANES_keep_INDEPENDENT_watermarks():
             f"sharing a watermark. live={live}, drained={drained}")
 
 
-# THE PREDICATE, LIFTED OUT OF THE TOOTH SO IT CAN BE FALSIFIED ON A FIXTURE.
-# A corpus scan that only ever runs over the real corpus is a scan nobody has shown
-# capable of failing; the companion tooth below fires this on hand-written sources
-# whose answer is known, which is what keeps a narrowing from quietly going hollow.
-_TROUBLE_LANE = "trouble"
-_SEND_VERBS = ("clear", "reconcile")
-
-
-def _module_string_constants(tree: "ast.Module") -> dict:
-    """Module-scope ``NAME = "literal"`` bindings, so a destination held in a constant
-    resolves. ``to=_HARBOR`` is the shape that motivated this: a reader can see at a
-    glance that it is not the trouble lane, and the scan must be able to see it too."""
-    consts = {}
-    for node in tree.body:
-        if not isinstance(node, ast.Assign) or not isinstance(node.value, ast.Constant):
-            continue
-        if not isinstance(node.value.value, str):
-            continue
-        for tgt in node.targets:
-            if isinstance(tgt, ast.Name):
-                consts[tgt.id] = node.value.value
-    return consts
-
-
-def _trouble_lane_sends(source: str, rel: str) -> tuple[list, list]:
-    """Return ``(offenders, unresolved)`` for one module's source.
-
-    An offender is a bus call carrying BOTH a send verb AND a destination that resolves
-    to the trouble device. Unresolved is a send verb whose destination cannot be read
-    statically — that one is reported too, loudly and separately, because a scan that
-    silently passes what it could not read is the hollow green (Law 7)."""
-    try:
-        tree = ast.parse(source)
-    except SyntaxError:
-        return [], []
-    consts = _module_string_constants(tree)
-
-    def _resolve(node):
-        if isinstance(node, ast.Constant) and isinstance(node.value, str):
-            return node.value
-        if isinstance(node, ast.Name) and node.id in consts:
-            return consts[node.id]
-        return None
-
-    offenders, unresolved = [], []
-    for node in ast.walk(tree):
-        if not isinstance(node, ast.Call):
-            continue
-        kw = {k.arg: k.value for k in node.keywords if k.arg}
-        verb = _resolve(kw.get("verb"))
-        if verb not in _SEND_VERBS:
-            continue
-        if "to" not in kw:
-            continue                      # not a bus send at all
-        dest = _resolve(kw["to"])
-        if dest == _TROUBLE_LANE:
-            offenders.append(f"{rel}:{node.lineno} (verb={verb}, to={dest})")
-        elif dest is None:
-            unresolved.append(
-                f"{rel}:{node.lineno} (verb={verb}, to={ast.unparse(kw['to'])})")
-    return offenders, unresolved
-
-
-def test_SENDING_to_the_trouble_lane_NEVER_DIALS_THE_BUS():
-    """CLAUSE (2)'S OTHER FACE, and the one the original build got wrong.
-
-    ``test_no_device_reaches_this_one_by_import`` asks whether anyone reaches trouble by
-    IMPORT. Nobody did — and the lane was still reached by dialing the bus, which pulls in
-    ``bus_client`` and through it ``inferenceproxy`` and ``db_domain``. So a component
-    could satisfy every isolation tooth in this file and still statically reach a database,
-    which is what the build inspector's ``fire_path_unreachable`` sieve caught after the
-    fact.
-
-    THE LINE IS SEND VS READ, NOT BUS VS NOT-BUS, and drawing it anywhere else makes this
-    tooth wrong rather than strict. Its first draft banned every trouble bus verb and
-    promptly reported ``cairn/device.py`` and ``web_server/listener.py`` — the two
-    presentation surfaces that ask ``live`` for the operator's panel, which is exactly the
-    shape this ticket CHARTED for them (they are the panel; asking the owner for its list
-    is what a reader is supposed to do). A tooth that reds the design it was written to
-    protect is measuring the wrong property.
-
-    AND IT DREW THE LINE WRONG A SECOND TIME, in the other direction, which is why this
-    tooth now reads the DESTINATION (narrowed 2026-09-09, voyage 8754ae677af6). The draft
-    above grepped the text for ``verb="clear"`` and asked nothing about where the call was
-    addressed. ``clear`` is not a word the trouble lane owns: codemother's ``cross`` verb
-    fires the HARBOR door with ``to=_HARBOR, verb="clear"``, a different lane, a different
-    device, no trouble store anywhere near it — and the grep reported it as reaching a
-    database. Measured at the narrowing: the whole corpus held exactly ONE call site
-    matching the old grep, and it was that false positive, so the strict-looking version
-    was catching nothing real and would have forced a rename to satisfy a name collision.
-    A verb name is not an address. The address is the address."""
-    root = Path(__file__).resolve().parents[4] / "cairn"
-    offenders, unresolved = [], []
-    for path in root.rglob("*.py"):
-        rel = path.relative_to(root.parent).as_posix()
-        if rel.startswith("cairn/devices/trouble/") or "/proofs/" in rel or "/probes/" in rel:
-            continue
-        o, u = _trouble_lane_sends(path.read_text(encoding="utf-8", errors="replace"), rel)
-        offenders += o
-        unresolved += u
-    assert offenders == [], (
-        "these SEND to the trouble lane over the bus — which imports inferenceproxy and "
-        "db_domain, so every one of them statically reaches a database. The send lanes are "
-        f"emissions (DiagnosticBase.clear_trouble / reconcile_troubles): {offenders}")
-    assert unresolved == [], (
-        "these carry a trouble send verb to a destination this scan could not read "
-        "statically, so it cannot say whether they reach the lane. Bind the destination to "
-        "a module-level string constant (or a literal) so the answer is legible, or say "
-        f"here why it cannot be: {unresolved}")
-
-
-def test_the_narrowed_lane_scan_still_bites():
-    """THE NARROWING'S OWN FALSIFIER. Reading the destination made the scan quieter, and a
-    quieter scan is worth exactly what it can still be shown to catch — so the three cases
-    that decide it are run here on sources whose answer is known by construction. Without
-    this, 'zero offenders over the corpus' and 'the predicate never fires' read identically."""
-    send_to_trouble = 'bus.request(sender="x", to="trouble", verb="clear", why="w")'
-    o, u = _trouble_lane_sends(send_to_trouble, "fixture.py")
-    assert len(o) == 1 and u == [], (
-        f"the scan no longer catches a literal send to the trouble lane: {o} {u}")
-
-    via_constant = ('LANE = "trouble"\n'
-                    'bus.request(sender="x", to=LANE, verb="reconcile", why="w")')
-    o, u = _trouble_lane_sends(via_constant, "fixture.py")
-    assert len(o) == 1 and u == [], (
-        f"a destination held in a module constant slipped past the scan: {o} {u}")
-
-    other_lane = ('_HARBOR = "harbor_master"\n'
-                  'bus.request(sender="x", to=_HARBOR, verb="clear", why="w")')
-    o, u = _trouble_lane_sends(other_lane, "fixture.py")
-    assert o == [] and u == [], (
-        f"the scan still reds a send to a DIFFERENT lane that merely shares a verb "
-        f"name — that is the false positive the narrowing exists to remove: {o} {u}")
-
-    opaque = 'bus.request(sender="x", to=pick_lane(), verb="clear", why="w")'
-    o, u = _trouble_lane_sends(opaque, "fixture.py")
-    assert o == [] and len(u) == 1, (
-        f"a destination the scan cannot read must be reported, never silently passed: {o} {u}")
+def test_the_seam_teeth_read_no_live_tree():
+    """Ticket 511077659235: trouble's seam teeth measure fixtures, never the repo. A proof reads only its own
+    component (RULE 1); the repo-wide rules are build_inspector's, held one component at a time:
+    encapsulation_holds reds an import of trouble's unpublished code, a_file_lane_is_never_asked_over_the_bus
+    (c4f97c7f1e2c) reds a bus ask of the lane. Both proof files are read, since both held a whole-tree tooth."""
+    here = Path(__file__)
+    trees = {p.name: {x.name: x for x in ast.walk(ast.parse(p.read_text(encoding="utf-8")))
+                      if isinstance(x, ast.FunctionDef)}
+             for p in (here, here.with_name("test_trouble_never_rides_the_bus.py"))}
+    gone = ['test_the_isolation_sieve_reports_nothing_over_the_live_tree', 'test_no_device_reaches_this_one_by_import', 'test_the_holding_class_is_not_re_exported_from_anywhere_outside_this_device', 'test_SENDING_to_the_trouble_lane_NEVER_DIALS_THE_BUS', 'test_the_narrowed_lane_scan_still_bites', '_trouble_lane_sends', '_module_string_constants']
+    stand = [f"{f}: {g}" for f, fns in trees.items() for g in fns
+             if g in gone or g in ['test_nothing_asks_trouble_over_the_bus', '_asks_in', '_consts']]
+    assert not stand, f"a whole-tree seam tooth still stands: {stand}"
+    seam = trees[here.name].get("test_the_trouble_seam_reds_at_the_inspector")
+    assert seam is not None, "the seam's fixture tooth is gone"
+    reach = [x.attr if isinstance(x, ast.Attribute) else x.id for x in ast.walk(seam)
+             if (isinstance(x, ast.Attribute) and x.attr == "parents")
+             or (isinstance(x, ast.Name) and x.id in ("__file__", "_REPO_ROOT"))]
+    assert not reach, f"the seam's fixture tooth reads the live tree: {reach}"
+    bus = trees["test_trouble_never_rides_the_bus.py"]
+    store = [x.id for x in ast.walk(bus["test_the_store_tool_is_published"])
+             if isinstance(x, ast.Name) and x.id in ("_REPO", "ask", "encapsulation_breaches")]
+    assert not store, f"the store tooth still asks a breach of the whole tree: {store}"
+    old = [x.id for x in ast.walk(bus["test_nothing_imports_the_old_door"])
+           if isinstance(x, ast.Name) and x.id == "_REPO"]
+    assert not old, "the old-door tooth still walks past trouble's own directory"
 
 
 def _dev_at(store) -> TroubleDevice:

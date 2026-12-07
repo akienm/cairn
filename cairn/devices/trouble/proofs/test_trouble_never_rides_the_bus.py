@@ -18,13 +18,14 @@ by tooth instead of crashing the reader:
                                          an absent store a raise and never []
   the_tool_reaches_no_host              — importing the tool and calling its read loads no
                                          bus client and no device code but its own package
-  nothing_asks_trouble_over_the_bus     — no request addressed to trouble anywhere outside proofs
   the_cli_clears_with_no_bus            — `trouble live` and `trouble clear` over a scratch HOME
                                          with every bus dial refused
-  the_store_tool_is_published           — the tool's charter publishes its one module, the old
-                                         door is gone, and no encapsulation breach names either
-  nothing_imports_the_old_door          — no module under cairn/ or bin/ imports
-                                         cairn.devices.trouble.store, nested imports included
+  the_store_tool_is_published           — the tool's charter publishes its one module and the old
+                                         door is gone (a breach naming either from outside trouble
+                                         is build_inspector's encapsulation_holds, ticket 511077659235)
+  nothing_imports_the_old_door          — no module of trouble's imports cairn.devices.trouble.store,
+                                         nested imports included (outside trouble the same import
+                                         is an encapsulation breach, ticket 511077659235)
 
 The readers' own teeth berth beside the readers (RULE 1: this proof measures trouble only): the
 web server's socket rows in web_server's proofs (ticket 609b038a1958), the cairn pane and its
@@ -41,7 +42,6 @@ import ast
 import importlib
 import json
 import os
-import re
 import subprocess
 import sys
 import tempfile
@@ -188,60 +188,6 @@ def test_the_tool_reaches_no_host() -> None:
           f"rc={out.returncode} loaded={bad} err={out.stderr[-300:]}")
 
 
-def _consts(tree: ast.Module) -> dict:
-    out = {}
-    for node in tree.body:
-        if isinstance(node, ast.Assign) and isinstance(node.value, ast.Constant) \
-                and isinstance(node.value.value, str):
-            for tgt in node.targets:
-                if isinstance(tgt, ast.Name):
-                    out[tgt.id] = node.value.value
-    return out
-
-
-_TO_TROUBLE = re.compile(r"""\bto\s*=\s*['"]trouble['"]""")
-
-
-def _asks_in(path: Path, rel: str) -> list[str]:
-    try:
-        text = path.read_text(encoding="utf-8")
-    except (UnicodeDecodeError, OSError):
-        return []
-    if path.suffix != ".py":
-        # A shell file carries its Python as text; the destination is a literal there.
-        return [f"{rel}:{text.count(chr(10), 0, m.start()) + 1}" for m in _TO_TROUBLE.finditer(text)]
-    try:
-        tree = ast.parse(text)
-    except SyntaxError:
-        return []
-    consts = _consts(tree)
-    hits = []
-    for node in ast.walk(tree):
-        if not isinstance(node, ast.Call):
-            continue
-        kw = {k.arg: k.value for k in node.keywords if k.arg}
-        if "to" not in kw or "verb" not in kw:
-            continue
-        to = kw["to"]
-        dest = to.value if isinstance(to, ast.Constant) else consts.get(getattr(to, "id", None))
-        if dest == "trouble":
-            hits.append(f"{rel}:{node.lineno}")
-    return hits
-
-
-def test_nothing_asks_trouble_over_the_bus() -> None:
-    hits = []
-    for top in ("cairn", "bin", "skills"):
-        for p in sorted((_REPO / top).rglob("*")):
-            parts = set(p.relative_to(_REPO).parts)
-            if not p.is_file() or parts & {"proofs", "validations", "__pycache__"}:
-                continue
-            if p.suffix not in (".py", "") and p.suffix != ".sh":
-                continue
-            hits += _asks_in(p, str(p.relative_to(_REPO)))
-    check("nothing_asks_trouble_over_the_bus", not hits, f"asks: {hits}")
-
-
 _SITE = '''
 import os
 def _log(what):
@@ -304,26 +250,21 @@ def test_the_store_tool_is_published() -> None:
     tool_dir = _COMP / "tools" / "store"
     charter = json.loads((tool_dir / "intention+why.json").read_text(encoding="utf-8"))
     device = json.loads((_COMP / "intention+why.json").read_text(encoding="utf-8"))
-    from cairn.tools.inspect_wire.inspect_wire import ask
-    encapsulation_breaches = (lambda *a, **k: ask('encapsulation_breaches', *a, **k))
-    rows = [r for r in encapsulation_breaches(str(_REPO))
-            if str(r.get("module") or "").startswith((_OLD, _TOOL))]
     ok = (charter.get("published_by_device") is True
           and charter.get("public_interface") == [_TOOL]
           and _OLD not in (device.get("public_interface") or [])
-          and not (_COMP / "store.py").exists()
-          and not rows)
+          and not (_COMP / "store.py").exists())
     check("the_store_tool_is_published", ok,
           f"published={charter.get('published_by_device')} pi={charter.get('public_interface')} "
-          f"device_pi={device.get('public_interface')} old_file={(_COMP / 'store.py').exists()} "
-          f"breaches={rows[:5]}")
+          f"device_pi={device.get('public_interface')} old_file={(_COMP / 'store.py').exists()}")
 
 
 def test_nothing_imports_the_old_door() -> None:
     """The store moved to tools/store/; a module still naming the old address imports nothing
-    at the moment it runs. Every import, nested in a function or not, across cairn/ and bin/."""
+    at the moment it runs. Every import of trouble's own, nested in a function or not. Outside
+    trouble the same import is an encapsulation breach, held live by build_inspector (ticket 511077659235)."""
     hits = []
-    for base in (_REPO / "cairn", _REPO / "bin"):
+    for base in (_COMP,):
         for path in base.rglob("*.py"):
             try:
                 tree = ast.parse(path.read_text(encoding="utf-8"))
@@ -333,13 +274,13 @@ def test_nothing_imports_the_old_door() -> None:
                 names = ([node.module] if isinstance(node, ast.ImportFrom)
                          else [a.name for a in node.names] if isinstance(node, ast.Import) else [])
                 if _OLD in names:
-                    hits.append(f"{path.relative_to(_REPO)}:{node.lineno}")
+                    hits.append(f"{path.relative_to(_COMP)}:{node.lineno}")
     check("nothing_imports_the_old_door", not hits, f"importers={hits[:8]}")
 
 
 TEETH = (test_the_lane_declares_no_trouble_verbs, test_the_tool_reads_the_live_rows,
          test_the_tool_reaches_no_host,
-         test_nothing_asks_trouble_over_the_bus, test_the_cli_clears_with_no_bus,
+         test_the_cli_clears_with_no_bus,
          test_the_store_tool_is_published, test_nothing_imports_the_old_door)
 
 

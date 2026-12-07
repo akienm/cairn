@@ -14,8 +14,9 @@ WHAT THIS PROVES:
     only vocabulary is a string).
   - AND THE POINTER IS A FILE PATH (Akien, ruled 2026-08-05: "the carriers are all files. so
     the file path is the link."). An id is refused as a pointer and rendered as a visible
-    hole, because resolving an id is what a registry does. The corpus tooth at the bottom
-    holds the whole roster to it, so an eighth hand-rolled carrier reds on arrival.
+    hole, because resolving an id is what a registry does. build_inspector's sieve
+    a_probe_carries_its_ticket_as_a_path holds the whole roster to it, one component at a time
+    (ticket 768f4c460f4a), so an eighth hand-rolled carrier reds on arrival.
   - THE MOMENT BEATS THE DECLARATION. The carrier runs at FIRE time against the context the
     trigger just saw, and its fragment merges OVER the static body.
   - THE DECLARATION NEVER DRIFTS. The probe is frozen; firing it twice against different
@@ -28,7 +29,6 @@ WHAT THIS PROVES:
 
 from __future__ import annotations
 
-import re
 import sys
 import tempfile
 from pathlib import Path
@@ -92,38 +92,6 @@ def test_a_MIGRATED_ticket_is_a_hole_that_names_where_it_looked():
         assert got.startswith("{unresolvable:"), got
         assert str(Path(td) / "gone-to-history.json") in got, "it names the address it tried"
         assert "history" in got, "and names the ordinary reason it is absent"
-
-
-def test_every_live_probe_carries_its_ticket_as_a_PATH_not_an_id():
-    """THE RULING, MEASURED OVER THE CORPUS rather than asserted file by file. Before
-    2026-08-05 all seven live carriers hand-rolled `"ticket": <bare id>` — seven
-    re-derivations of one rule, and the concrete registry-in-disguise. This tooth is what
-    makes an eighth one red on arrival."""
-    repo = Path(__file__).resolve().parents[4]
-    offenders, checked = [], 0
-    for path in sorted(repo.glob("**/probes/*.py")):
-        if "__pycache__" in str(path) or path.name.startswith("_"):
-            continue
-        src = path.read_text(encoding="utf-8")
-        if "carry=" not in src:
-            continue
-        # THE CORPUS IS WHAT IS CARRIED, NOT WHAT IS NAMED. A probe may hold a bare id for
-        # some other job — `does_optional_mean_never_carried` matches one against `p.stem` to
-        # keep its owning ticket out of its own corpus — and that is an identity, not an
-        # address. Only a value that RIDES as the ticket has to be a path.
-        carried = set(re.findall(r'"ticket":\s*(_[A-Z_]+)', src))
-        literals = re.findall(r'"ticket":\s*"([^"/]+)"', src)
-        if not carried and not literals:
-            continue
-        checked += 1
-        rel = path.relative_to(repo)
-        for name in sorted(carried):
-            if f"{name} = owning_ticket(" not in src:
-                offenders.append(f"{rel}: carries {name}, which is not built by owning_ticket()")
-        for lit in literals:
-            offenders.append(f"{rel}: carries the bare id {lit!r} as a literal")
-    assert checked >= 6, f"only {checked} ticket-carrying probe(s) found — the scan lost its corpus"
-    assert not offenders, "\n".join(offenders)
 
 
 def test_by_copy_sends_the_artifact_and_it_is_deep():
@@ -245,16 +213,33 @@ def test_the_shim_fires_the_carrier_against_the_pulse_context():
     assert posted[0]["body"]["text"] == \
         "ticket detected at PROVEME as {'id': 'T-7', 'gate': 'PROVEME'}", posted[0]["body"]
 
-PROVES = {"ad7caca4d54c": {"2": "test_the_shim_fires_the_carrier_against_the_pulse_context"}}
+def test_no_tooth_here_walks_the_repo():
+    """The roster of live probes is build_inspector's to hold (a_probe_carries_its_ticket_as_a_path,
+    ticket 768f4c460f4a), one component at a time: this file's teeth read their own fixtures. Reds if the
+    retired whole-repo tooth stands again, or if any tooth here globs the repo recursively."""
+    import ast
+    tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
+    names = {n.name for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)}
+    assert "test_every_live_probe_carries_its_ticket_as_a_PATH_not_an_id" not in names, "the retired whole-repo tooth stands again"
+    walks = [n.lineno for n in ast.walk(tree)
+             if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)
+             and n.func.attr in ("glob", "rglob")
+             and any(isinstance(a, ast.Constant) and isinstance(a.value, str)
+                     and (n.func.attr == "rglob" or a.value.startswith("**")) for a in n.args)]
+    assert not walks, f"a tooth walks the repo at line(s) {walks}"
+
+
+PROVES = {"ad7caca4d54c": {"2": "test_the_shim_fires_the_carrier_against_the_pulse_context"},
+          "0131bceeb193": {"1": "test_no_tooth_here_walks_the_repo"}}
 
 TESTS = [
+    test_no_tooth_here_walks_the_repo,
     test_no_carrier_says_only_that_the_line_was_crossed,
     test_by_pointer_sends_the_address_and_nothing_else,
     test_by_pointer_passes_a_bare_path_through,
     test_an_ID_is_no_longer_a_pointer_and_the_hole_is_VISIBLE,
     test_owning_ticket_renders_a_path_when_the_ticket_is_there,
     test_a_MIGRATED_ticket_is_a_hole_that_names_where_it_looked,
-    test_every_live_probe_carries_its_ticket_as_a_PATH_not_an_id,
     test_by_copy_sends_the_artifact_and_it_is_deep,
     test_by_text_renders_the_artifact_in_motion,
     test_a_template_hole_is_visible_not_fatal,

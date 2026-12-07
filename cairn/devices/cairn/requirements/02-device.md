@@ -35,6 +35,11 @@
       - 2.3.7.1.6 Commons: every write to the house commons is one ask of
         codemother's commons machine, so the client that asks it is published
         (9.4.15). - akiendelllinux_cc_0
+      - 2.3.7.1.7 Recovery: bus clients from any checkout replaced the live bus
+        because nothing declared which checkout is the house (bus.log
+        2026-12-07), so recovery declares the house root and publishes the
+        house_root reader, the one way another device reads that declaration
+        (ticket 9376fc60cdcf). - akienasus_cc_0
         2.3.8Every device has the panes the base shim defines
         (17.1.3.5.2), drawn by the web server (15):
     - 2.3.8.1 status: lights, switches, values.

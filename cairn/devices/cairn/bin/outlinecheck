@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+"""cairn outlinecheck <ticket> — the top-level shortcut for `cairn codemother outline_check outlinecheck` (outline 5.4.3.3: a
+shortcut calls the long form, and top-level shortcuts are the cairn device's bin). Ticket f7400b0ddb15: the verb's
+home is the outline_check machine's bin (ticket c0684f4335ff, reached by the machine walk of 1e62c1529f4c), and this file only hands the words on through the launcher."""
+import subprocess
+import sys
+from pathlib import Path
+
+LAUNCHER = Path(__file__).resolve().parents[4] / "bin" / "cairn.py"
+sys.exit(subprocess.call([sys.executable, str(LAUNCHER), "codemother", "outline_check", "outlinecheck", *sys.argv[1:]]))

@@ -45,6 +45,11 @@ PROVES = {
         "1": "test_the_stage_gates_proof_raises_no_floor_guard",
         "2": "test_no_code_under_cairn_names_the_deleted_guard",
     },
+    # Ticket 20f4963dbcf4: the guard tooth reads a fixture; the live rule is build_inspector's
+    # a_retired_spelling_stays_retired sieve (7ce64198f7b4), whose first row is this guard.
+    "20f4963dbcf4": {
+        "1": "test_the_guard_tooth_reads_no_live_tree",
+    },
 }
 
 _TID = "fa4462c803d6"
@@ -355,18 +360,44 @@ def test_the_stage_gates_proof_raises_no_floor_guard():
     print("ok test_the_stage_gates_proof_raises_no_floor_guard")
 
 
-def test_no_code_under_cairn_names_the_deleted_guard():
+def _guard_sites(root: Path) -> list[str]:
+    """Every .py line under ``root`` naming the deleted guard. The live tree is never read here: the
+    live rule is build_inspector's a_retired_spelling_stays_retired sieve (ticket 7ce64198f7b4),
+    which holds it at every component's inspection."""
     import re
     pat = re.compile(r"\b(?:" + "|".join(map(re.escape, _GUARD_NAMES)) + r")\b")
-    hits, scanned = [], 0
-    for f in sorted((_REPO_ROOT / "cairn").rglob("*.py")):
-        scanned += 1
+    hits = []
+    for f in sorted(root.rglob("*.py")):
         for n, line in enumerate(f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
             if pat.search(line):
-                hits.append(f"{f.relative_to(_REPO_ROOT)}:{n}")
-    assert scanned > 100, f"scanned only {scanned} files under cairn/ — the scan saw nothing"
-    assert not hits, f"code under cairn/ still names the deleted guard: {hits[:5]}"
-    print(f"ok test_no_code_under_cairn_names_the_deleted_guard ({scanned} files)")
+                hits.append(f"{f.relative_to(root).as_posix()}:{n}")
+    return hits
+
+
+def test_no_code_under_cairn_names_the_deleted_guard():
+    import tempfile
+    with tempfile.TemporaryDirectory() as t:
+        root = Path(t) / "cairn"
+        (root / "stage").mkdir(parents=True)
+        (root / "stage" / "clean.py").write_text("GUARD = 'split' + 'name'\n", encoding="utf-8")
+        assert _guard_sites(root) == [], "a clean fixture read as naming the guard"
+        for i, name in enumerate(_GUARD_NAMES):
+            (root / "stage" / f"named{i}.py").write_text(f"X = 1\nif {name!r}:\n", encoding="utf-8")
+        hits = _guard_sites(root)
+    assert hits == [f"stage/named{i}.py:2" for i in range(len(_GUARD_NAMES))], hits
+    print("ok test_no_code_under_cairn_names_the_deleted_guard (fixture)")
+
+
+def test_the_guard_tooth_reads_no_live_tree():
+    """The guard tooth measures a fixture, never the repo: a proof reads only its own component
+    (RULE 1), and the repo-wide rule is the sieve's, held one component at a time."""
+    import ast
+    src = Path(__file__).read_text(encoding="utf-8")
+    fns = {n.name: n for n in ast.walk(ast.parse(src)) if isinstance(n, ast.FunctionDef)}
+    reach = {n.id for name in ("test_no_code_under_cairn_names_the_deleted_guard", "_guard_sites")
+             if name in fns for n in ast.walk(fns[name]) if isinstance(n, ast.Name)}
+    assert "_REPO_ROOT" not in reach, "the guard tooth still walks the live tree"
+    print("ok test_the_guard_tooth_reads_no_live_tree")
 
 
 def main() -> int:

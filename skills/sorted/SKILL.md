@@ -117,33 +117,28 @@ nobody.
   two dispositions, no judgment at resolve time.
 - **children** — the deconstruction, if any (`/sorted` fires again per child;
   children prove before parents), or `"none, because <X>"`.
-- **questions** — **the spec choices this cast could not settle** (Akien,
-  2026-09-14, ticket `9adc6fddf185`: *"slash sorted should lead to questions, and
-  if i can't answer then right then ... they become open questions in the inbox.
-  and yes, the answer to the question is the decision"*). A choice that only his
-  head can settle is NOT an assumption to carry in `assumption_check` — it is a
-  question, opened FIRST, through its door, bound to the ticket:
+- **questions** — **the spec choices this cast could not settle.** Questions live
+  in the outline and nowhere else; the questions/ inbox and `cairn question` are
+  deprecated for now (outline 0.6.2, Akien). So:
+  - a spec choice only his head can settle → a `[Q#n]` line at the outline line it
+    bears on (`cairn/devices/cairn/requirements/*.md`), numbered by `cairn outlinecheck
+    --next-qnum` (outline 0.6). His answer folds into the intention and why there.
+  - a choice CC can answer is not a question; it is a hypothesis (outline 0.6.1): the
+    ticket carries CC's answer as its hypothesis, and its WATCHME feeds it back.
 
-      cairn question open --ticket <ticket-id> "<the question?>" --why "<what the build cannot settle without it>"
-
-  The field is the list of ids that printed (`open-<12hex>`), or `"none, because
-  <X>"` with a resolvable referent. The door refuses an id that does not resolve
-  under `CairnCommons/questions/`. He answers in chat (record it verbatim with
-  `cairn question answer <id> "<his words>" --spawned none`) or from his own
-  shell; an answer that bears more questions opens them with `--spawned "<q?>"`
-  (repeatable — `--spawned` is required, so "spawned nothing" is a recorded
-  claim, not a default), and the loop goes around until every one is answered.
-  The link has two ends: the door writes the id onto the ticket's `questions`
-  in the same act, and the inspector's `question_links_agree` sieve reds the
-  two ends disagreeing. Physics, not policy: the BUILDME entry
-  gate's lane `the_ticket_has_every_answer_it_needs` holds the crossing while any
-  question on the ticket stands open. **Rulings are retired** — the ruling intake's
-  code is deleted (ticket 640a7a48e1c5); a decision is a question, and its answer is the decision.
+  The door still reads the field: fill it `"none, because <X>"` with a resolvable
+  referent, e.g. `"none, because the spec choice stands as [Q#n] at
+  cairn/devices/cairn/requirements/<file>.md"`. A door that still opens an inbox
+  question (`cairn outlinecheck`, step 5, and the BUILDME lane
+  `the_ticket_has_every_answer_it_needs` that holds the crossing on it) is
+  answered with `cairn question answer <id> "<words>" --spawned none --measured <path>`, because the
+  door requires it. Name that as a red against a deprecated mechanism (outline 0.6.2: the questions/
+  inbox and `cairn question` are deprecated for now), not as the route; never open one.
 - **exit / disposition** — `routed_forward` + `"cast"`; or `routed_out` +
   `"not-ready"` / `"escalated:<rung>"`. The escalation ladder, cheapest
   first: back up and re-question · `/advisor` · a bounded subagent · review the
-  field · **open a question for Akien** (`cairn question open`, above — the cast
-  can still go forward with the question standing; BUILDME waits for the answer).
+  field · **a `[Q#n]` line for Akien** at the outline line it bears on (above — the
+  cast can still go forward with it standing; BUILDME waits for his answer).
   Stuck → escalate, don't confabulate (CP1).
 - **bullets** — what this firing learned that Akien should see, `{text, stratum}`,
   stratum `code|tree`. Forced at BOTH exits.
@@ -163,23 +158,13 @@ denominator the `sorted-door-refusals` watch reads, data rather than a mistake t
 hide. **The firing prints a berth path — carry it.**
 
 ### 5. Resolve
-Survivors **file to CairnCommons** — the cast node to `tickets/`; the questions
-the packet carries are already in the corpus (`questions/open-<id>.json`, bound
-to the ticket by their `ticket` field — they surface in his inbox on his next
-`akienupdate`). Filing is the consequence of resolving, not a separate act. **The ticket carries the berth**: put the printed path in the
+Survivors **file to CairnCommons** — the cast node to `tickets/`; the `[Q#n]`
+lines the cast raised already stand in the outline, where he reads them. Filing is the consequence of resolving, not a separate act. **The ticket carries the berth**: put the printed path in the
 ticket's `"sorted_berth"` field — the emit chokepoint's BUILDME entry gate demands
 it (`buildme_rides_the_sorted`), alongside the chart claim and `intent_berth`. A
 cast that predates the door, or genuinely cannot fire it, records
 `"sorted_berth": "none, because <X>"` with a resolvable referent — silence reds at
 the crossing.
-
-**Rebind the questions raised before the id existed.** A question opened at
-`/intent` could only name the intent berth path as its ticket. Once the ticket
-file is filed with its `intent_berth`, run `cairn question rebind <id>`: every
-question bound to that berth path is rewritten to the ticket id and the id lands
-on the ticket's `questions` in the same act (ticket bc7b64626405). The BUILDME
-lane already counts berth-bound questions, so an unrebound question still holds
-the crossing — the rebind is what makes the ticket show it.
 
 **The filing itself rides the casting door** (since 2026-09-18, ticket
 `23089d52d805`; the artifact door beneath it since 2026-09-13, ticket `30531f6e1c5d`).

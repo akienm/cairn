@@ -145,8 +145,8 @@ def main() -> int:
         ok("the contract names questions", "questions" in contract, f"fields={sorted(contract)}")
         skill_md = (_REPO / "skills" / "sorted" / "SKILL.md").read_text(encoding="utf-8")
         ok("the skill tells the caster to open a question",
-           "cairn question open" in skill_md and "**questions**" in skill_md,
-           "SKILL.md names no `cairn question open` under a questions field")
+           "[Q#n]" in skill_md and "**questions**" in skill_md,
+           "SKILL.md names no [Q#n] outline line under a questions field")  # 626235419cb6: outline 0.6.2
 
         # 3. flat + semantic lacks land in the SAME refusal
         try:

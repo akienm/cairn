@@ -15,7 +15,10 @@ Teeth, one per falsifier clause:
      script runs;
   4. a first word naming no machine still reaches the device class bin and the bus mouth as before, and
      bin/proofs/test_the_launcher_reads_the_bin_beside_the_code.py passes unchanged;
-  5. `cairn <device>.1 m go a` runs the same machine script with argv a.
+  5. `cairn <device>.1 m go a` runs the same machine script with argv a;
+  6. a word naming both a script in a level's bin/ and a machine at that level runs the script (FIXME 1,
+     measured 2026-12-08: `cairn codemother retire --tooth ...` answered "no such verb 'retire'", because the
+     walk stepped into codemother/machines/retire/ and sent the flags to the bus; retire is the fixture).
 
 Every tooth runs bin/cairn as a subprocess over a scratch CAIRN_INSTANCE_ROOT and a scratch
 CAIRN_CLASS_ROOT from the scratch door; the bus mouth is a stub named by CAIRN_BUS_MOUTH.
@@ -48,6 +51,7 @@ PROVES = {
         "3": "a_machine_word_with_no_script_goes_to_the_device_bus",
         "4": "a_word_naming_no_machine_is_unchanged",
         "5": "the_walk_runs_for_every_instance",
+        "6": "a_bin_script_outranks_a_machine_of_its_name",
     },
     "e6930d1fd92b": {"1": "the_proof_declares_a_budget_over_its_windows_wall"},
 }
@@ -79,6 +83,10 @@ class _World:
         _stub(self.cls / DEV / "bin" / "wave", 'echo "class-wave:$*"')
         _stub(self.cls / DEV / "machines" / "m" / "bin" / "go", 'echo "m-go:$*"; exit 4')
         _stub(self.cls / DEV / "machines" / "m" / "machines" / "n" / "bin" / "go", 'echo "n-go:$*"')
+        # codemother's shape (FIXME 1): bin/retire beside machines/retire/, which has no bin/ of its own
+        _stub(self.cls / DEV / "bin" / "retire", 'echo "class-retire:$*"')
+        (self.cls / DEV / "machines" / "retire").mkdir(parents=True, exist_ok=True)
+        (self.cls / DEV / "machines" / "retire" / "retire.py").write_text("")
         self.log = self.root / "mouth.argv"
         self.mouth = self.root / "mouth"
         _stub(self.mouth, f'printf "%s\\n" "$@" > "{self.log}"; echo "mouth answered"; exit 7')
@@ -140,6 +148,14 @@ def the_walk_runs_for_every_instance() -> None:
            f"rc={r.returncode} out={r.stdout!r} err={r.stderr[-400:]!r} mouth={w.mouth_argv()!r}")
 
 
+def a_bin_script_outranks_a_machine_of_its_name() -> None:
+    w = _World()
+    r = w.cairn(DEV, "retire", "--tooth", "p.py::t", "--ticket", "abc")
+    _check("a_bin_script_outranks_a_machine_of_its_name",
+           r.returncode == 0 and r.stdout == "class-retire:--tooth p.py::t --ticket abc\n" and not w.log.exists(),
+           f"rc={r.returncode} out={r.stdout!r} err={r.stderr[-400:]!r} mouth={w.mouth_argv()!r}")
+
+
 def the_proof_declares_a_budget_over_its_windows_wall() -> None:
     # Ticket e6930d1fd92b: 142s wall on akienlivingroom (30s on Linux) is past the tester's 120s
     # default, where a Windows run times out unran; the declared budget is what the tester reads.
@@ -151,7 +167,8 @@ def the_proof_declares_a_budget_over_its_windows_wall() -> None:
 def main() -> int:
     for fn in (a_machine_word_runs_its_bin, a_nested_machine_word_runs_its_bin,
                a_machine_word_with_no_script_goes_to_the_device_bus, a_word_naming_no_machine_is_unchanged,
-               the_walk_runs_for_every_instance, the_proof_declares_a_budget_over_its_windows_wall):
+               the_walk_runs_for_every_instance, a_bin_script_outranks_a_machine_of_its_name,
+               the_proof_declares_a_budget_over_its_windows_wall):
         fn()
     if FAILURES:
         print(f"RED: {len(FAILURES)} tooth/teeth failed: {FAILURES}")

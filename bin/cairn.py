@@ -293,6 +293,16 @@ def _wire_addressed_instance(device: str, instance: str, first: str) -> None:
             _wire_link(script, inst_bin)
 
 
+def _names_a_machine(level: Path, word: str) -> bool:
+    """Is ``word`` a machine at ``level`` (outline 5.4.3.2)? Only a plain name can be: a word holding a path
+    separator, or ``.``/``..``, is an argument, never a step (ticket 58e8885efb2f). Joined under ``machines/``, an
+    absolute path replaces the whole prefix, so ``cairn test /some/dir`` stepped into /some/dir and sent its
+    words to a bus named 'test' (measured 2026-12-08: tester/proofs/test_cli.py red, 2 teeth), and a
+    ``bin/<word>`` under any directory a caller named would have run."""
+    return (not word.startswith("-") and word not in (".", "..") and Path(word).name == word
+            and (level / "machines" / word.lower()).is_dir())
+
+
 def main(argv: list[str]) -> int:
     if not argv:
         _usage()
@@ -340,7 +350,7 @@ def main(argv: list[str]) -> int:
     # device's bus mouth unchanged, machine words first.
     level, words = CLASS_ROOT / device, list(rest)
     if not (first and _is_script(device_bin / first)):
-        while words and not words[0].startswith("-") and (level / "machines" / words[0].lower()).is_dir():
+        while words and _names_a_machine(level, words[0]):
             level, words = level / "machines" / words[0].lower(), words[1:]
     if level != CLASS_ROOT / device:
         word = level / "bin" / words[0].lower() if words and not words[0].startswith("-") else None

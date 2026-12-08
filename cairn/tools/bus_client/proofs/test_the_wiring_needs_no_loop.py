@@ -12,13 +12,15 @@ proof holds the four clauses of the ticket's falsifier:
   (3) reach('cairn') wires delivery so a request answers, not a timeout: the cairn device, whose
       shim loads from disk like every other device's, answers the heartbeat's ``beat`` (the
       ground loop's own shim retired, ticket 229ee25ff6f0);
-  (4) loop.py and staleness.py do not exist, and the ticket's grep over cairn/, bin/ and
-      skills/ *.py is empty;
+  (4) deleted by ticket dc4621b0e018 (2026-12-07): outline 1.3.7.1.1 says a retirement checks
+      its callers in the same act as the deletion and nothing checks afterwards, because a standing
+      proof that a thing stays gone is history kept as code. That line is the decision for the
+      tooth's removal (corrosion, 17.11.6); the retirement checked its callers when it deleted them;
   (5) the web server's start (listener.main) holds no ground_loop shim in its own roster — a
       held shim is pulsed with the roster, so holding the heartbeat's shim IS a private loop
       (FIXME 2, measured 2026-10-03: the hollow reverted listener.py and no tooth redded).
 
-The grep's pattern is assembled from pieces, so this file is not its own hit. Every face is
+Every face is
 called inside a tooth, never at import, so a build taken away reds teeth instead of crashing
 the runner.
 
@@ -38,12 +40,11 @@ PROVES = {"efb670ff1dd8": {
     "1": "the three faces never import the old loop module",
     "2": "connect_system's roster lists exactly the deviceness members",
     "3": "reach of the heartbeat's own shim answers a request",
-    "4": "loop.py and staleness.py are gone and nothing names them",
     "5": "the web server's start holds no heartbeat shim of its own",
+}, "dc4621b0e018": {
+    "1": "teeth 1, 2, 3 and 5 hold over main, with no stays-gone tooth among them",
 }}
-GL = _REPO / "cairn" / "devices" / "cairn" / "machines" / "ground_loop"
 OLD_LOOP = "cairn.devices.cairn.machines.ground_loop." + "loop"
-PATTERN = "|".join(["GroundLoop" + "Device", "ground_loop" + ".loop", "ground_loop" + ".staleness"])
 FAILURES: list[str] = []
 
 
@@ -109,18 +110,6 @@ def tooth_3(T) -> None:
         ok(T["3"], False, f"{type(e).__name__}: {e}")
 
 
-def tooth_4(T) -> None:
-    gone = [p.name for p in (GL / "loop.py", GL / "staleness.py") if p.exists()]
-    try:
-        out = subprocess.run(["grep", "-rlE", PATTERN, "--include=*.py", "cairn", "bin", "skills"],
-                             capture_output=True, text=True, timeout=120, cwd=str(_REPO))
-        hits = [h for h in out.stdout.split() if h]
-        ok(T["4"], not gone and not hits and out.returncode in (0, 1),
-           f"still standing={gone} grep hits={len(hits)} {hits[:6]}")
-    except Exception as e:  # noqa: BLE001
-        ok(T["4"], False, f"{type(e).__name__}: {e}")
-
-
 _CHILD_LISTENER = f"""
 import sys
 sys.path.insert(0, {str(_REPO)!r})
@@ -153,8 +142,10 @@ def main() -> int:
     tooth_1(T)
     tooth_2(T)
     tooth_3(T)
-    tooth_4(T)
     tooth_5(T)
+    ran = sorted(T)
+    ok(PROVES["dc4621b0e018"]["1"], ran == ["1", "2", "3", "5"] and not FAILURES,
+       f"teeth run {ran}; failures {len(FAILURES)}")
     return _verdict()
 
 
@@ -165,7 +156,7 @@ def _verdict() -> int:
         for f in FAILURES:
             print(f"  - {f}")
         return 1
-    print("GREEN — no private loop, the roster is deviceness, reach answers, the loop is gone.")
+    print("GREEN — no private loop, the roster is deviceness, reach answers.")
     return 0
 
 

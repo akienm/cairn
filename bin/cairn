@@ -33,6 +33,28 @@
 # device homes.
 set -euo pipefail
 
+# THE ONE EXEC OF THE DISPATCHER (outline 5.4.3.8): both the hook path and the full launch below
+# leave through here, so bin/cairn hands every typed word to bin/cairn.py by exactly one door.
+_launch() { exec "$_py" "$HERE/cairn.py" "$@"; }
+
+# THE HOOK PATH (ticket d14c4d56cbea): `cairn hook <script|-m module> [args]` is how every Claude
+# Code hook launches. Claude Code blocks only on exit 2 and lets any other non-zero through, so a
+# gate that cannot find Cairn's interpreter exits 2 here, naming it, and never falls back to a
+# python3 on PATH. It runs first and forks nothing (OSTYPE, not uname): every tool call pays this
+# path, and a hook needs only the interpreter, never the floor.
+if [[ "${1:-}" == hook ]]; then
+  case "$OSTYPE" in
+    msys*|cygwin*) export PYTHONUTF8=1; _py="${CAIRN_VENV:-$HOME/.cairn/venv}/Scripts/python.exe" ;;
+    *)             _py="${CAIRN_VENV:-$HOME/.cairn/venv}/bin/python3" ;;
+  esac
+  [[ -x "$_py" ]] || { echo "cairn: hook: Cairn's interpreter $_py is absent; the hook did not run" >&2; exit 2; }
+  _src="${BASH_SOURCE[0]}"
+  [[ -L "$_src" ]] && _src="$(readlink -f "$_src")"
+  [[ "$_src" == */* ]] || _src="./$_src"
+  HERE="${_src%/*}"
+  _launch "$@"
+fi
+
 # Windows (Git Bash): Python's default text encoding is the ANSI code page (cp1252), which cannot
 # read or write the UTF-8 the charters and records are in. Measured: UnicodeDecodeError 0x90/0x8f/0x9d
 # and UnicodeEncodeError U+2192/U+2693. Python in UTF-8 mode fixes every site and subprocess at once;
@@ -317,4 +339,4 @@ fi
 # the bash floor (outline 5.4.3.8.1) and execs the venv python on it with the typed argv verbatim.
 _py="$CAIRN_VENV/$CAIRN_VENV_BIN/$CAIRN_VENV_PY"
 [[ -x "$_py" ]] || _py="$(command -v python3 || command -v python)"
-exec "$_py" "$HERE/cairn.py" "$@"
+_launch "$@"

@@ -90,7 +90,12 @@ def cross(ticket_id: str, target: str, *, actor: str, why: str,
     if new != t["workflow_and_state"]:
         fresh = ticket_file.read_ticket(tp)  # emit may have written the fixme list (5a2a8f45177a)
         fresh["workflow_and_state"] = new
-        ticket_file.rewrite_ticket(tp, fresh, verb="cast", why=why)
+        # Through codemother's commons machine (ticket a624b1c9c844, outline 9.4.15): a house
+        # ticket's cursor lands as her commit, never as a local write left uncommitted (measured
+        # 2026-12-07, 4dab538ae85f's SUPERSEDED cursor). A ticket under any other root is written
+        # locally by the artifact door and asks nothing.
+        from cairn.devices.codemother.tools.commons_client.client import write_all
+        write_all(ticket_file.rewrite_writes(tp, fresh, verb="cast"), why)
     return new
 
 

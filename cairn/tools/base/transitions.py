@@ -1886,9 +1886,11 @@ def _write_fixme(ticket: str, missing: list[str], target: str) -> None:
         doc = _tf.read_ticket(found)
         doc["fixme"] = [{"n": i, "kind": "hand_kickback", "missing": m}
                         for i, m in enumerate(missing, 1)]
-        _tf.rewrite_ticket(found, doc, verb="cast",
-                                   why=f"{ticket}: hand kick-back into {target} — "
-                                       f"{len(missing)} missing")
+        # Through codemother's commons machine (ticket a624b1c9c844, outline 9.4.15); imported
+        # here, so the module's import closure stays off the bus.
+        from cairn.devices.codemother.tools.commons_client.client import write_all
+        write_all(_tf.rewrite_writes(found, doc, verb="cast"),
+                  f"{ticket}: hand kick-back into {target} — {len(missing)} missing")
     except Exception as exc:  # noqa: BLE001 — see the docstring
         print(f"emit: {ticket} entered {target} but its fixme write failed: "
               f"{type(exc).__name__}: {exc}", file=sys.stderr)

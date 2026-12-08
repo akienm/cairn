@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_light_modules_keep_the_crossing_off_the_inspector_path.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-03T17:25:20",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-08T12:42:55",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 17.971,
+      "wall_s": 12.888,
       "stdout_tail": "  PASS  test_the_grammar_loads_nothing_that_posts  — grammar stray []; diagnostic/system_word stray []\n  PASS  test_the_ticket_file_never_reaches_the_crossing\n  PASS  test_transitions_reexports_the_one_definition  — not the same object: []; EntryGateRed under the moved IllegalTransition: True\n  PASS  test_the_base_edges_no_longer_import_transitions  — {}\n  PASS  test_the_charter_declares_both_modules  — missing []\n  PASS  test_ticket_file_holds_the_one_patch_point  — transitions carries its own _TICKETS: False; reached through transitions: []\n\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
@@ -19,14 +19,24 @@
         "test_ticket_file_holds_the_one_patch_point"
       ],
       "teeth_red": [],
-      "test": "test-f03260290ab7",
+      "test": "test-2ec0bd7940d9",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "2b46eb8302a16340b83f4a13806d1a3fac8ce7e8c38ab18034d273f257cedd9e",
@@ -35,23 +45,17 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
           "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-f03260290ab7",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2ec0bd7940d9",
       "scans": [
         "cairn/tools/base/intention+why.json"
       ],
-      "source_fingerprint": "800eb9cc6f8537e3d9e0a00b6db75045bf1dfe4e14a263e76ad452e14d6e64e6",
+      "source_fingerprint": "f66262bb83f6b5487c70555c3757ac42457c80d700b7d2f8475795369275dad0",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
         "cairn/tools/base/diagnostic.py",
@@ -64,7 +68,7 @@
         "cairn/tools/base/workflow_grammar.py"
       ],
       "reached": {
-        "cairn/devices/tester": "fbb2cd19d65cfc7e02e1690dc2223f24e662571420c0488a70037f674ce0d404",
+        "cairn/devices/tester": "21dee05e48439d6610ec51af84965816e02f427a236e554cf1ea08afd7b7ff1d",
         "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
         "cairn/tools/import_sieve": "24affc98c2661117eee57acc913d97ef89ea948b25788401a1c705e61ffc9f11",
@@ -73,7 +77,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2571147-wlbd2ufe/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2525669-n0afm8ia/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -82,16 +86,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 159835526,
-          "disk_bytes": 216317952,
-          "entries": 22130,
+          "bytes": 190345385,
+          "disk_bytes": 255451136,
+          "entries": 25704,
           "builds": 1,
-          "reuses": 2
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-f03260290ab7/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2ec0bd7940d9/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

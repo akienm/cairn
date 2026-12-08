@@ -105,10 +105,10 @@ def test_reads():
 '''
     assert _red(_world(imported)) == [], _red(_world(imported))
     temp = HEAD + '''
-import tempfile
+from cairn.tools.scratch.scratch import scratch_dir
 
 def test_reads():
-    d = Path(tempfile.mkdtemp())
+    d = scratch_dir("testing-nothing-here-")
     (d / "x.json").write_text("{}")
     (d / "x.json").read_text()
     open(Path("/tmp") / "testing-nothing-here.txt").read()

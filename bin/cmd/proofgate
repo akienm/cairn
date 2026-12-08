@@ -56,7 +56,8 @@ import sys
 from pathlib import Path
 
 _REPO_ROOT = Path(__file__).resolve().parents[2]
-_CAIRN = f"{_REPO_ROOT}/bin/cairn"
+# POSIX spelling: Git Bash eats a Windows backslash root, exit 127 (ticket 9157e6a83ff9)
+_CAIRN = f"{_REPO_ROOT.as_posix()}/bin/cairn"
 
 PYTEST_WORDS = {"pytest", "py.test"}
 SHELLS = {"bash", "sh", "zsh", "dash"}

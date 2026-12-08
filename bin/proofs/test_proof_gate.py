@@ -108,7 +108,7 @@ def _hook(command: str, tool: str = "Bash") -> subprocess.CompletedProcess:
 
 
 def _wrapped(command: str) -> str:
-    return f"{_REPO_ROOT}/bin/cairn test --exec {shlex.quote(command)}"
+    return f"{_REPO_ROOT.as_posix()}/bin/cairn test --exec {shlex.quote(command)}"
 
 
 def _rewritten(command: str) -> str:

@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import json
 import os
+import shlex
 import shutil
 import subprocess
 import sys
@@ -39,7 +40,8 @@ PROVES = {
     "2": "test_a_door_write_is_not_named_and_a_hand_write_after_it_is",
     "3": "test_a_non_record_is_not_named_beside_a_record_that_is",
     "4": "test_the_gate_is_registered_after_bash",
-}}
+},
+    "9157e6a83ff9": {"2": "test_the_script_command_survives_bash_word_splitting"}}
 
 RECORD = "troubles/a-scratch-trouble.json"
 
@@ -82,7 +84,8 @@ def _run(command: str, roots: dict) -> None:
 def _script(tmp: Path, target: Path, body: str) -> str:
     s = tmp / "w.py"
     s.write_text("import pathlib\npathlib.Path(%r).write_text(%r)\n" % (str(target), body))
-    return "%s %s" % (sys.executable, s)
+    # quoted POSIX paths: Git Bash eats an unquoted Windows backslash path (9157e6a83ff9)
+    return "%s %s" % (shlex.quote(Path(sys.executable).as_posix()), shlex.quote(s.as_posix()))
 
 
 def _door_write(target: Path, body: str, roots: dict) -> None:
@@ -90,6 +93,18 @@ def _door_write(target: Path, body: str, roots: dict) -> None:
             "d.write(%r, %r, verb='cast', why='proof 7989bb520e14')" % (str(target), body))
     subprocess.run([sys.executable, "-c", code], check=True, env=_env(roots), cwd=str(REPO),
                    timeout=60)
+
+
+def test_the_script_command_survives_bash_word_splitting(tmp_path):
+    """Ticket 9157e6a83ff9: the command handed to bash -c reaches it as existing POSIX paths;
+    an unquoted backslash path is eaten by Git Bash and the run exits 127."""
+    target = tmp_path / "t.json"
+    cmd = _script(tmp_path, target, _body(1))
+    words = subprocess.run([BASH, "-c", "printf '%%s\n' %s" % cmd], capture_output=True,
+                           text=True, timeout=60).stdout.splitlines()
+    assert len(words) == 2, ("bash split the command into", words)
+    for w in words:
+        assert "\\" not in w and Path(w).is_file(), ("bash cannot find", w, cmd)
 
 
 def test_a_script_file_write_passes_before_and_is_named_after(tmp_path):

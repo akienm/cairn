@@ -12,7 +12,8 @@ out (``CAIRN_BUS_HOME=<scratch home>``), and sends no shutdown.
      live bus meets a foreign root: BusStale names both roots and CAIRN_BUS_HOME, no shutdown;
   2. test_the_house_root_still_replaces_the_live_bus: the house root's client still shuts it down;
   3. test_a_foreign_root_at_a_scratch_home_still_replaces: a scratch home is the caller's own;
-  4. test_no_resolvable_house_root_replaces_as_today: no env, no editable install: as before.
+  4. test_no_resolvable_house_root_replaces_as_today: no env, no editable install: the caller's own
+     root still replaces (ticket df67dc4d0e0b closed the fail-open: any other root now refuses).
 
 The wire is replaced for the call (remote.exchange records and answers, so nothing dials),
 ``subprocess.run`` is replaced so no systemctl runs, and ``_spawn`` raises, so a build that
@@ -117,7 +118,7 @@ def test_no_resolvable_house_root_replaces_as_today(monkeypatch):
     def no_distribution(name):
         raise remote.importlib.metadata.PackageNotFoundError(name)
     monkeypatch.setattr(remote.importlib.metadata, "distribution", no_distribution)
-    remote._replace(remote._live_home())
+    remote._replace(remote._live_home(), str(remote._CLASS_ROOT))
     assert _shutdowns(sent) == 1, f"with no house root the stale bus was not replaced: {sent!r}"
 
 

@@ -465,7 +465,7 @@ def ensure_bus(home: str | Path | None = None, *, scratch: bool = False,
 def _house_root() -> Path | None:
     """The checkout this box's live bus belongs to (ticket 3deafc9e36de): env
     ``CAIRN_BUS_CLIENT_HOUSE_ROOT``, else the editable install's ``direct_url.json``. None when
-    neither resolves, and the replace then proceeds as it always did."""
+    neither resolves; the guard then fails closed (ticket df67dc4d0e0b)."""
     env = os.environ.get("CAIRN_BUS_CLIENT_HOUSE_ROOT")
     if env:
         return Path(env).expanduser().resolve()
@@ -485,12 +485,21 @@ def _refuse_a_foreign_replace(home: Path, live_root: str | None) -> None:
     3deafc9e36de). Measured 2026-11-12: an old-sha or worktree run on the live HOME found the
     house bus stale to it, replaced it, and every other client on the box was then served by
     the throwaway checkout's code. At the live home a foreign class root raises, loudly
-    (Law 7), naming the live bus's root, the house root and its own, and the way out."""
-    house = _house_root()
-    if house is None or Path(home).expanduser().resolve() != _live_home().resolve():
+    (Law 7), naming the live bus's root, the house root and its own, and the way out.
+
+    FAILS CLOSED (ticket df67dc4d0e0b): measured 2026-12-07, ``_house_root()`` is None on the
+    fleet's boxes (no env, an egg-info install), and the guard used to return early, so a worktree
+    client replaced the live bus anyway. With no house root, the only client that replaces is one
+    whose own class root is the root the stale bus serves (the same checkout, newer code)."""
+    if Path(home).expanduser().resolve() != _live_home().resolve():
         return
     mine = Path(_CLASS_ROOT).resolve()
-    if mine == house:
+    house = _house_root()
+    if house is None:
+        if live_root and Path(live_root).expanduser().resolve() == mine:
+            return
+        house = "unresolved: no CAIRN_BUS_CLIENT_HOUSE_ROOT and no editable install"
+    elif mine == house:
         return
     raise BusStale(f"the live bus at {home} serves {live_root or 'another root'} (house root "
                    f"{house}); this client runs from {mine}, a different checkout, so it will "

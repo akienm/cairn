@@ -34,6 +34,9 @@ if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
 from cairn.tools.base.script_argv import bash_script_argv  # noqa: E402
+
+# Ticket e6930d1fd92b: every tooth spawns bin/cairn; 142s wall on Windows, 30s on Linux.
+PROOF_TIMEOUT_S = 300
 CAIRN = REPO / "bin" / "cairn"
 DEV = "testing-mw-device"
 STANDING = ["bin/proofs/test_the_launcher_reads_the_bin_beside_the_code.py"]
@@ -46,6 +49,7 @@ PROVES = {
         "4": "a_word_naming_no_machine_is_unchanged",
         "5": "the_walk_runs_for_every_instance",
     },
+    "e6930d1fd92b": {"1": "the_proof_declares_a_budget_over_its_windows_wall"},
 }
 
 FAILURES: list[str] = []
@@ -136,10 +140,18 @@ def the_walk_runs_for_every_instance() -> None:
            f"rc={r.returncode} out={r.stdout!r} err={r.stderr[-400:]!r} mouth={w.mouth_argv()!r}")
 
 
+def the_proof_declares_a_budget_over_its_windows_wall() -> None:
+    # Ticket e6930d1fd92b: 142s wall on akienlivingroom (30s on Linux) is past the tester's 120s
+    # default, where a Windows run times out unran; the declared budget is what the tester reads.
+    budget = globals().get("PROOF_TIMEOUT_S")
+    _check("the_proof_declares_a_budget_over_its_windows_wall",
+           isinstance(budget, int) and budget >= 240, f"PROOF_TIMEOUT_S={budget!r}")
+
+
 def main() -> int:
     for fn in (a_machine_word_runs_its_bin, a_nested_machine_word_runs_its_bin,
                a_machine_word_with_no_script_goes_to_the_device_bus, a_word_naming_no_machine_is_unchanged,
-               the_walk_runs_for_every_instance):
+               the_walk_runs_for_every_instance, the_proof_declares_a_budget_over_its_windows_wall):
         fn()
     if FAILURES:
         print(f"RED: {len(FAILURES)} tooth/teeth failed: {FAILURES}")

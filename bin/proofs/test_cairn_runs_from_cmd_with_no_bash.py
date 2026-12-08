@@ -10,6 +10,12 @@ Outline 5.4.3.8: the launcher is Python, run by Cairn's own interpreter, so Wind
   3. a verb the launcher exits 1 on (`probescan` with no target) exits 1 through cairn.cmd with the same stderr
      first line as the bash launcher.
 
+Ticket cda2dec497f1: the proof reads bin/cairn.cmd as text and imports nothing that names it, so an
+edit to cairn.cmd left this seal standing (measured 2026-12-08 by build_inspector's
+a_proof_declares_what_it_reads_as_text). SCANS declares it, and
+
+  4. SCANS declares bin/cairn.cmd, the one repo file this proof reads as text. Runs on any OS.
+
     python3 bin/proofs/test_cairn_runs_from_cmd_with_no_bash.py
 """
 from __future__ import annotations
@@ -29,7 +35,11 @@ PROVES = {"380d524e6e9c": {
     "1": "tooth_1_help_runs_from_cmd_with_no_bash_on_path",
     "2": "tooth_2_cairn_cmd_names_no_bash",
     "3": "tooth_3_a_verb_that_exits_1_exits_1",
-}}
+},
+    "cda2dec497f1": {"1": "tooth_4_scans_declares_the_cmd_it_reads"},
+}
+
+SCANS = ["bin/cairn.cmd"]
 
 _CMD = REPO / "bin" / "cairn.cmd"
 _CMD_EXE = os.environ.get("COMSPEC", "cmd.exe")
@@ -91,8 +101,13 @@ def tooth_3_a_verb_that_exits_1_exits_1() -> None:
     assert first(cmd) == first(bash), (first(cmd), first(bash))
 
 
+def tooth_4_scans_declares_the_cmd_it_reads() -> None:
+    declared = [REPO / p for p in SCANS]
+    assert _CMD in declared, f"SCANS {SCANS} does not declare {_CMD.relative_to(REPO).as_posix()}, which this proof reads as text"
+
+
 TEETH = [tooth_1_help_runs_from_cmd_with_no_bash_on_path, tooth_2_cairn_cmd_names_no_bash,
-         tooth_3_a_verb_that_exits_1_exits_1]
+         tooth_3_a_verb_that_exits_1_exits_1, tooth_4_scans_declares_the_cmd_it_reads]
 
 
 def main() -> int:

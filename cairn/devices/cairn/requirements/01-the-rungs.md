@@ -36,12 +36,17 @@
         charter) is not a caller. Nothing checks afterwards. Why? Naming is history;
         only a caller breaks, and a caller that comes later breaks loudly on its own.
         A standing proof that a thing stays gone is history kept as code.
-        [Q#256: a deleted name that a later caller would use silently, such as an env
-        var nobody reads anymore, gets no check either? The retired-spelling rows for
-        CAIRN_CONSTRAIN_FLOOR_RUNNING (446e42bb2b17) and CairnComponentOutline.txt
-        (e4a12d8e0cbf) are deleted under this line; if the answer is no, they return.
-        - akienasus_cc_0]
+        This holds for a name a later caller would use silently, such as an env
+        var, too. -amm
         - 1.3.7.1.1.1 `cairn codemother retire <path>...` does the deletion. It runs
           the proofs of the files that name the target, before and after moving it
           aside. A proof that turns red is a caller, and the target goes back. Why?
           Running a proof tells a caller from a mention; reading the text cannot.
+        - 1.3.7.1.1.2 Deleting or renaming a name greps for every instance of it,
+          as a prebuild step of the deleting ticket. Open tickets that still use
+          the old name are updated to the new one; where it is unclear what to do
+          with an instance, a question is opened at the line it bears on. Why? The
+          change is managed in the act, not guarded afterwards: when
+          CairnComponentOutline went away from the commons and outline.md took its
+          place in his temp folder, the change was handled intelligently once and
+          kept up as we go. Any name change should be similar. -amm

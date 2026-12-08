@@ -2050,20 +2050,21 @@ def test_a_refused_boat_LANDS_AT_FIXME_carrying_every_lack():
 def test_a_refused_boat_has_its_fixme_list_WRITTEN_ONCE():
     """Ticket 44cc43080f93. emit writes the fixme list on a hand kick-back; clearance writes
     its own, so it passes ``write_fixme=False`` and the list is written exactly once, with the
-    lack kinds — never a second, ``hand_kickback`` list over it."""
+    lack kinds — never a second, ``hand_kickback`` list over it. The spy counts rewrite_writes,
+    the writes clearance hands the commons client since 53aad709eac7."""
     writes = []
-    real = _tfile.rewrite_ticket
+    real = _tfile.rewrite_writes
 
     def counting(plan, doc, **kw):
         if "fixme" in doc:
             writes.append([e.get("kind") for e in doc["fixme"]])
         return real(plan, doc, **kw)
 
-    _tfile.rewrite_ticket = counting
+    _tfile.rewrite_writes = counting
     try:
         exc, _, _, _ = _refuse_at_proved("fixmeonce00a")
     finally:
-        _tfile.rewrite_ticket = real
+        _tfile.rewrite_writes = real
     assert isinstance(exc, _built("Uncovered")), f"the refusal must still raise: {exc!r}"
     assert len(writes) == 1, f"the fixme list must be written exactly once: {writes}"
     assert "hand_kickback" not in writes[0], writes

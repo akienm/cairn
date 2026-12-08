@@ -1,27 +1,37 @@
 [
   {
     "claim": "proof test_clearance_writes_every_fixture_lf.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-03T17:02:10",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-08T08:11:56",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.062,
+      "wall_s": 0.072,
       "stdout_tail": "  green  every_write_text_in_test_clearance_passes_newline_lf\n\n1/1 teeth green",
       "stderr_tail": "",
       "teeth_green": [
         "every_write_text_in_test_clearance_passes_newline_lf"
       ],
       "teeth_red": [],
-      "test": "test-420dfe89d19d",
+      "test": "test-5e9c1c70a68b",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "80efd805d56575bdc3efae855d527b325a56cd3c8365db5758ba2acab9bece83",
@@ -30,34 +40,27 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-420dfe89d19d",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-5e9c1c70a68b",
       "scans": [
         "cairn/devices/codemother/machines/clearance/proofs/test_clearance.py"
       ],
-      "source_fingerprint": "2fc8fc10d271ffcff8c99b55e3ca50887af7104566a45cfead50a7462300029d",
+      "source_fingerprint": "0f0b6e0c80277fd988b9e6e48551818036a6000bf71ad046b1b38861746b5d04",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/clearance/proofs/test_clearance.py",
         "cairn/devices/codemother/machines/clearance/proofs/test_clearance_writes_every_fixture_lf.py"
       ],
       "reached": {
-        "cairn/devices/tester": "fbb2cd19d65cfc7e02e1690dc2223f24e662571420c0488a70037f674ce0d404"
+        "cairn/devices/tester": "21dee05e48439d6610ec51af84965816e02f427a236e554cf1ea08afd7b7ff1d"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2553639-e2zi6v88/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2376654-vn2z6v68/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -66,16 +69,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 159788514,
-          "disk_bytes": 216268800,
-          "entries": 22127,
+          "bytes": 190181497,
+          "disk_bytes": 255238144,
+          "entries": 25679,
           "builds": 1,
           "reuses": 1
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-420dfe89d19d/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-5e9c1c70a68b/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

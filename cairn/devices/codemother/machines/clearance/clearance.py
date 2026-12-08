@@ -1234,7 +1234,7 @@ def _send_to_fixme(workflow_str: str, boat_id: str, lacks: list[dict], *, actor:
         commit_note = f" Its crossing records were not committed ({type(exc).__name__}: {exc})."
     roots = _crossing_roots()
     tickets = (Path(roots["commons"]) / "tickets") if roots else Path(TICKETS_DIR)
-    from cairn.tools.base.ticket_file import find_ticket, read_ticket, rewrite_ticket
+    from cairn.tools.base.ticket_file import find_ticket, read_ticket, rewrite_writes
     found = find_ticket(boat_id, tickets)
     if found is None:
         return (f"The boat was sent to FIXME ({new}) but its ticket did not resolve to one file "
@@ -1244,10 +1244,13 @@ def _send_to_fixme(workflow_str: str, boat_id: str, lacks: list[dict], *, actor:
         doc["workflow_and_state"] = new
         doc["fixme"] = [{"n": i, "kind": one["kind"], "missing": one["why"]}
                         for i, one in enumerate(lacks, 1)]
-        rewrite_ticket(found, doc, verb="cast",
-               why=f"{boat_id}: {why}" if why else (
-                   f"{boat_id}: clearance refused at PROVED — sent to FIXME with "
-                   f"{len(lacks)} missing"))
+        # A house ticket lands through codemother's commons machine, the one writer of the
+        # house commons (outline 9.4.15, ticket 53aad709eac7); any other root is written locally.
+        from cairn.devices.codemother.tools.commons_client.client import write_all
+        write_all(rewrite_writes(found, doc, verb="cast"),
+                  f"{boat_id}: {why}" if why else (
+                      f"{boat_id}: clearance refused at PROVED — sent to FIXME with "
+                      f"{len(lacks)} missing"))
     except Exception as exc:  # noqa: BLE001 — see the docstring
         return (f"The boat was sent to FIXME ({new}) but its ticket write failed "
                 f"({type(exc).__name__}: {exc}).")

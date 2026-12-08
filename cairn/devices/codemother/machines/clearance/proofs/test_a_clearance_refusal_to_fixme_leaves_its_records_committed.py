@@ -114,11 +114,14 @@ def test_a_refusal_to_fixme_leaves_its_records_committed():
 
 
 def test_the_refusal_still_raises_no_trouble_and_writes_the_lacks():
-    """Clause 2: still no ticket trouble (973574dddb77), and the lacks still land on the ticket."""
+    """Clause 2: still no ticket trouble (973574dddb77), and the lacks still land on the ticket.
+
+    The spy watches rewrite_writes, the writes the refusal hands the commons client since
+    53aad709eac7 moved it off rewrite_ticket; the claim is unchanged."""
     import cairn.tools.base.diagnostic as diag
     import cairn.tools.base.ticket_file as tf
     seen: list[dict] = []
-    real_rewrite, real_raise = tf.rewrite_ticket, diag.DiagnosticBase.raise_trouble
+    real_rewrite, real_raise = tf.rewrite_writes, diag.DiagnosticBase.raise_trouble
 
     def spy(plan, doc, **kw):
         seen.append(doc)
@@ -127,13 +130,13 @@ def test_the_refusal_still_raises_no_trouble_and_writes_the_lacks():
     def no_trouble(self, identity, **kw):
         raise AssertionError(f"the refusal raised a trouble: {identity}")
 
-    tf.rewrite_ticket, diag.DiagnosticBase.raise_trouble = spy, no_trouble
+    tf.rewrite_writes, diag.DiagnosticBase.raise_trouble = spy, no_trouble
     try:
         with _world() as w:
             w["cl"]._send_to_fixme(_WF, _TID, _LACKS, actor="codemother",
                                    history_path=w["history"], state_path=w["state"])
     finally:
-        tf.rewrite_ticket, diag.DiagnosticBase.raise_trouble = real_rewrite, real_raise
+        tf.rewrite_writes, diag.DiagnosticBase.raise_trouble = real_rewrite, real_raise
     assert seen, "the refusal never wrote the ticket"
     fixme = seen[-1].get("fixme") or []
     assert fixme == [{"n": 1, "kind": "coverage", "missing": "clause 2 has no tooth"}], seen[-1]

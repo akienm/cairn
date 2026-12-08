@@ -6257,6 +6257,369 @@ def the_ground_loop_starts_only_in_the_base(row: dict, comp_dir: Path) -> list[d
             for s in _loopstart_sites(repo_root) if s["row"] == here]
 
 
+def _text_read_resolve(node, env: dict, proof: str, depth: int = 0):
+    """A path expression in a proof, evaluated statically: ``("path", abs)``, ``("glob", abs
+    pattern)``, a plain ``("str", s)``, or None when it is built at runtime (an f-string, a
+    call result, a name bound to something else). Only the anchors proofs are measured to use
+    resolve: ``Path(__file__)`` and its ``.resolve()``/``.parent``/``.parents[k]``, ``/`` and
+    ``os.path.join`` over string constants, and names bound to those."""
+    import ast as _ast
+    import os as _os
+    if node is None or depth > 40:
+        return None
+    r = lambda n: _text_read_resolve(n, env, proof, depth + 1)  # noqa: E731
+
+    def as_path(v):
+        if v is None:
+            return None
+        if v[0] in ("path", "glob"):
+            return v
+        if v[0] == "str" and _os.path.isabs(v[1]):
+            return ("path", _os.path.normpath(v[1]))
+        return None
+
+    def join(base, tail):
+        b = as_path(base)
+        if b is None or tail is None or tail[0] != "str":
+            return None
+        if b[0] == "glob":
+            return ("glob", b[1] + "/" + tail[1])
+        return ("path", _os.path.normpath(_os.path.join(b[1], tail[1])))
+
+    if isinstance(node, _ast.Constant) and isinstance(node.value, str):
+        return ("str", node.value)
+    if isinstance(node, _ast.Name):
+        if node.id == "__file__":
+            return ("path", proof)
+        if node.id in env:
+            bound = env[node.id]
+            if isinstance(bound, tuple):   # a loop variable bound to a glob, already resolved
+                return bound
+            return r(bound)
+        return None
+    if isinstance(node, _ast.BinOp) and isinstance(node.op, _ast.Div):
+        return join(r(node.left), r(node.right))
+    if isinstance(node, _ast.Attribute):
+        if node.attr == "parent":
+            v = as_path(r(node.value))
+            return ("path", _os.path.dirname(v[1])) if v and v[0] == "path" else None
+        if node.attr == "__file__":
+            return None
+        return None
+    if isinstance(node, _ast.Subscript) and isinstance(node.value, _ast.Attribute) \
+            and node.value.attr == "parents":
+        v = as_path(r(node.value.value))
+        k = node.slice
+        if v and v[0] == "path" and isinstance(k, _ast.Constant) and isinstance(k.value, int):
+            p = _os.path.dirname(v[1])
+            for _ in range(k.value):
+                p = _os.path.dirname(p)
+            return ("path", p)
+        return None
+    if isinstance(node, _ast.Call):
+        f = node.func
+        name = f.id if isinstance(f, _ast.Name) else (f.attr if isinstance(f, _ast.Attribute) else None)
+        if name in ("Path", "PurePath", "PosixPath") and node.args:
+            out = as_path(r(node.args[0])) or r(node.args[0])
+            for a in node.args[1:]:
+                out = join(out, r(a))
+            return as_path(out)
+        if isinstance(f, _ast.Attribute) and name in ("resolve", "absolute") and not node.args:
+            return as_path(r(f.value))
+        if name in ("str", "fspath", "abspath", "realpath", "normpath") and len(node.args) == 1:
+            return r(node.args[0])
+        if name == "dirname" and len(node.args) == 1:
+            v = as_path(r(node.args[0]))
+            return ("path", _os.path.dirname(v[1])) if v and v[0] == "path" else None
+        if name == "join" and isinstance(f, _ast.Attribute) and node.args \
+                and isinstance(f.value, _ast.Attribute) and f.value.attr == "path":
+            out = r(node.args[0])
+            for a in node.args[1:]:
+                out = join(out, r(a))
+            return out
+        if name == "joinpath" and isinstance(f, _ast.Attribute):
+            out = r(f.value)
+            for a in node.args:
+                out = join(out, r(a))
+            return out
+    return None
+
+
+def _text_read_glob(node, env: dict, proof: str):
+    """The pattern a loop iterates when its iterable is ``<path>.glob(pat)``/``.rglob(pat)``/
+    ``glob.glob(<path>)``, possibly wrapped in ``sorted``/``list``; None otherwise."""
+    import ast as _ast
+    while isinstance(node, _ast.Call) and isinstance(node.func, _ast.Name) \
+            and node.func.id in ("sorted", "list", "set", "tuple") and node.args:
+        node = node.args[0]
+    if not isinstance(node, _ast.Call) or not isinstance(node.func, _ast.Attribute):
+        return None
+    attr = node.func.attr
+    if attr in ("glob", "rglob") and node.args:
+        pat = _text_read_resolve(node.args[0], env, proof)
+        base = _text_read_resolve(node.func.value, env, proof)
+        if isinstance(node.func.value, _ast.Name) and node.func.value.id == "glob":
+            v = pat if pat and pat[0] in ("path", "glob") else None
+            return ("glob", v[1]) if v else None
+        if base is None or base[0] != "path" or pat is None or pat[0] != "str":
+            return None
+        return ("glob", base[1] + "/" + ("**/" if attr == "rglob" else "") + pat[1])
+    return None
+
+
+_TEXT_READ_ATTRS = ("read_text", "read_bytes")
+
+
+def _text_reads_of(source: str, proof: str) -> tuple[list[tuple[int, tuple]], int]:
+    """Each text read in a proof's source as ``(line, resolved)``, and the count of reads whose
+    path could not be resolved statically (the residue: built at runtime, never claimed)."""
+    import ast as _ast
+    tree = _ast.parse(source)
+    module_env: dict = {}
+    for n in tree.body:
+        if isinstance(n, _ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], _ast.Name):
+            module_env[n.targets[0].id] = n.value
+        elif isinstance(n, _ast.AnnAssign) and isinstance(n.target, _ast.Name) and n.value is not None:
+            module_env[n.target.id] = n.value
+    scopes = [(tree, module_env)]
+    for fn in _ast.walk(tree):
+        if isinstance(fn, (_ast.FunctionDef, _ast.AsyncFunctionDef)):
+            local = dict(module_env)
+            params = {a.arg for a in fn.args.args + fn.args.kwonlyargs + fn.args.posonlyargs}
+            for p in params:
+                local.pop(p, None)
+            scopes.append((fn, local))
+    reads, residue, seen = [], 0, set()
+    for scope, env in scopes:
+        body = scope.body
+        stack = list(body)
+        nodes = []
+        while stack:                       # this scope's nodes, never a nested function's
+            n = stack.pop(0)
+            nodes.append(n)
+            for c in _ast.iter_child_nodes(n):
+                if not isinstance(c, (_ast.FunctionDef, _ast.AsyncFunctionDef, _ast.ClassDef, _ast.Lambda)):
+                    stack.append(c)
+        for n in nodes:                    # bind locals and loop variables first
+            if scope is not tree and isinstance(n, _ast.Assign) and len(n.targets) == 1 \
+                    and isinstance(n.targets[0], _ast.Name):
+                env[n.targets[0].id] = n.value
+            if isinstance(n, (_ast.For, _ast.comprehension)) and isinstance(n.target, _ast.Name):
+                g = _text_read_glob(n.iter, env, proof)
+                if g is not None:
+                    env[n.target.id] = g
+                else:
+                    env.pop(n.target.id, None)
+        for n in nodes:
+            if not isinstance(n, _ast.Call) or id(n) in seen:
+                continue
+            target = None
+            f = n.func
+            if isinstance(f, _ast.Attribute) and f.attr in _TEXT_READ_ATTRS:
+                target = f.value
+            elif isinstance(f, _ast.Attribute) and f.attr == "open" and not _text_read_writes(n, 0):
+                if not (isinstance(f.value, _ast.Name) and f.value.id in ("os", "io", "codecs")):
+                    target = f.value
+                elif n.args:
+                    target = n.args[0] if not _text_read_writes(n, 1) else None
+            elif isinstance(f, _ast.Name) and f.id == "open" and n.args and not _text_read_writes(n, 1):
+                target = n.args[0]
+            if target is None:
+                continue
+            seen.add(id(n))
+            v = _text_read_resolve(target, env, proof)
+            if v is None or v[0] == "str" and not v[1]:
+                residue += 1
+                continue
+            reads.append((n.lineno, v))
+    return reads, residue
+
+
+def _text_read_writes(call, mode_pos: int) -> bool:
+    """Whether an ``open`` call opens for writing: its mode (positional ``mode_pos`` or the
+    ``mode=`` keyword) carries w, a, x or +."""
+    import ast as _ast
+    mode = call.args[mode_pos] if len(call.args) > mode_pos else None
+    for k in call.keywords:
+        if k.arg == "mode":
+            mode = k.value
+    return isinstance(mode, _ast.Constant) and isinstance(mode.value, str) \
+        and any(c in mode.value for c in "wax+")
+
+
+def _text_read_imports(source: str, proof: str, repo: str) -> set:
+    """The repo files a proof imports by name or loads by path (``spec_from_file_location``),
+    repo-relative: what its seal's closure already holds, so a text read of one is covered."""
+    import ast as _ast
+    import os as _os
+    out = set()
+    tree = _ast.parse(source)
+
+    def mod(dotted: str):
+        base = _os.path.join(repo, *dotted.split("."))
+        for cand in (base + ".py", _os.path.join(base, "__init__.py")):
+            if _os.path.isfile(cand):
+                out.add(_os.path.relpath(cand, repo).replace(_os.sep, "/"))
+    for n in _ast.walk(tree):
+        if isinstance(n, _ast.Import):
+            for a in n.names:
+                mod(a.name)
+        elif isinstance(n, _ast.ImportFrom) and n.module and not n.level:
+            mod(n.module)
+            for a in n.names:
+                mod(n.module + "." + a.name)
+        elif isinstance(n, _ast.Call) and isinstance(n.func, _ast.Attribute) \
+                and n.func.attr in ("spec_from_file_location", "SourceFileLoader") and len(n.args) > 1:
+            v = _text_read_resolve(n.args[1], {}, proof)
+            if v and v[0] == "path" and v[1].startswith(repo + _os.sep):
+                out.add(_os.path.relpath(v[1], repo).replace(_os.sep, "/"))
+    return out
+
+
+def _text_read_scans(source: str, repo: str) -> tuple[list[str], set]:
+    """The proof's SCANS globs, read by ``ast.literal_eval`` (never by import, and never through
+    the tester: RULE 1), and the repo files they match under the tester's own matching rule
+    (validation_store.scan_matches: recursive glob from the repo root, files only, no
+    __pycache__). Matching is re-stated here only because scan_matches is bound to its own
+    repo root and a fixture world is not that repo."""
+    import ast as _ast
+    import glob as _glob
+    import os as _os
+    globs = []
+    for n in _ast.parse(source).body:
+        targets = n.targets if isinstance(n, _ast.Assign) else (
+            [n.target] if isinstance(n, _ast.AnnAssign) and n.value is not None else [])
+        if any(isinstance(t, _ast.Name) and t.id == "SCANS" for t in targets):
+            try:
+                v = _ast.literal_eval(n.value)
+            except (ValueError, SyntaxError, TypeError):
+                v = []
+            globs = [g for g in (v if isinstance(v, (list, tuple)) else []) if isinstance(g, str) and g]
+            break
+    matched = set()
+    real_repo = _os.path.realpath(repo)
+    for g in globs:
+        if _os.path.isabs(g) or ".." in g.replace("\\", "/").split("/"):
+            continue
+        for full in _glob.glob(_os.path.join(real_repo, g), recursive=True):
+            real = _os.path.realpath(full)
+            if _os.path.isfile(real) and real.startswith(real_repo + _os.sep):
+                rel = _os.path.relpath(real, real_repo).replace(_os.sep, "/")
+                if "__pycache__" not in rel.split("/"):
+                    matched.add(rel)
+    return globs, matched
+
+
+def _text_read_targets(v: tuple, repo: str) -> list[str]:
+    """The repo files a resolved read reaches, repo-relative: one file for a path, every
+    current match for a glob. A path outside the repo, a directory, or a file that does not
+    exist reaches nothing a SCANS glob could name."""
+    import glob as _glob
+    import os as _os
+    real_repo = _os.path.realpath(repo)
+    if v[0] == "str":
+        full = [_os.path.join(real_repo, v[1])] if not _os.path.isabs(v[1]) else [v[1]]
+    elif v[0] == "path":
+        full = [v[1]]
+    else:
+        full = _glob.glob(v[1], recursive=True)
+    out = []
+    for f in full:
+        real = _os.path.realpath(f)
+        if _os.path.isfile(real) and real.startswith(real_repo + _os.sep):
+            rel = _os.path.relpath(real, real_repo).replace(_os.sep, "/")
+            parts = rel.split("/")
+            # A SEAL IS NOT A SCAN (df5bc66e8afa): a glob over validations/ puts each seal
+            # the proof writes into its own closure, stale the moment it lands. The tester
+            # traces the seals a run opens itself (a76fac6b650a), so they are never asked for.
+            if "__pycache__" not in parts and not (len(parts) > 1 and parts[-2] == "validations"
+                                                   and rel.endswith(".json")):
+                out.append(rel)
+    return sorted(set(out))
+
+
+def _text_read_sealed_closure(proof: Path) -> set:
+    """The repo files the proof's latest seal recorded in its runtime import closure.
+
+    A file in that closure already stales the seal when its bytes change, so declaring it in
+    SCANS again would be redundant (orchestrator, 2026-12-03). Measured the same day: the
+    recorded closures covered 28 of the 142 proofs the static reads alone redded. Read through
+    validation_store's ``closure_of``, the one reader of a seal's recipe (RULE 1: a published
+    tool). No seal, a seal taken before closures existed, or a seal of any other shape than a
+    list of records covers nothing: the shape is a_validation_has_one_writer_and_one_record's
+    finding to make, never a crash here (measured 2026-12-08: a dict-shaped fixture seal raised
+    KeyError: -1 through component_color's run)."""
+    from cairn.tools.validation_store.validation_store import closure_of, read_validations
+    seal_file = proof.parent.parent / "validations" / f"{proof.stem}.json"
+    if not seal_file.is_file():
+        return set()
+    try:
+        trail = read_validations(path=str(seal_file))
+    except (OSError, ValueError):
+        return set()
+    if not isinstance(trail, list) or not trail or not isinstance(trail[-1], dict):
+        return set()
+    return set(closure_of(trail[-1]) or [])
+
+
+def a_proof_declares_what_it_reads_as_text(row: dict, comp_dir: Path) -> list[dict]:
+    """A proof that reads a repo file as text names it in SCANS, or imports it.
+
+    Provenance: 2026-12-03, ticket d6b28bb73a08. 76a5e369f7b6 made a proof's SCANS globs count
+    in its seal's fingerprint, but SCANS is opt-in: measured 2026-12-02, 190 of 909 standing
+    proofs read a repo-anchored path as text and 0 declared one, so an edit to the bytes they
+    read leaves their green standing (test_a_proof_declares_its_own_time_limit stood green a
+    day over a tooth its read files had falsified). This sieve reds the proof instead of
+    waiting for the false green.
+
+    It reads each ``proofs/*.py`` of the row by AST: ``read_text``/``read_bytes``/``open`` (not
+    for writing) whose path resolves statically from ``__file__`` or a string to an existing
+    file in the repo, including every current match of a loop over ``.glob``/``.rglob``. A
+    read is covered when a SCANS glob matches the file, the proof imports it, or its latest
+    seal's recorded runtime closure holds it. A path built at runtime escapes a static finder; those are counted in
+    ``values.unresolved`` on a finding, never claimed covered, and never red. Nothing is
+    imported from the tester (RULE 1): SCANS is re-read by ``ast.literal_eval``."""
+    import os as _os
+    proofs_dir = Path(comp_dir) / "proofs"
+    if not proofs_dir.is_dir():
+        return []
+    census_root = Path(comp_dir).resolve()
+    for _ in row["dir"].split("/"):
+        census_root = census_root.parent
+    repo = _os.path.realpath(str(_repo_of(census_root)))
+    findings = []
+    for proof in sorted(proofs_dir.glob("*.py")):
+        try:
+            source = proof.read_text(encoding="utf-8")
+            reads, unresolved = _text_reads_of(source, str(proof.resolve()))
+            _globs, scanned = _text_read_scans(source, repo)
+            imported = _text_read_imports(source, str(proof.resolve()), repo)
+        except (OSError, SyntaxError, ValueError) as e:
+            findings.append(_finding(
+                "a_proof_declares_what_it_reads_as_text", row["component"],
+                f"{proof.name} cannot be read as Python, so what it reads as text is unknown",
+                expected="parsed", actual=f"{type(e).__name__}: {e}", proof=proof.name))
+            continue
+        own = _os.path.relpath(_os.path.realpath(proof), repo).replace(_os.sep, "/")
+        sealed = _text_read_sealed_closure(proof)
+        uncovered = {}
+        for line, v in reads:
+            for rel in _text_read_targets(v, repo):
+                if rel != own and rel not in scanned and rel not in imported and rel not in sealed:
+                    uncovered.setdefault(rel, line)
+        if uncovered:
+            paths = sorted(uncovered)
+            findings.append(_finding(
+                "a_proof_declares_what_it_reads_as_text", row["component"],
+                f"{proof.name} reads {len(paths)} repo file(s) as text that no SCANS glob "
+                f"covers and it does not import: {', '.join(paths[:5])}"
+                + (f" (+{len(paths) - 5} more)" if len(paths) > 5 else "")
+                + " — an edit to them leaves its seal standing",
+                expected=0, actual=len(paths), proof=proof.name, paths=paths,
+                lines={p: uncovered[p] for p in paths}, unresolved=unresolved))
+    return findings
+
+
 SIEVES = {
     "charter_on_disk": charter_on_disk,
     "intention_fidelity": intention_fidelity,
@@ -6312,6 +6675,7 @@ SIEVES = {
     "the_ground_loop_starts_only_in_the_base": the_ground_loop_starts_only_in_the_base,
     "a_probe_carries_its_ticket_as_a_path": a_probe_carries_its_ticket_as_a_path,
     "a_file_lane_is_never_asked_over_the_bus": a_file_lane_is_never_asked_over_the_bus,
+    "a_proof_declares_what_it_reads_as_text": a_proof_declares_what_it_reads_as_text,
 }
 
 

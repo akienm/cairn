@@ -25,7 +25,8 @@ PROVES = {"7ce64198f7b4": {"1": "test_the_sieve_is_registered_with_a_readable_li
                         "3": "test_a_skipped_part_an_excepted_home_or_a_lone_half_reads_green",
                         "4": "test_a_file_named_by_a_retired_spelling_reds",
                         "5": "test_a_nested_components_spelling_is_not_its_holders",
-                        "6": "test_an_unreadable_list_reds_rather_than_reading_green"}}
+                        "6": "test_an_unreadable_list_reds_rather_than_reading_green"},
+          "7ce7e5fa8c47": {"1": "test_a_file_named_by_a_retired_spelling_reds"}}
 
 PROOF_TIMEOUT_S = 600
 
@@ -80,7 +81,6 @@ def test_the_sieve_is_registered_with_a_readable_list():
     from cairn.devices.codemother.machines.build_inspector import inspector
     assert SIEVE in inspector.SIEVES, f"{SIEVE} is not in SIEVES, so it judges nothing"
     rows = _rows()
-    assert len(rows) >= 4, f"the four retired spellings are rows: {rows}"
     for r in rows:
         assert re.search(r["spelling"], r["example"]), f"a row's example does not spell it: {r}"
         assert re.fullmatch(r"[0-9a-f]{12}", r["retired_by"]), f"retired_by is not a ticket id: {r}"
@@ -132,18 +132,21 @@ def test_a_skipped_part_an_excepted_home_or_a_lone_half_reads_green():
 
 
 def test_a_file_named_by_a_retired_spelling_reds():
+    """A fixture row whose spelling names a file, planted over the live seeds: no live row has to
+    name a file for the behaviour to stay held (outline 1.3.7.1.1 deleted the one that did)."""
+    from cairn.devices.codemother.machines.build_inspector import inspector
+    real = inspector.sieve_seeds
+    fname = "FixtureRetiredName.txt"
+    row = {"spelling": r"FixtureRetiredName\.txt", "suffixes": [".py"], "retired_by": "0" * 12,
+           "example": f'X = "{fname}"'}
     root = _tree("name")
-    named = []
-    for r in _rows():
-        quoted = re.search(r'"([^"]+)"\s*$', r["example"])
-        base = Path(quoted.group(1)).name if quoted else ""
-        if "." in base and re.search(r["spelling"], base):
-            named.append(base)
-    assert named, "a row whose example names a retired file"
-    fname = named[0]
     d = _component(root, "tools/holds")
     (d / fname).write_text("nothing spelled inside\n")
-    got = _found(root, "holds")
+    try:
+        inspector.sieve_seeds = lambda: {**real(), SIEVE: {"dials": {"retired": [row]}}}
+        got = _found(root, "holds")
+    finally:
+        inspector.sieve_seeds = real
     assert len(got) == 1 and f"tools/holds/{fname} (its name)" in got[0]["about"], got
 
 

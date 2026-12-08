@@ -724,9 +724,9 @@ def _ticket_write(tk: Path, doc: dict) -> tuple[Path, str, str]:
 
 
 def _write_ticket(tk: Path, doc: dict, *, why: str) -> bytes:
-    """One plan, alone, through the door: scope and plan_migration, whose act is one file."""
-    path, verb, text = _ticket_write(tk, doc)
-    door.write(str(path), text, verb=verb, why=why)
+    """One plan, alone, through ``_land``: scope and plan_migration, whose act is one file. Under
+    the house commons that is one ask of codemother's commons machine (ticket 246791be4a40)."""
+    _land([_ticket_write(tk, doc)], why=why)
     return tk.read_bytes()
 
 
@@ -820,7 +820,8 @@ def rehearse(ticket: str, *, reader: Reader = claude_reader, root: Path | str | 
         # one act, one write_all (90ee4aae8ec3 D1): the pointer line and the record it names
         _land([pointer, (rec_path, "rehearse", text_of_record)], why=f"rehearsal clean on {why}: {rec_rel}")
     else:
-        door.write(str(rec_path), text_of_record, verb="rehearse", why=why)
+        # the unclean record lands through the one writer too (246791be4a40)
+        _land([(rec_path, "rehearse", text_of_record)], why=why)
     return dict(record, path=str(rec_path))
 
 
@@ -860,8 +861,8 @@ def _record_the_failed_run(ticket: str, root: Path | str | None, failed: ReaderF
             "by": by,
         },
     }
-    door.write(str(rec_path), json.dumps(record, indent=2, ensure_ascii=False) + "\n",
-               verb="rehearse", why=f"pass {passes + 1} over {ticket}: did not run — {failed}")
+    _land([(rec_path, "rehearse", json.dumps(record, indent=2, ensure_ascii=False) + "\n")],
+          why=f"pass {passes + 1} over {ticket}: did not run — {failed}")   # 246791be4a40
     return dict(record, path=str(rec_path))
 
 

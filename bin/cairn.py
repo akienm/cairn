@@ -32,6 +32,38 @@ sys.path[:] = [p for p in sys.path if Path(p or ".").resolve() != HERE]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
+
+def _hook(args: list[str]) -> int:
+    """`cairn hook <script> [args]` or `cairn hook -m <module> [args]` (ticket d14c4d56cbea): run
+    a Claude Code hook under THIS interpreter, the one the thin shell chose from CAIRN_VENV, with
+    stdin, stdout, stderr and the exit code passed through. A hook that cannot start exits 2,
+    the one exit Claude Code blocks on. Decided before any cairn import, and the hook runs IN this
+    process (runpy) rather than a second interpreter: every tool call pays this path, and a
+    second interpreter start measured ~85ms on Windows (2026-12-08). The hook's own sys.exit is
+    its exit code; an uncaught exception is a traceback and exit 1, as `python <script>` gives."""
+    import runpy
+
+    if args[:1] == ["-m"]:
+        if len(args) < 2:
+            print("cairn: hook: -m names no module; the hook did not run", file=sys.stderr)
+            return 2
+        sys.argv = [args[1], *args[2:]]
+        sys.path.insert(0, os.getcwd())  # as `python -m` puts the working directory first
+        runpy.run_module(args[1], run_name="__main__", alter_sys=True)
+        return 0
+    if not args or not Path(args[0]).is_file():
+        print(f"cairn: hook: no script at {args[0] if args else '(none named)'}; the hook did not run",
+              file=sys.stderr)
+        return 2
+    sys.argv = list(args)
+    sys.path.insert(0, str(Path(args[0]).resolve().parent))  # as `python <script>` puts its dir first
+    runpy.run_path(args[0], run_name="__main__")
+    return 0
+
+
+if __name__ == "__main__" and sys.argv[1:2] == ["hook"]:
+    sys.exit(_hook(sys.argv[2:]))
+
 from cairn.tools.base.address import DEVICES, ROOTS  # noqa: E402  the address is resolved, never spelled
 from cairn.tools.windowless_spawn.windowless_spawn import windowless_kwargs  # noqa: E402  no console window, stdio kept
 

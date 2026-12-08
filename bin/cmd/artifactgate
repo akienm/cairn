@@ -184,8 +184,10 @@ def unjournaled() -> list[str]:
                 continue
             if entries is None:
                 entries = door.read_journal(root)
-            have = door._sha(p.read_bytes() if p.is_file() else None)
-            if have != door.last_sha(entries, Path(rel).as_posix()):
+            # ASK THE DOOR WHETHER IT STANDS (ticket e8e60d7e7325): git's CRLF checkout rendering
+            # of a journaled record is not a write around the door (stands_at, af444251c762).
+            rp = Path(rel).as_posix()
+            if not door.stands_at(root, rp, door.last_sha(entries, rp)):
                 named.append(str(p))
     return named
 
@@ -211,8 +213,8 @@ def _still_unjournaled(paths: list[str]) -> list[str]:
         _name, root, rel = loc
         if root not in journals:
             journals[root] = door.read_journal(root)
-        have = door._sha(p.read_bytes() if p.is_file() else None)
-        if have != door.last_sha(journals[root], Path(rel).as_posix()):
+        rp = Path(rel).as_posix()
+        if not door.stands_at(root, rp, door.last_sha(journals[root], rp)):   # e8e60d7e7325
             out.append(s)
     return out
 

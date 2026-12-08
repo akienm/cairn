@@ -1,14 +1,14 @@
 [
   {
     "claim": "proof test_an_unknown_house_root_refuses_a_foreign_replace.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-07T17:29:17",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-07T18:21:09",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.374,
-      "stdout_tail": ".\n  ok   test_an_unknown_house_root_and_a_foreign_bus_root_sends_no_shutdown\n.\n  ok   test_an_unknown_house_root_and_no_named_bus_root_sends_no_shutdown\n.\n  ok   test_an_unknown_house_root_and_the_callers_own_root_replaces\n.\n  ok   test_a_scratch_home_still_replaces\n                                                                     [100%]\n4 passed in 0.03s",
+      "wall_s": 0.415,
+      "stdout_tail": ".\n  ok   test_an_unknown_house_root_and_a_foreign_bus_root_sends_no_shutdown\n.\n  ok   test_an_unknown_house_root_and_no_named_bus_root_sends_no_shutdown\n.\n  ok   test_an_unknown_house_root_and_the_callers_own_root_replaces\n.\n  ok   test_a_scratch_home_still_replaces\n                                                                     [100%]\n4 passed in 0.05s",
       "stderr_tail": "",
       "teeth_green": [
         "test_an_unknown_house_root_and_a_foreign_bus_root_sends_no_shutdown",
@@ -17,7 +17,7 @@
         "test_a_scratch_home_still_replaces"
       ],
       "teeth_red": [],
-      "test": "test-6c23571b7295",
+      "test": "test-a9c4beb19686",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -27,7 +27,7 @@
         "tables": []
       },
       "conditions": {
-        "proof": "dd76d5164db9d13da712c590bf9aa82e1f7714822683f9e5994d2cd108e9aa04",
+        "proof": "24b99984960b0472bf37796f7021f794eb660a6fd7b70045060c3d5a8157c6aa",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
@@ -39,8 +39,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-6c23571b7295",
-      "source_fingerprint": "7390177e6b4b9d96a0279b41922da2753ff83a0ac551f3a5113233ae8f6849c9",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a9c4beb19686",
+      "source_fingerprint": "175db8abd5f2ff2f7e82becb4ab0a99e9e16f594102aa44fc2eb08cf901fe6db",
       "fingerprint_closure": [
         "cairn/tools/bus_client/__init__.py",
         "cairn/tools/bus_client/bus_client.py",
@@ -48,6 +48,7 @@
         "cairn/tools/bus_client/remote.py"
       ],
       "reached": {
+        "cairn/devices/recovery/tools/house_root": "025c8f21d811e32a8cc9a01d3b3a1a72ec3c690a94680a48832f99b19460b53f",
         "cairn/devices/tester": "a9739bda2f799d6e258daaba34da53edeee4de008075937b7434eefd5c9e4126",
         "cairn/tools/base": "e13cbd4a53b6b7f96419e5dfcef489692d33b0f0b583edfe887b5d4ac61a872f",
         "cairn/tools/proof_coverage": "fac475ab797971ee3a9228aa321204b58e66cf5cd10b8440ff755383023c50d7",
@@ -58,7 +59,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1605615-xgi6lndb/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1666352-xq6ev7qf/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -67,38 +68,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 189543889,
-          "disk_bytes": 254222336,
-          "entries": 25518,
+          "bytes": 189623670,
+          "disk_bytes": 254332928,
+          "entries": 25535,
           "builds": 1,
-          "reuses": 1
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-6c23571b7295/sealed"
-      },
-      "hollow": {
-        "df67dc4d0e0b": {
-          "cairn/tools/bus_client/remote.py": [
-            "test_an_unknown_house_root_and_a_foreign_bus_root_sends_no_shutdown",
-            "test_an_unknown_house_root_and_no_named_bus_root_sends_no_shutdown"
-          ],
-          "cairn/tools/bus_client/proofs/test_a_foreign_root_refuses_a_stale_live_bus.py": [
-            "cairn/tools/bus_client/proofs/test_a_foreign_root_refuses_a_stale_live_bus.py::test_no_resolvable_house_root_replaces_as_today"
-          ]
-        }
-      },
-      "hollow_fingerprint": {
-        "df67dc4d0e0b": "7390177e6b4b9d96a0279b41922da2753ff83a0ac551f3a5113233ae8f6849c9"
-      },
-      "hollow_anchor": {
-        "df67dc4d0e0b": {
-          "anchor_rule": "journal",
-          "anchor_journal": "cd85d6d2054840092dc095637a4a190c0d4e346d",
-          "anchor_first_build": "2ff3c8056c5081cbe59ad209cc699508b71d29b5",
-          "commit": "cd85d6d2054840092dc095637a4a190c0d4e346d"
-        }
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a9c4beb19686/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

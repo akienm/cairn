@@ -17,6 +17,13 @@ a bus started from another root, or one whose code changed under it, answers ``s
 3deafc9e36de): at the live home, only the house root's client replaces. A client from another
 checkout (an old sha, a worktree) raises BusStale naming both roots and sends no shutdown.
 
+THE HOUSE IS DECLARED (ticket 08597a245068). Recovery's house declaration, written only by its
+``floor.py declare`` (ticket 9376fc60cdcf) and read only through recovery's published ``house_root``
+tool (RULE 1), names the checkout the live bus belongs to. Where it stands it is closed: nothing falls through to the env or the install. At the
+live home only the house's own class root starts a mail-bearing bus; another checkout raises
+BusStale and a trouble. With no declaration the spawn proceeds and raises the
+"no house root declared" trouble.
+
 THE ADDRESS (ticket 5183005fa134). A home is a folder or ``host:port``. A folder is this box's
 bus: ``<home>/bus.sock`` where Python has AF_UNIX, else the loopback port and key the bus wrote
 to ``<home>/bus.port`` (Windows has no AF_UNIX — measured 2026-11-04 on akiendell). ``host:port``
@@ -41,7 +48,10 @@ import sys
 import time
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import urlparse
+from urllib.request import url2pathname
 
+from cairn.devices.recovery.tools.house_root import house_root
 from cairn.tools.base.diagnostic import DiagnosticBase
 
 # cairn/tools/bus_client/remote.py → three parents up is the class root.
@@ -445,6 +455,9 @@ def ensure_bus(home: str | Path | None = None, *, scratch: bool = False,
     # Beside a different filesystem the bus rides a throwaway table too: the home it serves
     # is a sandbox's copy, and mail drained into it would be receipted and lost.
     scratch = scratch or home != _live_home() or not beside
+    if not scratch:
+        # A mail-bearing bus at the live home starts only from the declared house (ticket 08597a245068).
+        _refuse_a_foreign_spawn(home)
     spawned = _spawn(home, scratch, via_unit=beside, env=env)
     deadline = time.monotonic() + _START_WAIT_S
     while time.monotonic() < deadline:
@@ -462,10 +475,53 @@ def ensure_bus(home: str | Path | None = None, *, scratch: bool = False,
                           f"{_last_answer(home)}; log {_LOG})")
 
 
+def _cairn_home() -> Path:
+    """The account's own ``~/.cairn``, read off the live home (ticket 08597a245068)."""
+    return _live_home().parents[4]
+
+
+def _house_file() -> Path:
+    """Where recovery's house declaration stands, as its published reader names it (RULE 1)."""
+    return house_root.house_file(_cairn_home())
+
+
+def _same(a, b) -> bool:
+    """One checkout, however it is spelled: both sides resolved (ticket 08597a245068). Measured
+    2026-12-07: akienasus reaches its one clone as ~/dev/src/cairn (a symlink) and as
+    /home/akien/cairn."""
+    return Path(a).expanduser().resolve() == Path(b).expanduser().resolve()
+
+
+def _file_url_path(url: str) -> Path:
+    """A ``file://`` URL as this host's path (ticket 08597a245068): ``url2pathname`` over the URL's
+    path, so ``file:///C:/automation/local/cairn`` is ``C:\\automation\\local\\cairn`` on Windows, where
+    ``removeprefix("file://")`` gave ``/C:/automation/local/cairn``, and ``%20`` decodes."""
+    return Path(url2pathname(urlparse(url).path))
+
+
+def _declared_house() -> tuple[Path | None, str | None]:
+    """``(root, None)`` when a declaration stands, ``(None, why)`` when one stands unreadable,
+    ``(None, None)`` when none does (ticket 08597a245068)."""
+    try:
+        d = house_root.read(_cairn_home())   # recovery's reader: None, or a ValueError naming the file
+    except ValueError as e:
+        return None, str(e)
+    if d is None:
+        return None, None
+    return Path(d["root"]).expanduser().resolve(), None
+
+
 def _house_root() -> Path | None:
-    """The checkout this box's live bus belongs to (ticket 3deafc9e36de): env
-    ``CAIRN_BUS_CLIENT_HOUSE_ROOT``, else the editable install's ``direct_url.json``. None when
-    neither resolves; the guard then fails closed (ticket df67dc4d0e0b)."""
+    """The checkout this box's live bus belongs to (ticket 3deafc9e36de).
+
+    DECLARATION FIRST, AND CLOSED (ticket 08597a245068): where a declaration stands, its root is
+    the house and nothing falls through, so an unreadable one is None, never the env or the
+    install. With none: env ``CAIRN_BUS_CLIENT_HOUSE_ROOT``, else the editable install's
+    ``direct_url.json``. None when nothing resolves; the replace guard then fails closed
+    (ticket df67dc4d0e0b)."""
+    declared, bad = _declared_house()
+    if declared is not None or bad is not None:
+        return declared
     env = os.environ.get("CAIRN_BUS_CLIENT_HOUSE_ROOT")
     if env:
         return Path(env).expanduser().resolve()
@@ -477,7 +533,37 @@ def _house_root() -> Path | None:
     url = str(doc.get("url") or "")
     if not (doc.get("dir_info") or {}).get("editable") or not url.startswith("file://"):
         return None
-    return Path(url.removeprefix("file://")).resolve()
+    return _file_url_path(url).resolve()
+
+
+def _trouble(identity: str, why: str, detail: dict) -> None:
+    """Raise a trouble into this tool's own trail (DiagnosticBase: sending is a tool)."""
+    RemoteBus(_live_home()).raise_trouble(identity, why=why, detail=detail)
+
+
+def _refuse_a_foreign_spawn(home: Path) -> None:
+    """Only the declared house starts the live home's mail-bearing bus (ticket 08597a245068).
+
+    Measured 2026-12-06: a client from a worktree started the live bus from its own root, and
+    every client on the box was then served by a throwaway checkout's code. A declaration that
+    names another checkout, or stands unreadable, refuses loudly (Law 7): BusStale, and the
+    ``bus-client-foreign-spawn-refused`` trouble. With no declaration the spawn proceeds and
+    raises ``bus-client-no-house-root-declared`` (the orchestrator's call, 2026-12-07)."""
+    house, bad = _declared_house()
+    mine = Path(_CLASS_ROOT)
+    detail = {"home": str(home), "client_root": str(mine), "declaration": str(_house_file())}
+    if house is None and bad is None:
+        _trouble("bus-client-no-house-root-declared",
+                 f"no house root is declared at {_house_file()}, so a client from any checkout "
+                 f"starts the live bus; this one runs from {mine}. Declare it: python "
+                 "<house>/cairn/devices/recovery/floor.py declare", detail)
+        return
+    if house is not None and _same(mine, house):
+        return
+    why = bad or (f"the live bus at {home} belongs to the house checkout {house}; this client runs "
+                  f"from {mine}, a different checkout, so it starts no bus there")
+    _trouble("bus-client-foreign-spawn-refused", why, {**detail, "house": str(house)})
+    raise BusStale(f"{why}. Run it against its own bus: CAIRN_BUS_HOME=<scratch home>")
 
 
 def _refuse_a_foreign_replace(home: Path, live_root: str | None) -> None:

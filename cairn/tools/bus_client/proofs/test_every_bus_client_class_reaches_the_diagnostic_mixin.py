@@ -12,7 +12,9 @@ Teeth, each importing the code under test at call time:
       verbs() keys 'shim' for module:Class and 'device' otherwise, a RemoteBus at a far home
       nothing answers raises without starting anything; DeviceRoster.hold stays idempotent by
       device_id and held keeps the order held; remote.py's top-level imports are stdlib plus
-      cairn.tools.base.diagnostic only;
+      cairn.tools.base.diagnostic plus recovery's published house_root reader only (widened by
+      ticket 08597a245068, the decision in that act: outline 2.3.7.1.7 makes house_root the
+      one way another device reads the house declaration, and it imports json/os/pathlib only);
   (3) every other bus_client proof, run as its own process, still exits 0 (where no
       CairnCommons sits beside the repo — hollow's worktree — a sibling that fails is named,
       not judged).
@@ -121,11 +123,15 @@ def test_behaviour_unchanged() -> None:
     if roster.held != ["alpha", "beta"] or roster.shim_for("alpha") is not a1:
         lacks.append(f"DeviceRoster.hold is no longer idempotent in order: held={roster.held}")
 
-    allowed = set(sys.stdlib_module_names) | {"__future__", "cairn.tools.base.diagnostic"}
+    # widened by exactly one module, ticket 08597a245068 (outline 2.3.7.1.7: recovery publishes house_root as
+    # the one way another device reads the house declaration; it imports json/os/pathlib only). Any
+    # other non-stdlib top-level import still reds.
+    allowed = set(sys.stdlib_module_names) | {"__future__", "cairn.tools.base.diagnostic",
+                                              "cairn.devices.recovery.tools.house_root"}
     extra = [m for m in _top_imports(_REPO / "cairn" / "tools" / "bus_client" / "remote.py")
              if m.split(".")[0] not in allowed and m not in allowed]
     if extra:
-        lacks.append(f"remote.py's top-level imports grew beyond stdlib + diagnostic: {extra}")
+        lacks.append(f"remote.py's top-level imports grew beyond stdlib + diagnostic + house_root: {extra}")
 
     unrun: list[str] = []
     if not lacks:

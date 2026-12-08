@@ -64,6 +64,8 @@ def _wired(monkeypatch, *, house: str | None):
 
     monkeypatch.setattr(remote, "exchange", exchange)
     monkeypatch.setattr(remote, "_spawn", no_spawn)
+    # No house declaration reaches this proof (ticket 08597a245068): it reads env and install.
+    monkeypatch.setattr(remote, "_cairn_home", lambda: Path("/nonexistent/testing-b2-no-account"))
     monkeypatch.setattr(remote.subprocess, "run",
                         lambda args, *a, **k: remote.subprocess.CompletedProcess(args, 1, "", ""))
     if house is None:

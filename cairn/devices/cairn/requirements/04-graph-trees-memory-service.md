@@ -138,6 +138,16 @@
             run's own, and find then read a live leaf in testing (2026-12-03).
             CC's decision (ticket cf1536959653).
             - akienasus_cc_0
+          - 4.3.1.5.1.5.2.3 The tester's pre-seal sweep reaps the TESTING database
+            too: with no test id it opens one session in testing context
+            beside its live one, and drops only scratch tables whose minter
+            is dead. It is the runner setting the context (2), never a live
+            session reading testing rows, so (5) holds: no testing row enters
+            what the system believes. WHY: the seal ran in the tester with no
+            test id and swept live only, so dead proofs' tables stood in
+            TESTING across every seal (2026-12-07). CC's decision (ticket
+            198ce98c5998).
+            - akienasus_cc_0
         - 4.3.1.5.1.6 The node schema, with a flexible metadata field. WHY: nodes have to be
           really fast, and row ids are fastest; a payload can be anything,
           so a node points into blobs and lists.

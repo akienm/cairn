@@ -349,8 +349,11 @@ def main(argv: list[str]) -> int:
     # that level, and a machine's bus is its device instance (5.5.3.10, 2.3.2.1), so the words go to the
     # device's bus mouth unchanged, machine words first.
     level, words = CLASS_ROOT / device, list(rest)
+    # A SCRIPT IN THIS LEVEL'S bin/ OUTRANKS A MACHINE OF ITS NAME (1e62c1529f4c FIXME 1): codemother holds
+    # bin/retire beside machines/retire/, and stepping in first sent `retire --tooth ...` to the bus.
     if not (first and _is_script(device_bin / first)):
-        while words and _names_a_machine(level, words[0]):
+        while (words and _names_a_machine(level, words[0])
+               and not _is_script(level / "bin" / words[0].lower())):
             level, words = level / "machines" / words[0].lower(), words[1:]
     if level != CLASS_ROOT / device:
         word = level / "bin" / words[0].lower() if words and not words[0].startswith("-") else None

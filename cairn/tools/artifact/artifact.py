@@ -340,6 +340,40 @@ def last_sha(entries: list[dict], rel: str) -> str | None:
     return None
 
 
+def stands_at(root: Path, rel: str | os.PathLike, sha: str | None) -> bool:
+    """Does the record at ``root/rel`` stand at the journal's ``sha``? THE ONE ANSWER every
+    reader of a working copy asks (ticket af444251c762).
+
+    It stands when its working bytes hash to ``sha``, or when the difference is only git's
+    checkout rendering: the working bytes hold CRLF, their CRLF->LF form hashes to ``sha``,
+    and git's own clean filter (``hash-object --path``, which writes nothing) stages the
+    working copy as exactly that form. Measured 2026-12-08 on akienlivingroom: under
+    core.autocrlf=true a pull --rebase re-checked a certificate out CRLF while its committed
+    blob hashed to the journal's sha_after, and every door that hashed the working copy
+    called it 'changed around the door'. Git is asked rather than HEAD read, because the
+    commons machine commits records HEAD does not hold yet, and an --autostash pop renders
+    those too. A CRLF copy git would commit as CRLF (autocrlf off) still does not stand, and
+    any git failure answers False: a record of truth never passes on a doubt (Law 7)."""
+    rel = Path(rel)
+    p = Path(root) / rel
+    data = p.read_bytes() if p.is_file() else None
+    if _sha(data) == sha:
+        return True
+    if data is None or b"\r\n" not in data:
+        return False
+    clean = data.replace(b"\r\n", b"\n")
+    if _sha(clean) != sha:
+        return False
+    try:
+        staged = _git(Path(root), "hash-object", f"--path={rel.as_posix()}", "--", str(p)).strip()
+        plain = subprocess.run(["git", "-C", str(root), "hash-object", "--no-filters", "--stdin"],
+                               input=clean, check=True, capture_output=True,
+                               **windowless_kwargs()).stdout.strip()
+    except (subprocess.CalledProcessError, OSError):
+        return False
+    return bool(staged) and staged == plain
+
+
 def verify_journal(root: Path) -> list[str]:
     """Every fault in the index, none swallowed (ticket b15da5656579): a line that does not
     parse, a line whose ``entry`` is not the sha of its body, and a path with more than one
@@ -730,7 +764,7 @@ def reland(name: str, *, why: str) -> dict:
             p = root / rel
             have = _sha(p.read_bytes() if p.exists() else None)
             last = last_sha(journal, rel)
-            if last != e.get("sha_before") or have != e.get("sha_after"):
+            if last != e.get("sha_before") or not stands_at(root, rel, e.get("sha_after")):
                 keep.append(raw)
                 out["kept"].append({"entry": e["entry"], "path": rel, "reason": (
                     f"the journal's last sha_after for {rel} is {(last or 'never journaled')[:12]} "
@@ -1401,7 +1435,7 @@ def park_hand_edit(path: str | os.PathLike, *, why: str) -> dict:
     entries = read_journal(root)
     last = last_sha(entries, rel.as_posix())
     proposed = p.read_bytes() if p.exists() else None
-    if last is not None and last == _sha(proposed):
+    if last is not None and stands_at(root, rel, last):
         raise Refused(f"{rel} already matches the journal — nothing to park")
     head = _head_bytes(root, rel)
     if last is None:

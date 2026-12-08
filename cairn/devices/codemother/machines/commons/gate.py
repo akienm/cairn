@@ -197,8 +197,8 @@ class CommonsGate(DiagnosticBase):
             last = next((e for e in reversed(entries) if e.get("path") == rel), None)
             if last is None:
                 raise Refused(f"commit {i}: {rel} has no journal line; nothing committed")
-            have = hashlib.sha256(p.read_bytes()).hexdigest()
-            if last.get("sha_after") != have:
+            if not artifact.stands_at(top, rel, last.get("sha_after")):
+                have = hashlib.sha256(p.read_bytes()).hexdigest()
                 raise Refused(f"commit {i}: {rel} stands at {have[:12]}, not the journal's last "
                               f"sha_after {str(last.get('sha_after'))[:12]}; nothing committed")
             if last.get("verb") != verb:

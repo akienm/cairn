@@ -310,7 +310,7 @@ def verify_certificate(path) -> list[str]:
     elif last.get("verb") != "certify":
         faults.append("%s: the journal's last entry is verb %r, not certify" % (
             rel, last.get("verb")))
-    elif last.get("sha_after") != hashlib.sha256(blob).hexdigest():
+    elif not door.stands_at(root, rel, last.get("sha_after")):
         faults.append("%s: its bytes are not the ones certify wrote (journal sha_after %s) — "
                       "changed around the door" % (rel, str(last.get("sha_after"))[:12]))
     return faults

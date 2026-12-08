@@ -377,6 +377,12 @@
     (9.4.8). Each writes its stage's packet from the ticket's own draft, or
     fails the ticket back to design by name. WHY: the ticket queues itself to
     each stage in turn, so there is no chart verb (9.6). - CC
+    - 9.4.11.1 A stage whose instrument never ran (the exec door refused before
+      running it) neither writes nor fails: it refuses, names why, and leaves
+      the ticket where it stands. On Windows without WSL2 the refusal names
+      `wsl --install -d Ubuntu-26.04` (9.4.8.1.4). WHY: a run that never
+      started measured nothing, the same family as a timeout (9.4.2.3.4).
+      CC's decision (ticket 8a4914c8d4a1). - akienlivingroom_cc_0
   - 9.4.12 watchme: the gate a standing WATCHME probe reports to. A red finding
     becomes the ticket's own fail, and the ticket sends itself back to design.
     WHY: a falsifier that stops holding under live use has to reach its

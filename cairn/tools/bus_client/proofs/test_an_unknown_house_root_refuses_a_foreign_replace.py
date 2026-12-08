@@ -13,8 +13,8 @@ and sends nothing.
      bus serves another root: through RemoteBus._call, BusStale naming both roots, no shutdown;
   2. test_an_unknown_house_root_and_no_named_bus_root_sends_no_shutdown: _house_root None, the stale
      answer names no root: BusStale, no shutdown;
-  3. test_an_unknown_house_root_and_the_callers_own_root_replaces: _house_root None, the live bus
-     serves this client's own root (newer code in the same checkout): one shutdown;
+  3. test_an_unknown_house_root_and_the_callers_own_root_sends_no_shutdown: _house_root None, the
+     live bus serves this client's own root: no shutdown either (ticket e9585e66f1b1);
   4. test_a_scratch_home_still_replaces: a scratch home is the caller's own, house root or not.
 
 The wire is replaced for the call (remote.exchange records and answers, so nothing dials),
@@ -35,7 +35,7 @@ if str(_REPO) not in sys.path:
 PROVES = {"df67dc4d0e0b": {
     "1": "test_an_unknown_house_root_and_a_foreign_bus_root_sends_no_shutdown",
     "2": "test_an_unknown_house_root_and_no_named_bus_root_sends_no_shutdown",
-    "3": "test_an_unknown_house_root_and_the_callers_own_root_replaces",
+    "3": "test_an_unknown_house_root_and_the_callers_own_root_sends_no_shutdown",
     "4": "test_a_scratch_home_still_replaces",
 }}
 
@@ -107,11 +107,12 @@ def test_an_unknown_house_root_and_no_named_bus_root_sends_no_shutdown(monkeypat
     assert _shutdowns(sent) == 0, f"a stale answer naming no root drew a shutdown: {sent!r}"
 
 
-def test_an_unknown_house_root_and_the_callers_own_root_replaces(monkeypatch):
+def test_an_unknown_house_root_and_the_callers_own_root_sends_no_shutdown(monkeypatch):
+    # Since ticket e9585e66f1b1 no client shuts the live bus down, its own root's included.
     from cairn.tools.bus_client import remote as r
     remote, sent = _wired(monkeypatch, bus_root=str(r._CLASS_ROOT))
-    remote._replace(remote._live_home(), str(r._CLASS_ROOT))
-    assert _shutdowns(sent) == 1, f"the caller's own stale bus was not replaced: {sent!r}"
+    _refused(remote, sent)
+    assert _shutdowns(sent) == 0, f"the caller's own root sent shutdown to the live bus: {sent!r}"
 
 
 def test_a_scratch_home_still_replaces(monkeypatch):

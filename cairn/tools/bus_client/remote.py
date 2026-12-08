@@ -422,8 +422,9 @@ def ensure_bus(home: str | Path | None = None, *, scratch: bool = False,
                env: dict | None = None) -> dict:
     """The instance's bus process is answering when this returns, or it raises.
 
-    Answering already = one stats exchange and nothing else. A bus answering ``stale`` is
-    shut down and replaced by one from this class root. Returns the stats it ended with.
+    Answering already = one stats exchange and nothing else. At a scratch home a bus answering
+    ``stale`` is shut down and replaced by one from this class root; at the live home the call
+    raises BusStale (``_refuse_a_live_replace``, ticket e9585e66f1b1). Returns the stats it ended with.
     ``env``, when given, is the launch environment of a bus this call starts (``_spawn``)."""
     far = remote_address(home)
     if far is not None:
@@ -566,31 +567,23 @@ def _refuse_a_foreign_spawn(home: Path) -> None:
     raise BusStale(f"{why}. Run it against its own bus: CAIRN_BUS_HOME=<scratch home>")
 
 
-def _refuse_a_foreign_replace(home: Path, live_root: str | None) -> None:
-    """A client from another checkout never shuts down the live home's bus (ticket
-    3deafc9e36de). Measured 2026-11-12: an old-sha or worktree run on the live HOME found the
-    house bus stale to it, replaced it, and every other client on the box was then served by
-    the throwaway checkout's code. At the live home a foreign class root raises, loudly
-    (Law 7), naming the live bus's root, the house root and its own, and the way out.
-
-    FAILS CLOSED (ticket df67dc4d0e0b): measured 2026-12-07, ``_house_root()`` is None on the
-    fleet's boxes (no env, an egg-info install), and the guard used to return early, so a worktree
-    client replaced the live bus anyway. With no house root, the only client that replaces is one
-    whose own class root is the root the stale bus serves (the same checkout, newer code)."""
+def _refuse_a_live_replace(home: Path, live_root: str | None) -> None:
+    """No client shuts the live home's bus down (ticket e9585e66f1b1): at the live home a stale
+    answer raises BusStale, loudly (Law 7), and nothing is sent. Measured 2026-12-07: a client that
+    found the live bus stale sent it shutdown and cut 0131bceeb193's crossing mid-request; a client
+    cannot see what the bus holds. Since ticket 503a3f419f29 the live bus, stale by its code, serves
+    on and ends itself once drained, and the next client's ensure_bus starts the new code; a stale
+    answer there now means it serves another checkout. This replaces the house-root guard of
+    tickets 3deafc9e36de and df67dc4d0e0b, which still let the house's own root send shutdown."""
     if Path(home).expanduser().resolve() != _live_home().resolve():
         return
     mine = Path(_CLASS_ROOT).resolve()
-    house = _house_root()
-    if house is None:
-        if live_root and Path(live_root).expanduser().resolve() == mine:
-            return
-        house = "unresolved: no CAIRN_BUS_CLIENT_HOUSE_ROOT and no editable install"
-    elif mine == house:
-        return
-    raise BusStale(f"the live bus at {home} serves {live_root or 'another root'} (house root "
-                   f"{house}); this client runs from {mine}, a different checkout, so it will "
-                   "not shut the house's bus down. Run it against its own bus: "
-                   "CAIRN_BUS_HOME=<scratch home>")
+    house = _house_root() or "unresolved: no CAIRN_BUS_CLIENT_HOUSE_ROOT and no editable install"
+    raise BusStale(f"the live bus at {home} answered stale: it serves {live_root or 'a root it did not name'} "
+                   f"(house root {house}); this client runs from {mine}. No client shuts the live bus "
+                   "down: stale by its code it serves on and ends itself once drained, and the next "
+                   "client starts the new code. Run against your own bus: CAIRN_BUS_HOME=<scratch home>")
+
 
 
 def _replace(home: Path, live_root: str | None = None) -> dict | None:
@@ -598,9 +591,8 @@ def _replace(home: Path, live_root: str | None = None) -> dict | None:
     shutdown's reply (None when the exchange raised). A bus holding requests answers
     ``draining`` and serves on until they are answered (ticket 1029d5146152): that reply
     returns at once, since waiting for it to stop answering would outlast the wait. At the live
-    home, a client from another checkout raises BusStale instead and sends nothing
-    (``_refuse_a_foreign_replace``)."""
-    _refuse_a_foreign_replace(home, live_root)
+    home no client replaces: it raises BusStale and sends nothing (``_refuse_a_live_replace``)."""
+    _refuse_a_live_replace(home, live_root)
     try:
         reply = exchange({"op": "shutdown"}, home, timeout=30)
     except (OSError, ValueError):

@@ -1,23 +1,23 @@
 [
   {
     "claim": "proof test_a_foreign_root_refuses_a_stale_live_bus.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-07T18:23:04",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-07T18:52:55",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.442,
-      "stdout_tail": ".\n  ok   test_a_foreign_root_at_the_live_home_sends_no_shutdown\n.\n  ok   test_the_house_root_still_replaces_the_live_bus\n.\n  ok   test_a_foreign_root_at_a_scratch_home_still_replaces\n.\n  ok   test_no_resolvable_house_root_replaces_as_today\n                                                                     [100%]\n4 passed in 0.05s",
+      "wall_s": 0.427,
+      "stdout_tail": ".\n  ok   test_a_foreign_root_at_the_live_home_sends_no_shutdown\n.\n  ok   test_the_house_root_sends_no_shutdown_either\n.\n  ok   test_a_foreign_root_at_a_scratch_home_still_replaces\n.\n  ok   test_no_resolvable_house_root_sends_no_shutdown\n                                                                     [100%]\n4 passed in 0.05s",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_foreign_root_at_the_live_home_sends_no_shutdown",
-        "test_the_house_root_still_replaces_the_live_bus",
+        "test_the_house_root_sends_no_shutdown_either",
         "test_a_foreign_root_at_a_scratch_home_still_replaces",
-        "test_no_resolvable_house_root_replaces_as_today"
+        "test_no_resolvable_house_root_sends_no_shutdown"
       ],
       "teeth_red": [],
-      "test": "test-f87a195d3982",
+      "test": "test-197a70e168b0",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -27,7 +27,7 @@
         "tables": []
       },
       "conditions": {
-        "proof": "9b1d52574b2f8f248b1be7a625e4eed774536332211c9c73f9e84ccb6cbd39d4",
+        "proof": "da55d74b8a35027420c732b6338d86a76789dfa63971e93d8c375d80a120ee5c",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
@@ -39,8 +39,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-f87a195d3982",
-      "source_fingerprint": "5d5281c1d0b0b7aff09dfdadb089e03f06cafc41379edce238723bb304648772",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-197a70e168b0",
+      "source_fingerprint": "e79e7a594f05f15248b974e4f6d642c2d97121c87726af6883b2f800f222436a",
       "fingerprint_closure": [
         "cairn/tools/bus_client/__init__.py",
         "cairn/tools/bus_client/bus_client.py",
@@ -59,7 +59,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1667910-s00_9gz9/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1716272-2v7xdwla/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -68,16 +68,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 189624309,
-          "disk_bytes": 254345216,
-          "entries": 25535,
+          "bytes": 189699101,
+          "disk_bytes": 254451712,
+          "entries": 25554,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-f87a195d3982/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-197a70e168b0/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

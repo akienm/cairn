@@ -10,10 +10,11 @@ out (``CAIRN_BUS_HOME=<scratch home>``), and sends no shutdown.
 
   1. test_a_foreign_root_at_the_live_home_sends_no_shutdown: through RemoteBus._call, a stale
      live bus meets a foreign root: BusStale names both roots and CAIRN_BUS_HOME, no shutdown;
-  2. test_the_house_root_still_replaces_the_live_bus: the house root's client still shuts it down;
+  2. test_the_house_root_sends_no_shutdown_either: since ticket e9585e66f1b1 no client shuts the
+     live bus down, the house root's own included;
   3. test_a_foreign_root_at_a_scratch_home_still_replaces: a scratch home is the caller's own;
-  4. test_no_resolvable_house_root_replaces_as_today: no env, no editable install: the caller's own
-     root still replaces (ticket df67dc4d0e0b closed the fail-open: any other root now refuses).
+  4. test_no_resolvable_house_root_sends_no_shutdown: no env, no editable install, the caller's own
+     root: no shutdown either (ticket e9585e66f1b1).
 
 The wire is replaced for the call (remote.exchange records and answers, so nothing dials),
 ``subprocess.run`` is replaced so no systemctl runs, and ``_spawn`` raises, so a build that
@@ -33,9 +34,9 @@ if str(_REPO) not in sys.path:
 
 PROVES = {"3deafc9e36de": {
     "1": "test_a_foreign_root_at_the_live_home_sends_no_shutdown",
-    "2": "test_the_house_root_still_replaces_the_live_bus",
+    "2": "test_the_house_root_sends_no_shutdown_either",
     "3": "test_a_foreign_root_at_a_scratch_home_still_replaces",
-    "4": "test_no_resolvable_house_root_replaces_as_today",
+    "4": "test_no_resolvable_house_root_sends_no_shutdown",
 }}
 
 _FOREIGN_HOUSE = "/nonexistent/testing-3deaf-house-root"
@@ -101,11 +102,20 @@ def test_a_foreign_root_at_the_live_home_sends_no_shutdown(monkeypatch):
     assert "CAIRN_BUS_HOME=" in said, f"the refusal does not say the way out: {said}"
 
 
-def test_the_house_root_still_replaces_the_live_bus(monkeypatch):
+def _refused_by_replace(remote, sent, *args) -> None:
+    try:
+        remote._replace(remote._live_home(), *args)
+    except remote.BusStale:
+        return
+    raise AssertionError(f"a client replaced the live bus: {sent!r}")
+
+
+def test_the_house_root_sends_no_shutdown_either(monkeypatch):
+    # Since ticket e9585e66f1b1 no client shuts the live bus down: it ends itself once drained.
     from cairn.tools.bus_client import remote as r
     remote, sent = _wired(monkeypatch, house=str(r._CLASS_ROOT))
-    remote._replace(remote._live_home())
-    assert _shutdowns(sent) == 1, f"the house root's client did not replace the stale bus: {sent!r}"
+    _refused_by_replace(remote, sent)
+    assert _shutdowns(sent) == 0, f"the house root's client sent shutdown to the live bus: {sent!r}"
 
 
 def test_a_foreign_root_at_a_scratch_home_still_replaces(monkeypatch):
@@ -114,14 +124,14 @@ def test_a_foreign_root_at_a_scratch_home_still_replaces(monkeypatch):
     assert _shutdowns(sent) == 1, f"a scratch home's stale bus was not replaced: {sent!r}"
 
 
-def test_no_resolvable_house_root_replaces_as_today(monkeypatch):
+def test_no_resolvable_house_root_sends_no_shutdown(monkeypatch):
     remote, sent = _wired(monkeypatch, house=None)
 
     def no_distribution(name):
         raise remote.importlib.metadata.PackageNotFoundError(name)
     monkeypatch.setattr(remote.importlib.metadata, "distribution", no_distribution)
-    remote._replace(remote._live_home(), str(remote._CLASS_ROOT))
-    assert _shutdowns(sent) == 1, f"with no house root the stale bus was not replaced: {sent!r}"
+    _refused_by_replace(remote, sent, str(remote._CLASS_ROOT))
+    assert _shutdowns(sent) == 0, f"with no house root the caller's own root sent shutdown: {sent!r}"
 
 
 if __name__ == "__main__":

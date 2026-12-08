@@ -84,6 +84,21 @@ def _house_root(named) -> Path:
     return Path(HOUSE if HOUSE is not None else house()).resolve()
 
 
+def _resolve(path, root: Path) -> Path:
+    """A path as the client reads it. An absolute path is itself. A relative one names a record
+    under the house commons, never one under the caller's cwd (ticket b0496cc209c3, Law 7: run
+    from a checkout, the cwd reading wrote the record outside the commons and returned None);
+    one that resolves outside the house raises before anything is asked or written."""
+    p = Path(path)
+    if p.is_absolute():
+        return p.resolve()
+    q = (root / p).resolve()
+    if not _under(q, root) or q == root:
+        raise ValueError(f"{path}: a relative path names a record under the house commons {root}, "
+                         f"and this one resolves to {q}, outside it; give an absolute path")
+    return q
+
+
 class CommonsAskRefused(RuntimeError):
     """The commons machine did not land the write: refused, bounced or silent. Nothing was written
     by the caller."""
@@ -118,8 +133,7 @@ def write_all(writes, why: str, *, bus=None, house: str | os.PathLike | None = N
         if not isinstance(content, str):
             raise TypeError(f"{path}: content must be text, not {type(content).__name__}; "
                             "a caller with bytes decodes them")
-        p = Path(path)
-        p = (p if p.is_absolute() else Path.cwd() / p).resolve()
+        p = _resolve(path, root)
         if _under(p, root) and p != root:
             asked.append({"path": p.relative_to(root).as_posix(), "verb": verb, "content": content})
         else:
@@ -146,8 +160,7 @@ def commit_all(commits, why: str, *, bus=None, house: str | os.PathLike | None =
     root = _house_root(house)
     asked: list[dict] = []
     for path, verb, writer in commits:
-        p = Path(path)
-        p = (p if p.is_absolute() else Path.cwd() / p).resolve()
+        p = _resolve(path, root)
         if _under(p, root) and p != root:
             asked.append({"path": p.relative_to(root).as_posix(), "verb": verb, "writer": writer})
     return _ask(asked, why, bus=bus, sender=sender, timeout=timeout, key="commits") if asked else None

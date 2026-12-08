@@ -338,6 +338,16 @@
         and the verdict re-ran it there and bounced a sealed proof to FIXME
         (2026-12-03). CC's decision (ticket 0e2d780aa7f6).
         - akienasus_cc_0
+      - 9.4.8.1.4 On Windows, the runs that need bubblewrap (the verdict's
+        instrument run and the whole-suite run) go into a WSL2 Ubuntu 26.04
+        LTS on the same box. That is the fleet's own Linux base, so the
+        isolation is the same as on a Linux box. A Windows box without WSL2
+        refuses the run with the install command (`wsl --install -d
+        Ubuntu-26.04`); it never records a criterion it did not run as
+        failed. A native Windows sandbox is the later aim. Why? Someone who
+        downloads Cairn onto a single Windows box has no Linux box to hand
+        the run to, so today they can never reach PROVED. Akien agreed
+        2026-12-08. - CC
   - 9.4.9 skill_block, eventually (16.3).
   - 9.4.10 clearance: the gate a ticket's crossing asks. It grants the move or
     refuses it by name on the ticket's behalf. WHY: the gates are CodeMother's

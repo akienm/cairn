@@ -1150,6 +1150,37 @@ def _differs_from_index(rel: str, base: Path) -> bool:
                                capture_output=True, text=True, **windowless_kwargs()).stdout.strip())
 
 
+def _stage(base: Path, rel: str) -> None:
+    """Stage ``rel`` into the index this commit is built from AND the one it leaves behind.
+
+    THE MEASURED DEFECT (2026-12-07, ticket 4cc5c7161598, case 4dab538ae85f): a path-limited
+    commit (``git commit -- <paths>``) builds its tree from a temporary index, and git hands
+    the hook that one as ``GIT_INDEX_FILE``. The seal and journal line this hook staged rode
+    the commit, but afterwards git wrote the real index with only the named paths updated, so
+    the house read ``MM .artifact-journal.jsonl``: HEAD and the working copy agreed and the
+    index still held the old bytes. The next land stopped on a DIRTY house tree.
+
+    So when the hook's index is neither the real index nor its lock, the same path is staged
+    into ``index.lock`` as well, which is what git installs as the real index once the commit
+    succeeds. A plain commit hands the hook the real index and ``-a`` its lock, so both
+    stage once, as before; reproduced in a scratch repo for all three modes, 2026-12-08."""
+    subprocess.run(["git", "-C", str(base), "add", "--", rel], check=True, **windowless_kwargs(given=()))
+    hooked = os.environ.get("GIT_INDEX_FILE")
+    if not hooked:
+        return
+    proc = subprocess.run(["git", "-C", str(base), "rev-parse", "--absolute-git-dir"],
+                          capture_output=True, text=True, **windowless_kwargs())
+    if proc.returncode != 0:
+        return
+    real = Path(proc.stdout.strip()) / "index"
+    lock = real.with_name("index.lock")
+    hooked_path = os.path.realpath(os.path.join(str(base), hooked))
+    if hooked_path in (os.path.realpath(real), os.path.realpath(lock)) or not lock.is_file():
+        return
+    subprocess.run(["git", "-C", str(base), "add", "--", rel], check=True,
+                   env={**os.environ, "GIT_INDEX_FILE": str(lock)}, **windowless_kwargs(given=()))
+
+
 def stage_clean_seals(results, *, root: Path | None = None) -> dict:
     """Stage the seals the hook just wrote whose WHOLE closure is what the commit carries.
 
@@ -1199,12 +1230,11 @@ def stage_clean_seals(results, *, root: Path | None = None) -> dict:
         if dirty:
             held.append({"validation": validation, "because": dirty})
             continue
-        subprocess.run(["git", "-C", str(base), "add", "--", validation], check=True, **windowless_kwargs(given=()))
+        _stage(base, validation)
         staged.append(validation)
     if staged:
         from cairn.tools.artifact.artifact import journal_path
-        subprocess.run(["git", "-C", str(base), "add", "--",
-                        os.path.relpath(journal_path(base), base)], check=True, **windowless_kwargs(given=()))
+        _stage(base, os.path.relpath(journal_path(base), base))
     return {"staged": staged, "held": held}
 
 

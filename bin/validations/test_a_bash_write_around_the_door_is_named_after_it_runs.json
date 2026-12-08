@@ -1,16 +1,17 @@
 [
   {
-    "claim": "proof test_a_bash_write_around_the_door_is_named_after_it_runs.py passes under python3",
+    "claim": "proof test_a_bash_write_around_the_door_is_named_after_it_runs.py passes under python3.exe",
     "caller": "cairn test",
-    "date": "2026-12-06T01:20:22",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "date": "2026-12-08T14:55:51",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 4.042,
-      "stdout_tail": ".\n  ok   test_a_script_file_write_passes_before_and_is_named_after\n.\n  ok   test_a_door_write_is_not_named_and_a_hand_write_after_it_is\n.\n  ok   test_a_non_record_is_not_named_beside_a_record_that_is\n.\n  ok   test_the_gate_is_registered_after_bash\n.\n  ok   test_it_declares_every_file_it_reads_as_text\n.\n  ok   test_it_reads_only_its_own_component\n                                                                   [100%]\n6 passed in 3.71s",
+      "wall_s": 5.698,
+      "stdout_tail": ".\n  ok   test_the_script_command_survives_bash_word_splitting\n.\n  ok   test_a_script_file_write_passes_before_and_is_named_after\n.\n  ok   test_a_door_write_is_not_named_and_a_hand_write_after_it_is\n.\n  ok   test_a_non_record_is_not_named_beside_a_record_that_is\n.\n  ok   test_the_gate_is_registered_after_bash\n.\n  ok   test_it_declares_every_file_it_reads_as_text\n.\n  ok   test_it_reads_only_its_own_component\n                                                                  [100%]\n7 passed in 5.02s",
       "stderr_tail": "",
       "teeth_green": [
+        "test_the_script_command_survives_bash_word_splitting",
         "test_a_script_file_write_passes_before_and_is_named_after",
         "test_a_door_write_is_not_named_and_a_hand_write_after_it_is",
         "test_a_non_record_is_not_named_beside_a_record_that_is",
@@ -19,109 +20,81 @@
         "test_it_reads_only_its_own_component"
       ],
       "teeth_red": [],
-      "test": "test-5860c9faa192",
+      "test": "test-dafe9049e5b0",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
-      },
-      "conditions": {
-        "proof": "e0bfcaafb3966686393130835892a1628a3ba6f51a6245daa749f5af61b1dc76",
-        "fixtures": null,
-        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
-        "isolation": "none seal=open instance-seal=sealed",
-        "timeout": 120,
-        "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
-          "CAIRN_USER": "836de6cab5e5"
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
         }
       },
-      "killed": [],
+      "conditions": {
+        "proof": "54bdd2fe842787b5bf663eb1a04dd52fb02e442fc919d87f39db5e8d014b62e0",
+        "fixtures": null,
+        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
+        "isolation": "none seal=open instance-seal=indeterminate",
+        "timeout": 120,
+        "env": {
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_TESTER_CALLER_CWD": "ad0b4de978ff",
+          "CAIRN_USER": "836de6cab5e5",
+          "CAIRN_VENV": "401de015ec34"
+        }
+      },
+      "killed": [
+        {
+          "unit": null,
+          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
+        }
+      ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-5860c9faa192",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-dafe9049e5b0",
       "scans": [
         ".claude/settings.json"
       ],
-      "source_fingerprint": "6fa0d61bb1ea4c6917d5109068e20d9e13edc0bdb4ab97e12d4813516521e063",
+      "source_fingerprint": "d8a6bd962f933fc7b46ac6a3d3a9d4fa21831633bf8e2f150fbd02cf51e2d956",
       "fingerprint_closure": [
         ".claude/settings.json",
         "bin/proofs/test_a_bash_write_around_the_door_is_named_after_it_runs.py"
       ],
       "reached": {
         "cairn/devices/system_rackmount": "d1a571c67526f5bc7b11d3179f6db15a571f9ee95cf58cb875ed417bc52ff33a",
-        "cairn/devices/system_rackmount/tools/host": "a2273b3b66a22a5ef84ff032a82329af032d6ce8e80071ed17d4609771d6fb3a",
-        "cairn/devices/tester": "7c2a1859cc87d158b71bea64d4b58efdc0c8c6ca0f2ea525c5f56056e582d011",
-        "cairn/tools/base": "d8fde540c1bcd730f16b049dba2f42ef5e4feca49ccb5b0d4e9ecae6bd677ff4",
-        "cairn/tools/proof_coverage": "f8597aef8e79a4d459b72106f2745c33948b10c439ef4462e0cf3015d48d283f",
-        "cairn/tools/proof_reads": "e21d54cdd6b4649815d36dcdd5cfcd566a3d2f7288e31e86d905e8c354af8c29",
+        "cairn/devices/system_rackmount/tools/host": "a1fc4f03112dbd4a560c4fcdddc025d2f3de98f1ffc33723bbdeddb1e93c7e09",
+        "cairn/devices/tester": "21dee05e48439d6610ec51af84965816e02f427a236e554cf1ea08afd7b7ff1d",
+        "cairn/tools/base": "fb3128589e69b4f6ea5d517d6b73bb9a696cbdc013542bddc4c11a5799523ab8",
+        "cairn/tools/proof_coverage": "fac475ab797971ee3a9228aa321204b58e66cf5cd10b8440ff755383023c50d7",
+        "cairn/tools/proof_reads": "d3e95068737eff1322592788e451ab7a110f95a655dba80dbfb1d2116ee0c47b",
         "cairn/tools/system_word": "f797803c12af24d5034ab8e463653c3ad3cad1ea99fb7a633ae32d9ee3efe80b",
         "cairn/tools/validation_store": "30ce1a66e0b258eb2499dbb933a2a930e5a2fe74f19d4c675b13e3e32e5e1c71",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
-        "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1610695-lje4obs_/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "verdict": "indeterminate",
+        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
         "wrote_to_instance": {
-          "measured": true,
-          "count": 0,
-          "paths": [],
-          "elided": 0
+          "measured": false,
+          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
         },
         "scratch": {
-          "measured": true,
-          "bytes": 162894018,
-          "disk_bytes": 222040064,
-          "entries": 23073,
-          "builds": 1,
-          "reuses": 0
+          "measured": false,
+          "why": "no instance swap was built for this run"
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-5860c9faa192/sealed"
-      },
-      "hollow": {
-        "0b0e12ba2521": {
-          "bin/proofs/test_a_bash_write_around_the_door_is_named_after_it_runs.py": {
-            "approved": "plan"
-          },
-          "bin/proofs/test_artifact_gate.py": {
-            "approved": "plan"
-          },
-          "bin/proofs/test_delete_gate.py": {
-            "approved": "plan"
-          },
-          "bin/proofs/test_no_bin_proof_spawns_a_bare_bash.py": {
-            "approved": "plan"
-          },
-          "bin/proofs/test_proof_gate.py": {
-            "approved": "plan"
-          },
-          "bin/proofs/test_retention_window_probe.py": {
-            "approved": "plan"
-          },
-          "bin/proofs/test_the_instance_address_proof_compares_posix.py": {
-            "approved": "plan"
-          },
-          "bin/proofs/test_the_linux_launcher_execs_the_python_dispatcher.py": {
-            "approved": "plan"
-          }
-        }
-      },
-      "hollow_fingerprint": {
-        "0b0e12ba2521": "6fa0d61bb1ea4c6917d5109068e20d9e13edc0bdb4ab97e12d4813516521e063"
-      },
-      "hollow_anchor": {
-        "0b0e12ba2521": {
-          "anchor_rule": "journal",
-          "anchor_journal": "149690c29111776728c32e9406c23153f6c9d3b5",
-          "anchor_first_build": null,
-          "commit": "149690c29111776728c32e9406c23153f6c9d3b5"
-        }
+        "skipped": "this run made no swap"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

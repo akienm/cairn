@@ -1,21 +1,21 @@
 [
   {
-    "claim": "proof test_remove_clears_the_read_only_bit.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-08T16:54:03",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "claim": "proof test_remove_clears_the_read_only_bit.py passes under python3.exe",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-09T14:43:54",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.114,
-      "stdout_tail": "  PASS  [linux] test_a_read_only_record_is_removed_through_the_door  — gone=True journaled=True remove entries=1\n  PASS  [linux] test_a_writable_record_still_removes_and_a_seal_is_still_written_read_only  — seal read-only after write=True plain gone=True\n\nGREEN",
+      "wall_s": 0.43,
+      "stdout_tail": "  PASS  [win32] test_a_read_only_record_is_removed_through_the_door  — gone=True journaled=True remove entries=1\n  PASS  [win32] test_a_writable_record_still_removes_and_a_seal_is_still_written_read_only  — seal read-only after write=True plain gone=True\n\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
-        "[linux] test_a_read_only_record_is_removed_through_the_door  — gone=True journaled=True remove entries=1",
-        "[linux] test_a_writable_record_still_removes_and_a_seal_is_still_written_read_only  — seal read-only after write=True plain gone=True"
+        "[win32] test_a_read_only_record_is_removed_through_the_door  — gone=True journaled=True remove entries=1",
+        "[win32] test_a_writable_record_still_removes_and_a_seal_is_still_written_read_only  — seal read-only after write=True plain gone=True"
       ],
       "teeth_red": [],
-      "test": "test-93e125235282",
+      "test": "test-168d1547c25c",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -37,50 +37,50 @@
       "conditions": {
         "proof": "7ce2592608db39c6a08a744219189282489c6236ed57d158f5073b2d9be0c71a",
         "fixtures": null,
-        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
-        "isolation": "none seal=open instance-seal=sealed",
+        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
+        "isolation": "none seal=open instance-seal=indeterminate",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_USER": "836de6cab5e5",
+          "CAIRN_VENV": "401de015ec34"
         }
       },
-      "killed": [],
+      "killed": [
+        {
+          "unit": null,
+          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
+        }
+      ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-93e125235282",
-      "source_fingerprint": "0be8d9a2efb3806a424160f3d7746711ab3402fd3191465598d21bdc82d4800b",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-168d1547c25c",
+      "source_fingerprint": "d1e7f7302611efcc4e493960bf551a33af04973ba38a91eca4e8ff1ced6cb443",
       "fingerprint_closure": [
         "cairn/tools/artifact/__init__.py",
         "cairn/tools/artifact/artifact.py",
         "cairn/tools/artifact/proofs/test_remove_clears_the_read_only_bit.py"
       ],
       "reached": {
-        "cairn/devices/tester": "e42a21f1a25276f15d9aa55808c13e7d49f873b2b3fd1f591028252ece600566",
+        "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
-        "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2979585-o7fmr4au/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "verdict": "indeterminate",
+        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
         "wrote_to_instance": {
-          "measured": true,
-          "count": 0,
-          "paths": [],
-          "elided": 0
+          "measured": false,
+          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
         },
         "scratch": {
-          "measured": true,
-          "bytes": 190282449,
-          "disk_bytes": 255619072,
-          "entries": 25775,
-          "builds": 1,
-          "reuses": 0
+          "measured": false,
+          "why": "no instance swap was built for this run"
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-93e125235282/sealed"
+        "skipped": "this run made no swap"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

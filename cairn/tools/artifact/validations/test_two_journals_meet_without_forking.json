@@ -2,13 +2,13 @@
   {
     "claim": "proof test_two_journals_meet_without_forking.py passes under python3.exe",
     "caller": "cairn test --reseal",
-    "date": "2026-12-09T14:30:40",
+    "date": "2026-12-09T14:44:37",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
     "verdict": "red",
     "evidence": {
       "returncode": 1,
-      "wall_s": 5.329,
-      "stdout_tail": "            root = _world(Path(t))\n            ours = _git(root, \"show\", f\"main:{_J}\").encode()\n            theirs = _git(root, \"show\", f\"side:{_J}\").encode()\n            sides = {ln for blob in (ours, theirs) for ln in blob.decode().splitlines() if ln.strip()}\n            _git(root, \"merge\", \"-q\", \"--no-edit\", \"side\")\n            after = (root / _J).read_bytes()\n            kept = [ln for ln in after.decode().splitlines() if ln.strip()]\n            assert all(ln in sides for ln in kept), \"a kept line is not either side's line byte for byte\"\n>           assert merge_journals(ours, theirs) == merge_journals(theirs, ours) == after, \\\n                \"the merge is not the same bytes in either order\"\nE           AssertionError: the merge is not the same bytes in either order\nE           assert b'{\"at\": \"202...ared-main\"}\\n' == b'{\"at\": \"202...ed-main\"}\\r\\n'\nE             \nE             At index 211 diff: b'\\n' != b'\\r'\nE             Use -v to get more diff\n\ncairn\\tools\\artifact\\proofs\\test_two_journals_meet_without_forking.py:144: AssertionError\n=========================== short test summary info ===========================\nFAILED cairn/tools/artifact/proofs/test_two_journals_meet_without_forking.py::test_the_side_merged_into_keeps_its_lines\n1 failed, 2 passed in 4.78s",
+      "wall_s": 5.156,
+      "stdout_tail": "            root = _world(Path(t))\n            ours = _git(root, \"show\", f\"main:{_J}\").encode()\n            theirs = _git(root, \"show\", f\"side:{_J}\").encode()\n            sides = {ln for blob in (ours, theirs) for ln in blob.decode().splitlines() if ln.strip()}\n            _git(root, \"merge\", \"-q\", \"--no-edit\", \"side\")\n            after = (root / _J).read_bytes()\n            kept = [ln for ln in after.decode().splitlines() if ln.strip()]\n            assert all(ln in sides for ln in kept), \"a kept line is not either side's line byte for byte\"\n>           assert merge_journals(ours, theirs) == merge_journals(theirs, ours) == after, \\\n                \"the merge is not the same bytes in either order\"\nE           AssertionError: the merge is not the same bytes in either order\nE           assert b'{\"at\": \"202...ared-main\"}\\n' == b'{\"at\": \"202...ed-main\"}\\r\\n'\nE             \nE             At index 211 diff: b'\\n' != b'\\r'\nE             Use -v to get more diff\n\ncairn\\tools\\artifact\\proofs\\test_two_journals_meet_without_forking.py:144: AssertionError\n=========================== short test summary info ===========================\nFAILED cairn/tools/artifact/proofs/test_two_journals_meet_without_forking.py::test_the_side_merged_into_keeps_its_lines\n1 failed, 2 passed in 4.52s",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_merge_takes_no_conflict_and_replays_clean",
@@ -17,7 +17,7 @@
       "teeth_red": [
         "test_the_side_merged_into_keeps_its_lines"
       ],
-      "test": "test-0a698db38fed",
+      "test": "test-8ebb515cdfe7",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -55,11 +55,11 @@
         }
       ],
       "returns": [],
-      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-0a698db38fed",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-8ebb515cdfe7",
       "scans": [
         ".gitattributes"
       ],
-      "source_fingerprint": "ccbf35ab0981b6bfe2ab22651000fc14f399eb01b0e221b719f715d8c54ab909",
+      "source_fingerprint": "bc7049c183c296fb7916dd70df55764500a9a73ba48420f07c8f4324a312e7d2",
       "fingerprint_closure": [
         ".gitattributes",
         "cairn/tools/artifact/__init__.py",
@@ -95,8 +95,8 @@
       "reseal_ladder": {
         "proof_sha256": "304e0c0d77d12a354108c22c44064d7cd7cb384dea7bae76703b9a81a210c4e8",
         "opened": "2026-12-09T14:30:41",
-        "last_red": "2026-12-09T14:30:41",
-        "passes": 1,
+        "last_red": "2026-12-09T14:44:38",
+        "passes": 2,
         "rung": 3,
         "trouble": "seal-red-cairn-tools-artifact-proofs-test-two-journals-meet-without-forking",
         "ruling": null

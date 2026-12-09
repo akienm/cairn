@@ -1,24 +1,25 @@
 [
   {
-    "claim": "proof test_approve_refuses_a_caller_over_ssh.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-08T16:53:14",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "claim": "proof test_approve_refuses_a_caller_over_ssh.py passes under python3.exe",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-09T14:43:25",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "wall_s": 0.119,
-      "stdout_tail": "  PASS  test_ancestry_records_each_comm  — 'python3' vs 'python3'\n  PASS  test_an_sshd_ancestor_marks_the_caller  — class=akien ssh=2001\n  PASS  test_a_local_terminal_carries_no_ssh  — class=akien ssh=None\n  PASS  test_approve_refuses_an_ssh_caller  — approve refused: the caller descends from an ssh login (sshd pid 2001), and until CC has its own ssh key an ssh caller cannot be told from CC, so approve refuses it, Akien's included (outline 17.2.2, Q#115); approve at the box\n  PASS  test_approve_from_the_box_passes_the_ssh_check  — approve needs his words — they are the ruling the journal records\n\nGREEN",
+      "returncode": 1,
+      "wall_s": 0.403,
+      "stdout_tail": "  FAIL  test_ancestry_records_each_comm  — raised FileNotFoundError: [Errno 2] No such file or directory: '\\\\proc\\\\29844\\\\comm'\n  PASS  test_an_sshd_ancestor_marks_the_caller  — class=akien ssh=2001\n  PASS  test_a_local_terminal_carries_no_ssh  — class=akien ssh=None\n  PASS  test_approve_refuses_an_ssh_caller  — approve refused: the caller descends from an ssh login (sshd pid 2001), and until CC has its own ssh key an ssh caller cannot be told from CC, so approve refuses it, Akien's included (outline 17.2.2, Q#115); approve at the box\n  PASS  test_approve_from_the_box_passes_the_ssh_check  — approve needs his words — they are the ruling the journal records\n\nRED — 1 failure(s)",
       "stderr_tail": "",
       "teeth_green": [
-        "test_ancestry_records_each_comm",
         "test_an_sshd_ancestor_marks_the_caller",
         "test_a_local_terminal_carries_no_ssh",
         "test_approve_refuses_an_ssh_caller",
         "test_approve_from_the_box_passes_the_ssh_check"
       ],
-      "teeth_red": [],
-      "test": "test-b3ba293baaad",
+      "teeth_red": [
+        "test_ancestry_records_each_comm"
+      ],
+      "test": "test-5f3441b6f384",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -40,50 +41,59 @@
       "conditions": {
         "proof": "dd7d66a7d1c4351194680ff2e225d0a811f2007f9a096d3b0d8735f4f4de5d20",
         "fixtures": null,
-        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
-        "isolation": "none seal=open instance-seal=sealed",
+        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
+        "isolation": "none seal=open instance-seal=indeterminate",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_USER": "836de6cab5e5",
+          "CAIRN_VENV": "401de015ec34"
         }
       },
-      "killed": [],
+      "killed": [
+        {
+          "unit": null,
+          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
+        }
+      ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b3ba293baaad",
-      "source_fingerprint": "11b17022f194581d47a381fc6b865aed782583eda17f6ac14046e637920555be",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-5f3441b6f384",
+      "source_fingerprint": "97d699d70b2fe527e2871610ff6b9f1c6f8b898fdc1e59f534adb61da6b003b4",
       "fingerprint_closure": [
         "cairn/tools/artifact/__init__.py",
         "cairn/tools/artifact/artifact.py",
         "cairn/tools/artifact/proofs/test_approve_refuses_a_caller_over_ssh.py"
       ],
       "reached": {
-        "cairn/devices/tester": "e42a21f1a25276f15d9aa55808c13e7d49f873b2b3fd1f591028252ece600566",
+        "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
-        "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2979119-yp3b4bg0/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "verdict": "indeterminate",
+        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
         "wrote_to_instance": {
-          "measured": true,
-          "count": 0,
-          "paths": [],
-          "elided": 0
+          "measured": false,
+          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
         },
         "scratch": {
-          "measured": true,
-          "bytes": 190282449,
-          "disk_bytes": 255623168,
-          "entries": 25775,
-          "builds": 1,
-          "reuses": 0
+          "measured": false,
+          "why": "no instance swap was built for this run"
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b3ba293baaad/sealed"
+        "skipped": "this run made no swap"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "dd7d66a7d1c4351194680ff2e225d0a811f2007f9a096d3b0d8735f4f4de5d20",
+        "opened": "2026-12-09T14:43:40",
+        "last_red": "2026-12-09T14:43:40",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-tools-artifact-proofs-test-approve-refuses-a-caller-over-ssh",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

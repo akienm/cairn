@@ -1,21 +1,22 @@
 [
   {
-    "claim": "proof test_a_journal_line_survives_a_git_rewrite.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-08T16:51:15",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "claim": "proof test_a_journal_line_survives_a_git_rewrite.py passes under python3.exe",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-09T14:42:15",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "wall_s": 2.598,
-      "stdout_tail": ".\n  ok   test_a_rewrite_cannot_drop_a_line\n.\n  ok   test_an_undisturbed_append_writes_one_chained_line\n                                                                       [100%]\n2 passed in 2.24s",
+      "returncode": 1,
+      "wall_s": 6.684,
+      "stdout_tail": ">       assert not faults, \"\\n\".join(faults)\nE       AssertionError: _shape_a: AssertionError: quiet exited 0 before its stash stood\nE         assert 0 is None\nE          +  where 0 = poll()\nE          +    where poll = <Popen: returncode: 0 args: ['C:\\\\Users\\\\akien\\\\.cairn\\\\venv\\\\bin\\\\python3.e...>.poll\nE         _shape_b: AssertionError: (b) the parked entry does not describe the record's landed bytes\nE         assert '62c8f277b250...7860d99554aaa' == '2823cbe0fc84...ed8ada5559628'\nE           \nE           - 2823cbe0fc84a35001ebb4046a8212e20e01fb135810bd92f5eed8ada5559628\nE           + 62c8f277b250fa73713fdee8b984ef71bdd8b0e73afdb98fe3e7860d99554aaa\nE         _shape_c: PermissionError: [WinError 5] Access is denied: 'C:\\\\Users\\\\akien\\\\AppData\\\\Local\\\\Temp\\\\cairn-0f8a-scratch.0-26288-mzm0cu38\\\\commons\\\\.artifact-journal.jsonl.swap' -> 'C:\\\\Users\\\\akien\\\\AppData\\\\Local\\\\Temp\\\\cairn-0f8a-scratch.0-26288-mzm0cu38\\\\commons\\\\.artifact-journal.jsonl'\nE       assert not [\"_shape_a: AssertionError: quiet exited 0 before its stash stood\\nassert 0 is None\\n +  where 0 = poll()\\n +    where...rs\\\\\\\\akien\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\cairn-0f8a-scratch.0-26288-mzm0cu38\\\\\\\\commons\\\\\\\\.artifact-journal.jsonl'\"]\n\ncairn\\tools\\artifact\\proofs\\test_a_journal_line_survives_a_git_rewrite.py:211: AssertionError\n---------------------------- Captured stderr call -----------------------------\nwarning: in the working copy of '.artifact-journal.jsonl', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'ideas/b.json', LF will be replaced by CRLF the next time Git touches it\n=========================== short test summary info ===========================\nFAILED cairn/tools/artifact/proofs/test_a_journal_line_survives_a_git_rewrite.py::test_a_rewrite_cannot_drop_a_line\n1 failed, 1 passed in 5.53s",
       "stderr_tail": "",
       "teeth_green": [
-        "test_a_rewrite_cannot_drop_a_line",
         "test_an_undisturbed_append_writes_one_chained_line"
       ],
-      "teeth_red": [],
-      "test": "test-e3dcf40eeb8c",
+      "teeth_red": [
+        "test_a_rewrite_cannot_drop_a_line"
+      ],
+      "test": "test-659acd24224d",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -37,54 +38,63 @@
       "conditions": {
         "proof": "8d568ae91aef47c1083989e6d42d73001f2d121209e88239033c5345a863ca8c",
         "fixtures": null,
-        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
-        "isolation": "none seal=open instance-seal=sealed",
+        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
+        "isolation": "none seal=open instance-seal=indeterminate",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_USER": "836de6cab5e5",
+          "CAIRN_VENV": "401de015ec34"
         }
       },
-      "killed": [],
+      "killed": [
+        {
+          "unit": null,
+          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
+        }
+      ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e3dcf40eeb8c",
-      "source_fingerprint": "94a06561b9ca31a8a289378856f69fab9badf4723df59a982d95aa7b8f8526ae",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-659acd24224d",
+      "source_fingerprint": "bcc8f871212a1065c5e34c1e3d0769cf8371ce8805034e1d183f1d33224eea77",
       "fingerprint_closure": [
         "cairn/tools/artifact/__init__.py",
         "cairn/tools/artifact/artifact.py",
         "cairn/tools/artifact/proofs/test_a_journal_line_survives_a_git_rewrite.py"
       ],
       "reached": {
-        "cairn/devices/tester": "e42a21f1a25276f15d9aa55808c13e7d49f873b2b3fd1f591028252ece600566",
-        "cairn/tools/base": "fb3128589e69b4f6ea5d517d6b73bb9a696cbdc013542bddc4c11a5799523ab8",
+        "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470",
+        "cairn/tools/base": "9158b37378629286e6a9540fc3e692bf4f853f849c5ff18d80627ee098e36978",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/proof_coverage": "fac475ab797971ee3a9228aa321204b58e66cf5cd10b8440ff755383023c50d7",
         "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
-        "cairn/tools/system_word": "f797803c12af24d5034ab8e463653c3ad3cad1ea99fb7a633ae32d9ee3efe80b",
+        "cairn/tools/system_word": "2df2df380738b7bcf1abb7ba35fc425cae2f795278d280db4d98088a6ca282e7",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
-        "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2978230-s0aaide0/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "verdict": "indeterminate",
+        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
         "wrote_to_instance": {
-          "measured": true,
-          "count": 0,
-          "paths": [],
-          "elided": 0
+          "measured": false,
+          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
         },
         "scratch": {
-          "measured": true,
-          "bytes": 190282449,
-          "disk_bytes": 255623168,
-          "entries": 25775,
-          "builds": 1,
-          "reuses": 0
+          "measured": false,
+          "why": "no instance swap was built for this run"
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e3dcf40eeb8c/sealed"
+        "skipped": "this run made no swap"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "8d568ae91aef47c1083989e6d42d73001f2d121209e88239033c5345a863ca8c",
+        "opened": "2026-12-09T14:42:17",
+        "last_red": "2026-12-09T14:42:17",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-tools-artifact-proofs-test-a-journal-line-survives-a-git-rewrite",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

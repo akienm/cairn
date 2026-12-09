@@ -1,24 +1,25 @@
 [
   {
-    "claim": "proof test_a_json_record_lands_in_one_canonical_form.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-08T16:51:40",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "claim": "proof test_a_json_record_lands_in_one_canonical_form.py passes under python3.exe",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-09T14:42:40",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "wall_s": 12.983,
-      "stdout_tail": "  PASS  test_an_indent_1_record_is_refused_and_nothing_lands  — refused: /tmp/cairn-canonical-json-proof-vc_ccy8v/CairnCommons/tickets/abc123def456-a-proof-world.json is a JSON record and the body is not canonical (found '{\\n \"id\": \"\n  PASS  test_an_unparseable_record_is_refused_and_nothing_lands  — refused: /tmp/cairn-canonical-json-proof-vc_ccy8v/CairnCommons/tickets/abc123def456-a-proof-world.json is a JSON record and the body does not parse (Illegal trailing com\n  PASS  test_the_canonical_record_lands_and_journals\n  PASS  test_a_non_json_or_unjournaled_write_is_as_before\n  PASS  test_every_live_json_record_is_canonical  — 12810 records\n\nGREEN",
+      "returncode": 1,
+      "wall_s": 21.663,
+      "stdout_tail": "  PASS  test_an_indent_1_record_is_refused_and_nothing_lands  — refused: C:\\Users\\akien\\AppData\\Local\\Temp\\cairn-canonical-json-proof-w67zvls5\\CairnCommons\\tickets\\abc123def456-a-proof-world.json is a JSON record and the body is not \n  PASS  test_an_unparseable_record_is_refused_and_nothing_lands  — refused: C:\\Users\\akien\\AppData\\Local\\Temp\\cairn-canonical-json-proof-w67zvls5\\CairnCommons\\tickets\\abc123def456-a-proof-world.json is a JSON record and the body does no\n  PASS  test_the_canonical_record_lands_and_journals\n  PASS  test_a_non_json_or_unjournaled_write_is_as_before\n  FAIL  test_every_live_json_record_is_canonical  — 11477 of 13019 non-canonical, e.g. ['CairnCommons:adjudications\\\\_charter+why.json', 'CairnCommons:adjudications\\\\concept-piece-has-no-workflow.json', 'CairnCommons:adjudications\\\\host-seam-has-no-workflow.json']\n\nRED — 1 failure(s)",
       "stderr_tail": "",
       "teeth_green": [
         "test_an_indent_1_record_is_refused_and_nothing_lands",
         "test_an_unparseable_record_is_refused_and_nothing_lands",
         "test_the_canonical_record_lands_and_journals",
-        "test_a_non_json_or_unjournaled_write_is_as_before",
+        "test_a_non_json_or_unjournaled_write_is_as_before"
+      ],
+      "teeth_red": [
         "test_every_live_json_record_is_canonical"
       ],
-      "teeth_red": [],
-      "test": "test-292787fff134",
+      "test": "test-a0e76af7deb4",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -40,50 +41,59 @@
       "conditions": {
         "proof": "b843f6ffe627a57c55dcbe73883c57d42be277ad3611dfe7011cfcde6cffa1dc",
         "fixtures": null,
-        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
-        "isolation": "none seal=open instance-seal=sealed",
+        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
+        "isolation": "none seal=open instance-seal=indeterminate",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_USER": "836de6cab5e5",
+          "CAIRN_VENV": "401de015ec34"
         }
       },
-      "killed": [],
+      "killed": [
+        {
+          "unit": null,
+          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
+        }
+      ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-292787fff134",
-      "source_fingerprint": "8c6d0d8481bf3fa47862a53b8508b43ca34f2e4389df57796c7c56fee0519d87",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-a0e76af7deb4",
+      "source_fingerprint": "1fd4379db71b8446d91755ebdef4aa92ba7f418b19c99c59f6b2fd06d5245151",
       "fingerprint_closure": [
         "cairn/tools/artifact/__init__.py",
         "cairn/tools/artifact/artifact.py",
         "cairn/tools/artifact/proofs/test_a_json_record_lands_in_one_canonical_form.py"
       ],
       "reached": {
-        "cairn/devices/tester": "e42a21f1a25276f15d9aa55808c13e7d49f873b2b3fd1f591028252ece600566",
+        "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
-        "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2978342-d2_k5k72/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "verdict": "indeterminate",
+        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
         "wrote_to_instance": {
-          "measured": true,
-          "count": 0,
-          "paths": [],
-          "elided": 0
+          "measured": false,
+          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
         },
         "scratch": {
-          "measured": true,
-          "bytes": 190282449,
-          "disk_bytes": 255619072,
-          "entries": 25775,
-          "builds": 1,
-          "reuses": 0
+          "measured": false,
+          "why": "no instance swap was built for this run"
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-292787fff134/sealed"
+        "skipped": "this run made no swap"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "b843f6ffe627a57c55dcbe73883c57d42be277ad3611dfe7011cfcde6cffa1dc",
+        "opened": "2026-12-09T14:42:59",
+        "last_red": "2026-12-09T14:42:59",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-tools-artifact-proofs-test-a-json-record-lands-in-one-canonical-form",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

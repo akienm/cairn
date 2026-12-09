@@ -1,22 +1,22 @@
 [
   {
     "claim": "proof test_a_crlf_checkout_stages_its_journal_lf_without_a_spawn_per_line.py passes under python3.exe",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-09T14:30:33",
+    "caller": "cairn test",
+    "date": "2026-12-09T14:40:44",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 21.397,
-      "stdout_tail": "            \"fixture: the pull did not re-check the journal out CRLF\"\n        _door_write(root, env, \"ideas/mine.json\", {\"id\": \"mine\"})          # the commit's own record\n        _door_write(root, env, \"ideas/later.json\", {\"id\": \"later\"})        # journaled, left unstaged\n        _out(root, env, \"add\", \"--\", \"ideas/mine.json\")\n        t0 = time.perf_counter()\n        r = _run([\"git\", \"-C\", str(root), \"commit\", \"-q\", \"-m\", \"mine\", \"--\", \"ideas/mine.json\"], root, env)\n        dt = time.perf_counter() - t0\n        assert r.returncode == 0, f\"the commit was refused: {(r.stdout + r.stderr)[-600:]}\"\n        committed = _blob(root, env, f\"HEAD:{JOURNAL}\")\n        cr = committed.count(b\"\\r\")\n>       assert cr == 0, f\"the committed journal carries {cr} CR bytes\"\nE       AssertionError: the committed journal carries 6 CR bytes\nE       assert 6 == 0\n\ncairn\\tools\\artifact\\proofs\\test_a_crlf_checkout_stages_its_journal_lf_without_a_spawn_per_line.py:198: AssertionError\n=========================== short test summary info ===========================\nFAILED cairn/tools/artifact/proofs/test_a_crlf_checkout_stages_its_journal_lf_without_a_spawn_per_line.py::test_a_crlf_checkout_spawns_no_cat_file_per_unchanged_line\nFAILED cairn/tools/artifact/proofs/test_a_crlf_checkout_stages_its_journal_lf_without_a_spawn_per_line.py::test_the_journal_for_the_commit_is_lf_and_equals_the_lf_reading\nFAILED cairn/tools/artifact/proofs/test_a_crlf_checkout_stages_its_journal_lf_without_a_spawn_per_line.py::test_a_commit_after_a_crlf_pull_lands_fast_and_carries_no_cr\n3 failed in 20.43s",
+      "returncode": 0,
+      "wall_s": 10.718,
+      "stdout_tail": ".\n  ok   test_a_crlf_checkout_spawns_no_cat_file_per_unchanged_line\n.\n  ok   test_the_journal_for_the_commit_is_lf_and_equals_the_lf_reading\n.\n  ok   test_a_commit_after_a_crlf_pull_lands_fast_and_carries_no_cr\n                                                                      [100%]\n3 passed in 9.25s",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_a_crlf_checkout_spawns_no_cat_file_per_unchanged_line",
         "test_the_journal_for_the_commit_is_lf_and_equals_the_lf_reading",
         "test_a_commit_after_a_crlf_pull_lands_fast_and_carries_no_cr"
       ],
-      "test": "test-d5ea4ba64658",
+      "teeth_red": [],
+      "test": "test-877eaa3c7519",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -43,6 +43,7 @@
         "timeout": 120,
         "env": {
           "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_TESTER_CALLER_CWD": "ad0b4de978ff",
           "CAIRN_USER": "836de6cab5e5",
           "CAIRN_VENV": "401de015ec34"
         }
@@ -54,8 +55,8 @@
         }
       ],
       "returns": [],
-      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-d5ea4ba64658",
-      "source_fingerprint": "aa43c433a70f2ac76b02a9fc0c5b7c8bce502e76a0b3fd67db4cbf1b74dd7a5e",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-877eaa3c7519",
+      "source_fingerprint": "735a86ee787e1bc391116b16047d784041badee5883b761a623e9c1082e9da4a",
       "fingerprint_closure": [
         "cairn/tools/artifact/__init__.py",
         "cairn/tools/artifact/artifact.py",
@@ -87,14 +88,23 @@
         "carried": [],
         "skipped": "this run made no swap"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "b35ce4eec6e280a3cd53250633d21c255aebf38c097eeabb1889470a582a7eef",
         "opened": "2026-12-09T14:30:34",
         "last_red": "2026-12-09T14:30:34",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-tools-artifact-proofs-test-a-crlf-checkout-stages-its-journal-lf-without-a-spawn-per-line",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-09T14:40:44",
+        "closed_by": "cairn test --seal",
+        "closed_proof_sha256": "b35ce4eec6e280a3cd53250633d21c255aebf38c097eeabb1889470a582a7eef"
+      },
+      "conditions_moved": {
+        "notified": "n-0791102b97bb",
+        "changed": [
+          "env"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -308,6 +308,80 @@ def ensure_journal_merge_driver(*, roots: dict | None = None, dry_run: bool = Fa
                       + (f"; already good in {', '.join(good)}" if good else "") + tail}
 
 
+_HOOK_SOURCES = {"cairn": Path("cairn/devices/tester/hooks/pre-commit"),
+                 "CairnCommons": Path("cairn/tools/artifact/hooks/pre-commit")}
+_HOOK_INSTALLERS = {"cairn": ["-m", "cairn.devices.tester.cli", "--reseal-install"],
+                    "CairnCommons": ["-m", "cairn.tools.artifact", "install-hook", "CairnCommons"]}
+
+
+def _hook_fault(name: str, root: Path, code: Path) -> str | None:
+    """Why ``root``'s pre-commit is not the one its tracked installer writes, or None when it is.
+
+    Read only: the tester's installer writes its source as LF text, the artifact tool's copies its
+    source's bytes, so each is compared against what that installer would lay."""
+    got = subprocess.run(["git", "-C", str(root), "rev-parse", "--path-format=absolute",
+                          "--git-common-dir"], capture_output=True, text=True, **windowless_kwargs())
+    hook = Path(got.stdout.strip()) / "hooks" / "pre-commit"
+    src = code / _HOOK_SOURCES[name]
+    want = (src.read_text(encoding="utf-8").encode("utf-8") if name == "cairn" else src.read_bytes())
+    if not hook.exists():
+        return "absent"
+    if hook.read_bytes() != want:
+        return f"{hook} is not {src}'s bytes"
+    return None
+
+
+def ensure_hooks(*, roots: dict | None = None, dry_run: bool = False) -> dict:
+    """Ticket c140dfc35d09: the cairn checkout carries the tester's pre-commit and CairnCommons the
+    artifact tool's, so the artifact check runs at every commit and a crossing commit carries the
+    journal lines of the records it commits (the hook stages them; ticket 380b2d99901d).
+
+    A hook lives in .git/hooks, which git does not carry, so it is a host change (outline 6.3.5).
+    Each is laid through its own tool's entry point (RULE 1), run from the cairn root's own code
+    so a scratch pair stays self-contained; this step never writes hook bytes itself. A hook that
+    is somebody else's is refused by its installer (Law 6) and reads RED here. No question is
+    asked, as for the merge driver; every platform gets it (outline 6.3.5.1)."""
+    if roots is None:
+        from cairn.tools.artifact.artifact import roots as artifact_roots
+        roots = artifact_roots()
+    roots = {k: Path(v) for k, v in roots.items()}
+    sid = "pre-commit-hooks"
+    code = roots.get("cairn", _REPO)
+    skipped, bad, good = [], {}, []
+    for name, d in roots.items():
+        if name not in _HOOK_SOURCES:
+            continue
+        if not (d / ".git").exists():
+            skipped.append(f"{name} skipped ({d} is not a git repository)")
+            continue
+        fault = _hook_fault(name, d, code)
+        if fault:
+            bad[name] = (d, fault)
+        else:
+            good.append(name)
+    tail = "".join(f"; {s}" for s in skipped)
+    if not bad:
+        return {"id": sid, "status": "already_applied",
+                "detail": f"hook good in {', '.join(good) or 'no repo'}{tail}"}
+    if dry_run:
+        return {"id": sid, "status": "offered",
+                "detail": "; ".join(f"{n}: {f}" for n, (_, f) in bad.items()) + tail}
+    env = dict(os.environ, PYTHONPATH=str(code),
+               CAIRN_ARTIFACT_ROOTS=json.dumps({k: str(v) for k, v in roots.items()}))
+    for name, (d, fault) in bad.items():
+        r = subprocess.run([sys.executable, *_HOOK_INSTALLERS[name]], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", cwd=str(code), env=env,
+                           **windowless_kwargs())
+        after = _hook_fault(name, d, code)
+        if r.returncode or after:
+            return {"id": sid, "status": "failed",
+                    "detail": f"RED: {name} ({d}) was {fault}; its installer exited {r.returncode}: "
+                              f"{(r.stderr or r.stdout).strip()}; now {after or 'good'}"}
+    return {"id": sid, "status": "applied",
+            "detail": "laid in " + ", ".join(f"{n} (was {f})" for n, (_, f) in bad.items())
+                      + (f"; already good in {', '.join(good)}" if good else "") + tail}
+
+
 def _is_link(p: Path) -> bool:
     """A symlink, or a Windows directory junction (os.path.islink reads False for one)."""
     isj = getattr(os.path, "isjunction", None)
@@ -567,8 +641,13 @@ def _checks(intentions_dir: Path | None = None) -> list:
     import functools
 
     from cairn.devices.recovery.machines.install_inspector.inspector import CHECKS, resolve
-    return [functools.partial(install, intentions_dir=intentions_dir)
-            if intentions_dir and str(c).endswith(":install") else c for c in CHECKS]
+    checks = [functools.partial(install, intentions_dir=intentions_dir)
+              if intentions_dir and str(c).endswith(":install") else c for c in CHECKS]
+    # Ticket c140dfc35d09: the hooks step rides `cairn install` from here; the inspector's own
+    # CHECKS row is outside that ticket's bounds, so it is added only where the list lacks it.
+    if not any(str(c).endswith(":ensure_hooks") or c is ensure_hooks for c in checks):
+        checks.append(ensure_hooks)
+    return checks
 
 
 def _print(results: list[dict]) -> None:

@@ -25,12 +25,14 @@ import tempfile
 from datetime import datetime
 from pathlib import Path
 
+from cairn.tools.base import address
+
 WHY = "intentions-congruency-lab recompiled"
 VERB = "lab"
 
 
 def _log_path() -> Path:
-    return Path(os.environ.get("CAIRN_LOG_DIR") or Path.home() / ".cairn" / "logs") / "recompile-gate.log"
+    return Path(os.environ.get("CAIRN_LOG_DIR") or address.resolve("instance/" + address.LOGS)) / "recompile-gate.log"
 
 
 def _log(line: str) -> None:

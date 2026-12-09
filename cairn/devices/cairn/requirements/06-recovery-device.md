@@ -138,6 +138,22 @@
       subscribes; Recovery pokes it when it crosses. The reading stays in
       Recovery.
     - 6.6.3.3 It owns app probes related to the hardware and network.
+    - 6.6.3.8 Two devices read the host, by whether things are working. In normal
+      operation everything about the system goes through the system device
+      (system_rackmount): its readings, its probes on the heartbeat, the hostname
+      (6.6.3.7). Recovery has to work when the system device is down, so it can do
+      many of the same things itself. Where it does, the two share the code
+      through tools and machines, and only those two devices use them. - akiendelllinux_orchestrator
+      - 6.6.3.8.1 So "Recovery owns" in 6.6.3.2-6.6.3.4 reads: Recovery owns the
+        host's readings when the system device is down; the system device owns
+        them in normal operation. A probe that monitors the hardware or network
+        (6.6.3.3, "app probes": no special kind) lives on the system device,
+        and on Recovery only where Recovery needs it to diagnose. - akiendelllinux_orchestrator
+      - 6.6.3.8.2 Raising a trouble is not owning the reading: any device raises
+        one through Recovery's direct line (6.3.4), the system device included. - akiendelllinux_orchestrator
+      - 6.6.3.8.3 "Only those two devices use them" is a rule about users, and
+        nothing enforces it yet (a tool has users, not an owner; Law 6), so
+        until a sieve does, it is a bug with a ticket (Law 4). - akiendelllinux_orchestrator
     - 6.6.3.4 It owns all system metrics: the metrics table (17.27). Until Recovery
       exists the cairn device holds it (5.3.6).
     - 6.6.3.5 Cross system communication belongs to the bus (5.5.3.8).

@@ -12063,5 +12063,101 @@
     "fingerprint": "e3a06a04dea68e78846fd9ffd9b9d984d74f363f7701e3b7e440b0472509abe4",
     "at": "2026-12-08T23:51:04",
     "seq": 30
+  },
+  {
+    "from": "PROVEME",
+    "to": "FIXME",
+    "standing": "FIXME",
+    "workflow": "code-seam@v2: THINKME -> TICKETME -> [FIXME:waiting] -> BUILDME -> PROVEME -> PROVED",
+    "direction": "back",
+    "severity": 2,
+    "entry_gate": "not_applicable",
+    "proved": [
+      {
+        "identity": "the_target_is_in_the_vocabulary",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_rules",
+        "expected": "'FIXME' in the code-seam@v2 vocabulary",
+        "actual": "'FIXME' in the code-seam@v2 vocabulary",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_rules",
+        "values": {
+          "target": "FIXME",
+          "vocabulary": [
+            "THINKME",
+            "TICKETME",
+            "FIXME",
+            "BUILDME",
+            "PROVEME",
+            "PROVED"
+          ],
+          "dispositions": [
+            "DROPPED",
+            "RETIRED",
+            "SUPERSEDED"
+          ]
+        }
+      },
+      {
+        "identity": "the_crossing_moves_the_cursor",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_rules",
+        "expected": "PROVEME -> FIXME moves the cursor off position 4",
+        "actual": "PROVEME -> FIXME moves the cursor off position 4",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_rules",
+        "values": {
+          "target": "FIXME",
+          "cursor": 4,
+          "resolved": 2
+        }
+      },
+      {
+        "identity": "the_crossing_is_a_legal_edge",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_rules",
+        "expected": "PROVEME -> FIXME",
+        "actual": "PROVEME -> FIXME",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_rules",
+        "values": {
+          "target": "FIXME",
+          "legal_from_here": [
+            "BUILDME",
+            "DROPPED",
+            "FIXME",
+            "PROVED",
+            "RETIRED",
+            "SUPERSEDED",
+            "THINKME",
+            "TICKETME"
+          ],
+          "direction": "back"
+        }
+      },
+      {
+        "identity": "crossing_lands_on_main",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::_on_main_gate",
+        "expected": "the repo holding 'installer' stands on main",
+        "actual": "the repo holding 'installer' stands on main",
+        "fatality": "none",
+        "source": "transitions._on_main_gate",
+        "values": {
+          "component": "installer",
+          "repo": "/home/akien/dev/src/cairn"
+        }
+      }
+    ],
+    "checks_proved": 4,
+    "ticket": "c140dfc35d09",
+    "actor": "codemother",
+    "missing": [
+      "[verdict] VerdictRefused: verdict artifact refused — the re-run disagrees with the report:\n  'the installer lays both hooks through their installers idempotently, and a hooked crossing commit carries its journal lines' reports pass, but 'bin/cairn test cairn/devices/recovery/machines/installer/proofs/test_the_installer_lays_both_repos_hooks.py' exited 1 where the claim holding means 0\n    --- output tail ---\n  RED    cairn/devices/recovery/machines/installer/proofs/test_the_installer_lays_both_repos_hooks.py\n\n─── RED: cairn/devices/recovery/machines/installer/proofs/test_the_installer_lays_both_repos_hooks.py (exit 1) ────────────────────\n  [stdout_tail]\n      FAIL  test_both_hooks_are_laid_by_their_installers_and_a_second_run_changes_nothing: CalledProcessError: Command '['git', 'clone', '-q', '--local', '/home/akien/dev/src/cairn', '/tmp/installer-hooks-pair-scratch.4026531836-3682984-pjlqnfd6/cairn']' returned non-zero exit status 128.\n      FAIL  test_a_crossing_commit_in_the_hooked_pair_carries_its_journal_lines: CalledProcessError: Command '['git', 'clone', '-q', '--local', '/home/akien/dev/src/cairn', '/tmp/installer-hooks-pair-scratch.4026531836-3682984-bvhqtdtg/cairn']' returned non-zero exit status 128.\n    \n    RED — 2 failed\n  [stderr_tail]\n    fatal: failed to create link '/tmp/installer-hooks-pair-scratch.4026531836-3682984-pjlqnfd6/cairn/.git/objects/1a/ae15d86a0d9d846713c4cfdde82880886190ce': Invalid cross-device link\n    fatal: failed to create link '/tmp/installer-hooks-pair-scratch.4026531836-3682984-bvhqtdtg/cairn/.git/objects/1a/ae15d86a0d9d846713c4cfdde82880886190ce': Invalid cross-device link\n\n1 proof · 0 green · 1 red\nNOTHING WAS SEALED — this was a diagnostic run. No VALIDATION was written, so nothing here has changed what `standing()` says about any of this code. Re-run with --seal to land the verdicts.\n"
+    ],
+    "why": "c140dfc35d09 failed at the verdict gate",
+    "fingerprint": "511faf297da005167d279cfeb95f206be8d1cb7482bdc11de51cf23266a3070c",
+    "at": "2026-12-09T03:19:57",
+    "seq": 31
   }
 ]

@@ -1,0 +1,102 @@
+[
+  {
+    "claim": "proof test_retire_runs_the_proofs_that_name_its_target.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-08T19:57:02",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.845,
+      "stdout_tail": "  FAIL  test_a_code_namer_with_no_naming_proof_runs_its_component: AssertionError: []\n  FAIL  test_a_data_file_is_named_by_its_stem: AssertionError: ['cairn/tools/c/seeds/a_long_seed_name.json', 'cairn.tools.c.seeds.a_long_seed_name.json']\n  FAIL  test_a_proof_that_reads_what_went_is_a_caller: AssertionError: {'exit': 1, 'retired': [], 'restored': [], 'namers': ['cairn/tools/c/proofs/test_reads_seed.py'], 'proofs_green': ['cairn/tools/c/proofs/test_another.py', 'cairn/tools/c/proofs/test_other.py'], 'callers': ['cairn/tools/c/proofs/test_reads_seed.py'], 'red_before': [], 'unmeasured': [], 'not_run': [],\n  FAIL  test_a_short_stem_pulls_in_no_proof: AssertionError: {'cairn/tools/c/proofs/test_another.py': 'green', 'cairn/tools/c/proofs/test_cfg_word.py': 'green', 'cairn/tools/c/proofs/test_other.py': 'green'}\n  FAIL  test_only_the_proofs_that_name_the_target_run: AssertionError: []\nred — 5 of 5 teeth: test_a_code_namer_with_no_naming_proof_runs_its_component, test_a_data_file_is_named_by_its_stem, test_a_proof_that_reads_what_went_is_a_caller, test_a_short_stem_pulls_in_no_proof, test_only_the_proofs_that_name_the_target_run",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "test_a_code_namer_with_no_naming_proof_runs_its_component",
+        "test_a_data_file_is_named_by_its_stem",
+        "test_a_proof_that_reads_what_went_is_a_caller",
+        "test_a_short_stem_pulls_in_no_proof",
+        "test_only_the_proofs_that_name_the_target_run"
+      ],
+      "test": "test-cffa1cf49eed",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "60dd2441589f5ddd26b556da67723a0540077dac04378b01661c0219fadbca24",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-cffa1cf49eed",
+      "source_fingerprint": "ba931498348adc684e3c0dae956813b9c0939adb3b07a0fd2306fd5cfc1e42e9",
+      "fingerprint_closure": [
+        "cairn/devices/codemother/machines/retire/__init__.py",
+        "cairn/devices/codemother/machines/retire/proofs/test_retire_runs_the_proofs_that_name_its_target.py",
+        "cairn/devices/codemother/machines/retire/retire.py"
+      ],
+      "reached": {
+        "cairn/devices/codemother": "1e94babf6cb3d97d7bdf98f4e147915bb816ff4136df6ba03543fdd3731255b2",
+        "cairn/devices/tester": "e42a21f1a25276f15d9aa55808c13e7d49f873b2b3fd1f591028252ece600566",
+        "cairn/tools/base": "0a0e87dfe2f9c005224122b88b7f6872d323476f7c0c243d899e58a89ac268eb",
+        "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3123349-shwhcjn3/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 190310698,
+          "disk_bytes": 255684608,
+          "entries": 25784,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-cffa1cf49eed/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "60dd2441589f5ddd26b556da67723a0540077dac04378b01661c0219fadbca24",
+        "opened": "2026-12-08T19:57:02",
+        "last_red": "2026-12-08T19:57:02",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-codemother-machines-retire-proofs-test-retire-runs-the-proofs-that-name-its-target",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

@@ -65,7 +65,7 @@ if __name__ == "__main__" and sys.argv[1:2] == ["hook"]:
     sys.exit(_hook(sys.argv[2:]))
 
 from cairn.tools.base.address import DEVICES, ROOTS  # noqa: E402  the address is resolved, never spelled
-from cairn.tools.base.script_argv import runs_as_verb  # noqa: E402  the one rule for what is a verb
+from cairn.tools.base.script_argv import runs_as_verb, windows_script_argv  # noqa: E402  the one rule for what is a verb
 from cairn.tools.windowless_spawn.windowless_spawn import windowless_kwargs  # noqa: E402  no console window, stdio kept
 
 INSTANCE_ROOT = Path(os.environ.get("CAIRN_INSTANCE_ROOT") or ROOTS["instance"] / DEVICES)
@@ -144,7 +144,7 @@ def _help(mode: str, dev: str = "", n: int = 0) -> int:
 
 def _is_script(path: Path) -> bool:
     """A file the dispatcher may run: script_argv.runs_as_verb, the rule help lists by (ticket
-    7fe59fea247e) — on Windows a file with a #! first line, since _argv_for runs no other."""
+    7fe59fea247e) — on Windows a #! first line or a .bat/.cmd/.ps1 (outline 5.4.3.4)."""
     return runs_as_verb(path)
 
 
@@ -156,7 +156,7 @@ def _argv_for(target: Path) -> list[str] | None:
     except OSError:
         first = ""
     if not first.startswith("#!"):
-        return [str(target)] if not _IS_WIN else None
+        return [str(target)] if not _IS_WIN else windows_script_argv(target)
     words = first[2:].split()
     interp = Path(words[-1] if words and words[0].endswith("/env") and len(words) > 1 else words[0]).name if words else ""
     if interp.startswith("python"):

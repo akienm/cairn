@@ -31,7 +31,9 @@ from cairn.tools.scratch.scratch import scratch_dir  # noqa: E402
 # the host's bash: on Windows the one on PATH, never System32's WSL launcher (ticket 69075b0e8212)
 BASH = (shutil.which("bash") or "bash") if os.name == "nt" else "bash"
 
-PROVES = {"95557c2ed44f": {"4": "test_cleanup_hands_the_recheck_every_standing_finding_id"}}
+PROVES = {"95557c2ed44f": {"4": "test_cleanup_hands_the_recheck_every_standing_finding_id"},
+          # 7fe59fea247e outcome 2: on Windows each id reaches the recheck with no trailing \r
+          "7fe59fea247e": {"2": "test_cleanup_hands_the_recheck_every_standing_finding_id"}}
 
 _FAKE_CAIRN = """#!/usr/bin/env bash
 echo "cairn $*" >> "$TESTING_9555_LOG"

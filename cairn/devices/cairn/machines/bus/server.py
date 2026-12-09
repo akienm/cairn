@@ -130,15 +130,22 @@ def _age_s(date, now: datetime) -> float | None:
 
 
 def code_stamp(root: Path = ROOT) -> float:
-    """The newest mtime over every ``*.py`` under ``<root>/cairn`` and ``<root>/bin``
-    (measured 2026-10-02: 373 files, 3ms). ``bin`` holds extensionless python scripts too,
-    so every regular file there counts."""
+    """The newest mtime over the code the bus and its launcher run: every ``*.py`` under
+    ``<root>/cairn``, and under ``<root>/bin`` every ``*.py`` and every extensionless script
+    (``bin`` holds extensionless python scripts; measured 2026-10-02: 373 files, 3ms). A record
+    under ``bin`` (``history.json``, ``state.json``, ``intention+why.json``) and anything under
+    ``bin/validations`` is not code and never counts. MEASURED 2026-12-09 (ticket
+    4c9145093099): two live-bus stops followed records-only commits on bin, the stamp equal to
+    a bin seal's mtime."""
     newest = 0.0
     for top in (root / "cairn", root / "bin"):
         for dirpath, dirnames, filenames in os.walk(top):
-            dirnames[:] = [d for d in dirnames if d != "__pycache__"]
+            dirnames[:] = [d for d in dirnames if d != "__pycache__"
+                           and not (top.name == "bin" and dirpath == str(top) and d == "validations")]
             for name in filenames:
                 if top.name == "cairn" and not name.endswith(".py"):
+                    continue
+                if top.name == "bin" and not (name.endswith(".py") or "." not in name):
                     continue
                 try:
                     newest = max(newest, os.stat(os.path.join(dirpath, name)).st_mtime)

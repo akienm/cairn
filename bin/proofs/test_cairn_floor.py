@@ -48,6 +48,9 @@ PROVES = {
     },
 }
 
+# the control arm is read from the live launcher as text (ticket 809dd2731781)
+SCANS = ["bin/cairn"]
+
 BUDGET_MS = 10.0
 N = 15
 

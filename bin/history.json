@@ -74769,5 +74769,104 @@
     "fingerprint": "a3bc206316266b44abae0efbf1b3eeebc6a6b3fd1cb4b4516c3c099cbf568642",
     "at": "2026-12-08T21:21:44",
     "seq": 247
+  },
+  {
+    "from": "PROVEME",
+    "to": "FIXME",
+    "standing": "FIXME",
+    "workflow": "code-seam@v2: THINKME -> TICKETME -> [FIXME:waiting] -> BUILDME -> PROVEME -> PROVED",
+    "direction": "back",
+    "severity": 2,
+    "entry_gate": "not_applicable",
+    "proved": [
+      {
+        "identity": "the_target_is_in_the_vocabulary",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_rules",
+        "expected": "'FIXME' in the code-seam@v2 vocabulary",
+        "actual": "'FIXME' in the code-seam@v2 vocabulary",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_rules",
+        "values": {
+          "target": "FIXME",
+          "vocabulary": [
+            "THINKME",
+            "TICKETME",
+            "FIXME",
+            "BUILDME",
+            "PROVEME",
+            "PROVED"
+          ],
+          "dispositions": [
+            "DROPPED",
+            "RETIRED",
+            "SUPERSEDED"
+          ]
+        }
+      },
+      {
+        "identity": "the_crossing_moves_the_cursor",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_rules",
+        "expected": "PROVEME -> FIXME moves the cursor off position 4",
+        "actual": "PROVEME -> FIXME moves the cursor off position 4",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_rules",
+        "values": {
+          "target": "FIXME",
+          "cursor": 4,
+          "resolved": 2
+        }
+      },
+      {
+        "identity": "the_crossing_is_a_legal_edge",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_rules",
+        "expected": "PROVEME -> FIXME",
+        "actual": "PROVEME -> FIXME",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_rules",
+        "values": {
+          "target": "FIXME",
+          "legal_from_here": [
+            "BUILDME",
+            "DROPPED",
+            "FIXME",
+            "PROVED",
+            "RETIRED",
+            "SUPERSEDED",
+            "THINKME",
+            "TICKETME"
+          ],
+          "direction": "back"
+        }
+      },
+      {
+        "identity": "crossing_lands_on_main",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::_on_main_gate",
+        "expected": "the repo holding 'bin' stands on main",
+        "actual": "the repo holding 'bin' stands on main",
+        "fatality": "none",
+        "source": "transitions._on_main_gate",
+        "values": {
+          "component": "bin",
+          "repo": "C:\\automation\\local\\cairn"
+        }
+      }
+    ],
+    "checks_proved": 4,
+    "ticket": "7fe59fea247e",
+    "actor": "CC",
+    "missing": [
+      "[proof_binds_its_subject_at_call_time] cairn/tools/base/proofs/test_a_verb_is_a_file_the_host_runs.py:24 binds name runs_as_verb in cairn/tools/base/script_argv.py at module level (from cairn.tools.base.script_argv import runs_as_verb, windows_script_argv) — the build added it, so the hollow reading takes it away and the proof cannot reach its first tooth. THE FIX BELONGS TO THE PROOF: it must survive its subject being taken away — resolve the names this build ADDED at call time rather than binding them at import (move the import inside the tooth or inside main(); the hollow reading reverts the file and a proof that crashes in its import block prints no teeth, which hollow records as UNRAN rather than as a red tooth)",
+      "[proof_binds_its_subject_at_call_time] cairn/tools/base/proofs/test_a_verb_is_a_file_the_host_runs.py:24 binds name windows_script_argv in cairn/tools/base/script_argv.py at module level (from cairn.tools.base.script_argv import runs_as_verb, windows_script_argv) — the build added it, so the hollow reading takes it away and the proof cannot reach its first tooth. THE FIX BELONGS TO THE PROOF: it must survive its subject being taken away — resolve the names this build ADDED at call time rather than binding them at import (move the import inside the tooth or inside main(); the hollow reading reverts the file and a proof that crashes in its import block prints no teeth, which hollow records as UNRAN rather than as a red tooth)",
+      "[hollow_evidence_absent] no hollow reading — the green on this proof has never been distinguished from the green a build with the work reverted would also print. FIX, one command: `cairn test --hollow 7fe59fea247e --seal`",
+      "[hollow_evidence_absent] no hollow reading — the green on this proof has never been distinguished from the green a build with the work reverted would also print. FIX, one command: `cairn test --hollow 7fe59fea247e --seal`"
+    ],
+    "why": "clearance refused at PROVED: 4 lack(s)",
+    "fingerprint": "1da2b1626d029a5afd807b8138288c61edea2b2deab41f7f92c2e4f5ee0069a9",
+    "at": "2026-12-08T21:22:22",
+    "seq": 248
   }
 ]

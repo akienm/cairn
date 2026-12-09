@@ -33,7 +33,8 @@ if str(REPO) not in sys.path:
 from cairn.tools.base.script_argv import bash_script_argv  # noqa: E402
 from cairn.tools.scratch.scratch import scratch_dir  # noqa: E402
 
-PROVES = {"f0ffa0db0952": {"6": "tooth_6_the_command_wires_the_declared_instance"}}
+PROVES = {"f0ffa0db0952": {"6": "tooth_6_the_command_wires_the_declared_instance"},
+          "da7deba647e5": {"1": "tooth_6_the_command_wires_the_declared_instance"}}
 DEV = "fixture_declared"
 FAILURES: list[str] = []
 
@@ -59,6 +60,7 @@ def tooth_6() -> None:
         repo = base / "repo"
         (repo / "bin").mkdir(parents=True)
         shutil.copy2(REPO / "bin" / "cairn", repo / "bin" / "cairn")
+        shutil.copy2(REPO / "bin" / "cairn.py", repo / "bin" / "cairn.py")   # bin/cairn execs $HERE/cairn.py
         (repo / "cairn" / "devices" / "recovery").mkdir(parents=True)
         shutil.copy2(REPO / "cairn" / "devices" / "recovery" / "bootstrap.sh",
                      repo / "cairn" / "devices" / "recovery" / "bootstrap.sh")

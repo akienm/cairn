@@ -15,6 +15,10 @@ instance 0 only.
   5. the counts line is ``linked N already M left K`` and adds up; bootstrap_first_run.sh no
      longer calls the numbers devices.
 
+Ticket 83ed9ee99acf (measured 2026-12-08, akienlivingroom: Git Bash's bare ``ln -s`` lays a copy):
+  6. a walk run with MSYS unset lays a class verb's instance address as a real symlink resolving
+     to the class file, never a copy.
+
 Every tooth runs a COPY of bootstrap.sh inside a scratch repo (CAIRN_REPO_ROOT is derived from
 the file's own path, so the copy walks only the fixture's devices) against a scratch
 CAIRN_INSTANCE_ROOT. Never ~/.cairn, never the live repo's devices.
@@ -46,6 +50,9 @@ PROVES = {
         "3": "tooth_3_a_hand_placed_file_is_left_and_named",
         "4": "tooth_4_one_device_and_instance_is_wired_alone",
         "5": "tooth_5_the_counts_name_their_unit",
+    },
+    "83ed9ee99acf": {
+        "1": "tooth_6_a_walk_with_msys_unset_lays_a_real_link_never_a_copy",
     },
 }
 
@@ -154,7 +161,9 @@ def tooth_3() -> None:
         r = w.wire()
         m = COUNTS.search(r.stdout)
         ok = (not hand.is_symlink() and hand.read_bytes() == b"#!/bin/sh\necho hand-placed\n"
-              and m is not None and int(m.group(3)) >= 1 and str(hand) in r.stderr)
+              and m is not None and int(m.group(3)) >= 1
+              # bash joins a Windows root with '/', so the path is compared separator-blind
+              and str(hand).replace("\\", "/") in r.stderr.replace("\\", "/"))
         check(name, ok, f"out={r.stdout!r} err={r.stderr[-300:]!r}")
     finally:
         w.done()
@@ -202,13 +211,40 @@ def tooth_5() -> None:
         w.done()
 
 
+def tooth_6() -> None:
+    """Ticket 83ed9ee99acf: in Git Bash with MSYS unset, a bare ``ln -s`` lays a COPY. The walk
+    must lay a real link (or say it could not), so this walk runs with MSYS stripped from its env.
+    On POSIX MSYS means nothing and the link is real either way."""
+    name = PROVES["83ed9ee99acf"]["1"]
+    w = World(verbs=("alpha", "beta"))
+    saved = os.environ.pop("MSYS", None)
+    try:
+        b = w.inst()
+        b.mkdir(parents=True)
+        (b / "alpha").symlink_to(w.cls / "alpha")
+        r = w.wire()
+        beta = b / "beta"
+        ok = _resolves(beta, w.cls / "beta")
+        kind = "missing" if not os.path.lexists(beta) else ("link" if beta.is_symlink() else "copy")
+        check(name, ok, f"beta is a {kind}; rc={r.returncode} out={r.stdout!r} err={r.stderr[-300:]!r}")
+    finally:
+        if saved is not None:
+            os.environ["MSYS"] = saved
+        w.done()
+
+
+_KEYS = {n: (t, k) for t, ks in PROVES.items() for k, n in ks.items()}
+
+
 def main() -> int:
-    for t in (tooth_1, tooth_2, tooth_3, tooth_4, tooth_5):
+    teeth = (tooth_1, tooth_2, tooth_3, tooth_4, tooth_5, tooth_6)
+    for t in teeth:
         try:
             t()
         except Exception as exc:  # noqa: BLE001 — a tooth's failure is its verdict
-            check(PROVES["f0ffa0db0952"][t.__name__.split("_")[1]], False, f"{type(exc).__name__}: {exc}")
-    print(f"{5 - len(FAILURES)} passed, {len(FAILURES)} failed")
+            full = next(n for n in _KEYS if n.startswith(t.__name__ + "_"))
+            check(full, False, f"{type(exc).__name__}: {exc}")
+    print(f"{len(teeth) - len(FAILURES)} passed, {len(FAILURES)} failed")
     return 1 if FAILURES else 0
 
 

@@ -52,10 +52,8 @@ from pathlib import Path
 # its closure takes in the tester seals, so every tester seal commit reruns it at this limit.
 PROOF_TIMEOUT_S = 900
 
-# Ticket 32c8ed738da9: the corpus teeth read fixtures; the live rules are build_inspector's (ticket eadc004b7aef):
-# the second writer is a row of a_retired_spelling_stays_retired, and component_color reds a seal
-# file that is not one record.
-PROVES = {"32c8ed738da9": {"1": "test_the_corpus_teeth_read_no_live_tree"}}
+# Ticket f9513954f1c1: test_the_corpus_teeth_read_no_live_tree deleted under outline 1.3.7.1.1 (Q#256 answered 2026-12-08); this fixture tooth holds what it guarded.
+PROVES = {"f9513954f1c1": {"1": "test_NO_SECOND_WRITER_EXISTS_IN_THE_CORPUS"}}
 _REPO_ROOT = Path(__file__).resolve().parents[4]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
@@ -798,23 +796,6 @@ def test_the_RUNNER_actually_REPORTS_a_closure_end_to_end():
         "halves of the pair disagree at the moment they are written")
 
 
-def test_the_corpus_teeth_read_no_live_tree():
-    """The corpus teeth measure fixtures, never the repo: a proof reads only its own component
-    (RULE 1), and the repo-wide rules are build_inspector's, held one component at a time."""
-    import ast
-    src = Path(__file__).read_text(encoding="utf-8")
-    fns = {n.name: n for n in ast.walk(ast.parse(src)) if isinstance(n, ast.FunctionDef)}
-    assert "test_CENSUS_INVARIANTS_over_the_real_corpus" not in fns, (
-        "the census tooth still reads every proof in class-space")
-    reach = [f"{name}: {n.attr if isinstance(n, ast.Attribute) else n.id}"
-             for name in ("test_NO_SECOND_WRITER_EXISTS_IN_THE_CORPUS", "_second_writers",
-                          "test_EVERY_VALIDATIONS_FILE_IN_THE_CORPUS_HOLDS_EXACTLY_ONE_RECORD")
-             if name in fns for n in ast.walk(fns[name])
-             if (isinstance(n, ast.Attribute) and n.attr == "parents")
-             or (isinstance(n, ast.Name) and n.id == "_REPO_ROOT")]
-    assert not reach, f"a corpus tooth still reads the live tree: {reach}"
-
-
 def _main() -> int:
     # THE ROSTER IS DERIVED, NOT TYPED. It was a hand-maintained list, and the 2026-08-13
     # sweep walked straight into what that costs: two teeth were added and neither ran,
@@ -827,7 +808,7 @@ def _main() -> int:
     # declared teeth — off by one, from a hand's miscount rather than a rule — and a floor
     # one below the roster is a floor with room for exactly the disappearance it exists to
     # catch. Raised to 14 the moment the criterion's own instrument measured the gap.
-    assert len(checks) >= 22, (
+    assert len(checks) >= 21, (
         "the derived roster collapsed — teeth are being counted by a broken rule, and a "
         f"roster that shrinks silently is the defect it replaced: {len(checks)}")
     for check in checks:

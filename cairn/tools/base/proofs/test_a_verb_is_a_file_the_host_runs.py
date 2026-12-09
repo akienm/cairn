@@ -21,13 +21,14 @@ _REPO = Path(__file__).resolve().parents[4]
 if str(_REPO) not in sys.path:
     sys.path.insert(0, str(_REPO))
 
-from cairn.tools.base.script_argv import runs_as_verb, windows_script_argv  # noqa: E402
 from cairn.tools.scratch.scratch import scratch_dir  # noqa: E402
 
 PROVES = {"7fe59fea247e": {"1": "test_a_verb_is_what_this_host_runs"}}
 
 
 def test_a_verb_is_what_this_host_runs() -> None:
+    # bound at call time: the hollow reading takes these names away, and the tooth must still run red
+    from cairn.tools.base.script_argv import runs_as_verb, windows_script_argv
     d = scratch_dir("7fe5-verbs-")
     (d / "notes.txt").write_text("# not a script\n")
     (d / "frob").write_text("#!/bin/sh\nexit 0\n")

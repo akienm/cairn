@@ -11,8 +11,11 @@ Teeth, one per falsifier clause:
      root (fxhb/0/bin/frob, comment about), bin_shortcuts lists [frob, wave] with those abouts;
   2. a name both bins hold is listed once, with the instance bin's about;
   3. a non-executable file in the class bin is absent; a device with neither bin returns [];
-  4. with class_root omitted and CAIRN_CLASS_ROOT unset, the cairn device lists restart, start and
-     stop from the repo's cairn/devices/cairn/bin/, abouts beginning `cairn <verb> —`;
+  4. with class_root omitted and CAIRN_CLASS_ROOT unset, the cairn device lists exactly the verbs
+     in the repo's cairn/devices/cairn/bin/ (each file there opening `#!`, read by the tooth, not
+     by the code under test), restart, start and stop among them, each about beginning
+     `cairn <verb> ` and carrying `—`. Ticket 141090050663: the list was hard-coded as
+     [restart, start, stop] and went stale when shutdown (11-30) and outlinecheck (12-06) landed;
   5. cold_list under CAIRN_CLASS_ROOT carries frob and wave in its data and its text;
   6. the standing help proofs pass unchanged.
 
@@ -41,6 +44,9 @@ PROVES = {
         "4": "the_default_class_root_is_the_repos_devices",
         "5": "cold_list_carries_the_class_bin",
         "6": "the_standing_help_proofs_pass",
+    },
+    "141090050663": {
+        "1": "the_default_class_root_is_the_repos_devices",
     },
 }
 
@@ -113,9 +119,13 @@ def main() -> int:
         got = json.loads(r.stdout.strip().splitlines()[-1])
     except (ValueError, IndexError):
         got = None
-    ok4 = (isinstance(got, list) and [g["name"] for g in got] == ["restart", "start", "stop"]
-           and all(g["about"].startswith(f"cairn {g['name']} —") for g in got))
-    _check("the_default_class_root_is_the_repos_devices", ok4, f"rc={r.returncode} out={r.stdout[-600:]!r} err={r.stderr[-600:]!r}")
+    class_bin = REPO / "cairn" / "devices" / "cairn" / "bin"
+    want = sorted(f.name for f in class_bin.iterdir() if f.is_file() and f.open("rb").read(2) == b"#!")
+    ok4 = (isinstance(got, list) and [g["name"] for g in got] == want
+           and {"restart", "start", "stop"} <= set(want)
+           and all(g["about"].startswith(f"cairn {g['name']} ") and "\u2014" in g["about"] for g in got))
+    _check("the_default_class_root_is_the_repos_devices", ok4,
+           f"want={want} rc={r.returncode} out={r.stdout[-600:]!r} err={r.stderr[-600:]!r}")
 
     code5 = ("import json, sys; from cairn.tools.base.shim import cold_list; "
              "print(json.dumps(cold_list(sys.argv[1], sys.argv[2])))")

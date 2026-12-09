@@ -240,7 +240,11 @@ _floor() {
 _help() {  # all | device <device> <instance>
   local py="$CAIRN_VENV/$CAIRN_VENV_BIN/$CAIRN_VENV_PY"
   [[ -x "$py" ]] || py=python3
-  PYTHONPATH="$HERE/..${PYTHONPATH:+:$PYTHONPATH}" CAIRN_INSTANCE_ROOT="$INSTANCE_ROOT" \
+  # Windows python splits PYTHONPATH on ';' and reads no /c/ path, so the repo goes in its
+  # Windows form there; joined with ':' a caller's entry was lost (ticket 7fe59fea247e).
+  local root="$HERE/.." sep=":"
+  [[ "$CAIRN_WINDOWS" -eq 1 ]] && { root="$(cd "$HERE/.." && pwd -W)"; sep=";"; }
+  PYTHONPATH="$root${PYTHONPATH:+$sep$PYTHONPATH}" CAIRN_INSTANCE_ROOT="$INSTANCE_ROOT" \
     CAIRN_CLASS_ROOT="$CLASS_ROOT" "$py" - "$@" <<'PY'
 import os, sys
 from pathlib import Path

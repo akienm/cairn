@@ -75,7 +75,7 @@ import json, sys
 for t in json.load(sys.stdin):
     if t.get("id", "").startswith("inspector-new-finding-"):
         print(t["id"])
-')" || return 1
+' | tr -d '\r')" || return 1
   # shellcheck disable=SC2086 — the ids are slugs, one word each
   (cd "$HERE/../.." && PYTHONPATH="$PWD" python3 -m cairn.devices.codemother.machines.build_inspector.inspector --recheck $ids)
 }
@@ -90,7 +90,7 @@ import json, sys
 for t in json.load(sys.stdin):
     if t.get("id", "").startswith(("seal-red-", "red-tickets-held-red-", "red-tickets-outline-check-")):
         print(t["id"])
-')" || return 1
+' | tr -d '\r')" || return 1
   [ -z "$ids" ] && { echo '{"cleared": [], "standing": [], "unknown": []}'; return 0; }
   # shellcheck disable=SC2086 — the ids are slugs, one word each
   "$CAIRN" test --recheck-troubles $ids
@@ -107,7 +107,7 @@ import json, sys
 for t in json.load(sys.stdin):
     if t.get("id", "").startswith(("ticket-unqueued-", "ticket-refused-")):
         print(t["id"])
-')" || return 1
+' | tr -d '\r')" || return 1
   [ -z "$ids" ] && { echo '{"cleared": [], "standing": [], "unknown": []}'; return 0; }
   # shellcheck disable=SC2086 — the ids are slugs, one word each
   (cd "$HERE/../.." && PYTHONPATH="$PWD" python3 -m cairn.machines.ticket.ticket --recheck $ids)

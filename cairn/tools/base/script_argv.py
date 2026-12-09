@@ -23,6 +23,22 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[3]   # cairn/tools/base/script_argv.py -> the repo
 
 
+def runs_as_verb(path: Path | str) -> bool:
+    """A file a launcher may list and run as a verb. POSIX: a file with the exec bit. Windows has
+    no exec bit (os.access X_OK is true of every file) and runs a script only by its shebang, so
+    there a verb is a file whose first two bytes are ``#!`` (ticket 7fe59fea247e)."""
+    p = Path(path)
+    if not p.is_file():
+        return False
+    if os.name != "nt":
+        return os.access(p, os.X_OK)
+    try:
+        with open(p, "rb") as fh:
+            return fh.read(2) == b"#!"
+    except OSError:
+        return False
+
+
 def bash_script_argv(path: Path | str) -> list[str]:
     """``[str(path)]`` on POSIX; ``[bash, str(path)]`` where ``os.name == 'nt'``."""
     if os.name != "nt":

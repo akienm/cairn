@@ -32,6 +32,7 @@ from abc import ABC, abstractmethod
 from datetime import datetime, timezone
 from pathlib import Path
 
+from cairn.tools.base.script_argv import runs_as_verb
 from cairn.tools.base.probe import Probe, _pulse
 from cairn.tools.base.core_values import CoreValuesMixin
 from cairn.tools.base.diagnostic import DiagnosticBase
@@ -306,7 +307,7 @@ def _first_comment(path: Path) -> str:
 
 
 def _executables(b: Path) -> list[Path]:
-    return [p for p in sorted(b.iterdir()) if p.is_file() and os.access(p, os.X_OK)] if b.is_dir() else []
+    return [p for p in sorted(b.iterdir()) if runs_as_verb(p)] if b.is_dir() else []
 
 
 def bin_shortcuts(device_id: str, instance_root: str | Path | None = None, instance: int = 0,

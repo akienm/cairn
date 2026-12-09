@@ -1,22 +1,23 @@
 [
   {
-    "claim": "proof test_two_journals_meet_without_forking.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-08T16:55:16",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "claim": "proof test_two_journals_meet_without_forking.py passes under python3.exe",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-09T14:30:40",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "wall_s": 1.066,
-      "stdout_tail": ".\n  ok   test_a_merge_takes_no_conflict_and_replays_clean\n.\n  ok   test_the_side_merged_into_keeps_its_lines\n.\n  ok   test_a_rebase_meets_the_same_way_and_never_duplicates\n                                                                      [100%]\n3 passed in 0.66s",
+      "returncode": 1,
+      "wall_s": 5.329,
+      "stdout_tail": "            root = _world(Path(t))\n            ours = _git(root, \"show\", f\"main:{_J}\").encode()\n            theirs = _git(root, \"show\", f\"side:{_J}\").encode()\n            sides = {ln for blob in (ours, theirs) for ln in blob.decode().splitlines() if ln.strip()}\n            _git(root, \"merge\", \"-q\", \"--no-edit\", \"side\")\n            after = (root / _J).read_bytes()\n            kept = [ln for ln in after.decode().splitlines() if ln.strip()]\n            assert all(ln in sides for ln in kept), \"a kept line is not either side's line byte for byte\"\n>           assert merge_journals(ours, theirs) == merge_journals(theirs, ours) == after, \\\n                \"the merge is not the same bytes in either order\"\nE           AssertionError: the merge is not the same bytes in either order\nE           assert b'{\"at\": \"202...ared-main\"}\\n' == b'{\"at\": \"202...ed-main\"}\\r\\n'\nE             \nE             At index 211 diff: b'\\n' != b'\\r'\nE             Use -v to get more diff\n\ncairn\\tools\\artifact\\proofs\\test_two_journals_meet_without_forking.py:144: AssertionError\n=========================== short test summary info ===========================\nFAILED cairn/tools/artifact/proofs/test_two_journals_meet_without_forking.py::test_the_side_merged_into_keeps_its_lines\n1 failed, 2 passed in 4.78s",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_merge_takes_no_conflict_and_replays_clean",
-        "test_the_side_merged_into_keeps_its_lines",
         "test_a_rebase_meets_the_same_way_and_never_duplicates"
       ],
-      "teeth_red": [],
-      "test": "test-b25e6c0d78a8",
+      "teeth_red": [
+        "test_the_side_merged_into_keeps_its_lines"
+      ],
+      "test": "test-0a698db38fed",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -38,21 +39,27 @@
       "conditions": {
         "proof": "304e0c0d77d12a354108c22c44064d7cd7cb384dea7bae76703b9a81a210c4e8",
         "fixtures": null,
-        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
-        "isolation": "none seal=open instance-seal=sealed",
+        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
+        "isolation": "none seal=open instance-seal=indeterminate",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_USER": "836de6cab5e5",
+          "CAIRN_VENV": "401de015ec34"
         }
       },
-      "killed": [],
+      "killed": [
+        {
+          "unit": null,
+          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
+        }
+      ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b25e6c0d78a8",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-0a698db38fed",
       "scans": [
         ".gitattributes"
       ],
-      "source_fingerprint": "acedddda4ad42f276e37d0b8825ff3fca60a6dd096c1baf1d2dae9b71f6df671",
+      "source_fingerprint": "ccbf35ab0981b6bfe2ab22651000fc14f399eb01b0e221b719f715d8c54ab909",
       "fingerprint_closure": [
         ".gitattributes",
         "cairn/tools/artifact/__init__.py",
@@ -61,35 +68,38 @@
         "cairn/tools/artifact/proofs/test_two_journals_meet_without_forking.py"
       ],
       "reached": {
-        "cairn/devices/tester": "e42a21f1a25276f15d9aa55808c13e7d49f873b2b3fd1f591028252ece600566",
-        "cairn/tools/base": "fb3128589e69b4f6ea5d517d6b73bb9a696cbdc013542bddc4c11a5799523ab8",
+        "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470",
+        "cairn/tools/base": "9158b37378629286e6a9540fc3e692bf4f853f849c5ff18d80627ee098e36978",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/proof_coverage": "fac475ab797971ee3a9228aa321204b58e66cf5cd10b8440ff755383023c50d7",
-        "cairn/tools/system_word": "f797803c12af24d5034ab8e463653c3ad3cad1ea99fb7a633ae32d9ee3efe80b",
+        "cairn/tools/system_word": "2df2df380738b7bcf1abb7ba35fc425cae2f795278d280db4d98088a6ca282e7",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
-        "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2980122-4zurlnwt/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "verdict": "indeterminate",
+        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
         "wrote_to_instance": {
-          "measured": true,
-          "count": 0,
-          "paths": [],
-          "elided": 0
+          "measured": false,
+          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
         },
         "scratch": {
-          "measured": true,
-          "bytes": 190282449,
-          "disk_bytes": 255614976,
-          "entries": 25775,
-          "builds": 1,
-          "reuses": 0
+          "measured": false,
+          "why": "no instance swap was built for this run"
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b25e6c0d78a8/sealed"
+        "skipped": "this run made no swap"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "304e0c0d77d12a354108c22c44064d7cd7cb384dea7bae76703b9a81a210c4e8",
+        "opened": "2026-12-09T14:30:41",
+        "last_red": "2026-12-09T14:30:41",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-tools-artifact-proofs-test-two-journals-meet-without-forking",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

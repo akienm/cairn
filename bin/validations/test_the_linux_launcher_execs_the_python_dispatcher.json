@@ -1,13 +1,13 @@
 [
   {
-    "claim": "proof test_the_linux_launcher_execs_the_python_dispatcher.py passes under python3.exe",
-    "caller": "cairn test",
-    "date": "2026-12-08T16:17:47",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
+    "claim": "proof test_the_linux_launcher_execs_the_python_dispatcher.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-08T21:57:13",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 210.954,
+      "wall_s": 56.613,
       "stdout_tail": "  PASS  the_standing_launcher_proofs_pass_through_the_python_dispatcher\n  PASS  typed_addresses_resolve_the_same_through_the_python_dispatcher\n  PASS  the_launcher_holds_no_dispatch_of_its_own\n  PASS  the_exec_leaves_the_instance_wiring\nGREEN: every tooth passed\n  PASS   test_it_declares_every_file_it_reads_as_text\n  PASS   test_it_reads_only_its_own_component",
       "stderr_tail": "",
       "teeth_green": [
@@ -20,7 +20,7 @@
         "test_it_reads_only_its_own_component"
       ],
       "teeth_red": [],
-      "test": "test-e65ebc12d88d",
+      "test": "test-d627c28c3d6b",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -42,28 +42,32 @@
       "conditions": {
         "proof": "d730e0df6603cc530c3b183456da374a714c828354e6b82ac3a4a48aaafed2b6",
         "fixtures": null,
-        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
-        "isolation": "none seal=open instance-seal=indeterminate",
-        "timeout": 500,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
         "env": {
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_TESTER_CALLER_CWD": "ad0b4de978ff",
-          "CAIRN_USER": "836de6cab5e5",
-          "CAIRN_VENV": "401de015ec34"
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [
         {
-          "unit": null,
-          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
+          "pid": 3415770,
+          "cmdline": "/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /home/akien/.cairn/devices/cairn/machines/bus/0 --scratch",
+          "signal": "TERM"
+        },
+        {
+          "pid": 3415800,
+          "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
+          "signal": "TERM"
         }
       ],
       "returns": [],
-      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-e65ebc12d88d",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d627c28c3d6b",
       "scans": [
         "bin/cairn"
       ],
-      "source_fingerprint": "5d36f83d0aa841468f79c6750642d29c17759cdd1edb7005e3e42b0570180342",
+      "source_fingerprint": "7bfb5ef237aa507ab822e2cd084e5c928d3c38436594feff9dc73c2530191dcb",
       "fingerprint_closure": [
         "bin/cairn",
         "bin/cairn.py",
@@ -74,74 +78,79 @@
         "bin/proofs/test_the_linux_launcher_execs_the_python_dispatcher.py"
       ],
       "reached": {
+        "cairn/devices/cairn": "2fb18a032d7af4220568908fec6025bd022da5e7f97d821b7f7bf859e874f52a",
+        "cairn/devices/cairn/machines/bus": "0ee9af01c674ba37275ababb6b7c22f0258f311cbc86b2a21156ad8de3463ec5",
+        "cairn/devices/cairn/machines/ground_loop": "05e5693d95d42d9a0a6460d656f12895aae55b3273bffb616e885e8fec5cd2a4",
+        "cairn/devices/db_domain": "5fc87458830351bf8b2f4604046d1f0b743313a71f7218b03c430df14ab8e762",
+        "cairn/devices/db_domain/tools/client": "d426d702f00420ed34bd9a469a56dd59ec03179eb35ab3b94a4631aabaf8104f",
+        "cairn/devices/recovery/tools/house_root": "025c8f21d811e32a8cc9a01d3b3a1a72ec3c690a94680a48832f99b19460b53f",
         "cairn/devices/system_rackmount": "d1a571c67526f5bc7b11d3179f6db15a571f9ee95cf58cb875ed417bc52ff33a",
         "cairn/devices/system_rackmount/tools/host": "a1fc4f03112dbd4a560c4fcdddc025d2f3de98f1ffc33723bbdeddb1e93c7e09",
-        "cairn/devices/tester": "21dee05e48439d6610ec51af84965816e02f427a236e554cf1ea08afd7b7ff1d",
-        "cairn/machines/learning_block": "e3c7199ef590242380097177e40cfa276604fb1a42c216537937fce7d8ef2ab7",
-        "cairn/tools/base": "fb3128589e69b4f6ea5d517d6b73bb9a696cbdc013542bddc4c11a5799523ab8",
+        "cairn/devices/tester": "e42a21f1a25276f15d9aa55808c13e7d49f873b2b3fd1f591028252ece600566",
+        "cairn/devices/trouble": "cfb4ffd8343b38f518c49ca686e8646df0bd14ccb5339401a58316ab17cde11f",
+        "cairn/devices/trouble/tools/store": "9d40f05cf900466122f50118dc7c57848139c4ee35262525d398382ede3c55b0",
+        "cairn/machines/learning_block": "a6cca71e8eaff8bc13041d0a0a2bae0d444d30e71ea7fb278b451343039393c0",
+        "cairn/machines/skill_block": "92c31986a43060046d24e02ef916b405edf64dbe2f7aa985246bba96d318fed1",
+        "cairn/tools/artifact": "ee366861e65cfebc7f4629aa5b3426f08bf148d38f1d06cb6b925fd7eca2ba30",
+        "cairn/tools/base": "66fc10545edde258b7081a256a1f8135e0e54e7ddc3c01b4afee2f13cbe8bfc4",
+        "cairn/tools/bus_client": "b7e3e47accbd17dc9d05ebffddf99fb2b93b7505961d20e3c13106528ae2ee89",
+        "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
+        "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
+        "cairn/tools/operator_inbox": "3bf4f08ab09443b802ec1bd86a4179278d8218a5b01825a4c0790a633deb0c80",
         "cairn/tools/proof_reads": "d3e95068737eff1322592788e451ab7a110f95a655dba80dbfb1d2116ee0c47b",
         "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
         "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
-        "cairn/tools/system_word": "f797803c12af24d5034ab8e463653c3ad3cad1ea99fb7a633ae32d9ee3efe80b",
+        "cairn/tools/system_word": "2df2df380738b7bcf1abb7ba35fc425cae2f795278d280db4d98088a6ca282e7",
         "cairn/tools/validation_store": "30ce1a66e0b258eb2499dbb933a2a930e5a2fe74f19d4c675b13e3e32e5e1c71",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
-        "verdict": "indeterminate",
-        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3406292-hui5om74/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
-          "measured": false,
-          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
+          "measured": true,
+          "count": 23,
+          "paths": [
+            "devices/cairn/0/machines/ground_loop/beat.json",
+            "devices/cairn/0/machines/ground_loop/flags/COMMAND_DO_NOT_RESTART.flag",
+            "devices/cairn/0/machines/ground_loop/flags/COMMAND_EXIT.flag",
+            "devices/cairn/0/machines/learning_block/traces/logger_for_bash.jsonl",
+            "devices/cairn/machines/bus/0/bus.lock",
+            "devices/cairn/machines/bus/0/bus.pid",
+            "devices/cairn/machines/bus/0/stops.jsonl",
+            "devices/tester/0/last_known.json",
+            "logs/boot",
+            "logs/bus.log",
+            "logs/bus/0/20261209.045615.554823.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261209.045616.760974.BusDevice.post.json",
+            "logs/bus/0/20261209.045616.780110.BusDevice.post.json",
+            "logs/bus/0/20261209.045617.040495.BusDevice.post.json",
+            "logs/bus/0/20261209.045617.040766.BusDevice.delivered.json",
+            "logs/bus/0/20261209.045617.049158.BusDevice.delivered.json",
+            "logs/bus/0/20261209.045644.060663.BusDevice.post.json",
+            "logs/bus/0/20261209.045644.312703.BusDevice.post.json",
+            "logs/bus/0/20261209.045644.312989.BusDevice.delivered.json",
+            "logs/bus/0/20261209.045644.314432.BusDevice.delivered.json",
+            "logs/ground_loop_nohup.log",
+            "logs/tester/0/20261209.045617.044052.TesterShim.clear_trouble.json",
+            "logs/tester/0/20261209.045617.045768.TesterShim.clear_trouble.json"
+          ],
+          "elided": 0
         },
         "scratch": {
-          "measured": false,
-          "why": "no instance swap was built for this run"
+          "measured": true,
+          "bytes": 190534797,
+          "disk_bytes": 256163840,
+          "entries": 25877,
+          "builds": 1,
+          "reuses": 13
         }
       },
       "run_log_carried": {
         "carried": [],
-        "skipped": "this run made no swap"
-      },
-      "hollow": {
-        "0b0e12ba2521": {
-          "bin/proofs/test_a_bash_write_around_the_door_is_named_after_it_runs.py": {
-            "approved": "plan"
-          },
-          "bin/proofs/test_artifact_gate.py": {
-            "approved": "plan"
-          },
-          "bin/proofs/test_delete_gate.py": {
-            "approved": "plan"
-          },
-          "bin/proofs/test_no_bin_proof_spawns_a_bare_bash.py": {
-            "approved": "plan"
-          },
-          "bin/proofs/test_proof_gate.py": {
-            "approved": "plan"
-          },
-          "bin/proofs/test_retention_window_probe.py": {
-            "approved": "plan"
-          },
-          "bin/proofs/test_the_instance_address_proof_compares_posix.py": {
-            "approved": "plan"
-          },
-          "bin/proofs/test_the_linux_launcher_execs_the_python_dispatcher.py": {
-            "approved": "plan"
-          }
-        }
-      },
-      "hollow_fingerprint": {
-        "0b0e12ba2521": "5d36f83d0aa841468f79c6750642d29c17759cdd1edb7005e3e42b0570180342"
-      },
-      "hollow_anchor": {
-        "0b0e12ba2521": {
-          "anchor_rule": "journal",
-          "anchor_journal": "149690c29111776728c32e9406c23153f6c9d3b5",
-          "anchor_first_build": null,
-          "commit": "149690c29111776728c32e9406c23153f6c9d3b5"
-        }
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d627c28c3d6b/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

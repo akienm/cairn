@@ -1,14 +1,14 @@
 [
   {
-    "claim": "proof test_hooks_launch_through_the_venv_python.py passes under python3.exe",
-    "caller": "cairn test",
-    "date": "2026-12-08T16:14:10",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
+    "claim": "proof test_hooks_launch_through_the_venv_python.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-08T21:54:53",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.872,
-      "stdout_tail": ".\n  ok   test_a_hook_runs_under_the_venv_interpreter_not_path_python3\n.\n  ok   test_a_hook_that_cannot_find_its_interpreter_exits_2\n.\n  ok   test_every_registration_launches_through_the_hook_verb\n                                                                      [100%]\n3 passed in 0.25s",
+      "wall_s": 0.442,
+      "stdout_tail": ".\n  ok   test_a_hook_runs_under_the_venv_interpreter_not_path_python3\n.\n  ok   test_a_hook_that_cannot_find_its_interpreter_exits_2\n.\n  ok   test_every_registration_launches_through_the_hook_verb\n                                                                      [100%]\n3 passed in 0.08s",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_hook_runs_under_the_venv_interpreter_not_path_python3",
@@ -16,7 +16,7 @@
         "test_every_registration_launches_through_the_hook_verb"
       ],
       "teeth_red": [],
-      "test": "test-d247dfd8e9f2",
+      "test": "test-feb211417469",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -38,80 +38,55 @@
       "conditions": {
         "proof": "f09ae5c56e3a1b5b05961e2770b0fd6104e33d142c98a9ae3b149fafb1ab37b6",
         "fixtures": null,
-        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
-        "isolation": "none seal=open instance-seal=indeterminate",
-        "timeout": 500,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
         "env": {
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_TESTER_CALLER_CWD": "ad0b4de978ff",
-          "CAIRN_USER": "836de6cab5e5",
-          "CAIRN_VENV": "401de015ec34"
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
-      "killed": [
-        {
-          "unit": null,
-          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
-        }
-      ],
+      "killed": [],
       "returns": [],
-      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-d247dfd8e9f2",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-feb211417469",
       "scans": [
         ".claude/settings.json"
       ],
-      "source_fingerprint": "2c673ebbd2cd1c87514a619e517ac7acdf1e861858d5021d9b7d0ca52d9e09b0",
+      "source_fingerprint": "dbd52d800fbf3569120b340e7300365eb09fb8e950a8a0c789d2d9b4dbd0d08b",
       "fingerprint_closure": [
         ".claude/settings.json",
         "bin/cairn.py",
         "bin/proofs/test_hooks_launch_through_the_venv_python.py"
       ],
       "reached": {
-        "cairn/devices/tester": "21dee05e48439d6610ec51af84965816e02f427a236e554cf1ea08afd7b7ff1d",
-        "cairn/tools/base": "fb3128589e69b4f6ea5d517d6b73bb9a696cbdc013542bddc4c11a5799523ab8",
+        "cairn/devices/tester": "e42a21f1a25276f15d9aa55808c13e7d49f873b2b3fd1f591028252ece600566",
+        "cairn/tools/base": "66fc10545edde258b7081a256a1f8135e0e54e7ddc3c01b4afee2f13cbe8bfc4",
         "cairn/tools/proof_coverage": "fac475ab797971ee3a9228aa321204b58e66cf5cd10b8440ff755383023c50d7",
-        "cairn/tools/system_word": "f797803c12af24d5034ab8e463653c3ad3cad1ea99fb7a633ae32d9ee3efe80b",
+        "cairn/tools/system_word": "2df2df380738b7bcf1abb7ba35fc425cae2f795278d280db4d98088a6ca282e7",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
-        "verdict": "indeterminate",
-        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3406292-rlfqlrsn/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
-          "measured": false,
-          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
         },
         "scratch": {
-          "measured": false,
-          "why": "no instance swap was built for this run"
+          "measured": true,
+          "bytes": 190503004,
+          "disk_bytes": 256081920,
+          "entries": 25859,
+          "builds": 1,
+          "reuses": 8
         }
       },
       "run_log_carried": {
         "carried": [],
-        "skipped": "this run made no swap"
-      },
-      "hollow": {
-        "d14c4d56cbea": {
-          "bin/cairn": [
-            "test_a_hook_that_cannot_find_its_interpreter_exits_2"
-          ],
-          "bin/cairn.py": [
-            "test_a_hook_runs_under_the_venv_interpreter_not_path_python3"
-          ],
-          ".claude/settings.json": [
-            "test_every_registration_launches_through_the_hook_verb"
-          ]
-        }
-      },
-      "hollow_fingerprint": {
-        "d14c4d56cbea": "2c673ebbd2cd1c87514a619e517ac7acdf1e861858d5021d9b7d0ca52d9e09b0"
-      },
-      "hollow_anchor": {
-        "d14c4d56cbea": {
-          "anchor_rule": "journal",
-          "anchor_journal": "48927d3c7e43ead69c1aef2244f32d8914a376e8",
-          "anchor_first_build": "b97244801f8760abe8b26e181a969c3b2b25dbf5",
-          "commit": "48927d3c7e43ead69c1aef2244f32d8914a376e8"
-        }
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-feb211417469/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

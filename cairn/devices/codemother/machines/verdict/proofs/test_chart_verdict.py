@@ -63,7 +63,8 @@ from pathlib import Path
 # Ticket 0d38d0f5a4e3 (2026-11-05) changed test_import_allowlist_tree_free: verdict.py has
 # imported cairn.tools.base.script_argv since 878131f2, so the allow tuple names it and the
 # tooth measures its imports stdlib-only. No tooth was removed.
-PROVES = {"0d38d0f5a4e3": {"4": "test_import_allowlist_tree_free"}}
+PROVES = {"0d38d0f5a4e3": {"4": "test_import_allowlist_tree_free"},
+          "2b439e557053": {"1": "test_import_allowlist_tree_free"}}
 
 _REPO_ROOT = Path(__file__).resolve().parents[6]
 if str(_REPO_ROOT) not in sys.path:
@@ -574,10 +575,29 @@ def test_import_allowlist_tree_free(root, berths, val):
     # cairn.tools.base.plan joined 2026-11-14 (commit a56464ac8, ticket 2a9b7e4c1d06: criteria
     # drawn from outcomes); allowed 2026-11-18 under ticket e56a68e651c2, its own imports
     # measured __future__ only, so the contract stays tree-free.
+    # cairn.tools.chain.reader replaced cairn.tools.chain.chain 2026-12-02 (commit c0435a846, ticket
+    # 0cfcf634b484: chain's readers live in reader.py and reach no bus); re-pinned 2026-12-09 under
+    # ticket 2b439e557053, and reader's whole closure is walked below, so tree-free stays measured.
     assert sorted(import_map(_contract.__file__)["measured"]["imports"]) == [
-        "__future__", "cairn.tools.base.plan", "cairn.tools.chain.chain",
-        "cairn.tools.chain.grammar", "json", "os", "re", "time"], \
+        "__future__", "cairn.tools.base.plan", "cairn.tools.chain.grammar",
+        "cairn.tools.chain.reader", "json", "os", "re", "time"], \
         "the chain contract grew an import — the tree-free claim is measured"
+    import cairn.tools.chain.reader as _reader
+    assert sorted(import_map(_reader.__file__)["measured"]["imports"]) == [
+        "__future__", "cairn.tools.artifact.artifact", "cairn.tools.base.ticket_file",
+        "cairn.tools.chain.grammar", "glob", "json", "os", "pathlib", "sys"], \
+        "the chain reader grew an import — the contract's tree-free claim rests on it"
+    import importlib
+    seen, todo = set(), ["cairn.tools.chain.reader"]
+    while todo:
+        name = todo.pop()
+        if name in seen or not name.startswith("cairn"):
+            continue
+        seen.add(name)
+        todo.extend(import_map(importlib.import_module(name).__file__)["measured"]["imports"])
+    reaching = sorted(n for n in seen if any(k in n for k in (
+        "db_", "tree", "embed", "inference", "bus", "commons_client")))
+    assert reaching == [], "the chain reader's closure reaches %s — no longer tree-free" % reaching
     import cairn.tools.base.plan as _plan
     assert sorted(import_map(_plan.__file__)["measured"]["imports"]) == ["__future__"], \
         "the plan reader grew an import — the contract's tree-free claim rests on it"

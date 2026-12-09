@@ -75,9 +75,13 @@ if ! PY="$(_gate_python)"; then
   exit 0
 fi
 
+# THE ONE WRITER (ticket 09b1565a2045, outline 9.4.15). The compile goes to a scratch dir and the
+# difference reaches the house commons as ONE ask of codemother's commons machine, which commits
+# and pushes it, so a regenerated lab never sits as dirt that aborts the next pull. Off the house
+# (a scratch tree) it lands in place as before. A refused ask is logged by lab_land itself.
 if ! out="$(cd "$REPO" && "$PY" -c 'import os
-from cairn.tools.intentions_model_compiler.compiler import copy_to_lab
-copy_to_lab(
+from cairn.tools.intentions_model_compiler.lab_land import recompile
+recompile(
     commons_root=os.environ.get("CAIRN_COMMONS_ROOT") or None,
     code_root=os.environ.get("CAIRN_CODE_ROOT") or None,
     out_dir=os.environ.get("CAIRN_LAB_OUT") or None,

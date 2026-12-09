@@ -161,7 +161,13 @@ def test_the_real_repo_reaches_both_trees_and_every_charter():
     sources = compiler.gather_sources(commons_root=commons, code_root=str(_REPO_ROOT))
     ids = {s["id"] for s in sources}
     kinds = {s["kind"] for s in sources}
-    assert "telos" in ids and "core-values" in ids, "the homeless roots are gathered"
+    # Invariant, not a snapshot: the roots folded into the outline (commons b95a20a79), and the
+    # store keeps changing. Every intention in the homeless store is gathered, by its stem.
+    homeless = Path(commons) / "intentions-not-beside-code"
+    want = {p.name.rsplit(".", 1)[0] for p in homeless.iterdir()
+            if p.is_file() and not p.name.startswith(("_", "."))}
+    assert want, "the homeless store holds intentions to gather"
+    assert want <= ids, f"the homeless intentions are gathered: missing {sorted(want - ids)}"
     assert "cairn-tools-base" in ids, "a package charter is gathered"
     assert "skills-intent" in ids, "a charter outside the package is gathered"
     assert kinds == {"homeless", "component-charter"}, "both source kinds present"

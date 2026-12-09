@@ -1,12 +1,13 @@
 [
   {
     "claim": "proof test_installer_takes_its_spawn_flags_from_the_helper.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-11-24T07:47:37",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-09T03:23:16",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
+      "wall_s": 0.081,
       "stdout_tail": "  PASS  test_installer_still_imports_and_names_the_helper_keywords\n  PASS  test_no_installer_site_spawns_without_the_helper\n\n2/2 green",
       "stderr_tail": "",
       "teeth_green": [
@@ -14,81 +15,71 @@
         "test_no_installer_site_spawns_without_the_helper"
       ],
       "teeth_red": [],
-      "test": "test-80e3953b0e80",
+      "test": "test-af0fd6b14590",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "7c3946fa19a10a97eff3b4f6f8c310ec97af45017e31a7ef59de848f7dd6dad6",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
-        "timeout": 300,
+        "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2",
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
-          "CAIRN_TESTER_INSTANCE_SEALED": "6b86b273ff34",
-          "CAIRN_TESTER_PROOF_BUDGET": "983bd614bb5a"
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-80e3953b0e80",
-      "source_fingerprint": "9cb9ab85cc6550e570939a9eb8c902eaca8a50a078ba64b2c6703a1894f783c8",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-af0fd6b14590",
+      "source_fingerprint": "0bc8f2891529802016145022b47e7af9b485351f12d1c56c7899c3af3ebce86f",
       "fingerprint_closure": [
         "cairn/devices/recovery/machines/installer/__init__.py",
         "cairn/devices/recovery/machines/installer/installer.py",
         "cairn/devices/recovery/machines/installer/proofs/test_installer_takes_its_spawn_flags_from_the_helper.py"
       ],
       "reached": {
-        "cairn/devices/tester": "b9eb734bccb13ec6fce04d6eb041b2def2c7d3b857c375ced1c9d8b6b989e252",
-        "cairn/tools/base": "94ed5a9a9eaa49afff66adb838e9804bd9fb01c7aa0dd21295cff5b082b8f46e",
-        "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
+        "cairn/devices/tester": "f9d6d6445acc2eb0f63c1402e0c44016e062d6d6e376e57d45da3b9e84a7f827",
+        "cairn/tools/base": "9158b37378629286e6a9540fc3e692bf4f853f849c5ff18d80627ee098e36978",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /home/akien/.cairn, the instance swap this run INHERITED (a mount point here, bound by an outer tester run that measured it against the live root); the live root is not visible from inside, so the outer run's own wrote_to_instance is the host-side witness",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3688639-1kuj2zcn/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
-          "count": 2,
-          "paths": [
-            "logs/tester/0/runs/test-80e3953b0e80/stderr.txt",
-            "logs/tester/0/runs/test-80e3953b0e80/stdout.txt"
-          ],
+          "count": 0,
+          "paths": [],
           "elided": 0
         },
         "scratch": {
-          "measured": false,
-          "why": "no instance swap was built for this run"
+          "measured": true,
+          "bytes": 190606885,
+          "disk_bytes": 256241664,
+          "entries": 25883,
+          "builds": 1,
+          "reuses": 7
         }
       },
       "run_log_carried": {
         "carried": [],
-        "skipped": "this run made no swap"
-      },
-      "hollow": {
-        "8cd54bef06d4": {
-          "cairn/devices/recovery/machines/installer/installer.py": [
-            "test_installer_still_imports_and_names_the_helper_keywords",
-            "test_no_installer_site_spawns_without_the_helper"
-          ]
-        }
-      },
-      "hollow_anchor": {
-        "8cd54bef06d4": {
-          "anchor_rule": "journal",
-          "anchor_journal": "2d9dd0f90e3e00b3abf36c72d9226733fe11db84",
-          "anchor_first_build": "929d6243d433510624884d31e6db538f4c5bc42c",
-          "commit": "2d9dd0f90e3e00b3abf36c72d9226733fe11db84"
-        }
-      },
-      "hollow_fingerprint": {
-        "8cd54bef06d4": "9cb9ab85cc6550e570939a9eb8c902eaca8a50a078ba64b2c6703a1894f783c8"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-af0fd6b14590/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

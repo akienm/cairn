@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_the_commons_root_has_one_resolver.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-04T05:39:13",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-09T03:23:23",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.302,
+      "wall_s": 0.258,
       "stdout_tail": "  green  no_production_source_spells_the_home_commons\n  green  a_clean_fixture_tree_reads_no_home_spelling\n  green  the_sites_default_to_the_one_resolver_and_keep_their_overrides\n  green  install_over_an_absent_commons_is_a_named_failed_result\n\n4/4 teeth green",
       "stderr_tail": "",
       "teeth_green": [
@@ -17,14 +17,24 @@
         "install_over_an_absent_commons_is_a_named_failed_result"
       ],
       "teeth_red": [],
-      "test": "test-0c03d075e811",
+      "test": "test-32c0a543fa82",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "3cf53c3fc9199ed328c5b20eb8ff5358dd9f6589144d4124c1573ccdc34225b3",
@@ -33,28 +43,27 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-0c03d075e811",
-      "source_fingerprint": "16517014a9625657d9426512db2a2c2be9b1b0aa9068a4d540c6ae2c507b70b2",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-32c0a543fa82",
+      "source_fingerprint": "065a087f50ca4c6c0720e994d3986e2aa1efe8fd4cfa2d48533a264e3958ff66",
       "fingerprint_closure": [
         "cairn/devices/recovery/machines/installer/__init__.py",
         "cairn/devices/recovery/machines/installer/installer.py",
         "cairn/devices/recovery/machines/installer/proofs/test_the_commons_root_has_one_resolver.py"
       ],
       "reached": {
-        "cairn/devices/tester": "7c2a1859cc87d158b71bea64d4b58efdc0c8c6ca0f2ea525c5f56056e582d011",
-        "cairn/tools/base": "9df299f76a93cf72975dd6f5c5cdfee0eb56f941f57fa0f56b4d4482de21a9fd",
+        "cairn/devices/tester": "f9d6d6445acc2eb0f63c1402e0c44016e062d6d6e376e57d45da3b9e84a7f827",
+        "cairn/tools/base": "9158b37378629286e6a9540fc3e692bf4f853f849c5ff18d80627ee098e36978",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-4156695-jgj7cvn1/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3688639-_nlux4kg/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -63,34 +72,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 160854443,
-          "disk_bytes": 218161152,
-          "entries": 22435,
+          "bytes": 190606885,
+          "disk_bytes": 256241664,
+          "entries": 25883,
           "builds": 1,
-          "reuses": 0
+          "reuses": 8
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-0c03d075e811/sealed"
-      },
-      "hollow": {
-        "9acf2f8f3fdc": {
-          "cairn/devices/recovery/machines/installer/proofs/test_the_commons_root_has_one_resolver.py": {
-            "approved": "plan"
-          }
-        }
-      },
-      "hollow_fingerprint": {
-        "9acf2f8f3fdc": "16517014a9625657d9426512db2a2c2be9b1b0aa9068a4d540c6ae2c507b70b2"
-      },
-      "hollow_anchor": {
-        "9acf2f8f3fdc": {
-          "anchor_rule": "journal",
-          "anchor_journal": "0aba55fe88f4dbf3130d10849dba7769cedb5ad6",
-          "anchor_first_build": null,
-          "commit": "0aba55fe88f4dbf3130d10849dba7769cedb5ad6"
-        }
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-32c0a543fa82/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

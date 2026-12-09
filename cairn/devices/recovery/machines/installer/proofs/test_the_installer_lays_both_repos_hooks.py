@@ -47,7 +47,9 @@ def _git(d: Path, *args: str) -> subprocess.CompletedProcess:
 def _pair() -> dict:
     base = scratch_dir("installer-hooks-pair-")
     cairn, commons = base / "cairn", base / "CairnCommons"
-    subprocess.run(["git", "clone", "-q", "--local", str(REPO), str(cairn)], check=True)
+    # --no-hardlinks: --local hardlinks objects, which fails "Invalid cross-device link" when the
+    # temp dir is another filesystem (tmpfs /tmp on Linux); a copy works on every host.
+    subprocess.run(["git", "clone", "-q", "--local", "--no-hardlinks", str(REPO), str(cairn)], check=True)
     subprocess.run(["git", "init", "-q", str(commons)], check=True)
     for d in (cairn, commons):
         _git(d, "config", "user.name", "scratch")

@@ -1,13 +1,14 @@
 [
   {
-    "claim": "proof test_installer.py passes under python3.exe",
-    "caller": "cairn test",
-    "date": "2026-11-28T23:47:13",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
+    "claim": "proof test_installer.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-09T03:22:57",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "stdout_tail": "\n--- apply steps for good-seam ---\n  [1_create] touch C:/Users/akien/AppData/Local/Temp/cairn_installer_proof__t_kbc7n/applied_marker\n--- end ---\n\n  ok    test_applied_and_verified\n  ok    test_run_verify_no_command\n\n--- apply steps for good-seam ---\n  [1_create] touch C:/Users/akien/AppData/Local/Temp/cairn_installer_proof_a6g7uyi8/applied_marker\n--- end ---\n\n  ok    test_windows_ask_yn_and_applied_green\n\n--- apply steps for good-seam ---\n  [1_create] touch C:/Users/akien/AppData/Local/Temp/cairn_installer_proof_pfm2l6u2/applied_marker\n--- end ---\n\n  ok    test_posix_ask_yn_and_applied_green\nGREEN — 15 teeth, all pass",
+      "wall_s": 0.182,
+      "stdout_tail": "\n--- apply steps for good-seam ---\n  [1_create] touch /tmp/cairn_installer_proof_qaeatgtv/applied_marker\n--- end ---\n\n  ok    test_applied_and_verified\n  ok    test_run_verify_no_command\n\n--- apply steps for good-seam ---\n  [1_create] touch /tmp/cairn_installer_proof_4_20u_5r/applied_marker\n--- end ---\n\n  ok    test_windows_ask_yn_and_applied_green\n\n--- apply steps for good-seam ---\n  [1_create] touch /tmp/cairn_installer_proof_69byr54o/applied_marker\n--- end ---\n\n  ok    test_posix_ask_yn_and_applied_green\nGREEN — 15 teeth, all pass",
       "stderr_tail": "",
       "teeth_green": [
         "test_cairn_home_question",
@@ -27,92 +28,75 @@
         "test_posix_ask_yn_and_applied_green"
       ],
       "teeth_red": [],
-      "test": "test-0478655f2035",
+      "test": "test-ff1228c2c39a",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "7ede7b52d2832cf6c2359dd1ff871ca551c5c4565833a84c56858ba81683204a",
         "fixtures": null,
-        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.4",
-        "isolation": "none seal=open instance-seal=indeterminate",
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_TESTER_CALLER_CWD": "ad0b4de978ff",
-          "CAIRN_USER": "836de6cab5e5",
-          "CAIRN_VENV": "401de015ec34"
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
-      "killed": [
-        {
-          "unit": null,
-          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
-        }
-      ],
+      "killed": [],
       "returns": [],
-      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-0478655f2035",
-      "source_fingerprint": "1bbc6784c7e9c0edfe2beae36c26ca5b0ebd91a478c1fed4cde35292924eb3c5",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-ff1228c2c39a",
+      "source_fingerprint": "0100af7bed8e4b6e3dbf12a0764960aef8990cdfbc48302c8a4caeb33f9a2c9c",
       "fingerprint_closure": [
         "cairn/devices/recovery/machines/installer/__init__.py",
         "cairn/devices/recovery/machines/installer/installer.py",
         "cairn/devices/recovery/machines/installer/proofs/test_installer.py"
       ],
       "reached": {
+        "cairn/devices/recovery/tools/house_root": "025c8f21d811e32a8cc9a01d3b3a1a72ec3c690a94680a48832f99b19460b53f",
         "cairn/devices/system_rackmount": "d1a571c67526f5bc7b11d3179f6db15a571f9ee95cf58cb875ed417bc52ff33a",
-        "cairn/devices/system_rackmount/tools/host": "76c250f05145823d26998a057777fa1d4fd1f66075d97e75c7b2a6c7a9985669",
-        "cairn/devices/tester": "ec7c9e361c0515ece6b0fd83affb3d75a2faab3068656a0abba4c36d0f476ab1",
-        "cairn/tools/base": "c484018ff050899b6ad20daf1cd125f89886428d64de8b496528e83e7fc19cc5",
-        "cairn/tools/bus_client": "feefc334edda612c0052035d9d2dce0e717b06b2af0c2dfda13c04b3d581ef57",
-        "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
+        "cairn/devices/system_rackmount/tools/host": "a1fc4f03112dbd4a560c4fcdddc025d2f3de98f1ffc33723bbdeddb1e93c7e09",
+        "cairn/devices/tester": "f9d6d6445acc2eb0f63c1402e0c44016e062d6d6e376e57d45da3b9e84a7f827",
+        "cairn/tools/base": "9158b37378629286e6a9540fc3e692bf4f853f849c5ff18d80627ee098e36978",
+        "cairn/tools/bus_client": "b7e3e47accbd17dc9d05ebffddf99fb2b93b7505961d20e3c13106528ae2ee89",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
+      "seals_read": [],
       "instance_seal": {
-        "verdict": "indeterminate",
-        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3688639-i7rae3hc/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
-          "measured": false,
-          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
         },
         "scratch": {
-          "measured": false,
-          "why": "no instance swap was built for this run"
+          "measured": true,
+          "bytes": 190606885,
+          "disk_bytes": 256241664,
+          "entries": 25883,
+          "builds": 1,
+          "reuses": 5
         }
       },
       "run_log_carried": {
         "carried": [],
-        "skipped": "this run made no swap"
-      },
-      "hollow": {
-        "74aded3d7606": {
-          "cairn/devices/recovery/machines/installer/installer.py": [
-            "test_posix_ask_yn_and_applied_green",
-            "test_windows_ask_yn_and_applied_green"
-          ],
-          "cairn/devices/recovery/machines/installer/ask_user.sh": [
-            "test_posix_ask_yn_and_applied_green",
-            "test_windows_ask_yn_and_applied_green"
-          ]
-        }
-      },
-      "hollow_fingerprint": {
-        "74aded3d7606": "1bbc6784c7e9c0edfe2beae36c26ca5b0ebd91a478c1fed4cde35292924eb3c5"
-      },
-      "hollow_anchor": {
-        "74aded3d7606": {
-          "anchor_rule": "first-build-commit",
-          "anchor_journal": "32bdf5ee651440dfbe1e3f13e0400c74dd23b3c2",
-          "anchor_first_build": "93bbd366ac985dfd2c1013c2c2add2f0a455df3c",
-          "commit": "395ade665a1a2c358c464a6503bde0439087ad22",
-          "patch": {
-            "C:\\Users\\akien\\.akien\\temp\\74ad-a-bare-bash.patch": "3b6e9f1d09dc3796644261c9bd9ae11001cfb713a91cafd8f0d8b9a664c142cb",
-            "C:\\Users\\akien\\.akien\\temp\\74ad-b-no-cr-strip.patch": "40ced75e1a0e70fd52d61b4804d7ad73a890a10546fe369022b098d68a5a6bbb"
-          }
-        }
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-ff1228c2c39a/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

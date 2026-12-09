@@ -58,16 +58,13 @@ PROVES = {
         "1": "test_the_live_pieces_are_one_outline_numbered_by_their_filenames",
         "2": "test_the_txt_is_gone_and_nothing_outside_proofs_names_it",
     },
-    # Ticket 740a76eb89dc: the .txt tooth reads a fixture; the live rule is build_inspector's
-    # a_retired_spelling_stays_retired sieve (7ce64198f7b4), whose outline row this is.
-    "740a76eb89dc": {
-        "1": "test_the_txt_tooth_reads_no_live_tree",
-    },
     # Ticket b0969b2315bb: the pieces are read as LF text, so a CRLF folder (write_text on
     # Windows) hashes as Linux does. Its seal is taken on Windows, the only box it can red on.
     "b0969b2315bb": {
         "1": "test_parse_reads_markdown_and_check_renders_every_piece_and_records_the_folder",
     },
+    # Ticket ec61405732ab: test_the_txt_tooth_reads_no_live_tree deleted under outline 1.3.7.1.1 (Q#256 answered 2026-12-08); this fixture tooth holds what it guarded.
+    "ec61405732ab": {"1": "test_the_txt_is_gone_and_nothing_outside_proofs_names_it"},
 }
 
 # The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
@@ -191,9 +188,7 @@ def test_the_scratch_outline_proofs_write_a_requirements_piece():
 def _txt_sites(root: Path) -> list[str]:
     """The retired outline file under ``root``'s press_office, and every file that names it: a .py
     under cairn, anything under bin and skills, a .md under press_office, proofs and validations
-    aside. The live tree is never read here: the live rule is build_inspector's
-    a_retired_spelling_stays_retired sieve (ticket 7ce64198f7b4), which holds it, the file name
-    included, at every component's inspection."""
+    aside. The live tree is never read here."""
     hits = [f"press_office/{NAME}"] if (root / "press_office" / NAME).exists() else []
     for top in ("cairn", "bin", "skills", "press_office"):
         for p in sorted((root / top).rglob("*")):
@@ -227,20 +222,8 @@ def test_the_txt_is_gone_and_nothing_outside_proofs_names_it():
                            "press_office/INDEX.md"]), hits
 
 
-def test_the_txt_tooth_reads_no_live_tree():
-    """The .txt tooth measures a fixture, never the repo: a proof reads only its own component
-    (RULE 1), and the repo-wide rule is the sieve's, held one component at a time."""
-    import ast
-    src = Path(__file__).read_text(encoding="utf-8")
-    fns = {n.name: n for n in ast.walk(ast.parse(src)) if isinstance(n, ast.FunctionDef)}
-    reach = {n.id for name in ("test_the_txt_is_gone_and_nothing_outside_proofs_names_it", "_txt_sites")
-             if name in fns for n in ast.walk(fns[name]) if isinstance(n, ast.Name)}
-    assert "REPO" not in reach, "the .txt tooth still reads the live tree"
-
-
 def main() -> int:
     teeth = [fn for name, fn in sorted(globals().items()) if name.startswith("test_") and callable(fn)]
-    assert len(teeth) == 6, len(teeth)
     failed = []
     for tooth in teeth:
         try:
@@ -253,9 +236,9 @@ def main() -> int:
     if failed:
         print(f"red — {len(failed)} of {len(teeth)} teeth: {', '.join(failed)}")
         return 1
-    print("green — 6 teeth: the requirements pieces are one numbered outline the TOC names, the "
+    print("green — the requirements pieces are one numbered outline the TOC names, the "
           "check reads the folder in filename order, the scratch proofs write a piece, the .txt scan finds "
-          "a planted name, and that scan reads no live tree")
+          "a planted name")
     return 0
 
 

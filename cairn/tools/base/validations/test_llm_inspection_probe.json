@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_llm_inspection_probe.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-08T12:43:05",
+    "caller": "cairn test",
+    "date": "2026-12-08T17:14:28",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.13,
+      "wall_s": 0.116,
       "stdout_tail": "test_llm_inspection_probe — scheduled-llm-gate-inspection\n  [a] probe declares trigger/carry/enough/horizon ... OK\n  ok    test_probe_declares_correctly\n  [b] prompt carries feedback + current dials ....... OK\n  ok    test_prompt_shape\n  [c] parse_proposals extracts valid proposals ...... OK\n  ok    test_parse_valid_proposals\n  [d] parse_proposals handles empty/bad responses ... OK\n  ok    test_parse_empty_response\n  [e] inspect() calls resolver and routes adjust .. OK\n  ok    test_inspect_calls_resolver_and_adjust\n  [f] inspect() reports bad proposals as errors .... OK\n  ok    test_inspect_rejects_bad_proposal\n  [g] trigger fires at threshold ................... OK\n  ok    test_trigger_fires_on_threshold\n  [h] carry without resolver reports the lack ..... OK\n  ok    test_carry_without_resolver\n8/8 green",
       "stderr_tail": "",
       "teeth_green": [
@@ -21,7 +21,7 @@
         "test_carry_without_resolver"
       ],
       "teeth_red": [],
-      "test": "test-bbec6106618e",
+      "test": "test-ddf485e2d591",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -53,8 +53,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-bbec6106618e",
-      "source_fingerprint": "f362922dd9a064445950e3e7a5e0a3d60dd11115f457f0671744f0d4eb13d852",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-ddf485e2d591",
+      "source_fingerprint": "01d49503f4a28436ad61a019fa77d1411723b0aefebcf10b1a71c6cb61f181d4",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
         "cairn/tools/base/address.py",
@@ -71,7 +71,7 @@
         "cairn/tools/base/workflow_grammar.py"
       ],
       "reached": {
-        "cairn/devices/tester": "21dee05e48439d6610ec51af84965816e02f427a236e554cf1ea08afd7b7ff1d",
+        "cairn/devices/tester": "e42a21f1a25276f15d9aa55808c13e7d49f873b2b3fd1f591028252ece600566",
         "cairn/tools/chain": "368c919a7caa40a2d4a45bf6392c37b76ac1c4700eacaf08c3829c5eee6e5132",
         "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
@@ -82,7 +82,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2526950-blfaoajv/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3016212-h5lvh457/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -91,16 +91,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 190345385,
-          "disk_bytes": 255459328,
-          "entries": 25704,
+          "bytes": 190282449,
+          "disk_bytes": 255623168,
+          "entries": 25775,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-bbec6106618e/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-ddf485e2d591/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

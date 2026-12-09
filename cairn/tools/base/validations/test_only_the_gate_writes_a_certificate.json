@@ -1,13 +1,14 @@
 [
   {
     "claim": "proof test_only_the_gate_writes_a_certificate.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-01T09:26:32",
+    "caller": "cairn test",
+    "date": "2026-12-08T17:14:53",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "stdout_tail": "  PASS  test_certify_writes_what_verify_accepts  — faults []; under certificates/ True; body shape True; red raised True; red wrote nothing True\n  PASS  test_the_pretooluse_gate_refuses_a_certificate  — allowed: []\n  PASS  test_the_door_holds_certificates_to_the_certify_verb  — cast refused True; certify on a ticket refused True\n  PASS  test_only_transitiongate_certify_writes_and_only_once  — forged refused True; rewrite refused True\n  PASS  test_a_certificate_around_the_door_fails_both_checks  — verify around ['certificates/abcdef012345-BUILDME-around.cert.json: never journaled — written around the door']; verify edited [\"abcdef012345-PROVEME-20261201T162627Z-94b0.cert.json: body_sha256 '00f204950d21f2ea7568e3ab86a52bff48e921780b0b69623bf28becdd9f4d89' does not match its body (094a35d72e17506c9075f878ecc138f13e41fba45dec97a6e25443ea7aab742b)\", 'certificates/abcdef012345-PROVEME-20261201T162627Z-94b0.cert.json: its bytes are not the ones certify wrote (journal sha_after 22ed1e9a4b5f) — changed around the door']; check_staged names around True, edited True\n  PASS  test_every_hash_is_recomputed  — no hash fault named after changing: []\n\nGREEN",
+      "wall_s": 0.172,
+      "stdout_tail": "  PASS  test_certify_writes_what_verify_accepts  — faults []; under certificates/ True; body shape True; red raised True; red wrote nothing True\n  PASS  test_the_pretooluse_gate_refuses_a_certificate  — allowed: []\n  PASS  test_the_door_holds_certificates_to_the_certify_verb  — cast refused True; certify on a ticket refused True\n  PASS  test_only_transitiongate_certify_writes_and_only_once  — forged refused True; rewrite refused True\n  PASS  test_a_certificate_around_the_door_fails_both_checks  — verify around ['certificates/abcdef012345-BUILDME-around.cert.json: never journaled — written around the door']; verify edited [\"abcdef012345-PROVEME-20261209T001451Z-d7f0.cert.json: body_sha256 '6a109917318b6931379b33ae090f34a022ef2a70477a79dc7e278a5a897daf0a' does not match its body (b3333efc5adbe32c3a1da7393dde22949c2ff8688a268d1b269f08e84176f8fb)\", 'certificates/abcdef012345-PROVEME-20261209T001451Z-d7f0.cert.json: its bytes are not the ones certify wrote (journal sha_after 60260db2479b) — changed around the door']; check_staged names around True, edited True\n  PASS  test_every_hash_is_recomputed  — no hash fault named after changing: []\n\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
         "test_certify_writes_what_verify_accepts",
@@ -18,14 +19,24 @@
         "test_every_hash_is_recomputed"
       ],
       "teeth_red": [],
-      "test": "test-80972b010436",
+      "test": "test-dd6bee70a0cd",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "09a238899bfdb75ae7b4be34f600cff2efef2ed5223a7d00f7d03878d1c02b41",
@@ -34,13 +45,14 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-80972b010436",
-      "source_fingerprint": "a7bf0fdbd6e5a51d3ff330d5a5df304ee1491037588b441bb6143ee252a4e081",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-dd6bee70a0cd",
+      "source_fingerprint": "2bdf88aeaa3185894abaf92b3feae6d0b7b22001ee8f83806dcbcb23ba10b5c0",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
         "cairn/tools/base/diagnostic.py",
@@ -48,17 +60,18 @@
         "cairn/tools/base/proofs/test_only_the_gate_writes_a_certificate.py"
       ],
       "reached": {
-        "cairn/devices/codemother": "7401b9f2e7b023e108520a790828071f6405b42f55591ec3abdebed0ff1274c7",
-        "cairn/devices/codemother/tools/commons_client": "86f2360eee5ab6fd2f8bfab94cbc75df078b2571c2d1dde17f4c98d6313ff55a",
-        "cairn/devices/tester": "cca1061deca87bb49ba8164c44f9070cffb53b5e434ee61e58c6de7ef4442df9",
-        "cairn/tools/artifact": "39bc82024fe7c74f824f220c5a8c053153f53bd4017face0d82c68571b01da56",
-        "cairn/tools/cgroup": "d9c305774b216b543b40f0834adf35e45bb340bb22f27e238b74a0f8c20fd18a",
+        "cairn/devices/codemother": "1e94babf6cb3d97d7bdf98f4e147915bb816ff4136df6ba03543fdd3731255b2",
+        "cairn/devices/codemother/tools/commons_client": "185cb3e6324f9deed7a3119587fb5c706fd0f036c2414953aca213dc5238b944",
+        "cairn/devices/tester": "e42a21f1a25276f15d9aa55808c13e7d49f873b2b3fd1f591028252ece600566",
+        "cairn/tools/artifact": "c712507df9f9d317a0f8fbc38c02dc56e83fa1611138ce81453c9e556d2d8ba0",
+        "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
-        "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3344929-stlobsim/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3016354-ioc14oqe/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -67,16 +80,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2950211933,
-          "disk_bytes": 3115556864,
-          "entries": 64168,
+          "bytes": 190282449,
+          "disk_bytes": 255623168,
+          "entries": 25775,
           "builds": 1,
-          "reuses": 35
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-80972b010436/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-dd6bee70a0cd/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

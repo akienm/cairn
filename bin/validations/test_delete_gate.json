@@ -1,14 +1,14 @@
 [
   {
     "claim": "proof test_delete_gate.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-06T01:20:35",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-08T17:25:47",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.269,
-      "stdout_tail": "  PASS  test_a_plain_guarded_delete_is_still_refused_beside_the_narrowing\n  PASS  test_a_delete_inside_a_quoted_string_is_refused\n  PASS  test_a_python_delete_call_and_a_backticked_rm_are_refused\n  PASS  test_every_allow_tooth_stays_allowed_beside_the_widening\n  PASS  test_dot_cairn_inside_a_longer_word_or_a_regex_is_not_the_root\n  PASS  test_every_guarded_delete_still_refuses_beside_the_segment_narrowing\n  PASS  test_the_gate_runs_as_a_hook_and_blocks_with_exit_2\n  PASS  test_a_non_bash_tool_and_an_unreadable_payload_both_pass_loudly\n  PASS  test_the_gate_is_registered_where_it_claims_to_be\n  PASS  test_the_round_trip_a_delete_that_can_be_undone\n  PASS  test_the_origin_is_written_before_the_move\n  PASS  test_restore_refuses_to_overwrite_what_is_there_now\n  PASS  test_the_sweep_keeps_what_it_cannot_date\n  PASS  test_an_entry_with_no_readable_origin_is_reported_not_hidden\n  IND   test_the_guarded_root_and_the_trash_share_a_volume\n        ~/.cairn is a mount point (the tester's instance seal), so st_dev compares the SANDBOX, not the host — unanswerable here. Run this proof bare to answer it.\n  PASS  the live trash is untouched (2145 entries before and after)\ngreen — the one root where delete is forever now has a gate that refuses ~/.cairn deletes and names a door that undoes them, the git roots stay ungated, and the gate is registered where it says it is (1 tooth unanswerable in this environment — see IND above)\n  PASS   test_it_declares_every_file_it_reads_as_text\n  PASS   test_it_reads_only_its_own_component",
+      "wall_s": 0.29,
+      "stdout_tail": "  PASS  test_a_plain_guarded_delete_is_still_refused_beside_the_narrowing\n  PASS  test_a_delete_inside_a_quoted_string_is_refused\n  PASS  test_a_python_delete_call_and_a_backticked_rm_are_refused\n  PASS  test_every_allow_tooth_stays_allowed_beside_the_widening\n  PASS  test_dot_cairn_inside_a_longer_word_or_a_regex_is_not_the_root\n  PASS  test_every_guarded_delete_still_refuses_beside_the_segment_narrowing\n  PASS  test_the_gate_runs_as_a_hook_and_blocks_with_exit_2\n  PASS  test_a_non_bash_tool_and_an_unreadable_payload_both_pass_loudly\n  PASS  test_the_gate_is_registered_where_it_claims_to_be\n  PASS  test_the_round_trip_a_delete_that_can_be_undone\n  PASS  test_the_origin_is_written_before_the_move\n  PASS  test_restore_refuses_to_overwrite_what_is_there_now\n  PASS  test_the_sweep_keeps_what_it_cannot_date\n  PASS  test_an_entry_with_no_readable_origin_is_reported_not_hidden\n  IND   test_the_guarded_root_and_the_trash_share_a_volume\n        ~/.cairn is a mount point (the tester's instance seal), so st_dev compares the SANDBOX, not the host — unanswerable here. Run this proof bare to answer it.\n  PASS  the live trash is untouched (2148 entries before and after)\ngreen — the one root where delete is forever now has a gate that refuses ~/.cairn deletes and names a door that undoes them, the git roots stay ungated, and the gate is registered where it says it is (1 tooth unanswerable in this environment — see IND above)\n  PASS   test_it_declares_every_file_it_reads_as_text\n  PASS   test_it_reads_only_its_own_component",
       "stderr_tail": "",
       "teeth_green": [
         "test_the_command_that_caused_the_loss_is_refused",
@@ -33,19 +33,29 @@
         "test_restore_refuses_to_overwrite_what_is_there_now",
         "test_the_sweep_keeps_what_it_cannot_date",
         "test_an_entry_with_no_readable_origin_is_reported_not_hidden",
-        "the live trash is untouched (2145 entries before and after)",
+        "the live trash is untouched (2148 entries before and after)",
         "test_it_declares_every_file_it_reads_as_text",
         "test_it_reads_only_its_own_component"
       ],
       "teeth_red": [],
-      "test": "test-b7db93f67d41",
+      "test": "test-69a06c89a878",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "49a8ebe2d5837831fcfc3c4713bcaa2b42fd3b5a051e763a5932c524a8c3ee83",
@@ -54,17 +64,16 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b7db93f67d41",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-69a06c89a878",
       "scans": [
         ".claude/settings.json"
       ],
-      "source_fingerprint": "0c0f55577500efc3bd6e674c644b45310af03b2b49b80565962af7fe8a3989c1",
+      "source_fingerprint": "6e9cd4c9b5c435ed7a84e0f03be56db36bbcdbb9698086fe9ab6eff473fd0b89",
       "fingerprint_closure": [
         ".claude/settings.json",
         "bin/cmd/deletegate",
@@ -73,15 +82,15 @@
       ],
       "reached": {
         "cairn/devices/system_rackmount": "d1a571c67526f5bc7b11d3179f6db15a571f9ee95cf58cb875ed417bc52ff33a",
-        "cairn/devices/system_rackmount/tools/host": "a2273b3b66a22a5ef84ff032a82329af032d6ce8e80071ed17d4609771d6fb3a",
-        "cairn/devices/tester": "7c2a1859cc87d158b71bea64d4b58efdc0c8c6ca0f2ea525c5f56056e582d011",
-        "cairn/tools/proof_reads": "e21d54cdd6b4649815d36dcdd5cfcd566a3d2f7288e31e86d905e8c354af8c29",
+        "cairn/devices/system_rackmount/tools/host": "a1fc4f03112dbd4a560c4fcdddc025d2f3de98f1ffc33723bbdeddb1e93c7e09",
+        "cairn/devices/tester": "e42a21f1a25276f15d9aa55808c13e7d49f873b2b3fd1f591028252ece600566",
+        "cairn/tools/proof_reads": "d3e95068737eff1322592788e451ab7a110f95a655dba80dbfb1d2116ee0c47b",
         "cairn/tools/validation_store": "30ce1a66e0b258eb2499dbb933a2a930e5a2fe74f19d4c675b13e3e32e5e1c71"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1610695-j8h74sgx/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3029381-qsga7vqp/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -90,55 +99,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 162894018,
-          "disk_bytes": 222040064,
-          "entries": 23073,
+          "bytes": 190283001,
+          "disk_bytes": 255619072,
+          "entries": 25775,
           "builds": 1,
-          "reuses": 2
+          "reuses": 12
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b7db93f67d41/sealed"
-      },
-      "hollow": {
-        "0b0e12ba2521": {
-          "bin/proofs/test_a_bash_write_around_the_door_is_named_after_it_runs.py": {
-            "approved": "plan"
-          },
-          "bin/proofs/test_artifact_gate.py": {
-            "approved": "plan"
-          },
-          "bin/proofs/test_delete_gate.py": {
-            "approved": "plan"
-          },
-          "bin/proofs/test_no_bin_proof_spawns_a_bare_bash.py": {
-            "approved": "plan"
-          },
-          "bin/proofs/test_proof_gate.py": {
-            "approved": "plan"
-          },
-          "bin/proofs/test_retention_window_probe.py": {
-            "approved": "plan"
-          },
-          "bin/proofs/test_the_instance_address_proof_compares_posix.py": {
-            "approved": "plan"
-          },
-          "bin/proofs/test_the_linux_launcher_execs_the_python_dispatcher.py": {
-            "approved": "plan"
-          }
-        }
-      },
-      "hollow_fingerprint": {
-        "0b0e12ba2521": "0c0f55577500efc3bd6e674c644b45310af03b2b49b80565962af7fe8a3989c1"
-      },
-      "hollow_anchor": {
-        "0b0e12ba2521": {
-          "anchor_rule": "journal",
-          "anchor_journal": "149690c29111776728c32e9406c23153f6c9d3b5",
-          "anchor_first_build": null,
-          "commit": "149690c29111776728c32e9406c23153f6c9d3b5"
-        }
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-69a06c89a878/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

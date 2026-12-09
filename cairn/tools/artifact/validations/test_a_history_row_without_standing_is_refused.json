@@ -1,14 +1,14 @@
 [
   {
     "claim": "proof test_a_history_row_without_standing_is_refused.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-05T19:46:09",
+    "caller": "cairn test",
+    "date": "2026-12-08T16:51:01",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.101,
-      "stdout_tail": "  PASS  test_a_row_without_standing_is_refused_and_nothing_lands  — refused: /tmp/cairn-history-standing-proof-vqepykny/cairn/tools/refuse_component/history.json is a history record and the row it introduces (seq 2) lacks ['standing'], t\n  PASS  test_a_row_carrying_standing_lands\n  PASS  test_an_old_row_already_standing_is_not_re_judged\n\nGREEN",
+      "wall_s": 0.112,
+      "stdout_tail": "  PASS  test_a_row_without_standing_is_refused_and_nothing_lands  — refused: /tmp/cairn-history-standing-proof-7nylrvl9/cairn/tools/refuse_component/history.json is a history record and the row it introduces (seq 2) lacks ['standing'], t\n  PASS  test_a_row_carrying_standing_lands\n  PASS  test_an_old_row_already_standing_is_not_re_judged\n\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_row_without_standing_is_refused_and_nothing_lands",
@@ -16,14 +16,24 @@
         "test_an_old_row_already_standing_is_not_re_judged"
       ],
       "teeth_red": [],
-      "test": "test-18381c825bb6",
+      "test": "test-6eaf9cb471da",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "e849e8cc9092f205839a2d9d3d8f23221496782b3200f5de24b22d67b8c03026",
@@ -32,21 +42,22 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-18381c825bb6",
-      "source_fingerprint": "5708a7fdd76e089486c2eefe79189df7d5b2d137032223617b5d9e88e96cf1ce",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-6eaf9cb471da",
+      "source_fingerprint": "521166e54eb50013043a5a3a2a89aea31458286cbc4fc4a0620d5d0a240fbd24",
       "fingerprint_closure": [
         "cairn/tools/artifact/__init__.py",
         "cairn/tools/artifact/artifact.py",
         "cairn/tools/artifact/proofs/test_a_history_row_without_standing_is_refused.py"
       ],
       "reached": {
-        "cairn/devices/tester": "7c2a1859cc87d158b71bea64d4b58efdc0c8c6ca0f2ea525c5f56056e582d011",
-        "cairn/tools/base": "d8fde540c1bcd730f16b049dba2f42ef5e4feca49ccb5b0d4e9ecae6bd677ff4",
+        "cairn/devices/tester": "e42a21f1a25276f15d9aa55808c13e7d49f873b2b3fd1f591028252ece600566",
+        "cairn/tools/base": "fb3128589e69b4f6ea5d517d6b73bb9a696cbdc013542bddc4c11a5799523ab8",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
@@ -54,7 +65,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-988919-6r5g0jfb/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2978169-lmrbps_0/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -63,16 +74,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 162438637,
-          "disk_bytes": 221040640,
-          "entries": 22891,
+          "bytes": 190282449,
+          "disk_bytes": 255627264,
+          "entries": 25775,
           "builds": 1,
-          "reuses": 2
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-18381c825bb6/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-6eaf9cb471da/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

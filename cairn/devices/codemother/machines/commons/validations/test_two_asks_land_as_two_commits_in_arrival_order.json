@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_two_asks_land_as_two_commits_in_arrival_order.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-05T20:08:45",
+    "caller": "cairn test",
+    "date": "2026-12-08T16:48:19",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.638,
+      "wall_s": 0.649,
       "stdout_tail": "ok   test_two_queued_asks_land_as_two_commits_on_origin_in_arrival_order\nok   test_an_unrelated_dirty_file_stays_out_of_both_commits_and_stays_dirty\nok   test_each_asker_hears_its_own_sha_by_reply_to_and_the_sha_is_on_origin_main\nok   test_an_outside_path_or_a_commons_off_main_is_refused_and_nothing_lands\nok   test_the_shim_declares_the_commons_gate_deferred\n5 passed, 0 failed",
       "stderr_tail": "",
       "teeth_green": [
@@ -18,14 +18,24 @@
         "test_the_shim_declares_the_commons_gate_deferred"
       ],
       "teeth_red": [],
-      "test": "test-9b16fd476d2f",
+      "test": "test-20d460d03fd4",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "6a9c0ba934f56c0891604d676c7cc943b1ad2069cf2d7dc73e984183157da3db",
@@ -34,28 +44,29 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-9b16fd476d2f",
-      "source_fingerprint": "824a81665f5d86f67191f122e0a98b15c4781cc9efee7c735fccecad43aae919",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-20d460d03fd4",
+      "source_fingerprint": "0f07ee36c5d636181f9dbeb0e6c22b1e11ce01180c69ac09c6f3671b4c635b22",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/commons/__init__.py",
         "cairn/devices/codemother/machines/commons/gate.py",
         "cairn/devices/codemother/machines/commons/proofs/test_two_asks_land_as_two_commits_in_arrival_order.py"
       ],
       "reached": {
-        "cairn/devices/codemother": "6576580d666b22b412ca40918a2de506fd41c9e4c76c730fc39feb2d622e9d29",
-        "cairn/devices/codemother/machines/chart_gate": "17c0da3cc805e498277b9467802c7e57356c5f64f87ca382015024d8a498d022",
-        "cairn/devices/codemother/machines/clearance": "ff8c4e2b26a1a99685a6babba69b02df47d6fecc07271f366f66cc8991830871",
-        "cairn/devices/codemother/machines/watchme": "def9cc8e36ef5b35947735bafb5d70bdea9687d15b2f9dfcf4259571e8ed3c3f",
+        "cairn/devices/codemother": "1e94babf6cb3d97d7bdf98f4e147915bb816ff4136df6ba03543fdd3731255b2",
+        "cairn/devices/codemother/machines/chart_gate": "0a89e8b471f3e8b4fc863ed946e4f59f40b2aa8f3e3fbcc077a738c0303eaf0a",
+        "cairn/devices/codemother/machines/clearance": "5b6b9a553b8b3989869bc681100beddb100d5191a8b02f017c5205e0477c7421",
+        "cairn/devices/codemother/machines/watchme": "e6418299299cf4bd7666d656ef3799075b7da0a2b436a0fbf3b3a3ce18b1a4cf",
         "cairn/devices/system_rackmount": "d1a571c67526f5bc7b11d3179f6db15a571f9ee95cf58cb875ed417bc52ff33a",
-        "cairn/devices/system_rackmount/tools/host": "a2273b3b66a22a5ef84ff032a82329af032d6ce8e80071ed17d4609771d6fb3a",
-        "cairn/devices/tester": "7c2a1859cc87d158b71bea64d4b58efdc0c8c6ca0f2ea525c5f56056e582d011",
-        "cairn/tools/artifact": "2eebba796f1d07b3b337f2f0ffcfa532a9b3d642bac4b333616e5374ab272440",
-        "cairn/tools/base": "d8fde540c1bcd730f16b049dba2f42ef5e4feca49ccb5b0d4e9ecae6bd677ff4",
+        "cairn/devices/system_rackmount/tools/host": "a1fc4f03112dbd4a560c4fcdddc025d2f3de98f1ffc33723bbdeddb1e93c7e09",
+        "cairn/devices/tester": "21dee05e48439d6610ec51af84965816e02f427a236e554cf1ea08afd7b7ff1d",
+        "cairn/tools/artifact": "6b4887d0c19e49ab2e980814fd69b8b841736352f338f00e5b738ce23246131a",
+        "cairn/tools/base": "fb3128589e69b4f6ea5d517d6b73bb9a696cbdc013542bddc4c11a5799523ab8",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/inspect_wire": "26e1fa5239e35e3d4f0248385ffa803c713b52ff83a76880ca2b6d9557d970e6",
         "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
@@ -65,7 +76,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1042167-4a45pp5e/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2976841-4trquwye/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -74,16 +85,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 162487857,
-          "disk_bytes": 221143040,
-          "entries": 22910,
+          "bytes": 190282449,
+          "disk_bytes": 255614976,
+          "entries": 25775,
           "builds": 1,
-          "reuses": 1
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-9b16fd476d2f/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-20d460d03fd4/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

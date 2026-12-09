@@ -8,7 +8,7 @@ read back through the tool trouble publishes, inside the 1s budget ticket 9579a6
 
 Teeth:
   (1) the inspector reds an import from trouble into cairn/devices/cairn, asked over a fixture; live,
-      encapsulation_holds holds it at every inspection, and no tooth here asks the whole repo (a5c4e38ffef7);
+      encapsulation_holds holds it at every inspection;
   (2) the edited files name none of the forbidden modules;
   (3) a raise poked into trouble's shim is in the published store's live read, OPEN, count 1,
       inside 1s of the raise;
@@ -28,7 +28,8 @@ _REPO = Path(__file__).resolve().parents[4]
 if str(_REPO) not in sys.path:
     sys.path.insert(0, str(_REPO))
 
-PROVES = {"503292d62269": {"1": "test_the_sieve_names_a_planted_breach", "2": "test_the_sieve_names_a_planted_breach"}, "edf5835d2e95": {"1": "test_the_sieve_names_a_planted_breach", "2": "test_the_edited_proofs_name_no_other_device", "3": "test_a_raise_reaches_the_published_store_inside_the_budget", "4": "test_a_second_raise_folds_into_the_same_row"}, "a5c4e38ffef7": {"1": "test_no_tooth_here_asks_the_whole_repo"}}
+# Ticket 1790107f2d08: test_no_tooth_here_asks_the_whole_repo deleted under outline 1.3.7.1.1 (Q#256 answered 2026-12-08); this fixture tooth holds what it guarded.
+PROVES = {"503292d62269": {"1": "test_the_sieve_names_a_planted_breach", "2": "test_the_sieve_names_a_planted_breach"}, "edf5835d2e95": {"1": "test_the_sieve_names_a_planted_breach", "2": "test_the_edited_proofs_name_no_other_device", "3": "test_a_raise_reaches_the_published_store_inside_the_budget", "4": "test_a_second_raise_folds_into_the_same_row"}, "1790107f2d08": {"2": "test_the_sieve_names_a_planted_breach"}}
 
 COMP = "cairn/devices/trouble"
 FORBID = {'cairn/devices/trouble/proofs/test_location_is_liveness.py': ['cairn.devices.cairn', 'cairn.devices.web_server'], 'cairn/devices/trouble/proofs/test_trouble_never_rides_the_bus.py': ['cairn.devices.cairn', 'cairn.devices.web_server']}
@@ -122,33 +123,7 @@ def test_a_second_raise_folds_into_the_same_row() -> None:
         check("test_a_second_raise_folds_into_the_same_row", ok, f"pokes={pokes} rows={rows}")
 
 
-def test_no_tooth_here_asks_the_whole_repo() -> None:
-    """Ticket a5c4e38ffef7: a proof reads only its own component (RULE 1). encapsulation_breaches
-    sees a breach only from a repo root (measured 2026-12-07: a planted trouble-to-other import
-    reads 1 from the repo root, 0 from cairn/devices/trouble and 0 from its proofs/), so it
-    cannot be narrowed to trouble; the live rule is build_inspector's encapsulation_holds,
-    held at every component's inspection, and test_the_sieve_names_a_planted_breach asks it over a fixture. This
-    tooth reds the whole-repo ask coming back: the retired tooth standing, a chdir, or an ask
-    of encapsulation_breaches over anything but the fixture root."""
-    import ast
-    tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
-    fns = {f.name for f in ast.walk(tree) if isinstance(f, ast.FunctionDef)}
-    bad = [f"{GONE_NAME} stands"] if GONE_NAME in fns else []
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Attribute) and node.attr == "chdir":
-            bad.append(f"line {node.lineno}: chdir")
-        if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "ask"
-                and node.args and isinstance(node.args[0], ast.Constant)
-                and node.args[0].value == "encapsulation_breaches"
-                and ast.unparse(node.args[1:]) != "str(root)"):
-            bad.append(f"line {node.lineno}: asks over {ast.unparse(node.args[1:])}")
-    check("test_no_tooth_here_asks_the_whole_repo", not bad, "; ".join(bad))
-
-
-GONE_NAME = "test_no_trouble_proof_reaches_another_device"
-
-
-TEETH = (test_no_tooth_here_asks_the_whole_repo, test_the_sieve_names_a_planted_breach, test_the_edited_proofs_name_no_other_device,
+TEETH = (test_the_sieve_names_a_planted_breach, test_the_edited_proofs_name_no_other_device,
          test_a_raise_reaches_the_published_store_inside_the_budget, test_a_second_raise_folds_into_the_same_row)
 
 

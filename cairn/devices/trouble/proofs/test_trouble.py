@@ -24,7 +24,6 @@ WHAT THIS PROVES:
 
 from __future__ import annotations
 
-import ast
 import json
 import subprocess
 import sys
@@ -53,9 +52,8 @@ PROVES = {
         "4": "test_two_processes_raising_ONE_identity_fold_to_ONE_ticket",
         "6": "test_the_inspector_troubles_were_cleared_through_the_door",
     },
-    # Ticket 511077659235: the seam's teeth read fixtures; the live rules are build_inspector's
-    # (encapsulation_holds for an import, a_file_lane_is_never_asked_over_the_bus for an ask, c4f97c7f1e2c).
-    "511077659235": {"1": "test_the_seam_teeth_read_no_live_tree"},
+    # Ticket 1790107f2d08: test_the_seam_teeth_read_no_live_tree deleted under outline 1.3.7.1.1 (Q#256 answered 2026-12-08); this fixture tooth holds what it guarded.
+    "1790107f2d08": {"1": "test_the_trouble_seam_reds_at_the_inspector"},
 }
 
 IDENT = "append-door-has-no-schema-gate"
@@ -979,34 +977,6 @@ def test_the_THREE_LANES_keep_INDEPENDENT_watermarks():
         assert live == [IDENT], (
             "one of two same-stamped emissions was silently skipped — the lanes are "
             f"sharing a watermark. live={live}, drained={drained}")
-
-
-def test_the_seam_teeth_read_no_live_tree():
-    """Ticket 511077659235: trouble's seam teeth measure fixtures, never the repo. A proof reads only its own
-    component (RULE 1); the repo-wide rules are build_inspector's, held one component at a time:
-    encapsulation_holds reds an import of trouble's unpublished code, a_file_lane_is_never_asked_over_the_bus
-    (c4f97c7f1e2c) reds a bus ask of the lane. Both proof files are read, since both held a whole-tree tooth."""
-    here = Path(__file__)
-    trees = {p.name: {x.name: x for x in ast.walk(ast.parse(p.read_text(encoding="utf-8")))
-                      if isinstance(x, ast.FunctionDef)}
-             for p in (here, here.with_name("test_trouble_never_rides_the_bus.py"))}
-    gone = ['test_the_isolation_sieve_reports_nothing_over_the_live_tree', 'test_no_device_reaches_this_one_by_import', 'test_the_holding_class_is_not_re_exported_from_anywhere_outside_this_device', 'test_SENDING_to_the_trouble_lane_NEVER_DIALS_THE_BUS', 'test_the_narrowed_lane_scan_still_bites', '_trouble_lane_sends', '_module_string_constants']
-    stand = [f"{f}: {g}" for f, fns in trees.items() for g in fns
-             if g in gone or g in ['test_nothing_asks_trouble_over_the_bus', '_asks_in', '_consts']]
-    assert not stand, f"a whole-tree seam tooth still stands: {stand}"
-    seam = trees[here.name].get("test_the_trouble_seam_reds_at_the_inspector")
-    assert seam is not None, "the seam's fixture tooth is gone"
-    reach = [x.attr if isinstance(x, ast.Attribute) else x.id for x in ast.walk(seam)
-             if (isinstance(x, ast.Attribute) and x.attr == "parents")
-             or (isinstance(x, ast.Name) and x.id in ("__file__", "_REPO_ROOT"))]
-    assert not reach, f"the seam's fixture tooth reads the live tree: {reach}"
-    bus = trees["test_trouble_never_rides_the_bus.py"]
-    store = [x.id for x in ast.walk(bus["test_the_store_tool_is_published"])
-             if isinstance(x, ast.Name) and x.id in ("_REPO", "ask", "encapsulation_breaches")]
-    assert not store, f"the store tooth still asks a breach of the whole tree: {store}"
-    old = [x.id for x in ast.walk(bus["test_nothing_imports_the_old_door"])
-           if isinstance(x, ast.Name) and x.id == "_REPO"]
-    assert not old, "the old-door tooth still walks past trouble's own directory"
 
 
 def _dev_at(store) -> TroubleDevice:

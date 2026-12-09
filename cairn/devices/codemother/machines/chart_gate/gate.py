@@ -85,6 +85,13 @@ def _door(stage: str):
                    writer)
 
 
+def _not_run():
+    """The verdict door's NOT RUN refusal type (ticket 8a4914c8d4a1). Imported late, as ``_door``
+    imports its writers, so the gate's import never pulls in the verdict machine."""
+    from cairn.devices.codemother.machines.verdict.verdict import InstrumentNotRun
+    return InstrumentNotRun
+
+
 class StageGate(DiagnosticBase):
     """The gate for one chart stage.
 
@@ -298,6 +305,12 @@ class StageGate(DiagnosticBase):
                     if self._runner is not None:
                         kw["runner"] = self._runner
                 berth = _door(self.stage)(packet, **kw)
+            except _not_run() as exc:
+                # An instrument that never ran refuses the verdict and never fails the ticket
+                # (ticket 8a4914c8d4a1, outline 9.4.11.1): loud, named, and the cursor stays put.
+                return self._answer(True, **self._said(envelope, ticket), passed=False,
+                                    not_run=True, reason=str(exc),
+                                    lacks=[{"kind": self.stage, "why": str(exc)}])
             except (RuntimeError, ValueError, OSError, KeyError) as exc:
                 lacks = [{"kind": self.stage, "why": f"{type(exc).__name__}: {exc}"}]
         # The ticket may have come to rest while the instruments ran: it keeps the verdict it

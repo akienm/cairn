@@ -543,6 +543,38 @@ def _run_pooled(planned, runner, where, mem_available) -> None:
         raise errors[min(errors)]
 
 
+# THE SENTENCE THE SEALED EXEC SAYS WHEN IT DID NOT RUN THE COMMAND (the tester's device.py,
+# ``cairn test --exec: refused — ...; the command was not run``, exit 2). Read as words on
+# the run record, never by importing the tester (RULE 1).
+_NOT_RUN_WORDS = "the command was not run"
+NOT_RUN_CHECK = "every_instrument_ran"
+WSL_INSTALL = "wsl --install -d Ubuntu-26.04"
+
+
+class InstrumentNotRun(VerdictRefused):
+    """The verdict refused because an instrument never ran on this host (ticket 8a4914c8d4a1).
+    A refusal, not a failure: the chart gate answers it and leaves the ticket where it stands."""
+
+
+def _never_ran(run: dict) -> bool:
+    if run.get("exit") != 2:
+        return False
+    said = "%s\n%s" % (run.get("seal_refused") or "", run.get("tail") or "")
+    return _NOT_RUN_WORDS in said
+
+
+def _on_windows() -> bool:
+    return os.name == "nt"
+
+
+def _not_run_remedy() -> str:
+    """On Windows the sealed exec needs WSL2 (outline 9.4.8.1.4); the refusal names the install."""
+    if _on_windows():
+        return ("; this Windows host cannot run the sealed exec until WSL2 is installed: `%s`"
+                % WSL_INSTALL)
+    return ""
+
+
 def _observed_entries(observations, root: str = CAIRN_ROOT) -> list:
     """THE FOUR CHECKS OVER THE READINGS, in the order a builder can act on.
 
@@ -581,6 +613,25 @@ def _observed_entries(observations, root: str = CAIRN_ROOT) -> list:
                              judged_run(o)["timeout_s"]) for o in timed_out))
              if timed_out else ""))
     if timed_out:
+        return record
+
+    # NOT RUN IS ITS OWN CHECK, AND NEITHER A DISAGREEMENT NOR A FAIL (ticket 8a4914c8d4a1,
+    # outline 9.4.11.1). Measured 2026-12-08: cda2dec497f1 went to FIXME on an exec refusal
+    # ("the command was not run", no bwrap). The tester's sealed exec refuses with exit 2 and
+    # that sentence when it cannot confirm a seal, so the instrument never ran and its exit
+    # says nothing about the claim. The refusal stays loud (Law 7); only its disposition
+    # changes, which the chart gate reads off InstrumentNotRun.
+    not_run = [o for o in observations if _never_ran(judged_run(o))]
+    record.append(inspected(
+        NOT_RUN_CHECK, stage="verdict",
+        expected=[], actual=[o["claim"] for o in not_run],
+        lack=("verdict artifact refused — NOT RUN, not disagreement: "
+              + "; ".join("%r: %r was not run on this host (%s)"
+                          % (o["claim"], judged_run(o)["command"],
+                             judged_run(o).get("seal_refused") or judged_run(o).get("tail"))
+                          for o in not_run)
+              + _not_run_remedy()) if not_run else ""))
+    if not_run:
         return record
 
     contradicted_claims, contradicted_lines = [], []
@@ -722,6 +773,9 @@ def validate_verdict(artifact, root: str = CAIRN_ROOT, *, observations=None) -> 
     record = inspect_verdict(artifact, root=root, observations=observations)
     if gate.verdict(record)["opens"]:
         return artifact
+    first = next(e for e in record if not gate.passed(e) and e.get("values", {}).get("lack"))
+    if first["identity"] == NOT_RUN_CHECK:
+        raise InstrumentNotRun(lacks_of(record)[0])
     raise VerdictRefused(lacks_of(record)[0])
 
 

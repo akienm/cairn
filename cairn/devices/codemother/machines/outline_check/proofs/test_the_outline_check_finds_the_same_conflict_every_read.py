@@ -117,7 +117,7 @@ class World:
     def reads(self, tid: str) -> list[dict]:
         out = []
         for _ in range(N):
-            rec = OC.check(tid, root=self.commons)["record"]
+            rec = OC.check(tid, root=self.commons, force=True)["record"]   # a3ac9282bdfa: each read is a re-run, never a reuse
             assert rec["ran"], f"check of {tid} did not read: {rec.get('lacks')}"
             out.append(rec)
         return out

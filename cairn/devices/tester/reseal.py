@@ -336,6 +336,17 @@ def staged_files(root: Path | None = None) -> list[str]:
     return [line.strip() for line in proc.stdout.splitlines() if line.strip()]
 
 
+_RECORD_NAMES = ("history.json", "state.json", ".artifact-journal.jsonl")
+
+
+def _closure_names(proof, wanted: set[str]) -> bool:
+    """Whether ``proof``'s latest sealed closure names any of ``wanted`` (repo-relative, posix)."""
+    from cairn.tools.validation_store.validation_store import closure_of, read_validations
+    seals = read_validations(str(proof))
+    closure = closure_of(seals[-1]) if seals else None
+    return bool(closure) and any(Path(f).as_posix() in wanted for f in closure)
+
+
 def proofs_touching(staged: list[str], *, root: Path | None = None,
                     rows: list[dict] | None = None) -> list[Path]:
     """Which censused proofs a staged change re-runs: the proofs of the component that OWNS
@@ -362,17 +373,33 @@ def proofs_touching(staged: list[str], *, root: Path | None = None,
     rows = rows if rows is not None else census(base)
     homes = {Path(row["component"]).resolve() for row in rows}
     owners = set()
-    for s in staged:
+    # A STAGED RECORD REACHES ONLY ITS READERS (ticket 98f63bf6667f). A crossing commit stages a
+    # component's history.json and state.json and nothing else; measured 2026-12-08, that made a
+    # tools/base crossing rerun all 131 of its proofs though only test_transitions' sealed closure
+    # names a record. A record owns only those of its owner's proofs whose closure names it.
+    # It stays inside its owner (Akien's rule above): a reader elsewhere is not rerun.
+    def owner_of(s):
         owner = component_of(base / s)
         if owner is None:
             target = (base / s).resolve()
             held = [h for h in homes if h in target.parents and component_of(h) is None]
             owner = max(held, key=lambda h: len(h.parts)) if held else None
-        if owner is not None:
+        return owner
+    read: dict = {}
+    for s in staged:
+        owner = owner_of(s)
+        if owner is None:
+            continue
+        if Path(s).name in _RECORD_NAMES:
+            read.setdefault(owner, set()).add(Path(s).as_posix())
+        else:
             owners.add(owner)
     out = []
     for row in rows:
-        if Path(row["component"]).resolve() in owners:
+        home = Path(row["component"]).resolve()
+        if home in owners:
+            out.append(row["proof"])
+        elif home in read and _closure_names(row["proof"], read[home]):
             out.append(row["proof"])
     # A STAGED PROOF WITH NO SEAL YET (ticket a76fac6b650a, outcome 1). ``census`` reads
     # validations/*.json, so a proof committed before its first seal was in no row and its own

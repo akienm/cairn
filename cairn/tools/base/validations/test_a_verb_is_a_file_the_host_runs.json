@@ -2,19 +2,19 @@
   {
     "claim": "proof test_a_verb_is_a_file_the_host_runs.py passes under python3.exe",
     "caller": "cairn test",
-    "date": "2026-12-08T21:23:47",
+    "date": "2026-12-08T21:26:30",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.217,
+      "wall_s": 0.538,
       "stdout_tail": "  PASS  test_a_verb_is_what_this_host_runs\n\n1/1 green",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_verb_is_what_this_host_runs"
       ],
       "teeth_red": [],
-      "test": "test-e88b36581976",
+      "test": "test-f0185c72fc78",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -34,7 +34,7 @@
         }
       },
       "conditions": {
-        "proof": "bc15ef1314af5dde5c76bfbbb94f8dc6c46941e140becaf54ba93a981d17cbbf",
+        "proof": "418496567381dcf16826bc0be7cb575646f8116b725225626507f6951d9ed135",
         "fixtures": null,
         "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
         "isolation": "none seal=open instance-seal=indeterminate",
@@ -53,17 +53,24 @@
         }
       ],
       "returns": [],
-      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-e88b36581976",
-      "source_fingerprint": "0f565373cfae2b1a52455d5b0445e44faa5d6ef5fac514c2bbe81eaf1b8c59f7",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-f0185c72fc78",
+      "source_fingerprint": "0dc2fe521274aad456a98087944225d592bac4f79f8529634bfbb40b7510f491",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
+        "cairn/tools/base/address.py",
+        "cairn/tools/base/core_values.py",
+        "cairn/tools/base/device.py",
         "cairn/tools/base/diagnostic.py",
+        "cairn/tools/base/probe.py",
         "cairn/tools/base/proofs/test_a_verb_is_a_file_the_host_runs.py",
-        "cairn/tools/base/script_argv.py"
+        "cairn/tools/base/script_argv.py",
+        "cairn/tools/base/shim.py",
+        "cairn/tools/base/testing_mark.py"
       ],
       "reached": {
         "cairn/devices/tester": "e42a21f1a25276f15d9aa55808c13e7d49f873b2b3fd1f591028252ece600566",
         "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
+        "cairn/tools/system_word": "2df2df380738b7bcf1abb7ba35fc425cae2f795278d280db4d98088a6ca282e7",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
@@ -82,36 +89,6 @@
       "run_log_carried": {
         "carried": [],
         "skipped": "this run made no swap"
-      },
-      "hollow": {
-        "7fe59fea247e": {
-          "cairn/tools/base/script_argv.py": [
-            "test_a_verb_is_what_this_host_runs"
-          ],
-          "cairn/tools/base/shim.py": {
-            "notified": "n-b49a077c7229"
-          },
-          "bin/cairn.py": {
-            "notified": "n-d3d70519efc6"
-          },
-          "bin/cairn": {
-            "notified": "n-d036131e4262"
-          },
-          "bin/cmd/cleanup": [
-            "test_cleanup_hands_the_recheck_every_standing_finding_id"
-          ]
-        }
-      },
-      "hollow_fingerprint": {
-        "7fe59fea247e": "0f565373cfae2b1a52455d5b0445e44faa5d6ef5fac514c2bbe81eaf1b8c59f7"
-      },
-      "hollow_anchor": {
-        "7fe59fea247e": {
-          "anchor_rule": "first-build-commit",
-          "anchor_journal": "6af151a912956b473fd7ca5dee2dffb97487840f",
-          "anchor_first_build": "dcece68aff355c74707fa844b77e62ff0a52829c",
-          "commit": "86473599f86647f88e7adbedc4c8fc6bd04e3410"
-        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

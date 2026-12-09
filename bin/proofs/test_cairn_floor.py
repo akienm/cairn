@@ -4,7 +4,7 @@ PROVES: falsifier clauses (1) with the venv absent, one invocation lays a venv a
 answers; (2) with the db down, the same command starts it — or, for a user sudo refuses
 (this box today, D7), refuses loud and named with exit 3 and the resolver never runs;
 (3) on the happy path the floor adds under 10ms to bin/cairn's time-to-exec (n=15,
-interleaved, HEAD's bin/cairn as the control arm); (4) `grep -n venv bin/cairn` is no
+interleaved, the live bin/cairn with its floor not run as the control arm, ticket 809dd2731781); (4) `grep -n venv bin/cairn` is no
 longer empty. Plus the resting case: with all three present, no lay-down runs.
 
 Every tooth runs bin/cairn as a subprocess under a scratch HOME / CAIRN_INSTANCE_ROOT /
@@ -41,6 +41,10 @@ PROVES = {
     },
     "78a600419a21": {
         "1": "test_happy_path_costs_under_10ms",
+    },
+    "809dd2731781": {
+        "1": "test_happy_path_costs_under_10ms",
+        "2": "test_happy_path_costs_under_10ms",
     },
 }
 
@@ -136,13 +140,20 @@ def test_down_db_refuses_named_and_never_resolves() -> None:
 
 
 def _control_cairn(into: Path) -> Path:
-    # HEAD's bin/cairn as the control arm — the floor's cost is the treatment, measured
-    # against the same dispatcher without it. Written beside the real one so $HERE/cmd resolves.
-    r = subprocess.run(["git", "show", "HEAD:bin/cairn"], cwd=str(ROOT), capture_output=True, text=True)
-    assert r.returncode == 0, r.stderr
-    p = into / "cairn"
-    p.write_text(r.stdout)
+    # The live bin/cairn with its floor not run, as the control arm (ticket 809dd2731781): the
+    # one `_floor` call is the treatment, so the control is the same dispatcher without it. It
+    # is laid in a scratch mirror -- bin/cairn beside bin/cairn.py, the repo's cairn/ linked in --
+    # so $HERE/cairn.py and REPO/cairn resolve as they do for the real one. HEAD's copy alone
+    # was no control: it lacked cairn.py and exited 2, and once committed it IS the treatment.
+    src = CAIRN.read_text()
+    call = "\n  _floor\n"
+    assert src.count(call) == 1, f"the floor call {call!r} is not once in {CAIRN}; re-read its floor section"
+    (into / "bin").mkdir(parents=True)
+    p = into / "bin" / "cairn"
+    p.write_text(src.replace(call, "\n  :   # the floor, not run in the control arm\n"))
     p.chmod(0o755)
+    shutil.copy2(ROOT / "bin" / "cairn.py", into / "bin" / "cairn.py")
+    (into / "cairn").symlink_to(ROOT / "cairn", target_is_directory=True)
     return p
 
 
@@ -151,14 +162,16 @@ def test_happy_path_costs_under_10ms() -> None:
     try:
         _probe_device(home)
         env = _env(home)
-        control_dir = home / "control-bin"
-        control_dir.mkdir()
+        control_dir = home / "control"
         control = _control_cairn(control_dir)
         env["CAIRN_CMD_DIR"] = str(ROOT / "bin" / "cmd")
         treat, ctrl = [], []
         for _ in range(N):  # interleaved: sequential arms measure drift as treatment
-            t = time.perf_counter(); _run(CAIRN, ["probe"], env, timeout=30); treat.append((time.perf_counter() - t) * 1000)
-            t = time.perf_counter(); _run(control, ["probe"], env, timeout=30); ctrl.append((time.perf_counter() - t) * 1000)
+            t = time.perf_counter(); rt = _run(CAIRN, ["probe"], env, timeout=30); treat.append((time.perf_counter() - t) * 1000)
+            t = time.perf_counter(); rc = _run(control, ["probe"], env, timeout=30); ctrl.append((time.perf_counter() - t) * 1000)
+            # both arms must answer before a delta means anything: a dead arm is a red, never a cost
+            assert rt.returncode == 0, f"the floor arm did not answer probe: rc {rt.returncode} {rt.stderr[-300:]}"
+            assert rc.returncode == 0, f"the control arm did not answer probe: rc {rc.returncode} {rc.stderr[-300:]}"
         mt, mc = statistics.median(treat), statistics.median(ctrl)
         delta = mt - mc
         assert delta < BUDGET_MS, f"floor adds {delta:.1f}ms (with {mt:.1f}, without {mc:.1f})"

@@ -1217,6 +1217,15 @@ def check_staged(name: str) -> list[str]:
     return faults
 
 
+def _lf_line(line: str) -> str:
+    """A journal line as committed: LF, one trailing newline (ticket 386108baad6e). A raw CR can
+    only be a checkout's rendering, because json.dumps escapes CR inside a string. Measured
+    2026-12-09 on akienlivingroom: under core.autocrlf=true the working journal read CRLF, so no
+    line equalled HEAD's and each spawned a git cat-file (13,232 spawns, 10-12 minutes a commit),
+    and the blob staged through hash-object, which skips the clean filter, committed 13,678 CR."""
+    return line.rstrip("\r\n") + "\n"
+
+
 def _journal_for_the_commit(root: Path, jp: Path) -> bytes:
     """The journal a commit of the current index may carry (ticket 380b2d99901d).
 
@@ -1235,7 +1244,7 @@ def _journal_for_the_commit(root: Path, jp: Path) -> bytes:
     if head.returncode == 0:
         for line in head.stdout.decode("utf-8").splitlines(keepends=True):
             if line.strip():
-                head_line[json.loads(line).get("path")] = line if line.endswith("\n") else line + "\n"
+                head_line[json.loads(line).get("path")] = _lf_line(line)
     index: dict[str, str] = {}
     for rec in _git(root, "ls-files", "-s", "-z").decode("utf-8", "surrogateescape").split("\0"):
         if rec:
@@ -1247,6 +1256,7 @@ def _journal_for_the_commit(root: Path, jp: Path) -> bytes:
     for line in work.decode("utf-8").splitlines(keepends=True):
         if not line.strip():
             continue
+        line = _lf_line(line)
         e = json.loads(line)
         path = e.get("path")
         if head_line.get(path) == line:

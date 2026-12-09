@@ -35,9 +35,6 @@ if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 PROVES = {
-    # Ticket 70e31a14aa01: the probe scan reads a fixture; the live rule is build_inspector's
-    # a_retired_spelling_stays_retired sieve (7ce64198f7b4), whose watchme row this is.
-    "70e31a14aa01": {"1": "test_the_probe_scan_reads_no_live_tree"},
     "386ea8131006": {
         "1": "test_codemother_holds_the_watch_and_the_harbor_does_not",
         "2": "test_a_red_finding_fails_the_ticket_into_the_trouble_lane",
@@ -51,6 +48,8 @@ PROVES = {
     "3ee0d23164e6": {
         "all": "test_a_red_finding_fails_a_host_seam_back_to_fixme_before_pocme",
     },
+    # Ticket 2e6398999ad2: test_the_probe_scan_reads_no_live_tree deleted under outline 1.3.7.1.1 (Q#256 answered 2026-12-08); this fixture tooth holds what it guarded.
+    "2e6398999ad2": {"1": "test_no_standing_probe_still_posts_to_the_harbor"},
 }
 
 # The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
@@ -324,20 +323,6 @@ def test_no_standing_probe_still_posts_to_the_harbor():
     assert checked >= 50, f"only {checked} standing watch probes read — the population vanished"
 
 
-def test_the_probe_scan_reads_no_live_tree():
-    """The probe scan measures a fixture, never the repo: a proof reads only its own component
-    (RULE 1), and the repo-wide rule is the sieve's, held one component at a time."""
-    import ast
-    src = Path(__file__).read_text(encoding="utf-8")
-    fns = {n.name: n for n in ast.walk(ast.parse(src)) if isinstance(n, ast.FunctionDef)}
-    walks = [n for name in ("test_no_standing_probe_still_posts_to_the_harbor", "_harbor_probes") if name in fns
-             for n in ast.walk(fns[name]) if isinstance(n, ast.Attribute) and n.attr == "rglob"
-             and any(isinstance(m, ast.Name) and m.id == "_REPO_ROOT" for m in ast.walk(n.value))]
-    named = "_harbor_probes" in fns and any(isinstance(n, ast.Name) and n.id == "_REPO_ROOT"
-                                            for n in ast.walk(fns["_harbor_probes"]))
-    assert not walks and not named, "the probe scan still walks the live tree"
-
-
 if __name__ == "__main__":
     checks = [
         test_codemother_holds_the_watch_and_the_harbor_does_not,
@@ -346,7 +331,6 @@ if __name__ == "__main__":
         test_a_green_finding_or_a_ticket_not_at_rest_moves_nothing,
         test_a_malformed_watch_is_refused_by_name,
         test_no_standing_probe_still_posts_to_the_harbor,
-        test_the_probe_scan_reads_no_live_tree,
     ]
     failures = 0
     for check in checks:

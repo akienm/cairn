@@ -1,12 +1,13 @@
 [
   {
-    "claim": "proof test_cairn_help_lists_in_the_operators_order.py passes under python3",
+    "claim": "proof test_cairn_help_lists_in_the_operators_order.py passes under python3.exe",
     "caller": "cairn test",
-    "date": "2026-11-20T06:11:33",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "date": "2026-12-08T21:18:42",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
+      "wall_s": 2.92,
       "stdout_tail": "2e6c93cf74c7 — cairn help lists [all], [operator], [cairn], then every device alphabetically\n  PASS  clause_1_sections_in_the_operators_order\n  PASS  clause_2_each_section_lists_its_bin\n  PASS  clause_3_device_help_is_that_device_alone\n  PASS  clause_4_help_lays_no_floor\n  PASS  clause_5_all_is_the_root_verb_table\n  PASS  clause_6_the_scratch_holds_both_roots\nGREEN: 0 failing: []",
       "stderr_tail": "",
       "teeth_green": [
@@ -19,86 +20,73 @@
         "0 failing: []"
       ],
       "teeth_red": [],
-      "test": "test-0368fbb3ccce",
+      "test": "test-c4242c695d7d",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "a8483e4773cd9ea5626918b3a089d8ee6b3e07d3e3dc8c94f0fa10d4d44cdf9f",
         "fixtures": null,
-        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
-        "isolation": "none seal=open instance-seal=sealed",
+        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
+        "isolation": "none seal=open instance-seal=indeterminate",
         "timeout": 120,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
           "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_LOGTARGET": "ecd2f9d0ee6b",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_TESTER_CALLER_CWD": "ad0b4de978ff",
+          "CAIRN_USER": "836de6cab5e5",
+          "CAIRN_VENV": "401de015ec34"
         }
       },
-      "killed": [],
+      "killed": [
+        {
+          "unit": null,
+          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
+        }
+      ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-0368fbb3ccce",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-c4242c695d7d",
       "source_fingerprint": "421138ff2bf5984a5630fc64d5afa5c76f3cd91b5bfb380b91d9a67faccf5e06",
       "fingerprint_closure": [
         "bin/proofs/test_cairn_help_lists_in_the_operators_order.py"
       ],
       "reached": {
-        "cairn/devices/tester": "a235446b27b3abd93d49d0699afd2e2d1c9cb3fe37c2e30017762cb648cfdb81",
-        "cairn/tools/base": "7297161f93db54349818dd3be665162a33fc7537e41a34d920da6fd769b445cd",
-        "cairn/tools/scratch": "788c08f2e17f9cfbe70e1b90d7b09850de07d0f12ef7d418aa308d6067ae4251",
-        "cairn/tools/system_word": "8cd0d682c537eec85cf42a846069463e9ecf2bea204b84d28445ea42dacea3ab"
+        "cairn/devices/tester": "e42a21f1a25276f15d9aa55808c13e7d49f873b2b3fd1f591028252ece600566",
+        "cairn/tools/base": "fdc8168ecf1eae76b3dc9702ecaaf33090620894d2486deb73d1970c24bda819",
+        "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
+        "cairn/tools/system_word": "2df2df380738b7bcf1abb7ba35fc425cae2f795278d280db4d98088a6ca282e7",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
+      "seals_read": [],
       "instance_seal": {
-        "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1784764-mump49bl/cairn and not in /home/akien/.cairn; all 10 live top-level entries remain readable — seeded nothing, read everything",
+        "verdict": "indeterminate",
+        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
         "wrote_to_instance": {
-          "measured": true,
-          "count": 0,
-          "paths": [],
-          "elided": 0
+          "measured": false,
+          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
         },
         "scratch": {
-          "measured": true,
-          "bytes": 647113580,
-          "disk_bytes": 716988416,
-          "entries": 25895,
-          "builds": 1,
-          "reuses": 0
+          "measured": false,
+          "why": "no instance swap was built for this run"
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-0368fbb3ccce/sealed"
-      },
-      "reseal_ruling": "43faf0363080",
-      "reseal_closed": {
-        "proof_sha256": "bb97bae4c07167eecaa6a83b4d19acaf7b134215535f008d777c84052c4e067e",
-        "opened": "2026-11-20T05:59:42",
-        "last_red": "2026-11-20T05:59:42",
-        "passes": 1,
-        "rung": 3,
-        "trouble": "seal-red-bin-proofs-test-cairn-help-lists-in-the-operators-order",
-        "ruling": null,
-        "closed_at": "2026-11-20T06:11:33",
-        "closed_by": "cairn test --seal",
-        "closed_proof_sha256": "a8483e4773cd9ea5626918b3a089d8ee6b3e07d3e3dc8c94f0fa10d4d44cdf9f"
-      },
-      "conditions_moved": {
-        "notified": "n-e253e8029a61",
-        "changed": [
-          "env",
-          "proof"
-        ]
+        "skipped": "this run made no swap"
       },
       "hollow": {
         "43faf0363080": {
@@ -107,9 +95,6 @@
           }
         }
       },
-      "hollow_fingerprint": {
-        "43faf0363080": "421138ff2bf5984a5630fc64d5afa5c76f3cd91b5bfb380b91d9a67faccf5e06"
-      },
       "hollow_anchor": {
         "43faf0363080": {
           "anchor_rule": "journal",
@@ -117,6 +102,9 @@
           "anchor_first_build": null,
           "commit": "f8a4ab57f492385081da2c3559f382465a48510c"
         }
+      },
+      "hollow_fingerprint": {
+        "43faf0363080": "421138ff2bf5984a5630fc64d5afa5c76f3cd91b5bfb380b91d9a67faccf5e06"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -471,6 +471,10 @@ cairn_wire_instances() {
   local linked=0 already=0 left=0
 
   _cairn_wire_link() {  # class_script inst_bin [verb] — one verb, the per-file rule
+    # Both ln calls run under MSYS=winsymlinks:nativestrict (as the venv link at :198): in Git
+    # Bash with MSYS unset a bare `ln -s` lays a COPY, which the next walk names hand-placed
+    # and leaves stale. nativestrict lays a real link or fails loud (ticket 83ed9ee99acf);
+    # POSIX shells ignore MSYS.
     local script="$1" inst_bin="$2" name="${3:-}"
     [[ -n "$name" ]] || name="$(basename "$script")"
     local at="$inst_bin/$name"
@@ -478,7 +482,7 @@ cairn_wire_instances() {
       if [[ "$(readlink -f "$at" 2>/dev/null)" == "$(readlink -f "$script")" ]]; then
         already=$((already + 1))
       else
-        ln -sfn "$script" "$at" 2>/dev/null || echo "cairn wire: could not repoint $at" >&2
+        MSYS=winsymlinks:nativestrict ln -sfn "$script" "$at" 2>/dev/null || echo "cairn wire: could not repoint $at" >&2
         linked=$((linked + 1))
       fi
     elif [[ -e "$at" ]]; then
@@ -486,7 +490,7 @@ cairn_wire_instances() {
       left=$((left + 1))
     else
       mkdir -p "$inst_bin" 2>/dev/null || true
-      ln -s "$script" "$at" 2>/dev/null || echo "cairn wire: could not link $at" >&2
+      MSYS=winsymlinks:nativestrict ln -s "$script" "$at" 2>/dev/null || echo "cairn wire: could not link $at" >&2
       linked=$((linked + 1))
     fi
   }

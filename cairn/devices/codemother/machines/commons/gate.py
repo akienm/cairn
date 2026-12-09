@@ -14,6 +14,11 @@ refusals still judge it. It commits only those paths and the door's journal, pul
 pushes, and answers ``{accepted, sha, paths, asked_by}``. The commit carries ``Asked-by:
 <sender>`` and ``Commons-Writer: codemother``, the trailer the parent's one-writer check reads.
 
+A write whose ``content`` is null is a REMOVAL (ticket f395dba8d24b): the path leaves in the same
+one commit as the ask's other writes. Only a path outside the record door's jurisdiction may be
+removed this way (the derived intentions-congruency-lab, ticket 09b1565a2045); a record's
+removal goes through its own door and is refused here, as is a removal of a file that is not there.
+
 REFUSED, AND NOTHING WRITTEN: no writes, a path that resolves outside the commons root, or a
 commons whose HEAD is not ``main``. The last one is the commons half of the class akiendell
 measured at 184e13ec5, where a crossing's records committed onto whatever branch was checked
@@ -141,13 +146,28 @@ class CommonsGate(DiagnosticBase):
                 raise Refused(f"write {i} is not an object of {{path, verb, content}}")
             rel, verb, content = one.get("path"), one.get("verb"), one.get("content")
             if not (isinstance(rel, str) and rel and isinstance(verb, str) and verb
-                    and isinstance(content, str)):
-                raise Refused(f"write {i} needs a path, a verb and its content as text")
+                    and (content is None or isinstance(content, str))):
+                raise Refused(f"write {i} needs a path, a verb and its content as text "
+                              "(or content null, a removal)")
             p = (top / rel).resolve()
             if p == top or top not in p.parents:
                 raise Refused(f"write {i} path {rel!r} resolves to {p}, outside the commons "
                               f"root {top}; nothing written")
             out.append((p, verb, content))
+        # A REMOVAL is a write whose content is null (ticket f395dba8d24b). The machine removes
+        # only a path outside the record door's jurisdiction (the derived lab, 09b1565a2045); a
+        # record's removal stays with its own door, so it is refused here, whole.
+        from cairn.tools.artifact import artifact
+        for i, (p, verb, content) in enumerate(out):
+            if content is not None:
+                continue
+            if not p.is_file():
+                raise Refused(f"write {i} removes {p.relative_to(top).as_posix()!r}, which is not "
+                              "a file there; nothing written")
+            if artifact.locate(p) is not None:
+                raise Refused(f"write {i} removes {p.relative_to(top).as_posix()!r}, a record: its "
+                              "removal goes through its own door, not the commons machine; "
+                              "nothing written")
         head = _git(root, "symbolic-ref", "--short", "-q", "HEAD").strip() if (root / ".git").exists() else ""
         if head != BRANCH:
             raise Refused(f"the commons at {root} has HEAD {head or '(detached)'}, not {BRANCH}; "
@@ -155,8 +175,9 @@ class CommonsGate(DiagnosticBase):
         # Every write is judged by the artifact door's own refusals before ``_run`` writes the
         # first, so one refused write refuses the ask and nothing lands (ticket dd91c1b39456; a
         # retire record stood orphaned on 2026-12-06 when its ticket was refused second).
-        from cairn.tools.artifact import artifact
         for p, verb, content in out:
+            if content is None:
+                continue
             try:
                 artifact.judge(p, content, verb=verb)
             except artifact.Refused as exc:
@@ -238,8 +259,17 @@ class CommonsGate(DiagnosticBase):
 
         if "commits" not in body:
             for p, verb, content in planned:
+                rel = p.relative_to(top).as_posix()
+                if content is None:
+                    # an untracked file leaves no change to stage, and naming it to git add
+                    # would fail the pathspec, so only a tracked removal joins the commit
+                    tracked = bool(_git(root, "ls-files", "--", rel).strip())
+                    artifact.remove(p, why=f"{why} (asked by {sender})")
+                    if tracked:
+                        paths.append(rel)
+                    continue
                 artifact.write(p, content, verb=verb, why=f"{why} (asked by {sender})")
-                paths.append(p.relative_to(top).as_posix())
+                paths.append(rel)
         journal = artifact.journal_path(top)
         if journal.exists():
             paths.append(journal.relative_to(top).as_posix())
@@ -248,7 +278,7 @@ class CommonsGate(DiagnosticBase):
         if not staged:
             return answer(True, **said, sha=_git(root, "rev-parse", "HEAD").strip(),
                           unchanged=True)
-        _git(root, "add", "--", *paths)
+        _git(root, "add", "-A", "--", *paths)
         _git(root, "commit", "-q", "-m", why, "-m", f"Asked-by: {sender}", "-m", TRAILER,
              "--", *paths)
         try:

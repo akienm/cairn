@@ -121,6 +121,10 @@ def write_all(writes, why: str, *, bus=None, house: str | os.PathLike | None = N
               sender: str = SENDER, timeout: float = TIMEOUT_S) -> str | None:
     """Land every write of one act, ``[(path, verb, content), ...]``, or none of them.
 
+    ``content`` None is a REMOVAL (ticket f395dba8d24b): under the house it rides the ask as
+    content null and leaves in the machine's one commit; anywhere else it goes through
+    ``artifact.remove`` once the ask is accepted. The machine removes only non-records.
+
     The writes under the house commons ride ONE ask, in the given order, and land as the machine's
     one commit, whose sha is returned (outline 9.4.15.1). The machine judges every write before it
     writes any, so a refusal of one is a refusal of all. The writes under any other root go through
@@ -130,9 +134,9 @@ def write_all(writes, why: str, *, bus=None, house: str | os.PathLike | None = N
     asked: list[dict] = []
     local: list[tuple[Path, str, str]] = []
     for path, verb, content in writes:
-        if not isinstance(content, str):
-            raise TypeError(f"{path}: content must be text, not {type(content).__name__}; "
-                            "a caller with bytes decodes them")
+        if content is not None and not isinstance(content, str):
+            raise TypeError(f"{path}: content must be text (or None, a removal), not "
+                            f"{type(content).__name__}; a caller with bytes decodes them")
         p = _resolve(path, root)
         if _under(p, root) and p != root:
             asked.append({"path": p.relative_to(root).as_posix(), "verb": verb, "content": content})
@@ -142,7 +146,10 @@ def write_all(writes, why: str, *, bus=None, house: str | os.PathLike | None = N
     if local:
         from cairn.tools.artifact import artifact
         for p, verb, content in local:
-            artifact.write(p, content, verb=verb, why=why)
+            if content is None:
+                artifact.remove(p, why=why)
+            else:
+                artifact.write(p, content, verb=verb, why=why)
     return sha
 
 

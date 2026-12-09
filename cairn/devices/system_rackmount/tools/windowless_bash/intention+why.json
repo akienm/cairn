@@ -1,0 +1,35 @@
+{
+  "component": "windowless_bash",
+  "runtime_role": "tool",
+  "role": "charter",
+  "schema_version": "v0 — component-charter shape; migrates into the intention envelope when MAP.md Q6 lands",
+  "node_class": "tool",
+  "node_class_role": "console-less shell launcher for a Windows box",
+  "published_by_device": true,
+  "public_interface": [
+    "cairn.devices.system_rackmount.tools.windowless_bash.windowless_bash"
+  ],
+  "what": "A windowless bash.exe for a Windows box. windowless_bash.cs is a GUI-subsystem program: it runs the real Git Bash with CREATE_NO_WINDOW and the caller's std handles, cwd and environment, inside a kill-on-close Job Object, returns the child's exit code, and appends one JSON line (t, args, exit, ms) per command. windowless_bash.py builds it with the in-box csc.exe (build(out_dir) -> <out_dir>/bash.exe) and names its log (log_path()).",
+  "why": "Claude Code's Bash tool on Windows starts Git Bash's console-subsystem bash.exe, and each call can show a console window over whatever the box is showing (on akienlivingroom, Akien's evening video). Measured 2026-12-09 on akienlivingroom from a console-less pythonw parent: the bare bash.exe showed 3 ConsoleWindowClass windows over 3 commands. Pointed at by CLAUDE_CODE_GIT_BASH_PATH, the shim shows none.",
+  "claim_provenance": {
+    "role": "cc-read",
+    "what": "cc-read",
+    "why": "akien"
+  },
+  "entry": "BUILT by ticket 016e15f25c8b, 2026-12-09, on akienlivingroom.",
+  "invoke": "`from cairn.devices.system_rackmount.tools.windowless_bash.windowless_bash import build, log_path`. Prove: `bin/cairn test cairn/devices/system_rackmount/tools/windowless_bash/proofs/test_the_windowless_bash_opens_no_console.py` (the window-count tooth opens visible console windows for its bare run; `--no-spawn` skips it as UNMEASURED).",
+  "state_and_history": "A TOOL HOLDS NO STATE OF ITS OWN (Law 6). The shim's command log berths under its holder: ~/.cairn/devices/system_rackmount/0/tools/windowless_bash/0/commands.log (CAIRN_WINDOWLESS_BASH_LOG overrides). The built exe is an artifact of whoever builds it, never committed.",
+  "proof": "proofs/test_the_windowless_bash_opens_no_console.py (ticket 016e15f25c8b, clauses 1-5): build() makes a PE of subsystem 2; stdout, stderr and exit codes equal the bare Git Bash over Bash-tool-shaped commands; from a pythonw parent the bare bash shows at least one console window and the shim none; killing the shim kills a grandchild sleep; each command logs one JSON line at log_path().",
+  "gates": "Import gate — encapsulation_holds in build_inspector (RULE 1) admits a reach into system_rackmount only through this tool, because this charter says published_by_device. Seal: the tester seals the proof into validations/ beside it. Applying it to Claude Code's settings.json is outside this tool and waits on Akien's yes in session.",
+  "falsifier": "Red if build() makes a console-subsystem exe; if any command's stdout, stderr or exit code differs from the bare Git Bash; if a console window shows through the shim from a console-less parent while the bare bash shows one; if a grandchild outlives the killed shim; or if a command logs other than one JSON line with t, args, exit and ms.",
+  "how_it_learns": "It does not; it is a fixed launcher. Its command log is data for whoever reads it, not learning of its own.",
+  "traces_to": [
+    "RULE 1 (encapsulation — a device's public interface is the bus plus any client tool it publishes)",
+    "Law 6 (a tool has users; its log berths under the holder)",
+    "Law 3 (the window count is measured, n=1 on akienlivingroom)"
+  ],
+  "owner": "None of its own — a tool has users (Law 6): Claude Code's Bash tool on each Windows box, through CLAUDE_CODE_GIT_BASH_PATH. Its code is held by system_rackmount, which publishes it; CC gates writes to that code and its proofs.",
+  "gated_by": [
+    "CC"
+  ]
+}

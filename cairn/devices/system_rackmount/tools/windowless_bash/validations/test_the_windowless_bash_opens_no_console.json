@@ -1,0 +1,92 @@
+[
+  {
+    "claim": "proof test_the_windowless_bash_opens_no_console.py passes under python3.exe",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-09T15:50:25",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
+    "verdict": "green",
+    "evidence": {
+      "returncode": 0,
+      "wall_s": 4.116,
+      "stdout_tail": "  green  build_makes_a_gui_subsystem_bash_exe\n  green  the_shim_hands_bytes_and_exit_codes_through\n  green  each_command_logs_one_json_line\n  green  killing_the_shim_kills_its_tree\n    windows shown: bare 3, shim 0\n  green  the_bare_bash_shows_a_console_and_the_shim_none\n\n5/5 teeth green, 0 unmeasured",
+      "stderr_tail": "",
+      "teeth_green": [
+        "build_makes_a_gui_subsystem_bash_exe",
+        "the_shim_hands_bytes_and_exit_codes_through",
+        "each_command_logs_one_json_line",
+        "killing_the_shim_kills_its_tree",
+        "the_bare_bash_shows_a_console_and_the_shim_none"
+      ],
+      "teeth_red": [],
+      "test": "test-5f6158c1a527",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "1b4b4a7a59490f359061c7bb731a280b0bf4740415bfd818d739b8ee9d03ab20",
+        "fixtures": null,
+        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
+        "isolation": "none seal=open instance-seal=indeterminate",
+        "timeout": 120,
+        "env": {
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_USER": "836de6cab5e5",
+          "CAIRN_VENV": "401de015ec34"
+        }
+      },
+      "killed": [
+        {
+          "unit": null,
+          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
+        }
+      ],
+      "returns": [],
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-5f6158c1a527",
+      "source_fingerprint": "67ca27bdc32a8afd8f0b608c5618cb4b367bac274ab6281737311153f8aa300d",
+      "fingerprint_closure": [
+        "cairn/devices/system_rackmount/tools/windowless_bash/__init__.py",
+        "cairn/devices/system_rackmount/tools/windowless_bash/proofs/test_the_windowless_bash_opens_no_console.py",
+        "cairn/devices/system_rackmount/tools/windowless_bash/windowless_bash.py"
+      ],
+      "reached": {
+        "cairn/devices/system_rackmount": "d1a571c67526f5bc7b11d3179f6db15a571f9ee95cf58cb875ed417bc52ff33a",
+        "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "indeterminate",
+        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
+        "wrote_to_instance": {
+          "measured": false,
+          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
+        },
+        "scratch": {
+          "measured": false,
+          "why": "no instance swap was built for this run"
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "skipped": "this run made no swap"
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

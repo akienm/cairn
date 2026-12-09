@@ -31,15 +31,26 @@ def _rel(repo: Path, p: Path) -> str:
     return p.relative_to(repo).as_posix()
 
 
+STEM_MIN = 8
+
+
 def needles(target: str) -> list[str]:
-    """What a namer would hold: the repo path, and for code under cairn/ or skills/ its dotted
-    module."""
+    """What a namer would hold: the repo path, for code under cairn/ or skills/ its dotted module,
+    and for a data file its stem.
+
+    A DATA FILE IS READ BY ITS STEM (ticket 8bf70373f63d): a sieve seed is loaded through a glob and
+    looked up by name (inspector.py: ``sieve_seeds().get(_RETIRED)``), so its path and module are
+    written nowhere. A stem under STEM_MIN characters (config, index) is too common to tell a reader
+    from an unrelated file and is left out."""
     out = [target.rstrip("/")]
     t = out[0]
     if t.split("/", 1)[0] in ("cairn", "skills"):
         mod = t[:-3] if t.endswith(".py") else t
         if not mod.endswith("__init__"):
             out.append(mod.replace("/", "."))
+    stem = Path(t).stem
+    if not _is_code(t) and len(stem) >= STEM_MIN and stem not in out:
+        out.append(stem)
     return out
 
 
@@ -81,15 +92,21 @@ def namers(repo: Path, targets: list[str], extra=()) -> list[str]:
     return hits
 
 
-def _component_proofs(repo: Path, rel: str) -> list[str]:
-    """Every proofs/test_*.py of the nearest ancestor holding intention+why.json."""
+def _component_dir(repo: Path, rel: str) -> Path | None:
+    """The nearest ancestor of ``rel`` holding intention+why.json, or None."""
     d = (repo / rel).parent
     while d != repo and repo in d.parents:
         if (d / "intention+why.json").exists():
-            pd = d / "proofs"
-            return sorted(_rel(repo, p) for p in pd.glob("test_*.py")) if pd.is_dir() else []
+            return d
         d = d.parent
-    return []
+    return None
+
+
+def _component_proofs(repo: Path, rel: str) -> list[str]:
+    """Every proofs/test_*.py of the nearest ancestor holding intention+why.json."""
+    d = _component_dir(repo, rel)
+    pd = d / "proofs" if d is not None else None
+    return sorted(_rel(repo, p) for p in pd.glob("test_*.py")) if pd is not None and pd.is_dir() else []
 
 
 def proofs_for(repo: Path, names: list[str]) -> tuple[list[str], list[str], list[str]]:
@@ -98,6 +115,10 @@ def proofs_for(repo: Path, names: list[str]) -> tuple[list[str], list[str], list
     proofs: list[str] = []
     unmeasured: list[str] = []
     not_run: list[str] = []
+    # THE PROOFS THAT NAME THE TARGET ARE THE MEASURE (ticket 8bf70373f63d; outline 1.3.7.1.1.1): a
+    # code namer adds its component's proofs only when none of that component's proofs is itself a
+    # namer. Measured 2026-12-08: one stem-named seed reran all 63 build_inspector proofs twice.
+    named_in = {_component_dir(repo, r) for r in names if _is_proof(r)}
     for rel in names:
         if _is_proof(rel):
             found = [rel]
@@ -105,6 +126,8 @@ def proofs_for(repo: Path, names: list[str]) -> tuple[list[str], list[str], list
             found = _component_proofs(repo, rel)
             if not found:
                 unmeasured.append(rel)
+            elif _component_dir(repo, rel) in named_in:
+                found = []
         else:
             not_run.append(rel)
             continue
@@ -309,9 +332,6 @@ def retire_restored(repo, anchor: str, targets: list[str], *, extra_needles=(), 
             (wt / t).write_bytes(blob.stdout)
         rep["namers"] = namers(wt, targets, extra_needles)
         proofs, rep["unmeasured"], rep["not_run"] = proofs_for(wt, rep["namers"])
-        for t in targets:
-            if at_head[t]:
-                proofs.extend(p for p in _component_proofs(wt, t) if p not in proofs)
         before = runner(wt, proofs) if proofs else {}
         rep["before"] = dict(before)
         rep["red_before"] = [p for p in proofs if before.get(p) != "green"]

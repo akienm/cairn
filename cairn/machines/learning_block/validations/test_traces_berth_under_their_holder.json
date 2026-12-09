@@ -1,14 +1,14 @@
 [
   {
     "claim": "proof test_traces_berth_under_their_holder.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-07T00:59:06",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-08T20:50:13",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 12.226,
-      "stdout_tail": "  ok   test_a_trace_lands_under_its_holder\n  ok   test_a_call_naming_no_holder_is_refused\n  ok   test_no_source_spells_the_flat_address\n  ok   test_migrate_moves_the_flat_files_to_their_holders\n  ok   test_the_neighbouring_proofs_stay_green\n  ok   test_every_scratch_home_child_here_gets_its_env_from_home_env\n  ok   test_the_child_env_holds_its_home_in_the_scratch_on_every_platform\n  ok   test_the_flat_address_scan_reads_no_live_tree\n\nGREEN — 8/8",
+      "wall_s": 12.675,
+      "stdout_tail": "  ok   test_a_trace_lands_under_its_holder\n  ok   test_a_call_naming_no_holder_is_refused\n  ok   test_no_source_spells_the_flat_address\n  ok   test_migrate_moves_the_flat_files_to_their_holders\n  ok   test_the_neighbouring_proofs_stay_green\n  ok   test_every_scratch_home_child_here_gets_its_env_from_home_env\n  ok   test_the_child_env_holds_its_home_in_the_scratch_on_every_platform\n\nGREEN — 7/7",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_trace_lands_under_its_holder",
@@ -17,21 +17,30 @@
         "test_migrate_moves_the_flat_files_to_their_holders",
         "test_the_neighbouring_proofs_stay_green",
         "test_every_scratch_home_child_here_gets_its_env_from_home_env",
-        "test_the_child_env_holds_its_home_in_the_scratch_on_every_platform",
-        "test_the_flat_address_scan_reads_no_live_tree"
+        "test_the_child_env_holds_its_home_in_the_scratch_on_every_platform"
       ],
       "teeth_red": [],
-      "test": "test-1a0baafd7356",
+      "test": "test-83f79a475e97",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
-        "proof": "bcaab383bca5c6291017ffb4e6a82effa8b38e1e00fff38437daa565d5cfe0d1",
+        "proof": "e4836359251ec11b33d7274de3ad21b1f79fc91b9dd2657804372dded918cd0b",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
@@ -43,22 +52,22 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1a0baafd7356",
-      "source_fingerprint": "d24b0564b424be5da469193b9338997595c418297dffecccd13733dee3da14a1",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-83f79a475e97",
+      "source_fingerprint": "71d75aba8fce3a48ce8c6368e854eb631535c781ba259cdc4abac355eba20231",
       "fingerprint_closure": [
         "cairn/machines/learning_block/proofs/test_migrate_keeps_order_and_a_flat_root_announces_itself.py",
         "cairn/machines/learning_block/proofs/test_traces_berth_under_their_holder.py"
       ],
       "reached": {
-        "cairn/devices/tester": "f58d7ab3883f2f16de5b70b14bb315eb2bd728922b6f9a7dfc12c20c6b36bcdf",
-        "cairn/tools/base": "b98edf645ca111c8c33e06390cdbfe1ddd5e973ad585370ea2d8e92fbd8b2a2e",
+        "cairn/devices/tester": "e42a21f1a25276f15d9aa55808c13e7d49f873b2b3fd1f591028252ece600566",
+        "cairn/tools/base": "0a0e87dfe2f9c005224122b88b7f6872d323476f7c0c243d899e58a89ac268eb",
         "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-54808-hb45cc0b/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3249179-9w0lyzqx/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -69,34 +78,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 192271205,
-          "disk_bytes": 256135168,
-          "entries": 25156,
+          "bytes": 190389957,
+          "disk_bytes": 255889408,
+          "entries": 25828,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-1a0baafd7356/sealed"
-      },
-      "hollow": {
-        "e9150486582e": {
-          "cairn/machines/learning_block/proofs/test_traces_berth_under_their_holder.py": {
-            "approved": "plan"
-          }
-        }
-      },
-      "hollow_fingerprint": {
-        "e9150486582e": "d24b0564b424be5da469193b9338997595c418297dffecccd13733dee3da14a1"
-      },
-      "hollow_anchor": {
-        "e9150486582e": {
-          "anchor_rule": "journal",
-          "anchor_journal": "c2ae870c88387112faef0fbb74186c0473f1682a",
-          "anchor_first_build": null,
-          "commit": "c2ae870c88387112faef0fbb74186c0473f1682a"
-        }
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-83f79a475e97/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

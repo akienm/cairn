@@ -45,9 +45,8 @@ PROVES = {"17d4d1899545": {
 },
     "a9c900180061": {"1": "test_every_scratch_home_child_here_gets_its_env_from_home_env",
                      "2": "test_the_child_env_holds_its_home_in_the_scratch_on_every_platform"},
-    # Ticket e9150486582e: the flat-address scan reads a fixture; the live rule is build_inspector's
-    # a_retired_spelling_stays_retired sieve (7ce64198f7b4), whose learning_block row this is.
-    "e9150486582e": {"1": "test_the_flat_address_scan_reads_no_live_tree"}}
+    # Ticket 3475b5294fbe: test_the_flat_address_scan_reads_no_live_tree deleted under outline 1.3.7.1.1 (Q#256 answered 2026-12-08); this fixture tooth holds what it guarded.
+    "3475b5294fbe": {"1": "test_no_source_spells_the_flat_address"}}
 
 _HOLDER_DIR = Path(".cairn/devices/librarian/0/machines/learning_block/traces")
 _FLAT = Path(".cairn/devices/learning_block")
@@ -256,20 +255,6 @@ def test_the_child_env_holds_its_home_in_the_scratch_on_every_platform():
            if e.get("HOME") != str(home) or e.get("USERPROFILE") != str(home)
            or any(k.startswith("CAIRN_BUS_") for k in e)}
     assert not bad, dict(scratch=str(home), bad=bad)
-
-
-def test_the_flat_address_scan_reads_no_live_tree():
-    """The flat-address scan measures a fixture, never the repo: a proof reads only its own component
-    (RULE 1), and the repo-wide rule is the sieve's, held one component at a time."""
-    import ast
-    src = Path(__file__).read_text(encoding="utf-8")
-    fns = {n.name: n for n in ast.walk(ast.parse(src)) if isinstance(n, ast.FunctionDef)}
-    walks = [n for name in ("test_no_source_spells_the_flat_address", "_flat_sites") if name in fns
-             for n in ast.walk(fns[name]) if isinstance(n, ast.Attribute) and n.attr == "rglob"
-             and isinstance(n.value, ast.Name) and n.value.id == "_REPO_ROOT"]
-    named = "_flat_sites" in fns and any(isinstance(n, ast.Name) and n.id == "_REPO_ROOT"
-                                         for n in ast.walk(fns["_flat_sites"]))
-    assert not walks and not named, "the flat-address scan still walks the live tree"
 
 
 def main() -> int:

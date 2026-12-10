@@ -2,21 +2,20 @@
   {
     "claim": "proof test_an_instrument_with_no_reading_refuses_and_never_fails.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-10T13:39:31",
+    "date": "2026-12-10T13:51:45",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 5.253,
-      "stdout_tail": "FAIL test_an_instrument_with_no_reading_refuses_and_never_fails_the_ticket: AssertionError: {'accepted': True, 'verb': 'queueme', 'device': 'codemother', 'door': 'verdict', 'stage': 'verdict', 'ticket': '3ce80846870f', 'fileref': '/tmp/t3ce8-noreading-scratch.4026531836-945812-soxyqp16/tickets/3ce80846870f-a-fixture-ticket.json', 'asked_by': 'fixture', 'passed': False, 'lacks': [{'kind': 'verdict', 'why': \"ValueError: hypothesis 'the not-run refusal': its instrument 'true' carries no runnable command\"}], 'workflow': 'code-seam@v2: THINKME -> TICKETME -> [FIXME:waiting] -> BUILDME -> PROVEME -> PROVED', 'trouble': 'ticket-refused-3ce80846870f-at-verdict'}\nok test_a_command_that_does_not_parse_is_refused_at_the_chart\n1 FAILED",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-945812-qh6s7znz outlived its run under pid 945957 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-945812-qh6s7znz --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-945812-hxu01omp outlived its run under pid 945982 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "returncode": 0,
+      "wall_s": 3.536,
+      "stdout_tail": "ok test_an_instrument_with_no_reading_refuses_and_never_fails_the_ticket\nok test_a_command_that_does_not_parse_is_refused_at_the_chart\nPASS",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-954328-a0stevuj outlived its run under pid 954344 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-954328-a0stevuj --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-954328-l__6chb4 outlived its run under pid 954370 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
+        "test_an_instrument_with_no_reading_refuses_and_never_fails_the_ticket",
         "test_a_command_that_does_not_parse_is_refused_at_the_chart"
       ],
-      "teeth_red": [
-        "test_an_instrument_with_no_reading_refuses_and_never_fails_the_ticket"
-      ],
-      "test": "test-ab0b9e50af6b",
+      "teeth_red": [],
+      "test": "test-ecd0d934f00a",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -42,12 +41,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-ab0b9e50af6b",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-ecd0d934f00a",
       "source_fingerprint": "e5eabfd80db4169c1bf56d1a347fcffaedd1704d5e81652befd39ef49f3d40ae",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/verdict/__init__.py",
@@ -61,7 +61,7 @@
         "cairn/devices/cairn/tools/scratch_bus": "0d7a30d2e078d1f71494d1b505c0a2247ae58c4ebe40a7a13a7d2b58a1c40daa",
         "cairn/devices/codemother": "dc0ae6bf5ad09e03e4669cfb95c207e12868e24dca8701277d6ab874627f17ad",
         "cairn/devices/codemother/machines/build_inspector": "7f92ac3a412885fa92da9e1fb4e3fe57a76adc1f89a6c74f02f00727ceb09b0c",
-        "cairn/devices/codemother/machines/chart_gate": "ac4aa4ca6a209b33406a6477520ffe91fcafe005fe4a9ad5efebdde35677ccaa",
+        "cairn/devices/codemother/machines/chart_gate": "1e9a167fc5049d155dd45d189099508e657c9845b7c794e8ab0c15da4378aa50",
         "cairn/devices/codemother/machines/clearance": "5b6b9a553b8b3989869bc681100beddb100d5191a8b02f017c5205e0477c7421",
         "cairn/devices/codemother/machines/commons": "11f5f54fcc2b037d76788fc937eb99a7274fffb78b134092e2858798b7da4bf4",
         "cairn/devices/codemother/machines/constrain": "6a88a139344ca6d75b8d9b39f9ca71e41f4acf8460d203290e44b04295a5e112",
@@ -105,37 +105,46 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-944487-kzq4biid/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-954284-lko2hgz0/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 2,
           "paths": [
             "logs/bus.log",
-            "logs/charter/0/20261210.203927.794220.charter_projector_append_entry.append_entry.json"
+            "logs/charter/0/20261210.205142.456664.charter_projector_append_entry.append_entry.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 191762077,
-          "disk_bytes": 258060288,
-          "entries": 26162,
+          "bytes": 191778240,
+          "disk_bytes": 258084864,
+          "entries": 26163,
           "builds": 1,
-          "reuses": 10
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-ab0b9e50af6b/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-ecd0d934f00a/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "3d722ac9bab144255a5aa0a64ec6df4fbd09c46a09e567f5cc846a79a09901de",
         "opened": "2026-12-10T13:32:50",
         "last_red": "2026-12-10T13:39:31",
         "passes": 2,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-codemother-machines-verdict-proofs-test-an-instrument-with-no-reading-refuses-and-never-fails",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-10T13:51:45",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "3d722ac9bab144255a5aa0a64ec6df4fbd09c46a09e567f5cc846a79a09901de"
+      },
+      "conditions_moved": {
+        "notified": "n-4de028e17909",
+        "changed": [
+          "env"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

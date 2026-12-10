@@ -107,12 +107,16 @@
             TESTING database: same schema, rows from a reserved address
             range, so a testing address never collides with a live one.
             (4) In testing context, reads are an overlay: testing rows
-            first, live underneath, live pinned at the seq the run started
-            at. A proof reads live with no fixtures, what it wrote
-            shadows live for that run only, and the run repeats within
-            itself. [Q#176: does seq mean a snapshot of live as it stood
-            at the run's start, or a sequence number live rows carry?
-            (a857e2262839)] (5) In live context the proxy never consults the
+            first, live underneath, live frozen as it stood when the run
+            started: one database snapshot, held open by one process for
+            the run and shared by every process in it (ticket
+            a857e2262839), never a sequence number on live rows. A proof
+            reads live with no fixtures, what it wrote shadows live for
+            that run only, and the run repeats within itself. Q#176,
+            answered by CC: the snapshot needs no change to live tables,
+            and it stays behind the database device if the database
+            changes. Its cost, a long-held snapshot delaying cleanup on
+            live, is bounded by the run's own time limit. (5) In live context the proxy never consults the
             TESTING database, so testing artifacts are invisible to all
             but the run that made them, by construction rather than by
             filtering. (6) Each run's testing rows carry its run id and

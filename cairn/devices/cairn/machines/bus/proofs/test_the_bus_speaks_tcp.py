@@ -361,7 +361,9 @@ def _trees(base: Path) -> tuple[Path, Path]:
     arc = subprocess.run(["git", "-C", str(_REPO), "archive", PRE_BUILD_COMMIT, "cairn", "bin"],
                          capture_output=True, check=True)
     subprocess.run(["tar", "-x", "-C", str(pre)], input=arc.stdout, check=True)
-    subprocess.run(["rsync", "-a", "--exclude", "__pycache__", str(_REPO / "cairn"),
+    # -rlpt, not -a: owner and group are not carried (ticket 0ef1c37afd86), so a repo whose files belong
+    # to a group this sandbox cannot set still copies; the stamp reads contents, the bench times.
+    subprocess.run(["rsync", "-rlpt", "--exclude", "__pycache__", str(_REPO / "cairn"),
                     str(_REPO / "bin"), str(now) + "/"], check=True)
     in_pre, in_now = _paths(pre), _paths(now)
     to_pre = _fill(now, pre, in_now - in_pre)

@@ -2,23 +2,22 @@
   {
     "claim": "proof test_a_request_carries_the_envelope_id_its_asker_minted.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-10T11:40:18",
+    "date": "2026-12-10T11:46:08",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.275,
-      "stdout_tail": "  RED   a_given_id_is_the_envelopes_id_its_reply_and_its_timeout: AssertionError: an answered ask given an id raised TypeError(\"BusDevice.request() got an unexpected keyword argument 'envelope_id'\")\n  RED   a_malformed_id_is_refused_and_nothing_is_posted: AssertionError: id 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF' gave {'raised': TypeError(\"BusDevice.request() got an unexpected keyword argument 'envelope_id'\")}, not a ValueError\n  RED   an_id_the_bus_already_holds_is_refused_and_nothing_is_posted: AssertionError: the first ask under 2e0f68ee4e114307b3a0e382b441c862 raised TypeError(\"BusDevice.request() got an unexpected keyword argument 'envelope_id'\")\n  green no_id_given_mints_a_distinct_one_as_before\n1 passed, 3 failed out of 4",
+      "returncode": 0,
+      "wall_s": 1.662,
+      "stdout_tail": "  green a_given_id_is_the_envelopes_id_its_reply_and_its_timeout\n  green a_malformed_id_is_refused_and_nothing_is_posted\n  green an_id_the_bus_already_holds_is_refused_and_nothing_is_posted\n  green no_id_given_mints_a_distinct_one_as_before\n4 passed, 0 failed out of 4",
       "stderr_tail": "",
       "teeth_green": [
+        "a_given_id_is_the_envelopes_id_its_reply_and_its_timeout",
+        "a_malformed_id_is_refused_and_nothing_is_posted",
+        "an_id_the_bus_already_holds_is_refused_and_nothing_is_posted",
         "no_id_given_mints_a_distinct_one_as_before"
       ],
-      "teeth_red": [
-        "a_given_id_is_the_envelopes_id_its_reply_and_its_timeout: AssertionError: an answered ask given an id raised TypeError(\"BusDevice.request() got an unexpected keyword argument 'envelope_id'\")",
-        "a_malformed_id_is_refused_and_nothing_is_posted: AssertionError: id 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF' gave {'raised': TypeError(\"BusDevice.request() got an unexpected keyword argument 'envelope_id'\")}, not a ValueError",
-        "an_id_the_bus_already_holds_is_refused_and_nothing_is_posted: AssertionError: the first ask under 2e0f68ee4e114307b3a0e382b441c862 raised TypeError(\"BusDevice.request() got an unexpected keyword argument 'envelope_id'\")"
-      ],
-      "test": "test-45b49aff4eba",
+      "teeth_red": [],
+      "test": "test-15ccc40123df",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -49,8 +48,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-45b49aff4eba",
-      "source_fingerprint": "bb6ee5500c21a9d0065918fe6520154164a3555955ed9f9aa0cc2232ae092f23",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-15ccc40123df",
+      "source_fingerprint": "28ca793c15fd5f2bd4ca213c0277b5706c86a20932ac086303bc85a1d96a0e41",
       "fingerprint_closure": [
         "cairn/devices/cairn/machines/bus/__init__.py",
         "cairn/devices/cairn/machines/bus/bus.py",
@@ -67,41 +66,58 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-675231-zj5t27zx/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-695111-un_hc6do/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
-          "count": 6,
+          "count": 20,
           "paths": [
-            "logs/bus/0/20261210.184017.222045.BusDevice.post.json",
-            "logs/bus/0/20261210.184017.222856.BusDevice.post.json",
-            "logs/bus/0/20261210.184017.223062.BusDevice.delivered.json",
-            "logs/bus/0/20261210.184017.223495.BusDevice.post.json",
-            "logs/bus/0/20261210.184017.223685.BusDevice.post.json",
-            "logs/bus/0/20261210.184017.223851.BusDevice.delivered.json"
+            "logs/bus/0/20261210.184605.706348.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261210.184605.720149.BusDevice.post.json",
+            "logs/bus/0/20261210.184605.720495.BusDevice.post.json",
+            "logs/bus/0/20261210.184605.720706.BusDevice.delivered.json",
+            "logs/bus/0/20261210.184605.822901.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261210.184605.835559.BusDevice.post.json",
+            "logs/bus/0/20261210.184606.460098.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261210.184606.570436.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261210.184606.678798.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261210.184606.797841.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261210.184606.912785.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261210.184606.924446.BusDevice.post.json",
+            "logs/bus/0/20261210.184606.924762.BusDevice.post.json",
+            "logs/bus/0/20261210.184606.924961.BusDevice.delivered.json",
+            "logs/bus/0/20261210.184606.974859.BusDevice.post.json",
+            "logs/bus/0/20261210.184606.975660.BusDevice.post.json",
+            "logs/bus/0/20261210.184606.976195.BusDevice.delivered.json",
+            "logs/bus/0/20261210.184606.977587.BusDevice.post.json",
+            "logs/bus/0/20261210.184606.978303.BusDevice.post.json",
+            "logs/bus/0/20261210.184606.978989.BusDevice.delivered.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 191572328,
-          "disk_bytes": 257769472,
-          "entries": 26117,
+          "bytes": 191591227,
+          "disk_bytes": 257855488,
+          "entries": 26138,
           "builds": 1,
-          "reuses": 0
+          "reuses": 7
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-45b49aff4eba/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-15ccc40123df/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "b040581920262770fd0cfaa7f81cd130821bd5047c8d778a6e59513ff19cbaa5",
         "opened": "2026-12-10T11:40:19",
         "last_red": "2026-12-10T11:40:19",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-cairn-machines-bus-proofs-test-a-request-carries-the-envelope-id-its-asker-minted",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-10T11:46:08",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "b040581920262770fd0cfaa7f81cd130821bd5047c8d778a6e59513ff19cbaa5"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -522,7 +522,7 @@ class BusDevice(BaseDevice):
 
     def request(self, *, sender: str, to: str, channel: str = "personal", why: str,
                 verb: str = "", body: dict | None = None,
-                timeout: float = 30.0) -> dict:
+                timeout: float = 30.0, envelope_id: str | None = None) -> dict:
         """Synchronous exchange: post, then read the correlated reply. ONE DOOR — this is
         post() + a correlated read, not a second path (falsifier 4).
 
@@ -543,7 +543,11 @@ class BusDevice(BaseDevice):
         # never cancelled: it runs to its end, and its late reply is receipted as given up.
         _require_channel(channel)
         _require_why(why)
-        eid = uuid.uuid4().hex
+        # THE ASKER MAY NAME ITS OWN REQUEST (ticket 05c2040ca4fe). Measured 2026-12-10: the id
+        # was minted only here, so a remote asker whose socket reset never knew which request it
+        # had sent. A given id is the envelope's id; a malformed one, or one the bus already
+        # holds, is refused before anything is posted.
+        eid = uuid.uuid4().hex if envelope_id is None else self._fresh_id(envelope_id)
         posted, failed, gave_up = threading.Event(), [], threading.Event()
 
         def deliver():
@@ -612,6 +616,27 @@ class BusDevice(BaseDevice):
         )
         exc.envelope_id = eid
         raise exc
+
+    def _fresh_id(self, envelope_id) -> str:
+        """``envelope_id`` if it is 32 lowercase hex and no envelope the bus holds (the ring, an
+        open or given-up ask, the store) carries it; else ValueError naming the id and the lack."""
+        if not isinstance(envelope_id, str) or not re.fullmatch(r"[0-9a-f]{32}", envelope_id):
+            raise ValueError(f"envelope id {envelope_id!r} is not 32 lowercase hex — "
+                             "nothing was posted")
+        with self._lock:
+            held = (envelope_id in self._asked or envelope_id in self._abandoned
+                    or envelope_id in self._pending
+                    or any(env["id"] == envelope_id for env in self._ring))
+        if not held:
+            self._ensure()
+            rows = store.query("SELECT count(*) AS n FROM {t} WHERE id = %s",
+                               tables={"t": self._table}, params=(envelope_id,))
+            self._db_reads += 1
+            held = int(rows[0]["n"]) > 0
+        if held:
+            raise ValueError(f"envelope id {envelope_id} is already held by this bus — "
+                             "nothing was posted")
+        return envelope_id
 
     def _taken(self, reply: dict, sender: str) -> dict:
         """Receipt the reply request() hands back, once: a wired requester's hook already

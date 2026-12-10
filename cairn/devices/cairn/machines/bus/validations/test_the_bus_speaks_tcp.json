@@ -2,14 +2,14 @@
   {
     "claim": "proof test_the_bus_speaks_tcp.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-09T09:21:04",
+    "date": "2026-12-10T11:52:59",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "wall_s": 132.371,
-      "stdout_tail": "  ok   RemoteBus at host:port speaks the BusDevice face across TLS\n         -> {'ok': True, 'list': {}}\n  ok   a pinned box may not shut this box's bus down\n         -> {'ok': False, 'error': \"'shutdown' is not open across the LAN — one of ('call', 'stats', 'verbs')\"}\n  ok   an unpinned box is refused at the handshake\n         -> {'refused': 'ConnectionResetError: [Errno 104] Connection reset by peer'}\n  ok   a box with no certificate may only ask, and the ask is held, not pinned\n         -> first={'home': 'boxa', 'home_fingerprint': 'a680af96721b137a4ba39fb64020e5cb56be52853e5839e965246935dffe2bf7', 'mine': '62996d73ea48dc4c7f7e16bd7e3cd1fa20200d670ec04e305446c11358a8173c', 'reply': {'ok': True, 'held': True, 'box': 'boxa', 'fingerprint': 'a680af96721b137a4ba39fb64020e5cb56be52853e5839e965246935dffe2bf7'}} asks={'boxd': '62996d73ea48dc4c7f7e16bd7e3cd1fa20200d670ec04e305446c11358a8173c'}\n  ok   the LAN port answers only a pinned box and refuses plain TCP\n         trees equalized: 1627 now-only path(s) into pre (0 skipped), 310 pre-only path(s) into now (0 skipped)\n  ok   the two latency trees hold the same set of file paths under cairn/ and bin/\n         -> pre-only [] (0), now-only [] (0); 3272 paths\n         unix p50 pre-build 19201 us, now 19590 us (rounds [18903, 19707, 19201] / [19738, 19590, 19316], pre spread 804 us); plant 5941 us; beside it pre-build 18909 us, planted 23822 us (rounds [19546, 18838, 18909] / [24595, 23822, 23523]); tcp loopback p50 18732 us\n  ok   the Unix-socket p50 stays within 10% of its pre-build baseline; TCP loopback is measured\n         -> pre=19201us now=19590us tcp=18732us\n  ok   over equal trees the now tree's Unix-socket p50 is within 10% of the pre tree's\n         -> pre=19201us now=19590us\n  ok   a planted 2 ms sleep at the top of _Handler.handle reds the 10% bound\n         -> pre=18909us planted=23822us plant=5941us (bound 20800us)\nGREEN — the bus speaks TCP on a box with no AF_UNIX, and only to pinned boxes",
-      "stderr_tail": "",
+      "returncode": 1,
+      "wall_s": 3.784,
+      "stdout_tail": "  ok   the server claims its lock through msvcrt when there is no fcntl\n         -> {'fcntl': None, 'first': True, 'second': False, 'calls': [[2, 1], [2, 1]]}\n  ok   the Windows spawn is detached, windowless, this python, over --tcp\n         -> how=detached seen={'cmd': ['/home/akien/.cairn/venv/bin/python3', '-m', 'cairn.devices.cairn.machines.bus', 'serve', '--home', '/tmp/bus-tcpscratch.4026531836-700713-nxfyjfig/a3', '--tcp', '--scratch'], 'flags': 134218248}\n  ok   the LAN port refuses plain TCP\n         -> got b'\\x15\\x03\\x03\\x00\\x02\\x02\\x16'\n  ok   a pinned box is answered, and its other root is not stale\n         -> {'ok': True, 'json': {'pid': 700752, 'root': '/home/akien/dev/src/cairn', 'table': 'bus_proc_700752_1152548846', 'posted': 0, 'delivered': 0, 'db_reads': 1, 'ring_depth': 0, 'receipts': [], 'held': [], 'shims': {}}}\n  ok   RemoteBus at host:port speaks the BusDevice face across TLS\n         -> {'ok': True, 'list': {}}\n  ok   a pinned box may not shut this box's bus down\n         -> {'ok': False, 'error': \"'shutdown' is not open across the LAN — one of ('call', 'stats', 'verbs')\"}\n  ok   an unpinned box is refused at the handshake\n         -> {'refused': 'ConnectionResetError: [Errno 104] Connection reset by peer'}\n  ok   a box with no certificate may only ask, and the ask is held, not pinned\n         -> first={'home': 'boxa', 'home_fingerprint': '934066edb233f07dec206872fba5e18cc071b74d639006c1e70d6de6b5c3a260', 'mine': '0a12adc8079220a4d598d79d2c96ec493630c916788cb97fb8e57a654665853a', 'reply': {'ok': True, 'held': True, 'box': 'boxa', 'fingerprint': '934066edb233f07dec206872fba5e18cc071b74d639006c1e70d6de6b5c3a260'}} asks={'boxd': '0a12adc8079220a4d598d79d2c96ec493630c916788cb97fb8e57a654665853a'}\n  ok   the LAN port answers only a pinned box and refuses plain TCP\n  RED  tooth_c_latency\n         -> raised CalledProcessError: Command '['rsync', '-a', '--exclude', '__pycache__', '/home/akien/dev/src/cairn/cairn', '/home/akien/dev/src/cairn/bin', '/tmp/bus-tcpscratch.4026531836-700713-nxfyjfig/c-trees/tree-now/']' returned non-zero exit status 23.\nRED — 1 failed",
+      "stderr_tail": "rsync: [receiver] chgrp \"/tmp/bus-tcpscratch.4026531836-700713-nxfyjfig/c-trees/tree-now/cairn/tools/validation_store/validations/.test_the_store_names_the_host_through_the_system_device.json.77GUYF\" failed: Invalid argument (22)\nrsync: [receiver] chgrp \"/tmp/bus-tcpscratch.4026531836-700713-nxfyjfig/c-trees/tree-now/cairn/tools/validation_store/validations/.test_validation_store_is_a_tool.json.zLS30e\" failed: Invalid argument (22)\nrsync: [receiver] chgrp \"/tmp/bus-tcpscratch.4026531836-700713-nxfyjfig/c-trees/tree-now/cairn/tools/validation_store/validations/.test_validation_stores_proofs_reach_temp_only_through_the_scratch_door.json.wbYqig\" failed: Invalid argument (22)\nrsync: [receiver] chgrp \"/tmp/bus-tcpscratch.4026531836-700713-nxfyjfig/c-trees/tree-now/cairn/tools/windowless_spawn/.__init__.py.FgxdXF\" failed: Invalid argument (22)\nrsync: [receiver] chgrp \"/tmp/bus-tcpscratch.4026531836-700713-nxfyjfig/c-trees/tree-now/cairn/tools/windowless_spawn/.hidden.py.LJ49Uw\" failed: Invalid argument (22)\nrsync: [receiver] chgrp \"/tmp/bus-tcpscratch.4026531836-700713-nxfyjfig/c-trees/tree-now/cairn/tools/windowless_spawn/.history.json.I8iqTr\" failed: Invalid argument (22)\nrsync: [receiver] chgrp \"/tmp/bus-tcpscratch.4026531836-700713-nxfyjfig/c-trees/tree-now/cairn/tools/windowless_spawn/.intention+why.json.pBjWzR\" failed: Invalid argument (22)\nrsync: [receiver] chgrp \"/tmp/bus-tcpscratch.4026531836-700713-nxfyjfig/c-trees/tree-now/cairn/tools/windowless_spawn/.state.json.Hp2aqn\" failed: Invalid argument (22)\nrsync: [receiver] chgrp \"/tmp/bus-tcpscratch.4026531836-700713-nxfyjfig/c-trees/tree-now/cairn/tools/windowless_spawn/.windowless_spawn.py.v4dMtp\" failed: Invalid argument (22)\nrsync: [receiver] chgrp \"/tmp/bus-tcpscratch.4026531836-700713-nxfyjfig/c-trees/tree-now/cairn/tools/windowless_spawn/proofs/.test_a_cairn_spawn_opens_no_console_window.py.3GChCT\" failed: Invalid argument (22)\nrsync: [receiver] chgrp \"/tmp/bus-tcpscratch.4026531836-700713-nxfyjfig/c-trees/tree-now/cairn/tools/windowless_spawn/proofs/.test_background_python_is_pythonw_on_nt.py.dMBsX4\" failed: Invalid argument (22)\nrsync: [receiver] chgrp \"/tmp/bus-tcpscratch.4026531836-700713-nxfyjfig/c-trees/tree-now/cairn/tools/windowless_spawn/proofs/.test_every_detached_spawn_takes_its_flags_from_the_helper.py.Yt9h6h\" failed: Invalid argument (22)\nrsync: [receiver] chgrp \"/tmp/bus-tcpscratch.4026531836-700713-nxfyjfig/c-trees/tree-now/cairn/tools/windowless_spawn/proofs/.test_every_subprocess_site_and_a_hidden_launcher_open_no_window.py.6mMTyT\" failed: Invalid argument (22)\nrsync: [receiver] chgrp \"/tmp/bus-tcpscratch.4026531836-700713-nxfyjfig/c-trees/tree-now/cairn/tools/windowless_spawn/proofs/.test_windowless_kwargs_hands_inherited_stdio_through.py.sutF9U\" failed: Invalid argument (22)\nrsync: [receiver] chgrp \"/tmp/bus-tcpscratch.4026531836-700713-nxfyjfig/c-trees/tree-now/cairn/tools/windowless_spawn/validations/.test_a_cairn_spawn_opens_no_console_window.json.cCwjgK\" failed: Invalid argument (22)\nrsync: [receiver] chgrp \"/tmp/bus-tcpscratch.4026531836-700713-nxfyjfig/c-trees/tree-now/cairn/tools/windowless_spawn/validations/.test_background_python_is_pythonw_on_nt.json.dnIfUL\" failed: Invalid argument (22)\nrsync: [receiver] chgrp \"/tmp/bus-tcpscratch.4026531836-700713-nxfyjfig/c-trees/tree-now/cairn/tools/windowless_spawn/validations/.test_every_detached_spawn_takes_its_flags_from_the_helper.json.dKAW56\" failed: Invalid argument (22)\nrsync: [receiver] chgrp \"/tmp/bus-tcpscratch.4026531836-700713-nxfyjfig/c-trees/tree-now/cairn/tools/windowless_spawn/validations/.test_every_subprocess_site_and_a_hidden_launcher_open_no_window.json.UlUCGi\" failed: Invalid argument (22)\nrsync: [receiver] chgrp \"/tmp/bus-tcpscratch.4026531836-700713-nxfyjfig/c-trees/tree-now/cairn/tools/windowless_spawn/validations/.test_windowless_kwargs_hands_inherited_stdio_through.json.WtAchw\" failed: Invalid argument (22)\nrsync error: some files/attrs were not transferred (see previous errors) (code 23) at main.c(1416) [sender=3.5.2]",
       "teeth_green": [
         "with no AF_UNIX a fresh RemoteBus().list() answers from a bus it lazily started over TCP 127.0.0.1",
         "a request with the wrong loopback key is refused",
@@ -21,14 +21,12 @@
         "a pinned box may not shut this box's bus down",
         "an unpinned box is refused at the handshake",
         "a box with no certificate may only ask, and the ask is held, not pinned",
-        "the LAN port answers only a pinned box and refuses plain TCP",
-        "the two latency trees hold the same set of file paths under cairn/ and bin/",
-        "the Unix-socket p50 stays within 10% of its pre-build baseline; TCP loopback is measured",
-        "over equal trees the now tree's Unix-socket p50 is within 10% of the pre tree's",
-        "a planted 2 ms sleep at the top of _Handler.handle reds the 10% bound"
+        "the LAN port answers only a pinned box and refuses plain TCP"
       ],
-      "teeth_red": [],
-      "test": "test-9b559a6bc0aa",
+      "teeth_red": [
+        "tooth_c_latency"
+      ],
+      "test": "test-8cca548d9868",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -59,8 +57,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-9b559a6bc0aa",
-      "source_fingerprint": "64818ba39e44d8a882e50dadaf06b2e34aba24d6bba072efd8c1f32e6a66d9de",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8cca548d9868",
+      "source_fingerprint": "e9d0c0f7883687332de3fe6f5e22665f41420bfc30f8d32b61e97b47a815ce71",
       "fingerprint_closure": [
         "cairn/devices/cairn/machines/bus/__init__.py",
         "cairn/devices/cairn/machines/bus/__main__.py",
@@ -69,13 +67,13 @@
         "cairn/devices/cairn/machines/bus/server.py"
       ],
       "reached": {
-        "cairn/devices/cairn": "2fb18a032d7af4220568908fec6025bd022da5e7f97d821b7f7bf859e874f52a",
+        "cairn/devices/cairn": "04e388181a88cda8dc1bcf38ae65383b75c77623b2ace6fc4857ba5893806321",
         "cairn/devices/db_domain": "5fc87458830351bf8b2f4604046d1f0b743313a71f7218b03c430df14ab8e762",
         "cairn/devices/db_domain/tools/client": "d426d702f00420ed34bd9a469a56dd59ec03179eb35ab3b94a4631aabaf8104f",
         "cairn/devices/recovery/tools/house_root": "025c8f21d811e32a8cc9a01d3b3a1a72ec3c690a94680a48832f99b19460b53f",
         "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470",
         "cairn/tools/base": "9158b37378629286e6a9540fc3e692bf4f853f849c5ff18d80627ee098e36978",
-        "cairn/tools/bus_client": "b7e3e47accbd17dc9d05ebffddf99fb2b93b7505961d20e3c13106528ae2ee89",
+        "cairn/tools/bus_client": "ec95a036795b9677484eb2ddb4a3d3c7ea25c769bd46942bca7ec6308d0bb8c1",
         "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
         "cairn/tools/system_word": "2df2df380738b7bcf1abb7ba35fc425cae2f795278d280db4d98088a6ca282e7",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
@@ -83,42 +81,38 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3978426-y99hl12f/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-695111-adrxp9ow/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
-          "count": 16,
+          "count": 3,
           "paths": [
             "logs/bus.log",
-            "logs/bus/0/20261209.161849.980925.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261209.161850.617348.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261209.161854.297094.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261209.161903.604303.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261209.161913.111962.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261209.161922.677815.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261209.161932.091954.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261209.161941.360844.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261209.161950.731769.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261209.162000.220200.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261209.162013.408334.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261209.162021.074295.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261209.162032.566620.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261209.162041.753559.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261209.162053.065742.BusDevice.transit_table_ensured.json"
+            "logs/bus/0/20261210.185254.455138.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261210.185255.020871.BusDevice.transit_table_ensured.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 190808529,
-          "disk_bytes": 256667648,
-          "entries": 25966,
+          "bytes": 191587550,
+          "disk_bytes": 257785856,
+          "entries": 26121,
           "builds": 1,
-          "reuses": 23
+          "reuses": 40
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-9b559a6bc0aa/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8cca548d9868/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "8ce45d686bedf0b5988660c1c8cce7b88ce609e773b2cf8f225757c27ea848d0",
+        "opened": "2026-12-10T11:58:06",
+        "last_red": "2026-12-10T11:58:06",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-cairn-machines-bus-proofs-test-the-bus-speaks-tcp",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

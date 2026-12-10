@@ -1,22 +1,21 @@
 [
   {
     "claim": "proof test_the_live_census_tooth_names_what_failed.py passes under python3.exe",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-09T14:44:19",
+    "caller": "cairn test",
+    "date": "2026-12-10T12:39:22",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.2,
-      "stdout_tail": "  PASS  the_fail_line_names_each_failed_conjunct_whole\n  FAIL  a_dropped_root_reds_by_name_and_a_whole_census_greens\n        whole=[] dropped=[{'conjunct': 'declared root set', 'entries': {'declared_not_reported': ['C:\\\\Users\\\\akien\\\\AppData\\\\Local\\\\Temp\\\\testing-19eb-census-m65gahvk\\\\outside_b'], 'reported_not_declared': []}}]\n\n1 failure(s)",
+      "returncode": 0,
+      "wall_s": 0.191,
+      "stdout_tail": "  PASS  the_fail_line_names_each_failed_conjunct_whole\n  PASS  a_dropped_root_reds_by_name_and_a_whole_census_greens\n\n0 failure(s)",
       "stderr_tail": "",
       "teeth_green": [
-        "the_fail_line_names_each_failed_conjunct_whole"
-      ],
-      "teeth_red": [
+        "the_fail_line_names_each_failed_conjunct_whole",
         "a_dropped_root_reds_by_name_and_a_whole_census_greens"
       ],
-      "test": "test-b0531fb93649",
+      "teeth_red": [],
+      "test": "test-caf62d3c9c0b",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -36,13 +35,14 @@
         }
       },
       "conditions": {
-        "proof": "2cccc28e5f14d9677d96aae099711804f54ac794354d54dc0d307109d400db23",
+        "proof": "e36a1e95b8a5ca4768fb53c06a95288f1de99eade9cbde056b9887ce593adaff",
         "fixtures": null,
         "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
         "isolation": "none seal=open instance-seal=indeterminate",
         "timeout": 120,
         "env": {
           "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_TESTER_CALLER_CWD": "ad0b4de978ff",
           "CAIRN_USER": "836de6cab5e5",
           "CAIRN_VENV": "401de015ec34"
         }
@@ -54,8 +54,8 @@
         }
       ],
       "returns": [],
-      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-b0531fb93649",
-      "source_fingerprint": "d00ddd300a9fabbdbfb29d24d8abd20741bedb816c70b1d8c4d36548b5e1b719",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-caf62d3c9c0b",
+      "source_fingerprint": "534463762b30e8336f0ba76f49562bb62ecdd64f99874fe6b76f925fca939344",
       "fingerprint_closure": [
         "cairn/tools/artifact/__init__.py",
         "cairn/tools/artifact/artifact.py",
@@ -86,14 +86,25 @@
         "carried": [],
         "skipped": "this run made no swap"
       },
-      "reseal_ladder": {
+      "reseal_ruling": "328cdd9dd9c7",
+      "reseal_closed": {
         "proof_sha256": "2cccc28e5f14d9677d96aae099711804f54ac794354d54dc0d307109d400db23",
         "opened": "2026-12-09T14:44:31",
         "last_red": "2026-12-09T14:44:31",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-tools-artifact-proofs-test-the-live-census-tooth-names-what-failed",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-10T12:39:23",
+        "closed_by": "cairn test --seal",
+        "closed_proof_sha256": "e36a1e95b8a5ca4768fb53c06a95288f1de99eade9cbde056b9887ce593adaff"
+      },
+      "conditions_moved": {
+        "notified": "n-f423f8ed369c",
+        "changed": [
+          "env",
+          "proof"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

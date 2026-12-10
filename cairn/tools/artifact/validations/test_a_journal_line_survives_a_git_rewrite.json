@@ -1,22 +1,21 @@
 [
   {
     "claim": "proof test_a_journal_line_survives_a_git_rewrite.py passes under python3.exe",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-09T14:42:15",
+    "caller": "cairn test",
+    "date": "2026-12-10T12:38:55",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 6.684,
-      "stdout_tail": ">       assert not faults, \"\\n\".join(faults)\nE       AssertionError: _shape_a: AssertionError: quiet exited 0 before its stash stood\nE         assert 0 is None\nE          +  where 0 = poll()\nE          +    where poll = <Popen: returncode: 0 args: ['C:\\\\Users\\\\akien\\\\.cairn\\\\venv\\\\bin\\\\python3.e...>.poll\nE         _shape_b: AssertionError: (b) the parked entry does not describe the record's landed bytes\nE         assert '62c8f277b250...7860d99554aaa' == '2823cbe0fc84...ed8ada5559628'\nE           \nE           - 2823cbe0fc84a35001ebb4046a8212e20e01fb135810bd92f5eed8ada5559628\nE           + 62c8f277b250fa73713fdee8b984ef71bdd8b0e73afdb98fe3e7860d99554aaa\nE         _shape_c: PermissionError: [WinError 5] Access is denied: 'C:\\\\Users\\\\akien\\\\AppData\\\\Local\\\\Temp\\\\cairn-0f8a-scratch.0-26288-mzm0cu38\\\\commons\\\\.artifact-journal.jsonl.swap' -> 'C:\\\\Users\\\\akien\\\\AppData\\\\Local\\\\Temp\\\\cairn-0f8a-scratch.0-26288-mzm0cu38\\\\commons\\\\.artifact-journal.jsonl'\nE       assert not [\"_shape_a: AssertionError: quiet exited 0 before its stash stood\\nassert 0 is None\\n +  where 0 = poll()\\n +    where...rs\\\\\\\\akien\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\cairn-0f8a-scratch.0-26288-mzm0cu38\\\\\\\\commons\\\\\\\\.artifact-journal.jsonl'\"]\n\ncairn\\tools\\artifact\\proofs\\test_a_journal_line_survives_a_git_rewrite.py:211: AssertionError\n---------------------------- Captured stderr call -----------------------------\nwarning: in the working copy of '.artifact-journal.jsonl', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'ideas/b.json', LF will be replaced by CRLF the next time Git touches it\n=========================== short test summary info ===========================\nFAILED cairn/tools/artifact/proofs/test_a_journal_line_survives_a_git_rewrite.py::test_a_rewrite_cannot_drop_a_line\n1 failed, 1 passed in 5.53s",
+      "returncode": 0,
+      "wall_s": 8.34,
+      "stdout_tail": ".\n  ok   test_a_rewrite_cannot_drop_a_line\n.\n  ok   test_an_undisturbed_append_writes_one_chained_line\n                                                                       [100%]\n2 passed in 7.62s",
       "stderr_tail": "",
       "teeth_green": [
+        "test_a_rewrite_cannot_drop_a_line",
         "test_an_undisturbed_append_writes_one_chained_line"
       ],
-      "teeth_red": [
-        "test_a_rewrite_cannot_drop_a_line"
-      ],
-      "test": "test-659acd24224d",
+      "teeth_red": [],
+      "test": "test-b8da42377154",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -36,13 +35,14 @@
         }
       },
       "conditions": {
-        "proof": "8d568ae91aef47c1083989e6d42d73001f2d121209e88239033c5345a863ca8c",
+        "proof": "3fdaf3080318936e321b33bc9512af954b4f1a7a6cb16b6f25051b956a6a1af8",
         "fixtures": null,
         "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
         "isolation": "none seal=open instance-seal=indeterminate",
         "timeout": 120,
         "env": {
           "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_TESTER_CALLER_CWD": "ad0b4de978ff",
           "CAIRN_USER": "836de6cab5e5",
           "CAIRN_VENV": "401de015ec34"
         }
@@ -54,8 +54,8 @@
         }
       ],
       "returns": [],
-      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-659acd24224d",
-      "source_fingerprint": "bcc8f871212a1065c5e34c1e3d0769cf8371ce8805034e1d183f1d33224eea77",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-b8da42377154",
+      "source_fingerprint": "ad0b5f2058391b080b544023816bcdb5671f97097f068695fe5835b07a38ea98",
       "fingerprint_closure": [
         "cairn/tools/artifact/__init__.py",
         "cairn/tools/artifact/artifact.py",
@@ -87,14 +87,25 @@
         "carried": [],
         "skipped": "this run made no swap"
       },
-      "reseal_ladder": {
+      "reseal_ruling": "328cdd9dd9c7",
+      "reseal_closed": {
         "proof_sha256": "8d568ae91aef47c1083989e6d42d73001f2d121209e88239033c5345a863ca8c",
         "opened": "2026-12-09T14:42:17",
         "last_red": "2026-12-09T14:42:17",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-tools-artifact-proofs-test-a-journal-line-survives-a-git-rewrite",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-10T12:38:56",
+        "closed_by": "cairn test --seal",
+        "closed_proof_sha256": "3fdaf3080318936e321b33bc9512af954b4f1a7a6cb16b6f25051b956a6a1af8"
+      },
+      "conditions_moved": {
+        "notified": "n-f15e6ad735d4",
+        "changed": [
+          "env",
+          "proof"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

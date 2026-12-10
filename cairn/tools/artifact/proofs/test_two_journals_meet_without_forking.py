@@ -37,6 +37,8 @@ PROVES = {
     "b7d2e05a1c93": {"1": "test_a_merge_takes_no_conflict_and_replays_clean",
                      "2": "test_the_side_merged_into_keeps_its_lines",
                      "3": "test_a_rebase_meets_the_same_way_and_never_duplicates"},
+    "44de3ea623ca": {"1": "test_the_side_merged_into_keeps_its_lines",
+                     "2": "test_the_journal_line_names_its_driver_and_its_lf_form"},
 }
 
 # The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
@@ -161,6 +163,14 @@ def test_a_rebase_meets_the_same_way_and_never_duplicates():
         assert len(_entries(root)) == 4, [e["why"] for e in _entries(root)]
         assert _by_path(root) == dict(_MET, **{"r/side.json": "side-from-main"}), _by_path(root)
         assert _faults(root) == [], _faults(root)
+
+
+def test_the_journal_line_names_its_driver_and_its_lf_form():
+    # A repo that copies only the journal's line (this proof's world, a new root) must still check
+    # the journal out LF under core.autocrlf=true; a separate '*.jsonl' glob line never reaches it.
+    words = _attributes_line().split()[1:]
+    assert "merge=cairn-journal" in words, words
+    assert "text" in words and "eol=lf" in words, f"the journal's own line carries no LF pin: {words}"
 
 
 if __name__ == "__main__":

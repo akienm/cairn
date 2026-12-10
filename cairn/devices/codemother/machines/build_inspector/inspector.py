@@ -5335,7 +5335,8 @@ def _published_tool(target: str, repo_root: str) -> bool:
 
 
 def encapsulation_breaches(repo_root: str) -> list[dict]:
-    """Every import that reaches into a device from outside it, read off the paths alone.
+    """Every import that reaches into a device from outside it, read off the paths alone. The
+    rows of reason 'into_device' from the one import walk (``_import_reaches``).
 
     Outline 17.13.1 (Akien, Q#77, 2026-11-09): code inside device bar may not import
     cairn.devices.foo, except a tool foo publishes (cairn.devices.foo.tools.<x>, its charter
@@ -5348,8 +5349,56 @@ def encapsulation_breaches(repo_root: str) -> list[dict]:
     the innermost holding the target, else cairn/devices/<y>. Opaque (computed) imports are
     not returned here — ``encapsulation_opaque`` counts them.
     """
+    return [b for b in _import_reaches(repo_root) if b["reason"] == "into_device"]
+
+
+def named_user_breaches(repo_root: str) -> list[dict]:
+    """Every import of a component whose charter names its users, from a file in no device the
+    list names (outline 6.6.3.8.3, 17.26.2; ticket 71375fdabc76). The rows of reason
+    'not_a_named_user' from the one import walk: {source, target, reason, file, line, module,
+    users}, target the innermost component holding the imported module whose charter carries
+    'users'. A file inside that component imports it freely; a file outside cairn/devices/ is a
+    device nobody named. A users list that is not well formed names nobody (``users_lack``)."""
+    return [b for b in _import_reaches(repo_root) if b["reason"] == "not_a_named_user"]
+
+
+def users_lack(users, repo_root: str) -> str | None:
+    """Why a charter's 'users' value is not a declaration of users, or None when it is: a
+    non-empty list of device names, each a directory under <repo_root>/cairn/devices/. A
+    malformed list is never read as open to all (ticket 71375fdabc76, clause 3)."""
+    if not isinstance(users, list) or not users:
+        return f"is {users!r}, not a non-empty list of device names"
+    bad = [u for u in users if not isinstance(u, str) or not u or "/" in u or u.startswith(".")
+           or not Path(repo_root, _DEVICE_PREFIX, u).is_dir()]
+    if bad:
+        return f"names {bad!r}, which resolve to no device under {_DEVICE_PREFIX}"
+    return None
+
+
+def _declared_users(repo_root: str, comps: list[str]) -> dict[str, list[str]]:
+    """{component: the device names that may import it} for every component whose charter
+    carries a 'users' key. A malformed list maps to [] — nobody — so it can never open the
+    component to all."""
+    out = {}
+    for c in comps:
+        try:
+            doc = json.loads(Path(repo_root, c, "intention+why.json").read_text())
+        except (OSError, ValueError):
+            continue
+        if isinstance(doc, dict) and "users" in doc:
+            users = doc["users"]
+            out[c] = [] if users_lack(users, repo_root) else list(users)
+    return out
+
+
+def _import_reaches(repo_root: str) -> list[dict]:
+    """THE ONE IMPORT WALK both device-path rules read (ticket 71375fdabc76: one scan, two
+    reasons). 'into_device' is RULE 1's reach (encapsulation_breaches); 'not_a_named_user' is a
+    reach into a component whose charter names its users from a device it does not name."""
     comps = _components(repo_root)
     by_len = sorted(comps, key=len, reverse=True)
+    declared = _declared_users(repo_root, comps)
+    by_len_declared = [c for c in by_len if c in declared]
 
     def comp_of(path: str) -> str | None:
         return next((c for c in by_len if path == c or path.startswith(c + "/")), None)
@@ -5366,10 +5415,19 @@ def encapsulation_breaches(repo_root: str) -> list[dict]:
             continue
         f, t = rel(site["file"]), rel(site["target"])
         dev = _device_of(t)
-        if dev is None or f.startswith(dev + "/") or _published_tool(t, repo_root):
+        if not (dev is None or f.startswith(dev + "/") or _published_tool(t, repo_root)):
+            out.append({"source": comp_of(f), "target": comp_of(t) or dev, "reason": "into_device",
+                        "file": f, "line": site["line"],
+                        "module": import_sieve.module_name(site["target"])})
+        held = next((c for c in by_len_declared if t == c or t.startswith(c + "/")), None)
+        if held is None or f == held or f.startswith(held + "/"):
             continue
-        out.append({"source": comp_of(f), "target": comp_of(t) or dev, "reason": "into_device",
-                    "file": f, "line": site["line"], "module": import_sieve.module_name(site["target"])})
+        fdev = _device_of(f)
+        if fdev is not None and fdev[len(_DEVICE_PREFIX):] in declared[held]:
+            continue
+        out.append({"source": comp_of(f), "target": held, "reason": "not_a_named_user",
+                    "file": f, "line": site["line"], "module": import_sieve.module_name(site["target"]),
+                    "users": declared[held]})
     return out
 
 
@@ -5382,9 +5440,32 @@ def encapsulation_opaque(repo_root: str) -> list[dict]:
 
 
 def _breaches(repo_root: str) -> list[dict]:
+    """The one import walk, once per repo per inspect — both reasons; each sieve filters its own."""
     if repo_root not in _BREACH_CACHE:
-        _BREACH_CACHE[repo_root] = encapsulation_breaches(repo_root)
+        _BREACH_CACHE[repo_root] = _import_reaches(repo_root)
     return _BREACH_CACHE[repo_root]
+
+
+def _row_scope(row: dict, comp_dir: Path) -> tuple[str, str, set[str]]:
+    """(repo_root, the row's repo-relative address, the census's repo-relative addresses) for a
+    device-path sieve at one census row."""
+    root = Path(comp_dir).resolve()
+    for _ in row["dir"].split("/"):
+        root = root.parent                       # the census root: <repo_root>/cairn
+    repo_root = str(_repo_of(root))
+
+    def _rel(d: str) -> str:            # a row's address relative to the repo (ticket 46a93ddcc122)
+        return os.path.relpath(root / d, repo_root).replace(os.sep, "/")
+
+    key = (repo_root, str(root))
+    if key not in _CENSUS_DIRS:
+        census = {_rel(r["dir"]) for r in device_census(root=root)["measured"]["components"]}
+        full = Path(repo_root) / "cairn"
+        if full.is_dir() and full.resolve() != root:
+            census |= {os.path.relpath(full / r["dir"], repo_root).replace(os.sep, "/")
+                       for r in device_census(root=full)["measured"]["components"]}
+        _CENSUS_DIRS[key] = census
+    return repo_root, _rel(row["dir"]), _CENSUS_DIRS[key]
 
 
 def encapsulation_holds(row: dict, comp_dir: Path) -> list[dict]:
@@ -5401,30 +5482,51 @@ def encapsulation_holds(row: dict, comp_dir: Path) -> list[dict]:
     that day: device_isolation_holds and machine_imports_no_device each guarded one edge
     of the rule, and neither could see a tool reaching into a device or a machine reaching
     into another machine's private module. One sieve over every boundary replaces both."""
-    root = Path(comp_dir).resolve()
-    for _ in row["dir"].split("/"):
-        root = root.parent                       # the census root: <repo_root>/cairn
-    repo_root = str(_repo_of(root))
-
-    def _rel(d: str) -> str:            # a row's address relative to the repo (ticket 46a93ddcc122)
-        return os.path.relpath(root / d, repo_root).replace(os.sep, "/")
-
-    here = _rel(row["dir"])
-    key = (repo_root, str(root))
-    if key not in _CENSUS_DIRS:
-        census = {_rel(r["dir"]) for r in device_census(root=root)["measured"]["components"]}
-        full = Path(repo_root) / "cairn"
-        if full.is_dir() and full.resolve() != root:
-            census |= {os.path.relpath(full / r["dir"], repo_root).replace(os.sep, "/")
-                       for r in device_census(root=full)["measured"]["components"]}
-        _CENSUS_DIRS[key] = census
-    census = _CENSUS_DIRS[key]
+    repo_root, here, census = _row_scope(row, comp_dir)
     return [_finding("encapsulation_holds", row["component"],
                      f"{b['file']}:{b['line']} imports {b['module']} — {b['reason']}: {b['target']}",
                      expected=True, actual=False, file=b["file"], source=b["source"],
                      target=b["target"], reason=b["reason"])
-            for b in _breaches(repo_root)
+            for b in _breaches(repo_root) if b["reason"] == "into_device"
             if b["source"] == here or (b["source"] not in census and b["target"] == here)]
+
+
+def only_named_users_import_a_tool(row: dict, comp_dir: Path) -> list[dict]:
+    """A tool or machine whose charter names its users (a top-level 'users' list of device names)
+    is imported by no other device. At one census row: the row's own charter, when its 'users' is
+    not a well-formed list (a finding, never open to all); the row's own imports of a component
+    that does not name its device; and such imports from outside the census (skills/, bin/)
+    landing on the component they reach. A charter with no 'users' key is not checked.
+
+    Provenance: 2026-12-09, ticket 71375fdabc76 under outline 6.6.3.8 (Akien's answer to Q#279:
+    the system device and Recovery share the host-reading code through tools and machines, and
+    only those two devices use them) and 6.6.3.8.3 ("a rule about users, and nothing enforces it
+    yet"); 17.26.2 has such a tool's charter name its two users. Measured that day: no charter
+    under cairn/ carried a users list, and 11 non-proof files outside system_rackmount imported
+    its host and launch tools, so nothing could red a third device reaching the shared host code.
+    The rule is one more reason in the import walk encapsulation_holds reads (``_breaches``)."""
+    repo_root, here, census = _row_scope(row, comp_dir)
+    out = []
+    try:
+        doc = json.loads((Path(comp_dir) / "intention+why.json").read_text())
+    except (OSError, ValueError):
+        doc = None
+    if isinstance(doc, dict) and "users" in doc:
+        lack = users_lack(doc["users"], repo_root)
+        if lack:
+            out.append(_finding("only_named_users_import_a_tool", row["component"],
+                                f"{here}/intention+why.json users {lack}",
+                                expected="a non-empty list of device names under cairn/devices/",
+                                actual=doc["users"], file=f"{here}/intention+why.json",
+                                reason="users_not_well_formed"))
+    out += [_finding("only_named_users_import_a_tool", row["component"],
+                     f"{b['file']}:{b['line']} imports {b['module']} — not a named user of "
+                     f"{b['target']} (users: {b['users']!r})",
+                     expected=True, actual=False, file=b["file"], source=b["source"],
+                     target=b["target"], reason=b["reason"], users=b["users"])
+            for b in _breaches(repo_root) if b["reason"] == "not_a_named_user"
+            if b["source"] == here or (b["source"] not in census and b["target"] == here)]
+    return out
 
 
 _CENSUS_DIRS: dict[tuple[str, str], set[str]] = {}
@@ -6660,6 +6762,7 @@ SIEVES = {
     "runtime_role_declared": runtime_role_declared,
     "gated_by_declared": gated_by_declared,
     "encapsulation_holds": encapsulation_holds,
+    "only_named_users_import_a_tool": only_named_users_import_a_tool,
     "class_verbs_are_executable": class_verbs_are_executable,
     "every_class_reaches_the_diagnostic_mixin": every_class_reaches_the_diagnostic_mixin,
     "working_tree_clean": working_tree_clean,

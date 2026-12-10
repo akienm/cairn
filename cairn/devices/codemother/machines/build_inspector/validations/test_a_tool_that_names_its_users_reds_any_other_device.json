@@ -2,17 +2,21 @@
   {
     "claim": "proof test_a_tool_that_names_its_users_reds_any_other_device.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-10T14:14:37",
+    "date": "2026-12-10T15:06:03",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.285,
-      "stdout_tail": "ok a_device_the_list_does_not_name_reds_naming_file_line_module_and_users\nok a_named_user_and_a_tool_with_no_list_raise_nothing\nok a_users_list_that_is_not_well_formed_is_a_finding_and_opens_nothing\n3 passed, 0 failed out of 3",
-      "stderr_tail": "zero teeth printed: exit 0 with no tooth named on stdout",
-      "teeth_green": [],
+      "wall_s": 0.217,
+      "stdout_tail": "  green a_device_the_list_does_not_name_reds_naming_file_line_module_and_users\n  green a_named_user_and_a_tool_with_no_list_raise_nothing\n  green a_users_list_that_is_not_well_formed_is_a_finding_and_opens_nothing\n3 passed, 0 failed out of 3",
+      "stderr_tail": "",
+      "teeth_green": [
+        "a_device_the_list_does_not_name_reds_naming_file_line_module_and_users",
+        "a_named_user_and_a_tool_with_no_list_raise_nothing",
+        "a_users_list_that_is_not_well_formed_is_a_finding_and_opens_nothing"
+      ],
       "teeth_red": [],
-      "test": "test-fbf770ff4845",
+      "test": "test-d3902d4a99f2",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -32,19 +36,20 @@
         }
       },
       "conditions": {
-        "proof": "a10a1dd226769e3f34a4d6bc8ac88a234752c0f155113807146f2be872b9874d",
+        "proof": "5d5ed18e190d76068b4b8b4f69fbda1612877b5d3aaf464bb70e3bfa9f6334eb",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-fbf770ff4845",
-      "source_fingerprint": "39ee2f5bb4a934ba2d3512da47ffaf2515dd0fb6adc9749d8c53c170f5de1be9",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d3902d4a99f2",
+      "source_fingerprint": "a7b6fedc7580f0e9d6b354dc74d6a0e01e60c1b7903fbdb444111b627a509d2c",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/build_inspector/__init__.py",
         "cairn/devices/codemother/machines/build_inspector/inspector.py",
@@ -67,7 +72,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-991021-5pdfrf7a/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1042661-adzp5qh3/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -76,25 +81,36 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 191790317,
-          "disk_bytes": 258113536,
+          "bytes": 191790256,
+          "disk_bytes": 258109440,
           "entries": 26168,
           "builds": 1,
-          "reuses": 17
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-fbf770ff4845/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d3902d4a99f2/sealed"
       },
-      "reseal_ladder": {
+      "reseal_ruling": "71375fdabc76",
+      "reseal_closed": {
         "proof_sha256": "a10a1dd226769e3f34a4d6bc8ac88a234752c0f155113807146f2be872b9874d",
         "opened": "2026-12-10T14:04:56",
         "last_red": "2026-12-10T14:14:37",
         "passes": 2,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-codemother-machines-build-inspector-proofs-test-a-tool-that-names-its-users-reds-any-other-device",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-10T15:06:03",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "5d5ed18e190d76068b4b8b4f69fbda1612877b5d3aaf464bb70e3bfa9f6334eb"
+      },
+      "conditions_moved": {
+        "notified": "n-7d452eccfb65",
+        "changed": [
+          "env",
+          "proof"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

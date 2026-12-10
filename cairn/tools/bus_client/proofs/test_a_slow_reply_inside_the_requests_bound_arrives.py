@@ -11,21 +11,18 @@ could arrive, so the ticket had no id to settle on.
   2. a request that times out after the (shrunk) socket default reaches the asker as the bus's own
      TimeoutError, carrying the envelope_id the bus named, never the bare 'timed out' with None.
 
-The wire is a socketpair: remote._dial is replaced so nothing dials a bus, and a thread plays the
-bus process, reading the request line and answering after a delay. The socket default is shrunk
-to 0.3 s (wherever the default is read, exchange's own default argument included) so the
-measurement takes about a second, not fifteen minutes.
+The wire is replaced (remote.exchange is a stub, as in test_a_remote_timeout_carries_its_envelope_id.py),
+so nothing dials and no socket opens. The stub plays the socket's own rule: the bus answers _LATE_S
+after the ask, and a wire whose bound is shorter than that gives up first with the bare
+TimeoutError('timed out'), exactly as socket.settimeout does. The socket default (_TIMEOUT_S, and
+exchange's own default argument, which a call passing no timeout falls back to) is shrunk to 0.3 s.
 
     bin/cairn test cairn/tools/bus_client/proofs/test_a_slow_reply_inside_the_requests_bound_arrives.py
 """
 from __future__ import annotations
 
-import json
 import os
-import socket
 import sys
-import threading
-import time
 from pathlib import Path
 
 _REPO = Path(__file__).resolve().parents[4]
@@ -44,34 +41,26 @@ _EID = "fedcba9876543210fedcba9876543210"
 
 
 def _asked(answer: dict):
-    """A RemoteBus.request with timeout=_BOUND_S over a stub bus that answers ``answer`` after
-    _LATE_S. Returns (reply, exception, the request the stub read)."""
+    """A RemoteBus.request with timeout=_BOUND_S over a stub wire whose bus answers ``answer``
+    _LATE_S after the ask. Returns (reply, exception, the bounds the wire was handed)."""
     from cairn.tools.bus_client import remote
     from cairn.tools.scratch.scratch import scratch_dir
     home = str(scratch_dir("testing-de8d-home-"))
+    bounds: list[float] = []
     seen: list[dict] = []
 
-    default = remote._TIMEOUT_S
+    def exchange(req, h=None, timeout=None):
+        if req.get("op") != "call":
+            return {"ok": True, "json": {}}
+        seen.append(req)
+        bound = _SHRUNK_S if timeout is None else float(timeout)
+        bounds.append(bound)
+        if bound < _LATE_S:
+            raise TimeoutError("timed out")   # the socket gave up before the bus answered
+        return answer
 
-    def dial(h, timeout):
-        near, far = socket.socketpair()
-        # The socket default, wherever it is read (exchange's own default argument included),
-        # stands for the shrunk one; any other bound is used as given.
-        near.settimeout(_SHRUNK_S if timeout == default else timeout)
-
-        def bus():
-            with far, far.makefile("r", encoding="utf-8") as fh:
-                seen.append(json.loads(fh.readline()))
-                time.sleep(_LATE_S)
-                try:
-                    far.sendall((json.dumps(answer) + "\n").encode())
-                except OSError:
-                    pass   # the asker already gave up: that is the red this proof reads
-        threading.Thread(target=bus, daemon=True).start()
-        return near, None
-
-    saved = (remote._dial, remote._TIMEOUT_S, os.environ.get("CAIRN_BUS_HOME"))
-    remote._dial, remote._TIMEOUT_S = dial, _SHRUNK_S
+    saved = (remote.exchange, remote._TIMEOUT_S, os.environ.get("CAIRN_BUS_HOME"))
+    remote.exchange, remote._TIMEOUT_S = exchange, _SHRUNK_S
     os.environ["CAIRN_BUS_HOME"] = home
     try:
         reply = remote.RemoteBus(home).request(sender="testing-de8d", to="codemother", verb="x",
@@ -80,7 +69,7 @@ def _asked(answer: dict):
     except Exception as exc:  # the kind and the id are what is measured
         return None, exc, seen
     finally:
-        remote._dial, remote._TIMEOUT_S = saved[0], saved[1]
+        remote.exchange, remote._TIMEOUT_S = saved[0], saved[1]
         if saved[2] is None:
             os.environ.pop("CAIRN_BUS_HOME", None)
         else:

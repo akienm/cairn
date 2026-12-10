@@ -348,6 +348,21 @@
         downloads Cairn onto a single Windows box has no Linux box to hand
         the run to, so today they can never reach PROVED. Akien agreed
         2026-12-08. - CC
+        - 9.4.8.1.4.1 The isolation is for debris, not containment: a run
+          leaves nothing behind, because every layer already takes care that
+          nothing escapes. So each platform gets its own clean room, and it
+          belongs to the system device (6.6.3.8), which hides what differs by
+          OS: one interface, "run this clean, return the result and what it
+          left behind", backed by bwrap on Linux, by a Job Object plus private
+          scratch folders on Windows (Windows Sandbox where a clean registry is
+          needed), and by whatever a phone offers someday. What a run leaves
+          behind (processes, files outside its scratch, registry keys on
+          Windows) is measured before and after, and anything left reds it.
+          A proof of Windows behavior runs on Windows; logic proves anywhere,
+          against a stand-in for the platform. This replaces WSL2 as the
+          Windows home for Windows-API proofs; WSL2 stays for the Linux runs.
+          Akien, Q open-9a08d8716409 / open-9297cc65b826: "that all sounds
+          good to me" (2026-12-09). - akiendelllinux_orchestrator
   - 9.4.9 skill_block, eventually (16.3).
   - 9.4.10 clearance: the gate a ticket's crossing asks. It grants the move or
     refuses it by name on the ticket's behalf. WHY: the gates are CodeMother's

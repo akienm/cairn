@@ -230,8 +230,8 @@
     reason for the general collection (somebody else might want it) does not
     apply. It lives with the system device (cairn/devices/system_rackmount/tools/<t>/),
     the owner in normal operation, the way the host tool already does, and
-    its charter names its two users (enforced by ticket 71375fdabc76). Q
-    open-f6bc72168350. - akiendelllinux_orchestrator
+    its charter names its two users (enforced by ticket 71375fdabc76). This supersedes the 2026-12-08
+    answer on open-f6bc72168350 (cairn/tools/presence/), which predates 6.6.3.8. - akiendelllinux_orchestrator
 - 17.27 metric: records a measurement of anything. WHY: a metric is a primitive;
   its job is to measure whatever it is, and like feedback (which a metric
   strictly is) it must eventually have a consumer. USERS: any probe or tool.

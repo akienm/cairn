@@ -38,6 +38,8 @@ PROVES = {"e9585e66f1b1": {
     "2": "test_ensure_bus_sends_no_shutdown_at_the_live_home",
     "3": "test_no_house_root_and_the_callers_own_root_sends_no_shutdown",
     "4": "test_a_scratch_home_is_still_replaced",
+}, "fe659025ec2b": {
+    "1": "test_no_house_root_and_the_callers_own_root_sends_no_shutdown",
 }}
 
 _ENV = "CAIRN_BUS_CLIENT_HOUSE_ROOT"

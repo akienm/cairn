@@ -72,6 +72,11 @@ PROVES = {
     "64630aa04ad6": {
         "1": "a planted 2 ms sleep at the top of _Handler.handle reds the 10% bound",
     },
+    # Measured 2026-12-10: the trees' files belong to group cairn, which the proof's sandbox
+    # cannot set, and rsync -a's group copy failed the whole tooth (code 23).
+    "0ef1c37afd86": {
+        "1": "the latency trees copy whole when the repo's files belong to a group the sandbox cannot set",
+    },
 }
 
 # The baseline is MEASURED IN THE RUN, never recorded (ticket 5183005fa134, D8). A recorded
@@ -413,7 +418,12 @@ def tooth_c_latency(base: Path) -> None:
         print(f"         no AF_UNIX: unix half is Linux's; tcp loopback p50 {tcp:.0f} us")
         ok(PROVES["5183005fa134"]["c"], tcp == tcp, f"tcp={tcp:.0f}us")
         return
-    pre_tree, now_tree = _trees(base / "c-trees")
+    try:
+        pre_tree, now_tree = _trees(base / "c-trees")
+    except subprocess.CalledProcessError as exc:
+        ok(PROVES["0ef1c37afd86"]["1"], False, f"{exc.cmd[0]} exited {exc.returncode}")
+        return
+    ok(PROVES["0ef1c37afd86"]["1"], True, "both trees copied")
     in_pre, in_now = _paths(pre_tree), _paths(now_tree)
     ok(PROVES["1bfbc0832d8c"]["1"], in_pre == in_now,
        f"pre-only {sorted(in_pre - in_now)[:5]} ({len(in_pre - in_now)}), "

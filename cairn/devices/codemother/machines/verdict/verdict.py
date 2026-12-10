@@ -228,7 +228,35 @@ def _sealer_can_start(path: str, root: str) -> bool:
 
 
 def extract_command(instrument, root: str = CAIRN_ROOT) -> str | None:
-    """THE COMMAND INSIDE THE INSTRUMENT, or None when there is not exactly one.
+    """THE COMMAND INSIDE THE INSTRUMENT, or None when there is not exactly one that parses.
+
+    The one reader the chart's validate stage and the verdict both ask (ticket 3ce80846870f): a
+    command bash cannot parse is no command, so the chart refuses it as unrunnable instead of
+    the verdict reading bash's exit 2 as a disagreement. Measured 2026-12-09: 386108baad6e's
+    instrument '... --seal (fold in place) after the hollow run ...' was admitted at validate
+    and failed the ticket at PROVEME on 'syntax error near unexpected token ('."""
+    command = _one_command(instrument, root)
+    return command if command is None or _parses(command) else None
+
+
+def _parses(command: str) -> bool:
+    """``bash -n -c <command>``: a syntax read only, the command is NEVER run (ticket 3ce80846870f).
+    A host with no bash to ask answers True: the parse check cannot read there, and the run
+    itself is then the reader, as before this check existed."""
+    bash = shutil.which("bash")
+    if not bash:
+        return True
+    try:
+        done = subprocess.run([bash, "-n", "-c", command], capture_output=True, text=True,
+                              timeout=30, **windowless_kwargs())
+    except (OSError, subprocess.TimeoutExpired):
+        return True
+    return done.returncode == 0
+
+
+def _one_command(instrument, root: str = CAIRN_ROOT) -> str | None:
+    """The command inside the instrument before its parse is asked, or None when there is not
+    exactly one.
 
     Two admitted forms, and the second is what the corpus actually looks like:
     the whole string parses as a command outright, or it carries EXACTLY ONE
@@ -552,8 +580,25 @@ WSL_INSTALL = "wsl --install -d Ubuntu-26.04"
 
 
 class InstrumentNotRun(VerdictRefused):
-    """The verdict refused because an instrument never ran on this host (ticket 8a4914c8d4a1).
-    A refusal, not a failure: the chart gate answers it and leaves the ticket where it stands."""
+    """The verdict refused because an instrument produced no reading (ticket 8a4914c8d4a1).
+    A refusal, not a failure: the chart gate answers it and leaves the ticket where it stands.
+    ``check`` names which of the no-reading checks refused, so the three stay apart."""
+    check = NOT_RUN_CHECK
+
+
+class InstrumentTimedOut(InstrumentNotRun):
+    """An instrument ran past its bound (ticket 3ce80846870f; outline 9.4.2.3.4: 'A timed-out run
+    is its own outcome, not red'). Measured 2026-12-09: a3ac9282bdfa went to FIXME on a 611 s
+    run against a 600 s bound; the same proof sealed green in 1516 s."""
+    check = "every_instrument_finished_inside_its_bound"
+
+
+class InstrumentUnrunnable(InstrumentNotRun):
+    """An instrument carries no command that parses or can start (ticket 3ce80846870f)."""
+    check = "every_instrument_carries_a_runnable_command"
+
+
+_NO_READING = (InstrumentNotRun, InstrumentTimedOut, InstrumentUnrunnable)
 
 
 def _never_ran(run: dict) -> bool:
@@ -774,8 +819,11 @@ def validate_verdict(artifact, root: str = CAIRN_ROOT, *, observations=None) -> 
     if gate.verdict(record)["opens"]:
         return artifact
     first = next(e for e in record if not gate.passed(e) and e.get("values", {}).get("lack"))
-    if first["identity"] == NOT_RUN_CHECK:
-        raise InstrumentNotRun(lacks_of(record)[0])
+    # An instrument with no reading refuses in the not-run family, each kind under its own name;
+    # only a reading that disagrees fails the ticket (tickets 8a4914c8d4a1, 3ce80846870f).
+    for kind in _NO_READING:
+        if first["identity"] == kind.check:
+            raise kind(lacks_of(record)[0])
     raise VerdictRefused(lacks_of(record)[0])
 
 

@@ -86,8 +86,9 @@ def _door(stage: str):
 
 
 def _not_run():
-    """The verdict door's NOT RUN refusal type (ticket 8a4914c8d4a1). Imported late, as ``_door``
-    imports its writers, so the gate's import never pulls in the verdict machine."""
+    """The verdict door's NO READING refusal type (ticket 8a4914c8d4a1): never ran, and since
+    3ce80846870f also ran past its bound or carries no command that parses. Imported late, as
+    ``_door`` imports its writers, so the gate's import never pulls in the verdict machine."""
     from cairn.devices.codemother.machines.verdict.verdict import InstrumentNotRun
     return InstrumentNotRun
 
@@ -306,11 +307,14 @@ class StageGate(DiagnosticBase):
                         kw["runner"] = self._runner
                 berth = _door(self.stage)(packet, **kw)
             except _not_run() as exc:
-                # An instrument that never ran refuses the verdict and never fails the ticket
-                # (ticket 8a4914c8d4a1, outline 9.4.11.1): loud, named, and the cursor stays put.
+                # An instrument that produced no reading (it never ran, ran past its bound, or
+                # carries no command that parses) refuses the verdict and never fails the ticket
+                # (tickets 8a4914c8d4a1, 3ce80846870f; outline 9.4.2.3.4, 9.4.11.1): loud, named
+                # by its own check, and the cursor stays put.
+                check = getattr(exc, "check", None)
                 return self._answer(True, **self._said(envelope, ticket), passed=False,
-                                    not_run=True, reason=str(exc),
-                                    lacks=[{"kind": self.stage, "why": str(exc)}])
+                                    not_run=True, check=check, reason=str(exc),
+                                    lacks=[{"kind": self.stage, "check": check, "why": str(exc)}])
             except (RuntimeError, ValueError, OSError, KeyError) as exc:
                 lacks = [{"kind": self.stage, "why": f"{type(exc).__name__}: {exc}"}]
         # The ticket may have come to rest while the instruments ran: it keeps the verdict it

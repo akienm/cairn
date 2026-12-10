@@ -40,6 +40,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
 PROVES = {
     "0f8aefbba1d0": {"1": "test_a_rewrite_cannot_drop_a_line",
                      "2": "test_an_undisturbed_append_writes_one_chained_line"},
+    "328cdd9dd9c7": {"2": "test_a_rewrite_cannot_drop_a_line"},
 }
 
 _REPO = Path(__file__).resolve().parents[4]
@@ -62,6 +63,10 @@ def _world(tmp: Path):
     _git(root, "init", "-q", "-b", "main")
     _git(root, "config", "user.email", "proof@example.invalid")
     _git(root, "config", "user.name", "proof")
+    # The records check out as the house commons pins them (CairnCommons/.gitattributes, ticket
+    # 7af9b90d1aeb): a stash pop under core.autocrlf=true re-renders an unpinned record CRLF, and
+    # the parked sha_after would then describe bytes git rewrote, not the door (328cdd9dd9c7).
+    (root / ".gitattributes").write_text("*.json text eol=lf\n*.jsonl text eol=lf\n", encoding="utf-8")
     A.set_diagnostic_roots({"CairnCommons": root, "parked": tmp / "parked"})
     A.write(root / "ideas" / "a.json", _doc(0), verb="cast", why="base a")
     A.write(root / "ideas" / "b.json", _doc(0), verb="cast", why="base b")
@@ -79,6 +84,20 @@ def _stash_list(root: Path) -> str:
     return _git(root, "stash", "list").strip()
 
 
+class _ThenOnClose:
+    """A file handle whose close runs ``act`` once the handle is gone."""
+
+    def __init__(self, fh, act):
+        self.fh, self.act = fh, act
+
+    def __enter__(self):
+        return self.fh
+
+    def __exit__(self, *exc):
+        self.fh.close()
+        self.act()
+
+
 class _OnFirstJournalOpen:
     """Shadow ``open`` inside the artifact module: the first open of the journal runs ``act``
     right after it returns — a rewrite that does not take the door lock."""
@@ -90,6 +109,12 @@ class _OnFirstJournalOpen:
         fh = builtins.open(file, *a, **k)
         if not self.fired and Path(file) == self.jp:
             self.fired = True
+            if os.name == "nt":
+                # Windows refuses a rename over a file any handle holds open (MoveFileEx, WinError 5,
+                # share-delete or not), so a rewrite there cannot land while the door's read is open;
+                # the swap lands as that handle closes, still before the door's re-check and replace
+                # (ticket 328cdd9dd9c7). POSIX keeps the swap inside the open, as before.
+                return _ThenOnClose(fh, self.act)
             self.act()
         return fh
 
@@ -136,7 +161,7 @@ def _shape_a():
             env = dict(_ENV, PYTHONPATH=str(_REPO))
             q = subprocess.Popen(
                 [sys.executable, "-m", "cairn.tools.artifact", "quiet", "-C", str(root), "--", "sh", "-c",
-                 f"git stash push -q && touch {ready} && sleep 2 && git stash pop -q"],
+                 f"git stash push -q && touch '{ready.as_posix()}' && sleep 2 && git stash pop -q"],  # sh reads '/' (328cdd9dd9c7)
                 env=env, cwd=str(root))
             deadline = time.time() + 60
             while not ready.exists():

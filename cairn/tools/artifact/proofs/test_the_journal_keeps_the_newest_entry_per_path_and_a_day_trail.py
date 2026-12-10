@@ -48,6 +48,7 @@ PROVES = {
         "6": "test_migrate_files_every_line_by_its_day_and_runs_once",
         "7": "test_read_trail_is_public_and_the_caller_probe_counts_it",
     },
+    "328cdd9dd9c7": {"4": "test_the_commit_park_and_genesis_read_the_newest_entry"},
 }
 
 _ENV = dict(os.environ, GIT_TERMINAL_PROMPT="0", GIT_ASKPASS="/bin/false", SSH_ASKPASS="/bin/false")

@@ -40,7 +40,7 @@ PROVES = {"f9ba6c89844d": {
     "3": "test_the_canonical_record_lands_and_journals",
     "4": "test_a_non_json_or_unjournaled_write_is_as_before",
     "census": "test_every_live_json_record_is_canonical",
-}}
+}, "328cdd9dd9c7": {"1": "test_every_live_json_record_is_canonical"}}
 
 FAILURES: list[str] = []
 TICKET = {"id": "abc123def456", "title": "a proof world — ticket", "list": ["a", "b"]}

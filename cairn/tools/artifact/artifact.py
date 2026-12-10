@@ -202,8 +202,49 @@ def classify(cgroup: str | None) -> dict:
     return {"class": "unknown", "cgroup": cgroup, "unit": None}
 
 
+def _windows_processes() -> dict[int, tuple[int, str]]:
+    """``{pid: (ppid, name)}`` from one Toolhelp snapshot — where there is no /proc to read
+    (Windows; ticket 328cdd9dd9c7). The name drops its ``.exe`` so it reads as a comm does
+    (``sshd.exe`` is ``sshd``). Empty when the snapshot cannot be taken."""
+    import ctypes
+    from ctypes import wintypes as W
+
+    class _Entry(ctypes.Structure):
+        _fields_ = [("dwSize", W.DWORD), ("cntUsage", W.DWORD), ("th32ProcessID", W.DWORD),
+                    ("th32DefaultHeapID", ctypes.c_size_t), ("th32ModuleID", W.DWORD),
+                    ("cntThreads", W.DWORD), ("th32ParentProcessID", W.DWORD),
+                    ("pcPriClassBase", ctypes.c_long), ("dwFlags", W.DWORD),
+                    ("szExeFile", ctypes.c_wchar * 260)]
+
+    k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    k32.CreateToolhelp32Snapshot.restype = W.HANDLE
+    k32.CreateToolhelp32Snapshot.argtypes = (W.DWORD, W.DWORD)
+    k32.Process32FirstW.argtypes = k32.Process32NextW.argtypes = (W.HANDLE, ctypes.POINTER(_Entry))
+    k32.CloseHandle.argtypes = (W.HANDLE,)
+    snap = k32.CreateToolhelp32Snapshot(0x2, 0)  # TH32CS_SNAPPROCESS
+    if not snap or snap == W.HANDLE(-1).value:
+        return {}
+    out: dict[int, tuple[int, str]] = {}
+    try:
+        e = _Entry()
+        e.dwSize = ctypes.sizeof(_Entry)
+        ok = k32.Process32FirstW(snap, ctypes.byref(e))
+        while ok:
+            name = e.szExeFile
+            out[int(e.th32ProcessID)] = (int(e.th32ParentProcessID),
+                                         name[:-4] if name.lower().endswith(".exe") else name)
+            ok = k32.Process32NextW(snap, ctypes.byref(e))
+    finally:
+        k32.CloseHandle(snap)
+    return out
+
+
 def _ppid(pid: int) -> int | None:
-    """The parent pid from /proc/<pid>/stat — the field after the ')' that ends the comm."""
+    """The parent pid from /proc/<pid>/stat — the field after the ')' that ends the comm;
+    from a process snapshot where there is no /proc (Windows)."""
+    if os.name == "nt":
+        row = _windows_processes().get(int(pid))
+        return row[0] if row else None
     try:
         raw = Path(f"/proc/{pid}/stat").read_text()
     except OSError:
@@ -223,7 +264,11 @@ _SSHD = ("sshd-session", "sshd")
 
 
 def _comm(pid: int) -> str | None:
-    """The process name from /proc/<pid>/comm, or None when it cannot be read."""
+    """The process name from /proc/<pid>/comm, or None when it cannot be read; from a process
+    snapshot where there is no /proc (Windows)."""
+    if os.name == "nt":
+        row = _windows_processes().get(int(pid))
+        return row[1] if row else None
     try:
         return Path(f"/proc/{pid}/comm").read_text().strip()
     except OSError:
@@ -1195,20 +1240,21 @@ def check_staged(name: str) -> list[str]:
         for st, r in targets:
             if not any(_rule_matches(rule, r) for rule in rules):
                 continue
-            last = last_sha(entries, r.as_posix())
+            key = r.as_posix()           # the journal's key, one form whatever os.sep is (328cdd9dd9c7)
+            last = last_sha(entries, key)
             if st == "D":
                 if last != "absent":
-                    faults.append(f"{r}: staged for deletion but the journal's last entry says "
+                    faults.append(f"{key}: staged for deletion but the journal's last entry says "
                                   f"it stands ({(last or 'never journaled')[:12]}) — remove it "
-                                  f"through the door: cairn artifact remove {r} --why '...'")
+                                  f"through the door: cairn artifact remove {key} --why '...'")
                 continue
-            staged_blob = _git(root, "show", f":{r.as_posix()}")
+            staged_blob = _git(root, "show", f":{key}")
             have = _sha(staged_blob)
             if last is None:
-                faults.append(f"{r}: staged but NEVER journaled — it was written around the door. "
+                faults.append(f"{key}: staged but NEVER journaled — it was written around the door. "
                               f"Fix: {fix}")
             elif last != have:
-                faults.append(f"{r}: staged bytes {have[:12]} are not the journal's last "
+                faults.append(f"{key}: staged bytes {have[:12]} are not the journal's last "
                               f"sha_after {last[:12]} — changed around the door. Fix: {fix}")
     if not faults:
         jp = journal_path(root)

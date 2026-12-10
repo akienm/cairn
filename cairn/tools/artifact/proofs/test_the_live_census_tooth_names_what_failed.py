@@ -36,6 +36,7 @@ PROVES = {
         "1": "the_fail_line_names_each_failed_conjunct_whole",
         "2": "a_dropped_root_reds_by_name_and_a_whole_census_greens",
     },
+    "328cdd9dd9c7": {"5": "a_dropped_root_reds_by_name_and_a_whole_census_greens"},
 }
 
 CENSUS_PROOF = Path(__file__).resolve().parent / "test_a_census_names_every_outside_reader.py"
@@ -98,8 +99,9 @@ def a_dropped_root_reds_by_name_and_a_whole_census_greens() -> tuple[bool, str]:
         whole = P.live_census_failures(live, declared, [str(inside)])
         dropped = dict(live, roots=[x for x in live["roots"] if x["root"] != str(b)])
         fails = P.live_census_failures(dropped, declared, [str(inside)])
+    # by membership, never in repr(): repr doubles each Windows backslash (ticket 328cdd9dd9c7)
     named = [f for f in fails if f.get("conjunct") == "declared root set"
-             and str(b) in repr(f.get("entries"))]
+             and str(b) in (f.get("entries") or {}).get("declared_not_reported", [])]
     ok = whole == [] and len(fails) == 1 and len(named) == 1
     return ok, f"whole={whole!r} dropped={fails!r}"
 

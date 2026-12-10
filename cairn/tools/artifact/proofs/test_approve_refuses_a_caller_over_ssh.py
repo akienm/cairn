@@ -34,7 +34,7 @@ PROVES = {"a9cf64d1f92e": {
     "3": "test_a_local_terminal_carries_no_ssh",
     "4": "test_approve_refuses_an_ssh_caller",
     "5": "test_approve_from_the_box_passes_the_ssh_check",
-}}
+}, "328cdd9dd9c7": {"3": "test_ancestry_records_each_comm"}}
 
 SESSION = "/user.slice/user-1000.slice/session-4397.scope"
 FAILURES: list[str] = []
@@ -74,9 +74,29 @@ def _approve_as(who: dict) -> str:
     return ""
 
 
+def _image_name(pid: int) -> str:
+    """This process's image name from QueryFullProcessImageNameW — a second source beside the
+    door's Toolhelp snapshot, so the tooth does not read the door's answer back to itself."""
+    import ctypes
+    from ctypes import wintypes as W
+    k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    k32.OpenProcess.restype = W.HANDLE
+    h = k32.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
+    buf, size = ctypes.create_unicode_buffer(1024), W.DWORD(1024)
+    try:
+        k32.QueryFullProcessImageNameW(W.HANDLE(h), 0, buf, ctypes.byref(size))
+    finally:
+        k32.CloseHandle(W.HANDLE(h))
+    name = Path(buf.value).name
+    return name[:-4] if name.lower().endswith(".exe") else name
+
+
 def test_ancestry_records_each_comm() -> None:
     chain = _A().ancestry()
-    want = Path(f"/proc/{os.getpid()}/comm").read_text().strip()
+    if os.name == "nt":   # no /proc: the image name the kernel reports, read apart from the door (328cdd9dd9c7)
+        want = _image_name(os.getpid())
+    else:
+        want = Path(f"/proc/{os.getpid()}/comm").read_text().strip()
     got = chain[0].get("comm") if chain else None
     check("test_ancestry_records_each_comm", got == want and all("comm" in a for a in chain), f"{got!r} vs {want!r}")
 

@@ -71,6 +71,8 @@ def _wired(monkeypatch, *, house: str | None):
     monkeypatch.setattr(remote, "_spawn", no_spawn)
     if hasattr(remote, "_house_file"):  # ticket 08597a245068: a standing declaration outranks the env
         monkeypatch.setattr(remote, "_house_file", lambda: Path("/nonexistent/testing-a3-no-declaration.json"))
+    if hasattr(remote, "_declared_house"):  # ticket fe659025ec2b: _house_root reads the declaration here, not via _house_file
+        monkeypatch.setattr(remote, "_declared_house", lambda: (None, None))
     monkeypatch.setattr(remote.subprocess, "run",
                         lambda args, *a, **k: remote.subprocess.CompletedProcess(args, 1, "", ""))
     if house is None:

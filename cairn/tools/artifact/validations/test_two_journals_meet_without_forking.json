@@ -1,14 +1,14 @@
 [
   {
-    "claim": "proof test_two_journals_meet_without_forking.py passes under python3.exe",
+    "claim": "proof test_two_journals_meet_without_forking.py passes under python3",
     "caller": "cairn test",
-    "date": "2026-12-10T13:12:36",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
+    "date": "2026-12-10T13:21:48",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 6.694,
-      "stdout_tail": ".\n  ok   test_a_merge_takes_no_conflict_and_replays_clean\n.\n  ok   test_the_side_merged_into_keeps_its_lines\n.\n  ok   test_a_rebase_meets_the_same_way_and_never_duplicates\n.\n  ok   test_the_journal_line_names_its_driver_and_its_lf_form\n                                                                     [100%]\n4 passed in 6.04s",
+      "wall_s": 1.396,
+      "stdout_tail": ".\n  ok   test_a_merge_takes_no_conflict_and_replays_clean\n.\n  ok   test_the_side_merged_into_keeps_its_lines\n.\n  ok   test_a_rebase_meets_the_same_way_and_never_duplicates\n.\n  ok   test_the_journal_line_names_its_driver_and_its_lf_form\n                                                                     [100%]\n4 passed in 0.91s",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_merge_takes_no_conflict_and_replays_clean",
@@ -17,7 +17,7 @@
         "test_the_journal_line_names_its_driver_and_its_lf_form"
       ],
       "teeth_red": [],
-      "test": "test-8ea070fa4eec",
+      "test": "test-45b01af2e263",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -26,10 +26,6 @@
         "dropped": 0,
         "tables": [],
         "databases": {
-          "cairn": {
-            "dropped": 0,
-            "tables": []
-          },
           "cairn_testing": {
             "dropped": 0,
             "tables": []
@@ -39,24 +35,19 @@
       "conditions": {
         "proof": "70358cde20ffcb54b4a77c9258263285b5637c6c4cf120b8e94b5dc08fc4c076",
         "fixtures": null,
-        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
-        "isolation": "none seal=open instance-seal=indeterminate",
-        "timeout": 120,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 600,
         "env": {
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_TESTER_CALLER_CWD": "ad0b4de978ff",
-          "CAIRN_USER": "836de6cab5e5",
-          "CAIRN_VENV": "401de015ec34"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_TESTER_INSTANCE_SEALED": "6b86b273ff34",
+          "CAIRN_TESTER_PROOF_BUDGET": "284b7e6d788f"
         }
       },
-      "killed": [
-        {
-          "unit": null,
-          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
-        }
-      ],
+      "killed": [],
       "returns": [],
-      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-8ea070fa4eec",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-45b01af2e263",
       "scans": [
         ".gitattributes"
       ],
@@ -78,11 +69,16 @@
       },
       "seals_read": [],
       "instance_seal": {
-        "verdict": "indeterminate",
-        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
+        "verdict": "sealed",
+        "detail": "writes land in /home/akien/.cairn, the instance swap this run INHERITED (a mount point here, bound by an outer tester run that measured it against the live root); the live root is not visible from inside, so the outer run's own wrote_to_instance is the host-side witness",
         "wrote_to_instance": {
-          "measured": false,
-          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
+          "measured": true,
+          "count": 2,
+          "paths": [
+            "logs/tester/0/runs/test-45b01af2e263/stderr.txt",
+            "logs/tester/0/runs/test-45b01af2e263/stdout.txt"
+          ],
+          "elided": 0
         },
         "scratch": {
           "measured": false,
@@ -93,26 +89,6 @@
         "carried": [],
         "skipped": "this run made no swap"
       },
-      "reseal_ruling": "44de3ea623ca",
-      "reseal_closed": {
-        "proof_sha256": "304e0c0d77d12a354108c22c44064d7cd7cb384dea7bae76703b9a81a210c4e8",
-        "opened": "2026-12-10T12:38:17",
-        "last_red": "2026-12-10T12:38:17",
-        "passes": 1,
-        "rung": 3,
-        "trouble": "seal-red-cairn-tools-artifact-proofs-test-two-journals-meet-without-forking",
-        "ruling": null,
-        "closed_at": "2026-12-10T13:12:36",
-        "closed_by": "cairn test --seal",
-        "closed_proof_sha256": "70358cde20ffcb54b4a77c9258263285b5637c6c4cf120b8e94b5dc08fc4c076"
-      },
-      "conditions_moved": {
-        "notified": "n-c081b2306d0a",
-        "changed": [
-          "env",
-          "proof"
-        ]
-      },
       "hollow": {
         "44de3ea623ca": {
           ".gitattributes": [
@@ -121,9 +97,6 @@
           ]
         }
       },
-      "hollow_fingerprint": {
-        "44de3ea623ca": "932bc6ef3d7425271f6175c51ce275b1f90d3bdbfeed74c3fb22603139214e69"
-      },
       "hollow_anchor": {
         "44de3ea623ca": {
           "anchor_rule": "journal",
@@ -131,6 +104,9 @@
           "anchor_first_build": "08f0cd95bf4d65395ecf7dc35bbc7162505c3287",
           "commit": "d5b5aa1d585ea35ec54bb2cb368dbd7ad25cdd8f"
         }
+      },
+      "hollow_fingerprint": {
+        "44de3ea623ca": "932bc6ef3d7425271f6175c51ce275b1f90d3bdbfeed74c3fb22603139214e69"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

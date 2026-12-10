@@ -63,10 +63,10 @@ def _tooth(name, fn):
         fn()
     except Exception as exc:  # noqa: BLE001 — a proof reports, never hides
         FAIL += 1
-        print(f"FAIL {name}: {type(exc).__name__}: {exc}")
+        print(f"  RED   {name}: {type(exc).__name__}: {exc}")
     else:
         PASS += 1
-        print(f"ok {name}")
+        print(f"  green {name}")
 
 
 def _charter(**extra):

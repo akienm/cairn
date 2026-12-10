@@ -1,21 +1,21 @@
 [
   {
     "claim": "proof test_a_remote_request_carries_the_id_it_minted.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-10T12:43:56",
+    "caller": "cairn test",
+    "date": "2026-12-10T12:48:15",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.376,
-      "stdout_tail": ".\n  ok   test_a_remote_request_sends_the_id_it_minted_or_was_given\n.\n  ok   test_a_transport_failure_mid_wait_carries_the_sent_id\n                                                                       [100%]\n2 passed in 0.04s",
+      "wall_s": 0.465,
+      "stdout_tail": ".\n  ok   test_a_remote_request_sends_the_id_it_minted_or_was_given\n.\n  ok   test_a_transport_failure_mid_wait_carries_the_sent_id\n                                                                       [100%]\n2 passed in 0.05s",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_remote_request_sends_the_id_it_minted_or_was_given",
         "test_a_transport_failure_mid_wait_carries_the_sent_id"
       ],
       "teeth_red": [],
-      "test": "test-57b6013f9900",
+      "test": "test-deb87cce92ff",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -41,12 +41,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-57b6013f9900",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-deb87cce92ff",
       "source_fingerprint": "bc1fb3dd634e06ff79152fb7740a5da71f6f33126c21af50fd403793a9089ef0",
       "fingerprint_closure": [
         "cairn/tools/bus_client/__init__.py",
@@ -66,7 +67,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-823904-knddey3h/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-828515-_bgb666w/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -79,24 +80,12 @@
           "disk_bytes": 257916928,
           "entries": 26137,
           "builds": 1,
-          "reuses": 9
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-57b6013f9900/sealed"
-      },
-      "reseal_closed": {
-        "proof_sha256": "4565b0f1b810a975e23a63232ad9d4f29fd82d754f2e4486af6704d5d6bf186b",
-        "opened": "2026-12-10T12:37:38",
-        "last_red": "2026-12-10T12:37:38",
-        "passes": 1,
-        "rung": 3,
-        "trouble": "seal-red-cairn-tools-bus-client-proofs-test-a-remote-request-carries-the-id-it-minted",
-        "ruling": null,
-        "closed_at": "2026-12-10T12:43:56",
-        "closed_by": "cairn test --reseal",
-        "closed_proof_sha256": "4565b0f1b810a975e23a63232ad9d4f29fd82d754f2e4486af6704d5d6bf186b"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-deb87cce92ff/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

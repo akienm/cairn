@@ -225,6 +225,13 @@
     and the system device's host tool all live there. CC's decision, from
     2.3.7.1 and Akien's "hostname should come from the system device"
     (2026-11-21). - akiendelllinux_cc_0
+  - 17.26.2 A tool the system device shares with Recovery (6.6.3.8) is the
+    "nothing else could ever use it" case: no other device may, so 17.26's
+    reason for the general collection (somebody else might want it) does not
+    apply. It lives with the system device (cairn/devices/system_rackmount/tools/<t>/),
+    the owner in normal operation, the way the host tool already does, and
+    its charter names its two users (enforced by ticket 71375fdabc76). Q
+    open-f6bc72168350. - akiendelllinux_orchestrator
 - 17.27 metric: records a measurement of anything. WHY: a metric is a primitive;
   its job is to measure whatever it is, and like feedback (which a metric
   strictly is) it must eventually have a consumer. USERS: any probe or tool.

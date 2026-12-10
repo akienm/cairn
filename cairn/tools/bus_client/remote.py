@@ -46,6 +46,7 @@ import socket
 import subprocess
 import sys
 import time
+import uuid
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlparse
@@ -691,8 +692,24 @@ class RemoteBus(DiagnosticBase):
     def count(self, **kwargs):
         return self._method("count", **kwargs)
 
-    def request(self, **kwargs):
-        return self._method("request", **kwargs)
+    def request(self, *, envelope_id: str | None = None, **kwargs):
+        """bus.request through the wire, under an envelope id minted HERE (ticket 9c466bb5816c).
+
+        The id is a fresh uuid4 hex unless the caller gave one, and it rides to bus.request, which
+        takes a caller-minted id since 05c2040ca4fe. So a wire that fails mid-wait (the socket's
+        timeout, a reset, a closed socket) still knows the request it posted: the exception carries
+        the sent id as ``envelope_id``, and a timeout stays a TimeoutError (ticket 11d79defab3b).
+        A refused connection or a missing socket never reached a bus, so nothing was posted under
+        the id and none is carried."""
+        eid = uuid.uuid4().hex if envelope_id is None else envelope_id
+        try:
+            return self._method("request", envelope_id=eid, **kwargs)
+        except (FileNotFoundError, ConnectionRefusedError):
+            raise
+        except OSError as exc:   # TimeoutError and every ConnectionError are OSErrors
+            if getattr(exc, "envelope_id", None) is None:
+                exc.envelope_id = eid
+            raise
 
     def undelivered(self, **kwargs):
         return self._method("undelivered", **kwargs)

@@ -1,30 +1,42 @@
 [
   {
     "claim": "proof test_no_client_shuts_down_the_live_bus.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-07T18:53:49",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-10T11:02:12",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "wall_s": 0.401,
-      "stdout_tail": ".\n  ok   test_the_house_roots_client_sends_no_shutdown\n.\n  ok   test_ensure_bus_sends_no_shutdown_at_the_live_home\n.\n  ok   test_no_house_root_and_the_callers_own_root_sends_no_shutdown\n.\n  ok   test_a_scratch_home_is_still_replaced\n                                                                     [100%]\n4 passed in 0.04s",
+      "returncode": 1,
+      "wall_s": 0.435,
+      "stdout_tail": "    \n        monkeypatch.setattr(remote, \"exchange\", exchange)\n        monkeypatch.setattr(remote, \"_spawn\", no_spawn)\n        if hasattr(remote, \"_house_file\"):  # ticket 08597a245068: a standing declaration outranks the env\n            monkeypatch.setattr(remote, \"_house_file\", lambda: Path(\"/nonexistent/testing-a3-no-declaration.json\"))\n        monkeypatch.setattr(remote.subprocess, \"run\",\n                            lambda args, *a, **k: remote.subprocess.CompletedProcess(args, 1, \"\", \"\"))\n        if house is None:\n            monkeypatch.delenv(_ENV, raising=False)\n            monkeypatch.setattr(remote.importlib.metadata, \"distribution\", no_distribution)\n>           assert remote._house_root() is None, \"testing-a3: the house root still resolves\"\nE           AssertionError: testing-a3: the house root still resolves\nE           assert PosixPath('/home/akien/dev/src/cairn') is None\nE            +  where PosixPath('/home/akien/dev/src/cairn') = <function _house_root at 0x7d5b313db5e0>()\nE            +    where <function _house_root at 0x7d5b313db5e0> = <module 'cairn.tools.bus_client.remote' from '/home/akien/dev/src/cairn/cairn/tools/bus_client/remote.py'>._house_root\n\ntest_no_client_shuts_down_the_live_bus.py:77: AssertionError\n=========================== short test summary info ============================\nFAILED test_no_client_shuts_down_the_live_bus.py::test_no_house_root_and_the_callers_own_root_sends_no_shutdown\n1 failed, 3 passed in 0.06s",
       "stderr_tail": "",
       "teeth_green": [
         "test_the_house_roots_client_sends_no_shutdown",
         "test_ensure_bus_sends_no_shutdown_at_the_live_home",
-        "test_no_house_root_and_the_callers_own_root_sends_no_shutdown",
         "test_a_scratch_home_is_still_replaced"
       ],
-      "teeth_red": [],
-      "test": "test-869542d7d78e",
+      "teeth_red": [
+        "test_no_house_root_and_the_callers_own_root_sends_no_shutdown",
+        "test_no_client_shuts_down_the_live_bus"
+      ],
+      "test": "test-a04cc5ca7f2d",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "ce409d10c77725543dcf21eb5b653da2c668f044cec96558d0447cb5a31c4941",
@@ -33,14 +45,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-869542d7d78e",
-      "source_fingerprint": "c0b886791c6d55154634a55da3ed722cbd17cf9dae3b22f9a8d0b6c40e716e1c",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a04cc5ca7f2d",
+      "source_fingerprint": "789b10dd3ea2ad2c16220e2d961787e61a4a2a85920afa4539521c155396f84e",
       "fingerprint_closure": [
         "cairn/tools/bus_client/__init__.py",
         "cairn/tools/bus_client/bus_client.py",
@@ -49,17 +60,17 @@
       ],
       "reached": {
         "cairn/devices/recovery/tools/house_root": "025c8f21d811e32a8cc9a01d3b3a1a72ec3c690a94680a48832f99b19460b53f",
-        "cairn/devices/tester": "a9739bda2f799d6e258daaba34da53edeee4de008075937b7434eefd5c9e4126",
-        "cairn/tools/base": "e13cbd4a53b6b7f96419e5dfcef489692d33b0f0b583edfe887b5d4ac61a872f",
+        "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470",
+        "cairn/tools/base": "9158b37378629286e6a9540fc3e692bf4f853f849c5ff18d80627ee098e36978",
         "cairn/tools/proof_coverage": "fac475ab797971ee3a9228aa321204b58e66cf5cd10b8440ff755383023c50d7",
         "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
-        "cairn/tools/system_word": "f797803c12af24d5034ab8e463653c3ad3cad1ea99fb7a633ae32d9ee3efe80b",
+        "cairn/tools/system_word": "2df2df380738b7bcf1abb7ba35fc425cae2f795278d280db4d98088a6ca282e7",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1717001-wpupn5um/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-612402-8i53xbkp/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -68,43 +79,25 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 189699742,
-          "disk_bytes": 254447616,
-          "entries": 25554,
+          "bytes": 191493534,
+          "disk_bytes": 257642496,
+          "entries": 26094,
           "builds": 1,
-          "reuses": 2
+          "reuses": 14
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-869542d7d78e/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a04cc5ca7f2d/sealed"
       },
-      "hollow": {
-        "e9585e66f1b1": {
-          "cairn/tools/bus_client/remote.py": [
-            "test_ensure_bus_sends_no_shutdown_at_the_live_home",
-            "test_no_house_root_and_the_callers_own_root_sends_no_shutdown",
-            "test_the_house_roots_client_sends_no_shutdown"
-          ],
-          "cairn/tools/bus_client/proofs/test_a_foreign_root_refuses_a_stale_live_bus.py": [
-            "cairn/tools/bus_client/proofs/test_a_foreign_root_refuses_a_stale_live_bus.py::test_no_resolvable_house_root_sends_no_shutdown",
-            "cairn/tools/bus_client/proofs/test_a_foreign_root_refuses_a_stale_live_bus.py::test_the_house_root_sends_no_shutdown_either"
-          ],
-          "cairn/tools/bus_client/proofs/test_an_unknown_house_root_refuses_a_foreign_replace.py": [
-            "cairn/tools/bus_client/proofs/test_an_unknown_house_root_refuses_a_foreign_replace.py::test_an_unknown_house_root_and_the_callers_own_root_sends_no_shutdown"
-          ]
-        }
-      },
-      "hollow_fingerprint": {
-        "e9585e66f1b1": "c0b886791c6d55154634a55da3ed722cbd17cf9dae3b22f9a8d0b6c40e716e1c"
-      },
-      "hollow_anchor": {
-        "e9585e66f1b1": {
-          "anchor_rule": "journal",
-          "anchor_journal": "cfc36f35ee65e365c28bdce1b7bf492fe913dbf2",
-          "anchor_first_build": "7abb0b731c5deef3e19007c4724f51c0e81ac7b1",
-          "commit": "cfc36f35ee65e365c28bdce1b7bf492fe913dbf2"
-        }
+      "reseal_ladder": {
+        "proof_sha256": "ce409d10c77725543dcf21eb5b653da2c668f044cec96558d0447cb5a31c4941",
+        "opened": "2026-12-10T11:07:26",
+        "last_red": "2026-12-10T11:07:26",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-tools-bus-client-proofs-test-no-client-shuts-down-the-live-bus",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

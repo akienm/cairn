@@ -2,21 +2,20 @@
   {
     "claim": "proof test_a_slow_reply_inside_the_requests_bound_arrives.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-10T10:52:39",
+    "date": "2026-12-10T10:59:56",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 1.158,
-      "stdout_tail": "_ test_a_request_timing_out_past_the_socket_default_carries_the_bus_envelope_id _\n\n    def test_a_request_timing_out_past_the_socket_default_carries_the_bus_envelope_id():\n        words = (f\"no reply to envelope {_EID} from codemother within {_BOUND_S}s — \"\n                 \"the target did not reply (CP1: loud, not empty)\")\n        reply, exc, _ = _asked({\"ok\": False, \"error\": f\"TimeoutError: {words}\"})\n        assert isinstance(exc, TimeoutError), f\"the bus's timeout arrived as {reply!r} / {exc!r}\"\n>       assert str(exc) == words, (f\"the asker raised {str(exc)!r}, not the bus's own words: the socket \"\n                                   f\"default {_SHRUNK_S}s fired before the bus answered\")\nE       AssertionError: the asker raised 'timed out', not the bus's own words: the socket default 0.3s fired before the bus answered\nE       assert 'timed out' == 'no reply to ...d, not empty)'\nE         \nE         - no reply to envelope fedcba9876543210fedcba9876543210 from codemother within 1.5s — the target did not reply (CP1: loud, not empty)\nE         + timed out\n\ntest_a_slow_reply_inside_the_requests_bound_arrives.py:103: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_slow_reply_inside_the_requests_bound_arrives.py::test_a_reply_past_the_socket_default_inside_the_requests_bound_arrives\nFAILED test_a_slow_reply_inside_the_requests_bound_arrives.py::test_a_request_timing_out_past_the_socket_default_carries_the_bus_envelope_id\n2 failed in 0.70s",
+      "returncode": 0,
+      "wall_s": 2.217,
+      "stdout_tail": ".\n  ok   test_a_reply_past_the_socket_default_inside_the_requests_bound_arrives\n.\n  ok   test_a_request_timing_out_past_the_socket_default_carries_the_bus_envelope_id\n                                                                       [100%]\n2 passed in 1.85s",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_a_reply_past_the_socket_default_inside_the_requests_bound_arrives",
-        "test_a_request_timing_out_past_the_socket_default_carries_the_bus_envelope_id",
-        "test_a_slow_reply_inside_the_requests_bound_arrives"
+        "test_a_request_timing_out_past_the_socket_default_carries_the_bus_envelope_id"
       ],
-      "test": "test-a78f9d142170",
+      "teeth_red": [],
+      "test": "test-786a73472dad",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -47,8 +46,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a78f9d142170",
-      "source_fingerprint": "523054a7b3f0426d4d15a0ab9cc86378f689060b9dce0cd4d76ea5d6ecc9afef",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-786a73472dad",
+      "source_fingerprint": "ac1dd5fd38dbade4f8502a5b253d8468893c08429615ce4af59b61678f4974c6",
       "fingerprint_closure": [
         "cairn/tools/bus_client/__init__.py",
         "cairn/tools/bus_client/bus_client.py",
@@ -67,7 +66,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-593083-329fm6b8/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-612402-s09vc11r/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -76,25 +75,28 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 191480120,
-          "disk_bytes": 257613824,
-          "entries": 26087,
+          "bytes": 191493534,
+          "disk_bytes": 257642496,
+          "entries": 26094,
           "builds": 1,
-          "reuses": 0
+          "reuses": 10
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a78f9d142170/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-786a73472dad/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "67398cbf0c7cc6a6a235d49bfe285b49e4a6b43eb52585e95583c40f6d419068",
         "opened": "2026-12-10T10:52:39",
         "last_red": "2026-12-10T10:52:39",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-tools-bus-client-proofs-test-a-slow-reply-inside-the-requests-bound-arrives",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-10T10:59:56",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "67398cbf0c7cc6a6a235d49bfe285b49e4a6b43eb52585e95583c40f6d419068"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

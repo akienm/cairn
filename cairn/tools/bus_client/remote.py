@@ -65,6 +65,12 @@ _START_WAIT_S = 15.0
 # A verb may run a slow device (the librarian answers in seconds, a request can wait on a
 # reply); the socket waits as long as the slowest caller already waited in-process.
 _TIMEOUT_S = 900.0
+# A REQUEST'S SOCKET WAITS THE REQUEST'S OWN BOUND (ticket de8daab5ae1f). Measured 2026-12-09:
+# a3ac9282bdfa asked with 3600 s, the socket gave up at the 900 s default with a bare 'timed out'
+# and no envelope id, and the green berth that landed meanwhile was never read. The socket now
+# waits the request's timeout plus this margin, so the bus's own id-bearing TimeoutError
+# (bus.request) always arrives first.
+_REPLY_MARGIN_S = 60.0
 # host:port — another box's bus. Two characters of host at least, so ``C:7419`` stays a path.
 _REMOTE_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.-]+:\d+$")
 _PORT_FILE = "bus.port"
@@ -611,6 +617,17 @@ def _replace(home: Path, live_root: str | None = None) -> dict | None:
     return reply
 
 
+def _socket_wait(request: dict) -> float:
+    """The socket bound for one request (ticket de8daab5ae1f): a call whose kwargs carry a
+    ``timeout`` waits that timeout plus _REPLY_MARGIN_S, never less than the default; any other
+    request waits the default."""
+    t = (request.get("kwargs") or {}).get("timeout") if request.get("op") == "call" else None
+    try:
+        return max(_TIMEOUT_S, float(t) + _REPLY_MARGIN_S) if t is not None else _TIMEOUT_S
+    except (TypeError, ValueError):
+        return _TIMEOUT_S
+
+
 class RemoteBus(DiagnosticBase):
     """A bus handle that is a socket to the instance's one bus process."""
 
@@ -623,21 +640,22 @@ class RemoteBus(DiagnosticBase):
         self._env = env   # the launch environment of a bus this handle starts (ticket 0c2c3f53c2be)
 
     def _call(self, request: dict) -> dict:
+        wait = _socket_wait(request)
         try:
-            reply = exchange(request, self._home)
+            reply = exchange(request, self._home, timeout=wait)
         except (FileNotFoundError, ConnectionRefusedError):
             if self._far is not None:
                 raise
             # No bus answers at this box's home: the command lazy-inits the system.
             ensure_bus(self._home, scratch=self._scratch, env=self._env)
-            reply = exchange(request, self._home)
+            reply = exchange(request, self._home, timeout=wait)
         if reply.get("stale") and self._far is not None:
             raise BusStale(f"the bus at {self._home} answered stale ({reply.get('root')}) — "
                            "a bus on another box is never replaced from here")
         if reply.get("stale"):
             _replace(self._home, reply.get("root"))
             ensure_bus(self._home, scratch=self._scratch, env=self._env)
-            reply = exchange(request, self._home)
+            reply = exchange(request, self._home, timeout=wait)
             if reply.get("stale"):
                 raise BusStale(f"the bus process still runs other code ({reply.get('root')})")
         if not reply.get("ok"):

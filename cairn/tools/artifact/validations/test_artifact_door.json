@@ -1,21 +1,20 @@
 [
   {
     "claim": "proof test_artifact_door.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-08T19:21:35",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-09T18:21:15",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "wall_s": 1.249,
-      "stdout_tail": "REMOVE and RENAME — through the door, deletions are journaled as absent\n  PASS  a removed record's last entry says absent\n  PASS  a journaled deletion passes the commit question\n  PASS  a rename leaves the old path absent and the new path journaled\nTHE HOOK — installed into a scratch clone, it blocks a commit made around the door\n  PASS  install-hook writes .git/hooks/pre-commit\n  PASS  test_the_hook_blocks_a_commit_made_around_the_door  — REFUSED — 1 record(s) staged around the artifact door (ticket 30531f6e1c5d). A record of truth chang\n  PASS  git commit of a journaled tree passes the hook  — artifact check: every staged record is journaled; the index verifies\n\nTHE TESTER'S HOOK — in a scratch cairn clone, the commit question runs first and blocks\n  PASS  test_the_tester_hook_asks_the_commit_question_before_the_reseal_ladder  — REFUSED — 1 record(s) staged around the artifact door (ticket 30531f6e1c5d). A record of truth chang\n  PASS  test_both_hook_teeth_hold_a_journaled_commit_passes_and_the_tester_hook_asks_first  — []\nTHE CHARTER AND THE PROBE — the tool carries its why and its watch beside the code\n  PASS  test_the_charter_stands_beside_the_code_and_names_this_proof  — intention+why.json: ['claim_provenance', 'component', 'entry', 'falsifier', 'filed_edges', 'gated_by']\n  PASS  test_the_probe_is_armed_with_carry_and_enough  — to=codemother horizon=1000\nTHE LIVE JOURNALS — cairn's index verifies, and the scratch world above never touched either\n  PASS  test_the_live_cairn_journal_verifies_from_genesis  — 1586 entries, faults=[]\n  PASS  test_a_scratch_world_never_reaches_the_live_journal  — 13478 → 13478 lines, 0 scratch entries\n\nGREEN",
+      "returncode": 1,
+      "wall_s": 1.419,
+      "stdout_tail": "  PASS  a removed record's last entry says absent\n  PASS  a journaled deletion passes the commit question\n  PASS  a rename leaves the old path absent and the new path journaled\nTHE HOOK — installed into a scratch clone, it blocks a commit made around the door\n  PASS  install-hook writes .git/hooks/pre-commit\n  PASS  test_the_hook_blocks_a_commit_made_around_the_door  — REFUSED — 1 record(s) staged around the artifact door (ticket 30531f6e1c5d). A record of truth chang\n  PASS  git commit of a journaled tree passes the hook  — artifact check: every staged record is journaled; the index verifies\n\nTHE TESTER'S HOOK — in a scratch cairn clone, the commit question runs first and blocks\n  PASS  test_the_tester_hook_asks_the_commit_question_before_the_reseal_ladder  — REFUSED — 1 record(s) staged around the artifact door (ticket 30531f6e1c5d). A record of truth chang\n  PASS  test_both_hook_teeth_hold_a_journaled_commit_passes_and_the_tester_hook_asks_first  — []\nTHE CHARTER AND THE PROBE — the tool carries its why and its watch beside the code\n  PASS  test_the_charter_stands_beside_the_code_and_names_this_proof  — intention+why.json: ['claim_provenance', 'component', 'entry', 'falsifier', 'filed_edges', 'gated_by']\n  PASS  test_the_probe_is_armed_with_carry_and_enough  — to=codemother horizon=1000\nTHE LIVE JOURNALS — cairn's index verifies, and the scratch world above never touched either\n  PASS  test_the_live_cairn_journal_verifies_from_genesis  — 1599 entries, faults=[]\n  PASS  test_a_scratch_world_never_reaches_the_live_journal  — 13750 → 13750 lines, 0 scratch entries\n\nRED — 1 failure(s)\n  - a scope CC forges to look like a desktop app STILL reads as cc — by ancestry",
       "stderr_tail": "",
       "teeth_green": [
-        "this proof's own process classifies as cc, akien or gate (it was started by one of them)  — cc /user.slice/user-1000.slice/user@1000.service/app.slice/superclaude-14470.scope",
-        "a process under a transient cairn-*.service reads as GATE  — cairn-proof-artifact-3060206.service",
-        "a scope CC forges to look like a desktop app STILL reads as cc — by ancestry  — 3060206",
+        "this proof's own process classifies as cc, akien or gate (it was started by one of them)  — cc /user.slice/user-1000.slice/session-8025.scope",
+        "a process under a transient cairn-*.service reads as GATE  — cairn-proof-artifact-387267.service",
         "a plain child of CC reads as cc",
-        "a live process in a login-session or desktop-app scope reads as AKIEN  — [(576699, 'akien'), (3059907, 'akien'), (802076, 'akien'), (3060063, 'akien')]",
+        "a live process in a login-session or desktop-app scope reads as AKIEN  — [(576699, 'akien'), (386908, 'akien'), (802076, 'akien'), (387184, 'akien')]",
         "no live hand-at-a-terminal process has a cc ancestor (the ancestry walk does not over-reach)",
         "test_the_three_caller_classes_measure_gate_cc_akien",
         "test_off_linux_the_linux_only_teeth_fail_by_name_not_by_crash",
@@ -52,7 +51,7 @@
         "test_hand_edit_parks_and_the_record_stays_at_its_journaled_bytes",
         "the park is listed",
         "the parked record carries the proposed bytes",
-        "approve from cc is REFUSED by measurement  — approve refused: the caller is cc (/user.slice/user-1000.slice/user@1000.service/app.slice",
+        "approve from cc is REFUSED by measurement  — approve refused: the caller is cc (/user.slice/user-1000.slice/session-8025.scope), and on",
         "the record still stands at its journaled bytes",
         "refuse discards the park",
         "parking an unchanged record is refused",
@@ -75,8 +74,10 @@
         "test_the_live_cairn_journal_verifies_from_genesis",
         "test_a_scratch_world_never_reaches_the_live_journal"
       ],
-      "teeth_red": [],
-      "test": "test-83fa9d26ff51",
+      "teeth_red": [
+        "a scope CC forges to look like a desktop app STILL reads as cc — by ancestry  — None"
+      ],
+      "test": "test-b709e63db763",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -102,20 +103,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
-          "CAIRN_USER": "2c1893c5e3f2"
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-83fa9d26ff51",
-      "source_fingerprint": "e6987083e3525d96acb4225ae51294d6b465e2d4a84b0615e6185cf5522aabb9",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b709e63db763",
+      "source_fingerprint": "43cf5d9c4703f20fda0ed9776985aa633ff9324eb47a4799903b5305b33217df",
       "fingerprint_closure": [
         "cairn/tools/artifact/__init__.py",
         "cairn/tools/artifact/__main__.py",
@@ -127,8 +121,8 @@
       "reached": {
         "cairn/devices/system_rackmount": "d1a571c67526f5bc7b11d3179f6db15a571f9ee95cf58cb875ed417bc52ff33a",
         "cairn/devices/system_rackmount/tools/host": "a1fc4f03112dbd4a560c4fcdddc025d2f3de98f1ffc33723bbdeddb1e93c7e09",
-        "cairn/devices/tester": "e42a21f1a25276f15d9aa55808c13e7d49f873b2b3fd1f591028252ece600566",
-        "cairn/tools/base": "0a0e87dfe2f9c005224122b88b7f6872d323476f7c0c243d899e58a89ac268eb",
+        "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470",
+        "cairn/tools/base": "9158b37378629286e6a9540fc3e692bf4f853f849c5ff18d80627ee098e36978",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
@@ -139,45 +133,36 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3060181-b3cpnq50/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-387161-yivgkp4i/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
           "paths": [
-            "logs/charter/0/20261209.022132.982015.charter_projector_append_entry.append_entry.json"
+            "logs/charter/0/20261210.012112.540278.charter_projector_append_entry.append_entry.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 190254142,
-          "disk_bytes": 255619072,
-          "entries": 25778,
+          "bytes": 191373571,
+          "disk_bytes": 257490944,
+          "entries": 26080,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-83fa9d26ff51/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b709e63db763/sealed"
       },
-      "reseal_closed": {
+      "reseal_ladder": {
         "proof_sha256": "05024bda85e54cb057b7dcaf0674d34d43f2b9b3e08ce973cebe484d4f45a0fb",
-        "opened": "2026-12-08T17:25:59",
-        "last_red": "2026-12-08T17:25:59",
+        "opened": "2026-12-09T18:21:15",
+        "last_red": "2026-12-09T18:21:15",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-tools-artifact-proofs-test-artifact-door",
-        "ruling": null,
-        "closed_at": "2026-12-08T19:21:35",
-        "closed_by": "cairn test --seal",
-        "closed_proof_sha256": "05024bda85e54cb057b7dcaf0674d34d43f2b9b3e08ce973cebe484d4f45a0fb"
-      },
-      "conditions_moved": {
-        "notified": "n-44634f001f8e",
-        "changed": [
-          "env"
-        ]
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

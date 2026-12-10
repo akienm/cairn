@@ -1,14 +1,14 @@
 [
   {
-    "claim": "proof test_a_crlf_checkout_stages_its_journal_lf_without_a_spawn_per_line.py passes under python3.exe",
+    "claim": "proof test_a_crlf_checkout_stages_its_journal_lf_without_a_spawn_per_line.py passes under python3",
     "caller": "cairn test",
-    "date": "2026-12-09T14:40:44",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
+    "date": "2026-12-09T18:20:58",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 10.718,
-      "stdout_tail": ".\n  ok   test_a_crlf_checkout_spawns_no_cat_file_per_unchanged_line\n.\n  ok   test_the_journal_for_the_commit_is_lf_and_equals_the_lf_reading\n.\n  ok   test_a_commit_after_a_crlf_pull_lands_fast_and_carries_no_cr\n                                                                      [100%]\n3 passed in 9.25s",
+      "wall_s": 1.417,
+      "stdout_tail": ".\n  ok   test_a_crlf_checkout_spawns_no_cat_file_per_unchanged_line\n.\n  ok   test_the_journal_for_the_commit_is_lf_and_equals_the_lf_reading\n.\n  ok   test_a_commit_after_a_crlf_pull_lands_fast_and_carries_no_cr\n                                                                      [100%]\n3 passed in 0.97s",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_crlf_checkout_spawns_no_cat_file_per_unchanged_line",
@@ -16,7 +16,7 @@
         "test_a_commit_after_a_crlf_pull_lands_fast_and_carries_no_cr"
       ],
       "teeth_red": [],
-      "test": "test-877eaa3c7519",
+      "test": "test-1e9b30d0aac1",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -38,24 +38,17 @@
       "conditions": {
         "proof": "b35ce4eec6e280a3cd53250633d21c255aebf38c097eeabb1889470a582a7eef",
         "fixtures": null,
-        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
-        "isolation": "none seal=open instance-seal=indeterminate",
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_TESTER_CALLER_CWD": "ad0b4de978ff",
-          "CAIRN_USER": "836de6cab5e5",
-          "CAIRN_VENV": "401de015ec34"
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
-      "killed": [
-        {
-          "unit": null,
-          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
-        }
-      ],
+      "killed": [],
       "returns": [],
-      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-877eaa3c7519",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1e9b30d0aac1",
       "source_fingerprint": "735a86ee787e1bc391116b16047d784041badee5883b761a623e9c1082e9da4a",
       "fingerprint_closure": [
         "cairn/tools/artifact/__init__.py",
@@ -73,38 +66,26 @@
       },
       "seals_read": [],
       "instance_seal": {
-        "verdict": "indeterminate",
-        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-386866-3bx0dkcd/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
-          "measured": false,
-          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
         },
         "scratch": {
-          "measured": false,
-          "why": "no instance swap was built for this run"
+          "measured": true,
+          "bytes": 191364876,
+          "disk_bytes": 257478656,
+          "entries": 26077,
+          "builds": 1,
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "skipped": "this run made no swap"
-      },
-      "reseal_closed": {
-        "proof_sha256": "b35ce4eec6e280a3cd53250633d21c255aebf38c097eeabb1889470a582a7eef",
-        "opened": "2026-12-09T14:30:34",
-        "last_red": "2026-12-09T14:30:34",
-        "passes": 1,
-        "rung": 3,
-        "trouble": "seal-red-cairn-tools-artifact-proofs-test-a-crlf-checkout-stages-its-journal-lf-without-a-spawn-per-line",
-        "ruling": null,
-        "closed_at": "2026-12-09T14:40:44",
-        "closed_by": "cairn test --seal",
-        "closed_proof_sha256": "b35ce4eec6e280a3cd53250633d21c255aebf38c097eeabb1889470a582a7eef"
-      },
-      "conditions_moved": {
-        "notified": "n-0791102b97bb",
-        "changed": [
-          "env"
-        ]
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-1e9b30d0aac1/sealed"
       },
       "hollow": {
         "386108baad6e": {
@@ -115,9 +96,6 @@
           ]
         }
       },
-      "hollow_fingerprint": {
-        "386108baad6e": "735a86ee787e1bc391116b16047d784041badee5883b761a623e9c1082e9da4a"
-      },
       "hollow_anchor": {
         "386108baad6e": {
           "anchor_rule": "journal",
@@ -125,6 +103,9 @@
           "anchor_first_build": "c4b2bf8554dddd1af410e7e4bfc8332f79fb9091",
           "commit": "e861cb8a73392281d6f971ea452db9226bfd1f05"
         }
+      },
+      "hollow_fingerprint": {
+        "386108baad6e": "735a86ee787e1bc391116b16047d784041badee5883b761a623e9c1082e9da4a"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

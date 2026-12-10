@@ -180,7 +180,7 @@ class StageGate(DiagnosticBase):
         hyps = json.loads(self._berth(validate["hypothesize_ref"]).read_text(encoding="utf-8")
                           ).get("hypotheses") or []
         runs: dict[str, dict] = {}
-        dispositions, lacks, late = [], [], []
+        dispositions, lacks = [], []
         for h in hyps:
             command = V.extract_command(h.get("instrument"), V.CAIRN_ROOT)
             if command is None:
@@ -190,32 +190,25 @@ class StageGate(DiagnosticBase):
             if command not in runs:
                 runs[command] = runner(command, timeout_s=600, cwd=V.CAIRN_ROOT)
             run = runs[command]
-            if run.get("timed_out"):
-                # a run past its bound is no reading, so it kills nothing (ticket 3ce80846870f)
-                late.append("hypothesis %r ran %r for %ss and did not finish (bound %ss)"
-                            % (h.get("piece"), command, run.get("seconds"), run.get("timeout_s")))
-                continue
-            met = run.get("exit") == 0
+            met = not run.get("timed_out") and run.get("exit") == 0
             # a run failing only on teeth this host cannot run is read from the seal of the host
             # that ran them, through verdict's own reader (ticket 7a275507818e, RULE 1)
             host_read = (V.host_bound_reading(command, run.get("fail_lines"), V.CAIRN_ROOT)
-                         if not met else None)
+                         if not met and not run.get("timed_out") else None)
             d = {"piece": h.get("piece"), "expect": h.get("expect"),
                  "disposition": "confirmed" if met or host_read else "killed",
                  "by": f"{command} exited {run.get('exit')}"
+                       + (" (timed out)" if run.get("timed_out") else "")
                        + (f" — read from the seal of {host_read.get('seal_date')}" if host_read else "")}
             if host_read:
                 d["host_read"] = host_read
             dispositions.append(d)
-        # An instrument with no reading refuses in the verdict's not-run family, each under its own
-        # check, and never fails the ticket (ticket 3ce80846870f; measured 2026-12-09: 016e15f25c8b
+        # An instrument with no command to run refuses in the verdict's not-run family, under its
+        # own check, and never fails the ticket (ticket 3ce80846870f; measured 2026-12-09: 016e15f25c8b
         # went to FIXME on a hypothesis 'carries no runnable command' raised here as a ValueError).
         if lacks:
             raise V.InstrumentUnrunnable("verdict artifact refused — no command could be run for: "
                                          + "; ".join(lacks))
-        if late:
-            raise V.InstrumentTimedOut("verdict artifact refused — TIMEOUT, not disagreement: "
-                                       + "; ".join(late))
         return dict(packet, dispositions=dispositions)
 
     # --- the verb -----------------------------------------------------------

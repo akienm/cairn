@@ -1,0 +1,110 @@
+[
+  {
+    "claim": "proof test_a_request_carries_the_envelope_id_its_asker_minted.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-10T11:40:18",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.275,
+      "stdout_tail": "  RED   a_given_id_is_the_envelopes_id_its_reply_and_its_timeout: AssertionError: an answered ask given an id raised TypeError(\"BusDevice.request() got an unexpected keyword argument 'envelope_id'\")\n  RED   a_malformed_id_is_refused_and_nothing_is_posted: AssertionError: id 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF' gave {'raised': TypeError(\"BusDevice.request() got an unexpected keyword argument 'envelope_id'\")}, not a ValueError\n  RED   an_id_the_bus_already_holds_is_refused_and_nothing_is_posted: AssertionError: the first ask under 2e0f68ee4e114307b3a0e382b441c862 raised TypeError(\"BusDevice.request() got an unexpected keyword argument 'envelope_id'\")\n  green no_id_given_mints_a_distinct_one_as_before\n1 passed, 3 failed out of 4",
+      "stderr_tail": "",
+      "teeth_green": [
+        "no_id_given_mints_a_distinct_one_as_before"
+      ],
+      "teeth_red": [
+        "a_given_id_is_the_envelopes_id_its_reply_and_its_timeout: AssertionError: an answered ask given an id raised TypeError(\"BusDevice.request() got an unexpected keyword argument 'envelope_id'\")",
+        "a_malformed_id_is_refused_and_nothing_is_posted: AssertionError: id 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF' gave {'raised': TypeError(\"BusDevice.request() got an unexpected keyword argument 'envelope_id'\")}, not a ValueError",
+        "an_id_the_bus_already_holds_is_refused_and_nothing_is_posted: AssertionError: the first ask under 2e0f68ee4e114307b3a0e382b441c862 raised TypeError(\"BusDevice.request() got an unexpected keyword argument 'envelope_id'\")"
+      ],
+      "test": "test-45b49aff4eba",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "b040581920262770fd0cfaa7f81cd130821bd5047c8d778a6e59513ff19cbaa5",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-45b49aff4eba",
+      "source_fingerprint": "bb6ee5500c21a9d0065918fe6520154164a3555955ed9f9aa0cc2232ae092f23",
+      "fingerprint_closure": [
+        "cairn/devices/cairn/machines/bus/__init__.py",
+        "cairn/devices/cairn/machines/bus/bus.py",
+        "cairn/devices/cairn/machines/bus/proofs/test_a_request_carries_the_envelope_id_its_asker_minted.py"
+      ],
+      "reached": {
+        "cairn/devices/cairn": "04e388181a88cda8dc1bcf38ae65383b75c77623b2ace6fc4857ba5893806321",
+        "cairn/devices/db_domain": "5fc87458830351bf8b2f4604046d1f0b743313a71f7218b03c430df14ab8e762",
+        "cairn/devices/db_domain/tools/client": "d426d702f00420ed34bd9a469a56dd59ec03179eb35ab3b94a4631aabaf8104f",
+        "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470",
+        "cairn/tools/base": "9158b37378629286e6a9540fc3e692bf4f853f849c5ff18d80627ee098e36978",
+        "cairn/tools/system_word": "2df2df380738b7bcf1abb7ba35fc425cae2f795278d280db4d98088a6ca282e7"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-675231-zj5t27zx/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 6,
+          "paths": [
+            "logs/bus/0/20261210.184017.222045.BusDevice.post.json",
+            "logs/bus/0/20261210.184017.222856.BusDevice.post.json",
+            "logs/bus/0/20261210.184017.223062.BusDevice.delivered.json",
+            "logs/bus/0/20261210.184017.223495.BusDevice.post.json",
+            "logs/bus/0/20261210.184017.223685.BusDevice.post.json",
+            "logs/bus/0/20261210.184017.223851.BusDevice.delivered.json"
+          ],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 191572328,
+          "disk_bytes": 257769472,
+          "entries": 26117,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-45b49aff4eba/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "b040581920262770fd0cfaa7f81cd130821bd5047c8d778a6e59513ff19cbaa5",
+        "opened": "2026-12-10T11:40:19",
+        "last_red": "2026-12-10T11:40:19",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-cairn-machines-bus-proofs-test-a-request-carries-the-envelope-id-its-asker-minted",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

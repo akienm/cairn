@@ -1,0 +1,103 @@
+[
+  {
+    "claim": "proof test_a_remote_request_carries_the_id_it_minted.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-10T12:37:37",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.52,
+      "stdout_tail": "____________ test_a_transport_failure_mid_wait_carries_the_sent_id _____________\n\n    def test_a_transport_failure_mid_wait_carries_the_sent_id():\n        for fail, kind in ((TimeoutError(\"timed out\"), TimeoutError),\n                           (ConnectionResetError(104, \"Connection reset by peer\"), ConnectionResetError),\n                           (BrokenPipeError(32, \"Broken pipe\"), BrokenPipeError)):\n            reply, exc, seen = _asked(fail)\n            assert isinstance(exc, kind), f\"a wire raising {fail!r} reached the asker as {reply!r} / {exc!r}\"\n            eid = _sent(seen)\n>           assert eid and getattr(exc, \"envelope_id\", None) == eid, (\n                f\"{kind.__name__} carries envelope_id={getattr(exc, 'envelope_id', 'absent')!r}, \"\n                f\"the wire was sent {eid!r}\")\nE           AssertionError: TimeoutError carries envelope_id='absent', the wire was sent None\nE           assert (None)\n\ntest_a_remote_request_carries_the_id_it_minted.py:100: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_remote_request_carries_the_id_it_minted.py::test_a_remote_request_sends_the_id_it_minted_or_was_given\nFAILED test_a_remote_request_carries_the_id_it_minted.py::test_a_transport_failure_mid_wait_carries_the_sent_id\n2 failed in 0.06s",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "test_a_remote_request_sends_the_id_it_minted_or_was_given",
+        "test_a_transport_failure_mid_wait_carries_the_sent_id",
+        "test_a_remote_request_carries_the_id_it_minted"
+      ],
+      "test": "test-d10eb19478fc",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "4565b0f1b810a975e23a63232ad9d4f29fd82d754f2e4486af6704d5d6bf186b",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d10eb19478fc",
+      "source_fingerprint": "67b557268e5719254a1501701f452d178057f8e0f6c28d1ced9e4aafe7511e2f",
+      "fingerprint_closure": [
+        "cairn/tools/bus_client/__init__.py",
+        "cairn/tools/bus_client/bus_client.py",
+        "cairn/tools/bus_client/proofs/test_a_remote_request_carries_the_id_it_minted.py",
+        "cairn/tools/bus_client/remote.py"
+      ],
+      "reached": {
+        "cairn/devices/recovery/tools/house_root": "025c8f21d811e32a8cc9a01d3b3a1a72ec3c690a94680a48832f99b19460b53f",
+        "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470",
+        "cairn/tools/base": "9158b37378629286e6a9540fc3e692bf4f853f849c5ff18d80627ee098e36978",
+        "cairn/tools/proof_coverage": "fac475ab797971ee3a9228aa321204b58e66cf5cd10b8440ff755383023c50d7",
+        "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
+        "cairn/tools/system_word": "2df2df380738b7bcf1abb7ba35fc425cae2f795278d280db4d98088a6ca282e7",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-804642-k8wziszr/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 191662951,
+          "disk_bytes": 257880064,
+          "entries": 26130,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d10eb19478fc/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "4565b0f1b810a975e23a63232ad9d4f29fd82d754f2e4486af6704d5d6bf186b",
+        "opened": "2026-12-10T12:37:38",
+        "last_red": "2026-12-10T12:37:38",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-tools-bus-client-proofs-test-a-remote-request-carries-the-id-it-minted",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

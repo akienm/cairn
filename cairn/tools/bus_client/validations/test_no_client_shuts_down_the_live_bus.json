@@ -2,24 +2,22 @@
   {
     "claim": "proof test_no_client_shuts_down_the_live_bus.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-10T11:02:12",
+    "date": "2026-12-10T11:22:52",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.435,
-      "stdout_tail": "    \n        monkeypatch.setattr(remote, \"exchange\", exchange)\n        monkeypatch.setattr(remote, \"_spawn\", no_spawn)\n        if hasattr(remote, \"_house_file\"):  # ticket 08597a245068: a standing declaration outranks the env\n            monkeypatch.setattr(remote, \"_house_file\", lambda: Path(\"/nonexistent/testing-a3-no-declaration.json\"))\n        monkeypatch.setattr(remote.subprocess, \"run\",\n                            lambda args, *a, **k: remote.subprocess.CompletedProcess(args, 1, \"\", \"\"))\n        if house is None:\n            monkeypatch.delenv(_ENV, raising=False)\n            monkeypatch.setattr(remote.importlib.metadata, \"distribution\", no_distribution)\n>           assert remote._house_root() is None, \"testing-a3: the house root still resolves\"\nE           AssertionError: testing-a3: the house root still resolves\nE           assert PosixPath('/home/akien/dev/src/cairn') is None\nE            +  where PosixPath('/home/akien/dev/src/cairn') = <function _house_root at 0x7d5b313db5e0>()\nE            +    where <function _house_root at 0x7d5b313db5e0> = <module 'cairn.tools.bus_client.remote' from '/home/akien/dev/src/cairn/cairn/tools/bus_client/remote.py'>._house_root\n\ntest_no_client_shuts_down_the_live_bus.py:77: AssertionError\n=========================== short test summary info ============================\nFAILED test_no_client_shuts_down_the_live_bus.py::test_no_house_root_and_the_callers_own_root_sends_no_shutdown\n1 failed, 3 passed in 0.06s",
+      "returncode": 0,
+      "wall_s": 0.335,
+      "stdout_tail": ".\n  ok   test_the_house_roots_client_sends_no_shutdown\n.\n  ok   test_ensure_bus_sends_no_shutdown_at_the_live_home\n.\n  ok   test_no_house_root_and_the_callers_own_root_sends_no_shutdown\n.\n  ok   test_a_scratch_home_is_still_replaced\n                                                                     [100%]\n4 passed in 0.04s",
       "stderr_tail": "",
       "teeth_green": [
         "test_the_house_roots_client_sends_no_shutdown",
         "test_ensure_bus_sends_no_shutdown_at_the_live_home",
+        "test_no_house_root_and_the_callers_own_root_sends_no_shutdown",
         "test_a_scratch_home_is_still_replaced"
       ],
-      "teeth_red": [
-        "test_no_house_root_and_the_callers_own_root_sends_no_shutdown",
-        "test_no_client_shuts_down_the_live_bus"
-      ],
-      "test": "test-a04cc5ca7f2d",
+      "teeth_red": [],
+      "test": "test-1c5186545305",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -39,19 +37,20 @@
         }
       },
       "conditions": {
-        "proof": "ce409d10c77725543dcf21eb5b653da2c668f044cec96558d0447cb5a31c4941",
+        "proof": "ae23fa22ca12523e403c021694220f321a499aab6ba61b4eca6345d62018c677",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a04cc5ca7f2d",
-      "source_fingerprint": "789b10dd3ea2ad2c16220e2d961787e61a4a2a85920afa4539521c155396f84e",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1c5186545305",
+      "source_fingerprint": "e6522baa4da8b5adde5e14dec5581fd5e5527bc1bccd5a75b702124d8c88debc",
       "fingerprint_closure": [
         "cairn/tools/bus_client/__init__.py",
         "cairn/tools/bus_client/bus_client.py",
@@ -70,7 +69,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-612402-8i53xbkp/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-642541-y3jw6rdb/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -79,25 +78,36 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 191493534,
-          "disk_bytes": 257642496,
-          "entries": 26094,
+          "bytes": 191544270,
+          "disk_bytes": 257712128,
+          "entries": 26104,
           "builds": 1,
-          "reuses": 14
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a04cc5ca7f2d/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-1c5186545305/sealed"
       },
-      "reseal_ladder": {
+      "reseal_ruling": "fe659025ec2b",
+      "reseal_closed": {
         "proof_sha256": "ce409d10c77725543dcf21eb5b653da2c668f044cec96558d0447cb5a31c4941",
         "opened": "2026-12-10T11:07:26",
         "last_red": "2026-12-10T11:07:26",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-tools-bus-client-proofs-test-no-client-shuts-down-the-live-bus",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-10T11:22:52",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "ae23fa22ca12523e403c021694220f321a499aab6ba61b4eca6345d62018c677"
+      },
+      "conditions_moved": {
+        "notified": "n-b4e3ea2ef79f",
+        "changed": [
+          "env",
+          "proof"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

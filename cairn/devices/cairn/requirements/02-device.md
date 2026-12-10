@@ -40,6 +40,13 @@
         2026-12-07), so recovery declares the house root and publishes the
         house_root reader, the one way another device reads that declaration
         (ticket 9376fc60cdcf). - akienasus_cc_0
+    - 2.3.7.2 A shared tool is not an exception to 2.3.7, because using a tool is
+      not talking to a device: a tool has users, not an owner (Law 6). So
+      superclaude's launcher (bypass permissions on, hence the name) reads the
+      hostname with the same tool the system device uses, at any time, bus up or
+      down, and Recovery reaches the system's tools the same way (6.6.3.8). The
+      reasons listed under 2.3.7.1 say why a device publishes a client, not when
+      a caller may use it. Q#277, open-e5b6bddc0954. - akiendelllinux_orchestrator
         2.3.8Every device has the panes the base shim defines
         (17.1.3.5.2), drawn by the web server (15):
     - 2.3.8.1 status: lights, switches, values.

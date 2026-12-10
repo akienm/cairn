@@ -267,8 +267,15 @@ class Ticket(DiagnosticBase):
             reply = participant.request(to=GATE_HOLDER, verb=verb, body=sent, timeout=timeout,
                                         why=f"ticket {tid} asks to be queued at {gate}")
             body = dict((reply or {}).get("body") or {})
-        except TimeoutError as exc:
-            body = {"error": str(exc)}
+        except (TimeoutError, ConnectionError) as exc:
+            # A socket reset or closed mid-wait is the same unknown as a timeout once the ask was
+            # posted: the bus client carries the id it minted on either (9c466bb5816c), so the
+            # ticket reads its record for that envelope's berth (ticket 4257e6db8d6a). A connection
+            # error carrying no id never reached a bus, and still raises as before.
+            if not isinstance(exc, TimeoutError) and not getattr(exc, "envelope_id", None):
+                raise
+            body = {"error": f"{type(exc).__name__}: {exc}" if not isinstance(exc, TimeoutError)
+                    else str(exc)}
             if before is not None:
                 # The ask names its own envelope (bus.request, 5b1d0e7c2a94), so the ticket settles
                 # only on the berth that envelope asked for, never on an earlier ask's (c3a97b5e1f08).

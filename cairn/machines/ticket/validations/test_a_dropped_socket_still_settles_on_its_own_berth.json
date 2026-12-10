@@ -2,19 +2,19 @@
   {
     "claim": "proof test_a_dropped_socket_still_settles_on_its_own_berth.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-10T13:01:50",
+    "date": "2026-12-10T13:07:16",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.647,
-      "stdout_tail": "FAIL test_a_dropped_socket_settles_only_on_its_own_envelopes_berth: AssertionError: a socket dropped mid-wait escaped queueme as ConnectionResetError: ConnectionResetError(104, 'Connection reset by peer'); the ticket never read its own envelope's berth\n1 FAILED",
+      "returncode": 0,
+      "wall_s": 2.986,
+      "stdout_tail": "ok test_a_dropped_socket_settles_only_on_its_own_envelopes_berth\nPASS",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_a_dropped_socket_settles_only_on_its_own_envelopes_berth"
       ],
-      "test": "test-712546a6edbc",
+      "teeth_red": [],
+      "test": "test-a69c52293026",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -45,8 +45,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-712546a6edbc",
-      "source_fingerprint": "fea5796851cd91f4f7aebaeb8698162ac570ce173a04b80ac441aa1d56b1a13c",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a69c52293026",
+      "source_fingerprint": "4e73eb9df03901d7986fbcfc7d51a824cbff3d99ef59e9bdfe17b2fdb49e8c35",
       "fingerprint_closure": [
         "cairn/machines/ticket/__init__.py",
         "cairn/machines/ticket/proofs/test_a_dropped_socket_still_settles_on_its_own_berth.py",
@@ -66,7 +66,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-852989-kk2zoz6z/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-873100-ozgcv5ge/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -75,25 +75,28 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 191686434,
-          "disk_bytes": 257933312,
-          "entries": 26139,
+          "bytes": 191695839,
+          "disk_bytes": 257961984,
+          "entries": 26146,
           "builds": 1,
-          "reuses": 0
+          "reuses": 4
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-712546a6edbc/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a69c52293026/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "09fa762be0e19d2736d877f45a73b5b4b7762e037ec01d40a6cb7a96bb5d7c00",
         "opened": "2026-12-10T13:01:50",
         "last_red": "2026-12-10T13:01:50",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-machines-ticket-proofs-test-a-dropped-socket-still-settles-on-its-own-berth",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-10T13:07:16",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "09fa762be0e19d2736d877f45a73b5b4b7762e037ec01d40a6cb7a96bb5d7c00"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

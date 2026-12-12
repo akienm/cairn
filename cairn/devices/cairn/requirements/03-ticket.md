@@ -110,9 +110,13 @@
     - 3.4.3.6 They show on the operator's to-do list (7.3.6).
     - 3.4.3.7 They live inside the Recovery device (6.3.4), since recovery has to
       work when other things don't.
-    - 3.4.3.8 A trouble ticket is a work order. Whoever fixed it reports the fix to
+    - 3.4.3.8 A trouble is a diagnostic, not a work order. CC's shim converts
+      each trouble into a fixit ticket that points at it, so troubles don't
+      pile up in an inbox CC can only absorb so much of; CC goes over each
+      fixit to prove it valid, and from then on the fixit is ordinary
+      workflow (Akien, 2026-12-12). Whoever fixed it reports the fix to
       the originator (the device or machine that raised it), and the
-      originator marks it fixed. A trouble that comes back is not designed
+      originator marks it fixed. - akiendelllinux_cc_orchestrator A trouble that comes back is not designed
       for yet; if recurrent problems appear, we'll explore that.
   - 3.4.4 Task Ticket: work the system needs done that does not change code, eg
     deploying our environment onto a second computer to use its compute.

@@ -2,27 +2,38 @@
   {
     "claim": "proof test_no_cc_proof_spawns_a_bare_bash.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-06T14:30:00",
+    "date": "2026-12-12T16:20:58",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "wall_s": 0.132,
-      "stdout_tail": "no cc proof builds a bare bash argv\n  PASS  test_no_cc_proof_builds_a_bare_bash_argv\nthe edited proofs name the host's bash\n  PASS  test_the_edited_proofs_name_the_hosts_bash",
+      "returncode": 1,
+      "wall_s": 0.107,
+      "stdout_tail": "  FAIL  test_no_cc_proof_builds_a_bare_bash_argv\n        AssertionError: bare 'bash' argv list(s): ['test_the_session_hook_says_one_line_and_the_shim_says_the_rest.py:95']\nthe edited proofs name the host's bash\n  PASS  test_the_edited_proofs_name_the_hosts_bash",
       "stderr_tail": "",
       "teeth_green": [
-        "test_no_cc_proof_builds_a_bare_bash_argv",
         "test_the_edited_proofs_name_the_hosts_bash"
       ],
-      "teeth_red": [],
-      "test": "test-3ad2d66b68bb",
+      "teeth_red": [
+        "test_no_cc_proof_builds_a_bare_bash_argv"
+      ],
+      "test": "test-6f9cb3954edd",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "5481731730185edea81e7c2f44707d13f929e77c0bb9603f69c91a187aa465a8",
@@ -36,11 +47,11 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-3ad2d66b68bb",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-6f9cb3954edd",
       "scans": [
         "cairn/devices/cc/proofs/test_*.py"
       ],
-      "source_fingerprint": "78053fa23e56b5b9ec22ea64cce07f89efc037eaf5d63f892dc9e07d625779f0",
+      "source_fingerprint": "3fe4efde421bca8e3f836e39e03f79c7bc3abacf4652b5caf849dc6e26d46039",
       "fingerprint_closure": [
         "cairn/devices/cc/proofs/test_a_build_revert_restores_changed_files_and_drops_added_ones.py",
         "cairn/devices/cc/proofs/test_a_chart_waits_as_long_as_a_gate_can_take.py",
@@ -75,17 +86,18 @@
         "cairn/devices/cc/proofs/test_the_cc_device_names_its_host_through_the_system_device.py",
         "cairn/devices/cc/proofs/test_the_prove_and_close_refuse_an_unready_hollow_before_crossing.py",
         "cairn/devices/cc/proofs/test_the_restart_probe_is_armed.py",
+        "cairn/devices/cc/proofs/test_the_session_hook_says_one_line_and_the_shim_says_the_rest.py",
         "cairn/devices/cc/proofs/test_the_shim_delivers_mail.py",
         "cairn/devices/cc/proofs/test_the_voyage_scripts_leave_the_commons_to_its_writer.py",
         "cairn/devices/cc/proofs/test_tmux_mode.py"
       ],
       "reached": {
-        "cairn/devices/tester": "7c2a1859cc87d158b71bea64d4b58efdc0c8c6ca0f2ea525c5f56056e582d011"
+        "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3232434-r_h604cg/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1565705-tmymgxub/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -94,16 +106,25 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 164580116,
-          "disk_bytes": 225308672,
-          "entries": 23617,
+          "bytes": 191967865,
+          "disk_bytes": 258314240,
+          "entries": 26184,
           "builds": 1,
-          "reuses": 3
+          "reuses": 1
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-3ad2d66b68bb/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-6f9cb3954edd/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "5481731730185edea81e7c2f44707d13f929e77c0bb9603f69c91a187aa465a8",
+        "opened": "2026-12-12T16:26:34",
+        "last_red": "2026-12-12T16:26:34",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-cc-proofs-test-no-cc-proof-spawns-a-bare-bash",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_slate.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-12T16:31:48",
+    "caller": "cairn test",
+    "date": "2026-12-12T16:34:10",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 13.502,
+      "wall_s": 14.148,
       "stdout_tail": "  ok   picks the later WRITTEN_AT\n  ok   does NOT pick the alphabetically-last filename\n  ok   no ambiguity warning when the winner is stamped\n  ok   exit 0\n\n    ...and an unstamped record of the same day ranks below a stamped one\n  ok   stamped still wins\n  ok   unstamped does not win\n\n    ...and a day of only-unstamped slates is named as a guess, not an answer\n  ok   says the ranking fell back to filename order\n  ok   names how many slates share the date\n  ok   still restores a slate\n  ok   still exit 0\n\n    ...and a lone unstamped slate does not cry ambiguity\n  ok   no warning for a lone unstamped slate\n  ok   restores it\n\n96/96 green",
       "stderr_tail": "",
       "teeth_green": [
@@ -100,7 +100,7 @@
         "restores it"
       ],
       "teeth_red": [],
-      "test": "test-e50134ea0bef",
+      "test": "test-a6f6359421ff",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -126,12 +126,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e50134ea0bef",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a6f6359421ff",
       "source_fingerprint": "3b1e5794516273cd12698e67517e1f3673be0288b7a4857f740ee4b8408484ce",
       "fingerprint_closure": [
         "bin/cmd/slate",
@@ -157,7 +158,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1586819-k0brw6vn/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1589068-5yk7a04k/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -166,16 +167,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 191999850,
+          "bytes": 192001286,
           "disk_bytes": 258359296,
           "entries": 26192,
           "builds": 1,
-          "reuses": 2
+          "reuses": 1
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e50134ea0bef/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a6f6359421ff/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

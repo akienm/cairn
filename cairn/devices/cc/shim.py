@@ -272,28 +272,243 @@ def _item(kind: str, text: str, read_at: str, priority: int = 50) -> dict:
 
 
 def _brief_fixits(root: Path) -> list[dict]:
+    """Each converted fixit CC has not judged yet, then one line for the live troubles that
+    have no fixit (the next ``cairn cc brief`` casts them, ticket 2c2e8f58a1c6)."""
+    out = []
+    for fixit, rec in _fixit_ledger(root).items():
+        if rec.get("verdict"):
+            continue
+        out.append(_item("fixit", f"fixit {fixit} from trouble {rec.get('trouble', '?')}: validate it",
+                         f"CairnCommons/tickets/{fixit}-*.json", int(rec.get("priority", 50))))
+    for refused in _CAST_REFUSED:
+        out.append(_item("fixit", f"trouble {refused['trouble']} could not be cast as a fixit: "
+                                  f"{'; '.join(refused['lacks'])[:300]}", refused["path"]))
+    store = _trouble_store()
+    have = {rec.get("trouble") for rec in _fixit_ledger(root).values()}
+    n = sum(1 for t in _live_troubles(store) if t["id"] not in have)
+    if n:
+        out.append(_item("fixit", f"{n} live trouble(s), no fixit cast for them yet: "
+                                  "cairn cc brief casts them", store))
+    return out
+
+
+# ── troubles become fixits (ticket 2c2e8f58a1c6) ──────────────────────────
+# Akien 2026-12-12: "instead of having trouble tickets piling up, they have to be converted to
+# fix-it tickets. That can be done automatically by the shim. And then they need to be gone over
+# by you to prove that they're valid. But once they're fix it tickets, they become part of your
+# workflow." So, when CC asks what it needs to know (``cairn cc brief``, an event and never the
+# pulse, outline 5.8.3.4.3), each live trouble with no fixit in the ledger is cast as ONE bug
+# fixit at THINKME (design: not workflow until CC validates it). The ledger is append-only, one
+# JSON line per act, and folds by fixit. CC's verdict (``python3 -m cairn.devices.cc.shim fixit
+# <id> valid <proof> | not-valid <why>``): valid needs a proof sealed red on disk (outline
+# 17.11.7.2) and crosses the fixit to TICKETME naming that proof in ``fixes``; not valid leaves it
+# at design with the why in ``fixme`` (outline 3.3.4). The trouble itself is never touched: it
+# stays live until its originator marks it fixed (3.4.3.8), and troubles are read only through
+# the trouble lane's published store tool (RULE 1).
+#
+# Where the doors write: None is the live default each door picks for itself; a proof points
+# them at scratch.
+FIXIT_ROOTS: dict = {"tickets": None, "berths": None, "trace": None, "repo": None, "commons": None}
+FIXIT_WORKFLOW = "bug@v1: [THINKME:waiting] -> TICKETME -> BUILDME -> PROVEME -> PROVED"
+_STORE_TOOL = "cairn/devices/trouble/tools/store/store.py"
+_CAST_REFUSED: list[dict] = []      # this process's refused casts, briefed so none is lost
+
+
+def _fixit_ledger(root: Path) -> dict:
+    """The ledger folded by fixit: each fixit's records merged in order (a verdict line marks it
+    judged). A torn line raises, so the briefing names the fixits source unreadable."""
     ledger = root / _FIXIT_LEDGER
-    if ledger.exists():
-        out = []
-        for line in ledger.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            rec = json.loads(line)
-            if rec.get("verdict"):
-                continue
-            fixit = rec.get("fixit", "?")
-            out.append(_item("fixit", f"fixit {fixit} from trouble {rec.get('trouble', '?')}: validate it",
-                             f"CairnCommons/tickets/{fixit}-*.json",
-                             int(rec.get("priority", 50))))
+    out: dict = {}
+    if not ledger.exists():
         return out
-    # No fixit has been cast yet (2c2e8f58a1c6 casts them): the live troubles stand in.
-    from cairn.tools.operator_inbox.inbox import read_troubles
-    data = read_troubles(path=os.environ.get("CAIRN_TROUBLES_DIR") or None)
-    n = data["live_count"]
-    if not n:
-        return []
-    where = os.environ.get("CAIRN_TROUBLES_DIR") or "cairn trouble live"
-    return [_item("fixit", f"{n} live trouble(s), no fixit cast for them yet", where)]
+    for line in ledger.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            rec = json.loads(line)
+            out.setdefault(rec.get("fixit", "?"), {}).update(rec)
+    return out
+
+
+def _ledger_append(root: Path, rec: dict) -> None:
+    root.mkdir(parents=True, exist_ok=True)
+    with open(root / _FIXIT_LEDGER, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps({**rec, "at": datetime.now(timezone.utc).isoformat()}) + "\n")
+
+
+def _trouble_store() -> Path:
+    from cairn.devices.trouble.tools.store import store
+    env = os.environ.get("CAIRN_TROUBLES_DIR")
+    return Path(env) if env else store.store_root()
+
+
+def _live_troubles(top: Path) -> list[dict]:
+    """Every live trouble, whole (its occurrences too), through the store tool."""
+    from cairn.devices.trouble.tools.store import store
+    store.live(root=top)                       # an absent store raises: absent is not zero
+    return [t for t in store.listing(top) if t.get("standing", store.LIVE) == store.LIVE]
+
+
+def _sorted_door():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("_cc_sorted_door",
+                                                  _CAIRN_ROOT / "skills" / "sorted" / "door.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _cast_fixit(trouble: dict, path: Path, box: str) -> str:
+    """Cast one bug fixit for ``trouble`` through the sorted door and the casting door; returns
+    its id. Raises the door's refusal."""
+    from datetime import date
+    from cairn.tools.base.transitions import cast_ticket
+    tid = str(trouble["id"])
+    first = (trouble.get("occurrences") or [{}])[0]
+    detail = json.dumps(first, default=str)[:1500] if first else "no occurrence recorded"
+    title = f"the trouble {tid} is fixed"
+    because = f"none, because converted by CC's shim from {path} on {box} (read through {_STORE_TOOL})"
+    how = (f"Diagnostic: trouble {tid} on box {box}, {path}. Validate it first: name a proof that "
+           f"reproduces it, sealed red on disk (python3 -m cairn.devices.cc.shim fixit <id> valid "
+           f"<proof>), or send it back to design naming why (python3 -m cairn.devices.cc.shim fixit "
+           f"<id> not-valid \"<why>\"). Then fix it until that proof seals green; at PROVED report "
+           f"the fix to the trouble's originator, who marks it fixed (outline 3.4.3.8). The shim "
+           f"never clears the trouble.")
+    packet = {
+        "skill": "sorted", "title": title,
+        "assumption_check": f"Measured by the trouble lane: {tid} stands live; first detail: {detail[:400]}",
+        "builder_check": how, "children": because,
+        "collision_check": f"none: the shim casts one fixit per trouble, keyed by trouble id in "
+                           f"~/.cairn/devices/cc/0/{_FIXIT_LEDGER}",
+        "disposition": "cast", "exit": "routed_forward",
+        "falsifier_check": "1 outcome: the proof that reproduces the trouble seals green",
+        "gates_bound": "bug: BUILDME entry gate (a fixit names its red, 17.11.7.2), PROVEME build "
+                       "gate, PROVED exit gate",
+        "missing_check": f"cast by CC's shim (ticket 2c2e8f58a1c6) from {path}; CC validates it before "
+                         f"it is workflow",
+        "node_class": "bug", "questions": because, "task_or_ticket": "ticket",
+        "watchme": because, "workflow": FIXIT_WORKFLOW,
+        "bullets": [{"text": f"trouble {tid} converted to a fixit for CC to validate", "stratum": "code"}],
+    }
+    door = _sorted_door()
+    fired = door.fire(packet, berths=FIXIT_ROOTS["berths"], trace_root=FIXIT_ROOTS["trace"],
+                      repo=FIXIT_ROOTS["repo"] or _CAIRN_ROOT, commons=FIXIT_ROOTS["commons"])
+    if not fired.get("berth"):
+        raise RuntimeError(f"the sorted door recorded no berth: {fired}")
+    fid = uuid.uuid4().hex[:12]
+    when = str(trouble.get("first_seen") or "")[:10] or date.today().isoformat()
+    doc = {
+        "id": fid, "title": title, "date": date.today().isoformat(), "owner": "CC",
+        "owning_intention": "cairn/devices/cc/intention+why.json",
+        "intention": f"the fault trouble {tid} diagnoses is fixed, so its originator can mark it fixed",
+        "why": str(trouble.get("why") or f"trouble {tid} carries no why"),
+        "traces_to": "Law 1 (a diagnosed fault is worked as a ticket); outline 3.4.3.8 (a trouble is a "
+                     "work order)",
+        "how": how,
+        "outcomes": [{"n": 1, "claim": f"the fault trouble {tid} diagnoses no longer occurs: the proof "
+                                       f"that reproduces it seals green", "writes_to": [], "reads": [],
+                      "after": []}],
+        "bounds": {"in": [f"the proof that reproduces trouble {tid}, named when CC validates it"],
+                   "out": ["the trouble record itself: its originator marks it fixed"]},
+        "measured": [{"when": when, "saw": detail, "how": f"trouble {tid} on box {box}, {path}"}],
+        "node_class": "bug", "workflow_and_state": FIXIT_WORKFLOW,
+        "watchme": because, "intent_berth": because, "sorted_berth": fired["berth"],
+    }
+    cast_ticket(doc, actor="cc", tickets_dir=FIXIT_ROOTS["tickets"])
+    return fid
+
+
+def convert_troubles(*, root: Path | str | None = None) -> dict:
+    """Cast one fixit for each live trouble that has none in the ledger. Returns ``cast`` (trouble
+    -> fixit) and ``refused`` (each with the door's lacks); a refused cast is retried next ask."""
+    import platform
+    r = Path(root) if root is not None else address.instance_path("cc", 0)
+    top = _trouble_store()
+    live = _live_troubles(top)
+    _CAST_REFUSED.clear()
+    if not live:
+        return {"cast": {}, "refused": []}
+    have = {rec.get("trouble") for rec in _fixit_ledger(r).values()}
+    box = platform.node()
+    cast, refused = {}, []
+    for t in live:
+        tid = str(t["id"])
+        if tid in have:
+            continue
+        path = top / f"{tid}.json"
+        try:
+            fid = _cast_fixit(t, path, box)
+        except Exception as exc:  # every door's refusal, named and kept
+            lacks = getattr(exc, "lacks", None) or [f"{type(exc).__name__}: {exc}"]
+            refused.append({"trouble": tid, "path": str(path), "lacks": [str(x) for x in lacks]})
+            continue
+        _ledger_append(r, {"trouble": tid, "fixit": fid, "box": box, "path": str(path)})
+        cast[tid] = fid
+        have.add(tid)
+    _CAST_REFUSED.extend(refused)
+    return {"cast": cast, "refused": refused}
+
+
+def judge_fixit(fixit: str, verdict: str, arg: str, *, root: Path | str | None = None) -> dict:
+    """CC's verdict on a converted fixit. ``valid``: ``arg`` is a proof whose newest seal is red;
+    the fixit crosses THINKME -> TICKETME with ``fixes`` naming it. ``not-valid``: ``arg`` is the
+    why; the fixit stays at design with it in ``fixme``. Raises ValueError, writing nothing, on a
+    fixit the ledger never cast, one already judged, or a proof not red on disk."""
+    from cairn.devices.codemother.tools.commons_client import client as commons_client
+    from cairn.tools.base import ticket_file as tf
+    from cairn.tools.base.transitions import emit
+    from cairn.tools.base.validation import latest_seal
+    r = Path(root) if root is not None else address.instance_path("cc", 0)
+    rec = _fixit_ledger(r).get(fixit)
+    if rec is None:
+        raise ValueError(f"fixit {fixit} is not one the shim cast (no line in {r / _FIXIT_LEDGER})")
+    if rec.get("verdict"):
+        raise ValueError(f"fixit {fixit} is already judged {rec['verdict']}")
+    if not str(arg).strip():
+        raise ValueError("a verdict names its proof (valid) or its why (not-valid)")
+    plans = tf.plans_of(fixit, FIXIT_ROOTS["tickets"])
+    if len(plans) != 1:
+        raise ValueError(f"fixit {fixit} resolves to {len(plans)} ticket files, not one")
+    plan = plans[0]
+    doc = tf.read_ticket(plan)
+    if verdict == "valid":
+        proof = Path(arg) if Path(arg).is_absolute() else _CAIRN_ROOT / arg
+        if not proof.is_file():
+            raise ValueError(f"{arg} is not a proof on disk")
+        seal = latest_seal(proof)
+        if not seal or seal.get("verdict") != "red":
+            raise ValueError(f"{arg} is not red on disk (its newest seal: "
+                             f"{seal.get('verdict') if seal else 'never sealed'}); a fixit names its red")
+        try:
+            named = proof.resolve().relative_to(_CAIRN_ROOT.resolve()).as_posix()
+        except ValueError:
+            named = proof.as_posix()
+        new = emit(doc["workflow_and_state"], "TICKETME", actor="cc",
+                   why=f"CC validated fixit {fixit}: {named} reproduces trouble {rec.get('trouble')} red")
+        updates = {"workflow_and_state": new, "fixes": [named]}
+        line = {"fixit": fixit, "verdict": "valid", "proof": named}
+    elif verdict == "not-valid":
+        updates = {"fixme": [{"n": 1, "kind": "not-valid", "missing": str(arg)}]}
+        line = {"fixit": fixit, "verdict": "not-valid", "why": str(arg)}
+    else:
+        raise ValueError(f"verdict is valid or not-valid, got: {verdict}")
+    plan_doc = json.loads(plan.read_text(encoding="utf-8"))
+    commons_client.write_all(tf.rewrite_writes(plan, {**plan_doc, **updates}, verb="phase"),
+                             f"{fixit}: CC judged the fixit {verdict} (ticket 2c2e8f58a1c6)")
+    _ledger_append(r, {**line, "trouble": rec.get("trouble")})
+    return {**line, "workflow_and_state": tf.read_ticket(plan).get("workflow_and_state")}
+
+
+def fixit_main(argv: list[str]) -> int:
+    """``python3 -m cairn.devices.cc.shim fixit <id> valid <proof> | not-valid <why...>``."""
+    if len(argv) < 3:
+        print("usage: fixit <id> valid <proof> | fixit <id> not-valid <why...>")
+        return 2
+    try:
+        got = judge_fixit(argv[0], argv[1], " ".join(argv[2:]))
+    except ValueError as exc:
+        print(f"refused: {exc}")
+        return 1
+    print(json.dumps(got))
+    return 0
 
 
 def _brief_standing(root: Path) -> list[dict]:
@@ -381,6 +596,21 @@ def brief_main(argv: list[str]) -> int:
             print(f"cairn cc brief: n must be a number, got: {argv[0]}")
             return 2
         n = int(argv[0])
+    # CC asking is the event that converts (ticket 2c2e8f58a1c6); the hook's count never casts.
+    try:
+        convert_troubles()
+    except Exception as exc:  # the briefing still answers; the fixits source names the failure
+        _CAST_REFUSED.append({"trouble": "*", "path": str(_STORE_TOOL),
+                              "lacks": [f"conversion could not run: {type(exc).__name__}: {exc}"]})
     lines = brief_lines(brief(n))
     print("\n".join(lines) if lines else "nothing to brief")
     return 0
+
+
+if __name__ == "__main__":
+    import sys
+    _verbs = {"brief": brief_main, "fixit": fixit_main}
+    if len(sys.argv) < 2 or sys.argv[1] not in _verbs:
+        print(f"usage: python3 -m cairn.devices.cc.shim {'|'.join(_verbs)} ...")
+        sys.exit(2)
+    sys.exit(_verbs[sys.argv[1]](sys.argv[2:]))

@@ -2,13 +2,13 @@
   {
     "claim": "proof test_the_shim_delivers_mail.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-12T16:32:34",
+    "date": "2026-12-12T16:52:32",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.455,
-      "stdout_tail": ".\n  ok   test_the_device_is_whole\n.\n  ok   test_the_probes_load_with_zero_failures\n.\n  ok   test_a_delivery_is_ledgered\n.\n  ok   test_a_consumption_names_its_session\n.\n  ok   test_enough_needs_two_sessions\n.\n  ok   test_an_empty_ledger_never_fires\n.\n  ok   test_undelivered_mail_fails_after_a_day\n                                                                  [100%]\n7 passed in 0.15s",
+      "wall_s": 0.516,
+      "stdout_tail": ".\n  ok   test_the_device_is_whole\n.\n  ok   test_the_probes_load_with_zero_failures\n.\n  ok   test_a_delivery_is_ledgered\n.\n  ok   test_a_consumption_names_its_session\n.\n  ok   test_enough_needs_two_sessions\n.\n  ok   test_an_empty_ledger_never_fires\n.\n  ok   test_undelivered_mail_fails_after_a_day\n                                                                  [100%]\n7 passed in 0.17s",
       "stderr_tail": "",
       "teeth_green": [
         "test_the_device_is_whole",
@@ -20,7 +20,7 @@
         "test_undelivered_mail_fails_after_a_day"
       ],
       "teeth_red": [],
-      "test": "test-8777793ce2d2",
+      "test": "test-393fd85d5e1d",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -51,14 +51,14 @@
       },
       "killed": [
         {
-          "pid": 1587444,
+          "pid": 1629105,
           "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
           "signal": "TERM"
         }
       ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8777793ce2d2",
-      "source_fingerprint": "71c69c740915d976007f22ee7ecf6b5d07f3840be5e16146d61ce87e9c342604",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-393fd85d5e1d",
+      "source_fingerprint": "d487f0c81f6474050df4f54335d2d7f6d168f1427fd9b99d6d8892c08286ce28",
       "fingerprint_closure": [
         "cairn/devices/cc/__init__.py",
         "cairn/devices/cc/probes/a_restart_leaves_a_slate_behind_it.py",
@@ -84,7 +84,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1586819-08vjwe4s/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1626359-deldia3j/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 4,
@@ -98,16 +98,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 192001641,
-          "disk_bytes": 258363392,
-          "entries": 26193,
+          "bytes": 192039457,
+          "disk_bytes": 258416640,
+          "entries": 26201,
           "builds": 1,
-          "reuses": 8
+          "reuses": 4
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8777793ce2d2/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-393fd85d5e1d/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# cairn cc brief [n] — "what do I need to know", the top n items by the shim's fixed priority
+# rule (ticket b88d4a8a0952). Runs the briefing in this process, never through the bus: the
+# shim's verbs resolve in the bus process, and the briefing has to answer with the bus down.
+set -euo pipefail
+REPO_ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"/../../../../.. && pwd)"
+exec python3 -c "
+import sys; sys.path.insert(0, '$REPO_ROOT')
+from cairn.devices.cc.shim import brief_main
+sys.exit(brief_main(sys.argv[1:]))
+" "$@"

@@ -70,7 +70,7 @@ def _open(root: Path, session_id: str | None) -> str:
     })
     stdin = json.dumps({"session_id": session_id, "hook_event_name": "SessionStart"}) \
         if session_id else ""
-    r = subprocess.run([sys.executable, str(SLATE), "--hook"], input=stdin,
+    r = subprocess.run([sys.executable, str(SLATE), "--banner-json"], input=stdin,
                        capture_output=True, text=True, env=env, timeout=60)
     assert r.returncode == 0, r.stderr
     return json.loads(r.stdout)["hookSpecificOutput"]["additionalContext"]

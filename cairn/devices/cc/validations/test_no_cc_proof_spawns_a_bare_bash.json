@@ -2,21 +2,20 @@
   {
     "claim": "proof test_no_cc_proof_spawns_a_bare_bash.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-12T16:20:58",
+    "date": "2026-12-12T16:32:21",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.107,
-      "stdout_tail": "  FAIL  test_no_cc_proof_builds_a_bare_bash_argv\n        AssertionError: bare 'bash' argv list(s): ['test_the_session_hook_says_one_line_and_the_shim_says_the_rest.py:95']\nthe edited proofs name the host's bash\n  PASS  test_the_edited_proofs_name_the_hosts_bash",
+      "returncode": 0,
+      "wall_s": 0.121,
+      "stdout_tail": "no cc proof builds a bare bash argv\n  PASS  test_no_cc_proof_builds_a_bare_bash_argv\nthe edited proofs name the host's bash\n  PASS  test_the_edited_proofs_name_the_hosts_bash",
       "stderr_tail": "",
       "teeth_green": [
+        "test_no_cc_proof_builds_a_bare_bash_argv",
         "test_the_edited_proofs_name_the_hosts_bash"
       ],
-      "teeth_red": [
-        "test_no_cc_proof_builds_a_bare_bash_argv"
-      ],
-      "test": "test-6f9cb3954edd",
+      "teeth_red": [],
+      "test": "test-c5c9398a03be",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -47,11 +46,11 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-6f9cb3954edd",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c5c9398a03be",
       "scans": [
         "cairn/devices/cc/proofs/test_*.py"
       ],
-      "source_fingerprint": "3fe4efde421bca8e3f836e39e03f79c7bc3abacf4652b5caf849dc6e26d46039",
+      "source_fingerprint": "71238a2e671654805929bff89bf419a18cec5005d901c0fa8128e010a1dfad2e",
       "fingerprint_closure": [
         "cairn/devices/cc/proofs/test_a_build_revert_restores_changed_files_and_drops_added_ones.py",
         "cairn/devices/cc/proofs/test_a_chart_waits_as_long_as_a_gate_can_take.py",
@@ -97,7 +96,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1565705-tmymgxub/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1586819-88rx9vf5/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -106,25 +105,28 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 191967865,
-          "disk_bytes": 258314240,
-          "entries": 26184,
+          "bytes": 191999850,
+          "disk_bytes": 258359296,
+          "entries": 26192,
           "builds": 1,
-          "reuses": 1
+          "reuses": 6
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-6f9cb3954edd/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c5c9398a03be/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "5481731730185edea81e7c2f44707d13f929e77c0bb9603f69c91a187aa465a8",
         "opened": "2026-12-12T16:26:34",
         "last_red": "2026-12-12T16:26:34",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-cc-proofs-test-no-cc-proof-spawns-a-bare-bash",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-12T16:32:21",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "5481731730185edea81e7c2f44707d13f929e77c0bb9603f69c91a187aa465a8"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

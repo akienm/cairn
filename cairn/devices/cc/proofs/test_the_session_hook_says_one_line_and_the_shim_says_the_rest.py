@@ -21,6 +21,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
@@ -39,6 +40,8 @@ PROVES = {"b88d4a8a0952": {
 
 SLATE = ROOT / "bin" / "cmd" / "slate"
 BRIEF = ROOT / "cairn" / "devices" / "cc" / "0" / "bin" / "brief"
+# The host's bash: a bare "bash" argv resolves to the WSL launcher on Windows (ticket f2a3b90c2931).
+_BASH = (shutil.which("bash") or "bash") if os.name == "nt" else "bash"
 LINE = re.compile(r"^usage:(\d+|\?) (\d{4}|\?{4})( check messages)?$")
 
 
@@ -92,7 +95,7 @@ def _hook(env: dict) -> subprocess.CompletedProcess:
 
 
 def _brief(env: dict, *args: str) -> subprocess.CompletedProcess:
-    return subprocess.run(["bash", str(BRIEF), *args], capture_output=True, text=True, env=env,
+    return subprocess.run([_BASH, str(BRIEF), *args], capture_output=True, text=True, env=env,
                           stdin=subprocess.DEVNULL, timeout=120)
 
 

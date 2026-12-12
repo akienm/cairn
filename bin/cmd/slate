@@ -57,6 +57,16 @@ id and the live-trouble count — the two values that MOVE. Akien reads the wron
 slate name and knows instantly; a hollow build that hardcodes a fixed string
 fails the proof (case 10).
 
+--hook IS NOW ONE LINE (ticket b88d4a8a0952, Akien 2026-12-12: "we can just have the hook
+ask the shim what you need to know"). The banner above cost every session thousands of
+tokens and grew with every trouble and review artifact. The hook now says
+``usage:<7d %> <DDHH left>`` and, when CC's shim holds an item, `` check messages``; the
+rest is asked for with ``cairn cc brief [n]``. The line rides both halves (systemMessage to
+Akien, additionalContext to the model), and the whole object stays under 200 bytes. The
+receipt's lesson still holds: the line carries values that MOVE (the percent, the time left,
+whether anything waits). The old object, banner and receipt, stays reachable at
+--banner-json, which is where its proofs read it.
+
 Plain text remains the default. Running this by hand is the fallback diagnostic
 for exactly the failure --hook is meant to surface, and JSON in a terminal at
 9am is not a diagnostic.
@@ -97,6 +107,10 @@ WIDTH = 78
 
 # Opt IN to the hook's JSON shape. Default stays plain text: see the module docstring.
 HOOK_FLAG = "--hook"
+# The old hook object (banner + receipt), kept by hand and for its proofs (ticket b88d4a8a0952).
+BANNER_FLAG = "--banner-json"
+# The status line's form when a value cannot be read: named, never blank (b88d outcome 3).
+UNKNOWN_USAGE = "usage:? ????"
 
 
 def _rule(ch: str = "─") -> str:
@@ -148,7 +162,7 @@ def _identity(argv: list[str]) -> dict:
     """Which Claude this session is (ticket c3f5e1a0d924). Under the hook the session id
     rides stdin (Claude Code's hook JSON); by hand it is $CLAUDE_CODE_SESSION_ID. A record
     not found by id falls back to the session's pid chain. Never raises."""
-    sid = _hook_session_id() if HOOK_FLAG in argv else ""
+    sid = _hook_session_id() if (HOOK_FLAG in argv or BANNER_FLAG in argv) else ""
     sid = sid or os.environ.get("CLAUDE_CODE_SESSION_ID", "")
     try:
         from cairn.tools.base import claude_identity
@@ -519,9 +533,50 @@ def build(who: dict | None = None) -> tuple[str, str]:
     return "\n".join(lines), _receipt(slate, path, troubles, t_err, pending, g_err, unadj, questions, tkt_summary)
 
 
+def _usage_part(now: float | None = None) -> str:
+    """'usage:<7d %> <DDHH>' from the stored reading (never a fetch: only the orchestrator
+    fetches). DDHH is days and hours until the 7-day window resets, each two digits."""
+    from datetime import datetime, timezone
+    from cairn.tools.usage import usage
+    r = usage.last()
+    seven = ((r.get("reading") or {}).get("seven_day") or {})
+    if seven.get("percent") is None or not seven.get("resets_at"):
+        return UNKNOWN_USAGE
+    resets = datetime.fromisoformat(str(seven["resets_at"]).replace("Z", "+00:00"))
+    now_dt = datetime.fromtimestamp(now, timezone.utc) if now is not None else datetime.now(timezone.utc)
+    left_h = max(0, int((resets - now_dt).total_seconds() // 3600))
+    return f"usage:{round(float(seven['percent']))} {min(left_h // 24, 99):02d}{left_h % 24:02d}"
+
+
+def status_line() -> str:
+    """The hook's whole output (ticket b88d4a8a0952). Each half is read in its own try: an
+    unreadable usage reading prints UNKNOWN_USAGE, and a shim that cannot answer counts as
+    something to check, because its failure is itself the message."""
+    try:
+        head = _usage_part()
+    except Exception:
+        head = UNKNOWN_USAGE
+    try:
+        from cairn.devices.cc.shim import attention_count
+        waiting = attention_count() > 0
+    except Exception:
+        waiting = True
+    return head + (" check messages" if waiting else "")
+
+
+def _hook_object(line: str) -> str:
+    return json.dumps({"systemMessage": line,
+                       "hookSpecificOutput": {"hookEventName": "SessionStart",
+                                              "additionalContext": line}},
+                      ensure_ascii=False, separators=(",", ":"))
+
+
 def main(argv: list[str]) -> int:
-    banner, receipt = build(_identity(argv))
     if HOOK_FLAG in argv:
+        print(_hook_object(status_line()))
+        return 0
+    banner, receipt = build(_identity(argv))
+    if BANNER_FLAG in argv:
         # One object, both audiences. additionalContext is what stdout used to be.
         print(json.dumps({
             "systemMessage": receipt,
@@ -543,6 +598,8 @@ if __name__ == "__main__":
         # SILENT — the exact failure this program exists to end. Pay the receipt out
         # of the crash path too, so a broken slate announces itself to its owner.
         if HOOK_FLAG in sys.argv[1:]:
+            print(_hook_object(f"{UNKNOWN_USAGE} check messages"))
+        elif BANNER_FLAG in sys.argv[1:]:
             print(json.dumps({"systemMessage": f"🪝 slate FAILED: {type(exc).__name__}: {exc}"},
                              ensure_ascii=False))
         print(f"!! cairn slate failed: {type(exc).__name__}: {exc}", file=sys.stderr)

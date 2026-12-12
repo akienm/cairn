@@ -245,3 +245,142 @@ class CCShim(BaseShim):
             return {"injected": True, "command": command, "session": session_name}
         except (subprocess.TimeoutExpired, FileNotFoundError, OSError) as exc:
             return {"injected": False, "reason": str(exc)}
+
+
+# ── the briefing (ticket b88d4a8a0952) ───────────────────────────────────
+# Akien 2026-12-12: "we can just have the hook ask the shim what you need to know." The
+# session-open hook says one line; the rest is asked for here, cold from disk, so it answers
+# with the bus down and spends no inference. Each source is read in its own try: a source
+# that fails to read becomes a named item at the top, and never empties the briefing.
+#
+# THE PRIORITY RULE, fixed and written here (b88d outcome 2). Lower rank first; inside a
+# rank, a fixit's own ``priority`` (lower first, 50 when it carries none), then the order the
+# source gave. A broken reader ranks first because every rank below it may be missing items.
+BRIEF_RANK = {"unreadable": 0, "fixit": 1, "review": 2, "question": 3, "mail": 4, "slate": 5}
+# Context, not attention: the newest slate is always there, so it never makes the hook say
+# "check messages". Every other kind does.
+BRIEF_CONTEXT_KINDS = frozenset({"slate"})
+BRIEF_DEFAULT_N = 10
+_FIXIT_LEDGER = "trouble_fixits.jsonl"   # trouble id -> fixit id, written by 2c2e8f58a1c6
+_BRIEFING_DIR = "briefing"               # standing items other steps write (93ced771770e)
+_SLATE_PROGRAM = _CAIRN_ROOT / "bin" / "cmd" / "slate"
+
+
+def _item(kind: str, text: str, read_at: str, priority: int = 50) -> dict:
+    return {"kind": kind, "text": " ".join(str(text).split()), "read_at": str(read_at),
+            "priority": priority}
+
+
+def _brief_fixits(root: Path) -> list[dict]:
+    ledger = root / _FIXIT_LEDGER
+    if ledger.exists():
+        out = []
+        for line in ledger.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            rec = json.loads(line)
+            if rec.get("verdict"):
+                continue
+            fixit = rec.get("fixit", "?")
+            out.append(_item("fixit", f"fixit {fixit} from trouble {rec.get('trouble', '?')}: validate it",
+                             f"CairnCommons/tickets/{fixit}-*.json",
+                             int(rec.get("priority", 50))))
+        return out
+    # No fixit has been cast yet (2c2e8f58a1c6 casts them): the live troubles stand in.
+    from cairn.tools.operator_inbox.inbox import read_troubles
+    data = read_troubles(path=os.environ.get("CAIRN_TROUBLES_DIR") or None)
+    n = data["live_count"]
+    if not n:
+        return []
+    where = os.environ.get("CAIRN_TROUBLES_DIR") or "cairn trouble live"
+    return [_item("fixit", f"{n} live trouble(s), no fixit cast for them yet", where)]
+
+
+def _brief_standing(root: Path) -> list[dict]:
+    d = root / _BRIEFING_DIR
+    out = []
+    for p in sorted(d.glob("*.json")) if d.is_dir() else []:
+        rec = json.loads(p.read_text(encoding="utf-8"))
+        kind = rec.get("kind") if rec.get("kind") in BRIEF_RANK else "review"
+        out.append(_item(kind, rec.get("text", p.stem), rec.get("read_at") or p))
+    return out
+
+
+def _brief_questions(root: Path) -> list[dict]:
+    from cairn.tools.operator_inbox.inbox import read_questions
+    qdir = os.environ.get("CAIRN_QUESTIONS_DIR")
+    data = read_questions(questions_dir=Path(qdir) if qdir else None)
+    if data.get("error"):
+        raise ValueError(data["error"])
+    base = qdir or "CairnCommons/questions"
+    return [_item("question", f"{q.get('id', '?')}: {str(q.get('question', ''))[:100]}",
+                  f"{base}/{q.get('id', '?')}.json") for q in data["open"]]
+
+
+def _brief_mail(root: Path) -> list[dict]:
+    d = root / "mail"
+    if not d.is_dir():
+        return []
+    # A count, never a read of every file: the mailbox has held 15,749 (2026-12-12).
+    with os.scandir(d) as it:
+        n = sum(1 for e in it if e.name.startswith("msg-") and e.name.endswith(".json"))
+    return [_item("mail", f"{n} message(s) waiting", d)] if n else []
+
+
+def _brief_slate(root: Path) -> list[dict]:
+    import importlib.machinery
+    import importlib.util
+    loader = importlib.machinery.SourceFileLoader("cairn_bin_slate_brief", str(_SLATE_PROGRAM))
+    spec = importlib.util.spec_from_loader(loader.name, loader)
+    slate = importlib.util.module_from_spec(spec)
+    loader.exec_module(slate)
+    path, data, err = slate._newest_slate(slate._identity([]))
+    if data is None:
+        raise ValueError(err or "no slate")
+    return [_item("slate", f"slate {data.get('id') or path.stem}: {str(data.get('at_sea', ''))[:100]}", path)]
+
+
+_BRIEF_SOURCES = (("fixits", _brief_fixits), ("standing items", _brief_standing),
+                  ("questions", _brief_questions), ("mail", _brief_mail), ("slate", _brief_slate))
+
+
+def brief(n: int | None = BRIEF_DEFAULT_N, *, root: Path | str | None = None,
+          skip: tuple[str, ...] = ()) -> list[dict]:
+    """The top ``n`` items CC needs to know, by BRIEF_RANK (all of them when n is None).
+    Never raises: a source that fails is an 'unreadable' item naming it."""
+    r = Path(root) if root is not None else address.instance_path("cc", 0)
+    items: list[dict] = []
+    for name, read in _BRIEF_SOURCES:
+        if name in skip:
+            continue
+        try:
+            items.extend(read(r))
+        except Exception as exc:
+            items.append(_item("unreadable", f"{name} could not be read: {type(exc).__name__}: {exc}",
+                               f"cairn/devices/cc/shim.py {read.__name__}"))
+    ordered = sorted(enumerate(items), key=lambda t: (BRIEF_RANK[t[1]["kind"]], t[1]["priority"], t[0]))
+    out = [it for _, it in ordered]
+    return out if n is None else out[:max(0, n)]
+
+
+def attention_count(*, root: Path | str | None = None) -> int:
+    """How many items need CC: every item but context (the slate is skipped, never loaded)."""
+    return sum(1 for it in brief(None, root=root, skip=("slate",))
+               if it["kind"] not in BRIEF_CONTEXT_KINDS)
+
+
+def brief_lines(items: list[dict]) -> list[str]:
+    return [f"{i}. [{it['kind']}] {it['text']} — {it['read_at']}" for i, it in enumerate(items, 1)]
+
+
+def brief_main(argv: list[str]) -> int:
+    """``cairn cc brief [n]``: one line per item, nothing on the bus."""
+    n = BRIEF_DEFAULT_N
+    if argv:
+        if not argv[0].isdigit():
+            print(f"cairn cc brief: n must be a number, got: {argv[0]}")
+            return 2
+        n = int(argv[0])
+    lines = brief_lines(brief(n))
+    print("\n".join(lines) if lines else "nothing to brief")
+    return 0

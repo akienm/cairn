@@ -286,10 +286,10 @@ def main() -> int:
               ("LIVE TROUBLE" in r.stdout) or ("no live troubles" in r.stdout))
         check("carries the Law 3 footer", "POINTER TO VERIFY" in r.stdout)
 
-        # ── 10. --hook: the JSON shape, and a receipt that can be WRONG ───────────
-        print("\n10. --hook emits the host's JSON shape with a falsifiable receipt")
-        r = run(s1, t_live, "--hook")
-        check("exit 0 under --hook", r.returncode == 0, f"rc={r.returncode} err={r.stderr[:200]}")
+        # ── 10. --banner-json: the JSON shape, and a receipt that can be WRONG ───────────
+        print("\n10. --banner-json emits the host's JSON shape with a falsifiable receipt")
+        r = run(s1, t_live, "--banner-json")
+        check("exit 0 under --banner-json", r.returncode == 0, f"rc={r.returncode} err={r.stderr[:200]}")
         try:
             payload = json.loads(r.stdout)
         except Exception as exc:
@@ -321,7 +321,7 @@ def main() -> int:
             check("the receipt is not the whole banner", "CAIRN — SESSION OPEN" not in receipt)
 
             # THE ANTI-MARKER TOOTH: a different tree must produce a different receipt.
-            r2 = run(s5, t_empty, "--hook")           # s5 = the EMPTY slate store
+            r2 = run(s5, t_empty, "--banner-json")           # s5 = the EMPTY slate store
             receipt2 = (json.loads(r2.stdout) or {}).get("systemMessage") or ""
             check("a different tree yields a DIFFERENT receipt", receipt2 != receipt,
                   f"a hardcoded marker lands here: {receipt2!r}")
@@ -357,7 +357,7 @@ def main() -> int:
               r.stdout.index("ARTIFACTS AWAITING REVIEW") < r.stdout.index("REAL"),
               "a thing only HE can move must not hide below the plan")
         check("exit 0", r.returncode == 0, f"rc={r.returncode}")
-        rj = run(s1, t_empty, "--hook", berths_dir=g1.parent)
+        rj = run(s1, t_empty, "--banner-json", berths_dir=g1.parent)
         receipt = json.loads(rj.stdout)["systemMessage"]
         check("the receipt counts the gate", "1 awaiting review" in receipt, receipt)
 
@@ -365,7 +365,7 @@ def main() -> int:
         print("\n13. an empty gate adds nothing to the banner")
         r = run(s1, t_empty)
         check("no gate section", "ARTIFACTS AWAITING REVIEW" not in r.stdout)
-        rj = run(s1, t_empty, "--hook")
+        rj = run(s1, t_empty, "--banner-json")
         receipt = json.loads(rj.stdout)["systemMessage"]
         check("the receipt still carries the moving value",
               "0 awaiting review" in receipt, receipt)
@@ -431,7 +431,7 @@ def main() -> int:
             check(f"{label}: the banner survives", "REAL" in r.stdout and r.returncode == 0)
 
         print("\n18. the receipt carries the lap count (it MOVES, so it cannot be fixed text)")
-        r = run(s1, t_empty, "--hook", adjudications_dir=a1)
+        r = run(s1, t_empty, "--banner-json", adjudications_dir=a1)
         payload = json.loads(r.stdout)
         check("systemMessage names the lap", "1 in the lap" in payload.get("systemMessage", ""),
               payload.get("systemMessage", ""))
@@ -502,7 +502,7 @@ def main() -> int:
                   and "standing" not in r.stdout
                   and "unreadable open question" not in r.stdout, r.stdout[:300])
             check(f"{label}: the banner survives", "REAL" in r.stdout and r.returncode == 0)
-        r = run(s1, t_empty, "--hook", questions_dir=q1)
+        r = run(s1, t_empty, "--banner-json", questions_dir=q1)
         payload = json.loads(r.stdout)
         check("systemMessage names the open count",
               "1 open question(s)" in payload.get("systemMessage", ""),

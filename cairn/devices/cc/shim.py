@@ -419,7 +419,7 @@ def _cast_fixit(trouble: dict, path: Path, box: str) -> str:
 def convert_troubles(*, root: Path | str | None = None) -> dict:
     """Cast one fixit for each live trouble that has none in the ledger. Returns ``cast`` (trouble
     -> fixit) and ``refused`` (each with the door's lacks); a refused cast is retried next ask."""
-    import platform
+    from cairn.devices.system_rackmount.tools.host.host import host_name  # the system device names the box (6.6.3.7)
     r = Path(root) if root is not None else address.instance_path("cc", 0)
     top = _trouble_store()
     live = _live_troubles(top)
@@ -427,7 +427,7 @@ def convert_troubles(*, root: Path | str | None = None) -> dict:
     if not live:
         return {"cast": {}, "refused": []}
     have = {rec.get("trouble") for rec in _fixit_ledger(r).values()}
-    box = platform.node()
+    box = host_name()
     cast, refused = {}, []
     for t in live:
         tid = str(t["id"])

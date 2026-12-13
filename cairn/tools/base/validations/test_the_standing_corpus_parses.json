@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_the_standing_corpus_parses.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-12T22:09:51",
+    "caller": "cairn test",
+    "date": "2026-12-12T22:11:54",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.65,
+      "wall_s": 0.636,
       "stdout_tail": "  PASS  test_the_standing_corpus_parses_and_any_phase_sits_on_a_summons\n  PASS  test_the_transitions_proof_no_longer_scans_the_corpus\ngreen — the journaled workflow corpus parses, every phase sits on a summons, and test_transitions.py no longer scans the corpus",
       "stderr_tail": "",
       "teeth_green": [
@@ -15,7 +15,7 @@
         "test_the_transitions_proof_no_longer_scans_the_corpus"
       ],
       "teeth_red": [],
-      "test": "test-36e660fee005",
+      "test": "test-2fed47ad2c21",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -41,12 +41,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-36e660fee005",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2fed47ad2c21",
       "scans": [
         "**/history.json",
         "cairn/tools/base/proofs/test_transitions.py"
@@ -168,7 +169,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2411082-52g5l0qn/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2415405-dt55qzsw/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -177,7 +178,7 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 196012363,
+          "bytes": 196014047,
           "disk_bytes": 262799360,
           "entries": 26476,
           "builds": 1,
@@ -186,19 +187,7 @@
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-36e660fee005/sealed"
-      },
-      "reseal_closed": {
-        "proof_sha256": "a1e1e06e8722ed95bce7742aacc8d0cd66b261bb70c70f8628c12947f5a7d608",
-        "opened": "2026-12-12T21:55:30",
-        "last_red": "2026-12-12T21:55:30",
-        "passes": 1,
-        "rung": 3,
-        "trouble": "seal-red-cairn-tools-base-proofs-test-the-standing-corpus-parses",
-        "ruling": null,
-        "closed_at": "2026-12-12T22:09:51",
-        "closed_by": "cairn test --reseal",
-        "closed_proof_sha256": "a1e1e06e8722ed95bce7742aacc8d0cd66b261bb70c70f8628c12947f5a7d608"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2fed47ad2c21/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_traces_berth_under_their_holder.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-08T20:50:53",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-13T15:57:40",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 12.205,
+      "wall_s": 11.618,
       "stdout_tail": "  ok   test_a_trace_lands_under_its_holder\n  ok   test_a_call_naming_no_holder_is_refused\n  ok   test_no_source_spells_the_flat_address\n  ok   test_migrate_moves_the_flat_files_to_their_holders\n  ok   test_the_neighbouring_proofs_stay_green\n  ok   test_every_scratch_home_child_here_gets_its_env_from_home_env\n  ok   test_the_child_env_holds_its_home_in_the_scratch_on_every_platform\n\nGREEN — 7/7",
       "stderr_tail": "",
       "teeth_green": [
@@ -20,7 +20,7 @@
         "test_the_child_env_holds_its_home_in_the_scratch_on_every_platform"
       ],
       "teeth_red": [],
-      "test": "test-7da02c00af12",
+      "test": "test-890ba00d9291",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -46,28 +46,27 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-7da02c00af12",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-890ba00d9291",
       "source_fingerprint": "71d75aba8fce3a48ce8c6368e854eb631535c781ba259cdc4abac355eba20231",
       "fingerprint_closure": [
         "cairn/machines/learning_block/proofs/test_migrate_keeps_order_and_a_flat_root_announces_itself.py",
         "cairn/machines/learning_block/proofs/test_traces_berth_under_their_holder.py"
       ],
       "reached": {
-        "cairn/devices/tester": "e42a21f1a25276f15d9aa55808c13e7d49f873b2b3fd1f591028252ece600566",
-        "cairn/tools/base": "0a0e87dfe2f9c005224122b88b7f6872d323476f7c0c243d899e58a89ac268eb",
+        "cairn/devices/tester": "1546b6a0401e452caf519bea6d052f77b96fdfb004ade40974e56f0a7e3478ba",
+        "cairn/tools/base": "73768d636b2c8b580a5908a41a06e7765af7be8e88150c07631e52ea430f22a6",
         "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3249939-akxpw086/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3625692-o82z4e0z/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -78,16 +77,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 190390631,
-          "disk_bytes": 255889408,
-          "entries": 25828,
+          "bytes": 194755601,
+          "disk_bytes": 262053888,
+          "entries": 26758,
           "builds": 1,
-          "reuses": 0
+          "reuses": 666
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-7da02c00af12/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-890ba00d9291/sealed"
       },
       "hollow": {
         "3475b5294fbe": {
@@ -96,9 +95,6 @@
           }
         }
       },
-      "hollow_fingerprint": {
-        "3475b5294fbe": "71d75aba8fce3a48ce8c6368e854eb631535c781ba259cdc4abac355eba20231"
-      },
       "hollow_anchor": {
         "3475b5294fbe": {
           "anchor_rule": "journal",
@@ -106,6 +102,9 @@
           "anchor_first_build": null,
           "commit": "f02ed2433f0bc87cbb3ba32cad17164e1c1eeb6d"
         }
+      },
+      "hollow_fingerprint": {
+        "3475b5294fbe": "71d75aba8fce3a48ce8c6368e854eb631535c781ba259cdc4abac355eba20231"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

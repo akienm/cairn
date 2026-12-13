@@ -2,24 +2,23 @@
   {
     "claim": "proof test_the_shim_turns_each_trouble_into_one_fixit_cc_validates.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-12T20:08:55",
+    "date": "2026-12-12T20:13:44",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 4.015,
-      "stdout_tail": "  ok   test_cc_asking_casts_one_bug_fixit_per_live_trouble_pointing_at_it\n  ok   test_cc_validates_each_fixit_and_only_a_red_proof_makes_it_valid\n  ok   test_the_first_pass_backfills_every_live_trouble\n  ok   test_the_shim_never_clears_a_trouble\n  FAIL test_a_fixits_traces_to_cites_outline_3_4_3_8_in_its_own_words  — AssertionError: cited 'a trouble is a work order', and outline 3.4.3.8 reads \"- 3.4.3.8 a trouble is a diagnostic, not a work order. cc's shim converts each trouble into a fixit ticket that points at it, so troubles don't pile up in an inbox cc can only absorb so much of; cc goes over each fixit to prove it valid, and from then on the fixit is ordinary workflow (akien, 2026-12-12). whoever fixed it reports the fix to the originator (the device or machine that raised it), and the originator marks it fixed. - akiendelllinux_cc_orchestrator a trouble that comes back is not designed for yet; if recurrent problems appear, we'll explore that.\"\n\nRED — 4/5",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-2182309-s7bepduf outlived its run under pid 2182323 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-2182309-s7bepduf --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2182309-l6homc23 outlived its run under pid 2182346 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "returncode": 0,
+      "wall_s": 3.89,
+      "stdout_tail": "  ok   test_cc_asking_casts_one_bug_fixit_per_live_trouble_pointing_at_it\n  ok   test_cc_validates_each_fixit_and_only_a_red_proof_makes_it_valid\n  ok   test_the_first_pass_backfills_every_live_trouble\n  ok   test_the_shim_never_clears_a_trouble\n  ok   test_a_fixits_traces_to_cites_outline_3_4_3_8_in_its_own_words\n\nGREEN — 5/5",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-2201630-d10fezi1 outlived its run under pid 2201644 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-2201630-d10fezi1 --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2201630-w3ouu4sa outlived its run under pid 2201668 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
         "test_cc_asking_casts_one_bug_fixit_per_live_trouble_pointing_at_it",
         "test_cc_validates_each_fixit_and_only_a_red_proof_makes_it_valid",
         "test_the_first_pass_backfills_every_live_trouble",
-        "test_the_shim_never_clears_a_trouble"
-      ],
-      "teeth_red": [
+        "test_the_shim_never_clears_a_trouble",
         "test_a_fixits_traces_to_cites_outline_3_4_3_8_in_its_own_words"
       ],
-      "test": "test-9920334c999d",
+      "teeth_red": [],
+      "test": "test-00a35db4d645",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -50,8 +49,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-9920334c999d",
-      "source_fingerprint": "1226da2e370ce7ab6f5710e55515ead174b26e46a6cefa2e8c69e160a85d4701",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-00a35db4d645",
+      "source_fingerprint": "f8957d9ce1eaacd9097b20a639efcba72e5f0941ccbf489d0689570004e22d46",
       "fingerprint_closure": [
         "cairn/devices/cc/__init__.py",
         "cairn/devices/cc/proofs/test_the_shim_turns_each_trouble_into_one_fixit_cc_validates.py",
@@ -101,7 +100,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2182088-loz2rv7j/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2201194-jeq60opq/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -112,25 +111,28 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 195029280,
-          "disk_bytes": 261705728,
-          "entries": 26430,
+          "bytes": 195038504,
+          "disk_bytes": 261734400,
+          "entries": 26437,
           "builds": 1,
-          "reuses": 2
+          "reuses": 6
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-9920334c999d/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-00a35db4d645/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "120b71a93768099e990ba11d40bcdbf546aaa5638c8b15700f9af1ada93d9a2d",
         "opened": "2026-12-12T20:08:55",
         "last_red": "2026-12-12T20:08:55",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-cc-proofs-test-the-shim-turns-each-trouble-into-one-fixit-cc-validates",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-12T20:13:44",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "120b71a93768099e990ba11d40bcdbf546aaa5638c8b15700f9af1ada93d9a2d"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

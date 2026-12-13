@@ -410,8 +410,11 @@ def _cast_fixit(trouble: dict, path: Path, box: str) -> str:
         "owning_intention": "cairn/devices/cc/intention+why.json",
         "intention": f"the fault trouble {tid} diagnoses is fixed, so its originator can mark it fixed",
         "why": str(trouble.get("why") or f"trouble {tid} carries no why"),
+        # The 3.4.3.8 parenthetical is the outline's own words, phrase by phrase (ticket cbdd3b54adcd):
+        # it read "a trouble is a work order", the reverse of the line it cites.
         "traces_to": "Law 1 (a diagnosed fault is worked as a ticket); outline 3.4.3.8 (a trouble is a "
-                     "work order)",
+                     "diagnostic, not a work order; CC's shim converts each trouble into a fixit ticket "
+                     "that points at it)",
         "how": how,
         "outcomes": [{"n": 1, "claim": f"the fault trouble {tid} diagnoses no longer occurs: the proof "
                                        f"that reproduces it seals green", "writes_to": [], "reads": [],

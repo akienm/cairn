@@ -1,23 +1,22 @@
 [
   {
     "claim": "proof test_reseal_yellow_names_an_orphan_and_never_aborts_on_one_component.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-13T11:35:48",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-13T11:53:52",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.68,
-      "stdout_tail": "\nThe above exception was the direct cause of the following exception:\n\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f49a6861eb0>\n\n    def test_a_component_that_raises_is_ticketed_with_its_error(monkeypatch):\n        repo = _world(\"ticket\")\n        ticketer = _Ticketer()\n        try:\n            _run(repo, monkeypatch, tester=_Tester(repo, boom=(A_PROOF,)), ticketer=ticketer)\n        except RuntimeError as exc:\n>           raise AssertionError(f\"the failure was raised, never ticketed: {exc}\") from exc\nE           AssertionError: the failure was raised, never ticketed: fixture: the tester fails at cairn/a/proofs/test_a.py\n\ntest_reseal_yellow_names_an_orphan_and_never_aborts_on_one_component.py:187: AssertionError\n=========================== short test summary info ============================\nFAILED test_reseal_yellow_names_an_orphan_and_never_aborts_on_one_component.py::test_an_orphan_seal_is_named_and_the_run_goes_on\nFAILED test_reseal_yellow_names_an_orphan_and_never_aborts_on_one_component.py::test_one_components_failure_never_aborts_the_rest\nFAILED test_reseal_yellow_names_an_orphan_and_never_aborts_on_one_component.py::test_a_component_that_raises_is_ticketed_with_its_error\n3 failed in 0.31s",
+      "returncode": 0,
+      "wall_s": 0.607,
+      "stdout_tail": ".\n  ok   test_an_orphan_seal_is_named_and_the_run_goes_on\n.\n  ok   test_one_components_failure_never_aborts_the_rest\n.\n  ok   test_a_component_that_raises_is_ticketed_with_its_error\n                                                                      [100%]\n3 passed in 0.23s",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_an_orphan_seal_is_named_and_the_run_goes_on",
         "test_one_components_failure_never_aborts_the_rest",
-        "test_a_component_that_raises_is_ticketed_with_its_error",
-        "test_reseal_yellow_names_an_orphan_and_never_aborts_on_one_component"
+        "test_a_component_that_raises_is_ticketed_with_its_error"
       ],
-      "test": "test-23f84461c2e7",
+      "teeth_red": [],
+      "test": "test-30309d0b89ff",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -43,14 +42,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 300,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-23f84461c2e7",
-      "source_fingerprint": "c413541a50b04463a0c09b807a086dd482011a5b6ad381b263fe95bc4c24b5fc",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-30309d0b89ff",
+      "source_fingerprint": "e8519e1b54ab57aa82ddff96fd72d69a1a255d9ede3cd8ae57c76e329843b841",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -59,6 +57,7 @@
         "cairn/devices/tester/notices.py",
         "cairn/devices/tester/proofs/test_reseal_yellow_names_an_orphan_and_never_aborts_on_one_component.py",
         "cairn/devices/tester/reach/sitecustomize.py",
+        "cairn/devices/tester/red_tickets.py",
         "cairn/devices/tester/reseal.py",
         "cairn/devices/tester/runs.py",
         "cairn/devices/tester/scratch_sweep.py",
@@ -81,7 +80,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3591050-6odv8nk3/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3613126-6o4tx6pn/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -90,16 +89,22 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 198468919,
-          "disk_bytes": 265744384,
-          "entries": 26747,
+          "bytes": 198485172,
+          "disk_bytes": 265773056,
+          "entries": 26754,
           "builds": 1,
-          "reuses": 0
+          "reuses": 19
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-23f84461c2e7/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-30309d0b89ff/sealed"
+      },
+      "conditions_moved": {
+        "notified": "n-49c69180d3fb",
+        "changed": [
+          "env"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

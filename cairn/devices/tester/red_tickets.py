@@ -219,6 +219,24 @@ def _owner(rel: str, repo: Path) -> str:
     return FALLBACK_OWNER
 
 
+def _wording(item: dict) -> tuple[str, str, str, str]:
+    """(title, saw, falsifier, aim) a cast files for a red proof, an orphan, or a component whose
+    reseal raised (kind "failed", ticket 13dde9c94a6f: the cast names the component and the
+    exception, so a failure caught to keep the run going is still a record, Law 7)."""
+    rel, keys, kind = item["path"], item["keys"], item["kind"]
+    if kind == "red":
+        return (f"the red proof {rel} reseals green",
+                f"{rel} ran red; teeth red: {', '.join(k.split('::', 1)[1] for k in keys)}",
+                "the proof reseals green", "reseals green")
+    if kind == "failed":
+        return (f"the component {rel} reseals without raising",
+                f"{rel} raised during reseal-yellow: {item.get('why')}",
+                "the component's reseal runs without raising", "reseals without raising")
+    return (f"the orphaned file {rel} belongs to a component or is gone",
+            f"{rel} is orphaned: {item.get('why')}",
+            "the path belongs to a component or is gone", "belongs to a component or is gone")
+
+
 def _cast(item: dict, repo: Path, run_record: str | None, tickets_dir) -> Path:
     from cairn.tools.base.transitions import CastRefused, cast_ticket
     from cairn.machines.learning_block.learning_block import DoorRefused
@@ -226,12 +244,8 @@ def _cast(item: dict, repo: Path, run_record: str | None, tickets_dir) -> Path:
     rel, keys = item["path"], item["keys"]
     record = Path(run_record or item.get("record") or repo / rel)
     record = (record if record.is_absolute() else repo / record).as_posix()
-    red = item["kind"] == "red"
-    title = (f"the red proof {rel} reseals green" if red
-             else f"the orphaned file {rel} belongs to a component or is gone")
-    saw = (f"{rel} ran red; teeth red: {', '.join(k.split('::', 1)[1] for k in keys)}" if red
-           else f"{rel} is orphaned: {item.get('why')}")
-    falsifier = "the proof reseals green" if red else "the path belongs to a component or is gone"
+    red, failed = item["kind"] == "red", item["kind"] == "failed"
+    title, saw, falsifier, aim = _wording(item)
     # THE REASON NAMES ITS RECORD REPO-RELATIVE (ticket 4fe6ec75cfa1, measured 2026-11-28 on
     # akienasus, n=4). The sorted door asks codemother, on whichever box she runs, whether the
     # reason points at something; inspect_wire rebases Path kwargs onto her roots but a path in
@@ -251,7 +265,8 @@ def _cast(item: dict, repo: Path, run_record: str | None, tickets_dir) -> Path:
                            f"the same act as the fix, so that {falsifier}. The red proof carries a PROVES "
                            f"key naming this ticket, and writes_to names the red proof beside its "
                            f"validation. Keys: {', '.join(keys)}.") if red else
-                          f"Find why {rel} is orphaned and fix it so that {falsifier}. "
+                          f"Find why {rel} {'raised during reseal-yellow' if failed else 'is orphaned'}"
+                          f" and fix it so that {falsifier}. "
                           f"Keys: {', '.join(keys)}."),
         "children": because, "collision_check": f"none: the tester dedups on fixes and bounds.in "
                                                 f"before casting ({', '.join(keys)})",
@@ -281,8 +296,8 @@ def _cast(item: dict, repo: Path, run_record: str | None, tickets_dir) -> Path:
               ] if red else []
     doc = {
         "id": uuid.uuid4().hex[:12], "title": title, "date": date.today().isoformat(),
-        "owner": "CC", "owning_intention": _owner(rel, repo),
-        "intention": f"{rel} {'reseals green' if red else 'belongs to a component or is gone'}, "
+        "owner": "CC", "owning_intention": _owner(f"{rel}/{CHARTER}" if failed else rel, repo),
+        "intention": f"{rel} {aim}, "
                      "so the red the tester found is not lost.",
         "why": f"Outline 9.4.2.3.7.5 (reds don't get lost): the tester measured it. {saw}.",
         "traces_to": "Law 7 (errors are permanent in records of truth); outline 9.4.2.3.7.5",
@@ -413,7 +428,8 @@ def _sorted_door():
 
 
 def ticket_what_is_new(results, *, scan_orphans: bool = False, repo_root=None,
-                       tickets_dir=None, run_record: str | None = None) -> list[Path]:
+                       tickets_dir=None, run_record: str | None = None,
+                       orphans=None, failed=None) -> list[Path]:
     """Cast one ticket per red proof and per orphan no open ticket carries; return the plans
     cast. ``results`` are run_proof records or reseal results; ``scan_orphans`` is a whole-tree
     run's. A door's refusal raises RedTicketRefused (Law 7).
@@ -424,7 +440,11 @@ def ticket_what_is_new(results, *, scan_orphans: bool = False, repo_root=None,
     it as a trouble, and the run goes on with what landed."""
     repo = _repo(repo_root)
     tickets_dir = tickets_dir if tickets_dir is not None else ROOTS["tickets"]
-    items = red_keys(results, repo) + (orphan_keys(repo) if scan_orphans else [])
+    # ``orphans``: orphan items a run met without a whole-tree scan (reseal-yellow's gone
+    # proofs, ticket 13dde9c94a6f), in orphan_keys's shape. ``failed``: components whose reseal
+    # raised, kind "failed", path the component (Law 7: reported AND ticketed).
+    items = (red_keys(results, repo) + (orphan_keys(repo) if scan_orphans else [])
+             + list(orphans or []) + list(failed or []))
     if not items:
         return []
     fixes, bounds = carried(repo, tickets_dir)

@@ -126,7 +126,8 @@ def _commit_component(repo: Path, comp: Path) -> str | None:
 def reseal_yellow(root=None, *, tester=None, raiser=None, ticketer=None, home=None,
                   commit: bool = True, timeout: int = 120, trouble_root=None) -> dict:
     """Reseal every yellow component's proofs and the dependents waiting on it (module doc).
-    Returns {proofs: [{proof, verdict}], red, commits, batches, wall_seconds, refusals}."""
+    Returns {proofs: [{proof, verdict}], red, commits, batches, wall_seconds, refusals,
+    orphans, failed}."""
     from cairn.tools.base import flock
     home = Path(home) if home is not None else _home()
     home.mkdir(parents=True, exist_ok=True)
@@ -152,33 +153,61 @@ def _run(root, *, tester, raiser, ticketer, home, commit, timeout, trouble_root)
     groups: dict[Path, list[Path]] = {}
     for p in proofs:
         groups.setdefault(p.parent.parent, []).append(p)
-    results, refusals, commits, batches = [], [], [], []
+    results, refusals, commits, batches, orphans, failed = [], [], [], [], [], []
     for comp in sorted(groups, key=lambda c: c.as_posix()):
         start = time.monotonic()
-        out = reseal_mod.reseal_all(groups[comp], tester=tester, raiser=raiser, timeout=timeout,
-                                    trouble_root=trouble_root, rerun_proven=True,
-                                    order_root=repo)
-        results += out["results"]
-        refusals += out["refusals"]
-        sha = _commit_component(repo, comp) if commit else None
+        rel = comp.relative_to(repo).as_posix()
+        present = [p for p in groups[comp] if p.is_file()]
+        orphans += [_orphan(p, repo) for p in groups[comp] if not p.is_file()]
+        # ONE COMPONENT'S FAILURE NEVER ABORTS THE REST (ticket 13dde9c94a6f): an Exception is
+        # recorded in the reply and the run goes on; a kill (BaseException) still stops it.
+        try:
+            if present:
+                out = reseal_mod.reseal_all(present, tester=tester, raiser=raiser, timeout=timeout,
+                                            trouble_root=trouble_root, rerun_proven=True,
+                                            order_root=repo)
+                results += out["results"]
+                refusals += out["refusals"]
+        except Exception as exc:  # noqa: BLE001 — named in the reply, never swallowed
+            failed.append({"component": rel, "error": f"{type(exc).__name__}: {exc}"})
+        try:
+            sha = _commit_component(repo, comp) if commit else None
+        except Exception as exc:  # noqa: BLE001 — named in the reply, never swallowed
+            failed.append({"component": rel, "error": f"commit: {type(exc).__name__}: {exc}"})
+            sha = None
         if sha:
             commits.append(sha)
-        batches.append({"component": comp.relative_to(repo).as_posix(),
-                        "seconds": time.monotonic() - start})
+        batches.append({"component": rel, "seconds": time.monotonic() - start})
     red = [_rel(r["proof"], repo) for r in results if r.get("outcome") == "red"]
-    if red:
-        (ticketer or default_ticketer())(results, scan_orphans=False, repo_root=repo)
+    # A FAILED COMPONENT IS TICKETED, NOT ONLY REPORTED (Law 7; ticket 13dde9c94a6f outcome 3):
+    # the reply names it for the asker, and the ticketer files it so it is not lost.
+    raised = [{"kind": "failed", "path": f["component"], "keys": [f"failed:{f['component']}"],
+               "why": f["error"]} for f in failed]
+    if red or orphans or raised:
+        (ticketer or default_ticketer())(results, scan_orphans=False, repo_root=repo,
+                                         orphans=orphans, failed=raised)
     wall = sum(b["seconds"] for b in batches)
     reply = {"proofs": [{"proof": _rel(r["proof"], repo), "verdict": _verdict(r)} for r in results],
              "red": red, "refusals": refusals, "commits": commits, "batches": batches,
-             "wall_seconds": wall}
+             "wall_seconds": wall, "orphans": orphans, "failed": failed}
     if proofs:
         with open(home / RECORD_NAME, "a", encoding="utf-8") as rec:
             rec.write(json.dumps({"at": datetime.now().isoformat(timespec="seconds"),
                                   "proofs": len(proofs), "components": len(batches),
                                   "red": len(red), "commits": len(commits),
+                                  "orphans": len(orphans), "failed": len(failed),
                                   "wall_seconds": wall}) + "\n")
     return reply
+
+
+def _orphan(proof: Path, repo: Path) -> dict:
+    """A yellow proof whose file is gone: its seal is an orphan, in red_tickets.orphan_keys's
+    shape, so the ticketer dedups it against open tickets the way a whole-tree scan does
+    (outline 9.4.2.3.7.5: every orphaned file a run sees is ticketed, not raised)."""
+    seal = _rel(proof.parent.parent / "validations" / f"{proof.stem}.json", repo)
+    gone = _rel(proof, repo)
+    return {"kind": "orphan", "path": seal, "keys": [f"orphan:{seal}"],
+            "why": f"a seal whose proof {gone} is gone"}
 
 
 def _rel(proof, repo: Path) -> str:

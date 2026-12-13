@@ -54,7 +54,8 @@ PROVES = {"207c4074b3d5": {
     "4": "test_a_refused_cast_raises_and_lands_nothing",
     "5": "test_each_cast_lands_as_its_own_ask_and_the_tester_pushes_nothing",
     "6": "test_staged_changes_from_another_no_longer_hold_the_casts",
-    "7": "test_a_store_in_no_git_tree_leaves_the_run_whole_and_says_so"}}
+    "7": "test_a_store_in_no_git_tree_leaves_the_run_whole_and_says_so"},
+    "a62ef3aaa48f": {"1": "test_a_refused_cast_raises_and_lands_nothing"}}
 
 RED = "cairn/a/proofs/test_a.py"
 ORPHAN_SEAL = "cairn/a/validations/test_gone.json"

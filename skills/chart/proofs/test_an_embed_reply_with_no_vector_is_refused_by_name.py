@@ -18,7 +18,7 @@ tooth's path. One tooth per numbered falsifier clause:
   3. A GOOD REPLY STILL SERVES. A reply carrying a vector → _embed returns it unchanged and
      `live counsel` returns 0 with the walk served.
 
-    PYTHONPATH=$HOME/dev/src/cairn bin/cairn test skills/chart/proofs/test_an_embed_reply_with_no_vector_is_refused_by_name.py
+    bin/cairn test skills/chart/proofs/test_an_embed_reply_with_no_vector_is_refused_by_name.py
 """
 from __future__ import annotations
 
@@ -107,6 +107,29 @@ def a_reply_with_a_vector_still_serves() -> None:
     assert json.loads(out)["request"] == "a fixture request", out
 
 
+TEETH = (a_reply_with_no_body_is_a_named_refusal,
+         a_bounce_or_a_vectorless_answer_is_refused_on_every_embed_verb,
+         a_reply_with_a_vector_still_serves)
+
+
+def main() -> int:
+    from skills.chart import live
+    saved = {k: getattr(live, k) for k in ("_BUS", "_drain_before_serving", "counsel", "expand", "signal")}
+    failed = 0
+    try:
+        for tooth in TEETH:
+            try:
+                tooth()
+                print("  green %s" % tooth.__name__)
+            except Exception as e:  # noqa: BLE001 — a tooth's every failure is a red, named
+                failed += 1
+                print("  RED   %s — %s: %s" % (tooth.__name__, type(e).__name__, e))
+    finally:
+        for k, v in saved.items():
+            setattr(live, k, v)
+    print("%d passed, %d failed out of %d" % (len(TEETH) - failed, failed, len(TEETH)))
+    return 1 if failed else 0
+
+
 if __name__ == "__main__":
-    from cairn.tools.proof_coverage import print_teeth_main
-    raise SystemExit(print_teeth_main(__file__))
+    sys.exit(main())

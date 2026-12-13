@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_a_house_write_from_the_cli_asks_the_commons_machine.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-12T23:46:34",
+    "caller": "cairn test",
+    "date": "2026-12-12T23:47:09",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.119,
+      "wall_s": 0.117,
       "stdout_tail": "  green the_cli_asks_the_machine_for_a_house_path\n  green a_path_outside_the_house_lands_through_the_door\n2 passed, 0 failed out of 2",
       "stderr_tail": "",
       "teeth_green": [
@@ -15,7 +15,7 @@
         "a_path_outside_the_house_lands_through_the_door"
       ],
       "teeth_red": [],
-      "test": "test-d0d2a49a35ec",
+      "test": "test-329d283af98b",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -41,12 +41,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d0d2a49a35ec",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-329d283af98b",
       "source_fingerprint": "7944f0698c83051d31a4a51e5effc8e971fe3af8a7b5da6632059d3008634071",
       "fingerprint_closure": [
         "cairn/tools/artifact/__init__.py",
@@ -67,7 +68,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2573317-w_e7tgax/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2574326-gfoak5q3/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -76,8 +77,8 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 196293654,
-          "disk_bytes": 263143424,
+          "bytes": 196294659,
+          "disk_bytes": 263151616,
           "entries": 26513,
           "builds": 1,
           "reuses": 0
@@ -85,19 +86,7 @@
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d0d2a49a35ec/sealed"
-      },
-      "reseal_closed": {
-        "proof_sha256": "dcdd7859ae1dda5dbb97b047b41893fb4dfdfe0afc6f0eb50b4ae66759b6ae32",
-        "opened": "2026-12-12T23:42:40",
-        "last_red": "2026-12-12T23:42:40",
-        "passes": 1,
-        "rung": 3,
-        "trouble": "seal-red-cairn-tools-artifact-proofs-test-a-house-write-from-the-cli-asks-the-commons-machine",
-        "ruling": null,
-        "closed_at": "2026-12-12T23:46:34",
-        "closed_by": "cairn test --reseal",
-        "closed_proof_sha256": "dcdd7859ae1dda5dbb97b047b41893fb4dfdfe0afc6f0eb50b4ae66759b6ae32"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-329d283af98b/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

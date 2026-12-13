@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_needs.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-08T17:14:40",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-13T16:37:21",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.74,
+      "wall_s": 0.691,
       "stdout_tail": "  PASS  test_a_mark_missing_when_or_how_measured_is_refused\n  PASS  test_a_token_how_measured_is_refused_but_a_rerunnable_one_passes\n  PASS  test_a_when_that_cannot_be_AGED_is_refused\n  PASS  test_never_looked_at_is_not_a_writable_status\n  PASS  test_a_need_on_a_stage_the_node_does_not_have_is_refused\n  PASS  test_a_misshapen_needs_block_is_refused_but_absent_is_fine\n  PASS  test_marks_are_append_only_and_prior_marks_are_never_touched\n  PASS  test_staleness_is_QUERYABLE_and_the_age_comes_from_an_injected_today\n  PASS  test_the_latest_observation_wins_and_the_earlier_one_survives\n  PASS  test_the_door_refuses_an_undeclared_stage_or_need_and_writes_nothing\n  PASS  test_every_needs_block_on_disk_conforms\n  PASS  test_a_real_case_carries_a_real_measurement\n  PASS  test_the_render_shows_all_three_conditions_it_can_show\ngreen — a stage declares what it needs, and an UNMEASURED mark cannot be written: the door refuses a bare [DONE], a token how_measured, an unageable when, a status for 'never looked', and a need on a stage the node does not have; marks are append-only; the current view is a pure projection carrying each mark's AGE (staleness is queryable, Law 3); and the live fleet carries a real case measured end to end (Law 8)",
       "stderr_tail": "",
       "teeth_green": [
@@ -26,7 +26,7 @@
         "test_the_render_shows_all_three_conditions_it_can_show"
       ],
       "teeth_red": [],
-      "test": "test-ab5ea2cefb5f",
+      "test": "test-9ef9be6a978a",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -52,13 +52,12 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-ab5ea2cefb5f",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-9ef9be6a978a",
       "source_fingerprint": "bb1126661077b12bae3554fcef8d0ea3f0ffedfb5812429d8dffa15bbe9f5310",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
@@ -72,15 +71,15 @@
         "cairn/tools/base/workflow_grammar.py"
       ],
       "reached": {
-        "cairn/devices/tester": "e42a21f1a25276f15d9aa55808c13e7d49f873b2b3fd1f591028252ece600566",
+        "cairn/devices/tester": "1546b6a0401e452caf519bea6d052f77b96fdfb004ade40974e56f0a7e3478ba",
         "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
-        "cairn/tools/system_word": "f797803c12af24d5034ab8e463653c3ad3cad1ea99fb7a633ae32d9ee3efe80b"
+        "cairn/tools/system_word": "2df2df380738b7bcf1abb7ba35fc425cae2f795278d280db4d98088a6ca282e7"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3016266-r7zgw7pp/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3625692-u_77wps3/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -89,16 +88,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 190282449,
-          "disk_bytes": 255623168,
-          "entries": 25775,
+          "bytes": 194752604,
+          "disk_bytes": 262045696,
+          "entries": 26757,
           "builds": 1,
-          "reuses": 0
+          "reuses": 831
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-ab5ea2cefb5f/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-9ef9be6a978a/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

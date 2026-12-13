@@ -1,27 +1,39 @@
 [
   {
     "claim": "proof test_a_scratch_home_proof_reaches_no_live_bus.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-11-13T22:43:39",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-13T16:18:36",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "stdout_tail": "  PASS  clause_2_the_status_tooth_ignores_the_callers_bus\n  PASS  clause_3_every_scratch_home_env_goes_through_home_env\n\nGREEN",
+      "returncode": 1,
+      "wall_s": 3.637,
+      "stdout_tail": "  PASS  clause_2_the_status_tooth_ignores_the_callers_bus\n  FAIL  clause_3_every_scratch_home_env_goes_through_home_env\n        scratch-HOME envs built from os.environ: test_a_verb_is_a_file_the_host_runs.py:70 _the_launcher_lists_by_the_rule\n\nRED — 1 failure(s)\n  - clause_3_every_scratch_home_env_goes_through_home_env",
       "stderr_tail": "",
       "teeth_green": [
-        "clause_2_the_status_tooth_ignores_the_callers_bus",
+        "clause_2_the_status_tooth_ignores_the_callers_bus"
+      ],
+      "teeth_red": [
         "clause_3_every_scratch_home_env_goes_through_home_env"
       ],
-      "teeth_red": [],
-      "test": "test-7b85771ba56b",
+      "test": "test-2ae6318abb33",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "9351bf851ee48324df1450c7f7db7b5bf9fb7874dda7bfe63325fba3f82dc791",
@@ -30,29 +42,33 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-7b85771ba56b",
-      "source_fingerprint": "697653d2c5f0411dddea667c7a23da9f728e90caeba8999a47adb53c7396b2f8",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2ae6318abb33",
+      "source_fingerprint": "54c153c915d2ad96800b6e66821a79f29c3e0bd79ef4e00d5ea8c8cecf431f85",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
+        "cairn/tools/base/address.py",
         "cairn/tools/base/diagnostic.py",
         "cairn/tools/base/proofs/test_a_scratch_home_proof_reaches_no_live_bus.py",
         "cairn/tools/base/proofs/test_root_verb_vocabulary.py",
         "cairn/tools/base/singleton.py"
       ],
       "reached": {
-        "cairn/devices/tester": "0b8a4f5d1adb04430ae7ef0759f508961101a05552b13543d5df294dc207de79",
-        "cairn/tools/bus_client": "0fdbe2a0b01a5ca497dc601800de7858f251bf968e1afe303b1bcf2579f46c7d",
-        "cairn/tools/rack": "9154b5b0a848615815253e762e8d5e7fa5d54ec1ef8e63ec3c4e226800c32d62",
-        "cairn/tools/scratch": "6fa36d3c8d90c28b4b48b699b414d07a2cb1bc93150f4f095901763b607c0bb2"
+        "cairn/devices/recovery/tools/house_root": "025c8f21d811e32a8cc9a01d3b3a1a72ec3c690a94680a48832f99b19460b53f",
+        "cairn/devices/tester": "1546b6a0401e452caf519bea6d052f77b96fdfb004ade40974e56f0a7e3478ba",
+        "cairn/tools/bus_client": "24e3348f0ad27c43f112f9d363658f943143fb8234f7837e48f2a319ce55ec88",
+        "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
+        "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /tmp/cairn-instance-seal-304476-961dj_v2/cairn and not in /home/akien/.cairn; all 10 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3625692-z1hv6u9r/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -61,12 +77,25 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 533540812,
-          "disk_bytes": 579186688,
-          "entries": 17469,
+          "bytes": 194752604,
+          "disk_bytes": 262049792,
+          "entries": 26757,
           "builds": 1,
-          "reuses": 1
+          "reuses": 783
         }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2ae6318abb33/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "9351bf851ee48324df1450c7f7db7b5bf9fb7874dda7bfe63325fba3f82dc791",
+        "opened": "2026-12-13T16:18:36",
+        "last_red": "2026-12-13T16:18:36",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-tools-base-proofs-test-a-scratch-home-proof-reaches-no-live-bus",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

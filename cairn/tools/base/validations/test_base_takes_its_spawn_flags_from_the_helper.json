@@ -1,44 +1,53 @@
 [
   {
     "claim": "proof test_base_takes_its_spawn_flags_from_the_helper.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-11-23T21:14:39",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-13T16:31:36",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "stdout_tail": "  PASS  test_base_still_imports_and_names_the_helper_keywords\n  PASS  test_no_base_site_spawns_without_the_helper\n\n2/2 green",
+      "returncode": 1,
+      "wall_s": 0.084,
+      "stdout_tail": "  PASS  test_base_still_imports_and_names_the_helper_keywords\n  FAIL  test_no_base_site_spawns_without_the_helper: AssertionError: a base site spawns without the helper's keywords:\ncairn/tools/base/cast.py: spawns or builds a flag set without taking keywords from the helper\n\n1/2 green",
       "stderr_tail": "",
       "teeth_green": [
-        "test_base_still_imports_and_names_the_helper_keywords",
+        "test_base_still_imports_and_names_the_helper_keywords"
+      ],
+      "teeth_red": [
         "test_no_base_site_spawns_without_the_helper"
       ],
-      "teeth_red": [],
-      "test": "test-1a4c48b0afd2",
+      "test": "test-deb435e7f30c",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "b257c2488142a2caeb4c747e89f1e5bb7460b21c83e7dfb1f7b0e0c223531b15",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
-        "timeout": 300,
+        "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2",
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
-          "CAIRN_TESTER_INSTANCE_SEALED": "6b86b273ff34",
-          "CAIRN_TESTER_PROOF_BUDGET": "983bd614bb5a"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1a4c48b0afd2",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-deb435e7f30c",
       "source_fingerprint": "6482af03dd798936677d9bc1b168897b8bbfd87fd448125f9a9aa5e8812e3d52",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
@@ -51,33 +60,44 @@
         "cairn/tools/base/settled.py"
       ],
       "reached": {
-        "cairn/devices/tester": "b9eb734bccb13ec6fce04d6eb041b2def2c7d3b857c375ced1c9d8b6b989e252",
-        "cairn/tools/chain": "a689d600859958a83c4c1bc49b2b18898bd4c40cbe7c65910ef8a6fc89c8ee36",
+        "cairn/devices/tester": "1546b6a0401e452caf519bea6d052f77b96fdfb004ade40974e56f0a7e3478ba",
+        "cairn/tools/chain": "368c919a7caa40a2d4a45bf6392c37b76ac1c4700eacaf08c3829c5eee6e5132",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
-        "cairn/tools/orient": "931cdd5ee6985be34e6dd99f91a639f57f4e2874726cedf1d417b6b12712811f",
-        "cairn/tools/system_word": "8cd0d682c537eec85cf42a846069463e9ecf2bea204b84d28445ea42dacea3ab",
-        "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
+        "cairn/tools/orient": "8b7a92f967add79515a266724d53fdc572e0f27204f953d3aa26e1b8f5c5cf81",
+        "cairn/tools/system_word": "2df2df380738b7bcf1abb7ba35fc425cae2f795278d280db4d98088a6ca282e7",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /home/akien/.cairn, the instance swap this run INHERITED (a mount point here, bound by an outer tester run that measured it against the live root); the live root is not visible from inside, so the outer run's own wrote_to_instance is the host-side witness",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3625692-fsazcqgz/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
-          "count": 2,
-          "paths": [
-            "logs/tester/0/runs/test-1a4c48b0afd2/stderr.txt",
-            "logs/tester/0/runs/test-1a4c48b0afd2/stdout.txt"
-          ],
+          "count": 0,
+          "paths": [],
           "elided": 0
         },
         "scratch": {
-          "measured": false,
-          "why": "no instance swap was built for this run"
+          "measured": true,
+          "bytes": 194752604,
+          "disk_bytes": 262049792,
+          "entries": 26757,
+          "builds": 1,
+          "reuses": 799
         }
       },
       "run_log_carried": {
         "carried": [],
-        "skipped": "this run made no swap"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-deb435e7f30c/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "b257c2488142a2caeb4c747e89f1e5bb7460b21c83e7dfb1f7b0e0c223531b15",
+        "opened": "2026-12-13T16:31:36",
+        "last_red": "2026-12-13T16:31:36",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-tools-base-proofs-test-base-takes-its-spawn-flags-from-the-helper",
+        "ruling": null
       },
       "hollow": {
         "6ea52477104b": {

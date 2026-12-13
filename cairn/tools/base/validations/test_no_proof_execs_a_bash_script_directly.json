@@ -2,26 +2,38 @@
   {
     "claim": "proof test_no_proof_execs_a_bash_script_directly.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-11-24T01:32:25",
+    "date": "2026-12-13T16:37:37",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "stdout_tail": "  green  the_ast_scan_finds_no_argv_headed_by_a_bare_script_path\n  green  each_of_the_ten_proofs_imports_bash_script_argv\n\n2/2 teeth green",
+      "returncode": 1,
+      "wall_s": 0.088,
+      "stdout_tail": "  green  the_ast_scan_finds_no_argv_headed_by_a_bare_script_path\n  RED    AssertionError: no `from cairn.tools.base.script_argv import bash_script_argv`: ['cairn/devices/codemother/machines/clearance/proofs/test_clearance_berths_in_codemother.py']  [each_of_the_ten_proofs_imports_bash_script_argv]\n\n1/2 teeth green",
       "stderr_tail": "",
       "teeth_green": [
-        "the_ast_scan_finds_no_argv_headed_by_a_bare_script_path",
-        "each_of_the_ten_proofs_imports_bash_script_argv"
+        "the_ast_scan_finds_no_argv_headed_by_a_bare_script_path"
       ],
-      "teeth_red": [],
-      "test": "test-ea68e9769cef",
+      "teeth_red": [
+        "AssertionError: no `from cairn.tools.base.script_argv import bash_script_argv`: ['cairn/devices/codemother/machines/clearance/proofs/test_clearance_berths_in_codemother.py']  [each_of_the_ten_proofs_imports_bash_script_argv]"
+      ],
+      "test": "test-cc434483cc06",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "2e3a83b6c9a2337f4d8913223eb2bb17db9d33ddd64f97e606e15c76ceea5962",
@@ -30,28 +42,23 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_LOGTARGET": "ecd2f9d0ee6b",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-ea68e9769cef",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-cc434483cc06",
       "source_fingerprint": "d85de45547a907404cbda71c092d4b7f00ff8bbae5c0b6a14808f5cdf23b3167",
       "fingerprint_closure": [
         "cairn/tools/base/proofs/test_no_proof_execs_a_bash_script_directly.py"
       ],
       "reached": {
-        "cairn/devices/tester": "b9eb734bccb13ec6fce04d6eb041b2def2c7d3b857c375ced1c9d8b6b989e252"
+        "cairn/devices/tester": "1546b6a0401e452caf519bea6d052f77b96fdfb004ade40974e56f0a7e3478ba"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3693481-szdl238l/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3625692-kkdgcjcd/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -60,16 +67,25 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2895509046,
-          "disk_bytes": 3053891584,
-          "entries": 61678,
+          "bytes": 194752604,
+          "disk_bytes": 262045696,
+          "entries": 26757,
           "builds": 1,
-          "reuses": 62
+          "reuses": 833
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-ea68e9769cef/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-cc434483cc06/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "2e3a83b6c9a2337f4d8913223eb2bb17db9d33ddd64f97e606e15c76ceea5962",
+        "opened": "2026-12-13T16:37:37",
+        "last_red": "2026-12-13T16:37:37",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-tools-base-proofs-test-no-proof-execs-a-bash-script-directly",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

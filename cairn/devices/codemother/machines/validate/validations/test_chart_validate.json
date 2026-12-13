@@ -2,33 +2,40 @@
   {
     "claim": "proof test_chart_validate.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-11-23T06:16:56",
+    "date": "2026-12-13T14:34:18",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "stdout_tail": "  PASS  test_request_identity_is_physics\n  PASS  test_refusal_is_one_pass_complete\n  PASS  test_the_chain_is_physics_at_depth_7\n  PASS  test_floor_hands_the_acceptance_vocabulary_verbatim\n  PASS  test_schema_gate_refuses_hollow_shapes\n  PASS  test_the_door_composes_the_installed_judges\n  PASS  test_the_berth_lands_and_the_door_holds\n  PASS  test_deposit_back_is_gated\n  PASS  test_import_allowlist\ngreen — chart/validate: stage 7 fills only through an unbroken six-link chain (hypothesize's reader composed by identity), the floor hands the acceptance vocabulary verbatim, the schema gate refuses hollow shapes, the door composes the inspector's own judges (by identity), the berth round-trips, the deposit-back is gated, and the brick's doors are exactly the four composed ones — the stone plan's chain is WHOLE",
-      "stderr_tail": "",
+      "returncode": 1,
+      "wall_s": 0.228,
+      "stdout_tail": "  PASS  test_request_identity_is_physics\n  PASS  test_refusal_is_one_pass_complete\n  PASS  test_the_chain_is_physics_at_depth_7\n  PASS  test_floor_hands_the_acceptance_vocabulary_verbatim\n  PASS  test_schema_gate_refuses_hollow_shapes",
+      "stderr_tail": "    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/akien/dev/src/cairn/cairn/devices/codemother/machines/validate/proofs/test_chart_validate.py\", line 439, in <module>\n    raise SystemExit(_main())\n                     ~~~~~^^\n  File \"/home/akien/dev/src/cairn/cairn/devices/codemother/machines/validate/proofs/test_chart_validate.py\", line 423, in _main\n    check(root, triage_berth, hypothesize_berth)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/akien/dev/src/cairn/cairn/devices/codemother/machines/validate/proofs/test_chart_validate.py\", line 254, in test_the_door_composes_the_installed_judges\n    expect_refusal(lambda: validate_validate(partial, root=root),\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                   \"validate_covers_the_build\")\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/akien/dev/src/cairn/cairn/devices/codemother/machines/validate/proofs/test_chart_validate.py\", line 170, in expect_refusal\n    assert needle in str(err), \"refusal lacks %r: %s\" % (needle, err)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: refusal lacks 'validate_covers_the_build': validate packet refused — 1 lack(s), all named on this one pass (fix them together, then fire again):\n  - every_criterion_instrument_runs_on_the_sealer: \"the splitter is green under the tester's seal, twice\" (instrument 'python3 proofs/test_splitter.py, twice (composing the instrument of the hypothesis)') carries no command the sealer can start (a repo path head must be git mode 100755; else name its runner, e.g. bin/cairn test <proof>)",
       "teeth_green": [
         "test_request_identity_is_physics",
         "test_refusal_is_one_pass_complete",
         "test_the_chain_is_physics_at_depth_7",
         "test_floor_hands_the_acceptance_vocabulary_verbatim",
-        "test_schema_gate_refuses_hollow_shapes",
-        "test_the_door_composes_the_installed_judges",
-        "test_the_berth_lands_and_the_door_holds",
-        "test_deposit_back_is_gated",
-        "test_import_allowlist"
+        "test_schema_gate_refuses_hollow_shapes"
       ],
       "teeth_red": [],
-      "test": "test-502399a20224",
+      "test": "test-0f831a0ba754",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "60f88e55c7e85cd99e0d31ec2350928d86c9bce374127681a8cfdc653064c40e",
@@ -36,11 +43,13 @@
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
-        "env": {}
+        "env": {
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+        }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-502399a20224",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-0f831a0ba754",
       "source_fingerprint": "a0b0a55137027e0760fceb0e7dc7f30c21b23c0586b62ec8df1d5782b356a2de",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/validate/__init__.py",
@@ -48,34 +57,34 @@
         "cairn/devices/codemother/machines/validate/validate.py"
       ],
       "reached": {
-        "cairn/devices/codemother": "8923caaa70eba529c249e2173194c64f7ee2eb037e61a5b31a1291d6109567de",
-        "cairn/devices/codemother/machines/build_inspector": "c2d9caaf9d7c4b26fb7aed35148deeda70aeecc957593cf20019d9983ffb658b",
+        "cairn/devices/codemother": "80332eaf84db1605c1a6b4624eb23479a7913c60792781fb6c5c5a6005baf146",
+        "cairn/devices/codemother/machines/build_inspector": "18776bbb4d3ee7a48ceadcc38844602e2fb6a64ea49df0627cfa0e04179e5783",
         "cairn/devices/codemother/machines/decompose": "505b06d3c3e870fe1f54860cd5ed43a3670a42022d777d9b7a40cbeee39ddd14",
         "cairn/devices/codemother/machines/hypothesize": "f628c411d3ff905f8a64d2071702d121e65ce06ad87ed9a08c7747f1a4831980",
         "cairn/devices/codemother/machines/survey": "2b066b0fe705052d3f3d34e991230efb2eaf5238d8a1a4e6e44faaea7327d08a",
         "cairn/devices/codemother/machines/triage": "b4bbd1fe6d2933f16afdefeb10d428c2c22247cffaae907261e530bd94ca4392",
-        "cairn/devices/codemother/machines/verdict": "070e42d368eb7f34b25fbc574ed53e65abf97b767579effe0d407d4d936e0f3c",
-        "cairn/devices/db_domain": "4b72845fe75a4d1ae9a21265f1fb3768f9cd872f1c09b861b0121e15ce7179a9",
-        "cairn/devices/db_domain/tools/client": "ae32596ff121803dd56511bb9aa7fa3fd363c73827ac49eab39a4a6fbf50a1e3",
-        "cairn/devices/librarian": "872078826ea28e46291dcd3c563d8f84c6c1bb409cb210b40a907cbab21f70d1",
-        "cairn/devices/librarian/tools/trees": "d4adc5f24ddc51b0eeae11c24c06b149f6751e652c32733b67029d101131d624",
-        "cairn/devices/tester": "e91224a4ba682a72cc2b05488778bfb91a635aedb1bb158fdf2e0c81794a525a",
+        "cairn/devices/codemother/machines/verdict": "6a480968ac4fb86a4039be6f28e5b70b0ff974a833e083963c9fa57b8477183a",
+        "cairn/devices/db_domain": "5fc87458830351bf8b2f4604046d1f0b743313a71f7218b03c430df14ab8e762",
+        "cairn/devices/db_domain/tools/client": "bc5aae9f3a187796a9d7cdd3ee87c86c8603325ca02d628a4c15c66f251d781b",
+        "cairn/devices/librarian": "564cbf3076f6008472bbd5bbf86d89b72947d7ea4d857cfe83e2a67363ef690a",
+        "cairn/devices/librarian/tools/trees": "63206ce93ac9f1fec09acd76721de42c7ca5eabab4fb3b8792ea8ea11006b7fa",
+        "cairn/devices/tester": "1546b6a0401e452caf519bea6d052f77b96fdfb004ade40974e56f0a7e3478ba",
         "cairn/machines/nest": "0ba00ab932837370ac12531c46e0fb7d0e954bf73841446308a9a374573a7de8",
-        "cairn/tools/artifact": "af2c791b678b9e63def4137c4b09a1e3fc7203293edbb75032a9985e14bac1ef",
-        "cairn/tools/base": "a86c829ee6b06f05958ad62934a0504ad394bd2fb7cefb4c0eb209044265feef",
-        "cairn/tools/cgroup": "d9c305774b216b543b40f0834adf35e45bb340bb22f27e238b74a0f8c20fd18a",
-        "cairn/tools/chain": "a689d600859958a83c4c1bc49b2b18898bd4c40cbe7c65910ef8a6fc89c8ee36",
-        "cairn/tools/charter": "1b128c33c7b9a3a7713447a4c4a224d79f296600f7bbfc6e2864a9a62b62e3e2",
+        "cairn/tools/base": "73768d636b2c8b580a5908a41a06e7765af7be8e88150c07631e52ea430f22a6",
+        "cairn/tools/chain": "368c919a7caa40a2d4a45bf6392c37b76ac1c4700eacaf08c3829c5eee6e5132",
+        "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
-        "cairn/tools/import_sieve": "771d57566932913b3683b65ec7107d0ebd2555a3e8cf63161c6f046ac59a441d",
-        "cairn/tools/orient": "931cdd5ee6985be34e6dd99f91a639f57f4e2874726cedf1d417b6b12712811f",
-        "cairn/tools/scratch": "788c08f2e17f9cfbe70e1b90d7b09850de07d0f12ef7d418aa308d6067ae4251",
-        "cairn/tools/system_word": "8cd0d682c537eec85cf42a846069463e9ecf2bea204b84d28445ea42dacea3ab",
-        "cairn/tools/tree": "9d1fde838324cdb965a230ad6a67195ed2f5c2b1867d69002be2472425a7d76f"
+        "cairn/tools/import_sieve": "24affc98c2661117eee57acc913d97ef89ea948b25788401a1c705e61ffc9f11",
+        "cairn/tools/orient": "8b7a92f967add79515a266724d53fdc572e0f27204f953d3aa26e1b8f5c5cf81",
+        "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
+        "cairn/tools/system_word": "2df2df380738b7bcf1abb7ba35fc425cae2f795278d280db4d98088a6ca282e7",
+        "cairn/tools/tree": "d4c69b8e963288052eab09b3840aeb54bc873e5fb9aed18eed53f04cac71df7f",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2416278-dcmts9rr/cairn and not in /home/akien/.cairn; all 10 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3625692-of34rogq/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -84,16 +93,25 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2877890720,
-          "disk_bytes": 3033280512,
-          "entries": 60585,
+          "bytes": 194752604,
+          "disk_bytes": 262049792,
+          "entries": 26757,
           "builds": 1,
-          "reuses": 0
+          "reuses": 356
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-502399a20224/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-0f831a0ba754/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "60f88e55c7e85cd99e0d31ec2350928d86c9bce374127681a8cfdc653064c40e",
+        "opened": "2026-12-13T14:34:18",
+        "last_red": "2026-12-13T14:34:18",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-codemother-machines-validate-proofs-test-chart-validate",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

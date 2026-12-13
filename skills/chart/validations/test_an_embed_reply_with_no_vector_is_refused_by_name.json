@@ -1,0 +1,95 @@
+[
+  {
+    "claim": "proof test_an_embed_reply_with_no_vector_is_refused_by_name.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-12T22:35:11",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 5,
+      "wall_s": 0.304,
+      "stdout_tail": "\nno tests ran in 0.02s",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [],
+      "test": "test-603c66a61818",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "c7bea63d913895da0feaa212ff99106abcc7c373711d03eb9050bd76d6433342",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-603c66a61818",
+      "source_fingerprint": "0c1bd764c125a0f51cc2313ab42c0e6e197edbe04eb773c1cf37fe858c8ff608",
+      "fingerprint_closure": [
+        "skills/chart/__init__.py",
+        "skills/chart/proofs/test_an_embed_reply_with_no_vector_is_refused_by_name.py"
+      ],
+      "reached": {
+        "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470",
+        "cairn/tools/base": "9d6f1545db66aec48f833a79a7b083db090d60f1abd475667a8f0855bb99ca0c",
+        "cairn/tools/proof_coverage": "fac475ab797971ee3a9228aa321204b58e66cf5cd10b8440ff755383023c50d7",
+        "cairn/tools/system_word": "2df2df380738b7bcf1abb7ba35fc425cae2f795278d280db4d98088a6ca282e7",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2468151-ohg7mcdg/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 196096924,
+          "disk_bytes": 262897664,
+          "entries": 26482,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-603c66a61818/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "c7bea63d913895da0feaa212ff99106abcc7c373711d03eb9050bd76d6433342",
+        "opened": "2026-12-12T22:39:34",
+        "last_red": "2026-12-12T22:39:34",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-skills-chart-proofs-test-an-embed-reply-with-no-vector-is-refused-by-name",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

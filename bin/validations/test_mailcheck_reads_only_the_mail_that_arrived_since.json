@@ -1,0 +1,97 @@
+[
+  {
+    "claim": "proof test_mailcheck_reads_only_the_mail_that_arrived_since.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-12T20:42:29",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.135,
+      "stdout_tail": "Proof for ticket 96e7372af1a4 — the mailcheck Stop hook reads only the mail that arrived since\n  FAIL  test_a_second_run_opens_only_the_new_message\n        AssertionError: the second run opened 301 file(s), not just the 1 new one: ['msg-alpha-00000.json', 'msg-alpha-00001.json', 'msg-alpha-00002.json', 'msg-alpha-00003.json', 'msg-alpha-00004.json']\n  FAIL  test_the_notice_counts_every_message_and_forgets_the_consumed\n        AssertionError: the run after a consume opened 50 file(s): ['msg-beta-00000.json', 'msg-beta-00001.json', 'msg-beta-00002.json', 'msg-beta-00003.json', 'msg-beta-00004.json']",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "test_a_second_run_opens_only_the_new_message",
+        "test_the_notice_counts_every_message_and_forgets_the_consumed"
+      ],
+      "test": "test-bd81aff48add",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "553a1561e1669919bfcf2ec319a79ae6a230d43e0313c48dbfa57e7191694c8b",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-bd81aff48add",
+      "source_fingerprint": "8fdb413d64adf0b4bb78cc9f0ec50921fead26a897324b5bdb143b00794689f6",
+      "fingerprint_closure": [
+        "bin/cmd/mailcheck",
+        "bin/proofs/test_mailcheck_reads_only_the_mail_that_arrived_since.py"
+      ],
+      "reached": {
+        "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470",
+        "cairn/tools/base": "9158b37378629286e6a9540fc3e692bf4f853f849c5ff18d80627ee098e36978",
+        "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2256373-nt8k2die/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 195060878,
+          "disk_bytes": 261763072,
+          "entries": 26441,
+          "builds": 1,
+          "reuses": 2
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-bd81aff48add/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "553a1561e1669919bfcf2ec319a79ae6a230d43e0313c48dbfa57e7191694c8b",
+        "opened": "2026-12-12T20:49:26",
+        "last_red": "2026-12-12T20:49:26",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-bin-proofs-test-mailcheck-reads-only-the-mail-that-arrived-since",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

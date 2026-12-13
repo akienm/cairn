@@ -2,12 +2,12 @@
   {
     "claim": "proof test_no_bin_proof_spawns_a_bare_bash.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-12T16:31:18",
+    "date": "2026-12-12T20:49:32",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.246,
+      "wall_s": 0.279,
       "stdout_tail": "no bin proof builds a bare bash argv\n  PASS  test_no_bin_proof_builds_a_bare_bash_argv\nno bin proof execs bin/cairn directly\n  PASS  test_no_bin_proof_execs_the_cairn_script_directly\n  PASS   test_it_declares_every_file_it_reads_as_text\n  PASS   test_it_reads_only_its_own_component",
       "stderr_tail": "",
       "teeth_green": [
@@ -17,7 +17,7 @@
         "test_it_reads_only_its_own_component"
       ],
       "teeth_red": [],
-      "test": "test-9422c930f615",
+      "test": "test-f57f09f55282",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -48,11 +48,11 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-9422c930f615",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-f57f09f55282",
       "scans": [
         "bin/proofs/*.py"
       ],
-      "source_fingerprint": "da78080f6e9a0d1ed400f35ccf5e7f5f8acae018b5f13f5cdabb14e55f3b9de7",
+      "source_fingerprint": "c8ccf1b84a1ad7120fd59e7c890cc9455d7687eb9fd219129d2192670da9456c",
       "fingerprint_closure": [
         "bin/proofs/test_a_bash_write_around_the_door_is_named_after_it_runs.py",
         "bin/proofs/test_a_bus_mouth_script_runs_on_every_host.py",
@@ -85,6 +85,7 @@
         "bin/proofs/test_hooks_launch_through_the_venv_python.py",
         "bin/proofs/test_logger_for_bash.py",
         "bin/proofs/test_logtrim_trims_without_flock.py",
+        "bin/proofs/test_mailcheck_reads_only_the_mail_that_arrived_since.py",
         "bin/proofs/test_no_bin_proof_spawns_a_bare_bash.py",
         "bin/proofs/test_probescan.py",
         "bin/proofs/test_proof_gate.py",
@@ -104,7 +105,7 @@
         "bin/proofs/test_turnscan.py"
       ],
       "reached": {
-        "cairn/devices/system_rackmount": "d1a571c67526f5bc7b11d3179f6db15a571f9ee95cf58cb875ed417bc52ff33a",
+        "cairn/devices/system_rackmount": "ca0aa83e1c730441c1bc19bebe9be8aaeb4e1d727bba7fd8954ce06a6ff8e606",
         "cairn/devices/system_rackmount/tools/host": "a1fc4f03112dbd4a560c4fcdddc025d2f3de98f1ffc33723bbdeddb1e93c7e09",
         "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470",
         "cairn/tools/proof_reads": "d3e95068737eff1322592788e451ab7a110f95a655dba80dbfb1d2116ee0c47b",
@@ -113,7 +114,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1586819-l3c41vml/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2256373-c5zashrj/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -122,16 +123,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 191999850,
-          "disk_bytes": 258363392,
-          "entries": 26192,
+          "bytes": 195060878,
+          "disk_bytes": 261763072,
+          "entries": 26441,
           "builds": 1,
-          "reuses": 0
+          "reuses": 3
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-9422c930f615/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-f57f09f55282/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

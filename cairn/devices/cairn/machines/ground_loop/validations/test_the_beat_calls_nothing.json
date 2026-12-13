@@ -2,29 +2,42 @@
   {
     "claim": "proof test_the_beat_calls_nothing.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-11-23T14:07:23",
+    "date": "2026-12-13T10:27:43",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "stdout_tail": ".\n  ok   test_no_pulse_file_and_no_beat_probes_are_tracked\n.\n  ok   test_the_beat_calls_no_pulse_and_records_no_triggers\n.\n  ok   test_the_build_deleted_no_probe\n.\n  ok   test_nothing_tracked_reaches_the_pulse_machinery\n.\n  ok   test_the_live_heartbeat_beats_without_triggers\n                                                                    [100%]\n5 passed in 0.83s",
+      "returncode": 1,
+      "wall_s": 1.126,
+      "stdout_tail": "        active = subprocess.run([\"systemctl\", \"--user\", \"is-active\", \"cairn-ground-loop.service\"],\n                                capture_output=True, text=True, timeout=30).stdout.strip()\n        assert active == \"active\", f\"cairn-ground-loop.service is {active!r}\"\n        from cairn.tools.base.address import instance_path\n        from cairn.devices.cairn.machines.ground_loop import heartbeat\n        live = instance_path(\"cairn\", 0) / \"machines\" / \"ground_loop\"\n        # Not guard.held(live): under the tester's seal ~/.cairn is a copy (a different inode,\n        # measured 2026-11-08), so the live flock cannot be probed from here. The unit being active\n        # and the record's pid being its MainPID is the same fact, read from outside the lock.\n        found = heartbeat.read_record(live, datetime.now(timezone.utc).astimezone())\n>       assert found[\"record\"] is not None and found[\"age_s\"] < 3 * heartbeat.CADENCE_S, \\\n            f\"the live heartbeat's record is absent or not beating: {found}\"\nE       AssertionError: the live heartbeat's record is absent or not beating: {'record': {'last_run': '2026-12-13T09:47:31.920368-07:00', 'state': {'beats': 12896, 'started': '2026-12-04T10:48:53.019526-07:00', 'recorded_mtimes': {'/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/__init__.py': 1788121223.7476306, '/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/__main__.py': 1795467837.1720798, '/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/cli.py': 1794595284.2626889, '/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/guard.py': 1794619136.4558232, '/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/heartbeat.py': 1795467837.1724203}, 'current_mtimes': {'/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/__init__.py': 1788121223.7476306, '/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/__main__.py': 1795467837.1720798, '/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/cli.py': 1794595284.2626889, '/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/guard.py': 1794619136.4558232, '/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/heartbeat.py': 1795467837.1724203}, 'changed': [], 'devices': ['aider_shim', 'cairn', 'cc', 'codemother', 'db_domain', 'dbproxy', 'inferenceproxy', 'intention_extractor', 'librarian', 'operator', 'recovery', 'sudo_relay', 'system_rackmount', 'tester', 'trouble', 'web_server'], 'spawned': [{'device': 'aider_shim', 'pulse': 'NOT FOUND'}, {'device': 'cairn', 'pulse': 'NOT FOUND'}, {'device': 'cc', 'pulse': 'NOT FOUND'}, {'device': 'codemother', 'pulse': 'NOT FOUND'}, {'device': 'db_domain', 'pulse': 'NOT FOUND'}, {'device': 'dbproxy', 'pulse': 'NOT FOUND'}, {'device': 'inferenceproxy', 'pulse': 'NOT FOUND'}, {'device': 'intention_extractor', 'pulse': 'NOT FOUND'}, {'device': 'librarian', 'pulse': 'NOT FOUND'}, {'device': 'operator', 'pulse': 'NOT FOUND'}, {'device': 'recovery', 'pulse': 'NOT FOUND'}, {'device': 'sudo_relay', 'pulse': 'NOT FOUND'}, {'device': 'system_rackmount', 'pulse': 'NOT FOUND'}, {'device': 'tester', 'pulse': 'NOT FOUND'}, {'device': 'trouble', 'pulse': 'NOT FOUND'}, {'device': 'web_server', 'path': '/home/akien/dev/src/cairn/cairn/devices/web_server/groundloop/pulse.py', 'mtime': 1795467692.6535842, 'pid': 3454160}]}, 'pid': 6019}, 'age_s': 2410.423139}\nE       assert ({'last_run': '2026-12-13T09:47:31.920368-07:00', 'state': {'beats': 12896, 'started': '2026-12-04T10:48:53.019526-07:0...me/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/guard.py': 1794619136.4558232, ...}, ...}, 'pid': 6019} is not None and 2410.423139 < (3 * 60.0))\nE        +  where 60.0 = <module 'cairn.devices.cairn.machines.ground_loop.heartbeat' from '/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/heartbeat.py'>.CADENCE_S\n\ntest_the_beat_calls_nothing.py:166: AssertionError\n=========================== short test summary info ============================\nFAILED test_the_beat_calls_nothing.py::test_the_live_heartbeat_beats_without_triggers\n1 failed, 4 passed in 0.84s",
       "stderr_tail": "",
       "teeth_green": [
         "test_no_pulse_file_and_no_beat_probes_are_tracked",
         "test_the_beat_calls_no_pulse_and_records_no_triggers",
         "test_the_build_deleted_no_probe",
-        "test_nothing_tracked_reaches_the_pulse_machinery",
-        "test_the_live_heartbeat_beats_without_triggers"
+        "test_nothing_tracked_reaches_the_pulse_machinery"
       ],
-      "teeth_red": [],
-      "test": "test-bf1eb25ce538",
+      "teeth_red": [
+        "test_the_live_heartbeat_beats_without_triggers",
+        "test_the_beat_calls_nothing"
+      ],
+      "test": "test-8072a7450d3e",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "bab29326344dba03310c8c3e7dac095b1510f93bcf302e7b98112b67e2528e3b",
@@ -33,12 +46,12 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-bf1eb25ce538",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8072a7450d3e",
       "source_fingerprint": "40e6d4ac223e56d049a95b64cd806b81c1d3569760c58d4b81babceec5235266",
       "fingerprint_closure": [
         "cairn/devices/cairn/machines/ground_loop/__init__.py",
@@ -49,18 +62,19 @@
         "cairn/devices/cairn/machines/ground_loop/proofs/test_the_beat_calls_nothing.py"
       ],
       "reached": {
-        "cairn/devices/cairn": "99348cfe7a44440e3d4445cb6bfdec6428fbf8baa183a64621577b85789bc598",
-        "cairn/devices/tester": "e91224a4ba682a72cc2b05488778bfb91a635aedb1bb158fdf2e0c81794a525a",
-        "cairn/tools/base": "a86c829ee6b06f05958ad62934a0504ad394bd2fb7cefb4c0eb209044265feef",
-        "cairn/tools/proof_coverage": "c2d0e67271cc90418f5b40d055c43fe57a2eb195cbba71383437630036a3461e",
+        "cairn/devices/cairn": "eebfa9f411af4e5f2e82f1c495a0219255ccfe0d566b82c4f0e6e4f94aa0f48b",
+        "cairn/devices/tester": "1eb989500598cf2b2bb451fd52156b5697950934e581e679fc31fb275b4ec2c9",
+        "cairn/tools/base": "73768d636b2c8b580a5908a41a06e7765af7be8e88150c07631e52ea430f22a6",
+        "cairn/tools/proof_coverage": "fac475ab797971ee3a9228aa321204b58e66cf5cd10b8440ff755383023c50d7",
         "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
-        "cairn/tools/scratch": "788c08f2e17f9cfbe70e1b90d7b09850de07d0f12ef7d418aa308d6067ae4251",
-        "cairn/tools/system_word": "8cd0d682c537eec85cf42a846069463e9ecf2bea204b84d28445ea42dacea3ab",
-        "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
+        "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
+        "cairn/tools/system_word": "2df2df380738b7bcf1abb7ba35fc425cae2f795278d280db4d98088a6ca282e7",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3199265-su_4sdop/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3404962-7bzoglhc/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -69,16 +83,25 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2886378419,
-          "disk_bytes": 3043479552,
-          "entries": 61204,
+          "bytes": 194269027,
+          "disk_bytes": 261529600,
+          "entries": 26723,
           "builds": 1,
-          "reuses": 6
+          "reuses": 132
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-bf1eb25ce538/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8072a7450d3e/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "bab29326344dba03310c8c3e7dac095b1510f93bcf302e7b98112b67e2528e3b",
+        "opened": "2026-12-13T10:27:44",
+        "last_red": "2026-12-13T10:27:44",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-cairn-machines-ground-loop-proofs-test-the-beat-calls-nothing",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

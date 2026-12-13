@@ -42,6 +42,9 @@ if str(ROOT) not in sys.path:
 
 from cairn.tools.scratch.scratch import scratch_dir  # noqa: E402
 
+# Tooth 5 reads outline 3.4.3.8 as text (ticket cbdd3b54adcd): an edit to it re-runs this proof.
+SCANS = ["cairn/devices/cairn/requirements/03-ticket.md"]
+
 PROVES = {"2c2e8f58a1c6": {
     "1": "test_cc_asking_casts_one_bug_fixit_per_live_trouble_pointing_at_it",
     "2": "test_cc_validates_each_fixit_and_only_a_red_proof_makes_it_valid",

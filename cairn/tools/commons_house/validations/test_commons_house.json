@@ -2,21 +2,21 @@
   {
     "claim": "proof test_commons_house.py passes under python3",
     "caller": "cairn test",
-    "date": "2026-12-13T02:53:28",
+    "date": "2026-12-13T04:03:57",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 3.475,
-      "stdout_tail": "  RED   the_house_resolves_from_the_tool: ImportError: cannot import name 'commons_house' from 'cairn.tools.commons_house' (unknown location)\n  RED   the_one_writer_check_runs_from_the_tool: ImportError: cannot import name 'commons_house' from 'cairn.tools.commons_house' (unknown location)\n  RED   the_tool_reaches_no_device_and_no_bus: AssertionError: cairn/tools/commons_house/commons_house.py is not on disk\n0 passed, 3 failed out of 3",
+      "returncode": 0,
+      "wall_s": 4.482,
+      "stdout_tail": "  green the_house_resolves_from_the_tool\n  green the_one_writer_check_runs_from_the_tool\n  green the_tool_reaches_no_device_and_no_bus\n3 passed, 0 failed out of 3",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
-        "the_house_resolves_from_the_tool: ImportError: cannot import name 'commons_house' from 'cairn.tools.commons_house' (unknown location)",
-        "the_one_writer_check_runs_from_the_tool: ImportError: cannot import name 'commons_house' from 'cairn.tools.commons_house' (unknown location)",
-        "the_tool_reaches_no_device_and_no_bus: AssertionError: cairn/tools/commons_house/commons_house.py is not on disk"
+      "teeth_green": [
+        "the_house_resolves_from_the_tool",
+        "the_one_writer_check_runs_from_the_tool",
+        "the_tool_reaches_no_device_and_no_bus"
       ],
-      "test": "test-a29cccd1a542",
+      "teeth_red": [],
+      "test": "test-1690b145fc93",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -48,19 +48,24 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a29cccd1a542",
-      "source_fingerprint": "34116fae659578b3c4e45e7579dabc456b2ba4a9c679b6cf8525c03516ca4d30",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1690b145fc93",
+      "source_fingerprint": "8c4faac05e0d26cea65fc322f316b61765d150195372d532d4999a226473c1ed",
       "fingerprint_closure": [
+        "cairn/tools/commons_house/__init__.py",
+        "cairn/tools/commons_house/commons_house.py",
         "cairn/tools/commons_house/proofs/test_commons_house.py"
       ],
       "reached": {
         "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470",
-        "cairn/tools/import_sieve": "24affc98c2661117eee57acc913d97ef89ea948b25788401a1c705e61ffc9f11"
+        "cairn/tools/base": "9d6f1545db66aec48f833a79a7b083db090d60f1abd475667a8f0855bb99ca0c",
+        "cairn/tools/import_sieve": "24affc98c2661117eee57acc913d97ef89ea948b25788401a1c705e61ffc9f11",
+        "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2843020-pk2734vv/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2921654-eiwycup1/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -69,16 +74,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 196537583,
-          "disk_bytes": 263499776,
-          "entries": 26561,
+          "bytes": 196601668,
+          "disk_bytes": 263577600,
+          "entries": 26570,
           "builds": 1,
-          "reuses": 0
+          "reuses": 1
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a29cccd1a542/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-1690b145fc93/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

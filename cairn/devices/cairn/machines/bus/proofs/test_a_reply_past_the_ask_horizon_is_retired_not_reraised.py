@@ -86,13 +86,14 @@ def a_reply_past_the_horizon_is_retired_and_never_reraised():
     bus, inbox = _rig()
     env = _post(bus, age_s=_PAST, reply=True)
     BusProcess(bus).answer({"op": "flush"}, in_process=True)
+    # Read the receipt before the next flush: a flush commits the ring and empties it.
+    by = [r.get("by") for r in list(bus._ring_receipts) if r.get("envelope") == env["id"]]
     BusProcess(bus).answer({"op": "flush"}, in_process=True)
     raised = inbox.stood(env["id"])
     assert not raised, (
         f"a reply {_PAST}s old (past the {int(ASK_HORIZON_S)}s ask horizon) was raised "
         f"{len(raised)} time(s) over two bus lives")
     assert not _waiting(bus, env["id"]), "the reply past the horizon still stands undelivered"
-    by = [r.get("by") for r in list(bus._ring_receipts) if r.get("envelope") == env["id"]]
     assert by == ["bus-asker-gave-up"], f"expected one bus-asker-gave-up receipt, got {by}"
 
 

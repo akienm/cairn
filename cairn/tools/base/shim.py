@@ -14,9 +14,11 @@ The shim's jobs:
      ``CairnCommons/decisions/2026-08-04-the-shim-routes-everything-rescoped.json``: *"since the
      shim knows about the device, it should know exactly how everything should be routed."*).
 
-A shim fires NO probes and does nothing on the heartbeat (Akien 2026-09-30: *"all probes
-respond to events"*). Where the code below still does either, it is the gap the bus
-charter's filed edges name, not the design.
+A shim fires NO probes on the heartbeat (Akien 2026-09-30: *"all probes respond to
+events"*). Where the code below still does, it is the gap the bus charter's filed edges name,
+not the design. The one thing the heartbeat is FOR here is the device's own schedule (outline
+5.9, 5.6.4.6, ticket 185cee7cce24): on each pulse the shim pokes its device's declared verb
+for every entry of schedule.json whose slot has come due (``_serve_schedule``).
 
 Composes ``CoreValuesMixin`` (Law 2, proofs/test_composition.py). The bus is INJECTED, not
 imported, so this module pulls in no DB and no threads.
@@ -68,6 +70,8 @@ ROOT_VERB_SEMANTICS = {
 ROOT_VERBS = tuple(ROOT_VERB_SEMANTICS)
 ROOT_VIEWS = ("status", "settings")
 HOT = "hot"
+SCHEDULER = "scheduler"  # the machine word, routed before the root verbs (ticket 185cee7cce24)
+SCHEDULER_VERBS = ("list", "show", "get", "set")
 # The Chat pane carries at most this many turns, the newest (a43109013780): the whole channel
 # made GET /device/cairn 1.45 GB on 2026-10-10.
 FEED_PANE_LIMIT = 200
@@ -623,6 +627,11 @@ class BaseShim(CoreValuesMixin, DiagnosticBase, ABC):
             "fired_count": sum(1 for f in fired if f.get("outcome") == "ok"),
             "held": held,
         }
+        # THE SCHEDULE fires after the probes, additively: the key exists only when the device
+        # has a schedule.json, so every device without one pulses byte-identically to before.
+        scheduled = self._serve_schedule(now)
+        if scheduled is not None:
+            record["scheduled"] = scheduled
         # THE PULSE SERVICE fires after the probes, on the same pulse, additively: the key
         # exists only when this device carries a pulse module, so every pulse-less device's
         # record is byte-identical to what it was before this seam existed.
@@ -694,6 +703,68 @@ class BaseShim(CoreValuesMixin, DiagnosticBase, ABC):
         argument is ignored — it is already in the transit table and will be found by
         undelivered()."""
         self._check_mail()
+
+    # --- (1b) the device's own schedule (outline 5.9, ticket 185cee7cce24) ---------------
+
+    def _schedule_path(self) -> Path:
+        """The device instance's list, cairn/devices/<device>/<instance>/schedule.json."""
+        from cairn.tools.base import scheduler
+        return scheduler.schedule_path(self._last_known_home(), self.diagnostic_instance)
+
+    def _last_fired_path(self) -> Path:
+        """The instance's memory of what fired, ~/.cairn/devices/<device>/<instance>/scheduler/."""
+        return instance_path(self._last_known_home(), self.diagnostic_instance) / "scheduler" / "last_fired.json"
+
+    def _serve_schedule(self, now) -> list[dict] | None:
+        """Poke the device's own verb for each entry whose slot came due since it last fired.
+        None when the device has no schedule.json. Every entry that does not parse is reported
+        by name and fires nothing; last_fired moves only on an ok poke (and on a first sight,
+        which seeds and fires nothing). Never raises: a broken list is one loud entry (Law 7)."""
+        from cairn.tools.base import scheduler
+        try:
+            sched = self._schedule_path()
+            if not sched.exists():
+                return None
+            entries, bad = scheduler.read_list(sched)
+        except Exception as exc:  # noqa: BLE001
+            return [{"outcome": "unreadable", "error": f"{type(exc).__name__}: {exc}"}]
+        out = [{"name": n, "outcome": "unreadable", "error": why} for n, why in bad]
+        try:
+            fired_path = self._last_fired_path()
+            last = scheduler.read_last_fired(fired_path)
+        except Exception as exc:  # noqa: BLE001
+            return out + [{"outcome": "unreadable", "error": f"last_fired: {type(exc).__name__}: {exc}"}]
+        stamps = dict(last)
+        for entry in entries:
+            name = entry["name"]
+            try:
+                if name not in last:
+                    stamps[name] = scheduler.latest_slot(entry["cadence"], now).isoformat()
+                    continue
+                slot = scheduler.due(entry["cadence"], last[name], now)
+                if slot is None:
+                    continue
+                rec = self._poke_scheduled(entry, slot)
+            except Exception as exc:  # noqa: BLE001
+                rec = {"name": name, "outcome": "refused", "error": f"{type(exc).__name__}: {exc}"}
+            out.append(rec)
+            if rec.get("outcome") == "ok":
+                stamps[name] = rec["slot"]
+        if stamps != last:
+            scheduler.write_last_fired(fired_path, stamps)
+        return out
+
+    def _poke_scheduled(self, entry: dict, slot) -> dict:
+        """One due entry, poked onto the bus at this device's own verb through ``_fire``."""
+        probe = Probe(why=entry["why"], trigger=lambda *_: True, to=self.device_id,
+                      verb=entry["verb"], body={"scheduled": entry["name"], "slot": slot.isoformat()})
+        try:
+            rec = self._fire(probe)
+        except Exception as exc:  # noqa: BLE001 — a refused poke stays due
+            rec = {"to": self.device_id, "verb": entry["verb"], "why": entry["why"],
+                   "outcome": "refused", "error": f"{type(exc).__name__}: {exc}"}
+        rec.update(name=entry["name"], slot=slot.isoformat())
+        return rec
 
     def _fire(self, cb: Probe, context: dict | None = None) -> dict:
         """Fire one probe: POKE its target on the bus (the fire path). With no bus wired, it
@@ -1314,6 +1385,76 @@ class BaseShim(CoreValuesMixin, DiagnosticBase, ABC):
         dev = self.device_id
         return {"exit": 0, "text": f"device: {dev}\nclass:  cairn/devices/{dev}/", "data": None, "cached": None}
 
+    def _scheduler_verb(self, argv: list[str]) -> dict:
+        """``scheduler list|show|get [name]|set <name> --cadence C --verb V --why W``.
+
+        list, show and get answer from schedule.json as written; set refuses a verb the device
+        does not declare and a cadence that does not parse, naming each, and writes nothing
+        then; otherwise it adds the entry (or replaces the one of that name) through the
+        artifact door."""
+        from cairn.tools.base import scheduler
+        dev = self.device_id
+        sub = canon(argv[0], SCHEDULER_VERBS) if argv else "list"
+        if sub is None:
+            return {"exit": 2, "text": f"cairn {dev} scheduler: no such verb {argv[0]!r} — "
+                                       f"{' '.join(SCHEDULER_VERBS)}", "data": None, "cached": None}
+        path = self._schedule_path()
+        entries = scheduler.read_raw(path)
+        rest = argv[1:]
+        if sub == "set":
+            return self._scheduler_set(path, entries, rest)
+        if rest:
+            entries = [e for e in entries if isinstance(e, dict) and e.get("name") == rest[0]]
+            if not entries:
+                return {"exit": 2, "text": f"cairn {dev} scheduler: no entry named {rest[0]!r}",
+                        "data": None, "cached": None}
+        data = {"path": str(path), "entries": entries}
+        if sub == "get":
+            return {"exit": 0, "text": json.dumps(entries, indent=1), "data": data, "cached": None}
+        lines = [f"schedule: {path}"] if entries else [f"schedule: {path} — no entries"]
+        for e in entries:
+            if isinstance(e, dict):
+                lines.append(f"  {e.get('name')}  {e.get('cadence')}  -> {e.get('verb')}  ({e.get('why')})")
+            else:
+                lines.append(f"  {e!r}")
+        return {"exit": 0, "text": "\n".join(lines), "data": data, "cached": None}
+
+    def _scheduler_set(self, path: Path, entries: list, argv: list[str]) -> dict:
+        from cairn.tools.base import scheduler
+        dev = self.device_id
+        entry: dict = {"name": "", "cadence": "", "verb": "", "why": ""}
+        lacks: list[str] = []
+        i = 0
+        while i < len(argv):
+            a = argv[i]
+            if a.startswith("--") and a[2:] in ("cadence", "verb", "why"):
+                if i + 1 >= len(argv):
+                    lacks.append(f"{a} needs a value")
+                    break
+                entry[a[2:]] = argv[i + 1]
+                i += 2
+            elif not entry["name"] and not a.startswith("--"):
+                entry["name"] = a
+                i += 1
+            else:
+                lacks.append(f"unexpected {a!r}")
+                i += 1
+        lacks += scheduler.validate_set(entry, self.declared_contract().get("verbs", []))
+        if lacks:
+            return {"exit": 2, "text": f"cairn {dev} scheduler set refused, nothing written:\n  "
+                                       + "\n  ".join(lacks), "data": {"lacks": lacks}, "cached": None}
+        kept = [e for e in entries if not (isinstance(e, dict) and e.get("name") == entry["name"])]
+        replaced = len(kept) != len(entries)
+        if replaced:
+            at = next(n for n, e in enumerate(entries) if isinstance(e, dict) and e.get("name") == entry["name"])
+            kept.insert(at, entry)
+        else:
+            kept.append(entry)
+        scheduler.write_list(path, kept, why=f"cairn {dev} scheduler set {entry['name']}: {entry['why']}")
+        return {"exit": 0, "text": f"{'replaced' if replaced else 'added'} {entry['name']}: "
+                                   f"{entry['cadence']} -> {entry['verb']}",
+                "data": {"path": str(path), "entry": entry}, "cached": None}
+
     def _resolve(self, argv: list[str]) -> dict:
         dev = self.device_id
         if not argv:
@@ -1321,6 +1462,10 @@ class BaseShim(CoreValuesMixin, DiagnosticBase, ABC):
         if canon(argv[0], (HOT,)) is not None:
             return {"exit": 2, "text": "hot is a modifier, not a verb — put it after show, get or list",
                     "data": None, "cached": None}
+        # The scheduler is a machine every device carries, not a root verb (outline 2.4.10):
+        # `cairn <device> scheduler list|show|get|set` routes here and the vocabulary is unmoved.
+        if canon(argv[0], (SCHEDULER,)) is not None:
+            return self._scheduler_verb(argv[1:])
         verb = canon(argv[0], ROOT_VERBS)
         if verb is None:
             return {"exit": 2, "text": f"cairn {dev}: no such verb {argv[0]!r} — root verbs: {' '.join(ROOT_VERBS)}",

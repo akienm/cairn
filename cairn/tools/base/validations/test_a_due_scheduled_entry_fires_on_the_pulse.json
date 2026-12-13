@@ -1,17 +1,16 @@
 [
   {
     "claim": "proof test_a_due_scheduled_entry_fires_on_the_pulse.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-13T04:59:01",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-13T06:15:31",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.309,
-      "stdout_tail": "  FAIL  test_a_due_entry_fires_once_and_records_last_fired: AssertionError: ({'device': 'fixture-185c', 'date': '2026-12-13 10:00:05-07:00', 'fired': [], 'fired_count': 0, 'held': [], 'overdue': []}, [])\n  FAIL  test_a_gap_of_three_slots_fires_once: AssertionError: []\n  FAIL  test_set_refuses_an_undeclared_verb_and_an_unreadable_cadence: AssertionError: cairn fixture-185c: no such verb 'scheduler' — root verbs: list show get stop start settings help\n  FAIL  test_list_show_and_get_answer_from_the_file: AssertionError: {'exit': 2, 'text': \"cairn fixture-185c: no such verb 'scheduler' — root verbs: list show get stop start settings help\", 'data': None, 'cached': None}\n  FAIL  test_the_list_is_read_from_the_instance_address_and_a_bad_cadence_is_named: ImportError: cannot import name 'scheduler' from 'cairn.tools.base' (/home/akien/dev/src/cairn/cairn/tools/base/__init__.py)\n  FAIL  test_any_beat_fires_once_and_only_an_ok_poke_moves_last_fired: AssertionError: (0.5, 0)\nRED",
+      "returncode": 0,
+      "wall_s": 1.215,
+      "stdout_tail": "  PASS  test_a_due_entry_fires_once_and_records_last_fired\n  PASS  test_a_gap_of_three_slots_fires_once\n  PASS  test_set_refuses_an_undeclared_verb_and_an_unreadable_cadence\n  PASS  test_list_show_and_get_answer_from_the_file\n  PASS  test_the_list_is_read_from_the_instance_address_and_a_bad_cadence_is_named\n  PASS  test_any_beat_fires_once_and_only_an_ok_poke_moves_last_fired\nGREEN",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_a_due_entry_fires_once_and_records_last_fired",
         "test_a_gap_of_three_slots_fires_once",
         "test_set_refuses_an_undeclared_verb_and_an_unreadable_cadence",
@@ -19,7 +18,8 @@
         "test_the_list_is_read_from_the_instance_address_and_a_bad_cadence_is_named",
         "test_any_beat_fires_once_and_only_an_ok_poke_moves_last_fired"
       ],
-      "test": "test-8afc21c34cf5",
+      "teeth_red": [],
+      "test": "test-7eeab99f6668",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -45,20 +45,19 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [
         {
-          "pid": 3037953,
+          "pid": 3107628,
           "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
           "signal": "TERM"
         }
       ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8afc21c34cf5",
-      "source_fingerprint": "e0246681b657893da237fcf6600ba09850a9a2aaee167fa6b870b646abdc66ff",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-7eeab99f6668",
+      "source_fingerprint": "68c87019d49d04d937c7685a2159e14693dcddb5f3faa8a89feb9a2be4239345",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
         "cairn/tools/base/address.py",
@@ -67,6 +66,7 @@
         "cairn/tools/base/diagnostic.py",
         "cairn/tools/base/probe.py",
         "cairn/tools/base/proofs/test_a_due_scheduled_entry_fires_on_the_pulse.py",
+        "cairn/tools/base/scheduler.py",
         "cairn/tools/base/script_argv.py",
         "cairn/tools/base/shim.py",
         "cairn/tools/base/singleton.py",
@@ -77,7 +77,9 @@
         "cairn/devices/cairn/machines/ground_loop": "05e5693d95d42d9a0a6460d656f12895aae55b3273bffb616e885e8fec5cd2a4",
         "cairn/devices/recovery/tools/house_root": "025c8f21d811e32a8cc9a01d3b3a1a72ec3c690a94680a48832f99b19460b53f",
         "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470",
+        "cairn/tools/artifact": "dca0036f927ebc1c0bfae7c4d96b269084503a8cabe65a7f8acfc8a682d70f37",
         "cairn/tools/bus_client": "24e3348f0ad27c43f112f9d363658f943143fb8234f7837e48f2a319ce55ec88",
+        "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
         "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
         "cairn/tools/system_word": "2df2df380738b7bcf1abb7ba35fc425cae2f795278d280db4d98088a6ca282e7",
@@ -86,7 +88,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3037903-101yobm5/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3105346-uku8se_4/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 4,
@@ -100,16 +102,22 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 196828560,
-          "disk_bytes": 263847936,
-          "entries": 26592,
+          "bytes": 196926683,
+          "disk_bytes": 263958528,
+          "entries": 26599,
           "builds": 1,
-          "reuses": 0
+          "reuses": 10
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8afc21c34cf5/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-7eeab99f6668/sealed"
+      },
+      "conditions_moved": {
+        "notified": "n-9db726f1e7a1",
+        "changed": [
+          "env"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

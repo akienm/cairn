@@ -26,6 +26,9 @@ PROVES = {
         "1": "test_a_records_only_crossing_reruns_only_the_closure_readers",
         "2": "test_a_code_file_still_reruns_every_proof_its_owner_holds",
     },
+    "67518070dd8f": {
+        "1": "test_a_records_only_crossing_reruns_only_the_closure_readers",
+    },
 }
 
 FAILURES: list[str] = []

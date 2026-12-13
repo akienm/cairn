@@ -6722,6 +6722,55 @@ def a_proof_declares_what_it_reads_as_text(row: dict, comp_dir: Path) -> list[di
     return findings
 
 
+
+_ONE_WRITER_CACHE: dict[tuple, list[str]] = {}
+
+
+def the_house_commons_has_one_writer(row: dict, comp_dir: Path) -> list[dict]:
+    """A commit in the house commons after the one-writer cutover that the machine did not sign.
+
+    Provenance: ticket c605d4e8fe69, the sieve sibling of 696eac5779a5 (outline 9.4.15).
+    Codemother's commons machine is the one writer of the house commons. Every commit it makes
+    there carries ``Commons-Writer: codemother``. one_writer_holds names the commits after the
+    charter's cutover that lack it. Like working_tree_clean, every crossing reads this check, so
+    the builder who made a hand commit meets the red at its next crossing, whatever it crosses
+    (orchestrator, 2026-12-13). A cutover or history this cannot read is a finding, never [].
+    One git read per (house, cutover, HEAD) per process, so a whole-census run reads git once.
+    """
+    from cairn.devices.codemother.machines.commons import one_writer
+    from cairn.devices.codemother.tools.commons_client import client as commons_client
+
+    about = "the house commons has one writer (every commit after the cutover is signed by codemother)"
+    comp = row.get("component", "")
+    try:
+        root = Path(commons_client.house())
+    except Exception as exc:  # noqa: BLE001 — an unresolvable house is said, never green (Law 7)
+        return [_finding("the_house_commons_has_one_writer", comp, about, expected="a house commons",
+                         actual=f"unresolvable: {exc}")]
+    try:
+        cut = one_writer.cutover()
+    except Exception as exc:  # noqa: BLE001
+        return [_finding("the_house_commons_has_one_writer", comp, about, expected="a cutover sha",
+                         actual=f"the commons machine's charter carries no readable cutover: {exc}",
+                         house=str(root))]
+    head = one_writer._git(root, "rev-parse", "HEAD").stdout.strip()
+    key = (str(root), cut, head)
+    if key not in _ONE_WRITER_CACHE:
+        try:
+            _ONE_WRITER_CACHE[key] = one_writer.one_writer_holds(root, cut)
+        except one_writer.CutoverUnreadable as exc:
+            return [_finding("the_house_commons_has_one_writer", comp, about,
+                             expected="a history readable from the cutover", actual=str(exc),
+                             house=str(root), cutover=cut)]
+    unsigned = _ONE_WRITER_CACHE[key]
+    if not unsigned:
+        return []
+    return [_finding("the_house_commons_has_one_writer", comp, about,
+                     expected=one_writer.TRAILER, actual=f"{sha} carries no Commons-Writer trailer",
+                     house=str(root), cutover=cut, sha=sha)
+            for sha in unsigned]
+
+
 SIEVES = {
     "charter_on_disk": charter_on_disk,
     "intention_fidelity": intention_fidelity,
@@ -6766,6 +6815,7 @@ SIEVES = {
     "class_verbs_are_executable": class_verbs_are_executable,
     "every_class_reaches_the_diagnostic_mixin": every_class_reaches_the_diagnostic_mixin,
     "working_tree_clean": working_tree_clean,
+    "the_house_commons_has_one_writer": the_house_commons_has_one_writer,
     "green_seal_names_a_tooth": green_seal_names_a_tooth,
     "a_run_that_fails_to_run_leaves_a_trail": a_run_that_fails_to_run_leaves_a_trail,
     "no_iou_stands": no_iou_stands,

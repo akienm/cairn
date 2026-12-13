@@ -2,25 +2,26 @@
   {
     "claim": "proof test_the_inspectors_own_source_answers_what_outside_proofs_asked.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-10T15:03:31",
+    "date": "2026-12-13T01:30:37",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "wall_s": 10.099,
-      "stdout_tail": "  green  the_exemption_sieve_def_stands_in_the_inspector\n  green  test_the_inspector_never_reaches_the_crossing\n  green  crossing_durability_composes_repo_truth_and_shells_no_git\n  green  the_verdict_path_cannot_reach_the_graph_tree\n  green  every_inspector_sieve_is_a_record_sieve\n  green  the_inspector_never_says_follow_up\n  green  the_inspector_edge_no_longer_imports_transitions",
+      "returncode": 1,
+      "wall_s": 7.644,
+      "stdout_tail": "  green  the_exemption_sieve_def_stands_in_the_inspector\n  RED    test_the_inspector_never_reaches_the_crossing: AssertionError: cairn/devices/codemother/machines/build_inspector/inspector.py -> cairn/devices/codemother/tools/commons_client/client.py -> cairn/tools/bus_client/__init__.py; cairn/devices/codemother/machines/build_inspector/inspector.py -> cairn/devices/codemother/tools/commons_client/client.py -> cairn/tools/bus_client/__init__.py -> cairn/tools/bus_client/bus_client.py; cairn/devices/codemother/machines/build_inspector/inspector.py -> cairn/devices/codemother/tools/commons_client/client.py -> cairn/tools/bus_client/__init__.py -> cairn/tools/bus_client/bus_client.py -> cairn/tools/bus_client/remote.py\n  green  crossing_durability_composes_repo_truth_and_shells_no_git\n  green  the_verdict_path_cannot_reach_the_graph_tree\n  green  every_inspector_sieve_is_a_record_sieve\n  green  the_inspector_never_says_follow_up\n  green  the_inspector_edge_no_longer_imports_transitions",
       "stderr_tail": "",
       "teeth_green": [
         "the_exemption_sieve_def_stands_in_the_inspector",
-        "test_the_inspector_never_reaches_the_crossing",
         "crossing_durability_composes_repo_truth_and_shells_no_git",
         "the_verdict_path_cannot_reach_the_graph_tree",
         "every_inspector_sieve_is_a_record_sieve",
         "the_inspector_never_says_follow_up",
         "the_inspector_edge_no_longer_imports_transitions"
       ],
-      "teeth_red": [],
-      "test": "test-dbda18af2c39",
+      "teeth_red": [
+        "test_the_inspector_never_reaches_the_crossing"
+      ],
+      "test": "test-1a76f6cc9247",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -51,18 +52,18 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-dbda18af2c39",
-      "source_fingerprint": "fd7e1979810fbfb85d1fc15927e5ea512d7e4d86feb4b88633cf320ec8df5805",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1a76f6cc9247",
+      "source_fingerprint": "dd59770c65bb566a1192b530780465c09e3359f4622a41bc8fa74f788abbb709",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/build_inspector/__init__.py",
         "cairn/devices/codemother/machines/build_inspector/inspector.py",
         "cairn/devices/codemother/machines/build_inspector/proofs/test_the_inspectors_own_source_answers_what_outside_proofs_asked.py"
       ],
       "reached": {
-        "cairn/devices/codemother": "dc0ae6bf5ad09e03e4669cfb95c207e12868e24dca8701277d6ab874627f17ad",
+        "cairn/devices/codemother": "318a0a625dcd8b2e2961948174243620145fea6e26f31b3f2a039f80d3305c01",
         "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470",
         "cairn/machines/nest": "0ba00ab932837370ac12531c46e0fb7d0e954bf73841446308a9a374573a7de8",
-        "cairn/tools/base": "9158b37378629286e6a9540fc3e692bf4f853f849c5ff18d80627ee098e36978",
+        "cairn/tools/base": "9d6f1545db66aec48f833a79a7b083db090d60f1abd475667a8f0855bb99ca0c",
         "cairn/tools/chain": "368c919a7caa40a2d4a45bf6392c37b76ac1c4700eacaf08c3829c5eee6e5132",
         "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
@@ -74,7 +75,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-991021-cyqkpbz4/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2672365-2renqwtc/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -83,16 +84,25 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 191790317,
-          "disk_bytes": 258113536,
-          "entries": 26168,
+          "bytes": 196410043,
+          "disk_bytes": 263331840,
+          "entries": 26541,
           "builds": 1,
-          "reuses": 58
+          "reuses": 59
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-dbda18af2c39/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-1a76f6cc9247/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "a79fb6bc2114325e9319a4cf4916420451d41629ceb71cade7f81cc02e5a6b3f",
+        "opened": "2026-12-13T01:30:37",
+        "last_red": "2026-12-13T01:30:37",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-codemother-machines-build-inspector-proofs-test-the-inspectors-own-source-answers-what-outside-proofs-asked",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

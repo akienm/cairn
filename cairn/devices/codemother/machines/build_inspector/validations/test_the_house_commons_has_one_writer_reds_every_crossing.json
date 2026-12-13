@@ -1,23 +1,23 @@
 [
   {
     "claim": "proof test_the_house_commons_has_one_writer_reds_every_crossing.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-13T00:31:52",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-13T01:23:49",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.184,
-      "stdout_tail": "  RED   an_unsigned_commit_after_the_cutover_reds_the_inspection: AttributeError: module 'cairn.devices.codemother.machines.build_inspector.inspector' has no attribute 'the_house_commons_has_one_writer'\n  RED   a_signed_history_reads_green: AttributeError: module 'cairn.devices.codemother.machines.build_inspector.inspector' has no attribute 'the_house_commons_has_one_writer'\n  RED   an_unresolvable_cutover_is_loud: AttributeError: module 'cairn.devices.codemother.machines.build_inspector.inspector' has no attribute 'the_house_commons_has_one_writer'\n  RED   every_crossing_reads_the_one_writer_check: AttributeError: module 'cairn.devices.codemother.machines.build_inspector.inspector' has no attribute 'the_house_commons_has_one_writer'\n0 passed, 4 failed out of 4",
+      "returncode": 0,
+      "wall_s": 0.228,
+      "stdout_tail": "  green an_unsigned_commit_after_the_cutover_reds_the_inspection\n  green a_signed_history_reads_green\n  green an_unresolvable_cutover_is_loud\n  green every_crossing_reads_the_one_writer_check\n4 passed, 0 failed out of 4",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
-        "an_unsigned_commit_after_the_cutover_reds_the_inspection: AttributeError: module 'cairn.devices.codemother.machines.build_inspector.inspector' has no attribute 'the_house_commons_has_one_writer'",
-        "a_signed_history_reads_green: AttributeError: module 'cairn.devices.codemother.machines.build_inspector.inspector' has no attribute 'the_house_commons_has_one_writer'",
-        "an_unresolvable_cutover_is_loud: AttributeError: module 'cairn.devices.codemother.machines.build_inspector.inspector' has no attribute 'the_house_commons_has_one_writer'",
-        "every_crossing_reads_the_one_writer_check: AttributeError: module 'cairn.devices.codemother.machines.build_inspector.inspector' has no attribute 'the_house_commons_has_one_writer'"
+      "teeth_green": [
+        "an_unsigned_commit_after_the_cutover_reds_the_inspection",
+        "a_signed_history_reads_green",
+        "an_unresolvable_cutover_is_loud",
+        "every_crossing_reads_the_one_writer_check"
       ],
-      "test": "test-228b389b858c",
+      "teeth_red": [],
+      "test": "test-a82e9dcbf22f",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -43,14 +43,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-228b389b858c",
-      "source_fingerprint": "ccb1a05336778a58afc18ebcd9f2a4f98ba96dc1793056789b956e969a7eeced",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a82e9dcbf22f",
+      "source_fingerprint": "d3f1ea66e326faed7deaf23cf83f661b1156d0a8ab173edce127e4b775dcd264",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/build_inspector/__init__.py",
         "cairn/devices/codemother/machines/build_inspector/inspector.py",
@@ -59,6 +58,7 @@
       "reached": {
         "cairn/devices/codemother": "318a0a625dcd8b2e2961948174243620145fea6e26f31b3f2a039f80d3305c01",
         "cairn/devices/codemother/machines/commons": "1db7175710987746139310c46b06589c7e019d6b2c548d41c42df911a32bad18",
+        "cairn/devices/codemother/tools/commons_client": "b70aff7f35f2316a0d934034f5c47ea18dcd257a64ff5c8678968af8ec278515",
         "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470",
         "cairn/machines/nest": "0ba00ab932837370ac12531c46e0fb7d0e954bf73841446308a9a374573a7de8",
         "cairn/tools/base": "9d6f1545db66aec48f833a79a7b083db090d60f1abd475667a8f0855bb99ca0c",
@@ -74,7 +74,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2670710-ghiuf_gs/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2672365-zd5_s_3r/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -84,15 +84,21 @@
         "scratch": {
           "measured": true,
           "bytes": 196410043,
-          "disk_bytes": 263327744,
+          "disk_bytes": 263331840,
           "entries": 26541,
           "builds": 1,
-          "reuses": 0
+          "reuses": 53
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-228b389b858c/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a82e9dcbf22f/sealed"
+      },
+      "conditions_moved": {
+        "notified": "n-fa884201e8a5",
+        "changed": [
+          "env"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

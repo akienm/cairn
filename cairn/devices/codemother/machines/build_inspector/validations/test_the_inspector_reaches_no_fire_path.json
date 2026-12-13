@@ -2,21 +2,22 @@
   {
     "claim": "proof test_the_inspector_reaches_no_fire_path.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-10T15:03:01",
+    "date": "2026-12-13T01:25:33",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "wall_s": 4.511,
-      "stdout_tail": "  PASS  fire_path_unreachable_reads_empty\n  PASS  the_inspector_reads_chain_reader\n        reader imports 4, chain.chain imports 0\n  PASS  the_closure_check_bites\n        fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py imports ['cairn.tools.bus_client.remote']; fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py -> cairn/tools/bus_client/remote.py imports ['socket']; fx/reader.py -> fx/writer.py imports ['cairn.devices.codemother.tools.commons_client.client']\n0 failed",
+      "returncode": 1,
+      "wall_s": 3.624,
+      "stdout_tail": "  FAIL  fire_path_unreachable_reads_empty\n        {'about': \"cairn/tools/bus_client/remote.py imports ['socket', 'urllib.request', 'urllib.request.url2pathname'] — a graph tree, a database, or a host that could answer is reachable from cairn/devices/; {'about': \"cairn/tools/bus_client/tls.py imports ['socket'] — a graph tree, a database, or a host that could answer is reachable from cairn/devices/codemother/machines/build_inspector/inspector.py by \n  PASS  the_inspector_reads_chain_reader\n        reader imports 4, chain.chain imports 0\n  PASS  the_closure_check_bites\n        fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py imports ['cairn.tools.bus_client.remote']; fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py -> cairn/tools/bus_client/remote.py imports ['socket']; fx/reader.py -> fx/writer.py imports ['cairn.devices.codemother.tools.commons_client.client']\n1 failed",
       "stderr_tail": "",
       "teeth_green": [
-        "fire_path_unreachable_reads_empty",
         "the_inspector_reads_chain_reader",
         "the_closure_check_bites"
       ],
-      "teeth_red": [],
-      "test": "test-c326f7514f77",
+      "teeth_red": [
+        "fire_path_unreachable_reads_empty"
+      ],
+      "test": "test-3aacfb4252cf",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -47,7 +48,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c326f7514f77",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-3aacfb4252cf",
       "scans": [
         "cairn/devices/codemother/machines/build_inspector/inspector.py",
         "cairn/tools/question/records.py",
@@ -57,7 +58,7 @@
         "cairn/tools/proof_coverage/proof_coverage.py",
         "cairn/machines/skill_block/skill_block.py"
       ],
-      "source_fingerprint": "1ff127ebfaf04b1882782bfd15251c254bc18b0c9d5d91fe3cfd46659d8fbed1",
+      "source_fingerprint": "c904f86cc783c1a6b823bde366b4db89c93f0c10b6aa81c3bf86b67434bc5d1f",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/build_inspector/__init__.py",
         "cairn/devices/codemother/machines/build_inspector/inspector.py",
@@ -70,10 +71,10 @@
         "cairn/tools/question/records.py"
       ],
       "reached": {
-        "cairn/devices/codemother": "dc0ae6bf5ad09e03e4669cfb95c207e12868e24dca8701277d6ab874627f17ad",
+        "cairn/devices/codemother": "318a0a625dcd8b2e2961948174243620145fea6e26f31b3f2a039f80d3305c01",
         "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470",
         "cairn/machines/nest": "0ba00ab932837370ac12531c46e0fb7d0e954bf73841446308a9a374573a7de8",
-        "cairn/tools/base": "9158b37378629286e6a9540fc3e692bf4f853f849c5ff18d80627ee098e36978",
+        "cairn/tools/base": "9d6f1545db66aec48f833a79a7b083db090d60f1abd475667a8f0855bb99ca0c",
         "cairn/tools/chain": "368c919a7caa40a2d4a45bf6392c37b76ac1c4700eacaf08c3829c5eee6e5132",
         "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
@@ -85,7 +86,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-991021-dpvp5161/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2672365-g05lqcaw/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -94,16 +95,25 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 191790317,
-          "disk_bytes": 258113536,
-          "entries": 26168,
+          "bytes": 196410043,
+          "disk_bytes": 263331840,
+          "entries": 26541,
           "builds": 1,
-          "reuses": 56
+          "reuses": 57
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c326f7514f77/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-3aacfb4252cf/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "8ae8f32554bea5d1233f16feb0bf3f70fe292d140f4330bf7de94b8b3823c347",
+        "opened": "2026-12-13T01:30:15",
+        "last_red": "2026-12-13T01:30:15",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-codemother-machines-build-inspector-proofs-test-the-inspector-reaches-no-fire-path",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

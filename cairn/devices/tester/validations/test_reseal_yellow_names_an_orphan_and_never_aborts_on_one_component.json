@@ -1,0 +1,108 @@
+[
+  {
+    "claim": "proof test_reseal_yellow_names_an_orphan_and_never_aborts_on_one_component.py passes under python3",
+    "caller": "cairn test",
+    "date": "2026-12-13T11:35:48",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.68,
+      "stdout_tail": "\nThe above exception was the direct cause of the following exception:\n\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f49a6861eb0>\n\n    def test_a_component_that_raises_is_ticketed_with_its_error(monkeypatch):\n        repo = _world(\"ticket\")\n        ticketer = _Ticketer()\n        try:\n            _run(repo, monkeypatch, tester=_Tester(repo, boom=(A_PROOF,)), ticketer=ticketer)\n        except RuntimeError as exc:\n>           raise AssertionError(f\"the failure was raised, never ticketed: {exc}\") from exc\nE           AssertionError: the failure was raised, never ticketed: fixture: the tester fails at cairn/a/proofs/test_a.py\n\ntest_reseal_yellow_names_an_orphan_and_never_aborts_on_one_component.py:187: AssertionError\n=========================== short test summary info ============================\nFAILED test_reseal_yellow_names_an_orphan_and_never_aborts_on_one_component.py::test_an_orphan_seal_is_named_and_the_run_goes_on\nFAILED test_reseal_yellow_names_an_orphan_and_never_aborts_on_one_component.py::test_one_components_failure_never_aborts_the_rest\nFAILED test_reseal_yellow_names_an_orphan_and_never_aborts_on_one_component.py::test_a_component_that_raises_is_ticketed_with_its_error\n3 failed in 0.31s",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "test_an_orphan_seal_is_named_and_the_run_goes_on",
+        "test_one_components_failure_never_aborts_the_rest",
+        "test_a_component_that_raises_is_ticketed_with_its_error",
+        "test_reseal_yellow_names_an_orphan_and_never_aborts_on_one_component"
+      ],
+      "test": "test-23f84461c2e7",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "f451fa8c2782d6746f24d6507f8a91ca0873d42fcc4a26440c87734f9099d1cb",
+        "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 300,
+        "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-23f84461c2e7",
+      "source_fingerprint": "c413541a50b04463a0c09b807a086dd482011a5b6ad381b263fe95bc4c24b5fc",
+      "fingerprint_closure": [
+        "cairn/devices/tester/__init__.py",
+        "cairn/devices/tester/conditions.py",
+        "cairn/devices/tester/device.py",
+        "cairn/devices/tester/isolation.py",
+        "cairn/devices/tester/notices.py",
+        "cairn/devices/tester/proofs/test_reseal_yellow_names_an_orphan_and_never_aborts_on_one_component.py",
+        "cairn/devices/tester/reach/sitecustomize.py",
+        "cairn/devices/tester/reseal.py",
+        "cairn/devices/tester/runs.py",
+        "cairn/devices/tester/scratch_sweep.py",
+        "cairn/devices/tester/tiers.py"
+      ],
+      "reached": {
+        "cairn/devices/db_domain": "5fc87458830351bf8b2f4604046d1f0b743313a71f7218b03c430df14ab8e762",
+        "cairn/devices/db_domain/tools/client": "bc5aae9f3a187796a9d7cdd3ee87c86c8603325ca02d628a4c15c66f251d781b",
+        "cairn/devices/system_rackmount": "ca0aa83e1c730441c1bc19bebe9be8aaeb4e1d727bba7fd8954ce06a6ff8e606",
+        "cairn/devices/system_rackmount/tools/host": "a1fc4f03112dbd4a560c4fcdddc025d2f3de98f1ffc33723bbdeddb1e93c7e09",
+        "cairn/tools/artifact": "dca0036f927ebc1c0bfae7c4d96b269084503a8cabe65a7f8acfc8a682d70f37",
+        "cairn/tools/base": "73768d636b2c8b580a5908a41a06e7765af7be8e88150c07631e52ea430f22a6",
+        "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
+        "cairn/tools/proof_coverage": "fac475ab797971ee3a9228aa321204b58e66cf5cd10b8440ff755383023c50d7",
+        "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
+        "cairn/tools/system_word": "2df2df380738b7bcf1abb7ba35fc425cae2f795278d280db4d98088a6ca282e7",
+        "cairn/tools/validation_store": "30ce1a66e0b258eb2499dbb933a2a930e5a2fe74f19d4c675b13e3e32e5e1c71",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3591050-6odv8nk3/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 198468919,
+          "disk_bytes": 265744384,
+          "entries": 26747,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-23f84461c2e7/sealed"
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

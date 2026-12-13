@@ -1,0 +1,96 @@
+[
+  {
+    "claim": "proof test_the_house_commons_has_one_writer.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-12T23:57:56",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.045,
+      "stdout_tail": "  RED   an_unsigned_commit_after_the_cutover_is_named: ModuleNotFoundError: No module named 'cairn.devices.codemother.machines.commons.one_writer'\n  RED   a_history_signed_after_the_cutover_reads_green: ModuleNotFoundError: No module named 'cairn.devices.codemother.machines.commons.one_writer'\n  RED   hand_commits_before_the_cutover_never_red: ModuleNotFoundError: No module named 'cairn.devices.codemother.machines.commons.one_writer'\n0 passed, 3 failed out of 3",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "an_unsigned_commit_after_the_cutover_is_named: ModuleNotFoundError: No module named 'cairn.devices.codemother.machines.commons.one_writer'",
+        "a_history_signed_after_the_cutover_reads_green: ModuleNotFoundError: No module named 'cairn.devices.codemother.machines.commons.one_writer'",
+        "hand_commits_before_the_cutover_never_red: ModuleNotFoundError: No module named 'cairn.devices.codemother.machines.commons.one_writer'"
+      ],
+      "test": "test-b99d67eff301",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "7ce2a1a47ac2ce967784b4db4258b733f9fc36a315e993dab7ec2dabb5bf9c94",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b99d67eff301",
+      "source_fingerprint": "c5d3d80c1e39b8db489d4e5cc452f2cbfb45fc4295eb08fadda447184213280c",
+      "fingerprint_closure": [
+        "cairn/devices/codemother/machines/commons/__init__.py",
+        "cairn/devices/codemother/machines/commons/proofs/test_the_house_commons_has_one_writer.py"
+      ],
+      "reached": {
+        "cairn/devices/codemother": "dc0ae6bf5ad09e03e4669cfb95c207e12868e24dca8701277d6ab874627f17ad",
+        "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2591951-6p_661iv/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 196305237,
+          "disk_bytes": 263159808,
+          "entries": 26514,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b99d67eff301/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "7ce2a1a47ac2ce967784b4db4258b733f9fc36a315e993dab7ec2dabb5bf9c94",
+        "opened": "2026-12-12T23:57:56",
+        "last_red": "2026-12-12T23:57:56",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-codemother-machines-commons-proofs-test-the-house-commons-has-one-writer",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# cairn cc reviewed <fixit>=<priority> ... — record CC's review of the fixits' priorities, stamp the
+# time and clear the briefing's review item (ticket 93ced771770e). Runs in this process, never
+# through the bus, like cairn cc brief.
+set -euo pipefail
+REPO_ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"/../../../../.. && pwd)"
+exec python3 -c "
+import sys; sys.path.insert(0, '$REPO_ROOT')
+from cairn.devices.cc.shim import reviewed_main
+sys.exit(reviewed_main(sys.argv[1:]))
+" "$@"

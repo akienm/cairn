@@ -64,6 +64,16 @@ class CCShim(BaseShim):
     def _start_device(self):
         return None
 
+    def on_pulse(self, now, context: dict | None = None) -> dict:
+        """The ordinary pulse, plus the review item when it is due (ticket 93ced771770e).
+        Additive: a failing review read is recorded under its own key and never stops the pulse."""
+        record = super().on_pulse(now, context)
+        try:
+            record["review"] = review_due(now)
+        except Exception as exc:  # noqa: BLE001 — Law 7: loud in the record, the pulse goes on
+            record["review"] = {"error": f"{type(exc).__name__}: {exc}"}
+        return record
+
     # ── mail persistence ─────────────────────────────────────────────────
     # deliver() writes to disk so hooks can find waiting mail between queries.
 
@@ -511,6 +521,108 @@ def fixit_main(argv: list[str]) -> int:
     return 0
 
 
+# ── review and prioritise, on a cadence (ticket 93ced771770e) ────────────
+# Akien 2026-12-12 (relayed): the shim injects a periodic "review and prioritise" item into the
+# message list, so the fixits' priorities are reviewed on a cadence instead of never. On its
+# pulse the shim writes ONE item into the briefing store (one fixed file name, so never two)
+# when the last recorded review is older than the cadence, or a fixit stands without a reviewed
+# priority. The pulse reads two local files and asks nobody anything (outline 5.8.3.4.3).
+# ``cairn cc reviewed <fixit>=<priority> ...`` records the priorities as ledger lines (the
+# briefing already orders fixits by them), stamps the time and clears the item. The cadence is
+# a hypothesis and berths in this device's charter (hypotheses.review_cadence_hours).
+_REVIEW_ITEM = "review-and-prioritise.json"   # under briefing/
+_REVIEW_STAMP = "review_stamp.json"
+_CHARTER = Path(__file__).resolve().parent / "intention+why.json"
+
+
+def review_cadence():
+    """The cadence, read from the charter where the hypothesis is recorded (never a flag)."""
+    from datetime import timedelta
+    charter = json.loads(_CHARTER.read_text(encoding="utf-8"))
+    return timedelta(hours=float(charter["hypotheses"]["review_cadence_hours"]["value"]))
+
+
+def _as_time(now) -> datetime:
+    if now is None:
+        return datetime.now(timezone.utc)
+    if isinstance(now, datetime):
+        return now if now.tzinfo else now.replace(tzinfo=timezone.utc)
+    return datetime.fromtimestamp(float(now), timezone.utc)
+
+
+def _last_review(root: Path) -> datetime | None:
+    p = root / _REVIEW_STAMP
+    if not p.exists():
+        return None
+    return _as_time(datetime.fromisoformat(json.loads(p.read_text(encoding="utf-8"))["at"]))
+
+
+def _unprioritised(root: Path) -> list[str]:
+    """Fixits standing without a reviewed priority: not judged not-valid, never reviewed."""
+    return [f for f, rec in _fixit_ledger(root).items()
+            if rec.get("verdict") != "not-valid" and "reviewed_at" not in rec]
+
+
+def review_due(now=None, *, root: Path | str | None = None) -> dict:
+    """On the pulse: write or keep the one review item when it is due; returns what it saw."""
+    r = Path(root) if root is not None else address.instance_path("cc", 0)
+    t = _as_time(now)
+    last = _last_review(r)
+    waiting = _unprioritised(r)
+    stale = last is None or t - last >= review_cadence()
+    item = r / _BRIEFING_DIR / _REVIEW_ITEM
+    if not (stale or waiting):
+        return {"due": False, "last": last.isoformat() if last else None}
+    when = f"last review {last.isoformat()}" if last else "no review recorded yet"
+    item.parent.mkdir(parents=True, exist_ok=True)
+    item.write_text(json.dumps({
+        "kind": "review",
+        "text": (f"review and prioritise the fixits: {len(waiting)} without a reviewed priority; {when}. "
+                 f"Record it: cairn cc reviewed <fixit>=<priority> ... (lower first)"),
+        "read_at": str(r / _FIXIT_LEDGER), "at": t.isoformat()}, indent=2) + "\n", encoding="utf-8")
+    return {"due": True, "stale": stale, "waiting": len(waiting), "item": str(item)}
+
+
+def record_review(priorities: dict, *, now=None, root: Path | str | None = None) -> dict:
+    """CC's review: each named fixit gets its priority as a ledger line, the time is stamped and
+    the item cleared. Raises ValueError, writing nothing, on a fixit the shim never cast or a
+    priority that is not a whole number."""
+    r = Path(root) if root is not None else address.instance_path("cc", 0)
+    t = _as_time(now)
+    known = _fixit_ledger(r)
+    bad = [f for f in priorities if f not in known]
+    if bad:
+        raise ValueError(f"not fixits the shim cast: {', '.join(bad)}")
+    try:
+        prio = {f: int(p) for f, p in priorities.items()}
+    except (TypeError, ValueError):
+        raise ValueError(f"a priority is a whole number (lower first): {priorities}") from None
+    for f, p in prio.items():
+        _ledger_append(r, {"fixit": f, "priority": p, "reviewed_at": t.isoformat()})
+    (r / _REVIEW_STAMP).write_text(json.dumps({"at": t.isoformat(), "fixits": prio}) + "\n",
+                                   encoding="utf-8")
+    item = r / _BRIEFING_DIR / _REVIEW_ITEM
+    if item.exists():
+        item.unlink()
+    return {"reviewed": prio, "at": t.isoformat()}
+
+
+def reviewed_main(argv: list[str]) -> int:
+    """``cairn cc reviewed <fixit>=<priority> ...`` — record a review (none named is a review too)."""
+    try:
+        pairs = dict(a.split("=", 1) for a in argv)
+    except ValueError:
+        print("usage: reviewed <fixit>=<priority> ...")
+        return 2
+    try:
+        got = record_review(pairs)
+    except ValueError as exc:
+        print(f"refused: {exc}")
+        return 1
+    print(json.dumps(got))
+    return 0
+
+
 def _brief_standing(root: Path) -> list[dict]:
     d = root / _BRIEFING_DIR
     out = []
@@ -609,7 +721,7 @@ def brief_main(argv: list[str]) -> int:
 
 if __name__ == "__main__":
     import sys
-    _verbs = {"brief": brief_main, "fixit": fixit_main}
+    _verbs = {"brief": brief_main, "fixit": fixit_main, "reviewed": reviewed_main}
     if len(sys.argv) < 2 or sys.argv[1] not in _verbs:
         print(f"usage: python3 -m cairn.devices.cc.shim {'|'.join(_verbs)} ...")
         sys.exit(2)

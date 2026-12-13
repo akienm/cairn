@@ -27,6 +27,7 @@ PROVES = {"c605d4e8fe69": {
     "2": "a_signed_history_reads_green",
     "3": "an_unresolvable_cutover_is_loud",
     "4": "every_crossing_reads_the_one_writer_check",
+    "5": "the_inspector_reads_the_house_without_reaching_the_bus",
 }}
 
 SIGNED = "\n\nAsked-by: cc\nCommons-Writer: codemother"
@@ -118,10 +119,22 @@ def every_crossing_reads_the_one_writer_check():
             f"a crossing of an unrelated component did not red on {stray[:9]}: {found}"
 
 
+def the_inspector_reads_the_house_without_reaching_the_bus():
+    """The sieve reads the house root, and the inspector may reach no bus (fire_path_unreachable;
+    test_the_inspector_never_reaches_the_crossing). The house resolver it imports must dial nothing:
+    the inspector's static import reach holds no cairn/tools/bus_client/ module."""
+    from cairn.tools.import_sieve import sieve
+    rel = "cairn/devices/codemother/machines/build_inspector/inspector.py"
+    reached = sieve.reaches(sieve.import_graph(str(_REPO)), rel)
+    bus = sorted(m for m in reached if "cairn/tools/bus_client/" in str(m))
+    assert not bus, f"the inspector reaches the bus through its imports: {bus}"
+
+
 TEETH = (an_unsigned_commit_after_the_cutover_reds_the_inspection,
          a_signed_history_reads_green,
          an_unresolvable_cutover_is_loud,
-         every_crossing_reads_the_one_writer_check)
+         every_crossing_reads_the_one_writer_check,
+         the_inspector_reads_the_house_without_reaching_the_bus)
 
 
 def main() -> int:

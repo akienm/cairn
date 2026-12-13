@@ -1,14 +1,14 @@
 [
   {
-    "claim": "proof test_the_journal_keeps_the_newest_entry_per_path_and_a_day_trail.py passes under python3.exe",
-    "caller": "cairn test",
-    "date": "2026-12-10T12:39:21",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
+    "claim": "proof test_the_journal_keeps_the_newest_entry_per_path_and_a_day_trail.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-13T16:12:49",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 5.618,
-      "stdout_tail": ".\n  ok   test_the_index_keeps_the_newest_and_the_trail_keeps_every_entry\n.\n  ok   test_verify_journal_names_an_edited_line_and_a_doubled_path\n.\n  ok   test_the_commit_park_and_genesis_read_the_newest_entry\n.\n  ok   test_the_merge_keeps_the_newer_entry_per_path_in_either_order\n.\n  ok   test_no_line_leaves_the_index_without_standing_in_the_trail\n.\n  ok   test_migrate_files_every_line_by_its_day_and_runs_once\n.\n  ok   test_read_trail_is_public_and_the_caller_probe_counts_it\n                                                                  [100%]\n7 passed in 4.90s",
+      "wall_s": 0.545,
+      "stdout_tail": ".\n  ok   test_the_index_keeps_the_newest_and_the_trail_keeps_every_entry\n.\n  ok   test_verify_journal_names_an_edited_line_and_a_doubled_path\n.\n  ok   test_the_commit_park_and_genesis_read_the_newest_entry\n.\n  ok   test_the_merge_keeps_the_newer_entry_per_path_in_either_order\n.\n  ok   test_no_line_leaves_the_index_without_standing_in_the_trail\n.\n  ok   test_migrate_files_every_line_by_its_day_and_runs_once\n.\n  ok   test_read_trail_is_public_and_the_caller_probe_counts_it\n                                                                  [100%]\n7 passed in 0.18s",
       "stderr_tail": "",
       "teeth_green": [
         "test_the_index_keeps_the_newest_and_the_trail_keeps_every_entry",
@@ -20,7 +20,7 @@
         "test_read_trail_is_public_and_the_caller_probe_counts_it"
       ],
       "teeth_red": [],
-      "test": "test-b7ce01471fba",
+      "test": "test-30eb36cfc7c4",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -42,24 +42,16 @@
       "conditions": {
         "proof": "db33c3c30bd0b1f5ea2ea5234eb2ee28685c842396d3671098f9940f39e6dc31",
         "fixtures": null,
-        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
-        "isolation": "none seal=open instance-seal=indeterminate",
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_TESTER_CALLER_CWD": "ad0b4de978ff",
-          "CAIRN_USER": "836de6cab5e5",
-          "CAIRN_VENV": "401de015ec34"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
-      "killed": [
-        {
-          "unit": null,
-          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
-        }
-      ],
+      "killed": [],
       "returns": [],
-      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-b7ce01471fba",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-30eb36cfc7c4",
       "source_fingerprint": "b8a183aac0a621a805e19698c129797cd158bcc02626719f6312c991d832bb4a",
       "fingerprint_closure": [
         "cairn/tools/artifact/__init__.py",
@@ -69,8 +61,8 @@
         "cairn/tools/artifact/proofs/test_the_journal_keeps_the_newest_entry_per_path_and_a_day_trail.py"
       ],
       "reached": {
-        "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470",
-        "cairn/tools/base": "9158b37378629286e6a9540fc3e692bf4f853f849c5ff18d80627ee098e36978",
+        "cairn/devices/tester": "1546b6a0401e452caf519bea6d052f77b96fdfb004ade40974e56f0a7e3478ba",
+        "cairn/tools/base": "73768d636b2c8b580a5908a41a06e7765af7be8e88150c07631e52ea430f22a6",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/proof_coverage": "fac475ab797971ee3a9228aa321204b58e66cf5cd10b8440ff755383023c50d7",
         "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
@@ -79,40 +71,26 @@
       },
       "seals_read": [],
       "instance_seal": {
-        "verdict": "indeterminate",
-        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3625692-yz465164/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
-          "measured": false,
-          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
         },
         "scratch": {
-          "measured": false,
-          "why": "no instance swap was built for this run"
+          "measured": true,
+          "bytes": 194752604,
+          "disk_bytes": 262053888,
+          "entries": 26757,
+          "builds": 1,
+          "reuses": 746
         }
       },
       "run_log_carried": {
         "carried": [],
-        "skipped": "this run made no swap"
-      },
-      "reseal_ruling": "328cdd9dd9c7",
-      "reseal_closed": {
-        "proof_sha256": "c32c910855e4e8c7829e958133464742139827e4849a53aa1ef3ce0b9014962b",
-        "opened": "2026-12-09T14:44:18",
-        "last_red": "2026-12-09T14:44:18",
-        "passes": 1,
-        "rung": 3,
-        "trouble": "seal-red-cairn-tools-artifact-proofs-test-the-journal-keeps-the-newest-entry-per-path-and-a-day-trail",
-        "ruling": null,
-        "closed_at": "2026-12-10T12:39:21",
-        "closed_by": "cairn test --seal",
-        "closed_proof_sha256": "db33c3c30bd0b1f5ea2ea5234eb2ee28685c842396d3671098f9940f39e6dc31"
-      },
-      "conditions_moved": {
-        "notified": "n-a1ef36be86aa",
-        "changed": [
-          "env",
-          "proof"
-        ]
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-30eb36cfc7c4/sealed"
       },
       "hollow": {
         "328cdd9dd9c7": {
@@ -122,9 +100,6 @@
           ]
         }
       },
-      "hollow_fingerprint": {
-        "328cdd9dd9c7": "b8a183aac0a621a805e19698c129797cd158bcc02626719f6312c991d832bb4a"
-      },
       "hollow_anchor": {
         "328cdd9dd9c7": {
           "anchor_rule": "journal",
@@ -132,6 +107,9 @@
           "anchor_first_build": "a62399031b05b24f615174d38774abd801109bdb",
           "commit": "654f3d7a8f1dc84e0cb1e12cb2cff0d71a5acf58"
         }
+      },
+      "hollow_fingerprint": {
+        "328cdd9dd9c7": "b8a183aac0a621a805e19698c129797cd158bcc02626719f6312c991d832bb4a"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

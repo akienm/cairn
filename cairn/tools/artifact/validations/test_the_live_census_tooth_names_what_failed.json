@@ -1,13 +1,13 @@
 [
   {
-    "claim": "proof test_the_live_census_tooth_names_what_failed.py passes under python3.exe",
-    "caller": "cairn test",
-    "date": "2026-12-10T12:39:22",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
+    "claim": "proof test_the_live_census_tooth_names_what_failed.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-13T16:12:56",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.191,
+      "wall_s": 0.08,
       "stdout_tail": "  PASS  the_fail_line_names_each_failed_conjunct_whole\n  PASS  a_dropped_root_reds_by_name_and_a_whole_census_greens\n\n0 failure(s)",
       "stderr_tail": "",
       "teeth_green": [
@@ -15,7 +15,7 @@
         "a_dropped_root_reds_by_name_and_a_whole_census_greens"
       ],
       "teeth_red": [],
-      "test": "test-caf62d3c9c0b",
+      "test": "test-bcfe54027b47",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -37,24 +37,16 @@
       "conditions": {
         "proof": "e36a1e95b8a5ca4768fb53c06a95288f1de99eade9cbde056b9887ce593adaff",
         "fixtures": null,
-        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
-        "isolation": "none seal=open instance-seal=indeterminate",
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_TESTER_CALLER_CWD": "ad0b4de978ff",
-          "CAIRN_USER": "836de6cab5e5",
-          "CAIRN_VENV": "401de015ec34"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
-      "killed": [
-        {
-          "unit": null,
-          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
-        }
-      ],
+      "killed": [],
       "returns": [],
-      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-caf62d3c9c0b",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-bcfe54027b47",
       "source_fingerprint": "534463762b30e8336f0ba76f49562bb62ecdd64f99874fe6b76f925fca939344",
       "fingerprint_closure": [
         "cairn/tools/artifact/__init__.py",
@@ -64,47 +56,33 @@
         "cairn/tools/artifact/proofs/test_the_live_census_tooth_names_what_failed.py"
       ],
       "reached": {
-        "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470",
-        "cairn/tools/base": "9158b37378629286e6a9540fc3e692bf4f853f849c5ff18d80627ee098e36978",
+        "cairn/devices/tester": "1546b6a0401e452caf519bea6d052f77b96fdfb004ade40974e56f0a7e3478ba",
+        "cairn/tools/base": "73768d636b2c8b580a5908a41a06e7765af7be8e88150c07631e52ea430f22a6",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
-        "verdict": "indeterminate",
-        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3625692-gpdrg3go/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
-          "measured": false,
-          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
         },
         "scratch": {
-          "measured": false,
-          "why": "no instance swap was built for this run"
+          "measured": true,
+          "bytes": 194752604,
+          "disk_bytes": 262053888,
+          "entries": 26757,
+          "builds": 1,
+          "reuses": 747
         }
       },
       "run_log_carried": {
         "carried": [],
-        "skipped": "this run made no swap"
-      },
-      "reseal_ruling": "328cdd9dd9c7",
-      "reseal_closed": {
-        "proof_sha256": "2cccc28e5f14d9677d96aae099711804f54ac794354d54dc0d307109d400db23",
-        "opened": "2026-12-09T14:44:31",
-        "last_red": "2026-12-09T14:44:31",
-        "passes": 1,
-        "rung": 3,
-        "trouble": "seal-red-cairn-tools-artifact-proofs-test-the-live-census-tooth-names-what-failed",
-        "ruling": null,
-        "closed_at": "2026-12-10T12:39:23",
-        "closed_by": "cairn test --seal",
-        "closed_proof_sha256": "e36a1e95b8a5ca4768fb53c06a95288f1de99eade9cbde056b9887ce593adaff"
-      },
-      "conditions_moved": {
-        "notified": "n-f423f8ed369c",
-        "changed": [
-          "env",
-          "proof"
-        ]
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-bcfe54027b47/sealed"
       },
       "hollow": {
         "328cdd9dd9c7": {
@@ -114,9 +92,6 @@
           ]
         }
       },
-      "hollow_fingerprint": {
-        "328cdd9dd9c7": "534463762b30e8336f0ba76f49562bb62ecdd64f99874fe6b76f925fca939344"
-      },
       "hollow_anchor": {
         "328cdd9dd9c7": {
           "anchor_rule": "journal",
@@ -124,6 +99,9 @@
           "anchor_first_build": "a62399031b05b24f615174d38774abd801109bdb",
           "commit": "654f3d7a8f1dc84e0cb1e12cb2cff0d71a5acf58"
         }
+      },
+      "hollow_fingerprint": {
+        "328cdd9dd9c7": "534463762b30e8336f0ba76f49562bb62ecdd64f99874fe6b76f925fca939344"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

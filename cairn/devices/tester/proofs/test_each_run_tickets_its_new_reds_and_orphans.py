@@ -249,9 +249,12 @@ def test_a_refused_cast_raises_and_lands_nothing(monkeypatch):
         held = "207c00000c01"
         _open_ticket(w, held, ["cairn/a/elsewhere.py"])
         # A full 32-hex uuid whose first 12 are the held id: the patch is global, so the bus's own
-        # envelope id comes from it too, and since a1ede642a (05c2040ca4fe) an envelope id that is
-        # not 32 hex is refused before the cast is ever asked.
-        monkeypatch.setattr(red_tickets.uuid, "uuid4", lambda: types.SimpleNamespace(hex=held + "0" * 20))
+        # envelope ids come from it too. Since a1ede642a (05c2040ca4fe) an envelope id that is not
+        # 32 hex is refused before the cast is ever asked, and the bus refuses an id it already
+        # holds, so each call gets its own tail; the cast still mints the held id.
+        calls = iter(range(1, 1 << 40))
+        monkeypatch.setattr(red_tickets.uuid, "uuid4",
+                            lambda: types.SimpleNamespace(hex=held + f"{next(calls):020x}"))
         before = _plans(w)
         try:
             TesterDevice().run_proof(w.repo / RED, sink="none", timeout=60)

@@ -18,7 +18,9 @@ door's diagnostic roots. Nothing live is read or written.
      fixit to TICKETME naming it in fixes; not valid keeps it at design naming why; a judged
      fixit leaves the list and is not judged twice;
   3. the first pass is the backfill: every live trouble becomes a fixit in one ask;
-  4. the shim never clears a trouble: the store reads byte for byte as it did.
+  4. the shim never clears a trouble: the store reads byte for byte as it did;
+  5. (ticket cbdd3b54adcd) a fixit's traces_to cites outline 3.4.3.8 phrase by phrase in the words of
+     the outline item as it stands on disk.
 
     bin/cairn test cairn/devices/cc/proofs/test_the_shim_turns_each_trouble_into_one_fixit_cc_validates.py
 """
@@ -44,7 +46,8 @@ PROVES = {"2c2e8f58a1c6": {
     "1": "test_cc_asking_casts_one_bug_fixit_per_live_trouble_pointing_at_it",
     "2": "test_cc_validates_each_fixit_and_only_a_red_proof_makes_it_valid",
     "3": "test_the_first_pass_backfills_every_live_trouble",
-    "4": "test_the_shim_never_clears_a_trouble"}}
+    "4": "test_the_shim_never_clears_a_trouble"},
+    "cbdd3b54adcd": {"1": "test_a_fixits_traces_to_cites_outline_3_4_3_8_in_its_own_words"}}
 
 RED = "cairn/x/proofs/test_reproduces.py"
 GREEN = "cairn/x/proofs/test_already_green.py"
@@ -225,6 +228,32 @@ def test_the_shim_never_clears_a_trouble():
         _ask(w)
         assert snap(w.store) == before, "the trouble store changed under the shim"
         assert len(store.live(root=w.store)) == live == 3
+
+
+def _outline_item(num: str) -> str:
+    """The outline item ``num`` as it stands on disk: its line through the line before the next item,
+    case folded and whitespace collapsed."""
+    import re
+    lines = (ROOT / "cairn" / "devices" / "cairn" / "requirements" / "03-ticket.md").read_text(
+        encoding="utf-8").splitlines()
+    start = next(i for i, x in enumerate(lines) if x.lstrip().startswith(f"- {num} "))
+    end = next((i for i in range(start + 1, len(lines)) if re.match(r"\s*- \d", lines[i])), len(lines))
+    return " ".join(" ".join(lines[start:end]).split()).casefold()
+
+
+def test_a_fixits_traces_to_cites_outline_3_4_3_8_in_its_own_words():
+    """Ticket cbdd3b54adcd: the fixit the shim casts cites 3.4.3.8 phrase by phrase in the outline's words."""
+    import re
+    item = _outline_item("3.4.3.8")
+    with _world(1) as w:
+        _ask(w)
+        (doc,) = _fixits(w)
+    got = re.search(r"outline 3\.4\.3\.8 \(([^)]*)\)", doc["traces_to"])
+    assert got, f"the fixit's traces_to cites no outline 3.4.3.8: {doc['traces_to']!r}"
+    phrases = [" ".join(p.split()).casefold() for p in got.group(1).split(";") if p.strip()]
+    assert phrases, doc["traces_to"]
+    for p in phrases:
+        assert p in item, f"cited {p!r}, and outline 3.4.3.8 reads {item!r}"
 
 
 def main() -> int:

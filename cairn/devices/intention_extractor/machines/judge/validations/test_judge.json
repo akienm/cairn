@@ -1,12 +1,13 @@
 [
   {
     "claim": "proof test_judge.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-11-16T04:23:59",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-13T14:59:24",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
+      "wall_s": 0.043,
       "stdout_tail": "  PASS  test_every_check_is_taught_and_pinned\n  PASS  test_a_pass_lists_the_lanes_it_ran_not_only_that_nothing_objected\n  PASS  test_the_attribution_lane_is_absent_when_there_are_no_anchors_to_walk\n  PASS  test_a_lane_that_refuses_and_names_nothing_is_louder_than_a_silent_drop\n  PASS  test_the_judge_holds_no_seam_of_its_own\ngreen — judge: the checks report what they proved, and reach nothing",
       "stderr_tail": "",
       "teeth_green": [
@@ -17,35 +18,38 @@
         "test_the_judge_holds_no_seam_of_its_own"
       ],
       "teeth_red": [],
-      "test": "test-75d05662cf04",
+      "test": "test-e4c575a4aae0",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "31fbe4ce61f27c9ae9be0748934445fc4b5e045e24dc9bfce678c1472dba6abf",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
-        "timeout": 600,
+        "timeout": 120,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_LOGTARGET": "ecd2f9d0ee6b",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_TESTER_CALLER_CWD": "f49ca7f01b0e",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-75d05662cf04",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e4c575a4aae0",
       "source_fingerprint": "59c2075c67003e9a5c88d1667e58240ecee958c411fcbdb18888ac45ad7fa0ab",
       "fingerprint_closure": [
         "cairn/devices/intention_extractor/machines/judge/__init__.py",
@@ -54,12 +58,13 @@
       ],
       "reached": {
         "cairn/devices/intention_extractor": "68d043f1e01ab3f7af5141841c004da1c847bcc1954c6ecedafd25040091ecf7",
-        "cairn/devices/tester": "f4edc7c9c3bf9d4b942756c9dba69aaf1ebfa9ad0598b9fd4496b1d3fa5403d3",
+        "cairn/devices/tester": "1546b6a0401e452caf519bea6d052f77b96fdfb004ade40974e56f0a7e3478ba",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /tmp/cairn-instance-seal-3202372-4wg0dfbi/cairn and not in /home/akien/.cairn; all 10 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3625692-2wmx_ofa/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -68,18 +73,17 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 569221637,
-          "disk_bytes": 622170112,
-          "entries": 20041,
+          "bytes": 194752604,
+          "disk_bytes": 262049792,
+          "entries": 26757,
           "builds": 1,
-          "reuses": 0
+          "reuses": 433
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-75d05662cf04/sealed"
-      },
-      "unsealing_because": "the network seal is retired by ticket d80360545e91 (Akien, open-41bc11343280): proofs run at isolation 'none'; the instance seal is untouched"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e4c575a4aae0/sealed"
+      }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
     "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"

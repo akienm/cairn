@@ -2,28 +2,40 @@
   {
     "claim": "proof test_the_bash_superclaude_is_gone.py passes under python3",
     "caller": "cairn test",
-    "date": "2026-11-24T01:50:02",
+    "date": "2026-12-12T18:42:22",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "stdout_tail": "  PASS  test_the_two_callers_launch_superclaude_py\n  PASS  test_the_cc_proofs_that_ran_the_bash_run_the_py_and_bare_box_is_retired\n  PASS  test_the_bash_is_absent_from_the_tree_and_the_index\n  PASS  test_nothing_live_names_the_bash\n\nGREEN",
+      "returncode": 1,
+      "wall_s": 9.54,
+      "stdout_tail": "  PASS  test_the_two_callers_launch_superclaude_py\n  PASS  test_the_cc_proofs_that_ran_the_bash_run_the_py_and_bare_box_is_retired\n  PASS  test_the_bash_is_absent_from_the_tree_and_the_index\n  FAIL  test_nothing_live_names_the_bash  — git_rc=0 1 file(s) name the bash: ['bin/proofs/test_a_worktree_run_leaves_the_live_links_alone.py']\n\nRED — 1 failure(s)",
       "stderr_tail": "",
       "teeth_green": [
         "test_the_two_callers_launch_superclaude_py",
         "test_the_cc_proofs_that_ran_the_bash_run_the_py_and_bare_box_is_retired",
-        "test_the_bash_is_absent_from_the_tree_and_the_index",
+        "test_the_bash_is_absent_from_the_tree_and_the_index"
+      ],
+      "teeth_red": [
         "test_nothing_live_names_the_bash"
       ],
-      "teeth_red": [],
-      "test": "test-b73d4d0ea3c4",
+      "test": "test-589793899704",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "a031e9ebb304e09fa8bfbf35f292deba63ebe0e529448678867a589b4d073ba9",
@@ -32,35 +44,30 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_LOGTARGET": "ecd2f9d0ee6b",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
           "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [
         {
-          "pid": 3736567,
+          "pid": 1993049,
           "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
           "signal": "TERM"
         }
       ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b73d4d0ea3c4",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-589793899704",
       "source_fingerprint": "15c88c6d925c7fa59115ae6dc481bba480996b7e3f830bdd047bf0bea736047a",
       "fingerprint_closure": [
         "cairn/devices/cc/proofs/test_the_bash_superclaude_is_gone.py"
       ],
       "reached": {
-        "cairn/devices/tester": "b9eb734bccb13ec6fce04d6eb041b2def2c7d3b857c375ced1c9d8b6b989e252"
+        "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3736259-3ph_bx7x/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1992795-at5pxd3x/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 13,
@@ -83,16 +90,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2895519686,
-          "disk_bytes": 3053920256,
-          "entries": 61683,
+          "bytes": 194864561,
+          "disk_bytes": 261419008,
+          "entries": 26386,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b73d4d0ea3c4/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-589793899704/sealed"
       },
       "hollow": {
         "e179281f6eff": {
@@ -258,9 +265,6 @@
           ]
         }
       },
-      "hollow_fingerprint": {
-        "e179281f6eff": "15c88c6d925c7fa59115ae6dc481bba480996b7e3f830bdd047bf0bea736047a"
-      },
       "hollow_anchor": {
         "e179281f6eff": {
           "anchor_rule": "journal",
@@ -268,6 +272,9 @@
           "anchor_first_build": "a217f7bf9a8c8fbafcfaf61ff6ea2ddc135a3f06",
           "commit": "e47918c6e2f9a6d7df708708ac2a6972e6bcd071"
         }
+      },
+      "hollow_fingerprint": {
+        "e179281f6eff": "15c88c6d925c7fa59115ae6dc481bba480996b7e3f830bdd047bf0bea736047a"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -1,0 +1,106 @@
+[
+  {
+    "claim": "proof test_the_idea_door_asks_the_commons_machine.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-12T23:34:02",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.096,
+      "stdout_tail": "  RED   the_door_asks_the_machine_for_a_house_record: AssertionError: expected one ask of the commons machine, saw 0\n  green a_scratch_commons_lands_locally_with_no_ask\n1 passed, 1 failed out of 2",
+      "stderr_tail": "",
+      "teeth_green": [
+        "a_scratch_commons_lands_locally_with_no_ask"
+      ],
+      "teeth_red": [
+        "the_door_asks_the_machine_for_a_house_record: AssertionError: expected one ask of the commons machine, saw 0"
+      ],
+      "test": "test-c9cec8821ac7",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "62d166681328015e4e6b74d6bb84427daee9af7a7df30ff540bf2a14ffd0739d",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c9cec8821ac7",
+      "source_fingerprint": "c2f105dc52d06c4320ea3b100173b013ac585100af9990ee2a6d44214aabd4a6",
+      "fingerprint_closure": [
+        "skills/idea/door.py",
+        "skills/idea/proofs/test_the_idea_door_asks_the_commons_machine.py"
+      ],
+      "reached": {
+        "cairn/devices/codemother": "dc0ae6bf5ad09e03e4669cfb95c207e12868e24dca8701277d6ab874627f17ad",
+        "cairn/devices/codemother/tools/commons_client": "b70aff7f35f2316a0d934034f5c47ea18dcd257a64ff5c8678968af8ec278515",
+        "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470",
+        "cairn/machines/learning_block": "a6cca71e8eaff8bc13041d0a0a2bae0d444d30e71ea7fb278b451343039393c0",
+        "cairn/machines/skill_block": "92c31986a43060046d24e02ef916b405edf64dbe2f7aa985246bba96d318fed1",
+        "cairn/tools/artifact": "6ca30b6d9ede0aeaf78b7e42e848e948f71217bf67f96a596cf1ac7b5654879a",
+        "cairn/tools/base": "9d6f1545db66aec48f833a79a7b083db090d60f1abd475667a8f0855bb99ca0c",
+        "cairn/tools/bus_client": "24e3348f0ad27c43f112f9d363658f943143fb8234f7837e48f2a319ce55ec88",
+        "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
+        "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
+        "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2525130-arhq7yyk/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 196255673,
+          "disk_bytes": 263073792,
+          "entries": 26498,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c9cec8821ac7/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "62d166681328015e4e6b74d6bb84427daee9af7a7df30ff540bf2a14ffd0739d",
+        "opened": "2026-12-12T23:34:02",
+        "last_red": "2026-12-12T23:34:02",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-skills-idea-proofs-test-the-idea-door-asks-the-commons-machine",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

@@ -2,17 +2,21 @@
   {
     "claim": "proof test_an_embed_reply_with_no_vector_is_refused_by_name.py passes under python3",
     "caller": "cairn test",
-    "date": "2026-12-12T22:50:31",
+    "date": "2026-12-12T22:53:04",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 5,
-      "wall_s": 0.284,
-      "stdout_tail": "\nno tests ran in 0.01s",
+      "returncode": 0,
+      "wall_s": 0.101,
+      "stdout_tail": "  green a_reply_with_no_body_is_a_named_refusal\n  green a_bounce_or_a_vectorless_answer_is_refused_on_every_embed_verb\n  green a_reply_with_a_vector_still_serves\n3 passed, 0 failed out of 3",
       "stderr_tail": "",
-      "teeth_green": [],
+      "teeth_green": [
+        "a_reply_with_no_body_is_a_named_refusal",
+        "a_bounce_or_a_vectorless_answer_is_refused_on_every_embed_verb",
+        "a_reply_with_a_vector_still_serves"
+      ],
       "teeth_red": [],
-      "test": "test-9a83d3ae6a7a",
+      "test": "test-ccba494a91ac",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -32,7 +36,7 @@
         }
       },
       "conditions": {
-        "proof": "c7bea63d913895da0feaa212ff99106abcc7c373711d03eb9050bd76d6433342",
+        "proof": "7d69f63e87952c290524a11d8c272018fbda2100252d8af956f34c003760a19b",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
@@ -44,23 +48,33 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-9a83d3ae6a7a",
-      "source_fingerprint": "0c1bd764c125a0f51cc2313ab42c0e6e197edbe04eb773c1cf37fe858c8ff608",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-ccba494a91ac",
+      "source_fingerprint": "e73a705e63e301f9170c8fae16c036b5289dbc839d7635890f901292966ba9d6",
       "fingerprint_closure": [
         "skills/chart/__init__.py",
+        "skills/chart/dial.py",
+        "skills/chart/live.py",
         "skills/chart/proofs/test_an_embed_reply_with_no_vector_is_refused_by_name.py"
       ],
       "reached": {
+        "cairn/devices/db_domain": "5fc87458830351bf8b2f4604046d1f0b743313a71f7218b03c430df14ab8e762",
+        "cairn/devices/db_domain/tools/client": "d426d702f00420ed34bd9a469a56dd59ec03179eb35ab3b94a4631aabaf8104f",
+        "cairn/devices/librarian": "564cbf3076f6008472bbd5bbf86d89b72947d7ea4d857cfe83e2a67363ef690a",
+        "cairn/devices/librarian/tools/trees": "63206ce93ac9f1fec09acd76721de42c7ca5eabab4fb3b8792ea8ea11006b7fa",
         "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470",
         "cairn/tools/base": "9d6f1545db66aec48f833a79a7b083db090d60f1abd475667a8f0855bb99ca0c",
-        "cairn/tools/proof_coverage": "fac475ab797971ee3a9228aa321204b58e66cf5cd10b8440ff755383023c50d7",
+        "cairn/tools/bus_client": "24e3348f0ad27c43f112f9d363658f943143fb8234f7837e48f2a319ce55ec88",
+        "cairn/tools/chain": "368c919a7caa40a2d4a45bf6392c37b76ac1c4700eacaf08c3829c5eee6e5132",
+        "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
+        "cairn/tools/orient": "8b7a92f967add79515a266724d53fdc572e0f27204f953d3aa26e1b8f5c5cf81",
         "cairn/tools/system_word": "2df2df380738b7bcf1abb7ba35fc425cae2f795278d280db4d98088a6ca282e7",
+        "cairn/tools/tree": "d4c69b8e963288052eab09b3840aeb54bc873e5fb9aed18eed53f04cac71df7f",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2492317-o9xn6iwl/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2493957-eqvcac1t/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -78,16 +92,26 @@
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-9a83d3ae6a7a/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-ccba494a91ac/sealed"
       },
-      "reseal_ladder": {
+      "reseal_ruling": "ecb22ac7686b",
+      "reseal_closed": {
         "proof_sha256": "c7bea63d913895da0feaa212ff99106abcc7c373711d03eb9050bd76d6433342",
         "opened": "2026-12-12T22:39:34",
         "last_red": "2026-12-12T22:39:34",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-skills-chart-proofs-test-an-embed-reply-with-no-vector-is-refused-by-name",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-12T22:53:04",
+        "closed_by": "cairn test --seal",
+        "closed_proof_sha256": "7d69f63e87952c290524a11d8c272018fbda2100252d8af956f34c003760a19b"
+      },
+      "conditions_moved": {
+        "notified": "n-caf71d20e1c5",
+        "changed": [
+          "proof"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

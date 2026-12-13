@@ -1,0 +1,104 @@
+[
+  {
+    "claim": "proof test_a_house_write_from_the_cli_asks_the_commons_machine.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-12T23:42:40",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.103,
+      "stdout_tail": "  RED   the_cli_asks_the_machine_for_a_house_path: AssertionError: expected one ask of the commons machine, saw 0\n  green a_path_outside_the_house_lands_through_the_door\n1 passed, 1 failed out of 2",
+      "stderr_tail": "",
+      "teeth_green": [
+        "a_path_outside_the_house_lands_through_the_door"
+      ],
+      "teeth_red": [
+        "the_cli_asks_the_machine_for_a_house_path: AssertionError: expected one ask of the commons machine, saw 0"
+      ],
+      "test": "test-c3bd0d4d1faa",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "dcdd7859ae1dda5dbb97b047b41893fb4dfdfe0afc6f0eb50b4ae66759b6ae32",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c3bd0d4d1faa",
+      "source_fingerprint": "37fc79b4a5864ebec3179c6bf42a0fdd72e946de55937bdc422cf682838a0bbe",
+      "fingerprint_closure": [
+        "cairn/tools/artifact/__init__.py",
+        "cairn/tools/artifact/__main__.py",
+        "cairn/tools/artifact/artifact.py",
+        "cairn/tools/artifact/proofs/test_a_house_write_from_the_cli_asks_the_commons_machine.py"
+      ],
+      "reached": {
+        "cairn/devices/codemother": "dc0ae6bf5ad09e03e4669cfb95c207e12868e24dca8701277d6ab874627f17ad",
+        "cairn/devices/codemother/tools/commons_client": "b70aff7f35f2316a0d934034f5c47ea18dcd257a64ff5c8678968af8ec278515",
+        "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470",
+        "cairn/tools/base": "9d6f1545db66aec48f833a79a7b083db090d60f1abd475667a8f0855bb99ca0c",
+        "cairn/tools/bus_client": "24e3348f0ad27c43f112f9d363658f943143fb8234f7837e48f2a319ce55ec88",
+        "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
+        "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2555029-phm6f3oh/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 196277018,
+          "disk_bytes": 263110656,
+          "entries": 26506,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c3bd0d4d1faa/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "dcdd7859ae1dda5dbb97b047b41893fb4dfdfe0afc6f0eb50b4ae66759b6ae32",
+        "opened": "2026-12-12T23:42:40",
+        "last_red": "2026-12-12T23:42:40",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-tools-artifact-proofs-test-a-house-write-from-the-cli-asks-the-commons-machine",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

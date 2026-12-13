@@ -1,13 +1,14 @@
 [
   {
     "claim": "proof test_web_operator.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-11-16T04:24:21",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-13T16:06:35",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "stdout_tail": "  PASS  tooth_1_text_reads_the_fixture_page\n        text()='fixture page for alpha\\ngo' headless=True\n  PASS  tooth_2_type_and_click_drive_the_form\n        text('#out')='got hello'\n  PASS  tooth_3_two_holders_hold_their_own_browser\n        alpha={'driver_pid': 3203091, 'headless': True, 'port': 34233, 'profile': '/home/akien/snap/firefox/common/cairn-testing-7a94c34cba52-3203088/cairn-alpha-0-profile', 'session': '777f8718-4f2f-457d-9b9a-2690e5ccbcf8', 'websocket_port': 58617} where=('http://127.0.0.1:36739/alpha', 'fixture alpha'); beta={'driver_pid': 3203588, 'headless': True, 'port': 43555, 'profile': '/home/akien/snap/firefox/common/cairn-testing-7a94c34cba52-3203088/cairn-beta-0-profile', 'session': '8b8392c9-4664-4904-bb1d-16d13deed763', 'websocket_port': 33019} where=('http://127.0.0.1:36739/beta', 'fixture beta')\n  PASS  tooth_4_state_berths_under_the_holder_only\n        homes=['/tmp/testing-7a94c34cba52-scratch.4026531836-3203088-yx11434f/devices/alpha/0/machines/web_operator', '/tmp/testing-7a94c34cba52-scratch.4026531836-3203088-yx11434f/devices/beta/0/machines/web_operator']\n  PASS  tooth_5_secret_types_without_showing\n        typed; value on no stream and no state file\n  PASS  tooth_7_the_cli_is_the_class\n        rc=0 cli='fixture page for alpha\\ngo\\n' class='fixture page for alpha\\ngo' err=''\n  PASS  tooth_6_stop_ends_one_holder_only\n        alpha port 34233 refused=True; alpha browser pids=[]; beta where=('http://127.0.0.1:36739/beta', 'fixture beta')\n  PASS  tooth_6_web_operator_reads_through_a_secret\n        typed_right=True read_through_secret=['secret:instance:///devices/alpha/0/.env#WEB_OPERATOR_TEST_KEY'] env_value_gone=True\n\nGREEN",
+      "wall_s": 7.734,
+      "stdout_tail": "  PASS  tooth_1_text_reads_the_fixture_page\n        text()='fixture page for alpha\\ngo' headless=True\n  PASS  tooth_2_type_and_click_drive_the_form\n        text('#out')='got hello'\n  PASS  tooth_3_two_holders_hold_their_own_browser\n        alpha={'driver_pid': 3871822, 'headless': True, 'port': 57811, 'profile': '/home/akien/snap/firefox/common/cairn-testing-7a94c34cba52-3871819/cairn-alpha-0-profile', 'session': '36479026-b7fd-495f-970e-8107973b6cbd', 'websocket_port': 40757} where=('http://127.0.0.1:40175/alpha', 'fixture alpha'); beta={'driver_pid': 3872143, 'headless': True, 'port': 55677, 'profile': '/home/akien/snap/firefox/common/cairn-testing-7a94c34cba52-3871819/cairn-beta-0-profile', 'session': '9a58fda2-e42c-4027-9e98-8f47b430cd77', 'websocket_port': 45945} where=('http://127.0.0.1:40175/beta', 'fixture beta')\n  PASS  tooth_4_state_berths_under_the_holder_only\n        homes=['/tmp/testing-7a94c34cba52-scratch.4026531836-3871819-9b0o2f3m/devices/alpha/0/machines/web_operator', '/tmp/testing-7a94c34cba52-scratch.4026531836-3871819-9b0o2f3m/devices/beta/0/machines/web_operator']\n  PASS  tooth_5_secret_types_without_showing\n        typed; value on no stream and no state file\n  PASS  tooth_7_the_cli_is_the_class\n        rc=0 cli='fixture page for alpha\\ngo\\n' class='fixture page for alpha\\ngo' err=''\n  PASS  tooth_6_stop_ends_one_holder_only\n        alpha port 57811 refused=True; alpha browser pids=[]; beta where=('http://127.0.0.1:40175/beta', 'fixture beta')\n  PASS  tooth_6_web_operator_reads_through_a_secret\n        typed_right=True read_through_secret=['secret:instance:///devices/alpha/0/.env#WEB_OPERATOR_TEST_KEY'] env_value_gone=True\n\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
         "tooth_1_text_reads_the_fixture_page",
@@ -20,35 +21,38 @@
         "tooth_6_web_operator_reads_through_a_secret"
       ],
       "teeth_red": [],
-      "test": "test-af8764e67edc",
+      "test": "test-331f62c4c10e",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "eed85530e57cca4efe25500f721fecc52ddad5e7dca12bfb8610c0986a4dc97d",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
-        "timeout": 600,
+        "timeout": 120,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_LOGTARGET": "ecd2f9d0ee6b",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_TESTER_CALLER_CWD": "f49ca7f01b0e",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-af8764e67edc",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-331f62c4c10e",
       "source_fingerprint": "c209fa31216091f4dcea3f1c002acac8d995470da9e3bd49d557688c5e2b05c4",
       "fingerprint_closure": [
         "cairn/machines/web_operator/__init__.py",
@@ -56,15 +60,16 @@
         "cairn/machines/web_operator/web_operator.py"
       ],
       "reached": {
-        "cairn/devices/tester": "f4edc7c9c3bf9d4b942756c9dba69aaf1ebfa9ad0598b9fd4496b1d3fa5403d3",
-        "cairn/tools/base": "cbf477065d7739b8a37a19bb0b2880d03fc3df8f5ff3263ca9973edfaa541918",
+        "cairn/devices/tester": "1546b6a0401e452caf519bea6d052f77b96fdfb004ade40974e56f0a7e3478ba",
+        "cairn/tools/base": "73768d636b2c8b580a5908a41a06e7765af7be8e88150c07631e52ea430f22a6",
         "cairn/tools/dataref": "e3d9225135fc96c88f07ed3ec06d9f6f81ac27810ba510e4661db12f6ee0fd33",
-        "cairn/tools/scratch": "30109365da135ddb50be48f5ac64f66d4e517ac8609f85391de47dc93ef3c4ea",
-        "cairn/tools/windowless_spawn": "c1fd070c4a5af8a63e49ecf480c7f26027209b524dd60c325854761590ab11c7"
+        "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /tmp/cairn-instance-seal-3202850-k9d0nesu/cairn and not in /home/akien/.cairn; all 10 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3625692-eq4ewmwu/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -73,16 +78,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 569221637,
-          "disk_bytes": 622170112,
-          "entries": 20041,
+          "bytes": 194752604,
+          "disk_bytes": 262049792,
+          "entries": 26757,
           "builds": 1,
-          "reuses": 0
+          "reuses": 720
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-af8764e67edc/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-331f62c4c10e/sealed"
       },
       "hollow": {
         "060d2146618c": {
@@ -136,10 +141,6 @@
           }
         }
       },
-      "hollow_fingerprint": {
-        "060d2146618c": "c209fa31216091f4dcea3f1c002acac8d995470da9e3bd49d557688c5e2b05c4",
-        "7a94c34cba52": "c209fa31216091f4dcea3f1c002acac8d995470da9e3bd49d557688c5e2b05c4"
-      },
       "hollow_anchor": {
         "060d2146618c": {
           "anchor_rule": "journal",
@@ -153,6 +154,10 @@
           "anchor_first_build": "7f29aabaede1976e515b443ea96ed8e02ded271c",
           "commit": "c820609dffc9473bf08496d186b052735915a6cb"
         }
+      },
+      "hollow_fingerprint": {
+        "060d2146618c": "c209fa31216091f4dcea3f1c002acac8d995470da9e3bd49d557688c5e2b05c4",
+        "7a94c34cba52": "c209fa31216091f4dcea3f1c002acac8d995470da9e3bd49d557688c5e2b05c4"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

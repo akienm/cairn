@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_a_reply_past_the_ask_horizon_is_retired_not_reraised.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-12T21:20:58",
+    "caller": "cairn test",
+    "date": "2026-12-12T21:27:47",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "red",
     "evidence": {
       "returncode": 1,
-      "wall_s": 0.627,
+      "wall_s": 0.665,
       "stdout_tail": "  RED   a_reply_past_the_horizon_is_retired_and_never_reraised: AssertionError: expected one bus-asker-gave-up receipt, got []\n  green a_reply_inside_the_horizon_still_raises\n  green mail_that_is_no_reply_still_raises_past_the_horizon\n2 passed, 1 failed out of 3",
       "stderr_tail": "",
       "teeth_green": [
@@ -17,7 +17,7 @@
       "teeth_red": [
         "a_reply_past_the_horizon_is_retired_and_never_reraised: AssertionError: expected one bus-asker-gave-up receipt, got []"
       ],
-      "test": "test-a3ae09f6ee03",
+      "test": "test-372450892b69",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -43,12 +43,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a3ae09f6ee03",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-372450892b69",
       "source_fingerprint": "9c573a465f05ccb119f1f3f8d87ef7341411efc1fcbe979233bdf7a50cb3a0c6",
       "fingerprint_closure": [
         "cairn/devices/cairn/machines/bus/__init__.py",
@@ -68,7 +69,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2321243-600yx19a/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2333069-dzoibbto/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -78,15 +79,15 @@
         "scratch": {
           "measured": true,
           "bytes": 195945611,
-          "disk_bytes": 262692864,
+          "disk_bytes": 262696960,
           "entries": 26459,
           "builds": 1,
-          "reuses": 4
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a3ae09f6ee03/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-372450892b69/sealed"
       },
       "reseal_ladder": {
         "proof_sha256": "aa6437d10de892f7a0c9ab22aa9a82abfa084ec0188e0fd1ec3f45382fc37c86",

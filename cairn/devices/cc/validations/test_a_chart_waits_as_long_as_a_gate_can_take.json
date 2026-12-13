@@ -1,12 +1,13 @@
 [
   {
     "claim": "proof test_a_chart_waits_as_long_as_a_gate_can_take.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-11-13T13:45:39",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-13T10:29:04",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
+      "wall_s": 0.059,
       "stdout_tail": "  PASS  test_chart_hands_the_ticket_the_long_timeout  — chart handed timeout=890.0, CHART_TIMEOUT_S=890.0\n  PASS  test_clearance_keeps_the_short_timeout  — clearance handed timeout=120.0\n\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
@@ -14,14 +15,24 @@
         "test_clearance_keeps_the_short_timeout"
       ],
       "teeth_red": [],
-      "test": "test-7566c4a763f2",
+      "test": "test-03873bc4bced",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "6142c15e9258f86995437355e86f52280517588d63853c2fb841c969adf53ccd",
@@ -30,30 +41,25 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_LOGTARGET": "ecd2f9d0ee6b",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
-          "CAIRN_USER": "0dc8ab952d64"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-7566c4a763f2",
-      "source_fingerprint": "ea1fd7af95f39c297d1ae62a1add98ecc17866b66811c908396cc7c2f40c8c42",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-03873bc4bced",
+      "source_fingerprint": "ba529d47dbeaafbaab54e6f577ef76a2413e285c7b7666926b322645c87b89b1",
       "fingerprint_closure": [
-        "cairn/devices/cc/proofs/test_a_chart_waits_as_long_as_a_gate_can_take.py"
+        "cairn/devices/cc/proofs/test_a_chart_waits_as_long_as_a_gate_can_take.py",
+        "cairn/devices/cc/scripts/sail.py"
       ],
       "reached": {
-        "cairn/devices/tester": "e4ba1c249eade319287fec0ff384721fa4eb5cf88c3d29aa7b76f58664525c1b",
-        "cairn/tools/base": "96e78619a945fbb0a991c4bfc883139c387d96c0777166390774c623a2c1b1f2"
+        "cairn/devices/tester": "1eb989500598cf2b2bb451fd52156b5697950934e581e679fc31fb275b4ec2c9",
+        "cairn/tools/base": "73768d636b2c8b580a5908a41a06e7765af7be8e88150c07631e52ea430f22a6"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /tmp/cairn-instance-seal-3501420-a1rctgsb/cairn and not in /home/akien/.cairn; all 10 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3404962-bnulin6k/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -62,30 +68,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 531807449,
-          "disk_bytes": 575725568,
-          "entries": 16831,
+          "bytes": 194269027,
+          "disk_bytes": 261529600,
+          "entries": 26723,
           "builds": 1,
-          "reuses": 0
+          "reuses": 141
         }
       },
-      "hollow": {
-        "8b171277190c": {
-          "cairn/devices/cc/scripts/sail.py": [
-            "test_chart_hands_the_ticket_the_long_timeout"
-          ]
-        }
-      },
-      "hollow_anchor": {
-        "8b171277190c": {
-          "anchor_rule": "first-build-commit",
-          "anchor_journal": "9a839bb3b1fb30b0c95fcec05c1ed4fc52cc6ad6",
-          "anchor_first_build": "4936d06a9624c6bcde9be9b71d66574143b6d07c",
-          "commit": "07a76d8c81387eb5a235e7d7df91bd52d2cfad50"
-        }
-      },
-      "hollow_fingerprint": {
-        "8b171277190c": "ea1fd7af95f39c297d1ae62a1add98ecc17866b66811c908396cc7c2f40c8c42"
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-03873bc4bced/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

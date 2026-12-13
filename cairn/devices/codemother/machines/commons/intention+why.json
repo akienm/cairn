@@ -9,7 +9,8 @@
   "falsifier": "Two asks queued together land as anything other than two commits on origin main in arrival order, each touching only its own paths and the journal; or an unrelated dirty file rides a commit or is cleaned; or an asker hears no reply_to, or a sha not on origin/main; or a path outside the commons, or a commons off main, writes or commits anything; or the shim builds the gate undeferred. Wrong intent if builders idle on the queue as long as they idled on the dirt (the parent's one-writer check measures that).",
   "public_interface": [
     "machines/commons/queueme {writes: [{path, verb, content}], why} on codemother's bus face",
-    "machines/commons/queueme {commits: [{path, verb, writer}], why} on codemother's bus face"
+    "machines/commons/queueme {commits: [{path, verb, writer}], why} on codemother's bus face",
+    "one_writer.one_writer_holds(commons_root, cutover_sha) -> [sha, ...]: the house-commons commits after the cutover lacking 'Commons-Writer: codemother', oldest first; raises CutoverUnreadable on a cutover the repo does not hold. one_writer.cutover() reads this charter's one_writer_cutover.sha (ticket 696eac5779a5)."
   ],
   "gated_by": [
     "codemother",
@@ -23,5 +24,10 @@
     "role": "cc-read",
     "what": "cc-read",
     "why": "cc-read"
+  },
+  "one_writer_cutover": {
+    "sha": "952eb60071c4ac2d4cd8354e87273ace0c73c62b",
+    "set": "2026-12-12",
+    "why": "The house commons sha at which the last caller writing it by hand was migrated to ask this machine: the idea door (3281fe647e5d) and `cairn artifact write` (4b68a7a3ab02). one_writer.py one_writer_holds(commons_root, this sha) names every later commit without the Commons-Writer trailer (ticket 696eac5779a5)."
   }
 }

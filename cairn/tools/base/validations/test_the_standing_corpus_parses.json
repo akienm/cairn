@@ -2,21 +2,20 @@
   {
     "claim": "proof test_the_standing_corpus_parses.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-12T21:50:31",
+    "date": "2026-12-12T22:09:51",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.95,
-      "stdout_tail": "  PASS  test_the_standing_corpus_parses_and_any_phase_sits_on_a_summons\n  FAIL  test_the_transitions_proof_no_longer_scans_the_corpus  — raised AssertionError: test_transitions.py still scans the corpus: SCANS names ['**/history.json']\nRED — 1 of 2 teeth failed: ['test_the_transitions_proof_no_longer_scans_the_corpus']",
+      "returncode": 0,
+      "wall_s": 0.65,
+      "stdout_tail": "  PASS  test_the_standing_corpus_parses_and_any_phase_sits_on_a_summons\n  PASS  test_the_transitions_proof_no_longer_scans_the_corpus\ngreen — the journaled workflow corpus parses, every phase sits on a summons, and test_transitions.py no longer scans the corpus",
       "stderr_tail": "",
       "teeth_green": [
-        "test_the_standing_corpus_parses_and_any_phase_sits_on_a_summons"
-      ],
-      "teeth_red": [
+        "test_the_standing_corpus_parses_and_any_phase_sits_on_a_summons",
         "test_the_transitions_proof_no_longer_scans_the_corpus"
       ],
-      "test": "test-c0e88a4f43c8",
+      "teeth_red": [],
+      "test": "test-36e660fee005",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -47,12 +46,12 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c0e88a4f43c8",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-36e660fee005",
       "scans": [
         "**/history.json",
         "cairn/tools/base/proofs/test_transitions.py"
       ],
-      "source_fingerprint": "c2231ce414404cac0f6338e8631440340603e18754914ebf05a601450dd0a0a2",
+      "source_fingerprint": "0d9bd5672310afc2ce6b9d5b62779e1ae2f71ce7fe527269be89aa6fa0b61438",
       "fingerprint_closure": [
         "bin/history.json",
         "build_inspector/history.json",
@@ -169,7 +168,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2367927-o78l2i8j/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2411082-52g5l0qn/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -178,25 +177,28 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 195960306,
-          "disk_bytes": 262713344,
-          "entries": 26461,
+          "bytes": 196012363,
+          "disk_bytes": 262799360,
+          "entries": 26476,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c0e88a4f43c8/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-36e660fee005/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "a1e1e06e8722ed95bce7742aacc8d0cd66b261bb70c70f8628c12947f5a7d608",
         "opened": "2026-12-12T21:55:30",
         "last_red": "2026-12-12T21:55:30",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-tools-base-proofs-test-the-standing-corpus-parses",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-12T22:09:51",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "a1e1e06e8722ed95bce7742aacc8d0cd66b261bb70c70f8628c12947f5a7d608"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

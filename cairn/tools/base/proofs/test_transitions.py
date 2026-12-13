@@ -48,7 +48,9 @@ PROVES = {
 }
 
 # The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
-SCANS = ["press_office/WorkflowDefinition.md", "**/history.json"]
+SCANS = ["press_office/WorkflowDefinition.md"]
+# The live-corpus walk moved to test_the_standing_corpus_parses.py (ticket a6b1a4ef61c9): it named
+# every history.json here, so any land anywhere staled this whole file.
 
 # THE COMMONS, BESIDE THE REPO ELSE UNDER $HOME — the rule hollow itself resolves by. Hollow
 # runs this file whole in a /tmp worktree with no CairnCommons beside it, where transitions'
@@ -1403,40 +1405,6 @@ def test_pickup_refuses_a_rest_a_terminal_and_a_doubled_pickup_writing_nothing()
                 s, actor="igor-3", history_path=hist, state_path=state))
         assert not Path(hist).exists() and not Path(state).exists(), \
             "a refused pickup must leave NO record (the same law as a refused crossing)"
-
-
-def test_the_standing_corpus_parses_and_any_phase_sits_on_a_summons():
-    """Every workflow string already journaled in class-space still parses. The first
-    cut of this row (2026-08-07, same day as the ruling) asserted phase=None corpus-wide
-    — true for exactly as long as no post-ruling voyage had journaled, then red the
-    moment the first :waiting record landed, which is a pinned-snapshot defect, not a
-    catch. The INVARIANT is the grammar's, not the corpus's age: a phase, where present,
-    is one of the vocabulary's words (two on 2026-08-07, five since 2026-09-08 — the tooth
-    reads the tuple rather than pinning a count, so growing the vocabulary is not a red and
-    inventing a word outside it still is), and it sits on a SUMMONS — a rest or terminal cursor
-    claiming a pickup phase is the corruption this row actually guards against."""
-    seen = 0
-    for hist in _REPO_ROOT.rglob("history.json"):
-        if ".git" in hist.parts:
-            continue
-        try:
-            records = json.loads(hist.read_text(encoding="utf-8"))
-        except (json.JSONDecodeError, OSError):
-            continue
-        if not isinstance(records, list):
-            continue
-        for rec in records:
-            w = rec.get("workflow") if isinstance(rec, dict) else None
-            if not w:
-                continue
-            wf = transitions.parse_workflow(w)
-            assert wf.phase in (None,) + transitions._PHASES, \
-                f"a phase outside the vocabulary: {hist}: {w}"
-            if wf.phase is not None:
-                assert transitions.is_summons(wf.here), \
-                    f"a phase on a rest/terminal cursor: {hist}: {w}"
-            seen += 1
-    assert seen >= 100, f"the corpus walk found only {seen} strings — a vacuous green"
 
 
 # ---------------------------------------------------------------------------

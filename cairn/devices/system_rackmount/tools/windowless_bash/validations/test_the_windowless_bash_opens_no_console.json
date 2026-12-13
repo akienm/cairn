@@ -1,24 +1,18 @@
 [
   {
-    "claim": "proof test_the_windowless_bash_opens_no_console.py passes under python3.exe",
+    "claim": "proof test_the_windowless_bash_opens_no_console.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-09T15:50:25",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "date": "2026-12-13T15:16:11",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
     "evidence": {
       "returncode": 0,
-      "wall_s": 4.116,
-      "stdout_tail": "  green  build_makes_a_gui_subsystem_bash_exe\n  green  the_shim_hands_bytes_and_exit_codes_through\n  green  each_command_logs_one_json_line\n  green  killing_the_shim_kills_its_tree\n    windows shown: bare 3, shim 0\n  green  the_bare_bash_shows_a_console_and_the_shim_none\n\n5/5 teeth green, 0 unmeasured",
-      "stderr_tail": "",
-      "teeth_green": [
-        "build_makes_a_gui_subsystem_bash_exe",
-        "the_shim_hands_bytes_and_exit_codes_through",
-        "each_command_logs_one_json_line",
-        "killing_the_shim_kills_its_tree",
-        "the_bare_bash_shows_a_console_and_the_shim_none"
-      ],
+      "wall_s": 0.054,
+      "stdout_tail": "  UNMEASURED  build_makes_a_gui_subsystem_bash_exe: not a Windows box: the shim is a Windows executable\n  UNMEASURED  the_shim_hands_bytes_and_exit_codes_through: not a Windows box: the shim is a Windows executable\n  UNMEASURED  each_command_logs_one_json_line: not a Windows box: the shim is a Windows executable\n  UNMEASURED  killing_the_shim_kills_its_tree: not a Windows box: the shim is a Windows executable\n  UNMEASURED  the_bare_bash_shows_a_console_and_the_shim_none: not a Windows box: the shim is a Windows executable\n\n0/5 teeth green, 5 unmeasured",
+      "stderr_tail": "zero teeth printed: exit 0 with no tooth named on stdout",
+      "teeth_green": [],
       "teeth_red": [],
-      "test": "test-5f6158c1a527",
+      "test": "test-74dde4c04989",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -40,50 +34,54 @@
       "conditions": {
         "proof": "1b4b4a7a59490f359061c7bb731a280b0bf4740415bfd818d739b8ee9d03ab20",
         "fixtures": null,
-        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
-        "isolation": "none seal=open instance-seal=indeterminate",
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_USER": "836de6cab5e5",
-          "CAIRN_VENV": "401de015ec34"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
-      "killed": [
-        {
-          "unit": null,
-          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
-        }
-      ],
+      "killed": [],
       "returns": [],
-      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-5f6158c1a527",
-      "source_fingerprint": "67ca27bdc32a8afd8f0b608c5618cb4b367bac274ab6281737311153f8aa300d",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-74dde4c04989",
+      "source_fingerprint": "f2cfdb2edfe29cc22976b6b7b22d224f91d29b432492af7f97cca0afd220d555",
       "fingerprint_closure": [
-        "cairn/devices/system_rackmount/tools/windowless_bash/__init__.py",
-        "cairn/devices/system_rackmount/tools/windowless_bash/proofs/test_the_windowless_bash_opens_no_console.py",
-        "cairn/devices/system_rackmount/tools/windowless_bash/windowless_bash.py"
+        "cairn/devices/system_rackmount/tools/windowless_bash/proofs/test_the_windowless_bash_opens_no_console.py"
       ],
       "reached": {
-        "cairn/devices/system_rackmount": "d1a571c67526f5bc7b11d3179f6db15a571f9ee95cf58cb875ed417bc52ff33a",
-        "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470",
-        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+        "cairn/devices/tester": "1546b6a0401e452caf519bea6d052f77b96fdfb004ade40974e56f0a7e3478ba"
       },
       "seals_read": [],
       "instance_seal": {
-        "verdict": "indeterminate",
-        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3625692-2ts2cmkw/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
-          "measured": false,
-          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
         },
         "scratch": {
-          "measured": false,
-          "why": "no instance swap was built for this run"
+          "measured": true,
+          "bytes": 194752604,
+          "disk_bytes": 262049792,
+          "entries": 26757,
+          "builds": 1,
+          "reuses": 505
         }
       },
       "run_log_carried": {
         "carried": [],
-        "skipped": "this run made no swap"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-74dde4c04989/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "1b4b4a7a59490f359061c7bb731a280b0bf4740415bfd818d739b8ee9d03ab20",
+        "opened": "2026-12-13T15:16:12",
+        "last_red": "2026-12-13T15:16:12",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-system-rackmount-tools-windowless-bash-proofs-test-the-windowless-bash-opens-no-console",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

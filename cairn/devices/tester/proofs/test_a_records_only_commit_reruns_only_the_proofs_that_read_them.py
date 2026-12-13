@@ -54,7 +54,9 @@ def test_a_records_only_crossing_reruns_only_the_closure_readers() -> None:
                                 root=_REPO_ROOT, rows=ROWS)
     bin_ = door.proofs_touching(["bin/history.json", "bin/state.json"], root=_REPO_ROOT, rows=ROWS)
     journal = door.proofs_touching([".artifact-journal.jsonl"], root=_REPO_ROOT, rows=ROWS)
-    ok = _names(base) == ["test_transitions.py"] and bin_ == [] and journal == []
+    # The one reader of tools/base's records is the live-corpus walk. a6b1a4ef61c9 (2026-12-12) moved it
+    # out of test_transitions.py into its own proof, so that proof is the one closure that names them.
+    ok = _names(base) == ["test_the_standing_corpus_parses.py"] and bin_ == [] and journal == []
     check(name, ok, f"tools/base records -> {len(base)} {_names(base)[:5]}; bin records -> {len(bin_)}; "
                     f"journal -> {len(journal)}")
 

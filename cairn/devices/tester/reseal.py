@@ -680,7 +680,7 @@ def _clear_a_raise_a_green_settles(proof: Path, rel: str, raiser, trouble_root=N
 def reseal(proof_path, *, ruling_id: str | None = None, tester=None, raiser=None,
            skip_settled: bool = False,
            timeout: int = 120, isolation: str | None = None,
-           index_only: bool = False, trouble_root=None) -> dict:
+           index_only: bool = False, trouble_root=None, rerun_proven: bool = False) -> dict:
     """ONE proof through the ladder. Runs it, then disposes of what the run measured.
 
     Raises ``ResealRefused`` at rung 4 — BEFORE the run, before any write — when the proof
@@ -694,6 +694,10 @@ def reseal(proof_path, *, ruling_id: str | None = None, tester=None, raiser=None
     ``resealed`` (a run went green over an open ladder or a closed horizon),
     ``sealed`` (a first seal — the proof had none), ``red`` (rung 3; the trouble is filed), or
     ``held`` (``index_only``: the closure differs from the index, so nothing ran or was written).
+
+    ``rerun_proven`` (ticket 810fb2fc4a15, the yellow lane) runs a proof rung 1 would leave
+    ``unchanged``: a yellow dependent still stands proven by its own fingerprint, and only a
+    re-run re-takes the seal digests it reached. Everything after rung 1 is unchanged.
     """
     proof = Path(proof_path).resolve()
     rel = _rel(proof)
@@ -706,7 +710,7 @@ def reseal(proof_path, *, ruling_id: str | None = None, tester=None, raiser=None
         raise ResealRefused(refusal)
 
     before = standing(str(proof))
-    if before["proven"]:
+    if before["proven"] and not rerun_proven:
         cleared = _clear_a_raise_a_green_settles(proof, rel, raiser, trouble_root)
         return {"proof": rel, "outcome": "unchanged", "rung": 1, "ran": False,
                 "cleared": cleared,
@@ -1102,7 +1106,8 @@ def order_by_seals_read(proofs, *, root: Path | None = None) -> list:
 
 def reseal_all(proofs, *, ruling_id: str | None = None, tester=None, raiser=None,
                skip_settled: bool = False, timeout: int = 120,
-               index_only: bool = False, trouble_root=None, order_root=None) -> dict:
+               index_only: bool = False, trouble_root=None, order_root=None,
+               rerun_proven: bool = False) -> dict:
     """Every proof in ``proofs`` through the ladder; a refusal on one does not end the run.
 
     The same lean as a batch run: one proof whose reseal is refused is not a reason to lose
@@ -1128,7 +1133,8 @@ def reseal_all(proofs, *, ruling_id: str | None = None, tester=None, raiser=None
             before = hollow_tickets(proof)
             r = reseal(proof, ruling_id=ruling_id, tester=tester, raiser=raiser,
                        skip_settled=skip_settled, timeout=timeout,
-                       index_only=index_only, trouble_root=trouble_root)
+                       index_only=index_only, trouble_root=trouble_root,
+                       rerun_proven=rerun_proven)
             r["hollow_voided"] = voided_hollows(proof, before)
             results.append(r)
         except ResealRefused as refusal:

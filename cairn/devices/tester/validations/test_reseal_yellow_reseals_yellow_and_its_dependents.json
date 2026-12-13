@@ -1,17 +1,16 @@
 [
   {
     "claim": "proof test_reseal_yellow_reseals_yellow_and_its_dependents.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-13T07:42:59",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-13T08:10:06",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 2.917,
-      "stdout_tail": "test_reseal_yellow_reseals_yellow_and_its_dependents.py:160: ModuleNotFoundError\n___ test_a_second_run_is_refused_by_name_and_the_wall_time_is_recorded_once ____\n\n    def test_a_second_run_is_refused_by_name_and_the_wall_time_is_recorded_once():\n        from cairn.tools.base import flock\n>       from cairn.devices.tester.tiers import LOCK_NAME, RECORD_NAME, ResealYellowBusy\nE       ModuleNotFoundError: No module named 'cairn.devices.tester.tiers'\n\ntest_reseal_yellow_reseals_yellow_and_its_dependents.py:326: ModuleNotFoundError\n=========================== short test summary info ============================\nFAILED test_reseal_yellow_reseals_yellow_and_its_dependents.py::test_a_yellow_component_and_its_dependent_reseal_and_a_reads_green\nFAILED test_reseal_yellow_reseals_yellow_and_its_dependents.py::test_nothing_yellow_runs_no_proof_and_replies_an_empty_set\nFAILED test_reseal_yellow_reseals_yellow_and_its_dependents.py::test_a_dependent_that_reseals_red_is_ticketed_and_named_red\nFAILED test_reseal_yellow_reseals_yellow_and_its_dependents.py::test_the_yellow_set_is_inspects_both_kinds_and_tiers_reads_no_seal\nFAILED test_reseal_yellow_reseals_yellow_and_its_dependents.py::test_the_verb_asks_inspect_over_the_bus_and_a_refusal_reseals_nothing\nFAILED test_reseal_yellow_reseals_yellow_and_its_dependents.py::test_sealing_goes_only_through_reseal_all_and_the_reply_names_each_verdict\nFAILED test_reseal_yellow_reseals_yellow_and_its_dependents.py::test_rerun_proven_reruns_a_proven_proof_and_moves_its_reached\nFAILED test_reseal_yellow_reseals_yellow_and_its_dependents.py::test_each_component_commits_before_the_next_and_a_kill_keeps_the_first\nFAILED test_reseal_yellow_reseals_yellow_and_its_dependents.py::test_a_second_run_is_refused_by_name_and_the_wall_time_is_recorded_once\n9 failed in 1.67s",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-3243813-zlqjpdst outlived its run under pid 3243831 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-3243813-zlqjpdst --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-3243813-z12m405r outlived its run under pid 3243860 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
-      "teeth_green": [],
-      "teeth_red": [
+      "returncode": 0,
+      "wall_s": 3.639,
+      "stdout_tail": ".\n  ok   test_a_yellow_component_and_its_dependent_reseal_and_a_reads_green\n.\n  ok   test_nothing_yellow_runs_no_proof_and_replies_an_empty_set\n.\n  ok   test_a_dependent_that_reseals_red_is_ticketed_and_named_red\n.\n  ok   test_the_yellow_set_is_inspects_both_kinds_and_tiers_reads_no_seal\n.\n  ok   test_the_verb_asks_inspect_over_the_bus_and_a_refusal_reseals_nothing\n.\n  ok   test_sealing_goes_only_through_reseal_all_and_the_reply_names_each_verdict\n.\n  ok   test_rerun_proven_reruns_a_proven_proof_and_moves_its_reached\n.\n  ok   test_each_component_commits_before_the_next_and_a_kill_keeps_the_first\n.\n  ok   test_a_second_run_is_refused_by_name_and_the_wall_time_is_recorded_once\n                                                                [100%]\n9 passed in 2.45s",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-3266380-2w60qsl9 outlived its run under pid 3266399 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-3266380-2w60qsl9 --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-3266380-hqsu0una outlived its run under pid 3266424 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "teeth_green": [
         "test_a_yellow_component_and_its_dependent_reseal_and_a_reads_green",
         "test_nothing_yellow_runs_no_proof_and_replies_an_empty_set",
         "test_a_dependent_that_reseals_red_is_ticketed_and_named_red",
@@ -20,10 +19,10 @@
         "test_sealing_goes_only_through_reseal_all_and_the_reply_names_each_verdict",
         "test_rerun_proven_reruns_a_proven_proof_and_moves_its_reached",
         "test_each_component_commits_before_the_next_and_a_kill_keeps_the_first",
-        "test_a_second_run_is_refused_by_name_and_the_wall_time_is_recorded_once",
-        "test_reseal_yellow_reseals_yellow_and_its_dependents"
+        "test_a_second_run_is_refused_by_name_and_the_wall_time_is_recorded_once"
       ],
-      "test": "test-7b49b68b2ca0",
+      "teeth_red": [],
+      "test": "test-a2c766e9bbb1",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -49,25 +48,26 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 600,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-7b49b68b2ca0",
-      "source_fingerprint": "b60eba045af1c2e3e902dd66d7a70d58fa03953fc5fc353d3ecd161586b294c9",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a2c766e9bbb1",
+      "source_fingerprint": "69c54343daf8e520e5efc143f159a5551a314321ac5aab57f0af9df5df9ba92e",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
         "cairn/devices/tester/device.py",
         "cairn/devices/tester/isolation.py",
+        "cairn/devices/tester/notices.py",
         "cairn/devices/tester/proofs/test_reseal_yellow_reseals_yellow_and_its_dependents.py",
         "cairn/devices/tester/reach/sitecustomize.py",
         "cairn/devices/tester/red_tickets.py",
         "cairn/devices/tester/reseal.py",
         "cairn/devices/tester/runs.py",
-        "cairn/devices/tester/scratch_sweep.py"
+        "cairn/devices/tester/scratch_sweep.py",
+        "cairn/devices/tester/tiers.py"
       ],
       "reached": {
         "cairn/devices/cairn": "4ee64eb0f6236db21a362030732516a224eb2111c1b6f5cc1d8ed409855fd030",
@@ -110,7 +110,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3243740-ik_bcvgt/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3251938-l3hjyl2o/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -121,16 +121,22 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 197198885,
-          "disk_bytes": 264269824,
-          "entries": 26623,
+          "bytes": 197180477,
+          "disk_bytes": 264245248,
+          "entries": 26624,
           "builds": 1,
-          "reuses": 0
+          "reuses": 57
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-7b49b68b2ca0/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a2c766e9bbb1/sealed"
+      },
+      "conditions_moved": {
+        "notified": "n-eb84f5721fe6",
+        "changed": [
+          "env"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

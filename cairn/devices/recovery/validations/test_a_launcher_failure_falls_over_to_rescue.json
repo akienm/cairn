@@ -1,14 +1,14 @@
 [
   {
     "claim": "proof test_a_launcher_failure_falls_over_to_rescue.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-12T18:42:28",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-12T19:46:11",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "red",
     "evidence": {
       "returncode": 1,
-      "wall_s": 0.134,
-      "stdout_tail": "  FAIL tooth_1_no_python_writes_and_increments_a_trouble: AssertionError: UNRAN: cairn.cmd is Windows-only; run this on a Windows box\n  FAIL tooth_2_a_launcher_failure_at_a_terminal_execs_claude: AssertionError: UNRAN: cairn.cmd is Windows-only; run this on a Windows box\n  FAIL tooth_3_a_verb_that_exits_1_files_nothing: AssertionError: UNRAN: cairn.cmd is Windows-only; run this on a Windows box\n  FAIL tooth_4_a_launcher_failure_with_no_terminal_does_not_exec: AssertionError: UNRAN: cairn.cmd is Windows-only; run this on a Windows box\n  FAIL tooth_5_no_claude_on_path_still_files_and_is_loud: AssertionError: UNRAN: cairn.cmd is Windows-only; run this on a Windows box\n  FAIL tooth_6_the_python_launcher_marks_its_own_failure: AssertionError: a launcher whose cairn package will not import exited 1, not the reserved 70: ratch.4026531836-1993133-omp1ppvf/cairn/__init__.py\", line 1, in <module>\n    raise RuntimeError('fixture: the cairn package will not import')\nRuntimeError: fixture: the cairn package will not import\n",
+      "wall_s": 0.137,
+      "stdout_tail": "  FAIL tooth_1_no_python_writes_and_increments_a_trouble: AssertionError: UNRAN: cairn.cmd is Windows-only; run this on a Windows box\n  FAIL tooth_2_a_launcher_failure_at_a_terminal_execs_claude: AssertionError: UNRAN: cairn.cmd is Windows-only; run this on a Windows box\n  FAIL tooth_3_a_verb_that_exits_1_files_nothing: AssertionError: UNRAN: cairn.cmd is Windows-only; run this on a Windows box\n  FAIL tooth_4_a_launcher_failure_with_no_terminal_does_not_exec: AssertionError: UNRAN: cairn.cmd is Windows-only; run this on a Windows box\n  FAIL tooth_5_no_claude_on_path_still_files_and_is_loud: AssertionError: UNRAN: cairn.cmd is Windows-only; run this on a Windows box\n  FAIL tooth_6_the_python_launcher_marks_its_own_failure: AssertionError: a launcher whose cairn package will not import exited 1, not the reserved 70: ratch.4026531836-2132691-zar28yy5/cairn/__init__.py\", line 1, in <module>\n    raise RuntimeError('fixture: the cairn package will not import')\nRuntimeError: fixture: the cairn package will not import\n",
       "stderr_tail": "",
       "teeth_green": [],
       "teeth_red": [
@@ -17,9 +17,9 @@
         "tooth_3_a_verb_that_exits_1_files_nothing: AssertionError: UNRAN: cairn.cmd is Windows-only; run this on a Windows box",
         "tooth_4_a_launcher_failure_with_no_terminal_does_not_exec: AssertionError: UNRAN: cairn.cmd is Windows-only; run this on a Windows box",
         "tooth_5_no_claude_on_path_still_files_and_is_loud: AssertionError: UNRAN: cairn.cmd is Windows-only; run this on a Windows box",
-        "tooth_6_the_python_launcher_marks_its_own_failure: AssertionError: a launcher whose cairn package will not import exited 1, not the reserved 70: ratch.4026531836-1993133-omp1ppvf/cairn/__init__.py\", line 1, in <module>"
+        "tooth_6_the_python_launcher_marks_its_own_failure: AssertionError: a launcher whose cairn package will not import exited 1, not the reserved 70: ratch.4026531836-2132691-zar28yy5/cairn/__init__.py\", line 1, in <module>"
       ],
-      "test": "test-57cd543eb006",
+      "test": "test-e4619eac85fc",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -39,20 +39,19 @@
         }
       },
       "conditions": {
-        "proof": "b290c90aa40d9f250e9e76244e37b0009ba4b96c04ba00548d6879005332542c",
+        "proof": "730a6b8ed3c0764826c784ceacb3e5f2c13b0c64b6100b8030aee5eec87eac58",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 300,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-57cd543eb006",
-      "source_fingerprint": "e6678052009989a8b7b625c8083525d9050c1333525cabe78aba817f919e6995",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e4619eac85fc",
+      "source_fingerprint": "97aa1e3a2bd3803c20c86fa066dc1db622307a4d63df74298831294dbc41fc60",
       "fingerprint_closure": [
         "cairn/devices/recovery/proofs/test_a_launcher_failure_falls_over_to_rescue.py"
       ],
@@ -65,7 +64,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1992795-oz1gu685/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2132590-a303r76p/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -74,40 +73,25 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 194853958,
-          "disk_bytes": 261390336,
-          "entries": 26381,
+          "bytes": 194954275,
+          "disk_bytes": 261607424,
+          "entries": 26418,
           "builds": 1,
-          "reuses": 1
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-57cd543eb006/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e4619eac85fc/sealed"
       },
-      "hollow": {
-        "ddc9957704d2": {
-          "bin/cairn.cmd": [
-            "tooth_1_no_python_writes_and_increments_a_trouble",
-            "tooth_2_a_launcher_failure_at_a_terminal_execs_claude",
-            "tooth_4_a_launcher_failure_with_no_terminal_does_not_exec",
-            "tooth_5_no_claude_on_path_still_files_and_is_loud"
-          ],
-          "bin/cairn.py": [
-            "tooth_6_the_python_launcher_marks_its_own_failure"
-          ]
-        }
-      },
-      "hollow_anchor": {
-        "ddc9957704d2": {
-          "anchor_rule": "journal",
-          "anchor_journal": "e087e4e3f01d5dfb89a0c826371e5fd96eb28a31",
-          "anchor_first_build": "a433d5ec5338967f416afbc30d8aa41925f586e2",
-          "commit": "e087e4e3f01d5dfb89a0c826371e5fd96eb28a31"
-        }
-      },
-      "hollow_fingerprint": {
-        "ddc9957704d2": "e6678052009989a8b7b625c8083525d9050c1333525cabe78aba817f919e6995"
+      "reseal_ladder": {
+        "proof_sha256": "730a6b8ed3c0764826c784ceacb3e5f2c13b0c64b6100b8030aee5eec87eac58",
+        "opened": "2026-12-12T19:46:12",
+        "last_red": "2026-12-12T19:46:12",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-recovery-proofs-test-a-launcher-failure-falls-over-to-rescue",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

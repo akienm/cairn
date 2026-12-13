@@ -41,7 +41,9 @@ PROVES = {"ddc9957704d2": {
     "4": "tooth_4_a_launcher_failure_with_no_terminal_does_not_exec",
     "5": "tooth_5_no_claude_on_path_still_files_and_is_loud",
     "6": "tooth_6_the_python_launcher_marks_its_own_failure",
-}}
+},
+    "6a076e551eca": {"1": "tooth_6_the_python_launcher_marks_its_own_failure"},
+}
 
 _CMD_EXE = os.environ.get("COMSPEC", "cmd.exe")
 

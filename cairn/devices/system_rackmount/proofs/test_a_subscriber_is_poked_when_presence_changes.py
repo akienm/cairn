@@ -24,6 +24,9 @@ ROOT = Path(__file__).resolve().parents[4]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+# Tooth 3 reads every module under cairn/ as text to find the tool's importers, and the charter.
+SCANS = ["cairn/**/*.py", "cairn/devices/system_rackmount/tools/presence/intention+why.json"]
+
 PROVES = {"16315a377835": {
     "2": "test_a_subscriber_is_poked_once_per_change_and_ask_answers_a_bool",
     "3": "test_no_presence_verb_and_only_the_two_users_import_the_tool"}}

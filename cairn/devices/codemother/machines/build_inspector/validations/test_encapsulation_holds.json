@@ -2,13 +2,13 @@
   {
     "claim": "proof test_encapsulation_holds.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-13T02:54:18",
+    "date": "2026-12-13T03:32:31",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 26.656,
-      "stdout_tail": "  green every_source_reaching_another_device_reads_one_row\n  green a_reach_inside_one_device_reads_no_row\n  green a_published_tool_is_reachable_by_any_module_under_it\n  green an_undeclared_module_and_a_missing_public_interface_hold\n  green a_planted_edge_is_read_alike_by_both_readers\n  green the_live_rows_equal_an_independent_path_census\n  RED   the_build_inspector_reaches_no_device_and_the_old_sieves_stay_retired: AssertionError: ['from cairn.devices.codemother.machines.commons import one_writer', 'from cairn.devices.codemother.tools.commons_client import root as commons_client']\n6 passed, 1 failed out of 7",
+      "returncode": 0,
+      "wall_s": 26.862,
+      "stdout_tail": "  green every_source_reaching_another_device_reads_one_row\n  green a_reach_inside_one_device_reads_no_row\n  green a_published_tool_is_reachable_by_any_module_under_it\n  green an_undeclared_module_and_a_missing_public_interface_hold\n  green a_planted_edge_is_read_alike_by_both_readers\n  green the_live_rows_equal_an_independent_path_census\n  green the_build_inspector_reaches_no_device_and_the_old_sieves_stay_retired\n7 passed, 0 failed out of 7",
       "stderr_tail": "",
       "teeth_green": [
         "every_source_reaching_another_device_reads_one_row",
@@ -16,12 +16,11 @@
         "a_published_tool_is_reachable_by_any_module_under_it",
         "an_undeclared_module_and_a_missing_public_interface_hold",
         "a_planted_edge_is_read_alike_by_both_readers",
-        "the_live_rows_equal_an_independent_path_census"
+        "the_live_rows_equal_an_independent_path_census",
+        "the_build_inspector_reaches_no_device_and_the_old_sieves_stay_retired"
       ],
-      "teeth_red": [
-        "the_build_inspector_reaches_no_device_and_the_old_sieves_stay_retired: AssertionError: ['from cairn.devices.codemother.machines.commons import one_writer', 'from cairn.devices.codemother.tools.commons_client import root as commons_client']"
-      ],
-      "test": "test-a7b6dd8a80da",
+      "teeth_red": [],
+      "test": "test-47e95cb49a0f",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -52,12 +51,12 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a7b6dd8a80da",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-47e95cb49a0f",
       "scans": [
         "cairn/devices/codemother/machines/build_inspector/finding_baseline.json",
         "**/intention+why.json"
       ],
-      "source_fingerprint": "4797ca69b29d860d689bbe8eba0290e563fd2d9eed93340a2b50efadff3a33bf",
+      "source_fingerprint": "b591efa9d6cca8341ce547489f29dd79b3f88d08a14b5754e4cc2e13493e156a",
       "fingerprint_closure": [
         "bin/intention+why.json",
         "cairn/devices/aider_shim/intention+why.json",
@@ -191,7 +190,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2843355-mlnpsrcn/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2868914-qd07oz7n/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -200,25 +199,28 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 196537583,
-          "disk_bytes": 263495680,
-          "entries": 26561,
+          "bytes": 196582176,
+          "disk_bytes": 263557120,
+          "entries": 26568,
           "builds": 1,
-          "reuses": 0
+          "reuses": 31
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a7b6dd8a80da/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-47e95cb49a0f/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "f404c6c9cb35534035e9598cc5a2f0bca4155eb70eee693892707b37dcba489d",
         "opened": "2026-12-13T00:56:37",
         "last_red": "2026-12-13T02:54:19",
         "passes": 3,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-codemother-machines-build-inspector-proofs-test-encapsulation-holds",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-13T03:32:31",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "f404c6c9cb35534035e9598cc5a2f0bca4155eb70eee693892707b37dcba489d"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

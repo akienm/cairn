@@ -14,57 +14,24 @@ history and never red.
 An empty list is green. A cutover the repo does not hold raises: the check cannot read the history
 it is asked about, and that is said, never read as green (Law 7).
 
+The check itself lives in the tool cairn/tools/commons_house (ticket c605d4e8fe69), so the build
+inspector can run it without reaching this device; it is re-exported here, unchanged. What stays
+is the machine's own: its charter, and ``cutover()`` reading that charter.
+
 Imports no device (RULE 1).
 """
 
 from __future__ import annotations
 
-import json
-import os
-import subprocess
 from pathlib import Path
 
-TRAILER = "Commons-Writer: codemother"
+from cairn.tools.commons_house import commons_house as _house
+from cairn.tools.commons_house.commons_house import (  # noqa: F401
+    TRAILER, CutoverUnreadable, _git, _signed, one_writer_holds)
+
 CHARTER = Path(__file__).resolve().parent / "intention+why.json"
-
-
-class CutoverUnreadable(RuntimeError):
-    """The commons does not hold the cutover sha, or git could not read its history."""
-
-
-def _git(root: Path, *args: str) -> subprocess.CompletedProcess:
-    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-    return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True,
-                          encoding="utf-8", errors="replace", env=env)
-
-
-def _signed(body: str) -> bool:
-    """True when the message's trailer block (its last paragraph) carries the machine's trailer."""
-    paragraphs = [p for p in body.strip().split("\n\n") if p.strip()]
-    if len(paragraphs) < 2:
-        return False
-    return any(line.strip() == TRAILER for line in paragraphs[-1].splitlines())
-
-
-def one_writer_holds(commons_root, cutover_sha: str) -> list[str]:
-    """The shas of commits after ``cutover_sha`` up to HEAD that lack the machine's trailer."""
-    root = Path(commons_root)
-    if not cutover_sha or _git(root, "cat-file", "-e", f"{cutover_sha}^{{commit}}").returncode != 0:
-        raise CutoverUnreadable(f"the commons at {root} holds no commit {cutover_sha!r}")
-    out = _git(root, "log", "--reverse", "--format=%H%x00%B%x01", f"{cutover_sha}..HEAD")
-    if out.returncode != 0:
-        raise CutoverUnreadable(f"git log {cutover_sha}..HEAD at {root}: {out.stderr.strip()}")
-    offenders = []
-    for record in out.stdout.split("\x01"):
-        record = record.strip("\n")
-        if not record:
-            continue
-        sha, _, body = record.partition("\x00")
-        if not _signed(body):
-            offenders.append(sha.strip())
-    return offenders
 
 
 def cutover(charter: Path = CHARTER) -> str:
     """The cutover sha the machine's charter carries."""
-    return json.loads(Path(charter).read_text(encoding="utf-8"))["one_writer_cutover"]["sha"]
+    return _house.cutover(charter)

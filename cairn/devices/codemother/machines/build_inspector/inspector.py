@@ -6736,29 +6736,31 @@ def the_house_commons_has_one_writer(row: dict, comp_dir: Path) -> list[dict]:
     the builder who made a hand commit meets the red at its next crossing, whatever it crosses
     (orchestrator, 2026-12-13). A cutover or history this cannot read is a finding, never [].
     One git read per (house, cutover, HEAD) per process, so a whole-census run reads git once.
+    The house and the check come from the tool cairn/tools/commons_house, because the inspector
+    reaches no device, its own included (test_encapsulation_holds tooth 7); the cutover is read off
+    the commons machine's charter, which an inspector reads as it reads every charter.
     """
-    from cairn.devices.codemother.machines.commons import one_writer
-    from cairn.devices.codemother.tools.commons_client import root as commons_client
+    from cairn.tools.commons_house import commons_house
 
     about = "the house commons has one writer (every commit after the cutover is signed by codemother)"
     comp = row.get("component", "")
     try:
-        root = Path(commons_client.house())
+        root = Path(commons_house.house())
     except Exception as exc:  # noqa: BLE001 — an unresolvable house is said, never green (Law 7)
         return [_finding("the_house_commons_has_one_writer", comp, about, expected="a house commons",
                          actual=f"unresolvable: {exc}")]
     try:
-        cut = one_writer.cutover()
+        cut = commons_house.cutover(_REPO_ROOT / "cairn/devices/codemother/machines/commons/intention+why.json")
     except Exception as exc:  # noqa: BLE001
         return [_finding("the_house_commons_has_one_writer", comp, about, expected="a cutover sha",
                          actual=f"the commons machine's charter carries no readable cutover: {exc}",
                          house=str(root))]
-    head = one_writer._git(root, "rev-parse", "HEAD").stdout.strip()
+    head = commons_house.head(root)
     key = (str(root), cut, head)
     if key not in _ONE_WRITER_CACHE:
         try:
-            _ONE_WRITER_CACHE[key] = one_writer.one_writer_holds(root, cut)
-        except one_writer.CutoverUnreadable as exc:
+            _ONE_WRITER_CACHE[key] = commons_house.one_writer_holds(root, cut)
+        except commons_house.CutoverUnreadable as exc:
             return [_finding("the_house_commons_has_one_writer", comp, about,
                              expected="a history readable from the cutover", actual=str(exc),
                              house=str(root), cutover=cut)]
@@ -6766,7 +6768,7 @@ def the_house_commons_has_one_writer(row: dict, comp_dir: Path) -> list[dict]:
     if not unsigned:
         return []
     return [_finding("the_house_commons_has_one_writer", comp, about,
-                     expected=one_writer.TRAILER, actual=f"{sha} carries no Commons-Writer trailer",
+                     expected=commons_house.TRAILER, actual=f"{sha} carries no Commons-Writer trailer",
                      house=str(root), cutover=cut, sha=sha)
             for sha in unsigned]
 

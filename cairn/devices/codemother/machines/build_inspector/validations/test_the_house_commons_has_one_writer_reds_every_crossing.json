@@ -1,27 +1,26 @@
 [
   {
     "claim": "proof test_the_house_commons_has_one_writer_reds_every_crossing.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-13T02:53:41",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-13T04:00:15",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 3.887,
-      "stdout_tail": "  green an_unsigned_commit_after_the_cutover_reds_the_inspection\n  green a_signed_history_reads_green\n  green an_unresolvable_cutover_is_loud\n  green every_crossing_reads_the_one_writer_check\n  green the_inspector_reads_the_house_without_reaching_the_bus\n  RED   the_inspector_names_no_device_module: AssertionError: the inspector names a device module: ['from cairn.devices.codemother.machines.commons import one_writer', 'from cairn.devices.codemother.tools.commons_client import root as commons_client']\n  RED   the_device_modules_reexport_the_tool: ImportError: cannot import name 'commons_house' from 'cairn.tools.commons_house' (unknown location)\n5 passed, 2 failed out of 7",
+      "returncode": 0,
+      "wall_s": 4.994,
+      "stdout_tail": "  green an_unsigned_commit_after_the_cutover_reds_the_inspection\n  green a_signed_history_reads_green\n  green an_unresolvable_cutover_is_loud\n  green every_crossing_reads_the_one_writer_check\n  green the_inspector_reads_the_house_without_reaching_the_bus\n  green the_inspector_names_no_device_module\n  green the_device_modules_reexport_the_tool\n7 passed, 0 failed out of 7",
       "stderr_tail": "",
       "teeth_green": [
         "an_unsigned_commit_after_the_cutover_reds_the_inspection",
         "a_signed_history_reads_green",
         "an_unresolvable_cutover_is_loud",
         "every_crossing_reads_the_one_writer_check",
-        "the_inspector_reads_the_house_without_reaching_the_bus"
+        "the_inspector_reads_the_house_without_reaching_the_bus",
+        "the_inspector_names_no_device_module",
+        "the_device_modules_reexport_the_tool"
       ],
-      "teeth_red": [
-        "the_inspector_names_no_device_module: AssertionError: the inspector names a device module: ['from cairn.devices.codemother.machines.commons import one_writer', 'from cairn.devices.codemother.tools.commons_client import root as commons_client']",
-        "the_device_modules_reexport_the_tool: ImportError: cannot import name 'commons_house' from 'cairn.tools.commons_house' (unknown location)"
-      ],
-      "test": "test-64e8f2601fff",
+      "teeth_red": [],
+      "test": "test-1d20c1061eea",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -41,20 +40,19 @@
         }
       },
       "conditions": {
-        "proof": "67ddd613cbcf33b2226dc240ff9957d0dfd6a09db61e129ad3f542b59d926811",
+        "proof": "d264979e7f106d084ef395fde41eea324fc5c8414e70f802b4cda04a9c4f4f5c",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-64e8f2601fff",
-      "source_fingerprint": "542b617887ef18078a14b1b01c617b8bdefb9f60774be9f444bd997c383036b7",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1d20c1061eea",
+      "source_fingerprint": "3d1dff810a88fcde8dc6eda5437f4f7ab07cac762126b6469b5212f4c39e1d0c",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/build_inspector/__init__.py",
         "cairn/devices/codemother/machines/build_inspector/inspector.py",
@@ -69,6 +67,7 @@
         "cairn/tools/base": "9d6f1545db66aec48f833a79a7b083db090d60f1abd475667a8f0855bb99ca0c",
         "cairn/tools/chain": "368c919a7caa40a2d4a45bf6392c37b76ac1c4700eacaf08c3829c5eee6e5132",
         "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
+        "cairn/tools/commons_house": "a7a923a46ad1629685ee8c0745546445492bc99ba82784a9ff30bc95d92b3c17",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
         "cairn/tools/import_sieve": "24affc98c2661117eee57acc913d97ef89ea948b25788401a1c705e61ffc9f11",
         "cairn/tools/orient": "8b7a92f967add79515a266724d53fdc572e0f27204f953d3aa26e1b8f5c5cf81",
@@ -79,7 +78,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2843089-skr0jg8e/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2868914-cix9p27q/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -88,16 +87,23 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 196537583,
-          "disk_bytes": 263499776,
-          "entries": 26561,
+          "bytes": 196582176,
+          "disk_bytes": 263557120,
+          "entries": 26568,
           "builds": 1,
-          "reuses": 0
+          "reuses": 53
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-64e8f2601fff/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-1d20c1061eea/sealed"
+      },
+      "conditions_moved": {
+        "notified": "n-fc651770d12c",
+        "changed": [
+          "env",
+          "proof"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

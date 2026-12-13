@@ -2,24 +2,23 @@
   {
     "claim": "proof test_charter_asserts_file.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-13T02:09:38",
+    "date": "2026-12-13T03:25:29",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "wall_s": 0.125,
-      "stdout_tail": "  PASS  test_false_assertion_is_caught\n  PASS  test_honest_qualification_passes\n  PASS  test_once_a_voyage_qualifies\n  PASS  test_present_file_passes\n  PASS  test_not_hardcoded_to_two_filenames\n  PASS  test_live_corpus_is_clean\ngreen — charter_asserts_file_present (6 teeth): a false assertion is caught, an honest qualification passes, present files pass, the check is not hardcoded to two filenames, and the live corpus is clean",
-      "stderr_tail": "",
+      "returncode": 1,
+      "wall_s": 0.104,
+      "stdout_tail": "  PASS  test_false_assertion_is_caught\n  PASS  test_honest_qualification_passes\n  PASS  test_once_a_voyage_qualifies\n  PASS  test_present_file_passes\n  PASS  test_not_hardcoded_to_two_filenames",
+      "stderr_tail": "Traceback (most recent call last):\n  File \"<string>\", line 90, in <module>\n    runpy.run_path(_proof, run_name=\"__main__\")\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/akien/dev/src/cairn/cairn/devices/codemother/machines/build_inspector/proofs/test_charter_asserts_file.py\", line 129, in <module>\n    raise SystemExit(_main())\n                     ~~~~~^^\n  File \"/home/akien/dev/src/cairn/cairn/devices/codemother/machines/build_inspector/proofs/test_charter_asserts_file.py\", line 120, in _main\n    c()\n    ~^^\n  File \"/home/akien/dev/src/cairn/cairn/devices/codemother/machines/build_inspector/proofs/test_charter_asserts_file.py\", line 105, in test_live_corpus_is_clean\n    assert not failures, (\n           ^^^^^^^^^^^^\nAssertionError: the live corpus must be clean after corrections, 2 finding(s):\ncommons_house: asserted file present: history.json\ncommons_house: asserted file present: state.json",
       "teeth_green": [
         "test_false_assertion_is_caught",
         "test_honest_qualification_passes",
         "test_once_a_voyage_qualifies",
         "test_present_file_passes",
-        "test_not_hardcoded_to_two_filenames",
-        "test_live_corpus_is_clean"
+        "test_not_hardcoded_to_two_filenames"
       ],
       "teeth_red": [],
-      "test": "test-1e9a2f0c39ea",
+      "test": "test-d57a7878d2b9",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -50,8 +49,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1e9a2f0c39ea",
-      "source_fingerprint": "471f0e26f58a15bf81174de928dd309e25e41b761c45dc12b58c9c5eab9702b7",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d57a7878d2b9",
+      "source_fingerprint": "7f5c4bf9018be98ac894d08f7f1d7829492e79f525598f165fe95f19c9eb68d5",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/build_inspector/__init__.py",
         "cairn/devices/codemother/machines/build_inspector/inspector.py",
@@ -73,7 +72,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2777400-z4klf7gp/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2868914-7bp0sezt/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -82,16 +81,25 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 196517791,
-          "disk_bytes": 263471104,
-          "entries": 26559,
+          "bytes": 196582176,
+          "disk_bytes": 263561216,
+          "entries": 26568,
           "builds": 1,
           "reuses": 26
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-1e9a2f0c39ea/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d57a7878d2b9/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "7bc6fcd521d53843282346f15590d67ea3daca02a3cae61e14f647e5b0cf75d1",
+        "opened": "2026-12-13T03:31:31",
+        "last_red": "2026-12-13T03:31:31",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-codemother-machines-build-inspector-proofs-test-charter-asserts-file",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -55,10 +55,11 @@ def _commit(repo: Path, name: str, message: str) -> str:
 class _House:
     """A scratch house commons: a hand commit, the cutover, a signed commit after it.
 
-    Names the repo as the house and patches the machine's cutover for the life of the block."""
+    Names the repo as the house and patches the tool's cutover, which the sieve calls with the
+    commons machine's charter, for the life of the block."""
 
     def __enter__(self):
-        from cairn.devices.codemother.machines.commons import one_writer
+        from cairn.tools.commons_house import commons_house
         from cairn.tools.scratch.scratch import scratch_dir
         self.repo = scratch_dir("one-writer-sieve-") / "CairnCommons"
         self.repo.mkdir(parents=True)
@@ -66,10 +67,10 @@ class _House:
         _commit(self.repo, "a.json", "a hand commit before the cutover")
         self.cut = _commit(self.repo, "b.json", "the cutover")
         _commit(self.repo, "c.json", "c through the machine" + SIGNED)
-        self._ow, self._cutover = one_writer, one_writer.cutover
+        self._ow, self._cutover = commons_house, commons_house.cutover
         self._env = os.environ.get(HOUSE_ENV)
         os.environ[HOUSE_ENV] = str(self.repo)
-        one_writer.cutover = lambda *a, **k: self.cut
+        commons_house.cutover = lambda *a, **k: self.cut
         return self
 
     def __exit__(self, *exc):

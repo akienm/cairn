@@ -42,9 +42,10 @@ SENDER = "commons_client"
 TIMEOUT_S = 120.0
 _REPO = Path(__file__).resolve().parents[5]
 HOUSE: Path | None = None    # a proof names its scratch house here; None reads house()
-# The resolver lives in root.py, which dials nothing, so the build inspector can read the house
-# without reaching the bus (ticket c605d4e8fe69); it is re-exported here, unchanged.
-from cairn.devices.codemother.tools.commons_client.root import (  # noqa: E402,F401
+# The resolver lives in the tool cairn/tools/commons_house, which dials nothing and is no device, so
+# the build inspector can read the house without reaching the bus or any device (ticket
+# c605d4e8fe69); it is re-exported here, unchanged.
+from cairn.tools.commons_house.commons_house import (  # noqa: E402,F401
     HOUSE_ENV, _file_url_path, house)
 
 

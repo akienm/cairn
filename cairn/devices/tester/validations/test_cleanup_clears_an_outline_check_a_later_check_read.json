@@ -1,49 +1,53 @@
 [
   {
     "claim": "proof test_cleanup_clears_an_outline_check_a_later_check_read.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-01T03:20:35",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-13T15:31:12",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
+      "wall_s": 12.803,
       "stdout_tail": "  PASS  an_outline_check_trouble_clears_when_the_newest_record_ran\n        {\"recheck\": {\"cleared\": [\"red-tickets-outline-check-0c1ead000001\"], \"standing\": [\"red-tickets-outline-check-0c1ead000002\", \"red-tickets-outline-check-0c1ead000003\"], \"unknown\": []}, \"cleared\": [\"red-tickets-outline-check-0c1ead000001\"]}\n  PASS  an_outline_check_trouble_stands_when_the_newest_did_not_run_or_none_exists\n        {\"recheck\": {\"cleared\": [\"red-tickets-outline-check-0c1ead000001\"], \"standing\": [\"red-tickets-outline-check-0c1ead000002\", \"red-tickets-outline-check-0c1ead000003\"], \"unknown\": []}, \"cleared\": [\"red-tickets-outline-check-0c1ead000001\"]}\n  PASS  cleanup_clears_an_outline_check_trouble_through_the_cli\n        raise_rc=0 '' drain_rc=0 open_before=True seals_line=\"seals                    ok    1 cleared ['red-tickets-outline-check-0c1ead000001'], 0 standing, 0 unknown\" cleanup_rc=0 live_after=[]\n\nall teeth green",
-      "stderr_tail": "scratch: /tmp/oclrcliscratch.4026531836-3071533-4_kjr2eg outlived its run under pid 3071821 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it\nscratch: /tmp/oclrcliscratch.4026531836-3071533-4_kjr2eg outlived its run under pid 3071827 (/tmp/oclrcliscratch.4026531836-3071533-4_kjr2eg/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/oclrcliscratch.4026531836-3071533-); ended it",
+      "stderr_tail": "scratch: /tmp/oclrcliscratch.4026531836-3842883-aqf5bpmv outlived its run under pid 3843213 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it\nscratch: /tmp/oclrcliscratch.4026531836-3842883-aqf5bpmv outlived its run under pid 3843219 (/tmp/oclrcliscratch.4026531836-3842883-aqf5bpmv/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /home/akien/.cairn/devices/cairn/machin); ended it",
       "teeth_green": [
         "an_outline_check_trouble_clears_when_the_newest_record_ran",
         "an_outline_check_trouble_stands_when_the_newest_did_not_run_or_none_exists",
         "cleanup_clears_an_outline_check_trouble_through_the_cli"
       ],
       "teeth_red": [],
-      "test": "test-4b951365a3b3",
+      "test": "test-66dc75f28bc0",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "cd1223fc6ffbd105ef2599fa92b3d684e8c4b90f06bded4a09f142ee771deeb9",
         "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
-        "timeout": 1500,
+        "timeout": 120,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-4b951365a3b3",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-66dc75f28bc0",
       "source_fingerprint": "ecb05e28c7feb888058dbec1d65f42b43d0e82252aa2314d521213c1a798069f",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
@@ -52,34 +56,39 @@
         "cairn/devices/tester/recheck.py"
       ],
       "reached": {
-        "cairn/devices/system_rackmount": "d1a571c67526f5bc7b11d3179f6db15a571f9ee95cf58cb875ed417bc52ff33a",
-        "cairn/devices/system_rackmount/tools/host": "76c250f05145823d26998a057777fa1d4fd1f66075d97e75c7b2a6c7a9985669",
-        "cairn/tools/base": "c42d719d05cbf37376e0b08168f3e9bbdccfeddec94c2f532a0e74106222b238",
-        "cairn/tools/scratch": "2ada9608199a96e4c8ce9de2da5b1d348db429a2311e4cbfa8697696fd37096c",
-        "cairn/tools/validation_store": "9f45ed10e283f7e820d6280825808a82ee7fde980eb9d0aa6f94bcf682cb800e",
-        "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
+        "cairn/devices/system_rackmount": "bc78fce05c54775f5ea365636c7e24236723f39d872053e54cc6d3516e36c966",
+        "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
+        "cairn/tools/base": "73768d636b2c8b580a5908a41a06e7765af7be8e88150c07631e52ea430f22a6",
+        "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
+        "cairn/tools/validation_store": "30ce1a66e0b258eb2499dbb933a2a930e5a2fe74f19d4c675b13e3e32e5e1c71",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3059529-nmi16y25/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3625692-5fsoe2nv/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
-          "count": 0,
-          "paths": [],
+          "count": 3,
+          "paths": [
+            "devices/cairn/machines/bus/0/bus.lock",
+            "devices/cairn/machines/bus/0/bus.pid",
+            "devices/cairn/machines/bus/0/stops.jsonl"
+          ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 2945481318,
-          "disk_bytes": 3110535168,
-          "entries": 64064,
+          "bytes": 194752712,
+          "disk_bytes": 262045696,
+          "entries": 26756,
           "builds": 1,
-          "reuses": 44
+          "reuses": 559
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-4b951365a3b3/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-66dc75f28bc0/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

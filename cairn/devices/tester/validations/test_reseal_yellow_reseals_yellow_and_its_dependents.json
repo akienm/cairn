@@ -2,14 +2,14 @@
   {
     "claim": "proof test_reseal_yellow_reseals_yellow_and_its_dependents.py passes under python3",
     "caller": "cairn test",
-    "date": "2026-12-13T08:29:41",
+    "date": "2026-12-13T09:34:55",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 3.059,
-      "stdout_tail": ".\n  ok   test_a_yellow_component_and_its_dependent_reseal_and_a_reads_green\n.\n  ok   test_nothing_yellow_runs_no_proof_and_replies_an_empty_set\n.\n  ok   test_a_dependent_that_reseals_red_is_ticketed_and_named_red\n.\n  ok   test_the_yellow_set_is_inspects_both_kinds_and_tiers_reads_no_seal\n.\n  ok   test_the_verb_asks_inspect_over_the_bus_and_a_refusal_reseals_nothing\n.\n  ok   test_sealing_goes_only_through_reseal_all_and_the_reply_names_each_verdict\n.\n  ok   test_rerun_proven_reruns_a_proven_proof_and_moves_its_reached\n.\n  ok   test_each_component_commits_before_the_next_and_a_kill_keeps_the_first\n.\n  ok   test_a_second_run_is_refused_by_name_and_the_wall_time_is_recorded_once\n                                                                [100%]\n9 passed in 1.97s",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-3286729-_6p2b6re outlived its run under pid 3286743 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-3286729-_6p2b6re --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-3286729-ltwywta2 outlived its run under pid 3286769 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "wall_s": 5.483,
+      "stdout_tail": ".\n  ok   test_a_yellow_component_and_its_dependent_reseal_and_a_reads_green\n.\n  ok   test_nothing_yellow_runs_no_proof_and_replies_an_empty_set\n.\n  ok   test_a_dependent_that_reseals_red_is_ticketed_and_named_red\n.\n  ok   test_the_yellow_set_is_inspects_both_kinds_and_tiers_reads_no_seal\n.\n  ok   test_the_verb_asks_inspect_over_the_bus_and_a_refusal_reseals_nothing\n.\n  ok   test_sealing_goes_only_through_reseal_all_and_the_reply_names_each_verdict\n.\n  ok   test_rerun_proven_reruns_a_proven_proof_and_moves_its_reached\n.\n  ok   test_each_component_commits_before_the_next_and_a_kill_keeps_the_first\n.\n  ok   test_a_second_run_is_refused_by_name_and_the_wall_time_is_recorded_once\n                                                                [100%]\n9 passed in 3.99s",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-3432399-4rtse0l0 outlived its run under pid 3432446 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-3432399-4rtse0l0 --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-3432399-zw0ln4j0 outlived its run under pid 3432509 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
         "test_a_yellow_component_and_its_dependent_reseal_and_a_reads_green",
         "test_nothing_yellow_runs_no_proof_and_replies_an_empty_set",
@@ -22,7 +22,7 @@
         "test_a_second_run_is_refused_by_name_and_the_wall_time_is_recorded_once"
       ],
       "teeth_red": [],
-      "test": "test-f2ea2c3fdc24",
+      "test": "test-a5b98652f808",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -31,10 +31,6 @@
         "dropped": 0,
         "tables": [],
         "databases": {
-          "cairn": {
-            "dropped": 0,
-            "tables": []
-          },
           "cairn_testing": {
             "dropped": 0,
             "tables": []
@@ -48,13 +44,15 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 600,
         "env": {
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2",
           "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_TESTER_INSTANCE_SEALED": "6b86b273ff34",
+          "CAIRN_TESTER_PROOF_BUDGET": "284b7e6d788f"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-f2ea2c3fdc24",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a5b98652f808",
       "source_fingerprint": "2b1eb412b6f2ed7e03e296cc197126665421998f73918a1e6c549748c550d1cb",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
@@ -111,27 +109,25 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3286704-qzajt1pz/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /home/akien/.cairn, the instance swap this run INHERITED (a mount point here, bound by an outer tester run that measured it against the live root); the live root is not visible from inside, so the outer run's own wrote_to_instance is the host-side witness",
         "wrote_to_instance": {
           "measured": true,
-          "count": 1,
+          "count": 3,
           "paths": [
-            "logs/bus.log"
+            "logs/bus.log",
+            "logs/tester/0/runs/test-a5b98652f808/stderr.txt",
+            "logs/tester/0/runs/test-a5b98652f808/stdout.txt"
           ],
           "elided": 0
         },
         "scratch": {
-          "measured": true,
-          "bytes": 197249321,
-          "disk_bytes": 264323072,
-          "entries": 26629,
-          "builds": 1,
-          "reuses": 0
+          "measured": false,
+          "why": "no instance swap was built for this run"
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-f2ea2c3fdc24/sealed"
+        "skipped": "this run made no swap"
       },
       "hollow": {
         "810fb2fc4a15": {
@@ -158,9 +154,6 @@
           ]
         }
       },
-      "hollow_fingerprint": {
-        "810fb2fc4a15": "2b1eb412b6f2ed7e03e296cc197126665421998f73918a1e6c549748c550d1cb"
-      },
       "hollow_anchor": {
         "810fb2fc4a15": {
           "anchor_rule": "journal",
@@ -168,6 +161,9 @@
           "anchor_first_build": "195cc1a9ff4bf65ae21e251de99d8ac9ce750508",
           "commit": "37f7ecb1e9ea014c328647bc16c7f49a8813d56f"
         }
+      },
+      "hollow_fingerprint": {
+        "810fb2fc4a15": "2b1eb412b6f2ed7e03e296cc197126665421998f73918a1e6c549748c550d1cb"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

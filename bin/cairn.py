@@ -64,13 +64,37 @@ def _hook(args: list[str]) -> int:
 if __name__ == "__main__" and sys.argv[1:2] == ["hook"]:
     sys.exit(_hook(sys.argv[2:]))
 
-from cairn.tools.base.address import DEVICES, ROOTS  # noqa: E402  the address is resolved, never spelled
-from cairn.tools.base.script_argv import runs_as_verb, windows_script_argv  # noqa: E402  the one rule for what is a verb
-from cairn.tools.windowless_spawn.windowless_spawn import windowless_kwargs  # noqa: E402  no console window, stdio kept
 
-INSTANCE_ROOT = Path(os.environ.get("CAIRN_INSTANCE_ROOT") or ROOTS["instance"] / DEVICES)
-LEGACY_CMD_DIR = Path(os.environ.get("CAIRN_CMD_DIR") or HERE / "cmd")
-CLASS_ROOT = Path(os.environ.get("CAIRN_CLASS_ROOT") or REPO / "cairn" / "devices")
+# THE LAUNCHER'S OWN FAILURE HAS ITS OWN EXIT CODE (ticket ddc9957704d2; outline 5.4.3.8.3). A command
+# that runs and fails returns its own code (a verb's 1 stays 1); only the launcher failing to run at
+# all (an import that throws, a bug before dispatch) exits LAUNCHER_FAILURE_EXIT, which is how the
+# platform shell in front tells "the launcher is broken" from "the command said no" and falls over
+# to Rescue. Nothing else uses this code. It is defined before the cairn imports below because those
+# imports are the launcher's first chance to fail (ticket 6a076e551eca: a package that would not
+# import exited Python's 1, not 70, since the failure came before _guarded existed).
+LAUNCHER_FAILURE_EXIT = 70
+
+
+def _launcher_failed() -> None:
+    """Say the launcher itself failed, loudly and with the traceback, and exit the reserved code."""
+    import traceback
+    traceback.print_exc()
+    print(f"cairn: the launcher itself failed (exit {LAUNCHER_FAILURE_EXIT})", file=sys.stderr)
+    sys.exit(LAUNCHER_FAILURE_EXIT)
+
+
+try:
+    from cairn.tools.base.address import DEVICES, ROOTS  # noqa: E402  the address is resolved, never spelled
+    from cairn.tools.base.script_argv import runs_as_verb, windows_script_argv  # noqa: E402  the one rule for what is a verb
+    from cairn.tools.windowless_spawn.windowless_spawn import windowless_kwargs  # noqa: E402  no console window, stdio kept
+
+    INSTANCE_ROOT = Path(os.environ.get("CAIRN_INSTANCE_ROOT") or ROOTS["instance"] / DEVICES)
+    LEGACY_CMD_DIR = Path(os.environ.get("CAIRN_CMD_DIR") or HERE / "cmd")
+    CLASS_ROOT = Path(os.environ.get("CAIRN_CLASS_ROOT") or REPO / "cairn" / "devices")
+except Exception:  # noqa: BLE001 — imported as a module, the importer sees the real error
+    if __name__ != "__main__":
+        raise
+    _launcher_failed()
 _IS_WIN = os.name == "nt"
 INTERACTIVE_VERBS = {"superclaude"}
 
@@ -438,22 +462,13 @@ def main(argv: list[str]) -> int:
     return 127
 
 
-# THE LAUNCHER'S OWN FAILURE HAS ITS OWN EXIT CODE (ticket ddc9957704d2; outline 5.4.3.8.3). A command
-# that runs and fails returns its own code (a verb's 1 stays 1); only the launcher failing to run at
-# all (an import that throws, a bug before dispatch) exits LAUNCHER_FAILURE_EXIT, which is how the
-# platform shell in front tells "the launcher is broken" from "the command said no" and falls over
-# to Rescue. Nothing else uses this code.
-LAUNCHER_FAILURE_EXIT = 70
-
-
 def _guarded(argv: list[str]) -> int:
+    """main(), with a failure of the launcher's own (a bug before dispatch) exiting the reserved code."""
     try:
         return main(argv)
     except Exception:  # noqa: BLE001 — the launcher itself failed; say so loudly, with the traceback
-        import traceback
-        traceback.print_exc()
-        print(f"cairn: the launcher itself failed (exit {LAUNCHER_FAILURE_EXIT})", file=sys.stderr)
-        return LAUNCHER_FAILURE_EXIT
+        _launcher_failed()
+        return LAUNCHER_FAILURE_EXIT  # unreachable: _launcher_failed exits
 
 
 if __name__ == "__main__":

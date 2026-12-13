@@ -2,11 +2,12 @@
   {
     "claim": "proof test_inspector.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-11-13T16:05:34",
+    "date": "2026-12-13T15:59:05",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
+      "wall_s": 0.18,
       "stdout_tail": "  PASS: open_filed_edges catches open edge and counts closed\n  ok    test_open_filed_edges_catches_open\n  PASS: all-closed component produces no open_filed_edges findings\n  ok    test_open_filed_edges_clean\n  PASS: charter_asserts_unbuilt catches 'not yet wired'\n  ok    test_charter_asserts_unbuilt_catches\n  PASS: open edge without unbuilt pattern does not trigger charter_asserts_unbuilt\n  ok    test_charter_asserts_unbuilt_clean\n  PASS: letter-prefixed CLOSED/LANDED edges are correctly detected\n  ok    test_letter_prefix_closed\n  PASS: lettered charter counts open/closed correctly\n  ok    test_letter_prefix_in_charter\n  PASS: inferenceproxy REDs with 2 finding(s)\n  ok    test_live_tree_inferenceproxy_reds\n  PASS: db_domain REDs with 2 finding(s)\n  ok    test_live_tree_db_domain_reds\n\nplan_inspector proofs: 8 passed, 0 failed",
       "stderr_tail": "",
       "teeth_green": [
@@ -20,14 +21,24 @@
         "test_live_tree_db_domain_reds"
       ],
       "teeth_red": [],
-      "test": "test-8a1b7fc5a246",
+      "test": "test-beccc3c93f56",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "e31e05c46d70806e45467a42c12ddfdfbd5d409cfd4ad4a0e73519247284921d",
@@ -36,18 +47,12 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_LOGTARGET": "ecd2f9d0ee6b",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_USER": "0dc8ab952d64"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8a1b7fc5a246",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-beccc3c93f56",
       "source_fingerprint": "b04e23f76d382e97af96723b42d4b453edc95a72ad529fd8f400325eb8468ead",
       "fingerprint_closure": [
         "cairn/machines/plan_inspector/__init__.py",
@@ -55,13 +60,15 @@
         "cairn/machines/plan_inspector/proofs/test_inspector.py"
       ],
       "reached": {
-        "cairn/devices/tester": "a206dcbfd590bbdc6fe35288751573291cb9318e6f0da0412a0c85db4ad38b55",
-        "cairn/tools/base": "96e78619a945fbb0a991c4bfc883139c387d96c0777166390774c623a2c1b1f2",
-        "cairn/tools/scratch": "44112355da0e8bb7013bc24333b5696358de5c3b623f9d6a77c34d18cd31db12"
+        "cairn/devices/tester": "1546b6a0401e452caf519bea6d052f77b96fdfb004ade40974e56f0a7e3478ba",
+        "cairn/tools/base": "73768d636b2c8b580a5908a41a06e7765af7be8e88150c07631e52ea430f22a6",
+        "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /tmp/cairn-instance-seal-3581393-9k62kx8y/cairn and not in /home/akien/.cairn; all 10 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3625692-cglu23yc/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -70,12 +77,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 531859664,
-          "disk_bytes": 575873024,
-          "entries": 16864,
+          "bytes": 194752604,
+          "disk_bytes": 262049792,
+          "entries": 26757,
           "builds": 1,
-          "reuses": 193
+          "reuses": 674
         }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-beccc3c93f56/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

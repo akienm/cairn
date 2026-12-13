@@ -51,13 +51,40 @@ def _bus():
     return _BUS
 
 
+class EmbedRefused(RuntimeError):
+    """The inference bus answered the embed with no vector: a bounce, a reply with no body,
+    or an answer without one. Named, never a TypeError (ticket ecb22ac7686b)."""
+
+
 def _embed(text: str) -> list[float]:
-    """text -> vector over inferenceproxy's resolve verb (its public interface)."""
+    """text -> vector over inferenceproxy's resolve verb (its public interface). A reply that
+    carries no vector raises EmbedRefused naming what came back, so the verb can refuse
+    loud instead of crashing on a subscript (trouble chart-embed-crashes-on-a-reply-with-no-body)."""
     reply = _bus().request(sender=_SENDER, to="inference", verb="resolve",
                            why="chart embed",
                            body={"kind": "embed", "prompt": text, "model": EMBED_MODEL,
                                  "domain": "research"})
-    return reply["body"]["answer"]["vector"]
+    body = reply.get("body") if isinstance(reply, dict) else None
+    if not isinstance(body, dict):
+        raise EmbedRefused("the inference reply carried no body, so no vector: %r" % (reply,))
+    if body.get("is_bounce"):
+        raise EmbedRefused("inference bounced the embed, no vector: %s"
+                           % (body.get("reason") or body))
+    answer = body.get("answer")
+    vector = answer.get("vector") if isinstance(answer, dict) else None
+    if not vector:
+        raise EmbedRefused("the inference answer carried no vector: %r" % (body,))
+    return vector
+
+
+def _embed_or_refuse(text: str) -> list[float] | None:
+    """The embed for a verb: the vector, or None after one EMBED REFUSED line on stderr —
+    a diagnostic surface is loud (Law 7), and the verb then exits 1."""
+    try:
+        return _embed(text)
+    except EmbedRefused as exc:
+        print("EMBED REFUSED — %s" % exc, file=sys.stderr)
+        return None
 
 
 def _ask_codemother(verb: str, body: dict) -> dict:
@@ -104,7 +131,10 @@ def _counsel(argv: list[str]) -> int:
     request, nexus = argv[0], (argv[1] if len(argv) > 1 else "orient")
     owner = argv[2] if len(argv) > 2 else OWNER
     drained = _drain_before_serving()  # pending verdicts land before the walk reads
-    got = counsel(_embed(request), nexus=nexus, owner=owner)
+    vector = _embed_or_refuse(request)
+    if vector is None:
+        return 1
+    got = counsel(vector, nexus=nexus, owner=owner)
     print(json.dumps({
         "request": request,
         "owner": owner,
@@ -153,7 +183,9 @@ def _moreabout(argv: list[str]) -> int:
             argv = argv[:idx]
     ask, nexus = argv[0], (argv[1] if len(argv) > 1 else "orient")
     kw = {"owner": argv[2]} if len(argv) > 2 else {}
-    vector = _embed(ask)
+    vector = _embed_or_refuse(ask)
+    if vector is None:
+        return 1
     got = expand(vector, nexus=nexus, **kw)
     top = got["expansions"][0] if got["expansions"] else None
     about = (top.get("provenance") or {}).get("source") if top else None

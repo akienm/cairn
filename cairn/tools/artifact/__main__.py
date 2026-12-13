@@ -51,6 +51,26 @@ def _content(args) -> bytes:
     raise A.Refused("write needs --stdin or --from <file>")
 
 
+def _write(args) -> dict:
+    """A write from the command line. A path under the house commons is one ask of codemother's
+    commons machine, which writes it through this door and commits it, so a hand amendment never
+    needs a hand commit (ticket 4b68a7a3ab02; measured 2026-12-12: 39e5668a1 and a92dd004f carried
+    no Commons-Writer). Any other path is written here, through the door, as before."""
+    content = _content(args)
+    from cairn.devices.codemother.tools.commons_client import client as commons_client
+    house = Path(commons_client.HOUSE if commons_client.HOUSE is not None
+                 else commons_client.house()).resolve()
+    p = Path(args.path).expanduser().resolve()
+    if house in p.parents:
+        try:
+            sha = commons_client.write(p, args.record_verb, content.decode("utf-8"), args.why)
+        except commons_client.CommonsAskRefused as exc:
+            raise A.Refused(str(exc)) from exc
+        return {"path": str(p), "verb": args.record_verb, "commit": sha,
+                "landed_by": "codemother's commons machine"}
+    return A.write(args.path, content, verb=args.record_verb, why=args.why, count=args.count)
+
+
 def _install_hook(name: str) -> dict:
     root = A.roots()[name]
     hooks = root / ".git" / "hooks"
@@ -162,8 +182,7 @@ def main(argv=None) -> int:
 
     try:
         if args.verb == "write":
-            _out(A.write(args.path, _content(args), verb=args.record_verb, why=args.why,
-                         count=args.count))
+            _out(_write(args))
         elif args.verb == "remove":
             _out(A.remove(args.path, why=args.why))
         elif args.verb == "genesis":

@@ -1,14 +1,14 @@
 [
   {
     "claim": "proof test_two_journals_meet_without_forking.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-10T13:21:48",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-12T23:46:56",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 1.396,
-      "stdout_tail": ".\n  ok   test_a_merge_takes_no_conflict_and_replays_clean\n.\n  ok   test_the_side_merged_into_keeps_its_lines\n.\n  ok   test_a_rebase_meets_the_same_way_and_never_duplicates\n.\n  ok   test_the_journal_line_names_its_driver_and_its_lf_form\n                                                                     [100%]\n4 passed in 0.91s",
+      "wall_s": 0.878,
+      "stdout_tail": ".\n  ok   test_a_merge_takes_no_conflict_and_replays_clean\n.\n  ok   test_the_side_merged_into_keeps_its_lines\n.\n  ok   test_a_rebase_meets_the_same_way_and_never_duplicates\n.\n  ok   test_the_journal_line_names_its_driver_and_its_lf_form\n                                                                     [100%]\n4 passed in 0.54s",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_merge_takes_no_conflict_and_replays_clean",
@@ -17,7 +17,7 @@
         "test_the_journal_line_names_its_driver_and_its_lf_form"
       ],
       "teeth_red": [],
-      "test": "test-45b01af2e263",
+      "test": "test-bc6721b77871",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -26,6 +26,10 @@
         "dropped": 0,
         "tables": [],
         "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
           "cairn_testing": {
             "dropped": 0,
             "tables": []
@@ -37,21 +41,18 @@
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
-        "timeout": 600,
+        "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2",
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
-          "CAIRN_TESTER_INSTANCE_SEALED": "6b86b273ff34",
-          "CAIRN_TESTER_PROOF_BUDGET": "284b7e6d788f"
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-45b01af2e263",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-bc6721b77871",
       "scans": [
         ".gitattributes"
       ],
-      "source_fingerprint": "932bc6ef3d7425271f6175c51ce275b1f90d3bdbfeed74c3fb22603139214e69",
+      "source_fingerprint": "68217234b81c1d78caf8f3b33d935ef8d21b84d80d9434b644b93539cd9b0f7e",
       "fingerprint_closure": [
         ".gitattributes",
         "cairn/tools/artifact/__init__.py",
@@ -61,7 +62,7 @@
       ],
       "reached": {
         "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470",
-        "cairn/tools/base": "9158b37378629286e6a9540fc3e692bf4f853f849c5ff18d80627ee098e36978",
+        "cairn/tools/base": "9d6f1545db66aec48f833a79a7b083db090d60f1abd475667a8f0855bb99ca0c",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/proof_coverage": "fac475ab797971ee3a9228aa321204b58e66cf5cd10b8440ff755383023c50d7",
         "cairn/tools/system_word": "2df2df380738b7bcf1abb7ba35fc425cae2f795278d280db4d98088a6ca282e7",
@@ -70,43 +71,25 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /home/akien/.cairn, the instance swap this run INHERITED (a mount point here, bound by an outer tester run that measured it against the live root); the live root is not visible from inside, so the outer run's own wrote_to_instance is the host-side witness",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2573317-9hv62nhu/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
-          "count": 2,
-          "paths": [
-            "logs/tester/0/runs/test-45b01af2e263/stderr.txt",
-            "logs/tester/0/runs/test-45b01af2e263/stdout.txt"
-          ],
+          "count": 0,
+          "paths": [],
           "elided": 0
         },
         "scratch": {
-          "measured": false,
-          "why": "no instance swap was built for this run"
+          "measured": true,
+          "bytes": 196293654,
+          "disk_bytes": 263147520,
+          "entries": 26513,
+          "builds": 1,
+          "reuses": 3
         }
       },
       "run_log_carried": {
         "carried": [],
-        "skipped": "this run made no swap"
-      },
-      "hollow": {
-        "44de3ea623ca": {
-          ".gitattributes": [
-            "test_the_journal_line_names_its_driver_and_its_lf_form",
-            "test_the_side_merged_into_keeps_its_lines"
-          ]
-        }
-      },
-      "hollow_anchor": {
-        "44de3ea623ca": {
-          "anchor_rule": "journal",
-          "anchor_journal": "d5b5aa1d585ea35ec54bb2cb368dbd7ad25cdd8f",
-          "anchor_first_build": "08f0cd95bf4d65395ecf7dc35bbc7162505c3287",
-          "commit": "d5b5aa1d585ea35ec54bb2cb368dbd7ad25cdd8f"
-        }
-      },
-      "hollow_fingerprint": {
-        "44de3ea623ca": "932bc6ef3d7425271f6175c51ce275b1f90d3bdbfeed74c3fb22603139214e69"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-bc6721b77871/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

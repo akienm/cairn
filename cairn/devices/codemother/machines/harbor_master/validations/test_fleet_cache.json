@@ -2,11 +2,12 @@
   {
     "claim": "proof test_fleet_cache.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-11-14T14:37:38",
+    "date": "2026-12-13T13:59:48",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
+      "wall_s": 13.891,
       "stdout_tail": "  PASS  test_a_fresh_device_has_no_cache\n  PASS  test_reconcile_populates_the_cache_from_disk\n  PASS  test_a_crossing_patches_the_cached_standing\n  PASS  test_reconcile_replaces_the_cache\n  PASS  test_first_crossing_on_empty_cache_triggers_reconcile\n  PASS  test_state_reports_from_cache\n  PASS  test_crossings_since_reconcile_counts\n  PASS  test_in_port_boat_patched_by_component\ngreen — crossing notifications patch, reconciliation replaces, state reports from cache — the event-driven fleet cache",
       "stderr_tail": "",
       "teeth_green": [
@@ -20,28 +21,38 @@
         "test_in_port_boat_patched_by_component"
       ],
       "teeth_red": [],
-      "test": "test-d2a2d7bb1f08",
+      "test": "test-b0334c4a1916",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "40ce166e9131da678aa41209c0b8855f1481cb5401f954313999333d0462fbc4",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
-        "timeout": 600,
+        "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d2a2d7bb1f08",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b0334c4a1916",
       "source_fingerprint": "10f0bb575e9e9e3d183fe1d6acd90ad03a2b64affcfe4ccdfffb442d60a94a5f",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/harbor_master/__init__.py",
@@ -50,53 +61,58 @@
         "cairn/devices/codemother/machines/harbor_master/register.py"
       ],
       "reached": {
-        "cairn/devices/codemother": "4cf46e8f2967854097628953098a64288463567b64d8f4e67654baee287347cc",
-        "cairn/devices/tester": "7aa72a1563e16c47715d4bcdad90b16388fdc5656ea0713951d2c48837e2a1cb",
-        "cairn/tools/base": "d8d1195ae25186ca87a430f80f135ee20d8dc288a5fd87a8ab610944e144ffe5",
-        "cairn/tools/charter": "1b128c33c7b9a3a7713447a4c4a224d79f296600f7bbfc6e2864a9a62b62e3e2",
+        "cairn/devices/codemother": "80332eaf84db1605c1a6b4624eb23479a7913c60792781fb6c5c5a6005baf146",
+        "cairn/devices/tester": "1546b6a0401e452caf519bea6d052f77b96fdfb004ade40974e56f0a7e3478ba",
+        "cairn/tools/base": "73768d636b2c8b580a5908a41a06e7765af7be8e88150c07631e52ea430f22a6",
+        "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
-        "cairn/tools/operator_inbox": "8e8eaba092f615aa8363a6238b0b364c224378ebde67249f575bbd01ea83b10c",
-        "cairn/tools/system_word": "e16fcb2f4fa1d63823c9152fa0a63289a43617c45b7fb3b5e7b7d8fb0da037b2"
+        "cairn/tools/operator_inbox": "3bf4f08ab09443b802ec1bd86a4179278d8218a5b01825a4c0790a633deb0c80",
+        "cairn/tools/system_word": "2df2df380738b7bcf1abb7ba35fc425cae2f795278d280db4d98088a6ca282e7"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /tmp/cairn-instance-seal-1479581-0vrv1_tk/cairn and not in /home/akien/.cairn; all 10 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3625692-x8qw2de_/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 21,
           "paths": [
-            "logs/harbor_master/0/20261114.213731.342429.HarborMasterDevice.reconciled.json",
-            "logs/harbor_master/0/20261114.213732.621913.HarborMasterDevice.reconciled.json",
-            "logs/harbor_master/0/20261114.213732.622200.HarborMasterDevice.received.json",
-            "logs/harbor_master/0/20261114.213732.622399.HarborMasterDevice.crossing_patched.json",
-            "logs/harbor_master/0/20261114.213733.249867.HarborMasterDevice.reconciled.json",
-            "logs/harbor_master/0/20261114.213733.899689.HarborMasterDevice.reconciled.json",
-            "logs/harbor_master/0/20261114.213734.526805.HarborMasterDevice.received.json",
-            "logs/harbor_master/0/20261114.213735.191739.HarborMasterDevice.reconciled.json",
-            "logs/harbor_master/0/20261114.213735.191956.HarborMasterDevice.crossing_patched.json",
-            "logs/harbor_master/0/20261114.213735.811377.HarborMasterDevice.reconciled.json",
-            "logs/harbor_master/0/20261114.213736.438099.HarborMasterDevice.reconciled.json",
-            "logs/harbor_master/0/20261114.213736.438275.HarborMasterDevice.received.json",
-            "logs/harbor_master/0/20261114.213736.438486.HarborMasterDevice.crossing_patched.json",
-            "logs/harbor_master/0/20261114.213736.438594.HarborMasterDevice.received.json",
-            "logs/harbor_master/0/20261114.213736.438773.HarborMasterDevice.crossing_patched.json",
-            "logs/harbor_master/0/20261114.213736.438888.HarborMasterDevice.received.json",
-            "logs/harbor_master/0/20261114.213736.439078.HarborMasterDevice.crossing_patched.json",
-            "logs/harbor_master/0/20261114.213737.028107.HarborMasterDevice.reconciled.json",
-            "logs/harbor_master/0/20261114.213737.656061.HarborMasterDevice.reconciled.json",
-            "logs/harbor_master/0/20261114.213737.656261.HarborMasterDevice.received.json",
-            "logs/harbor_master/0/20261114.213737.656374.HarborMasterDevice.crossing_patched.json"
+            "logs/harbor_master/0/20261213.205934.851196.HarborMasterDevice.reconciled.json",
+            "logs/harbor_master/0/20261213.205937.359814.HarborMasterDevice.reconciled.json",
+            "logs/harbor_master/0/20261213.205937.360178.HarborMasterDevice.received.json",
+            "logs/harbor_master/0/20261213.205937.360427.HarborMasterDevice.crossing_patched.json",
+            "logs/harbor_master/0/20261213.205938.563801.HarborMasterDevice.reconciled.json",
+            "logs/harbor_master/0/20261213.205939.808039.HarborMasterDevice.reconciled.json",
+            "logs/harbor_master/0/20261213.205941.074136.HarborMasterDevice.received.json",
+            "logs/harbor_master/0/20261213.205942.340319.HarborMasterDevice.reconciled.json",
+            "logs/harbor_master/0/20261213.205942.340521.HarborMasterDevice.crossing_patched.json",
+            "logs/harbor_master/0/20261213.205943.580036.HarborMasterDevice.reconciled.json",
+            "logs/harbor_master/0/20261213.205944.829699.HarborMasterDevice.reconciled.json",
+            "logs/harbor_master/0/20261213.205944.829941.HarborMasterDevice.received.json",
+            "logs/harbor_master/0/20261213.205944.830186.HarborMasterDevice.crossing_patched.json",
+            "logs/harbor_master/0/20261213.205944.830338.HarborMasterDevice.received.json",
+            "logs/harbor_master/0/20261213.205944.830548.HarborMasterDevice.crossing_patched.json",
+            "logs/harbor_master/0/20261213.205944.830673.HarborMasterDevice.received.json",
+            "logs/harbor_master/0/20261213.205944.830871.HarborMasterDevice.crossing_patched.json",
+            "logs/harbor_master/0/20261213.205946.139889.HarborMasterDevice.reconciled.json",
+            "logs/harbor_master/0/20261213.205947.420412.HarborMasterDevice.reconciled.json",
+            "logs/harbor_master/0/20261213.205947.420649.HarborMasterDevice.received.json",
+            "logs/harbor_master/0/20261213.205947.420770.HarborMasterDevice.crossing_patched.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 540203046,
-          "disk_bytes": 588963840,
-          "entries": 18574,
+          "bytes": 194765820,
+          "disk_bytes": 262139904,
+          "entries": 26780,
           "builds": 1,
-          "reuses": 1
+          "reuses": 318
         }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b0334c4a1916/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

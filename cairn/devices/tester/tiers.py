@@ -32,6 +32,8 @@ import time
 from datetime import datetime
 from pathlib import Path
 
+from cairn.tools.windowless_spawn.windowless_spawn import windowless_kwargs
+
 LOCK_NAME = "reseal-yellow.lock"
 RECORD_NAME = "reseal-yellow.jsonl"
 TICKET = "810fb2fc4a15"
@@ -98,7 +100,7 @@ def yellow_proofs(report: dict, root) -> list[Path]:
 
 
 def _git(repo: Path, *args: str) -> subprocess.CompletedProcess:
-    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True)
+    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, **windowless_kwargs())
 
 
 def _commit_component(repo: Path, comp: Path) -> str | None:

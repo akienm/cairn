@@ -7,34 +7,72 @@ Outputs nothing when the mailbox is empty — silence is the normal state.
 
 Registered as a PreToolUse hook so the notification appears before each tool use,
 giving CC a chance to process mail before acting.
+
+It opens only the mail that arrived since its last run (ticket 96e7372af1a4). Measured
+2026-12-12: with 15,739 waiting files, parsing every one took ~2.3 s a run, and the Stop
+hook hit its 5 s timeout 31 times in 8 days. So each message's sender is remembered in
+mailcheck_seen.json beside the mailbox, keyed by file name, and forgotten once the file is
+gone. A file that does not parse is not remembered, so the next run tries it again.
 """
 
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
 _MAIL_DIR = Path.home() / ".cairn" / "devices" / "cc" / "0" / "mail"
+_SEEN_NAME = "mailcheck_seen.json"
+
+
+def _sender(p: Path) -> str | None:
+    try:
+        env = json.loads(p.read_text()).get("envelope", {})
+        return env.get("from", env.get("sender", "unknown"))
+    except (json.JSONDecodeError, OSError, AttributeError):
+        return None
+
+
+def _remembered(seen_path: Path) -> dict:
+    try:
+        got = json.loads(seen_path.read_text())
+    except (json.JSONDecodeError, OSError):
+        return {}
+    return got if isinstance(got, dict) else {}
+
+
+def _remember(seen_path: Path, senders: dict) -> None:
+    tmp = seen_path.with_name(seen_path.name + ".tmp")
+    try:
+        tmp.write_text(json.dumps(senders))
+        os.replace(tmp, seen_path)
+    except OSError:
+        pass  # a cache that cannot be written costs only speed on the next run
 
 
 def main() -> int:
     if not _MAIL_DIR.is_dir():
         return 0
-    messages = sorted(_MAIL_DIR.glob("msg-*.json"))
-    if not messages:
+    names = sorted(e.name for e in os.scandir(_MAIL_DIR)
+                   if e.name.startswith("msg-") and e.name.endswith(".json"))
+    seen_path = _MAIL_DIR.parent / _SEEN_NAME
+    seen = _remembered(seen_path)
+    now = {}
+    for name in names:
+        sender = seen.get(name)
+        if not isinstance(sender, str):
+            sender = _sender(_MAIL_DIR / name)
+        if sender is not None:
+            now[name] = sender
+    if now != seen:
+        _remember(seen_path, now)
+    if not names:
         return 0
-    senders = set()
-    for p in messages:
-        try:
-            rec = json.loads(p.read_text())
-            env = rec.get("envelope", {})
-            senders.add(env.get("from", env.get("sender", "unknown")))
-        except (json.JSONDecodeError, OSError):
-            continue
+    senders = set(now.values())
     if not senders:
         return 0
-    count = len(messages)
+    count = len(names)
     sender_list = ", ".join(sorted(senders))
     # The output is what CC sees — terse, actionable
     print(f"You have {count} waiting message{'s' if count != 1 else ''} "

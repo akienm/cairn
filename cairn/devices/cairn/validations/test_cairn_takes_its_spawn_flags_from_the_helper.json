@@ -1,44 +1,53 @@
 [
   {
     "claim": "proof test_cairn_takes_its_spawn_flags_from_the_helper.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-11-23T20:20:57",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-13T10:03:44",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "stdout_tail": "  PASS  test_history_integrity_still_imports_and_names_the_helper_keywords\n  PASS  test_no_cairn_site_spawns_without_the_helper\n\n2/2 green",
+      "returncode": 1,
+      "wall_s": 0.068,
+      "stdout_tail": "  PASS  test_history_integrity_still_imports_and_names_the_helper_keywords\n  FAIL  test_no_cairn_site_spawns_without_the_helper: AssertionError: a cairn site spawns without the helper's keywords:\ncairn/devices/cairn/cycle.py: spawns or builds a flag set without taking keywords from the helper\ncairn/devices/cairn/cycle.py: hand-builds start_new_session=True\n\n1/2 green",
       "stderr_tail": "",
       "teeth_green": [
-        "test_history_integrity_still_imports_and_names_the_helper_keywords",
+        "test_history_integrity_still_imports_and_names_the_helper_keywords"
+      ],
+      "teeth_red": [
         "test_no_cairn_site_spawns_without_the_helper"
       ],
-      "teeth_red": [],
-      "test": "test-c81fdc545a55",
+      "test": "test-8e6d9e5b22df",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "f12978e89fb22ff39adc461d29361a21000e32495e9a67601e7b08ffc5a1ba4b",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
-        "timeout": 300,
+        "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2",
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
-          "CAIRN_TESTER_INSTANCE_SEALED": "6b86b273ff34",
-          "CAIRN_TESTER_PROOF_BUDGET": "983bd614bb5a"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c81fdc545a55",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8e6d9e5b22df",
       "source_fingerprint": "8f0e04807f13aa17c91ba9f463b0a4dc94369f79e44a3bb7180f09845bff36a7",
       "fingerprint_closure": [
         "cairn/devices/cairn/__init__.py",
@@ -46,30 +55,41 @@
         "cairn/devices/cairn/proofs/test_cairn_takes_its_spawn_flags_from_the_helper.py"
       ],
       "reached": {
-        "cairn/devices/tester": "f32b28a8551372cccbb6668f5f70fb492a60a17c3d35300f0ef7aed929c13c62",
-        "cairn/tools/base": "a86c829ee6b06f05958ad62934a0504ad394bd2fb7cefb4c0eb209044265feef",
-        "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
+        "cairn/devices/tester": "1eb989500598cf2b2bb451fd52156b5697950934e581e679fc31fb275b4ec2c9",
+        "cairn/tools/base": "73768d636b2c8b580a5908a41a06e7765af7be8e88150c07631e52ea430f22a6",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /home/akien/.cairn, the instance swap this run INHERITED (a mount point here, bound by an outer tester run that measured it against the live root); the live root is not visible from inside, so the outer run's own wrote_to_instance is the host-side witness",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3404962-5ecs5t68/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
-          "count": 2,
-          "paths": [
-            "logs/tester/0/runs/test-c81fdc545a55/stderr.txt",
-            "logs/tester/0/runs/test-c81fdc545a55/stdout.txt"
-          ],
+          "count": 0,
+          "paths": [],
           "elided": 0
         },
         "scratch": {
-          "measured": false,
-          "why": "no instance swap was built for this run"
+          "measured": true,
+          "bytes": 194269027,
+          "disk_bytes": 261529600,
+          "entries": 26723,
+          "builds": 1,
+          "reuses": 66
         }
       },
       "run_log_carried": {
         "carried": [],
-        "skipped": "this run made no swap"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8e6d9e5b22df/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "f12978e89fb22ff39adc461d29361a21000e32495e9a67601e7b08ffc5a1ba4b",
+        "opened": "2026-12-13T10:08:46",
+        "last_red": "2026-12-13T10:08:46",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-cairn-proofs-test-cairn-takes-its-spawn-flags-from-the-helper",
+        "ruling": null
       },
       "hollow": {
         "0b7151bb646d": {

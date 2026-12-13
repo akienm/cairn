@@ -1,0 +1,97 @@
+[
+  {
+    "claim": "proof test_a_subscriber_is_poked_when_presence_changes.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-12T17:33:28",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.43,
+      "stdout_tail": "  FAIL test_a_subscriber_is_poked_once_per_change_and_ask_answers_a_bool  — AssertionError: None\n  FAIL test_no_presence_verb_and_only_the_two_users_import_the_tool  — AssertionError: the system device's sampler does not import the tool (proofs aside): []\n\nRED — 0/2",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "test_a_subscriber_is_poked_once_per_change_and_ask_answers_a_bool",
+        "test_no_presence_verb_and_only_the_two_users_import_the_tool"
+      ],
+      "test": "test-2af2a1465593",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "335aef0d683edbd002eb1ea13cd911961235a7201eaa3b6bebb3bf1f398aaf4e",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2af2a1465593",
+      "source_fingerprint": "4c1847b88eceff3a2dffee8aa5902420864300ea5ba6d86f091170598e4c8b51",
+      "fingerprint_closure": [
+        "cairn/devices/system_rackmount/__init__.py",
+        "cairn/devices/system_rackmount/proofs/test_a_subscriber_is_poked_when_presence_changes.py",
+        "cairn/devices/system_rackmount/rackmount.py"
+      ],
+      "reached": {
+        "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470",
+        "cairn/tools/base": "9158b37378629286e6a9540fc3e692bf4f853f849c5ff18d80627ee098e36978",
+        "cairn/tools/system_word": "2df2df380738b7bcf1abb7ba35fc425cae2f795278d280db4d98088a6ca282e7"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1795022-xe3fcs1_/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 194477105,
+          "disk_bytes": 261005312,
+          "entries": 26369,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2af2a1465593/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "335aef0d683edbd002eb1ea13cd911961235a7201eaa3b6bebb3bf1f398aaf4e",
+        "opened": "2026-12-12T17:33:28",
+        "last_red": "2026-12-12T17:33:28",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-system-rackmount-proofs-test-a-subscriber-is-poked-when-presence-changes",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

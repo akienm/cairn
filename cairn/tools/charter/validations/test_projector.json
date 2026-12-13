@@ -2,11 +2,12 @@
   {
     "claim": "proof test_projector.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-11-13T16:23:01",
+    "date": "2026-12-13T16:55:46",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
+      "wall_s": 0.113,
       "stdout_tail": "  PASS  test_state_is_derived_not_authored\n  PASS  test_count_window_is_bounded\n  PASS  test_history_is_append_only\n  PASS  test_since_gate_window_self_sizes\n  PASS  test_cursor_tracks_the_head\ngreen — charter/projector: state is compiled from history, bounded, append-only, drift-free",
       "stderr_tail": "",
       "teeth_green": [
@@ -17,14 +18,24 @@
         "test_cursor_tracks_the_head"
       ],
       "teeth_red": [],
-      "test": "test-b5b455087e6c",
+      "test": "test-d7f8bfc6d789",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "4b19509aeecfdda4bdf88b0b455f0c4ded85d0e092fe733f900ee8c3b1c1bd66",
@@ -33,18 +44,12 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_LOGTARGET": "ecd2f9d0ee6b",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_USER": "0dc8ab952d64"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b5b455087e6c",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d7f8bfc6d789",
       "source_fingerprint": "9f7f2015e283fb30713a5a07a32b91f3e43452c1a8c7e53d95af6356e2c40ca8",
       "fingerprint_closure": [
         "cairn/tools/charter/__init__.py",
@@ -52,51 +57,56 @@
         "cairn/tools/charter/proofs/test_projector.py"
       ],
       "reached": {
-        "cairn/devices/tester": "a206dcbfd590bbdc6fe35288751573291cb9318e6f0da0412a0c85db4ad38b55",
-        "cairn/tools/artifact": "0e2b00e166adc243defac562d7da4d2074dc9ccb6719a4c0cd7a748db5f981b3",
-        "cairn/tools/base": "a065e1b669a90376b9f07226703ec8699ac07455157552ef52429e2b35307421",
-        "cairn/tools/cgroup": "d9c305774b216b543b40f0834adf35e45bb340bb22f27e238b74a0f8c20fd18a"
+        "cairn/devices/tester": "1546b6a0401e452caf519bea6d052f77b96fdfb004ade40974e56f0a7e3478ba",
+        "cairn/tools/artifact": "dca0036f927ebc1c0bfae7c4d96b269084503a8cabe65a7f8acfc8a682d70f37",
+        "cairn/tools/base": "934768c290ad45866a3a9e3314cf8a5746da452ea1393982f238d6ccd0b37b22",
+        "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /tmp/cairn-instance-seal-3581393-y1skzd3y/cairn and not in /home/akien/.cairn; all 10 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3625692-dy_quezy/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 20,
           "paths": [
-            "logs/charter/0/20261113.232300.313557.charter_projector_append_entry.append_entry.json",
-            "logs/charter/0/20261113.232300.315028.charter_projector_append_entry.append_entry.json",
-            "logs/charter/0/20261113.232300.315710.charter_projector_append_entry.append_entry.json",
-            "logs/charter/0/20261113.232300.316544.charter_projector_append_entry.append_entry.json",
-            "logs/charter/0/20261113.232300.317397.charter_projector_append_entry.append_entry.json",
-            "logs/charter/0/20261113.232300.318068.charter_projector_append_entry.append_entry.json",
-            "logs/charter/0/20261113.232300.318735.charter_projector_append_entry.append_entry.json",
-            "logs/charter/0/20261113.232300.319407.charter_projector_append_entry.append_entry.json",
-            "logs/charter/0/20261113.232300.320075.charter_projector_append_entry.append_entry.json",
-            "logs/charter/0/20261113.232300.320745.charter_projector_append_entry.append_entry.json",
-            "logs/charter/0/20261113.232300.321429.charter_projector_append_entry.append_entry.json",
-            "logs/charter/0/20261113.232300.322107.charter_projector_append_entry.append_entry.json",
-            "logs/charter/0/20261113.232300.322785.charter_projector_append_entry.append_entry.json",
-            "logs/charter/0/20261113.232300.323476.charter_projector_append_entry.append_entry.json",
-            "logs/charter/0/20261113.232300.324210.charter_projector_append_entry.append_entry.json",
-            "logs/charter/0/20261113.232300.324898.charter_projector_append_entry.append_entry.json",
-            "logs/charter/0/20261113.232300.325670.charter_projector_append_entry.append_entry.json",
-            "logs/charter/0/20261113.232300.326337.charter_projector_append_entry.append_entry.json",
-            "logs/charter/0/20261113.232300.327003.charter_projector_append_entry.append_entry.json",
-            "logs/charter/0/20261113.232300.327667.charter_projector_append_entry.append_entry.json"
+            "logs/charter/0/20261213.235544.617368.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261213.235544.619328.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261213.235544.620307.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261213.235544.621767.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261213.235544.623316.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261213.235544.624605.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261213.235544.625860.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261213.235544.627197.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261213.235544.628556.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261213.235544.630009.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261213.235544.631388.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261213.235544.632571.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261213.235544.633666.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261213.235544.634988.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261213.235544.636289.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261213.235544.637686.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261213.235544.639198.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261213.235544.640557.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261213.235544.641898.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261213.235544.643335.charter_projector_append_entry.append_entry.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 531868285,
-          "disk_bytes": 575954944,
-          "entries": 16886,
+          "bytes": 194768897,
+          "disk_bytes": 262139904,
+          "entries": 26779,
           "builds": 1,
-          "reuses": 326
+          "reuses": 931
         }
       },
-      "unsealing_because": "the network seal is retired by ticket d80360545e91 (Akien, open-41bc11343280): proofs run at isolation 'none'; the instance seal is untouched"
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d7f8bfc6d789/sealed"
+      }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
     "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"

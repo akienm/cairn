@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_launchers_moved_to_their_devices.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-03T16:11:59",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-13T15:11:29",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 2.186,
+      "wall_s": 1.769,
       "stdout_tail": "  GREEN  tooth_files_are_home\n  GREEN  tooth_scripts_parse_and_locate\n  GREEN  tooth_stale_link_is_repointed\n  GREEN  tooth_no_live_reference\n  GREEN  tooth_instance_space_did_not_move\n  GREEN  tooth_discover_loads_recovery\n  GREEN  test_launchers_moved_to_their_devices",
       "stderr_tail": "",
       "teeth_green": [
@@ -20,14 +20,24 @@
         "test_launchers_moved_to_their_devices"
       ],
       "teeth_red": [],
-      "test": "test-0a2147374334",
+      "test": "test-ff4a59c7b268",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "b7a575c4685435061995d15bc646291cee71807e6e99232a9362228184078d55",
@@ -36,19 +46,12 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-0a2147374334",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-ff4a59c7b268",
       "scans": [
         "cairn/devices/cc/0/bin/restart"
       ],
@@ -59,19 +62,19 @@
         "cairn/devices/recovery/proofs/test_launchers_moved_to_their_devices.py"
       ],
       "reached": {
-        "cairn/devices/cc": "571d4fb5ccac94af789e0bf3be03e0510d5379d7a1e2ef528a5a72ab7429e354",
-        "cairn/devices/system_rackmount": "d1a571c67526f5bc7b11d3179f6db15a571f9ee95cf58cb875ed417bc52ff33a",
-        "cairn/devices/system_rackmount/tools/host": "a2273b3b66a22a5ef84ff032a82329af032d6ce8e80071ed17d4609771d6fb3a",
+        "cairn/devices/cc": "33e1826041e172f0e17ded906e2aee924bf0eda0313351fa15b6efe72476e6d4",
+        "cairn/devices/system_rackmount": "ca0aa83e1c730441c1bc19bebe9be8aaeb4e1d727bba7fd8954ce06a6ff8e606",
+        "cairn/devices/system_rackmount/tools/host": "a1fc4f03112dbd4a560c4fcdddc025d2f3de98f1ffc33723bbdeddb1e93c7e09",
         "cairn/devices/system_rackmount/tools/launch": "6e581400a5fdcd14ffcfefd27f6119c2ec3e4d730d6a9245fdc82b271de48e8c",
-        "cairn/devices/tester": "fbb2cd19d65cfc7e02e1690dc2223f24e662571420c0488a70037f674ce0d404",
-        "cairn/machines/learning_block": "e15724f626a14c3e15d5df3fc8aaae785f85216dfb9cb799c64972a8f2482133",
-        "cairn/tools/base": "89cc50c794a95b0cb4ba7beee190f10ff38bfa47a05186481d6c1c9122a77296",
-        "cairn/tools/chain": "8567963604786e108a0cbfded949197b6ef4538f5698ff7d870bdba2fef483d6",
+        "cairn/devices/tester": "1546b6a0401e452caf519bea6d052f77b96fdfb004ade40974e56f0a7e3478ba",
+        "cairn/machines/learning_block": "a6cca71e8eaff8bc13041d0a0a2bae0d444d30e71ea7fb278b451343039393c0",
+        "cairn/tools/base": "73768d636b2c8b580a5908a41a06e7765af7be8e88150c07631e52ea430f22a6",
+        "cairn/tools/chain": "368c919a7caa40a2d4a45bf6392c37b76ac1c4700eacaf08c3829c5eee6e5132",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
         "cairn/tools/orient": "8b7a92f967add79515a266724d53fdc572e0f27204f953d3aa26e1b8f5c5cf81",
         "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
-        "cairn/tools/scratch": "3f7e2fb549e5510e3e439d5f47f1a1e07d0a13bc307d65c19b97ca53c29b1fb5",
-        "cairn/tools/system_word": "f797803c12af24d5034ab8e463653c3ad3cad1ea99fb7a633ae32d9ee3efe80b",
+        "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
+        "cairn/tools/system_word": "2df2df380738b7bcf1abb7ba35fc425cae2f795278d280db4d98088a6ca282e7",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [
@@ -88,15 +91,15 @@
       ],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2507427-8gpx6jnc/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3625692-1s2hss51/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 7,
           "paths": [
             "devices/cairn/0/machines/learning_block/traces/logger_for_bash.jsonl",
-            "launchers/superclaude/2/flags/COMMAND_DO_NOT_RESTART.flag",
-            "launchers/superclaude/2/flags/COMMAND_RESTART.flag",
-            "launchers/superclaude/2/flags/COMMAND_RESTART_FRESH.flag",
+            "launchers/superclaude/1/flags/COMMAND_DO_NOT_RESTART.flag",
+            "launchers/superclaude/1/flags/COMMAND_RESTART.flag",
+            "launchers/superclaude/1/flags/COMMAND_RESTART_FRESH.flag",
             "logs/boot/floor.log",
             "logs/boot/superclaude.log",
             "logs/preflight.json"
@@ -105,16 +108,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 159702146,
-          "disk_bytes": 216154112,
-          "entries": 22116,
+          "bytes": 194758292,
+          "disk_bytes": 262066176,
+          "entries": 26761,
           "builds": 1,
-          "reuses": 2
+          "reuses": 477
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-0a2147374334/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-ff4a59c7b268/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

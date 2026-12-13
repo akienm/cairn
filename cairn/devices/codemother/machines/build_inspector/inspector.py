@@ -6738,7 +6738,7 @@ def the_house_commons_has_one_writer(row: dict, comp_dir: Path) -> list[dict]:
     One git read per (house, cutover, HEAD) per process, so a whole-census run reads git once.
     """
     from cairn.devices.codemother.machines.commons import one_writer
-    from cairn.devices.codemother.tools.commons_client import client as commons_client
+    from cairn.devices.codemother.tools.commons_client import root as commons_client
 
     about = "the house commons has one writer (every commit after the cutover is signed by codemother)"
     comp = row.get("component", "")

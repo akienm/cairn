@@ -1,25 +1,24 @@
 [
   {
     "claim": "proof test_the_house_commons_has_one_writer_reds_every_crossing.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-13T01:45:10",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-13T02:38:29",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 3.71,
-      "stdout_tail": "  green an_unsigned_commit_after_the_cutover_reds_the_inspection\n  green a_signed_history_reads_green\n  green an_unresolvable_cutover_is_loud\n  green every_crossing_reads_the_one_writer_check\n  RED   the_inspector_reads_the_house_without_reaching_the_bus: AssertionError: the inspector reaches the bus through its imports: ['cairn/tools/bus_client/__init__.py', 'cairn/tools/bus_client/bus_client.py', 'cairn/tools/bus_client/remote.py', 'cairn/tools/bus_client/roster.py', 'cairn/tools/bus_client/tls.py']\n4 passed, 1 failed out of 5",
+      "returncode": 0,
+      "wall_s": 4.875,
+      "stdout_tail": "  green an_unsigned_commit_after_the_cutover_reds_the_inspection\n  green a_signed_history_reads_green\n  green an_unresolvable_cutover_is_loud\n  green every_crossing_reads_the_one_writer_check\n  green the_inspector_reads_the_house_without_reaching_the_bus\n5 passed, 0 failed out of 5",
       "stderr_tail": "",
       "teeth_green": [
         "an_unsigned_commit_after_the_cutover_reds_the_inspection",
         "a_signed_history_reads_green",
         "an_unresolvable_cutover_is_loud",
-        "every_crossing_reads_the_one_writer_check"
+        "every_crossing_reads_the_one_writer_check",
+        "the_inspector_reads_the_house_without_reaching_the_bus"
       ],
-      "teeth_red": [
-        "the_inspector_reads_the_house_without_reaching_the_bus: AssertionError: the inspector reaches the bus through its imports: ['cairn/tools/bus_client/__init__.py', 'cairn/tools/bus_client/bus_client.py', 'cairn/tools/bus_client/remote.py', 'cairn/tools/bus_client/roster.py', 'cairn/tools/bus_client/tls.py']"
-      ],
-      "test": "test-0f957ab4573f",
+      "teeth_red": [],
+      "test": "test-dca47d76b4e7",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -45,14 +44,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-0f957ab4573f",
-      "source_fingerprint": "0322a353e067664e6e6aeb0a7e29493ef5d9709d1273b5009eef1e37eba99c86",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-dca47d76b4e7",
+      "source_fingerprint": "8f554c552a7934b1fc6495d3143bb58d531fe0397e8a6d2a6ed4ce6bc50745e4",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/build_inspector/__init__.py",
         "cairn/devices/codemother/machines/build_inspector/inspector.py",
@@ -77,7 +75,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2758905-k7rnxs57/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2777400-iroq6ug7/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -86,16 +84,22 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 196492208,
-          "disk_bytes": 263434240,
-          "entries": 26552,
+          "bytes": 196517791,
+          "disk_bytes": 263471104,
+          "entries": 26559,
           "builds": 1,
-          "reuses": 0
+          "reuses": 53
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-0f957ab4573f/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-dca47d76b4e7/sealed"
+      },
+      "conditions_moved": {
+        "notified": "n-fa884201e8a5",
+        "changed": [
+          "env"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

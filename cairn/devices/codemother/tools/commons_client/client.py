@@ -33,10 +33,7 @@ may import it (RULE 1). It imports nothing of codemother's own: it speaks to her
 
 from __future__ import annotations
 
-import importlib.metadata
-import json
 import os
-import re
 from pathlib import Path
 
 HOLDER = "codemother"
@@ -45,37 +42,10 @@ SENDER = "commons_client"
 TIMEOUT_S = 120.0
 _REPO = Path(__file__).resolve().parents[5]
 HOUSE: Path | None = None    # a proof names its scratch house here; None reads house()
-HOUSE_ENV = "CAIRN_COMMONS_CLIENT_HOUSE"
-
-
-def house() -> Path:
-    """The box's house commons, whatever checkout this code runs from (ticket 0f0ef29552ee).
-
-    ``CAIRN_COMMONS_CLIENT_HOUSE`` when set; else the sibling CairnCommons of the checkout the
-    installed ``cairn`` package points at (its editable install's ``direct_url.json``, the anchor
-    the bus reads its house root from, ticket 3deafc9e36de); else this code's own sibling.
-    Measured 2026-12-06: with the code's sibling as the house, a retire run from a worktree's
-    module wrote the real house by hand, unjournaled, because the house read as "anywhere else"."""
-    env = os.environ.get(HOUSE_ENV)
-    if env:
-        return Path(env).expanduser().resolve()
-    try:
-        doc = json.loads(importlib.metadata.distribution("cairn").read_text("direct_url.json") or "{}")
-    except (importlib.metadata.PackageNotFoundError, OSError, ValueError):
-        doc = {}
-    url = str(doc.get("url") or "")
-    if (doc.get("dir_info") or {}).get("editable") and url.startswith("file://"):
-        return Path(_file_url_path(url)).resolve().parent / "CairnCommons"
-    return _REPO.parent / "CairnCommons"
-
-
-def _file_url_path(url: str) -> str:
-    """The local path a ``file://`` URL names, read with urllib.parse alone (urllib's request module is the
-    inference door's import, which sole_path_holds keeps to one place). A Windows drive URL,
-    ``file:///C:/Users/...``, parses to ``/C:/Users/...``; the slash before the drive is dropped."""
-    from urllib.parse import unquote, urlparse
-    p = unquote(urlparse(url).path)
-    return p[1:] if re.match(r"/[A-Za-z]:", p) else p
+# The resolver lives in root.py, which dials nothing, so the build inspector can read the house
+# without reaching the bus (ticket c605d4e8fe69); it is re-exported here, unchanged.
+from cairn.devices.codemother.tools.commons_client.root import (  # noqa: E402,F401
+    HOUSE_ENV, _file_url_path, house)
 
 
 def _house_root(named) -> Path:

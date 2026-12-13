@@ -1,0 +1,114 @@
+[
+  {
+    "claim": "proof test_the_presence_tool_reads_what_windows_measures.py passes under python3",
+    "caller": "cairn test",
+    "date": "2026-12-12T17:55:33",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "green",
+    "evidence": {
+      "returncode": 0,
+      "wall_s": 0.057,
+      "stdout_tail": "  ok   test_each_branch_reads_from_the_stubbed_windows_calls\n       live (linux): {'read': False, 'full_screen': None, 'input_within_threshold': None, 'present': None}\n  ok   test_live_this_host_reads_without_asserting_a_value\n\nGREEN — 2/2",
+      "stderr_tail": "",
+      "teeth_green": [
+        "test_each_branch_reads_from_the_stubbed_windows_calls",
+        "test_live_this_host_reads_without_asserting_a_value"
+      ],
+      "teeth_red": [],
+      "test": "test-f1cefb5550fe",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 12,
+        "tables": [
+          "bus_proc_1847469_1742516697_delivery",
+          "bus_proc_1847469_1742516697",
+          "bus_proc_1850216_1743203704_delivery",
+          "bus_proc_1850216_1743203704",
+          "bus_proc_1853285_1743475864_delivery",
+          "bus_proc_1853285_1743475864",
+          "bus_proc_1856534_1744169907_delivery",
+          "bus_proc_1856534_1744169907",
+          "bus_proc_1860207_1744474869_delivery",
+          "bus_proc_1860207_1744474869",
+          "bus_proc_1864206_1745250923_delivery",
+          "bus_proc_1864206_1745250923"
+        ],
+        "databases": {
+          "cairn": {
+            "dropped": 12,
+            "tables": [
+              "bus_proc_1847469_1742516697_delivery",
+              "bus_proc_1847469_1742516697",
+              "bus_proc_1850216_1743203704_delivery",
+              "bus_proc_1850216_1743203704",
+              "bus_proc_1853285_1743475864_delivery",
+              "bus_proc_1853285_1743475864",
+              "bus_proc_1856534_1744169907_delivery",
+              "bus_proc_1856534_1744169907",
+              "bus_proc_1860207_1744474869_delivery",
+              "bus_proc_1860207_1744474869",
+              "bus_proc_1864206_1745250923_delivery",
+              "bus_proc_1864206_1745250923"
+            ]
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "5d06224c167e66646445d0c113f7bf46504e72101325f041552297592fa1b64c",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-f1cefb5550fe",
+      "source_fingerprint": "c2423ae9bbe9f9fe8805c4583951dcaac3df899adb62522f5dc86176b6906bd1",
+      "fingerprint_closure": [
+        "cairn/devices/system_rackmount/tools/presence/presence.py",
+        "cairn/devices/system_rackmount/tools/presence/proofs/test_the_presence_tool_reads_what_windows_measures.py"
+      ],
+      "reached": {
+        "cairn/devices/system_rackmount": "00d27d8678700febb1f03a97b56d456399c1902633113f2b250cc04e69ef9bd1",
+        "cairn/devices/system_rackmount/tools/host": "a1fc4f03112dbd4a560c4fcdddc025d2f3de98f1ffc33723bbdeddb1e93c7e09",
+        "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1916911-2ohk7jar/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 194591036,
+          "disk_bytes": 261132288,
+          "entries": 26377,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-f1cefb5550fe/sealed"
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

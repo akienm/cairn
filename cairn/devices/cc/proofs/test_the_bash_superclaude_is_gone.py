@@ -60,7 +60,7 @@ PROVES = {"e179281f6eff": {
     "3": "test_the_bash_is_absent_from_the_tree_and_the_index",
     "4": "test_nothing_live_names_the_bash",
 },
-    "848b32668e9b": {"1": "test_nothing_live_names_the_bash"},
+    "848b32668e9b": {"1": "test_the_bash_is_absent_from_the_tree_and_the_index"},
 }
 
 _failures: list[str] = []

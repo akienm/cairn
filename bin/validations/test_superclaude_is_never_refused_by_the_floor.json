@@ -2,11 +2,12 @@
   {
     "claim": "proof test_superclaude_is_never_refused_by_the_floor.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-11-16T16:40:29",
+    "date": "2026-12-13T09:56:29",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
+      "wall_s": 2.484,
       "stdout_tail": "  PASS  test_superclaude_launches_through_a_failing_floor\n  PASS  test_other_commands_are_still_refused\n  PASS  test_superclaude_is_wired_even_when_cairn0_exists\n  PASS  test_a_failed_lay_down_names_applys_cause\n  PASS  test_an_absent_postgres_is_named_not_installed\n\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
@@ -17,14 +18,24 @@
         "test_an_absent_postgres_is_named_not_installed"
       ],
       "teeth_red": [],
-      "test": "test-413c6b0e6057",
+      "test": "test-874c60d06927",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "f91779d463bf2f78c442f0bbca06837b945f0e74b1f87ff8f2984d92e8d03c4c",
@@ -32,51 +43,60 @@
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
-        "env": {}
+        "env": {
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+        }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-413c6b0e6057",
-      "source_fingerprint": "21c64da559a8f673a0e3df048741327fb29c51d233e9d9b64bff9f7e5b41dd14",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-874c60d06927",
+      "source_fingerprint": "eb44cd26445f033175d5bc616ae86ecc498f054891ebfb9a03c859e4ec9f5044",
       "fingerprint_closure": [
+        "bin/cairn.py",
         "bin/proofs/test_superclaude_is_never_refused_by_the_floor.py"
       ],
       "reached": {
-        "cairn/devices/cc": "0eb5491e3cd39c80112b73f1e442f40ff08e244625883f6b8126cf4f059ac0c8",
-        "cairn/devices/tester": "469a354263bcbca8732520eec5bbd699e6e9ed8890e0ab6a5c0057ec022db5a7",
-        "cairn/machines/learning_block": "dbdcad97c64480597be3f4e07d17d25e3cf87f1691ae7196522b5070b616a840",
-        "cairn/tools/base": "7be2adb9d96a5f494cc485e3d08c16cda7b7943ec8a4e43080d9f03b998a957f",
+        "cairn/devices/cc": "0aee386ad8f68ffad230aeff4289e2481541b90de00545c7db79377ede8b3e5b",
+        "cairn/devices/system_rackmount": "ca0aa83e1c730441c1bc19bebe9be8aaeb4e1d727bba7fd8954ce06a6ff8e606",
+        "cairn/devices/system_rackmount/tools/host": "a1fc4f03112dbd4a560c4fcdddc025d2f3de98f1ffc33723bbdeddb1e93c7e09",
+        "cairn/devices/system_rackmount/tools/launch": "6e581400a5fdcd14ffcfefd27f6119c2ec3e4d730d6a9245fdc82b271de48e8c",
+        "cairn/devices/tester": "1eb989500598cf2b2bb451fd52156b5697950934e581e679fc31fb275b4ec2c9",
+        "cairn/machines/learning_block": "a6cca71e8eaff8bc13041d0a0a2bae0d444d30e71ea7fb278b451343039393c0",
+        "cairn/tools/base": "73768d636b2c8b580a5908a41a06e7765af7be8e88150c07631e52ea430f22a6",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
-        "cairn/tools/scratch": "30109365da135ddb50be48f5ac64f66d4e517ac8609f85391de47dc93ef3c4ea",
-        "cairn/tools/system_word": "8cd0d682c537eec85cf42a846069463e9ecf2bea204b84d28445ea42dacea3ab"
+        "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
+        "cairn/tools/system_word": "2df2df380738b7bcf1abb7ba35fc425cae2f795278d280db4d98088a6ca282e7",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /tmp/cairn-instance-seal-354115-lf61vzz3/cairn and not in /home/akien/.cairn; all 10 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3404962-l4f9p4_u/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
-          "count": 5,
+          "count": 6,
           "paths": [
             "devices/cairn/0/machines/learning_block/traces/logger_for_bash.jsonl",
             "launchers/superclaude/1/flags/COMMAND_DO_NOT_RESTART.flag",
             "launchers/superclaude/1/flags/COMMAND_RESTART.flag",
             "launchers/superclaude/1/flags/COMMAND_RESTART_FRESH.flag",
+            "logs/boot/floor.log",
             "logs/preflight.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 584619876,
-          "disk_bytes": 640856064,
-          "entries": 21259,
+          "bytes": 194274714,
+          "disk_bytes": 261541888,
+          "entries": 26726,
           "builds": 1,
-          "reuses": 3
+          "reuses": 41
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-413c6b0e6057/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-874c60d06927/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -1,21 +1,21 @@
 [
   {
-    "claim": "proof test_a_crlf_rendered_record_is_not_named_around_the_door.py passes under python3.exe",
-    "caller": "cairn test",
-    "date": "2026-12-08T14:26:40",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
+    "claim": "proof test_a_crlf_rendered_record_is_not_named_around_the_door.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-13T09:48:59",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 4.624,
-      "stdout_tail": ".\n  ok   test_a_crlf_rendering_of_a_door_write_is_not_named\n.\n  ok   test_a_record_whose_content_moved_is_still_named\n                                                                       [100%]\n2 passed in 3.99s",
+      "wall_s": 2.895,
+      "stdout_tail": ".\n  ok   test_a_crlf_rendering_of_a_door_write_is_not_named\n.\n  ok   test_a_record_whose_content_moved_is_still_named\n                                                                       [100%]\n2 passed in 2.55s",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_crlf_rendering_of_a_door_write_is_not_named",
         "test_a_record_whose_content_moved_is_still_named"
       ],
       "teeth_red": [],
-      "test": "test-e0f503f3f2da",
+      "test": "test-d684763b2f38",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -37,51 +37,49 @@
       "conditions": {
         "proof": "220627a1ac2467dc49fe7fd148eaf092936cc63b13af5c8391f1b0590ef3acb8",
         "fixtures": null,
-        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
-        "isolation": "none seal=open instance-seal=indeterminate",
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_TESTER_CALLER_CWD": "ad0b4de978ff",
-          "CAIRN_USER": "836de6cab5e5",
-          "CAIRN_VENV": "401de015ec34"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
-      "killed": [
-        {
-          "unit": null,
-          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
-        }
-      ],
+      "killed": [],
       "returns": [],
-      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-e0f503f3f2da",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d684763b2f38",
       "source_fingerprint": "d2505e9084bd5afd56c17e0680661e62205ed11bdad56ca98497eb58bf8debe7",
       "fingerprint_closure": [
         "bin/proofs/test_a_crlf_rendered_record_is_not_named_around_the_door.py"
       ],
       "reached": {
-        "cairn/devices/tester": "21dee05e48439d6610ec51af84965816e02f427a236e554cf1ea08afd7b7ff1d",
-        "cairn/tools/base": "fb3128589e69b4f6ea5d517d6b73bb9a696cbdc013542bddc4c11a5799523ab8",
+        "cairn/devices/tester": "1eb989500598cf2b2bb451fd52156b5697950934e581e679fc31fb275b4ec2c9",
+        "cairn/tools/base": "73768d636b2c8b580a5908a41a06e7765af7be8e88150c07631e52ea430f22a6",
         "cairn/tools/proof_coverage": "fac475ab797971ee3a9228aa321204b58e66cf5cd10b8440ff755383023c50d7",
-        "cairn/tools/system_word": "f797803c12af24d5034ab8e463653c3ad3cad1ea99fb7a633ae32d9ee3efe80b",
+        "cairn/tools/system_word": "2df2df380738b7bcf1abb7ba35fc425cae2f795278d280db4d98088a6ca282e7",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
-        "verdict": "indeterminate",
-        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3404962-18a0jyai/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
-          "measured": false,
-          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
         },
         "scratch": {
-          "measured": false,
-          "why": "no instance swap was built for this run"
+          "measured": true,
+          "bytes": 194269027,
+          "disk_bytes": 261529600,
+          "entries": 26723,
+          "builds": 1,
+          "reuses": 2
         }
       },
       "run_log_carried": {
         "carried": [],
-        "skipped": "this run made no swap"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d684763b2f38/sealed"
       },
       "hollow": {
         "e8e60d7e7325": {
@@ -90,9 +88,6 @@
           ]
         }
       },
-      "hollow_fingerprint": {
-        "e8e60d7e7325": "d2505e9084bd5afd56c17e0680661e62205ed11bdad56ca98497eb58bf8debe7"
-      },
       "hollow_anchor": {
         "e8e60d7e7325": {
           "anchor_rule": "journal",
@@ -100,6 +95,9 @@
           "anchor_first_build": "1d8ec4735b56346131aa3e285e0117b3c205eebf",
           "commit": "3916912dda40bd813ef1f376c63e588d3b4a7820"
         }
+      },
+      "hollow_fingerprint": {
+        "e8e60d7e7325": "d2505e9084bd5afd56c17e0680661e62205ed11bdad56ca98497eb58bf8debe7"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

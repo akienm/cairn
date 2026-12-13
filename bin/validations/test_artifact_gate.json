@@ -2,12 +2,12 @@
   {
     "claim": "proof test_artifact_gate.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-08T17:24:17",
+    "date": "2026-12-13T09:50:37",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.444,
+      "wall_s": 0.323,
       "stdout_tail": "  PASS  refused: 'mv CairnCommons/tickets/a.json CairnCommons/tickets/b.json'\n  PASS  refused: 'rm CairnCommons/slates/2026-x.json'\n  PASS  refused: 'python3 - <<EOF\\nopen(\"cairn/tools/x/state.json\",\"w\").write(\"{}\")\\nEOF'\n  PASS  refused: 'python3 -c \"import json;json.dump({}, open(\\'CairnCommons/ideas/x.json\\''\n  PASS  refused: 'python3 -c \"from pathlib import Path; Path(\\'cairn/tools/x/validations/'\n  PASS  an empty command is allowed\n  PASS  an unrelated tool is allowed\nWHERE A REDIRECT LANDS (a55a82b351c6)\n  PASS  test_a_redirect_into_a_worktree_copy_is_allowed  — cd-form=allowed hook-cwd-form rc=0\n  PASS  test_a_redirect_that_lands_on_a_record_is_still_refused  — refused=[True, True, True, True]\nTHE HOOK CONTRACT\n  PASS  test_the_pretooluse_gate_refuses_a_write_to_a_record\n  PASS  exit 0 to allow\n  PASS  unreadable stdin allows and says so\nTHE WIRING — the gate stands at PreToolUse for every tool that can write a record\n  PASS  test_the_gate_is_wired_at_pretooluse_for_every_writing_tool  — matchers=['Bash', 'Edit', 'MultiEdit', 'Write']\n\nGREEN\n  PASS   test_it_declares_every_file_it_reads_as_text\n  PASS   test_it_reads_only_its_own_component",
       "stderr_tail": "",
       "teeth_green": [
@@ -65,7 +65,7 @@
         "test_it_reads_only_its_own_component"
       ],
       "teeth_red": [],
-      "test": "test-0676f347cbca",
+      "test": "test-367e9c568388",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -91,12 +91,12 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-0676f347cbca",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-367e9c568388",
       "scans": [
         ".claude/settings.json"
       ],
@@ -107,10 +107,10 @@
         "bin/proofs/test_artifact_gate.py"
       ],
       "reached": {
-        "cairn/devices/system_rackmount": "d1a571c67526f5bc7b11d3179f6db15a571f9ee95cf58cb875ed417bc52ff33a",
+        "cairn/devices/system_rackmount": "ca0aa83e1c730441c1bc19bebe9be8aaeb4e1d727bba7fd8954ce06a6ff8e606",
         "cairn/devices/system_rackmount/tools/host": "a1fc4f03112dbd4a560c4fcdddc025d2f3de98f1ffc33723bbdeddb1e93c7e09",
-        "cairn/devices/tester": "e42a21f1a25276f15d9aa55808c13e7d49f873b2b3fd1f591028252ece600566",
-        "cairn/tools/artifact": "c712507df9f9d317a0f8fbc38c02dc56e83fa1611138ce81453c9e556d2d8ba0",
+        "cairn/devices/tester": "1eb989500598cf2b2bb451fd52156b5697950934e581e679fc31fb275b4ec2c9",
+        "cairn/tools/artifact": "dca0036f927ebc1c0bfae7c4d96b269084503a8cabe65a7f8acfc8a682d70f37",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/proof_reads": "d3e95068737eff1322592788e451ab7a110f95a655dba80dbfb1d2116ee0c47b",
         "cairn/tools/validation_store": "30ce1a66e0b258eb2499dbb933a2a930e5a2fe74f19d4c675b13e3e32e5e1c71",
@@ -119,7 +119,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3029381-onxz84q2/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3404962-la8faqof/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -128,16 +128,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 190283001,
-          "disk_bytes": 255623168,
-          "entries": 25775,
+          "bytes": 194269027,
+          "disk_bytes": 261529600,
+          "entries": 26723,
           "builds": 1,
-          "reuses": 4
+          "reuses": 12
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-0676f347cbca/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-367e9c568388/sealed"
       },
       "hollow": {
         "0b0e12ba2521": {
@@ -167,9 +167,6 @@
           }
         }
       },
-      "hollow_fingerprint": {
-        "0b0e12ba2521": "f09a60abf334e452c94daa23520eb278458ee169e97f73bd6f771ea1eae0a9a5"
-      },
       "hollow_anchor": {
         "0b0e12ba2521": {
           "anchor_rule": "journal",
@@ -177,6 +174,9 @@
           "anchor_first_build": null,
           "commit": "149690c29111776728c32e9406c23153f6c9d3b5"
         }
+      },
+      "hollow_fingerprint": {
+        "0b0e12ba2521": "f09a60abf334e452c94daa23520eb278458ee169e97f73bd6f771ea1eae0a9a5"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

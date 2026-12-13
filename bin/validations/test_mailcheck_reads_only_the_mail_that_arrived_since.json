@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_mailcheck_reads_only_the_mail_that_arrived_since.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-12T20:58:26",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-13T09:54:36",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.135,
+      "wall_s": 0.121,
       "stdout_tail": "Proof for ticket 96e7372af1a4 — the mailcheck Stop hook reads only the mail that arrived since\nsecond run opened ['msg-delta-00000.json']; notice: You have 301 waiting messages from: alpha, beta, delta, gamma. Read wi\n  PASS  test_a_second_run_opens_only_the_new_message\nafter the consume: (silent)\n  PASS  test_the_notice_counts_every_message_and_forgets_the_consumed",
       "stderr_tail": "",
       "teeth_green": [
@@ -15,7 +15,7 @@
         "test_the_notice_counts_every_message_and_forgets_the_consumed"
       ],
       "teeth_red": [],
-      "test": "test-d6551c483ecf",
+      "test": "test-cb2722550ebb",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -41,28 +41,27 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d6551c483ecf",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-cb2722550ebb",
       "source_fingerprint": "cc74e44e95f7f5664aec0ae1c8ba34ecf1f84fb2846d8d89f8b614baf535f92e",
       "fingerprint_closure": [
         "bin/cmd/mailcheck",
         "bin/proofs/test_mailcheck_reads_only_the_mail_that_arrived_since.py"
       ],
       "reached": {
-        "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470",
-        "cairn/tools/base": "9158b37378629286e6a9540fc3e692bf4f853f849c5ff18d80627ee098e36978",
+        "cairn/devices/tester": "1eb989500598cf2b2bb451fd52156b5697950934e581e679fc31fb275b4ec2c9",
+        "cairn/tools/base": "73768d636b2c8b580a5908a41a06e7765af7be8e88150c07631e52ea430f22a6",
         "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2285012-_1tywazm/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3404962-4b2z2zkx/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -71,16 +70,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 195894759,
-          "disk_bytes": 262623232,
-          "entries": 26450,
+          "bytes": 194269027,
+          "disk_bytes": 261529600,
+          "entries": 26723,
           "builds": 1,
-          "reuses": 0
+          "reuses": 31
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d6551c483ecf/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-cb2722550ebb/sealed"
       },
       "hollow": {
         "96e7372af1a4": {
@@ -89,9 +88,6 @@
           ]
         }
       },
-      "hollow_fingerprint": {
-        "96e7372af1a4": "cc74e44e95f7f5664aec0ae1c8ba34ecf1f84fb2846d8d89f8b614baf535f92e"
-      },
       "hollow_anchor": {
         "96e7372af1a4": {
           "anchor_rule": "journal",
@@ -99,6 +95,9 @@
           "anchor_first_build": "7ecc25117a0ba2f78b0a235ec6294eb6c53770b0",
           "commit": "7e4609ee9ac77e828a49119b0c6735339aba77af"
         }
+      },
+      "hollow_fingerprint": {
+        "96e7372af1a4": "cc74e44e95f7f5664aec0ae1c8ba34ecf1f84fb2846d8d89f8b614baf535f92e"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

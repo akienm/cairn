@@ -40,9 +40,11 @@ FILED EDGES (children of this stone, not faked):
   - ``disk`` is not sampled — same shape as the two below, mounts when a consumer asks.
     Privilege (sudo_relay) is a host service in this same family, built standalone first,
     migrating behind this device when a second consumer makes the seam pay.
-  - Subscriptions are LEVEL-triggered (a probe pokes while its predicate holds). Edge-
-    triggering (poke once on the crossing) and unsubscribe are refinements that wait on a real
-    consumer's need.
+  - A threshold subscription pokes once at the crossing (the shim's default, BaseShim keeps
+    the was-true memory), not every pulse its line holds. ``presence`` (ticket 16315a377835) is
+    the first CHANGE-triggered item: it pokes on every change of the verdict, present to absent
+    AND back, so its trigger is "the verdict differs from the last one seen" fired with
+    ``while_true``. Unsubscribe still waits on a real consumer's need.
   - ADVERTISE / SUBSCRIBE are direct calls today; expressing them as bus messages (like the
     poke already is) is a filed edge — the protocol's shape is here, its wire form grows with
     the bus's adapter.
@@ -102,8 +104,12 @@ def _memory_available_mb() -> float | None:
 
 def _default_sampler() -> dict:
     """Best-effort, dependency-free host reading. The one part that needs the real host —
-    injected in proofs so the predicate physics is provable without it. disk is a filed edge."""
-    return {"cpu": _cpu_percent(), "memory_available_mb": _memory_available_mb()}
+    injected in proofs so the predicate physics is provable without it. disk is a filed edge.
+    ``presence`` is the presence tool's raw sample (unread off Windows); each subscriber's
+    threshold is applied to it by the tool's one rule, ``presence.verdict``."""
+    from cairn.devices.system_rackmount.tools.presence import presence
+    return {"cpu": _cpu_percent(), "memory_available_mb": _memory_available_mb(),
+            "presence": presence.sample()}
 
 
 class SystemRackmountDevice(BaseDevice):
@@ -131,6 +137,16 @@ class SystemRackmountDevice(BaseDevice):
             "why": "your line is crossed when available memory falls BELOW your value — the "
             "opposite direction from a threshold, which is why it is its own menu item and not "
             "a flag on one (a caller should never have to know which way a metric runs)",
+        },
+        "presence": {
+            "takes": ["value"],
+            "units": "seconds since the last input that still count as someone at the box",
+            "doors": ["subscribe", "ask"],
+            "why": "someone is at this box while a full-screen app runs or input came within "
+            "your value; a subscriber is poked when that CHANGES (present to absent or back), "
+            "the poke carrying only the new verdict, and ask answers it as a bool. Read from "
+            "what Windows measures (tools/presence); unread elsewhere, which is never present "
+            "(ticket 16315a377835)",
         },
     }
 
@@ -164,16 +180,39 @@ class SystemRackmountDevice(BaseDevice):
         if name not in self.ADVERTISED:
             raise KeyError(f"no advertised probe {name!r}; this device offers "
                            f"{sorted(self.ADVERTISED)} (inspect advertises())")
-        trigger = self._resolve(name, value)   # internal — the caller never sees this
         self._counter += 1
         sub_id = f"{name}#{self._counter}"
-        probe = Probe(
-            why=why,
-            trigger=trigger,
-            to=address,
-            channel=channel,
-            body={"alert": name, "crossed": value},  # the caller's line, NOT the owned reading
-        )
+        if name == "presence":
+            # CHANGE-triggered: true on exactly the pulse the verdict differs from the last one
+            # seen, so while_true pokes once per change, both directions, consecutive pulses
+            # included (the shim's crossing memory would swallow a change on the next pulse).
+            # The first pulse only learns the state. An unread host (None) is no change.
+            seen = {"last": None}
+
+            def trigger(now, context, _seen=seen, _value=value):
+                cur = self._presence(_value)
+                if cur is None:
+                    return False
+                if _seen["last"] is None or _seen["last"] == cur:
+                    _seen["last"] = cur
+                    return False
+                _seen["last"] = cur
+                return True
+
+            probe = Probe(
+                why=why, trigger=trigger, to=address, channel=channel, while_true=True,
+                body={"alert": name, "threshold_s": value},
+                carry=lambda context, _seen=seen: {"present": _seen["last"]},  # the verdict only
+            )
+        else:
+            trigger = self._resolve(name, value)   # internal — the caller never sees this
+            probe = Probe(
+                why=why,
+                trigger=trigger,
+                to=address,
+                channel=channel,
+                body={"alert": name, "crossed": value},  # the caller's line, NOT the owned reading
+            )
         self._subs[sub_id] = {"name": name, "address": address, "value": value,
                               "why": why, "probe": probe}
         # GATE CONTACT (DiagnosticBase, cairn/tools/base/diagnostic.py): a predicate was BORN — a rare,
@@ -217,7 +256,15 @@ class SystemRackmountDevice(BaseDevice):
             return lambda now, context: self._over("cpu", value)
         if name == "memory_floor":
             return lambda now, context: self._under("memory_available_mb", value)
+        if name == "presence":
+            return lambda now, context: bool(self._presence(value))
         raise KeyError(name)  # unreachable — subscribe/ask validated the name
+
+    def _presence(self, idle_threshold_s) -> bool | None:
+        """Is someone at the box, by the caller's threshold? The tool's one rule over the owned
+        raw sample; None when the host is unread (off Windows), which ask reads as not present."""
+        from cairn.devices.system_rackmount.tools.presence import presence
+        return presence.verdict(self._reading().get("presence") or {}, idle_threshold_s)["present"]
 
     def _over(self, metric: str, value) -> bool:
         """Is the OWNED reading of ``metric`` at/over ``value``? Samples inside the device; a

@@ -60,7 +60,7 @@ try:
 except ImportError:   # Windows: no getrusage, so a stop line's maxrss is null
     resource = None
 
-from cairn.devices.cairn.machines.bus.bus import BusDevice
+from cairn.devices.cairn.machines.bus.bus import ASK_HORIZON_S, BusDevice
 from cairn.tools.base.diagnostic import DiagnosticBase
 from cairn.tools.base import testing_mark
 
@@ -631,6 +631,22 @@ class BusProcess(DiagnosticBase):
                 "age_s": None if age is None else int(age)})
         self.bus.record_delivery(envelope["id"], to=to, by="bus-test-mail-disposed")
 
+    def _retire_orphan_reply(self, envelope: dict, age: float) -> None:
+        """A reply standing past ASK_HORIZON_S has no asker left to take it (ticket
+        11690e5fab35): ``hand_over_asks`` carries no ask past the horizon, so the receipt it
+        earns is the one a late reply gets inside the horizon, ``bus-asker-gave-up``.
+        Without it the envelope stands for good, and ``_stood_reported`` lives one bus life,
+        so every new bus raised it again. MEASURED 2026-12-12: one 2026-12-04 queueme reply
+        to commons_client stood 739602s and mail-commons-client-stood-600s counted 150.
+        The trouble it raised at 600s stays on record (Law 7); only the re-raising stops."""
+        to = envelope.get("addressee") or ""
+        emit = getattr(self.bus, "emit", None)
+        if callable(emit):
+            emit("orphan_reply_retired", pointer=envelope["id"], values={
+                "envelope": envelope["id"], "sender": envelope.get("sender") or "",
+                "addressee": to, "reply_to": envelope.get("reply_to"), "age_s": int(age)})
+        self.bus.record_delivery(envelope["id"], to=to, by="bus-asker-gave-up")
+
     def report_stood(self, now: datetime | None = None) -> int:
         """Raise one trouble for each personal envelope standing undelivered STOOD_S or more,
         once per envelope. Rides the flush because the flush is the one op the beat sends the
@@ -638,7 +654,9 @@ class BusProcess(DiagnosticBase):
         message ever waits on a tick to be delivered (bus clause 5). Identity is per
         addressee — many stuck letters to one name are one trouble with a count. An envelope
         whose date cannot be read is raised too, with its age unknown, never skipped (Law 7).
-        Testing-marked mail that stands is test debris: disposed of, never raised (6357c2eeff7c)."""
+        Testing-marked mail that stands is test debris: disposed of, never raised (6357c2eeff7c).
+        A reply past ASK_HORIZON_S has no asker left: receipted given up, never re-raised
+        (11690e5fab35)."""
         now = now or datetime.now()
         raised = 0
         for envelope in self.bus.undelivered(limit=1_000_000):
@@ -649,6 +667,10 @@ class BusProcess(DiagnosticBase):
                 continue
             if testing_mark.mark_of(envelope.get("body") or {}):
                 self._dispose_test_mail(envelope, age)
+                self._stood_reported.add(envelope["id"])
+                continue
+            if envelope.get("reply_to") is not None and age is not None and age >= ASK_HORIZON_S:
+                self._retire_orphan_reply(envelope, age)
                 self._stood_reported.add(envelope["id"])
                 continue
             to = envelope.get("addressee") or ""

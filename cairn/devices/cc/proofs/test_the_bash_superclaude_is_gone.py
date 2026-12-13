@@ -1,4 +1,4 @@
-"""The bash superclaude is gone: its callers launch superclaude.py, and nothing live names it.
+"""The bash superclaude is gone: its callers launch superclaude.py, and the bash is absent.
 
 Ticket e179281f6eff (child 6 of c3cd232ba0cf). Outline 10.3.2.1: superclaude is Python on every
 box. Measured 2026-11-23 at ef541167c: cairn/devices/cc/superclaude (the bash) still stands beside
@@ -13,14 +13,14 @@ PROVES (teeth below, one per falsifier clause):
       superclaude.py, not the bash, and read green; test_superclaude_bare_box.py is retired. The
       repointed proofs of the other components are measured by their own seals, never from here
       (outline 19.6: a proof measures only its own component);
-  (3) the bash is absent from the tree and from git's index;
-  (4) no tracked file under cairn/ or bin/ names the bash path, except the files listed in
-      NOT_A_LAUNCHER, each with the reason it names the bash without launching it.
+  (3) the bash is absent from the tree and from git's index.
+  Clause (4), no tracked file names the bash path, was a standing whole-tree guard and is deleted
+  (ticket 848b32668e9b, outline 1.3.7.1.1: naming is history, only a caller breaks, and a fixture
+  that only names it is not a caller).
 
 "The bash path" is cairn/devices/cc/superclaude not followed by `.py` or a word character, or the
 path-join spelling "cc" / "superclaude". The instance verb ~/.cairn/devices/superclaude/0/bin/
-superclaude is not the bash and is not matched. Records (history, state, validations, journals,
-berths) are not scanned: they are the record of what was true.
+superclaude is not the bash and is not matched.
 """
 from __future__ import annotations
 
@@ -42,23 +42,12 @@ CC_PROOFS = ("cairn/devices/cc/proofs/test_superclaude_sets_cairn_user.py",
              "cairn/devices/cc/proofs/test_superclaude_memory_scope.py",
              "cairn/devices/cc/proofs/test_tmux_mode.py")
 BARE_BOX = "cairn/devices/cc/proofs/test_superclaude_bare_box.py"
-THIS = "cairn/devices/cc/proofs/test_the_bash_superclaude_is_gone.py"
-# Files that name the bash path without launching it. A file joins this list only with its reason.
-NOT_A_LAUNCHER = {
-    "bin/cairn.py": "_superclaude_stale reads the bash's bytes to tell an instance verb still "
-                    "copied from it, so the floor relinks that verb to the .py (0b7a3f1d53f0)",
-    "bin/proofs/test_cairn_dispatches_superclaude_py.py": "writes a bash stand-in in a scratch "
-                    "class root as the stale verb the floor must replace",
-    THIS: "names the path it proves absent",
-}
 BASH_NAMED = re.compile(r"devices/cc/superclaude(?![.\w])|[\"']cc[\"']\s*/\s*[\"']superclaude[\"'](?!\s*\.)")
-RECORD = re.compile(r"(^|/)(history|state)\.json$|/validations/|\.jsonl$|/berths/")
 
 PROVES = {"e179281f6eff": {
     "1": "test_the_two_callers_launch_superclaude_py",
     "2": "test_the_cc_proofs_that_ran_the_bash_run_the_py_and_bare_box_is_retired",
     "3": "test_the_bash_is_absent_from_the_tree_and_the_index",
-    "4": "test_nothing_live_names_the_bash",
 },
     "848b32668e9b": {"1": "test_the_bash_is_absent_from_the_tree_and_the_index"},
 }
@@ -116,16 +105,6 @@ def test_the_bash_is_absent_from_the_tree_and_the_index() -> None:
     check("test_the_bash_is_absent_from_the_tree_and_the_index",
           r.returncode == 0 and not on_disk and not indexed,
           f"on_disk={on_disk} indexed={indexed} git_rc={r.returncode}")
-
-
-def test_nothing_live_names_the_bash() -> None:
-    r = subprocess.run(["git", "-C", str(ROOT), "ls-files", "--", "cairn", "bin"], capture_output=True,
-                       text=True, timeout=60)
-    hits = sorted(rel for rel in r.stdout.split("\n")
-                  if rel and not RECORD.search(rel) and rel not in NOT_A_LAUNCHER
-                  and BASH_NAMED.search(_text(rel)))
-    check("test_nothing_live_names_the_bash", r.returncode == 0 and not hits,
-          f"git_rc={r.returncode} {len(hits)} file(s) name the bash: {hits}")
 
 
 def main() -> int:

@@ -2,21 +2,20 @@
   {
     "claim": "proof test_the_idea_door_asks_the_commons_machine.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-12T23:34:02",
+    "date": "2026-12-12T23:38:03",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.096,
-      "stdout_tail": "  RED   the_door_asks_the_machine_for_a_house_record: AssertionError: expected one ask of the commons machine, saw 0\n  green a_scratch_commons_lands_locally_with_no_ask\n1 passed, 1 failed out of 2",
+      "returncode": 0,
+      "wall_s": 0.099,
+      "stdout_tail": "  green the_door_asks_the_machine_for_a_house_record\n  green a_scratch_commons_lands_locally_with_no_ask\n2 passed, 0 failed out of 2",
       "stderr_tail": "",
       "teeth_green": [
+        "the_door_asks_the_machine_for_a_house_record",
         "a_scratch_commons_lands_locally_with_no_ask"
       ],
-      "teeth_red": [
-        "the_door_asks_the_machine_for_a_house_record: AssertionError: expected one ask of the commons machine, saw 0"
-      ],
-      "test": "test-c9cec8821ac7",
+      "teeth_red": [],
+      "test": "test-3f86a83f2d7a",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -47,8 +46,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c9cec8821ac7",
-      "source_fingerprint": "c2f105dc52d06c4320ea3b100173b013ac585100af9990ee2a6d44214aabd4a6",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-3f86a83f2d7a",
+      "source_fingerprint": "2610fb933a286daf34521888e39554cb1bacf4bd9b647c20a2d9b69a3f465f04",
       "fingerprint_closure": [
         "skills/idea/door.py",
         "skills/idea/proofs/test_the_idea_door_asks_the_commons_machine.py"
@@ -70,7 +69,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2525130-arhq7yyk/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2543192-4l_an7ob/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -79,25 +78,28 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 196255673,
-          "disk_bytes": 263073792,
-          "entries": 26498,
+          "bytes": 196267229,
+          "disk_bytes": 263102464,
+          "entries": 26505,
           "builds": 1,
-          "reuses": 0
+          "reuses": 1
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c9cec8821ac7/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-3f86a83f2d7a/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "62d166681328015e4e6b74d6bb84427daee9af7a7df30ff540bf2a14ffd0739d",
         "opened": "2026-12-12T23:34:02",
         "last_red": "2026-12-12T23:34:02",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-skills-idea-proofs-test-the-idea-door-asks-the-commons-machine",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-12T23:38:03",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "62d166681328015e4e6b74d6bb84427daee9af7a7df30ff540bf2a14ffd0739d"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

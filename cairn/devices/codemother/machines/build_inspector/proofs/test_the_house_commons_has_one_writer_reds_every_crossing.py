@@ -28,6 +28,8 @@ PROVES = {"c605d4e8fe69": {
     "3": "an_unresolvable_cutover_is_loud",
     "4": "every_crossing_reads_the_one_writer_check",
     "5": "the_inspector_reads_the_house_without_reaching_the_bus",
+    "6": "the_inspector_names_no_device_module",
+    "10": "the_device_modules_reexport_the_tool",
 }}
 
 SIGNED = "\n\nAsked-by: cc\nCommons-Writer: codemother"
@@ -130,11 +132,40 @@ def the_inspector_reads_the_house_without_reaching_the_bus():
     assert not bus, f"the inspector reaches the bus through its imports: {bus}"
 
 
+def the_inspector_names_no_device_module():
+    """The inspector reaches no device, its own included (test_encapsulation_holds tooth 7, ticket
+    135a905eac3c): no line of inspector.py imports from cairn.devices, so the sieve composes the
+    tool cairn/tools/commons_house rather than codemother's commons machine or commons_client."""
+    src = (_REPO / "cairn/devices/codemother/machines/build_inspector/inspector.py").read_text()
+    reach = [ln.strip() for ln in src.splitlines()
+             if ln.lstrip().startswith(("from cairn.devices", "import cairn.devices"))]
+    assert reach == [], f"the inspector names a device module: {reach}"
+
+
+def the_device_modules_reexport_the_tool():
+    """commons_client/client.py and the commons machine's one_writer.py re-export the tool's objects,
+    not copies, so every importer of either resolves as before; one_writer.cutover() still reads the
+    machine's own charter; commons_client/root.py is gone."""
+    from cairn.tools.commons_house import commons_house
+    from cairn.devices.codemother.tools.commons_client import client
+    from cairn.devices.codemother.machines.commons import one_writer
+    assert client.house is commons_house.house, "client.house is not the tool's resolver"
+    assert client.HOUSE_ENV == commons_house.HOUSE_ENV
+    assert one_writer.one_writer_holds is commons_house.one_writer_holds, "one_writer re-exports a copy"
+    assert one_writer.CutoverUnreadable is commons_house.CutoverUnreadable
+    assert one_writer.TRAILER == commons_house.TRAILER
+    assert one_writer.cutover() == commons_house.cutover(one_writer.CHARTER)
+    assert not (_REPO / "cairn/devices/codemother/tools/commons_client/root.py").exists(), \
+        "commons_client/root.py still stands beside the tool"
+
+
 TEETH = (an_unsigned_commit_after_the_cutover_reds_the_inspection,
          a_signed_history_reads_green,
          an_unresolvable_cutover_is_loud,
          every_crossing_reads_the_one_writer_check,
-         the_inspector_reads_the_house_without_reaching_the_bus)
+         the_inspector_reads_the_house_without_reaching_the_bus,
+         the_inspector_names_no_device_module,
+         the_device_modules_reexport_the_tool)
 
 
 def main() -> int:

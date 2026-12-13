@@ -1,0 +1,87 @@
+[
+  {
+    "claim": "proof test_commons_house.py passes under python3",
+    "caller": "cairn test",
+    "date": "2026-12-13T02:53:28",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 3.475,
+      "stdout_tail": "  RED   the_house_resolves_from_the_tool: ImportError: cannot import name 'commons_house' from 'cairn.tools.commons_house' (unknown location)\n  RED   the_one_writer_check_runs_from_the_tool: ImportError: cannot import name 'commons_house' from 'cairn.tools.commons_house' (unknown location)\n  RED   the_tool_reaches_no_device_and_no_bus: AssertionError: cairn/tools/commons_house/commons_house.py is not on disk\n0 passed, 3 failed out of 3",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "the_house_resolves_from_the_tool: ImportError: cannot import name 'commons_house' from 'cairn.tools.commons_house' (unknown location)",
+        "the_one_writer_check_runs_from_the_tool: ImportError: cannot import name 'commons_house' from 'cairn.tools.commons_house' (unknown location)",
+        "the_tool_reaches_no_device_and_no_bus: AssertionError: cairn/tools/commons_house/commons_house.py is not on disk"
+      ],
+      "test": "test-a29cccd1a542",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "9e54e46466a29b11d9b5e783b72d9e5b9f298847769f7f0d5c01d43a59b68f9b",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a29cccd1a542",
+      "source_fingerprint": "34116fae659578b3c4e45e7579dabc456b2ba4a9c679b6cf8525c03516ca4d30",
+      "fingerprint_closure": [
+        "cairn/tools/commons_house/proofs/test_commons_house.py"
+      ],
+      "reached": {
+        "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470",
+        "cairn/tools/import_sieve": "24affc98c2661117eee57acc913d97ef89ea948b25788401a1c705e61ffc9f11"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2843020-pk2734vv/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 196537583,
+          "disk_bytes": 263499776,
+          "entries": 26561,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a29cccd1a542/sealed"
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

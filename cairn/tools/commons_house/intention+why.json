@@ -1,0 +1,38 @@
+{
+  "component": "commons_house",
+  "runtime_role": "tool",
+  "role": "charter",
+  "schema_version": "v0 — component-charter shape; migrates into the intention envelope when MAP.md Q6 lands",
+  "what": "Two dial-free reads of the house commons. `house()` names the box's house commons whatever checkout the code runs from (CAIRN_COMMONS_CLIENT_HOUSE, else the editable cairn install's sibling CairnCommons, else this code's own sibling). `one_writer_holds(commons_root, cutover_sha)` names the commits after the cutover that lack `Commons-Writer: codemother`, oldest first, and raises CutoverUnreadable on a history it cannot read. `cutover(charter)` reads the `one_writer_cutover.sha` a charter carries; `head(commons_root)` reads the commons HEAD. It holds no state, gates no write, and dials nothing: os, json, re, read-only git, importlib.metadata and pathlib.",
+  "why": "The build inspector judges the one writer of the house commons at every crossing (ticket c605d4e8fe69), so it must read the house and the one-writer check. Both lived in codemother's device, the resolver in commons_client/client.py and the check in machines/commons/one_writer.py. The inspector reaches no device, its own included (test_encapsulation_holds tooth 7, ticket 135a905eac3c), and no bus (fire_path_unreachable), and client.py asks over the bus. Measured 2026-12-13: c605's PROVED was refused twice, first because the sieve's import of client.py put bus_client in the inspector's reach, then because its two `from cairn.devices` lines broke tooth 7. Moving the two reads here, where they are a complete primitive, lets every reader compose them without reaching a device; the device modules re-export them, so no caller changes.",
+  "invoke": "`from cairn.tools.commons_house import house, one_writer_holds, cutover, head, CutoverUnreadable, TRAILER, HOUSE_ENV`. No CLI door: it is composed by the inspector's sieve, the commons machine (one_writer.py) and commons_client (client.py). Prove: `bin/cairn test cairn/tools/commons_house/proofs/test_commons_house.py`.",
+  "node_class": "tool",
+  "entry": "MOVED, not fresh, 2026-12-13, ticket c605d4e8fe69: house() and _file_url_path verbatim from commons_client (born under 0f0ef29552ee), one_writer_holds, _git, _signed, TRAILER and CutoverUnreadable verbatim from machines/commons/one_writer.py (born under 696eac5779a5). cutover() takes the charter as an argument, because the cutover is the commons machine's field and a tool knows no device; one_writer.cutover() still defaults to the machine's own charter. head() names the HEAD read the sieve made through one_writer._git.",
+  "state_and_history": "state.json + history.json beside this charter, born at the ticket's crossings through clearance.clear (codemother/machines/clearance).",
+  "how_it_learns": "It does not; it is a pure reader with no state to learn from. The cutover it is asked about is the commons machine's to move, through that machine's charter door.",
+  "filed_edges": [
+    "(a) THE CUTOVER LIVES IN A DEVICE'S CHARTER. The inspector passes the commons machine's charter path to cutover(); a reader of a charter file is not an import, so RULE 1's check does not see it. Inspectors read charters as their job; anyone else reading this one is reading the machine's state from outside.",
+    "(b) TRAILER IS SPELLED TWICE. gate.py in the commons machine signs with its own TRAILER constant and this tool checks for its own; they agree today and nothing pins them together."
+  ],
+  "gates": "proof gate — proofs/test_commons_house.py: house() honours CAIRN_COMMONS_CLIENT_HOUSE; one_writer_holds names an unsigned commit after a scratch cutover, reads a signed history green and raises on an unknown cutover, and cutover(charter) and head() read what they name; the module's static import reach holds no cairn/devices/ module and no cairn/tools/bus_client/ module. Durability gate: committed + pushed.",
+  "falsifier": "RED on any of: (1) house() under CAIRN_COMMONS_CLIENT_HOUSE returns another path; (2) one_writer_holds misses an unsigned commit after the cutover, names a signed one or one at or before the cutover, or reads an unknown cutover as green; (3) this tool's import reach holds a device module or a bus_client module. WRONG-SHAPE SIGNAL: anything here that writes, caches across calls, or opens a socket.",
+  "proof": "proofs/test_commons_house.py — each tooth drives the function over a scratch git repo or a scratch env and imports no device (RULE 1); that client.py and one_writer.py re-export these same objects is held by the build inspector's proof of ticket c605d4e8fe69 (tooth the_device_modules_reexport_the_tool); the reach tooth reads the import graph the encapsulation sieve reads.",
+  "feedback": {
+    "to": "cairn/devices/codemother",
+    "why": "A red here is the one-writer check or the house resolver misreading the commons, which is care of the code; codemother owns that care and the commons machine is hers."
+  },
+  "owner": "A TOOL HAS USERS, NOT AN OWNER (Law 6). Its users are codemother's commons machine, commons_client and the build inspector. CC writes the code and the proofs.",
+  "traces_to": [
+    "RULE 1 (encapsulation: the inspector composes a tool instead of reaching into a device)",
+    "Law 6 (the house commons has one owner, and this is the check that says so; the tool itself has users, not an owner)",
+    "Law 7 (a cutover the repo does not hold raises, never reads green)",
+    "Law 1 (one resolver and one check, re-exported, never re-derived beside the inspector)"
+  ],
+  "provenance": "Born 2026-12-13 under ticket c605d4e8fe69 at the orchestrator's word: \"go (a) ... Name the tool for what it does, e.g. cairn/tools/commons_house/. Give it its own charter (intention+why.json with public_interface) before BUILDME.\"",
+  "gated_by": [
+    "CC"
+  ],
+  "public_interface": [
+    "cairn.tools.commons_house"
+  ]
+}

@@ -1,0 +1,120 @@
+[
+  {
+    "claim": "proof test_the_pulse_op_reaches_the_held_shim.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-13T18:37:37",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.579,
+      "stdout_tail": "    \n        def counted(self, now, context=None):\n            seen.append(\"cairn\" in proc.roster.held)\n            done.set()\n            return {\"pulsed\": \"cairn\"}\n    \n        CairnShim.on_pulse = counted\n        try:\n            reply = proc.answer({\"op\": \"pulse\", \"device\": \"cairn\", \"instance\": \"0\"})\n>           assert reply.get(\"ok\") is True and not reply.get(\"stale\"), reply\nE           AssertionError: {'ok': False, 'stale': True, 'root': '/home/akien/dev/src/cairn'}\nE           assert (False is True)\nE            +  where False = <built-in method get of dict object at 0x71e2c40d0dc0>('ok')\nE            +    where <built-in method get of dict object at 0x71e2c40d0dc0> = {'ok': False, 'stale': True, 'root': '/home/akien/dev/src/cairn'}.get\n\ntest_the_pulse_op_reaches_the_held_shim.py:113: AssertionError\n=========================== short test summary info ============================\nFAILED test_the_pulse_op_reaches_the_held_shim.py::test_the_pulse_op_calls_on_pulse_once_on_the_held_shim\nFAILED test_the_pulse_op_reaches_the_held_shim.py::test_an_unheld_device_is_held_first_then_pulsed\n2 failed in 0.21s",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "test_the_pulse_op_calls_on_pulse_once_on_the_held_shim",
+        "test_an_unheld_device_is_held_first_then_pulsed",
+        "test_the_pulse_op_reaches_the_held_shim"
+      ],
+      "test": "test-2db6e90792dd",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "8ca589c45501af699cfec80e894b7ca9e05712451677a09c8d0f101694799686",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [
+        {
+          "pid": 3997250,
+          "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
+          "signal": "TERM"
+        }
+      ],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2db6e90792dd",
+      "source_fingerprint": "79e3e6047ff4ffb2fa8e3ef8c424258b7a40b5b72af18f14f09fa81016597982",
+      "fingerprint_closure": [
+        "cairn/devices/cairn/machines/bus/__init__.py",
+        "cairn/devices/cairn/machines/bus/bus.py",
+        "cairn/devices/cairn/machines/bus/proofs/__init__.py",
+        "cairn/devices/cairn/machines/bus/proofs/test_the_pulse_op_reaches_the_held_shim.py",
+        "cairn/devices/cairn/machines/bus/server.py"
+      ],
+      "reached": {
+        "cairn/devices/cairn": "eebfa9f411af4e5f2e82f1c495a0219255ccfe0d566b82c4f0e6e4f94aa0f48b",
+        "cairn/devices/cairn/machines/ground_loop": "8358c324256b64ce0585380a1e9769862fd8b118e7ecb7a51e45fcdc36baf786",
+        "cairn/devices/db_domain": "009f2de1ff9d4c5a3e2773d1bf62a3761e32c6bace9533fa4cf44381b16a8b73",
+        "cairn/devices/db_domain/tools/client": "bc5aae9f3a187796a9d7cdd3ee87c86c8603325ca02d628a4c15c66f251d781b",
+        "cairn/devices/recovery/tools/house_root": "025c8f21d811e32a8cc9a01d3b3a1a72ec3c690a94680a48832f99b19460b53f",
+        "cairn/devices/tester": "1546b6a0401e452caf519bea6d052f77b96fdfb004ade40974e56f0a7e3478ba",
+        "cairn/tools/base": "934768c290ad45866a3a9e3314cf8a5746da452ea1393982f238d6ccd0b37b22",
+        "cairn/tools/bus_client": "24e3348f0ad27c43f112f9d363658f943143fb8234f7837e48f2a319ce55ec88",
+        "cairn/tools/proof_coverage": "fac475ab797971ee3a9228aa321204b58e66cf5cd10b8440ff755383023c50d7",
+        "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
+        "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3997155-4xpn55xu/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 4,
+          "paths": [
+            "devices/cairn/0/machines/ground_loop/beat.json",
+            "devices/cairn/0/machines/ground_loop/flags/COMMAND_DO_NOT_RESTART.flag",
+            "devices/cairn/0/machines/ground_loop/flags/COMMAND_EXIT.flag",
+            "logs/ground_loop_nohup.log"
+          ],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 194801544,
+          "disk_bytes": 262123520,
+          "entries": 26762,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2db6e90792dd/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "8ca589c45501af699cfec80e894b7ca9e05712451677a09c8d0f101694799686",
+        "opened": "2026-12-13T18:37:38",
+        "last_red": "2026-12-13T18:37:38",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-cairn-machines-bus-proofs-test-the-pulse-op-reaches-the-held-shim",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

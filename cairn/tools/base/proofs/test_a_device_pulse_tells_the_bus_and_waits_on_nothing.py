@@ -1,0 +1,144 @@
+"""PROOF for ticket 4d4ac5963fdc: a device's pulse tells the bus and waits on nothing.
+
+MEASURED 2026-12-13: the ground loop launches each device's ``groundloop/pulse.py`` once a beat
+(heartbeat.spawn_pulses), and cairn/devices/cairn/ had none, so the cairn shim held on the bus
+was never pulsed. The shared entry ``cairn/tools/base/pulse_entry.py`` is what a device's pulse
+calls; this proof measures it, and the cairn device's pulse that calls it.
+
+One tooth per falsifier clause the entry owns (4 and 5 are the bus's, in its own proof):
+
+  1. test_one_tell_per_declared_instance_and_no_reply_read: a fixture device with instances
+     0 and 2 (and a folder that is no instance) gets exactly one tell each, naming device and
+     instance, op ``pulse``; the stub's answer raises if anything reads it; the default send
+     reaches the bus only through cairn.tools.bus_client.
+  2. test_a_hung_bus_costs_the_entry_under_a_second: the send stubbed to hang 30 s, the
+     entry returns in under 1 s, the instances recorded as sent.
+  3. test_a_down_bus_is_recorded_bus_down_and_nothing_raises: the send raises what the
+     published client raises with no bus (FileNotFoundError, ConnectionRefusedError); the
+     record names each instance bus-down, and the entry returns.
+  6. test_the_cairn_pulse_is_the_entry_call_and_nothing_else: cairn/devices/cairn/groundloop/
+     pulse.py holds the entry's import and the call for device cairn, nothing else, and the
+     heartbeat's launch path is where it sits.
+
+The entry is imported inside each tooth, never at module top (a hollow reading takes it away).
+
+    bin/cairn test cairn/tools/base/proofs/test_a_device_pulse_tells_the_bus_and_waits_on_nothing.py
+"""
+from __future__ import annotations
+
+import ast
+import sys
+import tempfile
+import threading
+import time
+from pathlib import Path
+
+_REPO_ROOT = Path(__file__).resolve().parents[4]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+
+from cairn.tools.proof_coverage.proof_coverage import print_teeth_main  # noqa: E402
+
+PROVES = {"4d4ac5963fdc": {
+    "1": "test_one_tell_per_declared_instance_and_no_reply_read",
+    "2": "test_a_hung_bus_costs_the_entry_under_a_second",
+    "3": "test_a_down_bus_is_recorded_bus_down_and_nothing_raises",
+    "6": "test_the_cairn_pulse_is_the_entry_call_and_nothing_else",
+}}
+
+DEVICE = "testing-4d4a-device"
+
+
+def _fixture_devices(*instances: str) -> Path:
+    root = Path(tempfile.mkdtemp(prefix="testing-4d4a-"))
+    dev = root / DEVICE
+    dev.mkdir()
+    for n in instances:
+        (dev / n).mkdir()
+    (dev / "groundloop").mkdir()          # a folder that is not an instance
+    (dev / "7.txt").write_text("not a folder")
+    return root
+
+
+class _Unread:
+    """An answer nobody may read: any look at it raises."""
+    def __getattr__(self, name):
+        raise AssertionError(f"the entry read the bus's answer ({name})")
+
+    def __getitem__(self, key):
+        raise AssertionError(f"the entry read the bus's answer [{key!r}]")
+
+    def __bool__(self):
+        raise AssertionError("the entry read the bus's answer (truth)")
+
+
+def test_one_tell_per_declared_instance_and_no_reply_read():
+    from cairn.tools.base import pulse_entry
+    told: list[dict] = []
+    lock = threading.Lock()
+
+    def send(req):
+        with lock:
+            told.append(dict(req))
+        return _Unread()
+
+    rec = pulse_entry.pulse(DEVICE, devices_dir=_fixture_devices("0", "2"), send=send)
+    assert sorted(told, key=lambda r: r["instance"]) == [
+        {"op": "pulse", "device": DEVICE, "instance": "0"},
+        {"op": "pulse", "device": DEVICE, "instance": "2"},
+    ], told
+    assert rec["device"] == DEVICE and rec["instances"] == ["0", "2"], rec
+    assert sorted(rec["sent"]) == ["0", "2"] and rec["bus-down"] == [], rec
+    # The default send is the published client's, and the entry reaches nothing else of the bus.
+    src = Path(pulse_entry.__file__).read_text()
+    mods = {n.module for n in ast.walk(ast.parse(src)) if isinstance(n, ast.ImportFrom)}
+    mods |= {a.name for n in ast.walk(ast.parse(src)) if isinstance(n, ast.Import) for a in n.names}
+    assert "cairn.tools.bus_client.remote" in mods, mods
+    assert not any(m and m.startswith("cairn.devices") for m in mods), mods
+
+
+def test_a_hung_bus_costs_the_entry_under_a_second():
+    from cairn.tools.base import pulse_entry
+    hung = threading.Event()
+
+    def send(_req):
+        hung.wait(30)
+
+    t0 = time.monotonic()
+    rec = pulse_entry.pulse(DEVICE, devices_dir=_fixture_devices("0", "1", "2"), send=send)
+    took = time.monotonic() - t0
+    hung.set()
+    assert took < 1.0, f"the entry waited {took:.2f}s on a hung bus"
+    assert sorted(rec["sent"]) == ["0", "1", "2"], rec
+
+
+def test_a_down_bus_is_recorded_bus_down_and_nothing_raises():
+    from cairn.tools.base import pulse_entry
+    for exc in (FileNotFoundError("no bus.sock"), ConnectionRefusedError("refused")):
+        def send(_req, exc=exc):
+            raise exc
+        rec = pulse_entry.pulse(DEVICE, devices_dir=_fixture_devices("0", "3"), send=send)
+        assert sorted(rec["bus-down"]) == ["0", "3"], (type(exc).__name__, rec)
+        assert rec["sent"] == [] and "errors" not in rec, rec
+
+
+def test_the_cairn_pulse_is_the_entry_call_and_nothing_else():
+    path = _REPO_ROOT / "cairn/devices/cairn/groundloop/pulse.py"
+    assert path.is_file(), f"{path} is not there"
+    tree = ast.parse(path.read_text())
+    body = list(tree.body)
+    if body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant):
+        body = body[1:]                                   # the docstring
+    assert len(body) == 2, [ast.dump(s)[:80] for s in body]
+    imp, guard = body
+    assert isinstance(imp, ast.ImportFrom) and imp.module == "cairn.tools.base.pulse_entry" \
+        and [a.name for a in imp.names] == ["main"], ast.dump(imp)
+    assert isinstance(guard, ast.If) and "__main__" in ast.unparse(guard.test), ast.unparse(guard)
+    assert len(guard.body) == 1 and ast.unparse(guard.body[0]) == "raise SystemExit(main('cairn'))", \
+        ast.unparse(guard)
+    beat = (_REPO_ROOT / "cairn/devices/cairn/machines/ground_loop/heartbeat.py").read_text()
+    assert 'folder / "groundloop" / "pulse.py"' in beat, "the heartbeat no longer launches groundloop/pulse.py"
+
+
+if __name__ == "__main__":
+    raise SystemExit(print_teeth_main(__file__))

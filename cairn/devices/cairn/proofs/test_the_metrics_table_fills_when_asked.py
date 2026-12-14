@@ -74,16 +74,26 @@ def _waiting(holders) -> int:
     return sum(len(metric.recorder(h).read()) for h in holders)
 
 
+def _catalog(template, table):
+    """A catalog read in the database the table was made in (ticket 6d146cd50272). A query naming
+    no table is routed to live read-only under a test run (b7b90c36cb37), where this run's scratch
+    table does not stand, so it rides the run's own connection: cairn_testing under a test run."""
+    conn = store.connect()
+    try:
+        return store.query(template, tables={}, params=(table,), conn=conn)
+    finally:
+        conn.close()
+
+
 def _cols(table):
-    return {r["column_name"] for r in store.query(
+    return {r["column_name"] for r in _catalog(
         "SELECT column_name FROM information_schema.columns WHERE table_schema = 'public' AND table_name = %s",
-        tables={}, params=(table,))}
+        table)}
 
 
 def _indexdefs(table):
-    return [r["indexdef"] for r in store.query(
-        "SELECT indexdef FROM pg_indexes WHERE schemaname = 'public' AND tablename = %s",
-        tables={}, params=(table,))]
+    return [r["indexdef"] for r in _catalog(
+        "SELECT indexdef FROM pg_indexes WHERE schemaname = 'public' AND tablename = %s", table)]
 
 
 def test_the_table_has_its_columns_and_indexes() -> None:

@@ -1,50 +1,52 @@
 [
   {
-    "claim": "proof test_every_subprocess_site_and_a_hidden_launcher_open_no_window.py passes under python3.exe",
-    "caller": "cairn test",
-    "date": "2026-11-23T10:12:38",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
+    "claim": "proof test_every_subprocess_site_and_a_hidden_launcher_open_no_window.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-13T17:41:04",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "stdout_tail": "  green  the_scan_names_every_unhelped_subprocess_call_form\n  green  the_hidden_launcher_runs_an_argv_and_returns_its_exit_code\n  green  a_launched_child_and_its_grandchild_have_no_console_window\n\n3/3 teeth green, 0 unmeasured",
+      "wall_s": 0.138,
+      "stdout_tail": "  green  the_scan_names_every_unhelped_subprocess_call_form\n  green  the_hidden_launcher_runs_an_argv_and_returns_its_exit_code\n  UNMEASURED  a_launched_child_and_its_grandchild_have_no_console_window: not a Windows box: GetConsoleWindow can only be read on NT\n\n2/3 teeth green, 1 unmeasured",
       "stderr_tail": "",
       "teeth_green": [
         "the_scan_names_every_unhelped_subprocess_call_form",
-        "the_hidden_launcher_runs_an_argv_and_returns_its_exit_code",
-        "a_launched_child_and_its_grandchild_have_no_console_window"
+        "the_hidden_launcher_runs_an_argv_and_returns_its_exit_code"
       ],
       "teeth_red": [],
-      "test": "test-71a02a1fa5bf",
+      "test": "test-1deadeeef640",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "297226759863dc76cfa98f201b99f2024ea364ccbcee7261f6cfa33c9f7c1586",
         "fixtures": null,
-        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.4",
-        "isolation": "none seal=open instance-seal=indeterminate",
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_LOGTARGET": "6bd44c1c0dd9",
-          "CAIRN_TESTER_CALLER_CWD": "ad0b4de978ff",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
-      "killed": [
-        {
-          "unit": null,
-          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
-        }
-      ],
+      "killed": [],
       "returns": [],
-      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-71a02a1fa5bf",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1deadeeef640",
       "source_fingerprint": "d7b83708037d705e23bf2fe307420895dd25c529b083c13450f1746f0d8ed6b2",
       "fingerprint_closure": [
         "cairn/tools/windowless_spawn/__init__.py",
@@ -53,23 +55,30 @@
         "cairn/tools/windowless_spawn/windowless_spawn.py"
       ],
       "reached": {
-        "cairn/devices/tester": "e91224a4ba682a72cc2b05488778bfb91a635aedb1bb158fdf2e0c81794a525a"
+        "cairn/devices/tester": "1546b6a0401e452caf519bea6d052f77b96fdfb004ade40974e56f0a7e3478ba"
       },
+      "seals_read": [],
       "instance_seal": {
-        "verdict": "indeterminate",
-        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3625692-he9vyrp0/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
-          "measured": false,
-          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
         },
         "scratch": {
-          "measured": false,
-          "why": "no instance swap was built for this run"
+          "measured": true,
+          "bytes": 194752604,
+          "disk_bytes": 262049792,
+          "entries": 26757,
+          "builds": 1,
+          "reuses": 1053
         }
       },
       "run_log_carried": {
         "carried": [],
-        "skipped": "this run made no swap"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-1deadeeef640/sealed"
       },
       "hollow": {
         "364704f371dd": {
@@ -82,9 +91,6 @@
           ]
         }
       },
-      "hollow_fingerprint": {
-        "364704f371dd": "d7b83708037d705e23bf2fe307420895dd25c529b083c13450f1746f0d8ed6b2"
-      },
       "hollow_anchor": {
         "364704f371dd": {
           "anchor_rule": "journal",
@@ -92,6 +98,9 @@
           "anchor_first_build": "a9007fd048e74abed6ec71db9b31a64dee25a054",
           "commit": "4132c5f89763835eb7e8aba5246fe649b5895c53"
         }
+      },
+      "hollow_fingerprint": {
+        "364704f371dd": "d7b83708037d705e23bf2fe307420895dd25c529b083c13450f1746f0d8ed6b2"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

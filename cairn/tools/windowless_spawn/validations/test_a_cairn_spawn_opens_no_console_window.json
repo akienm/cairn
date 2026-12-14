@@ -2,11 +2,12 @@
   {
     "claim": "proof test_a_cairn_spawn_opens_no_console_window.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-11-22T15:06:22",
+    "date": "2026-12-13T17:40:41",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
+      "wall_s": 0.08,
       "stdout_tail": "  green  the_helper_kwargs_carry_the_windows_flags\n  UNMEASURED  a_spawned_child_leaves_no_console_in_its_tree: not a Windows box: the launcher hypothesis can only be measured on NT\n  green  no_site_hand_builds_a_flag_set\n  green  a_long_lived_site_spawns_the_windowless_interpreter\n\n3/4 teeth green, 1 unmeasured",
       "stderr_tail": "",
       "teeth_green": [
@@ -15,14 +16,24 @@
         "a_long_lived_site_spawns_the_windowless_interpreter"
       ],
       "teeth_red": [],
-      "test": "test-d28f5f9702e1",
+      "test": "test-13a663fb13ad",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "fdbb863813a6f0f39e61901ffc5b38d341fe7f8d3025792b6aa4bd83624b1367",
@@ -31,18 +42,12 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_LOGTARGET": "ecd2f9d0ee6b",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_USER": "2c1893c5e3f2"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d28f5f9702e1",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-13a663fb13ad",
       "source_fingerprint": "5962f32a54190a46cf3e51e598a6c78897c7f08585d870fcc70c681fc6085d58",
       "fingerprint_closure": [
         "cairn/tools/windowless_spawn/__init__.py",
@@ -50,11 +55,12 @@
         "cairn/tools/windowless_spawn/windowless_spawn.py"
       ],
       "reached": {
-        "cairn/devices/tester": "c7c34a0a1c3531b9d2b345932fdbe38e2e259a6dfe9e739b43b99fa77cdfd2e8"
+        "cairn/devices/tester": "1546b6a0401e452caf519bea6d052f77b96fdfb004ade40974e56f0a7e3478ba"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-947296-hfa18h4g/cairn and not in /home/akien/.cairn; all 10 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3625692-i63eaih3/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -63,16 +69,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2865605087,
-          "disk_bytes": 3018137600,
-          "entries": 59612,
+          "bytes": 194752604,
+          "disk_bytes": 262049792,
+          "entries": 26757,
           "builds": 1,
-          "reuses": 0
+          "reuses": 1050
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d28f5f9702e1/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-13a663fb13ad/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

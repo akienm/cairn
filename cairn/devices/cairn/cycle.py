@@ -193,9 +193,10 @@ def _ask(name: str) -> None:
     prompt = (f'Call SendMessage exactly once with to="{name}" and message="cairn shutdown is '
               f'ending this session: run /saveslate now. The session ends once your slate lands." '
               f'Do nothing else.')
+    from cairn.tools.windowless_spawn.windowless_spawn import detached_kwargs
     subprocess.Popen(["claude", "-p", "--model", "haiku", "--permission-mode", "bypassPermissions",
                       prompt], cwd=str(_REPO), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                     stderr=subprocess.DEVNULL, start_new_session=True)
+                     stderr=subprocess.DEVNULL, **detached_kwargs())
 
 
 def _real_seams() -> dict:

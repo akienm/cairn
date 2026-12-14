@@ -190,3 +190,8 @@ def test_the_ticketer_casts_an_unmeasured_hollow_once_unless_one_is_open(monkeyp
     open_fixes.add(A_PROOF)
     red_tickets.ticket_what_is_new([], repo_root=repo, tickets_dir=tickets_dir, unmeasured=[_item()])
     assert cast == [], f"an unmeasured hollow with an open ticket was cast again: {cast}"
+
+
+if __name__ == "__main__":
+    from cairn.tools.proof_coverage.proof_coverage import print_teeth_main
+    raise SystemExit(print_teeth_main(__file__))

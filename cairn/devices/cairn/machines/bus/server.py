@@ -616,6 +616,26 @@ class BusProcess(DiagnosticBase):
         flushed["stood"] = self.report_stood()
         return {"ok": True, "json": flushed}
 
+    def op_pulse(self, req: dict):
+        """A device's beat, told by its ``groundloop/pulse.py`` (ticket 4d4ac5963fdc). The
+        named device's shim is held here (cold, as ``verbs`` holds one: a beat wakes nothing
+        that mail would) and ``on_pulse`` runs on it once, on a thread of its own under the
+        shim's lock. The answer goes back at once: the teller reads none, and a pulse whose
+        probes run long must hold neither the teller nor this request's slot."""
+        shim = self.hold_name(req["device"], wire=False)
+        device_id = shim.device_id
+
+        def beat() -> None:
+            try:
+                with self._holding(device_id):
+                    shim.on_pulse(datetime.now(timezone.utc))
+            except Exception:  # noqa: BLE001 — loud at the diagnostic surface, never a dead bus
+                print(f"bus: pulse of {device_id} raised:\n{traceback.format_exc()}",
+                      file=sys.stderr, flush=True)
+
+        threading.Thread(target=beat, daemon=True, name=f"pulse-{device_id}").start()
+        return {"ok": True, "pulsed": device_id, "instance": req.get("instance")}
+
     # --- mail that stands (ticket b30069239480) ----------------------------------------
 
     def _dispose_test_mail(self, envelope: dict, age: float | None) -> None:
@@ -718,7 +738,7 @@ class BusProcess(DiagnosticBase):
         if local and root is not None and str(root) != str(ROOT):
             return {"ok": False, "stale": True, "root": str(ROOT)}
         found_stale = False
-        if (local and req.get("op") not in ("shutdown", "flush")
+        if (local and req.get("op") not in ("shutdown", "flush", "pulse")
                 and code_stamp() > self.stamp):
             if not self.serves_stale:
                 return {"ok": False, "stale": True, "root": str(ROOT)}

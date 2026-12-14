@@ -225,6 +225,15 @@
           a new red. That is the system doing what it was designed to do,
           and the window to search is one hour's
           landings.
+          [Q#342: "everything that depends on it" reached the whole suite on
+          12-14: 1120 proofs, 107 components, 5.2 h, 13 red, and the run
+          refused the 05:00-09:00 hourlies while it held the lock. What
+          should the hourly reach? (a) direct dependents only, one level,
+          and the daily catches the rest; (b) all dependents, as now, so an
+          hourly can be a full-suite run; (c) all dependents capped by the
+          hour, the rest waiting for the next hour or the daily. CC leans
+          (a) or (c): 9.4.2.3.7 says each tier runs only what it must, and
+          a five-hour run loses the one-hour window. - akienasus_cc_0]
         - 9.4.2.3.7.3 Daily, in sleep (5.3.3): every proof.
         - 9.4.2.3.7.4 Weekly: what is too long or too host-bound to run daily,
           such as hollow re-runs of every proof and each box's own

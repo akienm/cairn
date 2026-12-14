@@ -1,12 +1,13 @@
 [
   {
     "claim": "proof test_the_lab_checks_out_lf_under_autocrlf.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-11-16T17:32:29",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-13T17:09:29",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
+      "wall_s": 0.104,
       "stdout_tail": "  PASS  clause_1_the_commons_pins_the_lab_lf\n        commons=/home/akien/dev/src/CairnCommons out='intentions-congruency-lab/testing-3f26-fixture.json: text: set\\nintentions-congruency-lab/testing-3f26-fixture.json: eol: lf\\n' err=''\n  PASS  clause_2_a_recompile_under_autocrlf_reads_clean\n        crlf_on_checkout=False status='' failed_steps=[]\n  PASS  clause_3_the_journal_merge_driver_stands\n        out='.artifact-journal.jsonl: merge: cairn-journal\\n' err=''\n\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
@@ -15,14 +16,24 @@
         "clause_3_the_journal_merge_driver_stands"
       ],
       "teeth_red": [],
-      "test": "test-3ec7e63f07d5",
+      "test": "test-eab59ed92a5f",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "36c966adf31d23ecb31381b293492e9458cd28bb28ab97c065ac8bea248dbc02",
@@ -31,26 +42,28 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-3ec7e63f07d5",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-eab59ed92a5f",
       "source_fingerprint": "5e15fc4527858c10a965bdb7734905ab713c3841cc1e8b334a6b800d44d0239d",
       "fingerprint_closure": [
         "cairn/tools/intentions_model_compiler/proofs/test_the_lab_checks_out_lf_under_autocrlf.py"
       ],
       "reached": {
-        "cairn/devices/tester": "469a354263bcbca8732520eec5bbd699e6e9ed8890e0ab6a5c0057ec022db5a7",
-        "cairn/tools/artifact": "152a2881f722dad3b0f98258e45e7c10a1579deb5b158c28f606dc8d67e515cb",
-        "cairn/tools/base": "93fa3f88f26ed8899d82d172b124fe9eddf52e6069a59f393dbf2d78a1bc5ba6",
-        "cairn/tools/cgroup": "d9c305774b216b543b40f0834adf35e45bb340bb22f27e238b74a0f8c20fd18a",
-        "cairn/tools/scratch": "30109365da135ddb50be48f5ac64f66d4e517ac8609f85391de47dc93ef3c4ea"
+        "cairn/devices/tester": "1546b6a0401e452caf519bea6d052f77b96fdfb004ade40974e56f0a7e3478ba",
+        "cairn/tools/artifact": "dca0036f927ebc1c0bfae7c4d96b269084503a8cabe65a7f8acfc8a682d70f37",
+        "cairn/tools/base": "934768c290ad45866a3a9e3314cf8a5746da452ea1393982f238d6ccd0b37b22",
+        "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
+        "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /tmp/cairn-instance-seal-478382-egg2i137/cairn and not in /home/akien/.cairn; all 10 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3625692-zmwjsm1b/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -59,16 +72,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 587160965,
-          "disk_bytes": 643686400,
-          "entries": 21369,
+          "bytes": 194752604,
+          "disk_bytes": 262049792,
+          "entries": 26757,
           "builds": 1,
-          "reuses": 0
+          "reuses": 960
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-3ec7e63f07d5/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-eab59ed92a5f/sealed"
       },
       "hollow": {
         "3f2692580b2f": {
@@ -78,9 +91,6 @@
           ]
         }
       },
-      "hollow_fingerprint": {
-        "3f2692580b2f": "5e15fc4527858c10a965bdb7734905ab713c3841cc1e8b334a6b800d44d0239d"
-      },
       "hollow_anchor": {
         "3f2692580b2f": {
           "anchor_rule": "journal",
@@ -88,6 +98,9 @@
           "anchor_first_build": null,
           "commit": "03d5945636521b28ae6af0c95a36302159bf5beb"
         }
+      },
+      "hollow_fingerprint": {
+        "3f2692580b2f": "5e15fc4527858c10a965bdb7734905ab713c3841cc1e8b334a6b800d44d0239d"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

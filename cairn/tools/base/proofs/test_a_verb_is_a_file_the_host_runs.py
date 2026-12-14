@@ -25,7 +25,7 @@ _REPO = Path(__file__).resolve().parents[4]
 if str(_REPO) not in sys.path:
     sys.path.insert(0, str(_REPO))
 
-from cairn.tools.scratch.scratch import scratch_dir  # noqa: E402
+from cairn.tools.scratch.scratch import home_env, scratch_dir  # noqa: E402
 
 PROVES = {"7fe59fea247e": {"1": "test_a_verb_is_what_this_host_runs"}}
 
@@ -83,9 +83,8 @@ def _the_launcher_lists_by_the_rule() -> None:
     (site / "sitecustomize.py").write_text(
         "from cairn.tools.base import shim\n"
         "shim.ROOT_VERB_SEMANTICS['pathkey7fe5'] = 'reached python through the caller PYTHONPATH'\n")
-    env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
-    env.update(HOME=str(home), CAIRN_INSTANCE_ROOT=str(home / "devices"), CAIRN_CLASS_ROOT=str(home / "class"),
-               CAIRN_VENV=str(home / "venv"), CAIRN_PG_SOCKET_DIR=str(home / "nosock"), PYTHONPATH=str(site))
+    env = home_env(home, CAIRN_INSTANCE_ROOT=str(home / "devices"), CAIRN_CLASS_ROOT=str(home / "class"),
+                   CAIRN_VENV=str(home / "venv"), CAIRN_PG_SOCKET_DIR=str(home / "nosock"), PYTHONPATH=str(site))
     r = subprocess.run([*bash_script_argv(_REPO / "bin" / "cairn"), "help"], env=env, capture_output=True,
                        text=True, timeout=180, cwd="/", stdin=subprocess.DEVNULL)
     out = r.stdout + r.stderr

@@ -2,19 +2,19 @@
   {
     "claim": "proof test_cleanup_reaches_the_recheck_through_the_cli.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-14T07:21:56",
+    "date": "2026-12-14T13:12:57",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 12.552,
+      "wall_s": 12.403,
       "stdout_tail": "  PASS  cleanup_clears_a_gone_proofs_seal_red_through_the_cli\n        identity='seal-red-cairn-devices-tester-proofs-test-a-proof-that-was-never-written' raise_rc=0 drain_rc=0 open_before=True seals_line=\"seals                    ok    1 cleared ['seal-red-cairn-devices-tester-proofs-test-a-proof-that-was-never-written'], 0 standing, 0 unknown\" cleanup_rc=0 live_after=[]\n\n1/1 passed",
-      "stderr_tail": "scratch: /tmp/cleanupwirescratch.4026531836-988625-544nbo9y outlived its run under pid 988936 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it\nscratch: /tmp/cleanupwirescratch.4026531836-988625-544nbo9y outlived its run under pid 988942 (/tmp/cleanupwirescratch.4026531836-988625-544nbo9y/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /home/akien/.cairn/devices/cairn/mac); ended it",
+      "stderr_tail": "scratch: /tmp/cleanupwirescratch.4026531836-1480294-6uyoume5 outlived its run under pid 1480604 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it\nscratch: /tmp/cleanupwirescratch.4026531836-1480294-6uyoume5 outlived its run under pid 1480610 (/tmp/cleanupwirescratch.4026531836-1480294-6uyoume5/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /home/akien/.cairn/devices/cairn/ma); ended it",
       "teeth_green": [
         "cleanup_clears_a_gone_proofs_seal_red_through_the_cli"
       ],
       "teeth_red": [],
-      "test": "test-e00455f7e59b",
+      "test": "test-d456d028ba33",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -45,21 +45,21 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e00455f7e59b",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d456d028ba33",
       "source_fingerprint": "ed2db92d4cfd6cfe12d52c90137b100e1641eb0667c2f667d113cbc13b1435a0",
       "fingerprint_closure": [
         "cairn/devices/tester/proofs/test_cleanup_reaches_the_recheck_through_the_cli.py",
         "cairn/devices/tester/reach/sitecustomize.py"
       ],
       "reached": {
-        "cairn/tools/base": "2508642b1a8ee351f572d403570d5d97354c2d07e3a7b07620baa8f399805790",
+        "cairn/tools/base": "9bfda124508e6dc3431f1cc8b37c3cb83937788993883f4dd469b9c6a6a0ac15",
         "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-748482-ibgvduu4/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-748482-f8nkn6p_/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 3,
@@ -72,16 +72,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 195849072,
+          "bytes": 195849076,
           "disk_bytes": 263602176,
           "entries": 26953,
           "builds": 1,
-          "reuses": 568
+          "reuses": 1631
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e00455f7e59b/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d456d028ba33/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

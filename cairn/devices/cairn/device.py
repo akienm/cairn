@@ -7,6 +7,8 @@ DataRecorder for later evaluation.
 
 from __future__ import annotations
 
+import threading
+import uuid
 from datetime import datetime, timezone
 
 from cairn.tools.base.device import BaseDevice
@@ -49,6 +51,10 @@ class CairnDevice(BaseDevice):
         # it and the bus, so the bus arrives from there — the same place every other
         # routing question for a device is answered (BaseShim's ruling, 2026-08-04).
         self._bus = bus
+        # The asks this device has sent the tester and not yet heard answered: envelope id ->
+        # {verb, tier}. An answer that refuses is raised by ``receive`` (ticket c811a8b1b8c7).
+        self._asks: dict[str, dict] = {}
+        self._asks_lock = threading.Lock()
 
     @property
     def device_id(self) -> str:
@@ -81,7 +87,99 @@ class CairnDevice(BaseDevice):
                 "sleep-cycle": self._handle_sleep_cycle,
                 "away": self._handle_away,
                 "metrics": self._handle_metrics,
-                "beat": self._handle_beat}
+                "beat": self._handle_beat,
+                "ask-tester-reseal-yellow": self._handle_ask_reseal_yellow,
+                "ask-tester-weekly-run": self._handle_ask_weekly_run,
+                "sleep-check": self._handle_sleep_check}
+
+    # --- the test tiers on Cairn's list (ticket c811a8b1b8c7, outline 9.4.2.3.7, 5.9) ---------
+
+    TESTER = "tester"
+
+    def _handle_ask_reseal_yellow(self, envelope: dict) -> dict:
+        """The hourly tier (9.4.2.3.7.2): ask the tester to reseal yellow. Cairn asks; the tester
+        runs. The entry ``test-tier-hourly`` in this instance's schedule.json pokes it."""
+        return self._ask_tester("reseal-yellow", "hourly", envelope)
+
+    def _handle_ask_weekly_run(self, envelope: dict) -> dict:
+        """The weekly tier (9.4.2.3.7.4): ask the tester for its weekly run."""
+        return self._ask_tester("weekly-run", "weekly", envelope)
+
+    def _ask_tester(self, verb: str, tier: str, envelope: dict | None = None) -> dict:
+        """Send ``verb`` to the tester ONCE and return at once: the post rides a one-shot thread.
+
+        WHY A THREAD. ``bus.post`` runs the addressee's delivery inline, in the poster's thread, and
+        the tester's tier verbs run for minutes to hours; a scheduled poke arrives on this device's
+        own pulse, so an inline ask would hold Cairn's pulse for the tester's whole run. The thread
+        is started, and this returns once it is about to post, so the ask has left before any later
+        step (the sleep token's first hand) runs.
+
+        THE ANSWER IS LOUD WHEN IT IS NOT A RUN (outcome 3). A bounce comes back to the shim's
+        ``handle_bounce``, which raises; a reply that refuses reaches ``receive`` below, which
+        raises; a post that throws is raised here. The result says ``asked``, never done."""
+        body = (envelope or {}).get("body") or {}
+        ask_id = uuid.uuid4().hex
+        record = {"asked": verb, "tier": tier, "to": self.TESTER, "envelope": ask_id,
+                  "scheduled": body.get("scheduled"), "slot": body.get("slot")}
+        if self._bus is None:
+            self.raise_trouble(f"cairn-cannot-ask-the-tester-for-{verb}",
+                               why=f"the {tier} tier was due and this device holds no bus to ask on",
+                               detail=record)
+            return {**record, "outcome": "unwired"}
+        with self._asks_lock:
+            self._asks[ask_id] = {"verb": verb, "tier": tier}
+        leaving = threading.Event()
+
+        def _post() -> None:
+            leaving.set()
+            try:
+                self._bus.post(sender=self.device_id, to=self.TESTER, channel="personal",
+                               verb=verb, body={"tier": tier, "asked_by": self.device_id},
+                               why=f"Cairn's list: the {tier} test tier is due (ticket c811a8b1b8c7)",
+                               _id=ask_id)
+            except Exception as exc:  # noqa: BLE001 — loud, never silent (Law 7)
+                with self._asks_lock:
+                    self._asks.pop(ask_id, None)
+                self.raise_trouble(f"cairn-ask-to-tester-{verb}-failed",
+                                   why=f"the {tier} ask could not be posted: {type(exc).__name__}: {exc}",
+                                   detail=record)
+
+        threading.Thread(target=_post, name=f"cairn-ask-{verb}", daemon=True).start()
+        leaving.wait(5)
+        self.emit("tester_asked", pointer=ask_id, values={"verb": verb, "tier": tier})
+        return {**record, "outcome": "asked"}
+
+    def receive(self, envelope: dict) -> dict:
+        """Mail with no verb. A reply to one of this device's tester asks is read here: one that
+        refuses (the tier lock is held, or the ask was not accepted) is raised as a trouble naming
+        the tier, so a refused tier never reads as run (ticket c811a8b1b8c7, outcome 3)."""
+        result = super().receive(envelope)
+        reply_to = (envelope or {}).get("reply_to")
+        with self._asks_lock:
+            ask = self._asks.pop(reply_to, None) if reply_to else None
+        if ask is not None:
+            body = (envelope or {}).get("body") or {}
+            if "refused" in body or body.get("accepted") is False:
+                self.raise_trouble(
+                    f"tester-refused-the-{ask['tier']}-tier",
+                    why=f"Cairn asked the tester for {ask['verb']} and it refused: "
+                        f"{body.get('refused') or body.get('reason') or body}",
+                    detail={"verb": ask["verb"], "tier": ask["tier"], "envelope": reply_to,
+                            "answer": {k: v for k, v in body.items() if k != "stack"}})
+            else:
+                self.emit("tester_answered", pointer=reply_to,
+                          values={"verb": ask["verb"], "tier": ask["tier"]})
+        return result
+
+    def _handle_sleep_check(self, envelope: dict) -> dict:
+        """Sleep on Cairn's list (outline 5.3.3.1, 5.9.3.2): ask the sleep decision now. The
+        decision (``idle.pulse``) keeps the 23:00 clock and its quiet and away overrides (5.3.3.4);
+        when it is due it mints through this device's own ``sleep-cycle`` handler, never a bus
+        of its own, so Cairn's own sleep, the daily tier's ask included, runs before the hand."""
+        from cairn.devices.cairn.machines.sleep_cycle import idle
+        record = idle.pulse(roots=self._roots,
+                            ask=lambda: self._handle_sleep_cycle({"body": {"act": "mint"}}))
+        return {"due": record["due"], "why": record["why"], "minted": record["minted"]}
 
     def _handle_beat(self, envelope: dict) -> dict:
         """The heartbeat's page over the bus: a ``beat`` ask answered from the ground loop's lock
@@ -136,8 +234,11 @@ class CairnDevice(BaseDevice):
             # Cairn runs its own sleep first, then hands the token round the rack (outline
             # 5.3.3.1, ticket 4de7baf7e255): the sweep precedes the first hand.
             logs = self._forget_logs()
+            # The daily tier rides Cairn's own sleep (outline 9.4.2.3.7.3; ticket c811a8b1b8c7):
+            # asked once, and gone before the token's first hand.
+            daily = self._ask_tester("run-every-proof", "daily")
             cycle = token.mint(self._bus, roots=self._roots, roster_root=self._roster_root)
-            return {"cycle": cycle, "logs": logs}
+            return {"cycle": cycle, "logs": logs, "daily": daily}
         if act == "show":
             return {"cycle": token.standing(self._roots)}
         return {"accepted": False, "reason": f"sleep-cycle takes act mint|show, got {act!r}"}

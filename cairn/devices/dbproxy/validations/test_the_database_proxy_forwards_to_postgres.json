@@ -2,13 +2,13 @@
   {
     "claim": "proof test_the_database_proxy_forwards_to_postgres.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-13T14:49:06",
+    "date": "2026-12-14T06:41:43",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.434,
-      "stdout_tail": "  PASS  test_two_concurrent_connections_round_trip_through_the_relay_kept_apart  — a=b'pg:alpha-1' b=b'pg:bravo-2' a2=b'pg:alpha-3'\n  PASS  test_the_listener_is_bound_to_loopback_only  — bound ('127.0.0.1', 45971)\n  PASS  test_a_refused_upstream_closes_the_client_and_is_counted  — recv=b'' refused=1 connections=0\n  PASS  test_a_held_listen_port_exits_zero_records_held_and_forwards_nothing  — rc=0 record={'pid': 3803407, 'listen_port': 38911, 'upstream_port': 34361, 'since': '2026-12-13T14:49:04', 'state': 'held', 'connections': 0, 'refused': 0, 'why': '127.0.0.1:38911 is already held: [Errno 98] Address already in use'} err=''\n  PASS  test_a_wake_spawns_its_own_process_once_and_windowless_on_windows  — {\"waker\": 3803408, \"spawned\": 3803409, \"second\": null, \"rec\": {\"pid\": 3803409, \"listen_port\": 48401, \"upstream_port\": 47819, \"since\": \"2026-12-13T14:49:04\", \"state\": \"listening\", \"connections\": 0, \"refused\": 0}, \"nt_ok\": true, \"state\": {\"pid\": 3803409, \"listen_port\": 48401, \"upstream_port\": 47819, \" listening=True\n  PASS  test_the_device_answers_as_database  — device_id='database' answers_as='database' launcher_runs_the_shim=True\n\nGREEN",
+      "wall_s": 0.38,
+      "stdout_tail": "  PASS  test_two_concurrent_connections_round_trip_through_the_relay_kept_apart  — a=b'pg:alpha-1' b=b'pg:bravo-2' a2=b'pg:alpha-3'\n  PASS  test_the_listener_is_bound_to_loopback_only  — bound ('127.0.0.1', 36891)\n  PASS  test_a_refused_upstream_closes_the_client_and_is_counted  — recv=b'' refused=1 connections=0\n  PASS  test_a_held_listen_port_exits_zero_records_held_and_forwards_nothing  — rc=0 record={'pid': 941221, 'listen_port': 48937, 'upstream_port': 58345, 'since': '2026-12-14T06:41:41', 'state': 'held', 'connections': 0, 'refused': 0, 'why': '127.0.0.1:48937 is already held: [Errno 98] Address already in use'} err=''\n  PASS  test_a_wake_spawns_its_own_process_once_and_windowless_on_windows  — {\"waker\": 941222, \"spawned\": 941223, \"second\": null, \"rec\": {\"pid\": 941223, \"listen_port\": 47045, \"upstream_port\": 52773, \"since\": \"2026-12-14T06:41:41\", \"state\": \"listening\", \"connections\": 0, \"refused\": 0}, \"nt_ok\": true, \"state\": {\"pid\": 941223, \"listen_port\": 47045, \"upstream_port\": 52773, \"sinc listening=True\n  PASS  test_the_device_answers_as_database  — device_id='database' answers_as='database' launcher_runs_the_shim=True\n\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
         "test_two_concurrent_connections_round_trip_through_the_relay_kept_apart",
@@ -19,7 +19,7 @@
         "test_the_device_answers_as_database"
       ],
       "teeth_red": [],
-      "test": "test-b23f87f87cda",
+      "test": "test-4a4e0cab1431",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -50,13 +50,13 @@
       },
       "killed": [
         {
-          "pid": 3803415,
+          "pid": 941229,
           "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
           "signal": "TERM"
         }
       ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b23f87f87cda",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-4a4e0cab1431",
       "scans": [
         "cairn/devices/dbproxy/0/bin/dbproxy",
         "cairn/devices/dbproxy/intention+why.json"
@@ -70,21 +70,21 @@
         "cairn/devices/dbproxy/shim.py"
       ],
       "reached": {
-        "cairn/devices/cairn": "eebfa9f411af4e5f2e82f1c495a0219255ccfe0d566b82c4f0e6e4f94aa0f48b",
+        "cairn/devices/cairn": "ca3916efde16a2cfecf392f52bc0a651be1c15bfc80acc7d2c3f84941747ab9a",
         "cairn/devices/cairn/machines/ground_loop": "8358c324256b64ce0585380a1e9769862fd8b118e7ecb7a51e45fcdc36baf786",
         "cairn/devices/recovery/tools/house_root": "025c8f21d811e32a8cc9a01d3b3a1a72ec3c690a94680a48832f99b19460b53f",
-        "cairn/devices/tester": "1546b6a0401e452caf519bea6d052f77b96fdfb004ade40974e56f0a7e3478ba",
-        "cairn/tools/base": "73768d636b2c8b580a5908a41a06e7765af7be8e88150c07631e52ea430f22a6",
+        "cairn/devices/tester": "dad1cccf0162501ba7aeb5d2822faf24d061c9bf2b98940f14813e94a3fbfcdc",
+        "cairn/tools/base": "2508642b1a8ee351f572d403570d5d97354c2d07e3a7b07620baa8f399805790",
         "cairn/tools/bus_client": "24e3348f0ad27c43f112f9d363658f943143fb8234f7837e48f2a319ce55ec88",
         "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
         "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
-        "cairn/tools/system_word": "2df2df380738b7bcf1abb7ba35fc425cae2f795278d280db4d98088a6ca282e7",
+        "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3625692-oox06c_s/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-748482-22_s2gy8/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 4,
@@ -98,16 +98,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 194753051,
-          "disk_bytes": 262053888,
-          "entries": 26758,
+          "bytes": 195849411,
+          "disk_bytes": 263610368,
+          "entries": 26955,
           "builds": 1,
-          "reuses": 402
+          "reuses": 408
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b23f87f87cda/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-4a4e0cab1431/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

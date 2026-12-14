@@ -2,21 +2,20 @@
   {
     "claim": "proof test_an_unmeasured_hollow_is_ticketed_once.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-14T02:32:08",
+    "date": "2026-12-14T02:42:38",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.561,
-      "stdout_tail": "        monkeypatch.setattr(red_tickets, \"_cast\",\n                            lambda item, repo, run_record, tickets_dir: (cast.append(item) or\n                                                                         (repo / \"plan.json\", repo)))\n        monkeypatch.setattr(red_tickets, \"_outline_check\", lambda plan, repo, top: None)\n        monkeypatch.setattr(red_tickets, \"_commons_top\", lambda tickets_dir, repo: repo)\n        open_fixes: set = set()\n        monkeypatch.setattr(red_tickets, \"carried\", lambda repo, tickets_dir=None: (set(open_fixes), set()))\n        tickets_dir = repo / \"tickets\"\n        tickets_dir.mkdir()\n    \n        # two hollows on one proof in one run: one cast, and it is the unmeasured kind\n>       red_tickets.ticket_what_is_new([], repo_root=repo, tickets_dir=tickets_dir,\n                                       unmeasured=[_item(), _item(ticket=\"bbbbbbbbbbbb\")])\nE       TypeError: ticket_what_is_new() got an unexpected keyword argument 'unmeasured'\n\ntest_an_unmeasured_hollow_is_ticketed_once.py:180: TypeError\n=========================== short test summary info ============================\nFAILED test_an_unmeasured_hollow_is_ticketed_once.py::test_the_weekly_run_hands_an_unmeasured_hollow_to_the_ticketer\nFAILED test_an_unmeasured_hollow_is_ticketed_once.py::test_the_ticketer_casts_an_unmeasured_hollow_once_unless_one_is_open\n2 failed in 0.17s",
+      "returncode": 0,
+      "wall_s": 0.629,
+      "stdout_tail": ".\n  ok   test_the_weekly_run_hands_an_unmeasured_hollow_to_the_ticketer\n.\n  ok   test_the_ticketer_casts_an_unmeasured_hollow_once_unless_one_is_open\n                                                                       [100%]\n2 passed in 0.26s",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_the_weekly_run_hands_an_unmeasured_hollow_to_the_ticketer",
-        "test_the_ticketer_casts_an_unmeasured_hollow_once_unless_one_is_open",
-        "test_an_unmeasured_hollow_is_ticketed_once"
+        "test_the_ticketer_casts_an_unmeasured_hollow_once_unless_one_is_open"
       ],
-      "test": "test-697a6eb420b0",
+      "teeth_red": [],
+      "test": "test-2b1e4121d008",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -42,14 +41,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 600,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-697a6eb420b0",
-      "source_fingerprint": "9f1c9576e836f04766ec4018ef514b24fe50d9494a4468825dfcb3c35fdbd9e6",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2b1e4121d008",
+      "source_fingerprint": "5b94a89891e8ba08481d026234d8a29de2b042665eb26e941a39f6eb17c30438",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -65,6 +63,8 @@
         "cairn/devices/tester/tiers.py"
       ],
       "reached": {
+        "cairn/devices/codemother": "fefe4faa401fbf214aa7617acbf0e1e5f15188ffe00a68482fabfc8997ba4b4d",
+        "cairn/devices/codemother/tools/commons_client": "808c861b8114a8cff406cb647a2921c5a85b474dbeec7bbdd7cb6a1ef50e6873",
         "cairn/devices/db_domain": "009f2de1ff9d4c5a3e2773d1bf62a3761e32c6bace9533fa4cf44381b16a8b73",
         "cairn/devices/db_domain/tools/client": "bc5aae9f3a187796a9d7cdd3ee87c86c8603325ca02d628a4c15c66f251d781b",
         "cairn/devices/system_rackmount": "bc78fce05c54775f5ea365636c7e24236723f39d872053e54cc6d3516e36c966",
@@ -72,6 +72,7 @@
         "cairn/tools/artifact": "dca0036f927ebc1c0bfae7c4d96b269084503a8cabe65a7f8acfc8a682d70f37",
         "cairn/tools/base": "2508642b1a8ee351f572d403570d5d97354c2d07e3a7b07620baa8f399805790",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
+        "cairn/tools/commons_house": "47edd6725562e049039f5f2a336513b340468e3efb9943006d85fea98cd21535",
         "cairn/tools/proof_coverage": "fac475ab797971ee3a9228aa321204b58e66cf5cd10b8440ff755383023c50d7",
         "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
         "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
@@ -81,7 +82,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-679760-x3665r5h/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-694297-kp2jrln5/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -90,25 +91,34 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 195781289,
-          "disk_bytes": 263512064,
-          "entries": 26944,
+          "bytes": 195792204,
+          "disk_bytes": 263540736,
+          "entries": 26951,
           "builds": 1,
-          "reuses": 0
+          "reuses": 13
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-697a6eb420b0/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2b1e4121d008/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "b7ffbfc2742bc320cb31a61e5e5e6d6a5908936226ffb4bc2593b8f25b234f7e",
         "opened": "2026-12-14T02:31:13",
         "last_red": "2026-12-14T02:32:08",
         "passes": 2,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-an-unmeasured-hollow-is-ticketed-once",
-        "ruling": "de3881d49dee"
+        "ruling": "de3881d49dee",
+        "closed_at": "2026-12-14T02:42:38",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "b7ffbfc2742bc320cb31a61e5e5e6d6a5908936226ffb4bc2593b8f25b234f7e"
+      },
+      "conditions_moved": {
+        "notified": "n-bd59070e6f00",
+        "changed": [
+          "env"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

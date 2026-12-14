@@ -228,6 +228,12 @@ def _wording(item: dict) -> tuple[str, str, str, str]:
         return (f"the red proof {rel} reseals green",
                 f"{rel} ran red; teeth red: {', '.join(k.split('::', 1)[1] for k in keys)}",
                 "the proof reseals green", "reseals green")
+    if kind == "unmeasured":
+        return (f"the hollow of {item.get('ticket')} over {rel} can be measured again",
+                f"the weekly run could not measure the standing hollow of ticket {item.get('ticket')} "
+                f"over {', '.join(item.get('proofs') or [rel])}: {item.get('why')}",
+                "the weekly run's re-take of that hollow reads red or green, not unmeasured",
+                "has a hollow the weekly run can measure")
     if kind == "failed":
         return (f"the component {rel} reseals without raising",
                 f"{rel} raised during reseal-yellow: {item.get('why')}",
@@ -235,6 +241,12 @@ def _wording(item: dict) -> tuple[str, str, str, str]:
     return (f"the orphaned file {rel} belongs to a component or is gone",
             f"{rel} is orphaned: {item.get('why')}",
             "the path belongs to a component or is gone", "belongs to a component or is gone")
+
+
+def _finding(kind: str) -> str:
+    """What a non-red item's builder is asked to find the cause of, by kind."""
+    return {"failed": "raised during reseal-yellow",
+            "unmeasured": "has a standing hollow the weekly run could not measure"}.get(kind, "is orphaned")
 
 
 def _cast(item: dict, repo: Path, run_record: str | None, tickets_dir) -> Path:
@@ -265,7 +277,7 @@ def _cast(item: dict, repo: Path, run_record: str | None, tickets_dir) -> Path:
                            f"the same act as the fix, so that {falsifier}. The red proof carries a PROVES "
                            f"key naming this ticket, and writes_to names the red proof beside its "
                            f"validation. Keys: {', '.join(keys)}.") if red else
-                          f"Find why {rel} {'raised during reseal-yellow' if failed else 'is orphaned'}"
+                          f"Find why {rel} {_finding(item['kind'])}"
                           f" and fix it so that {falsifier}. "
                           f"Keys: {', '.join(keys)}."),
         "children": because, "collision_check": f"none: the tester dedups on fixes and bounds.in "
@@ -429,7 +441,7 @@ def _sorted_door():
 
 def ticket_what_is_new(results, *, scan_orphans: bool = False, repo_root=None,
                        tickets_dir=None, run_record: str | None = None,
-                       orphans=None, failed=None) -> list[Path]:
+                       orphans=None, failed=None, unmeasured=None) -> list[Path]:
     """Cast one ticket per red proof and per orphan no open ticket carries; return the plans
     cast. ``results`` are run_proof records or reseal results; ``scan_orphans`` is a whole-tree
     run's. A door's refusal raises RedTicketRefused (Law 7).
@@ -442,9 +454,11 @@ def ticket_what_is_new(results, *, scan_orphans: bool = False, repo_root=None,
     tickets_dir = tickets_dir if tickets_dir is not None else ROOTS["tickets"]
     # ``orphans``: orphan items a run met without a whole-tree scan (reseal-yellow's gone
     # proofs, ticket 13dde9c94a6f), in orphan_keys's shape. ``failed``: components whose reseal
-    # raised, kind "failed", path the component (Law 7: reported AND ticketed).
+    # raised, kind "failed", path the component (Law 7: reported AND ticketed). ``unmeasured``:
+    # the weekly run's hollows that could not be read, kind "unmeasured", path the hollow's
+    # first proof (tiers module doc), deduped on that proof like a red.
     items = (red_keys(results, repo) + (orphan_keys(repo) if scan_orphans else [])
-             + list(orphans or []) + list(failed or []))
+             + list(orphans or []) + list(failed or []) + list(unmeasured or []))
     if not items:
         return []
     fixes, bounds = carried(repo, tickets_dir)

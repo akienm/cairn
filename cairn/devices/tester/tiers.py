@@ -44,7 +44,11 @@ the proof no longer refuses a hollow build; outline 9.4.2.3.8, "any other empty 
 plan-approved build reads green inside hollow.measure) is a red on each of those proofs. A reading
 red for any other reason (a proof that never ran when its subject was taken away), or one that
 cannot be taken (HollowUnmeasurable, or anything raised), is ``unmeasured``: named in the reply and the record,
-never as green and never ticketed: "could not be measured" is not "red" either (Law 3). PART 2 is
+never as green and never as red: "could not be measured" is not "red" either (Law 3). It is still
+TICKETED (trouble weekly-run-unmeasured-hollows-are-reported-never-ticketed; outline 9.4.2.3.7.5,
+nothing found is lost): each unmeasured hollow is one ticketer item of kind ``unmeasured``, keyed
+``unmeasured:<ticket>`` on the hollow's first proof, so an open ticket on that proof dedups it and a
+week that meets it again casts nothing new. PART 2 is
 the daily run's set on this box, re-run and sealed through reseal_all, so each box's weekly run is
 its own and the box's tester stays the one sealer (9.4.2.3.3.1). Then the ticketer, once, with the
 orphan scan on: part 1's reds ride the same call as part 2's results, so a proof red both ways is
@@ -206,10 +210,15 @@ def weekly_run(root=None, *, tester=None, raiser=None, ticketer=None, hollower=N
         also = [{"proof": str(p), "outcome": "red",
                  "teeth_red": [f"hollow:{h['ticket']}:{f}" for f in h.get("hollow") or ["*"]]}
                 for h in hollows if h["verdict"] == "red" for p in h["proofs"]]
+        unmeasured = [{"kind": "unmeasured", "path": h["proofs"][0],
+                       "keys": [f"unmeasured:{h['ticket']}"], "ticket": h["ticket"],
+                       "proofs": list(h["proofs"]), "why": h.get("why")}
+                      for h in hollows if h["verdict"] == "unmeasured" and h["proofs"]]
         reply = _run(proofs, repo, tester=tester, raiser=raiser, ticketer=ticketer, home=home,
                      commit=commit, timeout=timeout, trouble_root=trouble_root,
                      rerun_proven=True, scan_orphans=True,
                      label=f"{WEEKLY_TICKET} weekly-run", record=WEEKLY_RECORD_NAME, also=also,
+                     unmeasured=unmeasured,
                      note={"hollows": len(hollows),
                            "hollow_red": sum(h["verdict"] == "red" for h in hollows),
                            "hollow_unmeasured": sum(h["verdict"] == "unmeasured" for h in hollows)})
@@ -297,7 +306,8 @@ def _locked(name: str, home, run):
 
 
 def _run(proofs, repo, *, tester, raiser, ticketer, home, commit, timeout, trouble_root,
-         rerun_proven, scan_orphans, label, record, also=(), note=None) -> dict:
+         rerun_proven, scan_orphans, label, record, also=(), note=None,
+         unmeasured=()) -> dict:
     from cairn.devices.tester import reseal as reseal_mod
     home = Path(home) if home is not None else _home()
     groups: dict[Path, list[Path]] = {}
@@ -336,9 +346,12 @@ def _run(proofs, repo, *, tester, raiser, ticketer, home, commit, timeout, troub
     # a whole-tree run always asks: its orphan scan is the ticketer's, and runs every time
     # ``also``: reds a run found outside reseal_all (the weekly run's hollow re-takes), handed
     # in the same call so a proof red both ways is one ticket
-    if red or orphans or raised or scan_orphans or also:
+    # ``unmeasured``: the weekly run's hollows that could not be read (module doc), handed in
+    # only when there are some, so a ticketer that predates the kind is asked as before
+    if red or orphans or raised or scan_orphans or also or unmeasured:
         (ticketer or default_ticketer())(results + list(also), scan_orphans=scan_orphans, repo_root=repo,
-                                         orphans=orphans, failed=raised)
+                                         orphans=orphans, failed=raised,
+                                         **({"unmeasured": list(unmeasured)} if unmeasured else {}))
     wall = sum(b["seconds"] for b in batches)
     reply = {"proofs": [{"proof": _rel(r["proof"], repo), "verdict": _verdict(r)} for r in results],
              "red": red, "refusals": refusals, "commits": commits, "batches": batches,

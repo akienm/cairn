@@ -1,22 +1,21 @@
 [
   {
     "claim": "proof test_base_takes_its_spawn_flags_from_the_helper.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-13T16:31:36",
+    "caller": "cairn test",
+    "date": "2026-12-13T19:43:32",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.084,
-      "stdout_tail": "  PASS  test_base_still_imports_and_names_the_helper_keywords\n  FAIL  test_no_base_site_spawns_without_the_helper: AssertionError: a base site spawns without the helper's keywords:\ncairn/tools/base/cast.py: spawns or builds a flag set without taking keywords from the helper\n\n1/2 green",
+      "returncode": 0,
+      "wall_s": 0.09,
+      "stdout_tail": "  PASS  test_base_still_imports_and_names_the_helper_keywords\n  PASS  test_no_base_site_spawns_without_the_helper\n\n2/2 green",
       "stderr_tail": "",
       "teeth_green": [
-        "test_base_still_imports_and_names_the_helper_keywords"
-      ],
-      "teeth_red": [
+        "test_base_still_imports_and_names_the_helper_keywords",
         "test_no_base_site_spawns_without_the_helper"
       ],
-      "test": "test-deb435e7f30c",
+      "teeth_red": [],
+      "test": "test-07280ccc4825",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -36,19 +35,19 @@
         }
       },
       "conditions": {
-        "proof": "b257c2488142a2caeb4c747e89f1e5bb7460b21c83e7dfb1f7b0e0c223531b15",
+        "proof": "d3925581f7c79541f5927a31c45416d1877ee9e7ab9ea0ed44949c1aa58e81e0",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-deb435e7f30c",
-      "source_fingerprint": "6482af03dd798936677d9bc1b168897b8bbfd87fd448125f9a9aa5e8812e3d52",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-07280ccc4825",
+      "source_fingerprint": "cad34433e3e50e7252cacf7f72c8a124d62cb0b2873c6c6339cf33735db7a939",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
         "cairn/tools/base/address.py",
@@ -61,16 +60,16 @@
       ],
       "reached": {
         "cairn/devices/tester": "1546b6a0401e452caf519bea6d052f77b96fdfb004ade40974e56f0a7e3478ba",
-        "cairn/tools/chain": "368c919a7caa40a2d4a45bf6392c37b76ac1c4700eacaf08c3829c5eee6e5132",
+        "cairn/tools/chain": "5d08b52d4a8841fd3748688d2e0b73d9ee4a87466e4fdc2ab6818f6ff934d91e",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
         "cairn/tools/orient": "8b7a92f967add79515a266724d53fdc572e0f27204f953d3aa26e1b8f5c5cf81",
-        "cairn/tools/system_word": "2df2df380738b7bcf1abb7ba35fc425cae2f795278d280db4d98088a6ca282e7",
+        "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3625692-fsazcqgz/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-4149916-p1f0kf70/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -79,47 +78,36 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 194752604,
-          "disk_bytes": 262049792,
-          "entries": 26757,
+          "bytes": 194989660,
+          "disk_bytes": 262361088,
+          "entries": 26789,
           "builds": 1,
-          "reuses": 799
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-deb435e7f30c/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-07280ccc4825/sealed"
       },
-      "reseal_ladder": {
+      "reseal_ruling": "e6967fff9972",
+      "reseal_closed": {
         "proof_sha256": "b257c2488142a2caeb4c747e89f1e5bb7460b21c83e7dfb1f7b0e0c223531b15",
         "opened": "2026-12-13T16:31:36",
         "last_red": "2026-12-13T16:31:36",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-tools-base-proofs-test-base-takes-its-spawn-flags-from-the-helper",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-13T19:43:32",
+        "closed_by": "cairn test --seal",
+        "closed_proof_sha256": "d3925581f7c79541f5927a31c45416d1877ee9e7ab9ea0ed44949c1aa58e81e0"
       },
-      "hollow": {
-        "6ea52477104b": {
-          "cairn/tools/base/probes/unchartered_build_edits.py": [
-            "test_base_still_imports_and_names_the_helper_keywords",
-            "test_no_base_site_spawns_without_the_helper"
-          ],
-          "cairn/tools/base/script_argv.py": [
-            "test_no_base_site_spawns_without_the_helper"
-          ]
-        }
-      },
-      "hollow_anchor": {
-        "6ea52477104b": {
-          "anchor_rule": "journal",
-          "anchor_journal": "d0215cefbcf280a048344eb98ae675bc20409a04",
-          "anchor_first_build": "00466134d72e08e40d1156c0dd734eea4c3734ad",
-          "commit": "d0215cefbcf280a048344eb98ae675bc20409a04"
-        }
-      },
-      "hollow_fingerprint": {
-        "6ea52477104b": "6482af03dd798936677d9bc1b168897b8bbfd87fd448125f9a9aa5e8812e3d52"
+      "conditions_moved": {
+        "notified": "n-d4ef3bcbf818",
+        "changed": [
+          "env",
+          "proof"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

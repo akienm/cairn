@@ -2,12 +2,12 @@
   {
     "claim": "proof test_cgroup.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-13T16:52:38",
+    "date": "2026-12-14T08:45:16",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.086,
+      "wall_s": 0.083,
       "stdout_tail": "THE PARSE — over text, so the verdict does not depend on where the runner lives\n  PASS  a unified line is the answer\n  PASS  a v1-only file has no answer, and that is None rather than a raise\n  PASS  the unified line is found among v1 lines, not just at the top\n  PASS  an empty file is None\n  PASS  the kernel's ' (deleted)' marker is not part of the identity\n  PASS  a path that merely ends in similar bytes is left whole\n  PASS  the root cgroup survives the parse as '/'\n\nTHE LIVE READ — against the kernel's own file for this very process\n  PASS  cgroup_of() reports what /proc/self/cgroup says  — '/user.slice/user-1000.slice/user@1000.service/app.slice/cairn-bus.service'\n  PASS  and on this v2 host that is a real path, not the None branch  — '/user.slice/user-1000.slice/user@1000.service/app.slice/cairn-bus.service'\n  PASS  a pid given explicitly reads the same as 'self'\n  PASS  a pid that does not exist is None, not an exception\n\nTHE CENSUS — the claim 'one reader' is measured, not asserted\n  PASS  exactly one NON-PROOF file reads /proc/<pid>/cgroup, and it is this tool  — readers: ['cairn/tools/cgroup/cgroup.py', 'cairn/tools/cgroup/proofs/test_cgroup.py']\n  PASS  and the census is not vacuous — it found this tool\n\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
@@ -26,7 +26,7 @@
         "and the census is not vacuous — it found this tool"
       ],
       "teeth_red": [],
-      "test": "test-a0556fac6675",
+      "test": "test-3a38606e933b",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -57,7 +57,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a0556fac6675",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-3a38606e933b",
       "source_fingerprint": "b1cb9b45fcd72f0c68442bac27ed16ad2482350efd007aae953ff116c2a0ce85",
       "fingerprint_closure": [
         "cairn/tools/cgroup/__init__.py",
@@ -65,12 +65,12 @@
         "cairn/tools/cgroup/proofs/test_cgroup.py"
       ],
       "reached": {
-        "cairn/devices/tester": "1546b6a0401e452caf519bea6d052f77b96fdfb004ade40974e56f0a7e3478ba"
+        "cairn/devices/tester": "dad1cccf0162501ba7aeb5d2822faf24d061c9bf2b98940f14813e94a3fbfcdc"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3625692-wz213hpt/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-748482-3me4a6gk/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -79,16 +79,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 194752604,
-          "disk_bytes": 262049792,
-          "entries": 26757,
+          "bytes": 195848965,
+          "disk_bytes": 263606272,
+          "entries": 26954,
           "builds": 1,
-          "reuses": 911
+          "reuses": 922
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a0556fac6675/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-3a38606e933b/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

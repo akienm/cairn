@@ -1,0 +1,106 @@
+[
+  {
+    "claim": "proof test_the_gate_reads_the_sealed_hollow_verdict.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-14T00:37:38",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.085,
+      "stdout_tail": "  FAIL test_c811s_red_seal_names_the_unwritten_file: AssertionError: ('hollow_verdict_red', [])\n  FAIL test_an_unplanned_reason_names_its_file: AssertionError: ('hollow_verdict_red', [])\n  ok   test_a_green_verdict_over_a_covered_reading_is_clean\n  FAIL test_a_verdictless_seal_is_legacy_and_cannot_cross: AssertionError: ('hollow_verdict_legacy', [])\nRED (3 failed)",
+      "stderr_tail": "",
+      "teeth_green": [
+        "test_a_green_verdict_over_a_covered_reading_is_clean"
+      ],
+      "teeth_red": [
+        "test_c811s_red_seal_names_the_unwritten_file",
+        "test_an_unplanned_reason_names_its_file",
+        "test_a_verdictless_seal_is_legacy_and_cannot_cross"
+      ],
+      "test": "test-524ecf7b7099",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "0c12143e502980200001d6f24c7f239350095ecfaabb548bc57f4e7dba3523a2",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-524ecf7b7099",
+      "source_fingerprint": "66ef3d4d43bc2b80db4af533d034ee079c4dd86e8c5289184dbeb4246f4db48e",
+      "fingerprint_closure": [
+        "cairn/devices/codemother/machines/clearance/__init__.py",
+        "cairn/devices/codemother/machines/clearance/clearance.py",
+        "cairn/devices/codemother/machines/clearance/proofs/test_the_gate_reads_the_sealed_hollow_verdict.py"
+      ],
+      "reached": {
+        "cairn/devices/codemother": "80332eaf84db1605c1a6b4624eb23479a7913c60792781fb6c5c5a6005baf146",
+        "cairn/devices/tester": "d1815717188149d7dcaa7a976193bcf46de9debf51dcf5bbefc9acf7774e697a",
+        "cairn/machines/learning_block": "da9b2d0a776c23b66c95df6fd42a542e05ac4d0a1c2a4cfa2f716e010bf0c00b",
+        "cairn/tools/base": "2508642b1a8ee351f572d403570d5d97354c2d07e3a7b07620baa8f399805790",
+        "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
+        "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
+        "cairn/tools/proof_coverage": "fac475ab797971ee3a9228aa321204b58e66cf5cd10b8440ff755383023c50d7",
+        "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-434290-i9g124t6/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 195464634,
+          "disk_bytes": 263077888,
+          "entries": 26892,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-524ecf7b7099/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "0c12143e502980200001d6f24c7f239350095ecfaabb548bc57f4e7dba3523a2",
+        "opened": "2026-12-14T00:37:39",
+        "last_red": "2026-12-14T00:37:39",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-codemother-machines-clearance-proofs-test-the-gate-reads-the-sealed-hollow-verdict",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

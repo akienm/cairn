@@ -2,15 +2,17 @@
   {
     "claim": "proof test_a_device_pulse_tells_the_bus_and_waits_on_nothing.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-13T18:37:44",
+    "date": "2026-12-13T18:43:12",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "red",
     "evidence": {
       "returncode": 1,
-      "wall_s": 0.387,
-      "stdout_tail": "E       ImportError: cannot import name 'pulse_entry' from 'cairn.tools.base' (/home/akien/dev/src/cairn/cairn/tools/base/__init__.py)\n\ntest_a_device_pulse_tells_the_bus_and_waits_on_nothing.py:116: ImportError\n___________ test_the_cairn_pulse_is_the_entry_call_and_nothing_else ____________\n\n    def test_the_cairn_pulse_is_the_entry_call_and_nothing_else():\n        path = _REPO_ROOT / \"cairn/devices/cairn/groundloop/pulse.py\"\n>       assert path.is_file(), f\"{path} is not there\"\nE       AssertionError: /home/akien/dev/src/cairn/cairn/devices/cairn/groundloop/pulse.py is not there\nE       assert False\nE        +  where False = is_file()\nE        +    where is_file = PosixPath('/home/akien/dev/src/cairn/cairn/devices/cairn/groundloop/pulse.py').is_file\n\ntest_a_device_pulse_tells_the_bus_and_waits_on_nothing.py:127: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_device_pulse_tells_the_bus_and_waits_on_nothing.py::test_one_tell_per_declared_instance_and_no_reply_read\nFAILED test_a_device_pulse_tells_the_bus_and_waits_on_nothing.py::test_a_hung_bus_costs_the_entry_under_a_second\nFAILED test_a_device_pulse_tells_the_bus_and_waits_on_nothing.py::test_a_down_bus_is_recorded_bus_down_and_nothing_raises\nFAILED test_a_device_pulse_tells_the_bus_and_waits_on_nothing.py::test_the_cairn_pulse_is_the_entry_call_and_nothing_else\n4 failed in 0.07s",
+      "wall_s": 0.529,
+      "stdout_tail": "E       ImportError: cannot import name 'pulse_entry' from 'cairn.tools.base' (/home/akien/dev/src/cairn/cairn/tools/base/__init__.py)\n\ntest_a_device_pulse_tells_the_bus_and_waits_on_nothing.py:121: ImportError\n___________ test_the_cairn_pulse_is_the_entry_call_and_nothing_else ____________\n\n    def test_the_cairn_pulse_is_the_entry_call_and_nothing_else():\n        path = _REPO_ROOT / \"cairn/devices/cairn/groundloop/pulse.py\"\n>       assert path.is_file(), f\"{path} is not there\"\nE       AssertionError: /home/akien/dev/src/cairn/cairn/devices/cairn/groundloop/pulse.py is not there\nE       assert False\nE        +  where False = is_file()\nE        +    where is_file = PosixPath('/home/akien/dev/src/cairn/cairn/devices/cairn/groundloop/pulse.py').is_file\n\ntest_a_device_pulse_tells_the_bus_and_waits_on_nothing.py:132: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_device_pulse_tells_the_bus_and_waits_on_nothing.py::test_one_tell_per_declared_instance_and_no_reply_read\nFAILED test_a_device_pulse_tells_the_bus_and_waits_on_nothing.py::test_a_hung_bus_costs_the_entry_under_a_second\nFAILED test_a_device_pulse_tells_the_bus_and_waits_on_nothing.py::test_a_down_bus_is_recorded_bus_down_and_nothing_raises\nFAILED test_a_device_pulse_tells_the_bus_and_waits_on_nothing.py::test_the_cairn_pulse_is_the_entry_call_and_nothing_else\n4 failed, 1 passed in 0.23s",
       "stderr_tail": "",
-      "teeth_green": [],
+      "teeth_green": [
+        "test_each_outcome_is_pinned_red_first_where_it_lives"
+      ],
       "teeth_red": [
         "test_one_tell_per_declared_instance_and_no_reply_read",
         "test_a_hung_bus_costs_the_entry_under_a_second",
@@ -18,7 +20,7 @@
         "test_the_cairn_pulse_is_the_entry_call_and_nothing_else",
         "test_a_device_pulse_tells_the_bus_and_waits_on_nothing"
       ],
-      "test": "test-dc525a8139c0",
+      "test": "test-a2a7553bd7f4",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -38,19 +40,20 @@
         }
       },
       "conditions": {
-        "proof": "8a52c60832ba59a398352f11fcfeabfe20d3002132b51a6374d67fcf1e09540d",
+        "proof": "9c3c549094df5c8500f94fee5d4bc021c7006623e7c09f2cfb53c0d1c9e9120d",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-dc525a8139c0",
-      "source_fingerprint": "ecc51ed19d99aa20077cf501fde2bca10ed2d736ee5782568d3b45dc8c069750",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a2a7553bd7f4",
+      "source_fingerprint": "71d82d6309b9f63694d884952ae34e5910f4ba4923b75f8f94a1a9d31de7dcf1",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
         "cairn/tools/base/diagnostic.py",
@@ -66,7 +69,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3997155-h5_tycbh/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-4016128-p3j_saqp/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -75,25 +78,25 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 194801097,
-          "disk_bytes": 262119424,
-          "entries": 26761,
+          "bytes": 194820169,
+          "disk_bytes": 262131712,
+          "entries": 26767,
           "builds": 1,
-          "reuses": 1
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-dc525a8139c0/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a2a7553bd7f4/sealed"
       },
       "reseal_ladder": {
-        "proof_sha256": "8a52c60832ba59a398352f11fcfeabfe20d3002132b51a6374d67fcf1e09540d",
+        "proof_sha256": "9c3c549094df5c8500f94fee5d4bc021c7006623e7c09f2cfb53c0d1c9e9120d",
         "opened": "2026-12-13T18:37:44",
-        "last_red": "2026-12-13T18:37:44",
-        "passes": 1,
+        "last_red": "2026-12-13T18:43:12",
+        "passes": 2,
         "rung": 3,
         "trouble": "seal-red-cairn-tools-base-proofs-test-a-device-pulse-tells-the-bus-and-waits-on-nothing",
-        "ruling": null
+        "ruling": "4d4ac5963fdc"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

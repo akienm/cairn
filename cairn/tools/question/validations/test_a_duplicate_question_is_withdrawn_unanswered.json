@@ -2,12 +2,13 @@
   {
     "claim": "proof test_a_duplicate_question_is_withdrawn_unanswered.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-02T21:22:19",
+    "date": "2026-12-13T17:31:10",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "stdout_tail": "  PASS  a_withdrawn_duplicate_leaves_the_open_list_unanswered\n        record={'id': 'open-9d775572c6cc', 'date': '2026-12-02', 'ticket': '0badc0ffee01', 'question': '[Q#7] does the fixture hold? opened again by hand?', 'why_it_blocks': 'fixture: it holds the lane', 'raised_by': 'proof', 'born_of': None, 'source': None, 'resolved': True, 'answer': None, 'answered_by': None, 'answered_at': None, 'spawned': [], 'withdrawn': {'duplicate_of': 'open-0fefabcd40fc', 'why': 'the same [Q#7], opened twice', 'by': 'caller class cc', 'at': '2026-12-02T21:22:14-07:00'}} open_for=['open-0fefabcd40fc']\n        another_ticket: withdraw refused — duplicate_of: open-eff67d08b313 is on '0badc0ffee02', not '0badc0ffee01'; a duplicate is on the same ticket\n        itself: withdraw refused — duplicate_of: a question is not a duplicate of itself\n        missing: withdraw refused — duplicate_of: no question 'open-000000000404' under /tmp/qwdinscratch.4026531836-1159058-vubktht5/CairnCommons/questions\n        already_resolved: withdraw refused — open-9e3f39b98ce0 is already resolved (2026-12-02T21:22:14-07:00); only an open question is withdrawn\n        keeper_withdrawn: withdraw refused — duplicate_of: open-9d775572c6cc is itself withdrawn; name the question that stands\n        blank_why: withdraw refused — why: what makes it a duplicate\n  PASS  each_bad_withdrawal_is_refused_and_writes_nothing\n        bad=[]\n  PASS  the_cli_withdraws_a_duplicate\n        rc=0 out='withdrawn: open-0c58314c7e3c (a duplicate of open-36b427b3f58b)\\n' err='' record={'id': 'open-0c58314c7e3c', 'date': '2026-12-02', 'ticket': '0badc0ffee01', 'question': '[Q#9] cli duplicate?', 'why_it_blocks': 'fixture: it holds the lane', 'raised_by': 'proof', 'born_of': None, 'source': None, 'resolved': True, 'answer': None, 'answered_by': None, 'answered_at': None, 'spawned': [], 'withdrawn': {'duplicate_of': 'open-36b427b3f58b', 'why': 'the same [Q#9], opened twice', 'by': 'caller class cc', 'at': '2026-12-02T21:22:14-07:00'}}\n\nall teeth green",
+      "wall_s": 0.252,
+      "stdout_tail": "  PASS  a_withdrawn_duplicate_leaves_the_open_list_unanswered\n        record={'id': 'open-c0beb28bd0dd', 'date': '2026-12-13', 'ticket': '0badc0ffee01', 'question': '[Q#7] does the fixture hold? opened again by hand?', 'why_it_blocks': 'fixture: it holds the lane', 'raised_by': 'proof', 'born_of': None, 'source': None, 'resolved': True, 'answer': None, 'answered_by': None, 'answered_at': None, 'spawned': [], 'withdrawn': {'duplicate_of': 'open-5914bc844fd7', 'why': 'the same [Q#7], opened twice', 'by': 'caller class gate', 'at': '2026-12-13T17:31:08-07:00'}} open_for=['open-5914bc844fd7']\n        another_ticket: withdraw refused — duplicate_of: open-86e492347678 is on '0badc0ffee02', not '0badc0ffee01'; a duplicate is on the same ticket\n        itself: withdraw refused — duplicate_of: a question is not a duplicate of itself\n        missing: withdraw refused — duplicate_of: no question 'open-000000000404' under /tmp/qwdinscratch.4026531836-3955777-2r_uduvn/CairnCommons/questions\n        already_resolved: withdraw refused — open-4f8935b02e80 is already resolved (2026-12-13T17:31:08-07:00); only an open question is withdrawn\n        keeper_withdrawn: withdraw refused — duplicate_of: open-c0beb28bd0dd is itself withdrawn; name the question that stands\n        blank_why: withdraw refused — why: what makes it a duplicate\n  PASS  each_bad_withdrawal_is_refused_and_writes_nothing\n        bad=[]\n  PASS  the_cli_withdraws_a_duplicate\n        rc=0 out='withdrawn: open-8c910e378505 (a duplicate of open-a4bf104dde31)\\n' err='' record={'id': 'open-8c910e378505', 'date': '2026-12-13', 'ticket': '0badc0ffee01', 'question': '[Q#9] cli duplicate?', 'why_it_blocks': 'fixture: it holds the lane', 'raised_by': 'proof', 'born_of': None, 'source': None, 'resolved': True, 'answer': None, 'answered_by': None, 'answered_at': None, 'spawned': [], 'withdrawn': {'duplicate_of': 'open-a4bf104dde31', 'why': 'the same [Q#9], opened twice', 'by': 'caller class gate', 'at': '2026-12-13T17:31:08-07:00'}}\n\nall teeth green",
       "stderr_tail": "",
       "teeth_green": [
         "a_withdrawn_duplicate_leaves_the_open_list_unanswered",
@@ -15,14 +16,24 @@
         "the_cli_withdraws_a_duplicate"
       ],
       "teeth_red": [],
-      "test": "test-54601cf3dcf3",
+      "test": "test-1bd265387be3",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "297e277dd7c2eb7c18da5dae0f85d8f79ecc51d7f74b4a195a341caad080f3e1",
@@ -31,12 +42,12 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-54601cf3dcf3",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1bd265387be3",
       "source_fingerprint": "6d6a78b4e060588844cf3bcf3b3c4bb36a77b4590fd36ab9c0d66e6b864609e1",
       "fingerprint_closure": [
         "cairn/tools/question/__init__.py",
@@ -45,20 +56,21 @@
         "cairn/tools/question/records.py"
       ],
       "reached": {
-        "cairn/devices/codemother": "7401b9f2e7b023e108520a790828071f6405b42f55591ec3abdebed0ff1274c7",
-        "cairn/devices/codemother/tools/commons_client": "86f2360eee5ab6fd2f8bfab94cbc75df078b2571c2d1dde17f4c98d6313ff55a",
-        "cairn/devices/tester": "d5f0a7f5e40acabcdb5d80f202c6121180dc44d0f45bd1d3303eaf8bb28d872b",
-        "cairn/tools/artifact": "39bc82024fe7c74f824f220c5a8c053153f53bd4017face0d82c68571b01da56",
-        "cairn/tools/base": "333c210278b7c238b7f515f85dd579a532024e1cb6e5b8985e08d8c3252ddd7d",
+        "cairn/devices/codemother": "80332eaf84db1605c1a6b4624eb23479a7913c60792781fb6c5c5a6005baf146",
+        "cairn/devices/codemother/tools/commons_client": "808c861b8114a8cff406cb647a2921c5a85b474dbeec7bbdd7cb6a1ef50e6873",
+        "cairn/devices/tester": "1546b6a0401e452caf519bea6d052f77b96fdfb004ade40974e56f0a7e3478ba",
+        "cairn/tools/artifact": "dca0036f927ebc1c0bfae7c4d96b269084503a8cabe65a7f8acfc8a682d70f37",
+        "cairn/tools/base": "934768c290ad45866a3a9e3314cf8a5746da452ea1393982f238d6ccd0b37b22",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
-        "cairn/tools/scratch": "2ada9608199a96e4c8ce9de2da5b1d348db429a2311e4cbfa8697696fd37096c",
-        "cairn/tools/system_word": "2f7b98d7dac6870a75ec1269e7b4235cfde8be35e21759f24443c25b884ed0be",
-        "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
+        "cairn/tools/commons_house": "47edd6725562e049039f5f2a336513b340468e3efb9943006d85fea98cd21535",
+        "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
+        "cairn/tools/system_word": "2df2df380738b7bcf1abb7ba35fc425cae2f795278d280db4d98088a6ca282e7",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1158887-8lul37fi/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3625692-mrw4y4c7/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -67,16 +79,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2979222400,
-          "disk_bytes": 3147161600,
-          "entries": 65093,
+          "bytes": 194752604,
+          "disk_bytes": 262049792,
+          "entries": 26757,
           "builds": 1,
-          "reuses": 1
+          "reuses": 997
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-54601cf3dcf3/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-1bd265387be3/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

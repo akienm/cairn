@@ -2,12 +2,12 @@
   {
     "claim": "proof test_a_close_over_a_diverged_repo_rebases_or_stops.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-14T00:56:30",
+    "date": "2026-12-14T04:51:23",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 1.779,
+      "wall_s": 2.083,
       "stdout_tail": "    diverged house rebased and pushed (rc 0, 0 ahead)\n  PASS  test_a_diverged_house_is_rebased_and_pushed_or_named\n    failed pull: rc 5, named, no crossing, 1 ahead, no rebase left open\n  PASS  test_a_pull_that_fails_stops_the_close_before_any_crossing\n    in sync: rc 0, crossed, both repos level with origin\n  PASS  test_a_repo_in_sync_closes_as_before\n    commit refused: rc 5, the record named, no crossing asked\n  PASS  test_a_commit_that_does_not_land_stops_prove_before_proveme\ngreen",
       "stderr_tail": "",
       "teeth_green": [
@@ -17,7 +17,7 @@
         "test_a_commit_that_does_not_land_stops_prove_before_proveme"
       ],
       "teeth_red": [],
-      "test": "test-c534490b4734",
+      "test": "test-0ad0811dbe36",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -43,12 +43,12 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c534490b4734",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-0ad0811dbe36",
       "scans": [
         "cairn/devices/cc/scripts/close.sh",
         "cairn/devices/cc/scripts/prove.sh",
@@ -64,13 +64,13 @@
         "cairn/devices/cc/scripts/sync_repo.sh"
       ],
       "reached": {
-        "cairn/devices/tester": "d1815717188149d7dcaa7a976193bcf46de9debf51dcf5bbefc9acf7774e697a",
+        "cairn/devices/tester": "dad1cccf0162501ba7aeb5d2822faf24d061c9bf2b98940f14813e94a3fbfcdc",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-490003-j2q9_pzh/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-748482-ohqqyvij/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -79,16 +79,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 195504189,
-          "disk_bytes": 263151616,
-          "entries": 26907,
+          "bytes": 195848965,
+          "disk_bytes": 263606272,
+          "entries": 26954,
           "builds": 1,
-          "reuses": 0
+          "reuses": 148
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c534490b4734/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-0ad0811dbe36/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

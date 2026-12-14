@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_prove_reads_a_sealed_red_hollow_as_red.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-14T00:57:19",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-14T04:53:18",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.066,
+      "wall_s": 0.094,
       "stdout_tail": "a hollow exiting 1 stops prove.sh with exit 8 and 'HOLLOW RED', its reasons shown\n  PASS  test_a_hollow_exiting_1_stops_the_prove_with_exit_8_hollow_red\na hollow exiting 2 or 124 stops prove.sh with exit 6 and 'HOLLOW DID NOT FINISH'\n  PASS  test_a_hollow_exiting_2_or_124_still_did_not_finish_with_exit_6\na hollow exiting 0 leaves prove.sh at exit 0\n  PASS  test_a_hollow_exiting_0_leaves_the_prove_at_exit_0",
       "stderr_tail": "",
       "teeth_green": [
@@ -16,7 +16,7 @@
         "test_a_hollow_exiting_0_leaves_the_prove_at_exit_0"
       ],
       "teeth_red": [],
-      "test": "test-99ae55f7e84f",
+      "test": "test-eca8b3c0562f",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -42,13 +42,12 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-99ae55f7e84f",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-eca8b3c0562f",
       "scans": [
         "cairn/devices/cc/scripts/prove.sh"
       ],
@@ -58,12 +57,12 @@
         "cairn/devices/cc/scripts/prove.sh"
       ],
       "reached": {
-        "cairn/devices/tester": "d1815717188149d7dcaa7a976193bcf46de9debf51dcf5bbefc9acf7774e697a"
+        "cairn/devices/tester": "dad1cccf0162501ba7aeb5d2822faf24d061c9bf2b98940f14813e94a3fbfcdc"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-492474-l8g6ax3e/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-748482-woio__f5/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -72,16 +71,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 195505603,
-          "disk_bytes": 263163904,
-          "entries": 26908,
+          "bytes": 195848965,
+          "disk_bytes": 263606272,
+          "entries": 26954,
           "builds": 1,
-          "reuses": 0
+          "reuses": 166
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-99ae55f7e84f/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-eca8b3c0562f/sealed"
       },
       "hollow": {
         "bcbd91dcaa7a": {
@@ -89,9 +88,6 @@
             "test_a_hollow_exiting_1_stops_the_prove_with_exit_8_hollow_red"
           ]
         }
-      },
-      "hollow_fingerprint": {
-        "bcbd91dcaa7a": "96ad49f6e7c19536c4a15c211d303e46e83b8de31e97f319f5360ea12c501941"
       },
       "hollow_anchor": {
         "bcbd91dcaa7a": {
@@ -102,6 +98,9 @@
           "verdict": "green",
           "reasons": []
         }
+      },
+      "hollow_fingerprint": {
+        "bcbd91dcaa7a": "96ad49f6e7c19536c4a15c211d303e46e83b8de31e97f319f5360ea12c501941"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

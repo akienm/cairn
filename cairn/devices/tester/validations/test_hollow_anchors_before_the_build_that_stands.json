@@ -1,29 +1,27 @@
 [
   {
     "claim": "proof test_hollow_anchors_before_the_build_that_stands.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-14T00:19:47",
+    "caller": "cairn test",
+    "date": "2026-12-14T00:30:30",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 8.128,
-      "stdout_tail": "        finally:\n            hollow.measure, cli.record_hollow = real_measure, real_record\n>       assert seen and seen[0].get(\"anchor\") == anchor, seen\nE       AssertionError: [{'anchor': {'anchor_rule': 'first-build-commit', 'anchor_journal': '7c295fff1e31edebdd5f9dbc4df9d36720b2df9e', 'anchor_first_build': '7c295fff1e31edebdd5f9dbc4df9d36720b2df9e', 'commit': '4ed7afad4328b95c69bdcfc4dc195f6b341d9728', ...}}]\nE       assert ([{'anchor': {'anchor_rule': 'first-build-commit', 'anchor_journal': '7c295fff1e31edebdd5f9dbc4df9d36720b2df9e', 'anchor_first_build': '7c295fff1e31edebdd5f9dbc4df9d36720b2df9e', 'commit': '4ed7afad4328b95c69bdcfc4dc195f6b341d9728', ...}}] and {'anchor_rule...41d9728', ...} == {'anchor_rule...5f6b341d9728'}\nE         \nE         Omitting 4 identical items, use -vv to show\nE         Left contains 2 more items:\nE         {'reasons': [], 'verdict': 'green'}\nE         Use -v to get more diff)\n\ntest_hollow_anchors_before_the_build_that_stands.py:287: AssertionError\n----------------------------- Captured stdout call -----------------------------\n  isolation: proofs/test_fixture.py none\n\nf1x7a4c40001: 1 file(s) measured · 0 hollow · 0 skipped · reverted to 4ed7afad4328 (first-build-commit)\nSEALED — hollow evidence landed on 0 of 1 standing validation(s) through the store's door.\n=========================== short test summary info ============================\nFAILED test_hollow_anchors_before_the_build_that_stands.py::test_the_reading_and_its_seal_carry_the_anchor_rule_and_both_candidates\n1 failed, 7 passed in 6.03s",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-404901-7zd2w3nc outlived its run under pid 404921 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-404901-7zd2w3nc --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-404901-e9nfbcn7 outlived its run under pid 404944 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "returncode": 0,
+      "wall_s": 8.268,
+      "stdout_tail": ".\n  ok   test_a_build_committed_before_its_journaled_crossing_is_reverted_to_its_parent\n.\n  ok   test_a_kickback_and_rebuild_reverts_to_before_the_rebuild_not_the_first_build\n.\n  ok   test_a_recross_with_no_build_between_keeps_the_build_it_followed\n.\n  ok   test_an_anchor_holding_every_file_raises_naming_the_anchor\n.\n  ok   test_the_reading_and_its_seal_carry_the_anchor_rule_and_both_candidates\n.\n  ok   test_the_live_anchors_of_68f5_and_c691_are_their_build_parents\n.\n  ok   test_off_the_charting_box_the_fixture_anchors_both_tickets\n.\n  ok   test_a_berth_that_moved_from_the_fixture_reds\n                                                                 [100%]\n8 passed in 6.13s",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-417686-hwbugbaw outlived its run under pid 417706 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-417686-hwbugbaw --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-417686-yo2ub_zu outlived its run under pid 417730 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
         "test_a_build_committed_before_its_journaled_crossing_is_reverted_to_its_parent",
         "test_a_kickback_and_rebuild_reverts_to_before_the_rebuild_not_the_first_build",
         "test_a_recross_with_no_build_between_keeps_the_build_it_followed",
         "test_an_anchor_holding_every_file_raises_naming_the_anchor",
+        "test_the_reading_and_its_seal_carry_the_anchor_rule_and_both_candidates",
         "test_the_live_anchors_of_68f5_and_c691_are_their_build_parents",
         "test_off_the_charting_box_the_fixture_anchors_both_tickets",
         "test_a_berth_that_moved_from_the_fixture_reds"
       ],
-      "teeth_red": [
-        "test_the_reading_and_its_seal_carry_the_anchor_rule_and_both_candidates",
-        "test_hollow_anchors_before_the_build_that_stands"
-      ],
-      "test": "test-825f1d2e5419",
+      "teeth_red": [],
+      "test": "test-2e6d16ac4328",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -43,19 +41,20 @@
         }
       },
       "conditions": {
-        "proof": "c9806b6e72370d7a0036827e4642fb397d89514b3678412a606d522a688215b8",
+        "proof": "3d47b47038878a7c5e6e077467a1793ae6cf64f7ea25aa1cc9decc40033c249e",
         "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 30,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-825f1d2e5419",
-      "source_fingerprint": "b91f1b5c0cc0a610fe70b2c1e98139685347761d669278c41618c6cb4d2b5aa5",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2e6d16ac4328",
+      "source_fingerprint": "90021d04b247b7abe408b884afa61e1e91dcd6f4ffd209ab08c6e291dcee41c2",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/cli.py",
@@ -110,7 +109,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-401919-fqor5nc4/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-417649-ghcq7hkv/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -121,25 +120,36 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 195455658,
+          "bytes": 195456412,
           "disk_bytes": 263065600,
           "entries": 26890,
           "builds": 1,
-          "reuses": 15
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-825f1d2e5419/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2e6d16ac4328/sealed"
       },
-      "reseal_ladder": {
+      "reseal_ruling": "af696cbaa7b8",
+      "reseal_closed": {
         "proof_sha256": "c9806b6e72370d7a0036827e4642fb397d89514b3678412a606d522a688215b8",
         "opened": "2026-12-14T00:19:47",
         "last_red": "2026-12-14T00:19:47",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-hollow-anchors-before-the-build-that-stands",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-14T00:30:30",
+        "closed_by": "cairn test --seal",
+        "closed_proof_sha256": "3d47b47038878a7c5e6e077467a1793ae6cf64f7ea25aa1cc9decc40033c249e"
+      },
+      "conditions_moved": {
+        "notified": "n-bd2da6bb17ed",
+        "changed": [
+          "env",
+          "proof"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -2,12 +2,12 @@
   {
     "claim": "proof test_a_subscriber_is_poked_when_presence_changes.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-13T15:14:32",
+    "date": "2026-12-14T07:05:42",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.59,
+      "wall_s": 0.597,
       "stdout_tail": "  ok   test_a_subscriber_is_poked_once_per_change_and_ask_answers_a_bool\n  ok   test_no_presence_verb_and_only_the_two_users_import_the_tool\n\nGREEN — 2/2",
       "stderr_tail": "",
       "teeth_green": [
@@ -15,7 +15,7 @@
         "test_no_presence_verb_and_only_the_two_users_import_the_tool"
       ],
       "teeth_red": [],
-      "test": "test-abb9717047c4",
+      "test": "test-68c76740cc3e",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -46,18 +46,18 @@
       },
       "killed": [
         {
-          "pid": 3834989,
+          "pid": 978574,
           "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
           "signal": "TERM"
         }
       ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-abb9717047c4",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-68c76740cc3e",
       "scans": [
         "cairn/**/*.py",
         "cairn/devices/system_rackmount/tools/presence/intention+why.json"
       ],
-      "source_fingerprint": "fd2bb6363b15461e45a39e5ec8bfdaf2698404535556e273c7f349a530860a75",
+      "source_fingerprint": "9d4b98146b1d252434053be9e2364dc7e033cc27857cc256e8c5ffb0652941cc",
       "fingerprint_closure": [
         "cairn/__init__.py",
         "cairn/devices/__init__.py",
@@ -91,6 +91,7 @@
         "cairn/devices/cairn/__main__.py",
         "cairn/devices/cairn/cycle.py",
         "cairn/devices/cairn/device.py",
+        "cairn/devices/cairn/groundloop/pulse.py",
         "cairn/devices/cairn/logs_sweep.py",
         "cairn/devices/cairn/machines/__init__.py",
         "cairn/devices/cairn/machines/bus/__init__.py",
@@ -142,6 +143,7 @@
         "cairn/devices/cairn/machines/bus/proofs/test_the_bus_names_its_host_through_the_system_device.py",
         "cairn/devices/cairn/machines/bus/proofs/test_the_bus_speaks_tcp.py",
         "cairn/devices/cairn/machines/bus/proofs/test_the_code_stamp_ignores_bins_records.py",
+        "cairn/devices/cairn/machines/bus/proofs/test_the_pulse_op_reaches_the_held_shim.py",
         "cairn/devices/cairn/machines/bus/proofs/test_two_shims_ask_each_other.py",
         "cairn/devices/cairn/machines/bus/proofs/test_verb.py",
         "cairn/devices/cairn/machines/bus/server.py",
@@ -175,7 +177,9 @@
         "cairn/devices/cairn/proofs/test_cairn_probes_report_to_the_watch.py",
         "cairn/devices/cairn/proofs/test_cairn_proofs_measure_only_cairn.py",
         "cairn/devices/cairn/proofs/test_cairn_takes_its_spawn_flags_from_the_helper.py",
+        "cairn/devices/cairn/proofs/test_cairns_list_asks_the_tester_for_each_tier.py",
         "cairn/devices/cairn/proofs/test_concurrent_collects_land_each_record_once.py",
+        "cairn/devices/cairn/proofs/test_one_test_tier_runs_per_slot.py",
         "cairn/devices/cairn/proofs/test_shutdown_ends_the_sessions_after_their_slates_then_stops.py",
         "cairn/devices/cairn/proofs/test_start_stop_restart_cycle_the_system.py",
         "cairn/devices/cairn/proofs/test_the_bare_outlinecheck_word_is_the_cairn_devices_shortcut.py",
@@ -220,6 +224,7 @@
         "cairn/devices/cc/proofs/test_memory_probe.py",
         "cairn/devices/cc/proofs/test_no_cc_proof_spawns_a_bare_bash.py",
         "cairn/devices/cc/proofs/test_prove_pushes_the_house_before_the_proveme_crossing.py",
+        "cairn/devices/cc/proofs/test_prove_reads_a_sealed_red_hollow_as_red.py",
         "cairn/devices/cc/proofs/test_sail_queues_the_ticket_at_codemothers_gates.py",
         "cairn/devices/cc/proofs/test_superclaude_installs_an_absent_claude.py",
         "cairn/devices/cc/proofs/test_superclaude_memory_scope.py",
@@ -363,8 +368,10 @@
         "cairn/devices/codemother/machines/clearance/proofs/test_fixtures_that_git_hashes_write_lf.py",
         "cairn/devices/codemother/machines/clearance/proofs/test_the_gate_crosses_with_the_askers_hand.py",
         "cairn/devices/codemother/machines/clearance/proofs/test_the_gate_names_a_quorum_validation.py",
+        "cairn/devices/codemother/machines/clearance/proofs/test_the_gate_reads_the_sealed_hollow_verdict.py",
         "cairn/devices/codemother/machines/clearance/proofs/test_the_gated_crossing_tooth_crosses_in_its_fixture_world.py",
         "cairn/devices/codemother/machines/clearance/proofs/test_the_proven_space_rule_follows_the_ticket_kind.py",
+        "cairn/devices/codemother/machines/clearance/proofs/test_the_retaken_hollows_carry_a_verdict.py",
         "cairn/devices/codemother/machines/commons/__init__.py",
         "cairn/devices/codemother/machines/commons/gate.py",
         "cairn/devices/codemother/machines/commons/one_writer.py",
@@ -797,6 +804,7 @@
         "cairn/devices/tester/proofs/test_a_seal_measures_what_the_commit_carries.py",
         "cairn/devices/tester/proofs/test_a_seal_over_stale_crlf_bytes_is_refused.py",
         "cairn/devices/tester/proofs/test_a_seal_records_what_it_reached.py",
+        "cairn/devices/tester/proofs/test_a_sealed_hollow_reading_carries_its_verdict.py",
         "cairn/devices/tester/proofs/test_a_sealed_runs_log_dir_survives_the_swap.py",
         "cairn/devices/tester/proofs/test_a_sealed_snapshot_leaves_waiting_metrics_behind.py",
         "cairn/devices/tester/proofs/test_a_siblings_green_does_not_clear_a_stale_proofs_trouble.py",
@@ -811,6 +819,7 @@
         "cairn/devices/tester/proofs/test_an_extensionless_module_loaded_by_path_is_in_the_seals_closure.py",
         "cairn/devices/tester/proofs/test_an_instance_seal_swaps_on_a_disk.py",
         "cairn/devices/tester/proofs/test_an_ownerless_proof_reseals_at_its_home.py",
+        "cairn/devices/tester/proofs/test_an_unmeasured_hollow_is_ticketed_once.py",
         "cairn/devices/tester/proofs/test_an_unseen_revert_notifies_the_operator.py",
         "cairn/devices/tester/proofs/test_cleanup_clears_an_outline_check_a_later_check_read.py",
         "cairn/devices/tester/proofs/test_cleanup_reaches_the_recheck_through_the_cli.py",
@@ -837,6 +846,7 @@
         "cairn/devices/tester/proofs/test_reseal_stages_clean_seals.py",
         "cairn/devices/tester/proofs/test_reseal_yellow_names_an_orphan_and_never_aborts_on_one_component.py",
         "cairn/devices/tester/proofs/test_reseal_yellow_reseals_yellow_and_its_dependents.py",
+        "cairn/devices/tester/proofs/test_run_every_proof_seals_each_and_tickets_reds.py",
         "cairn/devices/tester/proofs/test_rung_4_admits_the_union_of_declaring_code_seams.py",
         "cairn/devices/tester/proofs/test_rung_4_follows_a_renamed_proof.py",
         "cairn/devices/tester/proofs/test_rung_4_follows_the_ticket_kind.py",
@@ -875,6 +885,7 @@
         "cairn/devices/tester/proofs/test_the_tester_takes_its_reply.py",
         "cairn/devices/tester/proofs/test_the_tester_takes_its_spawn_flags_from_the_helper.py",
         "cairn/devices/tester/proofs/test_the_testers_proofs_reach_temp_only_through_the_scratch_door.py",
+        "cairn/devices/tester/proofs/test_the_weekly_run_rehollows_and_runs_this_boxs_proofs.py",
         "cairn/devices/tester/proofs/test_validation_store.py",
         "cairn/devices/tester/quorum.py",
         "cairn/devices/tester/reach/sitecustomize.py",
@@ -1142,6 +1153,7 @@
         "cairn/tools/base/proofs/test_a_crossing_runs_through_one_command.py",
         "cairn/tools/base/proofs/test_a_dead_proof_name_is_refused_at_proveme.py",
         "cairn/tools/base/proofs/test_a_device_answers_a_verb_for_a_machine_it_holds.py",
+        "cairn/tools/base/proofs/test_a_device_pulse_tells_the_bus_and_waits_on_nothing.py",
         "cairn/tools/base/proofs/test_a_due_scheduled_entry_fires_on_the_pulse.py",
         "cairn/tools/base/proofs/test_a_fixme_answer_binds_to_its_kick_back.py",
         "cairn/tools/base/proofs/test_a_hand_crossing_into_fixme_writes_its_list.py",
@@ -1257,6 +1269,7 @@
         "cairn/tools/base/proofs/test_watchme_spec.py",
         "cairn/tools/base/proofs/test_watchme_vocabulary.py",
         "cairn/tools/base/proofs/test_who_names_the_host_through_the_system_device.py",
+        "cairn/tools/base/pulse_entry.py",
         "cairn/tools/base/sail_record.py",
         "cairn/tools/base/scheduler.py",
         "cairn/tools/base/script_argv.py",
@@ -1547,22 +1560,22 @@
         "cairn/tools/windowless_spawn/windowless_spawn.py"
       ],
       "reached": {
-        "cairn/devices/cairn": "eebfa9f411af4e5f2e82f1c495a0219255ccfe0d566b82c4f0e6e4f94aa0f48b",
+        "cairn/devices/cairn": "ca3916efde16a2cfecf392f52bc0a651be1c15bfc80acc7d2c3f84941747ab9a",
         "cairn/devices/cairn/machines/ground_loop": "8358c324256b64ce0585380a1e9769862fd8b118e7ecb7a51e45fcdc36baf786",
         "cairn/devices/recovery/tools/house_root": "025c8f21d811e32a8cc9a01d3b3a1a72ec3c690a94680a48832f99b19460b53f",
-        "cairn/devices/system_rackmount/tools/host": "a1fc4f03112dbd4a560c4fcdddc025d2f3de98f1ffc33723bbdeddb1e93c7e09",
+        "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
         "cairn/devices/system_rackmount/tools/presence": "a70a0dfa5fc76f29356f30f368b347ab1b9f7f000496ba4c17e33e5c2eca4683",
-        "cairn/devices/tester": "1546b6a0401e452caf519bea6d052f77b96fdfb004ade40974e56f0a7e3478ba",
-        "cairn/tools/base": "73768d636b2c8b580a5908a41a06e7765af7be8e88150c07631e52ea430f22a6",
+        "cairn/devices/tester": "dad1cccf0162501ba7aeb5d2822faf24d061c9bf2b98940f14813e94a3fbfcdc",
+        "cairn/tools/base": "2508642b1a8ee351f572d403570d5d97354c2d07e3a7b07620baa8f399805790",
         "cairn/tools/bus_client": "24e3348f0ad27c43f112f9d363658f943143fb8234f7837e48f2a319ce55ec88",
         "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
-        "cairn/tools/system_word": "2df2df380738b7bcf1abb7ba35fc425cae2f795278d280db4d98088a6ca282e7",
+        "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3625692-dn5qbvyv/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-748482-39_m5qek/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 5,
@@ -1571,22 +1584,22 @@
             "devices/cairn/0/machines/ground_loop/flags/COMMAND_DO_NOT_RESTART.flag",
             "devices/cairn/0/machines/ground_loop/flags/COMMAND_EXIT.flag",
             "logs/ground_loop_nohup.log",
-            "logs/system_rackmount/0/20261213.221430.294093.SystemRackmountDevice.subscribe.json"
+            "logs/system_rackmount/0/20261214.140540.695450.SystemRackmountDevice.subscribe.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 194761413,
-          "disk_bytes": 262066176,
-          "entries": 26761,
+          "bytes": 195857773,
+          "disk_bytes": 263622656,
+          "entries": 26958,
           "builds": 1,
-          "reuses": 496
+          "reuses": 502
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-abb9717047c4/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-68c76740cc3e/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

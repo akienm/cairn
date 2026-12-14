@@ -792,7 +792,8 @@ class TesterDevice(BaseDevice):
         rate, and marking one seen. The inbox asks these verbs, never the store (RULE 1)."""
         return {**super().declared_verbs(), "run": self._handle_run,
                 "notices": self._handle_notices, "notice-seen": self._handle_notice_seen,
-                "exec": self._handle_exec, "reseal-yellow": self._handle_reseal_yellow}
+                "exec": self._handle_exec, "reseal-yellow": self._handle_reseal_yellow,
+                "run-every-proof": self._handle_run_every_proof}
 
     def _handle_reseal_yellow(self, envelope: dict) -> dict:
         """``reseal-yellow {root?}`` — reseal every yellow component and the dependents waiting
@@ -806,6 +807,19 @@ class TesterDevice(BaseDevice):
         try:
             return tiers.reseal_yellow(root=root)
         except (tiers.ResealYellowBusy, InspectRefused) as refused:
+            return {"refused": f"{type(refused).__name__}: {refused}"}
+
+    def _handle_run_every_proof(self, envelope: dict) -> dict:
+        """``run-every-proof {root?}`` — the daily tier (ticket cd40ac53f08a, outline 9.4.2.3.7.3;
+        ``tiers.run_every_proof``): every tracked proof re-run and sealed, one component at a
+        time, each committed before the next; reds and orphans go to the ticketer. It shares
+        reseal-yellow's lock, so a tier run already holding it replies ``{refused}`` and this
+        run ran nothing."""
+        from cairn.devices.tester import tiers
+        root = (envelope.get("body") or {}).get("root")
+        try:
+            return tiers.run_every_proof(root=root)
+        except tiers.ResealYellowBusy as refused:
             return {"refused": f"{type(refused).__name__}: {refused}"}
 
     def _handle_exec(self, envelope: dict) -> dict:

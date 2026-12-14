@@ -1,4 +1,4 @@
-"""tiers — the tester's reseal tiers: reseal every yellow component and its dependents when asked.
+"""tiers — the tester's reseal tiers: the hourly reseal of what is yellow, and the daily run of every proof.
 
 Ticket 810fb2fc4a15, outline 9.4.2.3.7.2 (the hourly tier). A component that passed its own
 proofs at commit is in service, YELLOW, until what depends on it is resealed (ticket
@@ -22,6 +22,18 @@ ee4e874a2d61). ``reseal_yellow`` is that reseal, reached over the bus as the tes
 
 CONVERGENCE (a labeled hypothesis, the ticket's constraint): a green reseal whose own fingerprint
 did not move leaves the component's seal digest where it was, so one run settles what it read.
+
+THE DAILY TIER (ticket cd40ac53f08a, outline 9.4.2.3.7.3: "Daily, in sleep: every proof").
+``run_every_proof`` is the same run over a different set: every tracked ``*/proofs/test_*.py``
+(``git ls-files``), sorted, each re-run through ``reseal_all(..., rerun_proven=True)`` — without
+that lane a proof whose seal stands proven answers unchanged at rung 1 and nothing runs, which is
+the hourly tier's set, not every proof. It shares this module's run: the ONE lock (a daily run and
+an hourly run never seal at once; either refuses the other by name and runs nothing), one
+component at a time, each component's reseals committed path-limited before the next. Its reds go
+to red_tickets.ticket_what_is_new with ``scan_orphans=True`` — a whole-tree run walks the tree for
+orphaned seals (outline 9.4.2.3.7.5) — and it records its wall time in its own record.
+A NOTRUN tooth is not this module's: it is ticket eb27604ab267's, in the tester's run_proof, and
+this run reports whatever reseal_all names.
 """
 from __future__ import annotations
 
@@ -34,16 +46,22 @@ from pathlib import Path
 
 from cairn.tools.windowless_spawn.windowless_spawn import windowless_kwargs
 
-LOCK_NAME = "reseal-yellow.lock"
+LOCK_NAME = "reseal-yellow.lock"   # the one tier lock: the daily run takes it too
 RECORD_NAME = "reseal-yellow.jsonl"
+DAILY_RECORD_NAME = "run-every-proof.jsonl"
 TICKET = "810fb2fc4a15"
+DAILY_TICKET = "cd40ac53f08a"
 JOURNAL = ".artifact-journal.jsonl"
 _PROOF_ENV = "CAIRN_TESTER_TEST_ID"
 _INSPECT_TIMEOUT = 600
 
 
 class ResealYellowBusy(RuntimeError):
-    """A reseal-yellow run already holds the lock; this one ran nothing."""
+    """A tier run (reseal-yellow or run-every-proof) already holds the lock; this one ran nothing.
+    The message names the run that was refused."""
+
+
+TierBusy = ResealYellowBusy
 
 
 def default_ticketer():
@@ -103,7 +121,7 @@ def _git(repo: Path, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, **windowless_kwargs())
 
 
-def _commit_component(repo: Path, comp: Path) -> str | None:
+def _commit_component(repo: Path, comp: Path, label: str = f"{TICKET} reseal-yellow") -> str | None:
     """Commit what this component's reseal changed — its validations and the journal — by path.
     Returns the sha, or None when nothing changed. A failed commit raises (Law 7)."""
     rel = comp.relative_to(repo).as_posix()
@@ -117,7 +135,7 @@ def _commit_component(repo: Path, comp: Path) -> str | None:
         raise RuntimeError(f"reseal-yellow could not stage {rel}: {add.stderr.strip()}")
     if _git(repo, "diff", "--cached", "--quiet", "--", *changed).returncode == 0:
         return None
-    done = _git(repo, "commit", "-q", "-m", f"{TICKET} reseal-yellow: {rel} resealed", "--", *changed)
+    done = _git(repo, "commit", "-q", "-m", f"{label}: {rel} resealed", "--", *changed)
     if done.returncode:
         raise RuntimeError(f"reseal-yellow could not commit {rel}: {(done.stderr or done.stdout).strip()}")
     return _git(repo, "rev-parse", "HEAD").stdout.strip()
@@ -128,6 +146,49 @@ def reseal_yellow(root=None, *, tester=None, raiser=None, ticketer=None, home=No
     """Reseal every yellow component's proofs and the dependents waiting on it (module doc).
     Returns {proofs: [{proof, verdict}], red, commits, batches, wall_seconds, refusals,
     orphans, failed}."""
+    def run():
+        report = ask_inspect(root)
+        census = _census(root)
+        return _run(yellow_proofs(report, census), census.parent, tester=tester, raiser=raiser,
+                    ticketer=ticketer, home=home, commit=commit, timeout=timeout,
+                    trouble_root=trouble_root, rerun_proven=True, scan_orphans=False,
+                    label=f"{TICKET} reseal-yellow", record=RECORD_NAME)
+    return _locked("reseal-yellow", home, run)
+
+
+def run_every_proof(root=None, *, tester=None, raiser=None, ticketer=None, home=None,
+                    commit: bool = True, timeout: int = 120, trouble_root=None) -> dict:
+    """The daily tier (ticket cd40ac53f08a, module doc): every tracked proof re-run and sealed,
+    component by component, under the one tier lock; reds and orphans go to the ticketer.
+    Returns the same reply as reseal_yellow."""
+    def run():
+        census = _census(root)
+        repo = census.parent
+        return _run(tracked_proofs(repo), repo, tester=tester, raiser=raiser, ticketer=ticketer,
+                    home=home, commit=commit, timeout=timeout, trouble_root=trouble_root,
+                    rerun_proven=True, scan_orphans=True,
+                    label=f"{DAILY_TICKET} run-every-proof", record=DAILY_RECORD_NAME)
+    return _locked("run-every-proof", home, run)
+
+
+def tracked_proofs(repo) -> list[Path]:
+    """Every proof git tracks in ``repo``: ``git ls-files '*/proofs/test_*.py'``, sorted. A
+    failed listing raises (Law 7): a run over an empty set would read as all green."""
+    repo = Path(repo)
+    listed = _git(repo, "ls-files", "--", "*/proofs/test_*.py")
+    if listed.returncode:
+        raise RuntimeError(f"run-every-proof could not list the proofs in {repo}: "
+                           f"{(listed.stderr or listed.stdout).strip()}")
+    return sorted((repo / line for line in listed.stdout.splitlines() if line.strip()),
+                  key=lambda p: p.as_posix())
+
+
+def _census(root) -> Path:
+    return Path(root) if root is not None else Path(__file__).resolve().parents[2]
+
+
+def _locked(name: str, home, run):
+    """Run ``run`` holding the one tier lock without waiting; a held lock refuses by name."""
     from cairn.tools.base import flock
     home = Path(home) if home is not None else _home()
     home.mkdir(parents=True, exist_ok=True)
@@ -135,21 +196,18 @@ def reseal_yellow(root=None, *, tester=None, raiser=None, ticketer=None, home=No
         try:
             flock.lock(held, block=False)
         except (BlockingIOError, OSError) as exc:
-            raise ResealYellowBusy(f"reseal-yellow is already running (lock {home / LOCK_NAME} is "
-                                   f"held); this run ran no proof") from exc
+            raise ResealYellowBusy(f"{name} refused: a tier run is already running (lock "
+                                   f"{home / LOCK_NAME} is held); this run ran no proof") from exc
         try:
-            return _run(root, tester=tester, raiser=raiser, ticketer=ticketer, home=home,
-                        commit=commit, timeout=timeout, trouble_root=trouble_root)
+            return run()
         finally:
             flock.unlock(held)
 
 
-def _run(root, *, tester, raiser, ticketer, home, commit, timeout, trouble_root) -> dict:
+def _run(proofs, repo, *, tester, raiser, ticketer, home, commit, timeout, trouble_root,
+         rerun_proven, scan_orphans, label, record) -> dict:
     from cairn.devices.tester import reseal as reseal_mod
-    report = ask_inspect(root)
-    census = Path(root) if root is not None else Path(__file__).resolve().parents[2]
-    repo = census.parent
-    proofs = yellow_proofs(report, census)
+    home = Path(home) if home is not None else _home()
     groups: dict[Path, list[Path]] = {}
     for p in proofs:
         groups.setdefault(p.parent.parent, []).append(p)
@@ -164,14 +222,14 @@ def _run(root, *, tester, raiser, ticketer, home, commit, timeout, trouble_root)
         try:
             if present:
                 out = reseal_mod.reseal_all(present, tester=tester, raiser=raiser, timeout=timeout,
-                                            trouble_root=trouble_root, rerun_proven=True,
+                                            trouble_root=trouble_root, rerun_proven=rerun_proven,
                                             order_root=repo)
                 results += out["results"]
                 refusals += out["refusals"]
         except Exception as exc:  # noqa: BLE001 — named in the reply, never swallowed
             failed.append({"component": rel, "error": f"{type(exc).__name__}: {exc}"})
         try:
-            sha = _commit_component(repo, comp) if commit else None
+            sha = _commit_component(repo, comp, label) if commit else None
         except Exception as exc:  # noqa: BLE001 — named in the reply, never swallowed
             failed.append({"component": rel, "error": f"commit: {type(exc).__name__}: {exc}"})
             sha = None
@@ -183,15 +241,16 @@ def _run(root, *, tester, raiser, ticketer, home, commit, timeout, trouble_root)
     # the reply names it for the asker, and the ticketer files it so it is not lost.
     raised = [{"kind": "failed", "path": f["component"], "keys": [f"failed:{f['component']}"],
                "why": f["error"]} for f in failed]
-    if red or orphans or raised:
-        (ticketer or default_ticketer())(results, scan_orphans=False, repo_root=repo,
+    # a whole-tree run always asks: its orphan scan is the ticketer's, and runs every time
+    if red or orphans or raised or scan_orphans:
+        (ticketer or default_ticketer())(results, scan_orphans=scan_orphans, repo_root=repo,
                                          orphans=orphans, failed=raised)
     wall = sum(b["seconds"] for b in batches)
     reply = {"proofs": [{"proof": _rel(r["proof"], repo), "verdict": _verdict(r)} for r in results],
              "red": red, "refusals": refusals, "commits": commits, "batches": batches,
              "wall_seconds": wall, "orphans": orphans, "failed": failed}
     if proofs:
-        with open(home / RECORD_NAME, "a", encoding="utf-8") as rec:
+        with open(home / record, "a", encoding="utf-8") as rec:
             rec.write(json.dumps({"at": datetime.now().isoformat(timespec="seconds"),
                                   "proofs": len(proofs), "components": len(batches),
                                   "red": len(red), "commits": len(commits),

@@ -213,6 +213,11 @@ def _hollow_run(args) -> int:
             # named (ticket e82df9037b9d): the reader can open exactly what was taken away.
             if finding.get("patches"):
                 anchor["patch"] = finding["patches"]
+            # THE RUN'S VERDICT AND REASONS ride the anchor too (ticket af696cbaa7b8): a red run
+            # sealed only its map, measured 2026-12-13 on c811a8b1b8c7, so the PROVED gate read
+            # the map as covered and crossed over the red. Beside the reading, never inside it.
+            anchor["verdict"] = finding["verdict"]
+            anchor["reasons"] = list(finding["reasons"])
             landed = record_hollow(str(REPO_ROOT / rel), finding["ticket"], reading, anchor=anchor)
             persisted += 1 if landed else 0
             if landed:

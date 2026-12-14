@@ -30,7 +30,8 @@ if str(_REPO) not in sys.path:
 
 from cairn.devices.db_domain.tools.client import store
 
-PROVES = {"3721d82be75c": {
+PROVES = {"6d146cd50272": {"1": "test_the_table_has_its_columns_and_indexes"},
+          "3721d82be75c": {
     "1": "test_the_table_has_its_columns_and_indexes",
     "2": "test_a_report_picks_up_what_waits",
     "3": "test_a_report_filters",

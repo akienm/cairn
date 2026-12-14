@@ -19,7 +19,8 @@ if str(ROOT) not in sys.path:
 
 CC = "cairn/tools/base"
 
-PROVES = {"6ea52477104b": {
+PROVES = {"e6967fff9972": {"1": "test_no_base_site_spawns_without_the_helper"},
+          "6ea52477104b": {
     "1": "test_no_base_site_spawns_without_the_helper",
     "2": "test_base_still_imports_and_names_the_helper_keywords",
 }}

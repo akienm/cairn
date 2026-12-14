@@ -33,7 +33,7 @@ TEN = [
     "cairn/tools/tree/proofs/test_tree_names_itself_the_one_tool.py",
 ]
 
-PROVES = {"e6ab8b228905": {"1": "each_of_the_ten_proofs_imports_bash_script_argv"},
+PROVES = {
     "d423852d0a68": {
         "1": "the_ast_scan_finds_no_argv_headed_by_a_bare_script_path",
         "2": "each_of_the_ten_proofs_imports_bash_script_argv",

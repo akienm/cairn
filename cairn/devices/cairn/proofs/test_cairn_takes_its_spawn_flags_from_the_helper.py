@@ -20,8 +20,7 @@ if str(ROOT) not in sys.path:
 
 CC = "cairn/devices/cairn"
 
-PROVES = {"160d7f2d6feb": {"1": "test_no_cairn_site_spawns_without_the_helper"},
-          "0b7151bb646d": {
+PROVES = {"0b7151bb646d": {
     "1": "test_no_cairn_site_spawns_without_the_helper",
     "2": "test_history_integrity_still_imports_and_names_the_helper_keywords",
 }}

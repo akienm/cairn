@@ -27,7 +27,7 @@ REPO = Path(__file__).resolve().parents[4]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
-PROVES = {
+PROVES = {"b20ff146c4ec": {"1": "clause_3_every_scratch_home_env_goes_through_home_env"},
     "3301915df481": {
         "2": "clause_2_the_status_tooth_ignores_the_callers_bus",
         "3": "clause_3_every_scratch_home_env_goes_through_home_env",

@@ -2,12 +2,12 @@
   {
     "claim": "proof test_chart_validate_runs_alongside_itself.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-14T06:34:44",
+    "date": "2026-12-14T16:41:03",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "red",
     "evidence": {
       "returncode": 1,
-      "wall_s": 1.686,
+      "wall_s": 1.653,
       "stdout_tail": "  FAIL test_two_concurrent_copies_both_stay_green: AssertionError: rcs=[1, 1] teeth=[]\n  ok   test_a_run_leaves_the_live_counts_unchanged\n  FAIL test_a_lone_copy_stays_green: AssertionError:     assert needle in str(err), \"refusal lacks %r: %s\" % (needle, err)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: refusal lacks 'validate_covers_the_build': validate packet refused — 1 lack(s), all named on this one pass (fix them together, then fire again):\n  - every_criterion_instrument_runs_on_the_sealer: \"the splitter is green under the tester's seal, twice\" (instrument 'python3 proofs/test_splitter.py, twice (composing the instrument of the hypothesis)') carries no command the sealer can start (a repo path head must be git mode 100755; else name its runner, e.g. bin/cairn test <proof>)\n\nRED",
       "stderr_tail": "",
       "teeth_green": [
@@ -17,7 +17,7 @@
         "test_two_concurrent_copies_both_stay_green",
         "test_a_lone_copy_stays_green"
       ],
-      "test": "test-8fe4a4da73ab",
+      "test": "test-81b5bad255cc",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -48,18 +48,18 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8fe4a4da73ab",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-81b5bad255cc",
       "source_fingerprint": "065793bf9581aebf08ac902594d0ba74c37f1c0f9bc4d30647ff4981e4e10277",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/validate/proofs/test_chart_validate_runs_alongside_itself.py"
       ],
       "reached": {
-        "cairn/devices/tester": "dad1cccf0162501ba7aeb5d2822faf24d061c9bf2b98940f14813e94a3fbfcdc"
+        "cairn/devices/tester": "69d7e80c7eef828714c09636ea0cb20dde6043f549956cd3df70d4b3cf56e90b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-748482-ngaa3l9p/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1557492-p3gwn1z0/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -68,22 +68,22 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 195848965,
-          "disk_bytes": 263606272,
-          "entries": 26954,
+          "bytes": 200149873,
+          "disk_bytes": 267939840,
+          "entries": 26978,
           "builds": 1,
-          "reuses": 363
+          "reuses": 362
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8fe4a4da73ab/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-81b5bad255cc/sealed"
       },
       "reseal_ladder": {
         "proof_sha256": "caa75258725d37cc08d132ad6b90fb192c0b34643d62a502ca939f99c4a21dbd",
         "opened": "2026-12-13T14:40:34",
-        "last_red": "2026-12-14T06:34:45",
-        "passes": 2,
+        "last_red": "2026-12-14T16:41:04",
+        "passes": 3,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-codemother-machines-validate-proofs-test-chart-validate-runs-alongside-itself",
         "ruling": null

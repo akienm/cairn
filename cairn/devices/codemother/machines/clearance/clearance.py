@@ -797,6 +797,33 @@ def hollow_lacks(ticket: dict, named, *, repo_root=None, seal_reader=None,
                     f"<deleted paths>`, then `cairn test --hollow {tid} --seal`",
                     proof=str(one), record=rec))
             continue
+        # THE RUN'S VERDICT IS READ BESIDE THE MAP (ticket cc2aa2dbd259). Measured 2026-12-13 on
+        # c811a8b1b8c7: the hollow run returned red (a file the decompose berth named was never
+        # written), every measured file had redded a tooth, and this rung read the map alone and
+        # crossed. Since af696cbaa7b8 the tester seals ``verdict`` and ``reasons`` in
+        # evidence.hollow_anchor[<ticket>]. A red verdict is a lack naming each unwritten or
+        # unplanned file; NO verdict is the named third state, 'legacy: no verdict' - never read
+        # as covered (Law 9), so a legacy seal cannot carry a new crossing and a re-take upgrades it.
+        anchor = ((seal.get("evidence") or {}).get("hollow_anchor") or {}).get(tid)
+        verdict = anchor.get("verdict") if isinstance(anchor, dict) else None
+        if verdict is None:
+            out.append(_lack(
+                tid, "hollow_verdict_legacy",
+                f"{path.name}'s hollow reading for {tid} carries the run's verdict",
+                "legacy: no verdict - the reading was sealed before the tester sealed the run's "
+                "verdict beside it, so nothing says whether the run that took it was green. FIX, "
+                f"one command: `cairn test --hollow {tid} --seal`",
+                proof=str(one)))
+        elif verdict != "green":
+            reasons = [str(r) for r in (anchor.get("reasons") or [])]
+            files = [r.split(": ", 1)[1].split(" ", 1)[0] for r in reasons
+                     if r.startswith(("unwritten: ", "unplanned: "))]
+            out.append(_lack(
+                tid, "hollow_verdict_red",
+                f"the hollow run sealed for {tid} returned green",
+                f"the sealed run returned {verdict}: " + "; ".join(reasons or ["no reason given"])
+                + f". FIX: write or name each file, then `cairn test --hollow {tid} --seal`",
+                proof=str(one), files=files, reasons=reasons))
         if not reading:
             # A READING THAT NAMES NO FILE MEASURED NOTHING, and the instrument says so
             # itself ("a measurement of the empty set is not a pass") — but until

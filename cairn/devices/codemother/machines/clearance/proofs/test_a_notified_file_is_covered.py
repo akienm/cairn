@@ -45,7 +45,8 @@ def _lacks(reading) -> list[dict]:
     clearance = importlib.import_module("cairn.devices.codemother.machines.clearance.clearance")
 
     def seal_reader(path, artifact=False):
-        return {"evidence": {"hollow": {_TID: reading}}}
+        return {"evidence": {"hollow": {_TID: reading},
+                             "hollow_anchor": {_TID: {"verdict": "green", "reasons": []}}}}
 
     ticket = {"id": _TID, "node_class": "code-seam"}
     return clearance.hollow_lacks(ticket, [_PROOF], repo_root=_REPO_ROOT,

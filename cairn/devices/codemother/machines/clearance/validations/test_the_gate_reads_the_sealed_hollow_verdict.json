@@ -2,23 +2,22 @@
   {
     "claim": "proof test_the_gate_reads_the_sealed_hollow_verdict.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-14T00:37:38",
+    "date": "2026-12-14T00:47:19",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.085,
-      "stdout_tail": "  FAIL test_c811s_red_seal_names_the_unwritten_file: AssertionError: ('hollow_verdict_red', [])\n  FAIL test_an_unplanned_reason_names_its_file: AssertionError: ('hollow_verdict_red', [])\n  ok   test_a_green_verdict_over_a_covered_reading_is_clean\n  FAIL test_a_verdictless_seal_is_legacy_and_cannot_cross: AssertionError: ('hollow_verdict_legacy', [])\nRED (3 failed)",
+      "returncode": 0,
+      "wall_s": 0.079,
+      "stdout_tail": "  ok   test_c811s_red_seal_names_the_unwritten_file\n  ok   test_an_unplanned_reason_names_its_file\n  ok   test_a_green_verdict_over_a_covered_reading_is_clean\n  ok   test_a_verdictless_seal_is_legacy_and_cannot_cross\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
-        "test_a_green_verdict_over_a_covered_reading_is_clean"
-      ],
-      "teeth_red": [
         "test_c811s_red_seal_names_the_unwritten_file",
         "test_an_unplanned_reason_names_its_file",
+        "test_a_green_verdict_over_a_covered_reading_is_clean",
         "test_a_verdictless_seal_is_legacy_and_cannot_cross"
       ],
-      "test": "test-524ecf7b7099",
+      "teeth_red": [],
+      "test": "test-00891e12907a",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -49,8 +48,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-524ecf7b7099",
-      "source_fingerprint": "66ef3d4d43bc2b80db4af533d034ee079c4dd86e8c5289184dbeb4246f4db48e",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-00891e12907a",
+      "source_fingerprint": "10e0bac1b674505d03e39a45bd6be4923865e6fab5b168c2bb213b11eddf1028",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/clearance/__init__.py",
         "cairn/devices/codemother/machines/clearance/clearance.py",
@@ -70,7 +69,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-434290-i9g124t6/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-452966-46ejopxb/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -79,25 +78,28 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 195464634,
-          "disk_bytes": 263077888,
-          "entries": 26892,
+          "bytes": 195482713,
+          "disk_bytes": 263110656,
+          "entries": 26899,
           "builds": 1,
-          "reuses": 0
+          "reuses": 17
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-524ecf7b7099/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-00891e12907a/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "0c12143e502980200001d6f24c7f239350095ecfaabb548bc57f4e7dba3523a2",
         "opened": "2026-12-14T00:37:39",
         "last_red": "2026-12-14T00:37:39",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-codemother-machines-clearance-proofs-test-the-gate-reads-the-sealed-hollow-verdict",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-14T00:47:19",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "0c12143e502980200001d6f24c7f239350095ecfaabb548bc57f4e7dba3523a2"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

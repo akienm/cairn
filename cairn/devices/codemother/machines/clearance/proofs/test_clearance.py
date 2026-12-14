@@ -230,6 +230,9 @@ from cairn.devices.codemother.machines.clearance import __main__ as _report
 from cairn.machines.learning_block.learning_block import trace_path, trace_root, write_trace
 from cairn.tools.scratch.scratch import scratch_dir
 from cairn.tools.validation_store.validation_store import persist_validation, record_hollow
+# Since cc2aa2dbd259 the gate reads the run's verdict beside the reading; a fixture seal of a
+# covered run carries a green one, never a weakened rule.
+_GREEN_RUN = {"verdict": "green", "reasons": []}
 
 
 # ══════════════════════════════════════════════════════════════════════════════════════
@@ -970,7 +973,7 @@ def _gated_crossing(tmp: str) -> dict:
     # injection and the boat's real ticket carries no crossings.
     _covering = _covering_proof("gated-crossing-rides", _OTHER_BOAT)
     _seal(_covering)
-    assert record_hollow(_covering, _OTHER_BOAT, {"thing.py": [_COVERED_TOOTH]}) is True
+    assert record_hollow(_covering, _OTHER_BOAT, {"thing.py": [_COVERED_TOOTH]}, anchor=_GREEN_RUN) is True
     import cairn.devices.codemother.machines.build_inspector.inspector as _insp
     import cairn.tools.base.transitions as _t
     # AND THE BOAT ITSELF CROSSES IN THE FIXTURE WORLD (2026-10-02, ticket 973574dddb77,
@@ -1764,7 +1767,7 @@ _COVERED_TID = "cover000000a"
 _COVERED_PROOF = _covering_proof("covered", _COVERED_TID)
 _seal(_COVERED_PROOF)
 assert record_hollow(_COVERED_PROOF, _COVERED_TID,
-                     {"thing.py": [_COVERED_TOOTH]}) is True, \
+                     {"thing.py": [_COVERED_TOOTH]}, anchor=_GREEN_RUN) is True, \
     "the hollow reading must land through the real door, or the admission tooth is hollow itself"
 
 
@@ -1851,12 +1854,12 @@ def test_a_seal_whose_FINGERPRINT_HAS_MOVED_is_refused_at_PROVED():
     tid = "moved00000a"
     stale = _covering_proof("fingerprint-moved", tid)
     _seal(stale)
-    assert record_hollow(stale, tid, {"thing.py": [_COVERED_TOOTH]}) is True
+    assert record_hollow(stale, tid, {"thing.py": [_COVERED_TOOTH]}, anchor=_GREEN_RUN) is True
     Path(stale).write_text(Path(stale).read_text(encoding="utf-8")
                            + "\n# the code moved under the seal\n", encoding="utf-8", newline="\n")
     fresh = _covering_proof("fingerprint-fresh", tid)
     _seal(fresh)
-    assert record_hollow(fresh, tid, {"thing.py": [_COVERED_TOOTH]}) is True
+    assert record_hollow(fresh, tid, {"thing.py": [_COVERED_TOOTH]}, anchor=_GREEN_RUN) is True
     with tempfile.TemporaryDirectory() as tmp:
         # The owner's ticket records the STALE proof; the crossing names the FRESH one.
         exc = _cross_to_proved(_covered_owner(tid, stale), tmp, boat=tid, proven_by=fresh)
@@ -1892,7 +1895,7 @@ def test_a_HOLLOW_FILE_in_the_reading_is_refused_and_the_refusal_NAMES_THE_FILE(
     tid = "hollowf0000a"
     proof = _covering_proof("hollow-file", tid)
     _seal(proof)
-    assert record_hollow(proof, tid, {"real.py": [_COVERED_TOOTH], "decorative.py": []}) is True
+    assert record_hollow(proof, tid, {"real.py": [_COVERED_TOOTH], "decorative.py": []}, anchor=_GREEN_RUN) is True
     with tempfile.TemporaryDirectory() as tmp:
         exc = _cross_to_proved(_covered_owner(tid, proof), tmp, boat=tid, proven_by=proof)
         assert isinstance(exc, _built("Uncovered")), f"a hollow file crossed to PROVED: {exc!r}"
@@ -1918,7 +1921,7 @@ def test_an_UNREADABLE_file_is_REFUSED_and_is_never_folded_into_hollow():
     proof = _covering_proof("unreadable", tid)
     _seal(proof)
     assert record_hollow(proof, tid, {"real.py": [_COVERED_TOOTH],
-                                      "broke.py": {"unreadable": ["proofs/test_broke.py"]}}) is True
+                                      "broke.py": {"unreadable": ["proofs/test_broke.py"]}}, anchor=_GREEN_RUN) is True
     lacks = _built("hollow_lacks")(_fixture_ticket(tid, proof), [proof],
                                    repo_root=Path(_REPO_ROOT))
     kinds = [one["kind"] for one in lacks]
@@ -1942,7 +1945,7 @@ def test_an_EMPTY_reading_is_REFUSED_as_nothing_measured_and_never_read_as_cover
     tid = "empty0read0a"
     proof = _covering_proof("emptyreading", tid)
     _seal(proof)
-    assert record_hollow(proof, tid, {}) is True
+    assert record_hollow(proof, tid, {}, anchor=_GREEN_RUN) is True
     lacks = _built("hollow_lacks")(_fixture_ticket(tid, proof), [proof],
                                    repo_root=Path(_REPO_ROOT))
     kinds = [one["kind"] for one in lacks]
@@ -2219,7 +2222,7 @@ def test_A_HOLLOW_READING_SURVIVES_A_RESEAL_OF_THE_SAME_CODE_AND_ONLY_THAT():
     tid = "survive0000a"
     proof = _covering_proof("survives-reseal", tid)
     _seal(proof)
-    assert record_hollow(proof, tid, {"thing.py": [_COVERED_TOOTH]}) is True
+    assert record_hollow(proof, tid, {"thing.py": [_COVERED_TOOTH]}, anchor=_GREEN_RUN) is True
 
     def _hollow_now():
         from cairn.tools.base.validation import latest_seal

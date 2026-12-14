@@ -1,4 +1,4 @@
-"""tiers — the tester's reseal tiers: the hourly reseal of what is yellow, and the daily run of every proof.
+"""tiers — the tester's reseal tiers: the hourly reseal of what is yellow, the daily run of every proof, and the weekly run.
 
 Ticket 810fb2fc4a15, outline 9.4.2.3.7.2 (the hourly tier). A component that passed its own
 proofs at commit is in service, YELLOW, until what depends on it is resealed (ticket
@@ -34,6 +34,24 @@ to red_tickets.ticket_what_is_new with ``scan_orphans=True`` — a whole-tree ru
 orphaned seals (outline 9.4.2.3.7.5) — and it records its wall time in its own record.
 A NOTRUN tooth is not this module's: it is ticket eb27604ab267's, in the tester's run_proof, and
 this run reports whatever reseal_all names.
+
+THE WEEKLY TIER (ticket 346c75c2f8b7, outline 9.4.2.3.7.4). ``weekly_run`` holds the same lock and
+runs two parts. PART 1 re-takes every standing hollow: each proof whose standing seal carries
+``evidence.hollow[ticket]`` is grouped by that ticket, and the ticket's hollow is measured again over
+its proofs through hollow.measure (a reading taken in a scratch worktree; it seals nothing). A
+reading that names a hollow file now (a file the ticket built whose reversion reds no declared tooth:
+the proof no longer refuses a hollow build; outline 9.4.2.3.8, "any other empty hollow is red", and a
+plan-approved build reads green inside hollow.measure) is a red on each of those proofs. A reading
+red for any other reason (a proof that never ran when its subject was taken away), or one that
+cannot be taken (HollowUnmeasurable, or anything raised), is ``unmeasured``: named in the reply and the record,
+never as green and never ticketed: "could not be measured" is not "red" either (Law 3). PART 2 is
+the daily run's set on this box, re-run and sealed through reseal_all, so each box's weekly run is
+its own and the box's tester stays the one sealer (9.4.2.3.3.1). Then the ticketer, once, with the
+orphan scan on: part 1's reds ride the same call as part 2's results, so a proof red both ways is
+one red_keys entry and one ticket (red_tickets keys one ticket per proof).
+COST (a labeled hypothesis, measured only in part): 182 tickets carried a standing hollow over 199
+of 1112 tracked proofs on 2026-12-13, and one hollow re-take costs one baseline plus one pass per
+file over its proofs, so part 1 is hours on this corpus; weekly, in sleep, is where that fits.
 """
 from __future__ import annotations
 
@@ -51,6 +69,8 @@ RECORD_NAME = "reseal-yellow.jsonl"
 DAILY_RECORD_NAME = "run-every-proof.jsonl"
 TICKET = "810fb2fc4a15"
 DAILY_TICKET = "cd40ac53f08a"
+WEEKLY_RECORD_NAME = "weekly-run.jsonl"
+WEEKLY_TICKET = "346c75c2f8b7"
 JOURNAL = ".artifact-journal.jsonl"
 _PROOF_ENV = "CAIRN_TESTER_TEST_ID"
 _INSPECT_TIMEOUT = 600
@@ -171,6 +191,78 @@ def run_every_proof(root=None, *, tester=None, raiser=None, ticketer=None, home=
     return _locked("run-every-proof", home, run)
 
 
+def weekly_run(root=None, *, tester=None, raiser=None, ticketer=None, hollower=None, home=None,
+               commit: bool = True, timeout: int = 120, trouble_root=None) -> dict:
+    """The weekly tier (ticket 346c75c2f8b7, module doc): part 1 re-takes every standing hollow,
+    part 2 re-runs and seals every proof this box tracks, then the ticketer once with the orphan
+    scan on. ``hollower(ticket, proofs) -> finding`` is hollow.measure's reading (default).
+    Returns the daily run's reply plus ``hollows`` [{ticket, proofs, verdict, hollow|why}] and
+    ``hollow_red`` (the proofs part 1 found red)."""
+    def run():
+        census = _census(root)
+        repo = census.parent
+        proofs = tracked_proofs(repo)
+        hollows = rehollow(proofs, repo, hollower or default_hollower(repo, timeout))
+        also = [{"proof": str(p), "outcome": "red",
+                 "teeth_red": [f"hollow:{h['ticket']}:{f}" for f in h.get("hollow") or ["*"]]}
+                for h in hollows if h["verdict"] == "red" for p in h["proofs"]]
+        reply = _run(proofs, repo, tester=tester, raiser=raiser, ticketer=ticketer, home=home,
+                     commit=commit, timeout=timeout, trouble_root=trouble_root,
+                     rerun_proven=True, scan_orphans=True,
+                     label=f"{WEEKLY_TICKET} weekly-run", record=WEEKLY_RECORD_NAME, also=also,
+                     note={"hollows": len(hollows),
+                           "hollow_red": sum(h["verdict"] == "red" for h in hollows),
+                           "hollow_unmeasured": sum(h["verdict"] == "unmeasured" for h in hollows)})
+        reply["hollows"] = hollows
+        reply["hollow_red"] = sorted({_rel(r["proof"], repo) for r in also})
+        return reply
+    return _locked("weekly-run", home, run)
+
+
+def standing_hollows(proofs) -> dict[str, list[Path]]:
+    """{ticket: [proofs]} for every proof whose standing seal carries a hollow reading of that
+    ticket (reseal.hollow_tickets: the reading rides the seal only while its fingerprint holds)."""
+    from cairn.devices.tester.reseal import hollow_tickets
+    by: dict[str, list[Path]] = {}
+    for p in proofs:
+        for tid in sorted(hollow_tickets(p)):
+            by.setdefault(tid, []).append(Path(p))
+    return by
+
+
+def rehollow(proofs, repo: Path, hollower) -> list[dict]:
+    """Part 1: re-take each standing hollow, ticket by ticket in sorted order. A red reading is a
+    red; one that raises is ``unmeasured`` with its why, and the run goes on (Law 7: named)."""
+    out = []
+    for tid, group in sorted(standing_hollows(proofs).items()):
+        rels = [_rel(p, repo) for p in group]
+        try:
+            finding = hollower(tid, group)
+        except Exception as exc:  # noqa: BLE001 — named in the reply, never read as green
+            out.append({"ticket": tid, "proofs": rels, "verdict": "unmeasured",
+                        "why": f"{type(exc).__name__}: {exc}"})
+            continue
+        hollow = list(finding.get("hollow") or [])
+        if hollow:   # files whose reversion reds no tooth: the proofs pass a hollow build
+            out.append({"ticket": tid, "proofs": rels, "verdict": "red", "hollow": hollow})
+        elif str(finding.get("verdict")).lower() == "green":
+            out.append({"ticket": tid, "proofs": rels, "verdict": "green", "hollow": []})
+        else:        # red for another reason (unran, all skipped): the reading says nothing
+            out.append({"ticket": tid, "proofs": rels, "verdict": "unmeasured",
+                        "why": "; ".join(finding.get("reasons") or []) or "red with no hollow file"})
+    return out
+
+
+def default_hollower(repo: Path, timeout: int = 120):
+    """hollow.measure over the named proofs: a reading in a scratch worktree that seals nothing,
+    resolved at call time."""
+    def measure(tid: str, proofs) -> dict:
+        from cairn.devices.tester import hollow
+        return hollow.measure(tid, repo_root=Path(repo), timeout=timeout,
+                              proofs=[str(p) for p in proofs])
+    return measure
+
+
 def tracked_proofs(repo) -> list[Path]:
     """Every proof git tracks in ``repo``: ``git ls-files '*/proofs/test_*.py'``, sorted. A
     failed listing raises (Law 7): a run over an empty set would read as all green."""
@@ -205,7 +297,7 @@ def _locked(name: str, home, run):
 
 
 def _run(proofs, repo, *, tester, raiser, ticketer, home, commit, timeout, trouble_root,
-         rerun_proven, scan_orphans, label, record) -> dict:
+         rerun_proven, scan_orphans, label, record, also=(), note=None) -> dict:
     from cairn.devices.tester import reseal as reseal_mod
     home = Path(home) if home is not None else _home()
     groups: dict[Path, list[Path]] = {}
@@ -242,8 +334,10 @@ def _run(proofs, repo, *, tester, raiser, ticketer, home, commit, timeout, troub
     raised = [{"kind": "failed", "path": f["component"], "keys": [f"failed:{f['component']}"],
                "why": f["error"]} for f in failed]
     # a whole-tree run always asks: its orphan scan is the ticketer's, and runs every time
-    if red or orphans or raised or scan_orphans:
-        (ticketer or default_ticketer())(results, scan_orphans=scan_orphans, repo_root=repo,
+    # ``also``: reds a run found outside reseal_all (the weekly run's hollow re-takes), handed
+    # in the same call so a proof red both ways is one ticket
+    if red or orphans or raised or scan_orphans or also:
+        (ticketer or default_ticketer())(results + list(also), scan_orphans=scan_orphans, repo_root=repo,
                                          orphans=orphans, failed=raised)
     wall = sum(b["seconds"] for b in batches)
     reply = {"proofs": [{"proof": _rel(r["proof"], repo), "verdict": _verdict(r)} for r in results],
@@ -255,7 +349,7 @@ def _run(proofs, repo, *, tester, raiser, ticketer, home, commit, timeout, troub
                                   "proofs": len(proofs), "components": len(batches),
                                   "red": len(red), "commits": len(commits),
                                   "orphans": len(orphans), "failed": len(failed),
-                                  "wall_seconds": wall}) + "\n")
+                                  "wall_seconds": wall, **(note or {})}) + "\n")
     return reply
 
 

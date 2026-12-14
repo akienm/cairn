@@ -793,7 +793,8 @@ class TesterDevice(BaseDevice):
         return {**super().declared_verbs(), "run": self._handle_run,
                 "notices": self._handle_notices, "notice-seen": self._handle_notice_seen,
                 "exec": self._handle_exec, "reseal-yellow": self._handle_reseal_yellow,
-                "run-every-proof": self._handle_run_every_proof}
+                "run-every-proof": self._handle_run_every_proof,
+                "weekly-run": self._handle_weekly_run}
 
     def _handle_reseal_yellow(self, envelope: dict) -> dict:
         """``reseal-yellow {root?}`` — reseal every yellow component and the dependents waiting
@@ -819,6 +820,19 @@ class TesterDevice(BaseDevice):
         root = (envelope.get("body") or {}).get("root")
         try:
             return tiers.run_every_proof(root=root)
+        except tiers.ResealYellowBusy as refused:
+            return {"refused": f"{type(refused).__name__}: {refused}"}
+
+    def _handle_weekly_run(self, envelope: dict) -> dict:
+        """``weekly-run {root?}`` — the weekly tier (ticket 346c75c2f8b7, outline 9.4.2.3.7.4;
+        ``tiers.weekly_run``): every standing hollow re-taken (a hollow build that now passes its
+        proof is a red), then every proof this box can run re-run and sealed through reseal_all,
+        then the ticketer with the orphan scan on. It shares the one tier lock, so a tier run
+        already holding it replies ``{refused}`` and this run ran nothing."""
+        from cairn.devices.tester import tiers
+        root = (envelope.get("body") or {}).get("root")
+        try:
+            return tiers.weekly_run(root=root)
         except tiers.ResealYellowBusy as refused:
             return {"refused": f"{type(refused).__name__}: {refused}"}
 

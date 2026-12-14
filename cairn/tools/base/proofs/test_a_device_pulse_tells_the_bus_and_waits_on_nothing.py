@@ -50,6 +50,7 @@ PROVES = {"4d4ac5963fdc": {
     "6": "test_the_cairn_pulse_is_the_entry_call_and_nothing_else",
     "7": "test_each_outcome_is_pinned_red_first_where_it_lives",
 }}
+SCANS = ["cairn/devices/cairn/machines/ground_loop/heartbeat.py"]
 
 DEVICE = "testing-4d4a-device"
 

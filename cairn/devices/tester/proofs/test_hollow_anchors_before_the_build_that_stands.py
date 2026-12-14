@@ -284,7 +284,10 @@ def test_the_reading_and_its_seal_carry_the_anchor_rule_and_both_candidates():
         cli._hollow_run(argparse.Namespace(hollow=FIXTURE, timeout=60, quiet=True, seal=True))
     finally:
         hollow.measure, cli.record_hollow = real_measure, real_record
-    assert seen and seen[0].get("anchor") == anchor, seen
+    got = (seen[0].get("anchor") if seen else None) or {}
+    assert {k: got.get(k) for k in anchor} == anchor, seen
+    # Since af696cbaa7b8 the run's verdict and reasons ride the anchor beside these four keys.
+    assert got.get("verdict") == "green" and got.get("reasons") == [], seen
 
 
 # hollow.writes_to for each ticket, read on akiendelllinux 2026-11-13 (the boxes without the

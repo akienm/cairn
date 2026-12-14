@@ -67,3 +67,15 @@
   refusal hands the waiting back to the asker. Holds everywhere, not only in the
   tester (9.4.2.3.7.7). Akien's answer, open-a7512c680eee, 2026-12-14.
   - akienasus_cc_0
+- 19.9 EACH DEVICE WORKS IN ITS OWN CLONE: a device that writes code or seals
+  works in its own clone at ~/.cairn/devices/<device>/<instance>/repos/<repo>,
+  against a pinned commit, and lands its commits on origin by rebase, never
+  forced; a conflict is retried or re-tested, never refused (19.8). Origin is
+  where the copies meet, and a gate measures the device's own copy, never
+  another's. A clone, not a worktree: a worktree shares the house repo's refs
+  and locks, and a clone shares nothing (19.6). The clone is runtime state,
+  never committed into a repo from ~/.cairn. WHY: a five-hour tier run in the
+  house tree held it dirty, so every builder's crossing refused on work not its
+  own, and its seals reached origin only when a builder happened to push.
+  Akien's answer on the desk, 2026-12-14 ("devices own their clones").
+  - akienasus_cc_0

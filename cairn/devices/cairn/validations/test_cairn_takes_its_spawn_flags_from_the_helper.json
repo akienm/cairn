@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_cairn_takes_its_spawn_flags_from_the_helper.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-13T12:28:09",
+    "caller": "cairn test",
+    "date": "2026-12-13T20:38:00",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "red",
     "evidence": {
       "returncode": 1,
-      "wall_s": 0.07,
+      "wall_s": 0.066,
       "stdout_tail": "  PASS  test_history_integrity_still_imports_and_names_the_helper_keywords\n  FAIL  test_no_cairn_site_spawns_without_the_helper: AssertionError: a cairn site spawns without the helper's keywords:\ncairn/devices/cairn/cycle.py: spawns or builds a flag set without taking keywords from the helper\ncairn/devices/cairn/cycle.py: hand-builds start_new_session=True\n\n1/2 green",
       "stderr_tail": "",
       "teeth_green": [
@@ -16,7 +16,7 @@
       "teeth_red": [
         "test_no_cairn_site_spawns_without_the_helper"
       ],
-      "test": "test-f79c918f6f39",
+      "test": "test-bf45cd7f8066",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -36,19 +36,20 @@
         }
       },
       "conditions": {
-        "proof": "f12978e89fb22ff39adc461d29361a21000e32495e9a67601e7b08ffc5a1ba4b",
+        "proof": "8dae4da5fb6e7bcfdbd5def3f265935f2b48a1540793d2c981020e7b0558ed17",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-f79c918f6f39",
-      "source_fingerprint": "8f0e04807f13aa17c91ba9f463b0a4dc94369f79e44a3bb7180f09845bff36a7",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-bf45cd7f8066",
+      "source_fingerprint": "e92470d5b36b65e6d3e703a7324bd0a24c7a71288a691ea01a4cd6805b93591f",
       "fingerprint_closure": [
         "cairn/devices/cairn/__init__.py",
         "cairn/devices/cairn/probes/history_integrity.py",
@@ -56,13 +57,13 @@
       ],
       "reached": {
         "cairn/devices/tester": "1546b6a0401e452caf519bea6d052f77b96fdfb004ade40974e56f0a7e3478ba",
-        "cairn/tools/base": "73768d636b2c8b580a5908a41a06e7765af7be8e88150c07631e52ea430f22a6",
+        "cairn/tools/base": "ee62144fcc8b7bf9662c1cff91b52db0d24b74c47ec99618a9d34d615b46b578",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3625692-7jj9xx6y/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-93643-p5k8v1fb/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -71,44 +72,25 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 194752604,
-          "disk_bytes": 262045696,
-          "entries": 26757,
+          "bytes": 195243087,
+          "disk_bytes": 262721536,
+          "entries": 26824,
           "builds": 1,
-          "reuses": 66
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-f79c918f6f39/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-bf45cd7f8066/sealed"
       },
       "reseal_ladder": {
-        "proof_sha256": "f12978e89fb22ff39adc461d29361a21000e32495e9a67601e7b08ffc5a1ba4b",
+        "proof_sha256": "8dae4da5fb6e7bcfdbd5def3f265935f2b48a1540793d2c981020e7b0558ed17",
         "opened": "2026-12-13T10:08:46",
         "last_red": "2026-12-13T12:28:10",
         "passes": 2,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-cairn-proofs-test-cairn-takes-its-spawn-flags-from-the-helper",
-        "ruling": null
-      },
-      "hollow": {
-        "0b7151bb646d": {
-          "cairn/devices/cairn/probes/history_integrity.py": [
-            "test_history_integrity_still_imports_and_names_the_helper_keywords",
-            "test_no_cairn_site_spawns_without_the_helper"
-          ]
-        }
-      },
-      "hollow_anchor": {
-        "0b7151bb646d": {
-          "anchor_rule": "journal",
-          "anchor_journal": "f002207251622d49d0d6a572c135e31431106dbb",
-          "anchor_first_build": "99a6209a8cac8f5adbf34e6bea32b7c4c0c53813",
-          "commit": "f002207251622d49d0d6a572c135e31431106dbb"
-        }
-      },
-      "hollow_fingerprint": {
-        "0b7151bb646d": "8f0e04807f13aa17c91ba9f463b0a4dc94369f79e44a3bb7180f09845bff36a7"
+        "ruling": "160d7f2d6feb"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

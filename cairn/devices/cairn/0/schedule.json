@@ -1,15 +1,15 @@
 [
   {
+    "name": "sleep",
+    "cadence": "hourly",
+    "verb": "sleep-check",
+    "why": "Outline 5.3.3.1 and 5.9.3.2: sleep is one entry on Cairn's list. Hourly is how often the sleep decision is asked; the decision itself keeps the 23:00 clock and its quiet and away overrides (5.3.3.4). Daily proofs ride inside it (9.4.2.3.7.3; ticket c811a8b1b8c7). Listed before test-tier-hourly: the shim serves in list order, so in one slot the daily is asked first and the hourly yields to it (ticket 7f744cd1da4b)."
+  },
+  {
     "name": "test-tier-hourly",
     "cadence": "hourly",
     "verb": "ask-tester-reseal-yellow",
     "why": "Outline 9.4.2.3.7.2: hourly, the tester reseals every yellow component and the dependents waiting on it. Cairn asks; the tester runs (ticket c811a8b1b8c7)."
-  },
-  {
-    "name": "sleep",
-    "cadence": "hourly",
-    "verb": "sleep-check",
-    "why": "Outline 5.3.3.1 and 5.9.3.2: sleep is one entry on Cairn's list. Hourly is how often the sleep decision is asked; the decision itself keeps the 23:00 clock and its quiet and away overrides (5.3.3.4). Daily proofs ride inside it (9.4.2.3.7.3; ticket c811a8b1b8c7)."
   },
   {
     "name": "test-tier-weekly",

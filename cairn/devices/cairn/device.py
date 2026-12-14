@@ -98,7 +98,21 @@ class CairnDevice(BaseDevice):
 
     def _handle_ask_reseal_yellow(self, envelope: dict) -> dict:
         """The hourly tier (9.4.2.3.7.2): ask the tester to reseal yellow. Cairn asks; the tester
-        runs. The entry ``test-tier-hourly`` in this instance's schedule.json pokes it."""
+        runs. The entry ``test-tier-hourly`` in this instance's schedule.json pokes it.
+
+        ONE TIER PER SLOT (ticket 7f744cd1da4b). The daily and the hourly share the tester's one
+        tier lock, so on 2026-12-14 00:00 the hourly took it and the daily was refused. Sleep is
+        served first now (schedule.json order), and while a daily ask is still in flight in this
+        process the hourly yields and asks nothing: the daily's set (every proof) holds every
+        yellow, so the yielded hourly loses no reseal."""
+        with self._asks_lock:
+            running = next((k for k, a in self._asks.items() if a.get("tier") == "daily"), None)
+        if running is not None:
+            body = (envelope or {}).get("body") or {}
+            self.emit("hourly_yielded", pointer=running, values={"slot": body.get("slot")})
+            return {"asked": None, "tier": "hourly", "to": self.TESTER,
+                    "scheduled": body.get("scheduled"), "slot": body.get("slot"),
+                    "outcome": "yielded", "to_daily": running}
         return self._ask_tester("reseal-yellow", "hourly", envelope)
 
     def _handle_ask_weekly_run(self, envelope: dict) -> dict:

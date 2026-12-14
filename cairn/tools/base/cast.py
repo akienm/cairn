@@ -64,13 +64,14 @@ def machine_casts(commons_root: Path) -> frozenset[str]:
     as it did before this existed (the sweep reports, it never fails)."""
     import os
     import subprocess
+    from cairn.tools.windowless_spawn.windowless_spawn import windowless_kwargs
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     try:
         out = subprocess.run(
             ["git", "-C", str(commons_root), "log", "--grep", _MACHINE_TRAILER, "--fixed-strings",
              "--diff-filter=A", "--name-only", "--format=%x00%s"],
             capture_output=True, text=True, encoding="utf-8", errors="replace", env=env,
-            timeout=120)
+            timeout=120, **windowless_kwargs())
     except (OSError, subprocess.SubprocessError):
         return frozenset()
     if out.returncode != 0:

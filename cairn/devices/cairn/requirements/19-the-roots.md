@@ -59,3 +59,11 @@
   facing has a ceiling below its threshold, so it always asks. Thresholds are per
   gate; when derivation and experience disagree, the gate asks Akien. "How does
   this learn?" is asked of every component.
+- 19.8 A BUSY GATE QUEUES, IT DOES NOT REFUSE: a component asked for work while
+  it is doing other work takes the ask, says it is queued, and does it in turn.
+  A refusal is for an ask that is wrong, never for one that came at a busy
+  moment. Gates exist so work flows cooperatively through them. WHY: CP4 (19.3.4)
+  is won by making life easier for the components we interact with; a busy
+  refusal hands the waiting back to the asker. Holds everywhere, not only in the
+  tester (9.4.2.3.7.7). Akien's answer, open-a7512c680eee, 2026-12-14.
+  - akienasus_cc_0

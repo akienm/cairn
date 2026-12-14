@@ -251,6 +251,16 @@
           the tooth changes, and a tooth change carries that decision in
           the same act (corrosion, 17.11.6). A tooth a hollow build
           could pass is worthless at every tier (Law 8).
+        - 9.4.2.3.7.7 A tier ask that finds a run in progress is queued, never
+          refused: the tester receipts it, answers that it is queued, and
+          runs it when the lock frees, so a queued daily runs as soon as the
+          hourly before it ends. Once a run starts it is automated to the
+          end; the only judgement is the eval of its reds at the end
+          (9.4.2.3.7.6). WHY: the tester exists to manage the testing, so a
+          caller says "please take care of this" and is done; a refusal
+          because another run is in progress puts that work back on the
+          caller (19.8). Akien's answer, open-a7512c680eee, 2026-12-14.
+          - akienasus_cc_0
       - 9.4.2.3.8 A proof that cannot go red without its build (its hollow is
         empty) stands only on Akien's answered approval, recorded as the hollow
         reading and re-read at clearance; any other empty hollow is red.

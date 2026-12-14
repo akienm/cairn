@@ -2,11 +2,12 @@
   {
     "claim": "proof test_a_scratch_home_is_the_childs_home_everywhere.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-11-24T00:43:00",
+    "date": "2026-12-13T17:34:02",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
+      "wall_s": 0.163,
       "stdout_tail": "  green  test_a_child_under_home_env_finds_its_home_in_the_scratch\n  green  test_an_explicit_userprofile_in_extra_still_wins\n  green  test_the_bypass_scan_names_the_hand_built_env_and_not_the_door\n  green  test_home_env_names_the_box_the_child_was_moved_off\n\n4/4 teeth green",
       "stderr_tail": "",
       "teeth_green": [
@@ -16,14 +17,24 @@
         "test_home_env_names_the_box_the_child_was_moved_off"
       ],
       "teeth_red": [],
-      "test": "test-95310ec8012b",
+      "test": "test-0e6023c7b674",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "2039be189647acd470693b9f14d38fffa5c3c2f9262a2ecd908588f2aa29214c",
@@ -32,12 +43,12 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-95310ec8012b",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-0e6023c7b674",
       "source_fingerprint": "b5d5896845a3b74781dead3a51009a3a480ffc9ea8d780a51a903c1da345a447",
       "fingerprint_closure": [
         "cairn/tools/scratch/__init__.py",
@@ -45,13 +56,14 @@
         "cairn/tools/scratch/scratch.py"
       ],
       "reached": {
-        "cairn/devices/tester": "b9eb734bccb13ec6fce04d6eb041b2def2c7d3b857c375ced1c9d8b6b989e252",
-        "cairn/tools/base": "5e5dc12b9f2705d5f27289131e84b602ad7297b99ec91f393c1ed99a3ef76466",
-        "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
+        "cairn/devices/tester": "1546b6a0401e452caf519bea6d052f77b96fdfb004ade40974e56f0a7e3478ba",
+        "cairn/tools/base": "934768c290ad45866a3a9e3314cf8a5746da452ea1393982f238d6ccd0b37b22",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3676820-0tyb0l4o/cairn and not in /home/akien/.cairn; all 11 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3625692-vjmbthhj/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -60,16 +72,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 2895378399,
-          "disk_bytes": 3053707264,
-          "entries": 61654,
+          "bytes": 194752604,
+          "disk_bytes": 262049792,
+          "entries": 26757,
           "builds": 1,
-          "reuses": 1
+          "reuses": 1013
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-95310ec8012b/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-0e6023c7b674/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

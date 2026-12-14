@@ -1,0 +1,97 @@
+[
+  {
+    "claim": "proof test_the_retaken_hollows_carry_a_verdict.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-14T01:24:01",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "green",
+    "evidence": {
+      "returncode": 0,
+      "wall_s": 2.343,
+      "stdout_tail": "c605d4e8fe69: verdict ['green'] on 2 proof(s); gate names nothing\n  PASS  test_c605_carries_a_verdict_the_gate_reads\n0c2c3f53c2be: verdict ['green'] on 5 proof(s); gate names nothing\n  PASS  test_0c2c_carries_a_verdict_the_gate_reads",
+      "stderr_tail": "",
+      "teeth_green": [
+        "test_c605_carries_a_verdict_the_gate_reads",
+        "test_0c2c_carries_a_verdict_the_gate_reads"
+      ],
+      "teeth_red": [],
+      "test": "test-be23d3b98bbe",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "9fd7c2145e22247ed0587b8b4d5c50814faff6b91a27a8eb0a3d61bbaf57cd10",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-be23d3b98bbe",
+      "source_fingerprint": "95af07776195e71fdea1ae253f12d46ce78b1c46ce31bf9383fb10313a58ec22",
+      "fingerprint_closure": [
+        "cairn/devices/codemother/machines/clearance/__init__.py",
+        "cairn/devices/codemother/machines/clearance/clearance.py",
+        "cairn/devices/codemother/machines/clearance/proofs/test_the_retaken_hollows_carry_a_verdict.py"
+      ],
+      "reached": {
+        "cairn/devices/codemother": "fefe4faa401fbf214aa7617acbf0e1e5f15188ffe00a68482fabfc8997ba4b4d",
+        "cairn/devices/system_rackmount": "bc78fce05c54775f5ea365636c7e24236723f39d872053e54cc6d3516e36c966",
+        "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
+        "cairn/devices/tester": "d1815717188149d7dcaa7a976193bcf46de9debf51dcf5bbefc9acf7774e697a",
+        "cairn/machines/learning_block": "da9b2d0a776c23b66c95df6fd42a542e05ac4d0a1c2a4cfa2f716e010bf0c00b",
+        "cairn/tools/base": "2508642b1a8ee351f572d403570d5d97354c2d07e3a7b07620baa8f399805790",
+        "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
+        "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
+        "cairn/tools/proof_coverage": "fac475ab797971ee3a9228aa321204b58e66cf5cd10b8440ff755383023c50d7",
+        "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
+        "cairn/tools/validation_store": "30ce1a66e0b258eb2499dbb933a2a930e5a2fe74f19d4c675b13e3e32e5e1c71",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-542780-qmazmi_g/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 195593395,
+          "disk_bytes": 263262208,
+          "entries": 26913,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-be23d3b98bbe/sealed"
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

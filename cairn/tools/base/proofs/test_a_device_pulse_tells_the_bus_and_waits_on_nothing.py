@@ -32,7 +32,6 @@ from __future__ import annotations
 import ast
 import subprocess
 import sys
-import tempfile
 import threading
 import time
 from pathlib import Path
@@ -42,6 +41,7 @@ if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 from cairn.tools.proof_coverage.proof_coverage import print_teeth_main  # noqa: E402
+from cairn.tools.scratch.scratch import scratch_dir  # noqa: E402
 
 PROVES = {"4d4ac5963fdc": {
     "1": "test_one_tell_per_declared_instance_and_no_reply_read",
@@ -55,7 +55,7 @@ DEVICE = "testing-4d4a-device"
 
 
 def _fixture_devices(*instances: str) -> Path:
-    root = Path(tempfile.mkdtemp(prefix="testing-4d4a-"))
+    root = Path(scratch_dir("testing-4d4a-"))
     dev = root / DEVICE
     dev.mkdir()
     for n in instances:

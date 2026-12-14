@@ -19,6 +19,9 @@ One tooth per falsifier clause the entry owns (4 and 5 are the bus's, in its own
   6. test_the_cairn_pulse_is_the_entry_call_and_nothing_else: cairn/devices/cairn/groundloop/
      pulse.py holds the entry's import and the call for device cairn, nothing else, and the
      heartbeat's launch path is where it sits.
+  7. test_each_outcome_is_pinned_red_first_where_it_lives: this proof declares 1-3, 6 and 7, the
+     bus's proof declares 4-5, and git shows each proof first added in a commit that carries
+     none of the build's files (the red-first land).
 
 The entry is imported inside each tooth, never at module top (a hollow reading takes it away).
 
@@ -27,6 +30,7 @@ The entry is imported inside each tooth, never at module top (a hollow reading t
 from __future__ import annotations
 
 import ast
+import subprocess
 import sys
 import tempfile
 import threading
@@ -44,6 +48,7 @@ PROVES = {"4d4ac5963fdc": {
     "2": "test_a_hung_bus_costs_the_entry_under_a_second",
     "3": "test_a_down_bus_is_recorded_bus_down_and_nothing_raises",
     "6": "test_the_cairn_pulse_is_the_entry_call_and_nothing_else",
+    "7": "test_each_outcome_is_pinned_red_first_where_it_lives",
 }}
 
 DEVICE = "testing-4d4a-device"
@@ -138,6 +143,37 @@ def test_the_cairn_pulse_is_the_entry_call_and_nothing_else():
         ast.unparse(guard)
     beat = (_REPO_ROOT / "cairn/devices/cairn/machines/ground_loop/heartbeat.py").read_text()
     assert 'folder / "groundloop" / "pulse.py"' in beat, "the heartbeat no longer launches groundloop/pulse.py"
+
+
+_BUS_PROOF = "cairn/devices/cairn/machines/bus/proofs/test_the_pulse_op_reaches_the_held_shim.py"
+_THIS_PROOF = "cairn/tools/base/proofs/test_a_device_pulse_tells_the_bus_and_waits_on_nothing.py"
+_BUILD = ("cairn/tools/base/pulse_entry.py", "cairn/devices/cairn/groundloop/pulse.py",
+          "cairn/devices/cairn/machines/bus/server.py")
+
+
+def _declared(rel: str) -> set[str]:
+    tree = ast.parse((_REPO_ROOT / rel).read_text())
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(getattr(t, "id", "") == "PROVES" for t in node.targets):
+            return set(ast.literal_eval(node.value).get("4d4ac5963fdc", {}))
+    return set()
+
+
+def _git(*args: str) -> str:
+    out = subprocess.run(["git", "-C", str(_REPO_ROOT), *args], capture_output=True, text=True)
+    assert out.returncode == 0, f"git {' '.join(args)} exited {out.returncode}: {out.stderr.strip()}"
+    return out.stdout
+
+
+def test_each_outcome_is_pinned_red_first_where_it_lives():
+    assert _declared(_THIS_PROOF) == {"1", "2", "3", "6", "7"}, _declared(_THIS_PROOF)
+    assert _declared(_BUS_PROOF) == {"4", "5"}, _declared(_BUS_PROOF)
+    for rel in (_THIS_PROOF, _BUS_PROOF):
+        added = _git("log", "--diff-filter=A", "--format=%H", "--", rel).split()
+        assert added, f"{rel} was never added in git"
+        files = set(_git("show", "--name-only", "--format=", added[-1]).split())
+        assert rel in files, (added[-1], files)
+        assert not files & set(_BUILD), f"{rel} landed beside the build in {added[-1]}: {files & set(_BUILD)}"
 
 
 if __name__ == "__main__":

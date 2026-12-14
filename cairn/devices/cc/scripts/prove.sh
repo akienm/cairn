@@ -7,6 +7,8 @@
 # PROVEME crossing ("NOT PUSHED:" names it; 3ec1d6eaf238), or a path in the house commons stayed
 # dirty after the doors ran ("COMMONS DIRTY:" names it); it stops before the next step.
 # Exit 6 = the hollow did not finish ("HOLLOW DID NOT FINISH (exit N)"): no reading yet, not red (ae531c6b49db).
+# Exit 8 = the hollow ran and sealed a red reading ("HOLLOW RED"; the verb exited 1): fix the build or its
+# writes_to, then retake (bcbd91dcaa7a).
 # Exit 7 = the hollow is not ready ("HOLLOW NOT READY (seal)"): a proofs-only build the plan's top-level
 # writes_to does not name; nothing sealed or crossed (f4d289446dba).
 set -u
@@ -55,4 +57,5 @@ commit_all "PROVEME" || exit 5
 # no wall-clock bound of its own: the hollow verb bounds each proof run (cairn/devices/tester/hollow.py)
 echo "--- hollow"; bin/cairn test --hollow $ID --seal 2>&1 | tail -4
 H=${PIPESTATUS[0]}
+if [ "$H" -eq 1 ]; then echo "HOLLOW RED: the reading is sealed red; fix the build or its writes_to, then retake"; exit 8; fi
 if [ "$H" -ne 0 ]; then echo "HOLLOW DID NOT FINISH (exit $H)"; exit 6; fi

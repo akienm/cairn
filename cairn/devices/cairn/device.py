@@ -166,13 +166,26 @@ class CairnDevice(BaseDevice):
     def receive(self, envelope: dict) -> dict:
         """Mail with no verb. A reply to one of this device's tester asks is read here: one that
         refuses (the tier lock is held, or the ask was not accepted) is raised as a trouble naming
-        the tier, so a refused tier never reads as run (ticket c811a8b1b8c7, outcome 3)."""
+        the tier, so a refused tier never reads as run (ticket c811a8b1b8c7, outcome 3). A reply
+        carrying ``queued`` keeps the ask open; the run's own result mail closes it (1ca434d1d73e)."""
         result = super().receive(envelope)
         reply_to = (envelope or {}).get("reply_to")
+        body = (envelope or {}).get("body") or {}
+        queued = bool(body.get("queued")) and "refused" not in body and body.get("accepted") is not False
         with self._asks_lock:
-            ask = self._asks.pop(reply_to, None) if reply_to else None
-        if ask is not None:
-            body = (envelope or {}).get("body") or {}
+            if not reply_to:
+                ask = None
+            elif queued:
+                ask = self._asks.get(reply_to)
+            else:
+                ask = self._asks.pop(reply_to, None)
+        if ask is not None and queued:
+            # QUEUED IS ACCEPTED, NOT ANSWERED (ticket 1ca434d1d73e). The tester holds the ask
+            # behind a run in progress and mails again when the asked run ends; the ask stays
+            # open until then, so the hourly's yield (7f744cd1da4b) still reads a daily behind it.
+            self.emit("tester_queued", pointer=reply_to,
+                      values={"verb": ask["verb"], "tier": ask["tier"]})
+        elif ask is not None:
             if "refused" in body or body.get("accepted") is False:
                 self.raise_trouble(
                     f"tester-refused-the-{ask['tier']}-tier",

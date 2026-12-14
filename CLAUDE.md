@@ -173,7 +173,7 @@ what can't trace up doesn't belong.
 |---|---|---|
 | `~/dev/src/cairn/` | `tools/`, `machines/`, `devices/`, charters, `state`, the `history` of what is **under way**, proofs, validations | class-space; git; shareable; **the repo is itself the state of the machine** — no *runtime* state, and no history past what establishes right-now |
 | `~/dev/src/CairnCommons/` | intentions, decisions, tickets, questions, troubles, proofs, slates, ideas — **and the history that is no longer under way** | knowledge; own repo; *if losing it loses knowledge, it's commons*. Not an archive: most of what is here is **live spec** (decisions, node classes, the roots), which is why "the second repo is the history" undersells it |
-| `~/.cairn/` | logs, credentials, flags, cached state, personal data | instance-space; never in git |
+| `~/.cairn/` | logs, credentials, flags, cached state, personal data, devices' working clones (`repos/<repo>`, outline 19.9) | instance-space; the tree is never committed, but it may contain repos as needed |
 
 **The cut is not by kind of content — it is by whether the thing still helps, and
 for how long.** *"We keep together things that are helpful. For as long as they're

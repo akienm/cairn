@@ -21,9 +21,11 @@ REPO = Path(__file__).resolve().parents[4]
 
 # Ten at d423852d0a68; eight since e179281f6eff retired the shell superclaude: bare_box left with
 # it, and test_launchers_moved_to_their_devices now runs superclaude.py under sys.executable, so
-# it execs no shell script and has no bash_script_argv to import.
+# it execs no shell script and has no bash_script_argv to import. The clearance entry moved to
+# codemother's own proofs with its cross-mouth tooth (de8f81e9e, ticket 025095f44db2), so it is
+# named at its new address (ticket e6ab8b228905).
 TEN = [
-    "cairn/devices/codemother/machines/clearance/proofs/test_clearance_berths_in_codemother.py",
+    "cairn/devices/codemother/proofs/test_the_cross_mouth_has_the_ticket_queue_itself.py",
     "cairn/devices/codemother/proofs/test_codemother_learning_lands_in_its_own_tables.py",
     "cairn/devices/codemother/proofs/test_codemother_shows_an_artifact.py",
     "cairn/devices/librarian/proofs/test_librarian_ask.py",
@@ -34,6 +36,7 @@ TEN = [
 ]
 
 PROVES = {"e6ab8b228905": {"1": "each_of_the_ten_proofs_imports_bash_script_argv"},
+
     "d423852d0a68": {
         "1": "the_ast_scan_finds_no_argv_headed_by_a_bare_script_path",
         "2": "each_of_the_ten_proofs_imports_bash_script_argv",

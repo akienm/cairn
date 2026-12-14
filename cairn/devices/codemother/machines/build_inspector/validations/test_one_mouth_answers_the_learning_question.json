@@ -2,23 +2,19 @@
   {
     "claim": "proof test_one_mouth_answers_the_learning_question.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-14T05:44:34",
+    "date": "2026-12-14T11:26:00",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "wall_s": 6.17,
-      "stdout_tail": "  ok    learning_declared reads how_it_learns: blank or absent reds, populated passes\n  ok    learning_declared refuses the retired field\n  ok    learning_declared reds an unparseable charter\n  ok    the one-mouth probe reads offenders and the falsification run\n  ok    every live charter answers the learning question with one mouth\none mouth answers the learning question: all teeth green",
-      "stderr_tail": "",
-      "teeth_green": [
-        "learning_declared reads how_it_learns: blank or absent reds, populated passes",
-        "learning_declared refuses the retired field",
-        "learning_declared reds an unparseable charter",
-        "the one-mouth probe reads offenders and the falsification run",
-        "every live charter answers the learning question with one mouth"
+      "returncode": 1,
+      "wall_s": 2.494,
+      "stdout_tail": "  FAIL  learning_declared reads how_it_learns: blank or absent reds, populated passes\n        AssertionError: a charter with a populated how_it_learns and no learns must pass",
+      "stderr_tail": "Traceback (most recent call last):\n  File \"<string>\", line 90, in <module>\n    runpy.run_path(_proof, run_name=\"__main__\")\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/akien/dev/src/cairn/cairn/devices/codemother/machines/build_inspector/proofs/test_one_mouth_answers_the_learning_question.py\", line 181, in <module>\n    main()\n    ~~~~^^\n  File \"/home/akien/dev/src/cairn/cairn/devices/codemother/machines/build_inspector/proofs/test_one_mouth_answers_the_learning_question.py\", line 101, in main\n    assert inspect(root=root, component=\"healthy\")[\"clean\"], \\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^\nAssertionError: a charter with a populated how_it_learns and no learns must pass",
+      "teeth_green": [],
+      "teeth_red": [
+        "learning_declared reads how_it_learns: blank or absent reds, populated passes"
       ],
-      "teeth_red": [],
-      "test": "test-a4a9364487fc",
+      "test": "test-62d5bd6c544a",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -49,7 +45,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a4a9364487fc",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-62d5bd6c544a",
       "source_fingerprint": "eef720cb8fff0255a747378b55933b8d23eb686c949dc880794a3d2d779227e7",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/build_inspector/__init__.py",
@@ -59,11 +55,11 @@
       ],
       "reached": {
         "cairn/devices/codemother": "59835fbc5513641398ceed473d9b3f09db20c4cb3988c8187c4a2290a36b1d5d",
-        "cairn/devices/system_rackmount": "bc78fce05c54775f5ea365636c7e24236723f39d872053e54cc6d3516e36c966",
+        "cairn/devices/system_rackmount": "107b9ea11de70238a0945025c08ddbb4c5e9d81937004a47b1973e25bf29ce27",
         "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
         "cairn/devices/tester": "dad1cccf0162501ba7aeb5d2822faf24d061c9bf2b98940f14813e94a3fbfcdc",
         "cairn/machines/nest": "0ba00ab932837370ac12531c46e0fb7d0e954bf73841446308a9a374573a7de8",
-        "cairn/tools/base": "2508642b1a8ee351f572d403570d5d97354c2d07e3a7b07620baa8f399805790",
+        "cairn/tools/base": "9bfda124508e6dc3431f1cc8b37c3cb83937788993883f4dd469b9c6a6a0ac15",
         "cairn/tools/chain": "5d08b52d4a8841fd3748688d2e0b73d9ee4a87466e4fdc2ab6818f6ff934d91e",
         "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
         "cairn/tools/commons_house": "47edd6725562e049039f5f2a336513b340468e3efb9943006d85fea98cd21535",
@@ -78,7 +74,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-748482-12zwbrt3/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-748482-dnclyhqb/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -91,12 +87,21 @@
           "disk_bytes": 263606272,
           "entries": 26954,
           "builds": 1,
-          "reuses": 259
+          "reuses": 1339
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a4a9364487fc/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-62d5bd6c544a/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "4629bc7f1058c651b650628a52191d0f70eea789a209dd475fcab78607e2c5f4",
+        "opened": "2026-12-14T11:26:01",
+        "last_red": "2026-12-14T11:26:01",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-codemother-machines-build-inspector-proofs-test-one-mouth-answers-the-learning-question",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

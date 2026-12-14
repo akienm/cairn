@@ -1,12 +1,13 @@
 [
   {
     "claim": "proof test_a_status_compare_ignores_the_clock.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-11-13T01:48:57",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-13T17:35:37",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
+      "wall_s": 0.364,
       "stdout_tail": "  PASS  test_untimed_drops_only_the_clock\n  PASS  test_the_relay_tooth_compares_untimed\n\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
@@ -14,14 +15,24 @@
         "test_the_relay_tooth_compares_untimed"
       ],
       "teeth_red": [],
-      "test": "test-61fe84c33d59",
+      "test": "test-853e05995a61",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
       },
       "conditions": {
         "proof": "2f5f33ff385b508e20a22d88ca6ef147592349129dac7d551d4c7b19a76f0058",
@@ -30,34 +41,29 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "0404c1282751",
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_HOME_HOST": "f41e668b05f4",
-          "CAIRN_LOGTARGET": "ecd2f9d0ee6b",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_TESTER_CALLER_CWD": "b53bfe187f55",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-61fe84c33d59",
-      "source_fingerprint": "597b132ea50849d5589eea3d767236291fccb6ff2934a1af40be1447dde1fedc",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-853e05995a61",
+      "source_fingerprint": "8974712b82475182c7ff8777ef38ec369a20ad7b38229d452a7ac6074178be33",
       "fingerprint_closure": [
         "cairn/tools/system_word/__init__.py",
         "cairn/tools/system_word/proofs/test_a_status_compare_ignores_the_clock.py",
+        "cairn/tools/system_word/proofs/test_system_word.py",
         "cairn/tools/system_word/system_word.py"
       ],
       "reached": {
-        "cairn/devices/sudo_relay": "3e163ba2da5e30aeffa99220b89dfcff031c5cc48634431449ea162cd3a28634",
-        "cairn/devices/tester": "6ae94508bdbbef885e0ccab8b2b5f1ec70f56e8524bc42e44d0b2e91aabe499d",
-        "cairn/tools/base": "d222f5aa408817fb9e751c43303f3415e559eb62f090f8088877482b8d1f3226"
+        "cairn/devices/sudo_relay": "5b5669d3eca7caee4cb657b243cb4b2c83553ea005677afc86d530bd46818154",
+        "cairn/devices/tester": "1546b6a0401e452caf519bea6d052f77b96fdfb004ade40974e56f0a7e3478ba",
+        "cairn/tools/base": "934768c290ad45866a3a9e3314cf8a5746da452ea1393982f238d6ccd0b37b22",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /tmp/cairn-instance-seal-248101-dfumw1ef/cairn and not in /home/akien/.cairn; all 5 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3625692-9dn6kxsq/cairn and not in /home/akien/.cairn; all 12 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -66,28 +72,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 1281830,
-          "disk_bytes": 1560576,
-          "entries": 282,
+          "bytes": 194752604,
+          "disk_bytes": 262049792,
+          "entries": 26757,
           "builds": 1,
-          "reuses": 0
+          "reuses": 1022
         }
       },
-      "hollow": {
-        "4fb08cadf1be": {
-          "cairn/tools/system_word/proofs/test_system_word.py": [
-            "test_the_relay_tooth_compares_untimed",
-            "test_untimed_drops_only_the_clock"
-          ]
-        }
-      },
-      "hollow_anchor": {
-        "4fb08cadf1be": {
-          "anchor_rule": "first-build-commit",
-          "anchor_journal": "7bed8d5bc1819fb2b1827f6264d1e0b6008125aa",
-          "anchor_first_build": "9981dcc6bcc2d31d37b0ea8812fc4df7abaae91a",
-          "commit": "7cfa8fd01791eebb2a6ddfe7d14fad3ddeefe277"
-        }
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-853e05995a61/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -2,23 +2,25 @@
   {
     "claim": "proof test_memory_probe.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-14T20:20:19",
+    "date": "2026-12-15T00:43:20",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "wall_s": 0.392,
-      "stdout_tail": ".\n  ok   test_the_probes_load_with_zero_failures\n.\n  ok   test_sample_produces_nonempty_series_with_positive_cgroup\n.\n  ok   test_cgroup_matches_independent_read_within_one_page\n.\n  ok   test_rss_present_and_distinct_from_cgroup\n.\n  ok   test_series_grows_monotonically\n                                                                    [100%]\n5 passed in 0.04s",
+      "returncode": 1,
+      "wall_s": 0.376,
+      "stdout_tail": "\n    def test_cgroup_matches_independent_read_within_one_page(_isolate_series):\n        from cairn.devices.cc.probes.memory_curve import sample, _cgroup_path\n    \n        rec = sample()\n        cgroup = _cgroup_path()\n        assert cgroup is not None, \"no cgroup v2 path found\"\n        direct = int(Path(f\"/sys/fs/cgroup{cgroup}/memory.current\").read_text().strip())\n        delta = abs(rec[\"cgroup_bytes\"] - direct)\n>       assert delta <= 4096, (\n            f\"cgroup_bytes {rec['cgroup_bytes']} vs independent {direct}, \"\n            f\"delta {delta} exceeds one page (4096)\"\n        )\nE       AssertionError: cgroup_bytes 2858713088 vs independent 2858971136, delta 258048 exceeds one page (4096)\nE       assert 258048 <= 4096\n\ntest_memory_probe.py:86: AssertionError\n=========================== short test summary info ============================\nFAILED test_memory_probe.py::test_cgroup_matches_independent_read_within_one_page\n1 failed, 4 passed in 0.05s",
       "stderr_tail": "",
       "teeth_green": [
         "test_the_probes_load_with_zero_failures",
         "test_sample_produces_nonempty_series_with_positive_cgroup",
-        "test_cgroup_matches_independent_read_within_one_page",
         "test_rss_present_and_distinct_from_cgroup",
         "test_series_grows_monotonically"
       ],
-      "teeth_red": [],
-      "test": "test-7259513201be",
+      "teeth_red": [
+        "test_cgroup_matches_independent_read_within_one_page",
+        "test_memory_probe"
+      ],
+      "test": "test-49e1edb346db",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -49,7 +51,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-7259513201be",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-49e1edb346db",
       "source_fingerprint": "e3d462b63069a2ee84a05c712c2b2d9ed1a72967e242f7cf6d0a969481ed3487",
       "fingerprint_closure": [
         "cairn/devices/cc/__init__.py",
@@ -61,7 +63,7 @@
       ],
       "reached": {
         "cairn/devices/tester": "69d7e80c7eef828714c09636ea0cb20dde6043f549956cd3df70d4b3cf56e90b",
-        "cairn/tools/base": "8090037b3416a6c653314b8ff784c5a9a4b1fb567c8fe2e497dd23e22cf6a554",
+        "cairn/tools/base": "5f8980ec67aa9537fc33c160bd7cebc6210fcc5a3c347837fd3c1e8e19be727a",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/proof_coverage": "fac475ab797971ee3a9228aa321204b58e66cf5cd10b8440ff755383023c50d7",
         "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
@@ -70,7 +72,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1557492-lc3yx_ow/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1557492-5s2ec73d/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -80,15 +82,24 @@
         "scratch": {
           "measured": true,
           "bytes": 200149873,
-          "disk_bytes": 267939840,
+          "disk_bytes": 267943936,
           "entries": 26978,
           "builds": 1,
-          "reuses": 1200
+          "reuses": 2005
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-7259513201be/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-49e1edb346db/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "1e3e77a231e056cca74eadaa0aa6ad25da17c2967e467d4bd5cdd3e493705f49",
+        "opened": "2026-12-15T00:43:21",
+        "last_red": "2026-12-15T00:43:21",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-cc-proofs-test-memory-probe",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

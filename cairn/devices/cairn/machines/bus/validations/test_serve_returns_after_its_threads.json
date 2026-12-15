@@ -2,21 +2,22 @@
   {
     "claim": "proof test_serve_returns_after_its_threads.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-14T15:05:29",
+    "date": "2026-12-14T20:12:36",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "wall_s": 0.699,
-      "stdout_tail": "  PASS  test_a_driven_stop_leaves_no_orphan\n  PASS  test_serve_joins_its_backlog_before_final_flush\n  PASS  test_no_bus_table_lacks_an_owner\n\nGREEN",
+      "returncode": 1,
+      "wall_s": 0.936,
+      "stdout_tail": "  PASS  test_a_driven_stop_leaves_no_orphan\n  PASS  test_serve_joins_its_backlog_before_final_flush\n  FAIL  test_no_bus_table_lacks_an_owner  — AssertionError: 1 ownerless bus table(s) stand, e.g. ['bus_proc_1766394_1713453607']\n\nRED — 1 failure(s)",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_driven_stop_leaves_no_orphan",
-        "test_serve_joins_its_backlog_before_final_flush",
+        "test_serve_joins_its_backlog_before_final_flush"
+      ],
+      "teeth_red": [
         "test_no_bus_table_lacks_an_owner"
       ],
-      "teeth_red": [],
-      "test": "test-65512200b667",
+      "test": "test-71fea477dd38",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -47,7 +48,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-65512200b667",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-71fea477dd38",
       "source_fingerprint": "3ee48b4fd77cb104cd0100df362f6e8ea335acba3af440c79257533f9cc5b27b",
       "fingerprint_closure": [
         "cairn/devices/cairn/machines/bus/__init__.py",
@@ -62,7 +63,7 @@
         "cairn/devices/db_domain/tools/client": "bc5aae9f3a187796a9d7cdd3ee87c86c8603325ca02d628a4c15c66f251d781b",
         "cairn/devices/recovery/tools/house_root": "025c8f21d811e32a8cc9a01d3b3a1a72ec3c690a94680a48832f99b19460b53f",
         "cairn/devices/tester": "69d7e80c7eef828714c09636ea0cb20dde6043f549956cd3df70d4b3cf56e90b",
-        "cairn/tools/base": "9bfda124508e6dc3431f1cc8b37c3cb83937788993883f4dd469b9c6a6a0ac15",
+        "cairn/tools/base": "8090037b3416a6c653314b8ff784c5a9a4b1fb567c8fe2e497dd23e22cf6a554",
         "cairn/tools/bus_client": "24e3348f0ad27c43f112f9d363658f943143fb8234f7837e48f2a319ce55ec88",
         "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
         "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
@@ -71,28 +72,37 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1557492-sa3s9xoq/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1557492-hd3wgusj/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 2,
           "paths": [
-            "logs/bus/0/20261214.220527.517492.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261214.220527.779771.BusDevice.transit_table_ensured.json"
+            "logs/bus/0/20261215.031234.096956.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261215.031234.445619.BusDevice.transit_table_ensured.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
           "bytes": 200158451,
-          "disk_bytes": 267952128,
+          "disk_bytes": 267956224,
           "entries": 26982,
           "builds": 1,
-          "reuses": 118
+          "reuses": 1158
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-65512200b667/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-71fea477dd38/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "78b7b147c2773fd6f1b5282197ee62f8faa99fdfee007e77b680bc354ddf15fd",
+        "opened": "2026-12-14T20:12:37",
+        "last_red": "2026-12-14T20:12:37",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-cairn-machines-bus-proofs-test-serve-returns-after-its-threads",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

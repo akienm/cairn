@@ -2,13 +2,13 @@
   {
     "claim": "proof test_a_commit_takes_only_the_paths_its_author_names.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-15T07:29:41",
+    "date": "2026-12-15T11:14:55",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.973,
-      "stdout_tail": "  PASS  T1_a_plain_and_an_all_commit_are_refused_naming_the_path_commit\n        plain rc 1 \" carry that work\\n\\nREFUSED — this commit would take the whole shared index, another session's staged work included. Name your paths: git commit -m ... -- <paths>\"; -a rc 1 \" carry that work\\n\\nREFUSED — this commit would take the whole shared index, another session's staged work included. Name your paths: git commit -m ... -- <paths>\"; head moved False\n  PASS  T2_a_path_commit_carries_its_paths_and_the_journal_and_leaves_b_staged\n        rc 0 'artifact check: every staged record is journaled; the index verifies'; wrote ['.artifact-journal.jsonl', 'a.txt', 'ideas/second.json']\n  PASS  T3_the_shared_index_holds_no_stale_blob_and_b_is_byte_identical\n        stale []; staged now ['b.txt']\n  PASS  T4_a_commit_with_MERGE_HEAD_present_is_not_refused\n        merge rc 0; MERGE_HEAD True; commit rc 0 'artifact check: every staged record is journaled; the index verifies'; parents 2\n  PASS  a_commit_takes_only_the_paths_its_author_names\n  PASS  test_every_scratch_home_child_here_gets_its_env_from_home_env\n        built by hand, around home_env: []\n  PASS  test_the_child_env_holds_its_home_in_the_scratch_on_every_platform\n        scratch=/tmp/cairn-artifact-clause2-home-scratch.4026531836-2764006-dxwxhm6m bad={}\n\n0 failure(s)",
+      "wall_s": 0.969,
+      "stdout_tail": "  PASS  T1_a_plain_and_an_all_commit_are_refused_naming_the_path_commit\n        plain rc 1 \" carry that work\\n\\nREFUSED — this commit would take the whole shared index, another session's staged work included. Name your paths: git commit -m ... -- <paths>\"; -a rc 1 \" carry that work\\n\\nREFUSED — this commit would take the whole shared index, another session's staged work included. Name your paths: git commit -m ... -- <paths>\"; head moved False\n  PASS  T2_a_path_commit_carries_its_paths_and_the_journal_and_leaves_b_staged\n        rc 0 'artifact check: every staged record is journaled; the index verifies'; wrote ['.artifact-journal.jsonl', 'a.txt', 'ideas/second.json']\n  PASS  T3_the_shared_index_holds_no_stale_blob_and_b_is_byte_identical\n        stale []; staged now ['b.txt']\n  PASS  T4_a_commit_with_MERGE_HEAD_present_is_not_refused\n        merge rc 0; MERGE_HEAD True; commit rc 0 'artifact check: every staged record is journaled; the index verifies'; parents 2\n  PASS  a_commit_takes_only_the_paths_its_author_names\n  PASS  test_every_scratch_home_child_here_gets_its_env_from_home_env\n        built by hand, around home_env: []\n  PASS  test_the_child_env_holds_its_home_in_the_scratch_on_every_platform\n        scratch=/tmp/cairn-artifact-clause2-home-scratch.4026531836-2989845-vvqsczw4 bad={}\n\n0 failure(s)",
       "stderr_tail": "",
       "teeth_green": [
         "T1_a_plain_and_an_all_commit_are_refused_naming_the_path_commit",
@@ -20,7 +20,7 @@
         "test_the_child_env_holds_its_home_in_the_scratch_on_every_platform"
       ],
       "teeth_red": [],
-      "test": "test-3da94916375a",
+      "test": "test-58acea458930",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -51,21 +51,21 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-3da94916375a",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-58acea458930",
       "source_fingerprint": "5d54b1b033510728bb4b0fb928345aa2a3b0f0e8f840db6bd9d53289f8df86c9",
       "fingerprint_closure": [
         "cairn/tools/artifact/proofs/test_a_commit_takes_only_the_paths_its_author_names.py"
       ],
       "reached": {
         "cairn/devices/tester": "69d7e80c7eef828714c09636ea0cb20dde6043f549956cd3df70d4b3cf56e90b",
-        "cairn/tools/base": "f5897cc288d1d465c509e5b1e13275d7bbdd6d5ce946adfa719daf036a1be924",
+        "cairn/tools/base": "4e1e29d58e765e5a327e6d224d0ccf56d5e97dc7d5d3a77d7ebea4c2c9e424c7",
         "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1557492-hbs72y34/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1557492-8sxt4yzn/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -78,12 +78,12 @@
           "disk_bytes": 267943936,
           "entries": 26978,
           "builds": 1,
-          "reuses": 3406
+          "reuses": 4189
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-3da94916375a/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-58acea458930/sealed"
       },
       "hollow": {
         "ca518a683808": {

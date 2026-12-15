@@ -2,20 +2,20 @@
   {
     "claim": "proof test_a_crlf_rendered_record_is_not_named_around_the_door.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-14T14:43:15",
+    "date": "2026-12-14T23:52:40",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 3.015,
-      "stdout_tail": ".\n  ok   test_a_crlf_rendering_of_a_door_write_is_not_named\n.\n  ok   test_a_record_whose_content_moved_is_still_named\n                                                                       [100%]\n2 passed in 2.67s",
+      "wall_s": 2.866,
+      "stdout_tail": ".\n  ok   test_a_crlf_rendering_of_a_door_write_is_not_named\n.\n  ok   test_a_record_whose_content_moved_is_still_named\n                                                                       [100%]\n2 passed in 2.55s",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_crlf_rendering_of_a_door_write_is_not_named",
         "test_a_record_whose_content_moved_is_still_named"
       ],
       "teeth_red": [],
-      "test": "test-357a66977148",
+      "test": "test-9162f683cf3f",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -24,10 +24,6 @@
         "dropped": 0,
         "tables": [],
         "databases": {
-          "cairn": {
-            "dropped": 0,
-            "tables": []
-          },
           "cairn_testing": {
             "dropped": 0,
             "tables": []
@@ -41,19 +37,21 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2",
+          "CAIRN_TESTER_INSTANCE_SEALED": "6b86b273ff34",
+          "CAIRN_TESTER_REACH_LOG": "79d59e199e82"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-357a66977148",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-9162f683cf3f",
       "source_fingerprint": "d2505e9084bd5afd56c17e0680661e62205ed11bdad56ca98497eb58bf8debe7",
       "fingerprint_closure": [
         "bin/proofs/test_a_crlf_rendered_record_is_not_named_around_the_door.py"
       ],
       "reached": {
         "cairn/devices/tester": "69d7e80c7eef828714c09636ea0cb20dde6043f549956cd3df70d4b3cf56e90b",
-        "cairn/tools/base": "9bfda124508e6dc3431f1cc8b37c3cb83937788993883f4dd469b9c6a6a0ac15",
+        "cairn/tools/base": "5f8980ec67aa9537fc33c160bd7cebc6210fcc5a3c347837fd3c1e8e19be727a",
         "cairn/tools/proof_coverage": "fac475ab797971ee3a9228aa321204b58e66cf5cd10b8440ff755383023c50d7",
         "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
@@ -61,25 +59,24 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1557492-x9a1738o/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /home/akien/.cairn, the instance swap this run INHERITED (a mount point here, bound by an outer tester run that measured it against the live root); the live root is not visible from inside, so the outer run's own wrote_to_instance is the host-side witness",
         "wrote_to_instance": {
           "measured": true,
-          "count": 0,
-          "paths": [],
+          "count": 2,
+          "paths": [
+            "logs/tester/0/runs/test-9162f683cf3f/stderr.txt",
+            "logs/tester/0/runs/test-9162f683cf3f/stdout.txt"
+          ],
           "elided": 0
         },
         "scratch": {
-          "measured": true,
-          "bytes": 200149873,
-          "disk_bytes": 267935744,
-          "entries": 26978,
-          "builds": 1,
-          "reuses": 2
+          "measured": false,
+          "why": "no instance swap was built for this run"
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-357a66977148/sealed"
+        "skipped": "this run made no swap"
       },
       "hollow": {
         "e8e60d7e7325": {

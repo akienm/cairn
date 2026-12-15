@@ -2,12 +2,12 @@
   {
     "claim": "proof test_a_var_script_slot_runs_a_proof_only_through_its_loop.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-14T14:44:13",
+    "date": "2026-12-14T23:53:26",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.044,
+      "wall_s": 0.056,
       "stdout_tail": "  PASS  test_a_proof_in_another_segment_binds_no_var\n  PASS  test_a_proof_as_the_scripts_argument_binds_no_var\n  PASS  test_the_loop_over_a_proofs_glob_still_binds\n  PASS  test_the_whole_falsifier_holds_end_to_end\ngreen — proofgate: a $var script slot runs a proof only through the loop that binds it",
       "stderr_tail": "",
       "teeth_green": [
@@ -17,7 +17,7 @@
         "test_the_whole_falsifier_holds_end_to_end"
       ],
       "teeth_red": [],
-      "test": "test-07e90f700e79",
+      "test": "test-66d6ee218824",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -26,10 +26,6 @@
         "dropped": 0,
         "tables": [],
         "databases": {
-          "cairn": {
-            "dropped": 0,
-            "tables": []
-          },
           "cairn_testing": {
             "dropped": 0,
             "tables": []
@@ -43,12 +39,14 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2",
+          "CAIRN_TESTER_INSTANCE_SEALED": "6b86b273ff34",
+          "CAIRN_TESTER_REACH_LOG": "79d59e199e82"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-07e90f700e79",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-66d6ee218824",
       "source_fingerprint": "980a8c663ac80a5275fbc0670cacf29862197289b762ae09d48b32021f3294f2",
       "fingerprint_closure": [
         "bin/cmd/proofgate",
@@ -60,25 +58,25 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1557492-lbf9g1rd/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /home/akien/.cairn, the instance swap this run INHERITED (a mount point here, bound by an outer tester run that measured it against the live root); the live root is not visible from inside, so the outer run's own wrote_to_instance is the host-side witness",
         "wrote_to_instance": {
           "measured": true,
-          "count": 0,
-          "paths": [],
+          "count": 3,
+          "paths": [
+            "logs/bus/0/20261215.065326.539697.BusDevice.delivered.json",
+            "logs/tester/0/runs/test-66d6ee218824/stderr.txt",
+            "logs/tester/0/runs/test-66d6ee218824/stdout.txt"
+          ],
           "elided": 0
         },
         "scratch": {
-          "measured": true,
-          "bytes": 200149873,
-          "disk_bytes": 267935744,
-          "entries": 26978,
-          "builds": 1,
-          "reuses": 9
+          "measured": false,
+          "why": "no instance swap was built for this run"
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-07e90f700e79/sealed"
+        "skipped": "this run made no swap"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

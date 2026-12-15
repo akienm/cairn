@@ -2,13 +2,13 @@
   {
     "claim": "proof test_an_instance_seal_swaps_on_a_disk.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-15T06:49:47",
+    "date": "2026-12-15T10:32:58",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.202,
-      "stdout_tail": "  PASS  test_with_tmpdir_unset_the_snapshot_and_swap_are_not_on_a_tmpfs  — pristine=/var/tmp/cairn-instance-pristine-2724669-xa8td1e2/cairn swap=/var/tmp/cairn-instance-seal-2724669-t_s8lbq_/cairn kinds={'pristine': 'ext4', 'swap': 'ext4'} default=/tmp (tmpfs)\n  PASS  test_two_concurrent_seals_complete_over_a_small_tmpfs_default  — rcs=[0, 0] outs=['swap /var/tmp/cairn-instance-seal-2724671-xjxq1lb_/cairn\\n', 'swap /var/tmp/cairn-instance-seal-2724672-bu50ozzo/cairn\\n']\n  PASS  test_a_tmpdir_the_caller_names_is_honored  — named=/var/tmp/testing-swap-on-disk-scratch.4026531836-2724669-5gvnep75/named-tmp pristine=/var/tmp/testing-swap-on-disk-scratch.4026531836-2724669-5gvnep75/named-tmp/cairn-instance-pristine-2724669-6capzv1l/cairn swap=/var/tmp/testing-swap-on-disk-scratch.4026531836-2724669-5gvnep75/named-tmp/cairn-instance-seal-2724669-yucdi22p/cairn\n\nGREEN",
+      "wall_s": 0.173,
+      "stdout_tail": "  PASS  test_with_tmpdir_unset_the_snapshot_and_swap_are_not_on_a_tmpfs  — pristine=/var/tmp/cairn-instance-pristine-2944166-o4q3czwn/cairn swap=/var/tmp/cairn-instance-seal-2944166-fiz7sl2i/cairn kinds={'pristine': 'ext4', 'swap': 'ext4'} default=/tmp (tmpfs)\n  PASS  test_two_concurrent_seals_complete_over_a_small_tmpfs_default  — rcs=[0, 0] outs=['swap /var/tmp/cairn-instance-seal-2944168-wxrt71r8/cairn\\n', 'swap /var/tmp/cairn-instance-seal-2944169-8o9ff4me/cairn\\n']\n  PASS  test_a_tmpdir_the_caller_names_is_honored  — named=/var/tmp/testing-swap-on-disk-scratch.4026531836-2944166-jd2wrii6/named-tmp pristine=/var/tmp/testing-swap-on-disk-scratch.4026531836-2944166-jd2wrii6/named-tmp/cairn-instance-pristine-2944166-x01p4qwu/cairn swap=/var/tmp/testing-swap-on-disk-scratch.4026531836-2944166-jd2wrii6/named-tmp/cairn-instance-seal-2944166-c9_uwkmf/cairn\n\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
         "test_with_tmpdir_unset_the_snapshot_and_swap_are_not_on_a_tmpfs",
@@ -16,7 +16,7 @@
         "test_a_tmpdir_the_caller_names_is_honored"
       ],
       "teeth_red": [],
-      "test": "test-57fc2be5eaa4",
+      "test": "test-7bce15f1b15f",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -47,7 +47,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-57fc2be5eaa4",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-7bce15f1b15f",
       "source_fingerprint": "6eeb7952454b16355349e0e6208631198858bfc637a21ec5f692340bbe0e4989",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
@@ -58,7 +58,7 @@
       "reached": {
         "cairn/devices/system_rackmount": "3cd238ab957ac77f2374d9d3ecb23cf0c38a66c949025ff183a98fad974f031e",
         "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
-        "cairn/tools/base": "f5897cc288d1d465c509e5b1e13275d7bbdd6d5ce946adfa719daf036a1be924",
+        "cairn/tools/base": "4e1e29d58e765e5a327e6d224d0ccf56d5e97dc7d5d3a77d7ebea4c2c9e424c7",
         "cairn/tools/data_recorder": "b19ea32c160d91e158b40899f2d423aef3890952532c84fd309877cbdd203e71",
         "cairn/tools/metric": "627921f5e879abbd6445dd28d6133dd30af95050daa865f3619320226b2de222",
         "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
@@ -68,7 +68,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1557492-sv9nk9hi/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1557492-ou7xmoq1/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -81,12 +81,12 @@
           "disk_bytes": 267943936,
           "entries": 26978,
           "builds": 1,
-          "reuses": 3244
+          "reuses": 4027
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-57fc2be5eaa4/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-7bce15f1b15f/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

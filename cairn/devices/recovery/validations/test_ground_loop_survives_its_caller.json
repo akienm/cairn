@@ -2,37 +2,37 @@
   {
     "claim": "proof test_ground_loop_survives_its_caller.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-14T22:26:45",
+    "date": "2026-12-15T02:19:47",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 27.188,
-      "stdout_tail": "THE PRIME DIRECTIVE — from parse to exec, nothing may abort the launch\n  PASS  systemd-run unreachable: the launch still reaches the binary  — pty output: \" login`, then relaunch): remote: Invalid username or token. Password authentication is not supported for Git operations.\\nfatal: Authentication failed for 'https://github.com/akienm/cc-memory.git/'\\n\\nelevation: none — sudo needs a password and none is held (the shell's; this session never asks again)\\n\"\n  PASS  and the boot log carries the exec line  — boot log: \"a new session; it stays in this cgroup and dies with it'}\\n2026-12-14T22:26:41 web_server: already listening on port 80\\n2026-12-14T22:26:41 scope: declined by SUPERCLAUDE_NO_SCOPE — launching unbounded\"\n  PASS  and it SAYS which ground-loop path it took (Law 7 at a diagnostic surface)  — 2026-12-14T22:26:41 ground_loop: {'ok': True, 'how': 'setsid', 'detail': 'cairn-proof-loop-2202863-5: systemd-run unavailable, spawned in a new session; it stays in this cgroup and dies with it'}\n  PASS  unit name already taken: the launch still reaches the binary  — pty output: \" login`, then relaunch): remote: Invalid username or token. Password authentication is not supported for Git operations.\\nfatal: Authentication failed for 'https://github.com/akienm/cc-memory.git/'\\n\\nelevation: none — sudo needs a password and none is held (the shell's; this session never asks again)\\n\"\n  PASS  --dry-run still exits 0, prints its exec line and starts nothing  — rc=0\n\nONE READER — the cgroup parse exists once, and both consumers import it\n  PASS  the tool's own proof still reads the kernel directly (it must not go hollow)  — readers: ['cairn/tools/cgroup/cgroup.py', 'cairn/tools/cgroup/proofs/test_cgroup.py']\n  PASS  exactly one file READS /proc/<pid>/cgroup from python\n    readers: ['cairn/tools/cgroup/cgroup.py', 'cairn/tools/cgroup/proofs/test_cgroup.py']\n  PASS  and every other mention of the path is declared with its reason  — undeclared: []\n  PASS  no declared exemption has gone stale (it would be a licence nothing uses)  — stale: []\n    declared, not a python read: cairn/devices/cc/proofs/test_superclaude_memory_scope.py\n      because a bash one-liner (`cut -d: -f3 /proc/self/cgroup`) inside the stand-in that REPLACES the claude binary — it runs as the launched process, reporting its own cgroup from inside a scope this proof cannot enter, and it cannot import a python probe\n    declared, not a python read: cairn/devices/recovery/proofs/test_ground_loop_survives_its_caller.py\n      because this file: prose in the docstring and the census pattern itself; the read it uses is the tool's, imported at the top and asserted by the next check\n  PASS  and this proof reaches the read by importing the tool, not by re-spelling it\n\nGREEN — the heartbeat is the manager's, and it kept beating over its caller's grave.",
+      "wall_s": 84.981,
+      "stdout_tail": "THE PRIME DIRECTIVE — from parse to exec, nothing may abort the launch\n  PASS  systemd-run unreachable: the launch still reaches the binary  — pty output: \" login`, then relaunch): remote: Invalid username or token. Password authentication is not supported for Git operations.\\nfatal: Authentication failed for 'https://github.com/akienm/cc-memory.git/'\\n\\nelevation: none — sudo needs a password and none is held (the shell's; this session never asks again)\\n\"\n  PASS  and the boot log carries the exec line  — boot log: \"a new session; it stays in this cgroup and dies with it'}\\n2026-12-15T02:19:44 web_server: already listening on port 80\\n2026-12-15T02:19:44 scope: declined by SUPERCLAUDE_NO_SCOPE — launching unbounded\"\n  PASS  and it SAYS which ground-loop path it took (Law 7 at a diagnostic surface)  — 2026-12-15T02:19:44 ground_loop: {'ok': True, 'how': 'setsid', 'detail': 'cairn-proof-loop-2452129-5: systemd-run unavailable, spawned in a new session; it stays in this cgroup and dies with it'}\n  PASS  unit name already taken: the launch still reaches the binary  — pty output: \" login`, then relaunch): remote: Invalid username or token. Password authentication is not supported for Git operations.\\nfatal: Authentication failed for 'https://github.com/akienm/cc-memory.git/'\\n\\nelevation: none — sudo needs a password and none is held (the shell's; this session never asks again)\\n\"\n  PASS  --dry-run still exits 0, prints its exec line and starts nothing  — rc=0\n\nONE READER — the cgroup parse exists once, and both consumers import it\n  PASS  the tool's own proof still reads the kernel directly (it must not go hollow)  — readers: ['cairn/tools/cgroup/cgroup.py', 'cairn/tools/cgroup/proofs/test_cgroup.py']\n  PASS  exactly one file READS /proc/<pid>/cgroup from python\n    readers: ['cairn/tools/cgroup/cgroup.py', 'cairn/tools/cgroup/proofs/test_cgroup.py']\n  PASS  and every other mention of the path is declared with its reason  — undeclared: []\n  PASS  no declared exemption has gone stale (it would be a licence nothing uses)  — stale: []\n    declared, not a python read: cairn/devices/cc/proofs/test_superclaude_memory_scope.py\n      because a bash one-liner (`cut -d: -f3 /proc/self/cgroup`) inside the stand-in that REPLACES the claude binary — it runs as the launched process, reporting its own cgroup from inside a scope this proof cannot enter, and it cannot import a python probe\n    declared, not a python read: cairn/devices/recovery/proofs/test_ground_loop_survives_its_caller.py\n      because this file: prose in the docstring and the census pattern itself; the read it uses is the tool's, imported at the top and asserted by the next check\n  PASS  and this proof reaches the read by importing the tool, not by re-spelling it\n\nGREEN — the heartbeat is the manager's, and it kept beating over its caller's grave.",
       "stderr_tail": "",
       "teeth_green": [
         "the launch reaches the binary at all (the prime directive)  — pty output: \" login`, then relaunch): remote: Invalid username or token. Password authentication is not supported for Git operations.\\nfatal: Authentication failed for 'https://github.com/akienm/cc-memory.git/'\\n\\nelevation: none — sudo needs a password and none is held (the shell's; this session never asks again)\\n\"",
-        "a ground loop actually started and wrote its liveness record  — at /tmp/cairn-proof-heartbeat-scratch.4026531836-2202863-rimy3k1v/home-1/.cairn/devices/cairn/0/machines/ground_loop/beat.json: {'last_run': '2026-12-14T22:26:16.687916-07:00', 'state': {'beats': 0, 'started': '2026-12-14T22:26:16.687131-07:00', 'recorded_mtimes': {'/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/__init__.py': 1788121223.7476306, '/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/__main__.py': 1795467837.1720798, '/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/cli.py': 1794595284.2626889, '/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/guard.py': 1794619136.4558232, '/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/heartbeat.py': 1795467837.1724203}, 'current_mtimes': {'/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/__init__.py': 1788121223.7476306, '/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/__main__.py': 1795467837.1720798, '/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/cli.py': 1794595284.2626889, '/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/guard.py': 1794619136.4558232, '/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/heartbeat.py': 1795467837.1724203}, 'changed': [], 'devices': ['aider_shim', 'cairn', 'cc', 'codemother', 'db_domain', 'dbproxy', 'inferenceproxy', 'intention_extractor', 'librarian', 'operator', 'recovery', 'sudo_relay', 'system_rackmount', 'tester', 'trouble', 'web_server'], 'spawned': []}, 'pid': 2202907}",
-        "the loop's cgroup is NOT the caller's, and not a descendant of it  — loop=/user.slice/user-1000.slice/user@1000.service/app.slice/cairn-proof-loop-2202863-1.service caller=/user.slice/user-1000.slice/user@1000.service/app.slice/cairn-proof-caller-2202863-1.scope",
-        "the loop sits in a unit the user manager OWNS, not a caller's scope  — {'leaf': 'cairn-proof-loop-2202863-1.service', 'kind': 'service', 'lifetime': 'manager', 'under_user_manager': True}",
+        "a ground loop actually started and wrote its liveness record  — at /tmp/cairn-proof-heartbeat-scratch.4026531836-2452129-dp34b2q_/home-1/.cairn/devices/cairn/0/machines/ground_loop/beat.json: {'last_run': '2026-12-15T02:18:21.526624-07:00', 'state': {'beats': 1, 'started': '2026-12-15T02:18:21.523534-07:00', 'recorded_mtimes': {'/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/__init__.py': 1788121223.7476306, '/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/__main__.py': 1795467837.1720798, '/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/cli.py': 1794595284.2626889, '/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/guard.py': 1794619136.4558232, '/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/heartbeat.py': 1795467837.1724203}, 'current_mtimes': {'/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/__init__.py': 1788121223.7476306, '/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/__main__.py': 1795467837.1720798, '/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/cli.py': 1794595284.2626889, '/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/guard.py': 1794619136.4558232, '/home/akien/dev/src/cairn/cairn/devices/cairn/machines/ground_loop/heartbeat.py': 1795467837.1724203}, 'changed': [], 'devices': ['aider_shim', 'cairn', 'cc', 'codemother', 'db_domain', 'dbproxy', 'inferenceproxy', 'intention_extractor', 'librarian', 'operator', 'recovery', 'sudo_relay', 'system_rackmount', 'tester', 'trouble', 'web_server'], 'spawned': [{'device': 'aider_shim', 'pulse': 'NOT FOUND'}, {'device': 'cairn', 'path': '/home/akien/dev/src/cairn/cairn/devices/cairn/groundloop/pulse.py', 'mtime': 1797212818.148326, 'pid': 2452149}, {'device': 'cc', 'pulse': 'NOT FOUND'}, {'device': 'codemother', 'pulse': 'NOT FOUND'}, {'device': 'db_domain', 'pulse': 'NOT FOUND'}, {'device': 'dbproxy', 'pulse': 'NOT FOUND'}, {'device': 'inferenceproxy', 'pulse': 'NOT FOUND'}, {'device': 'intention_extractor', 'pulse': 'NOT FOUND'}, {'device': 'librarian', 'pulse': 'NOT FOUND'}, {'device': 'operator', 'pulse': 'NOT FOUND'}, {'device': 'recovery', 'pulse': 'NOT FOUND'}, {'device': 'sudo_relay', 'pulse': 'NOT FOUND'}, {'device': 'system_rackmount', 'pulse': 'NOT FOUND'}, {'device': 'tester', 'pulse': 'NOT FOUND'}, {'device': 'trouble', 'pulse': 'NOT FOUND'}, {'device': 'web_server', 'path': '/home/akien/dev/src/cairn/cairn/devices/web_server/groundloop/pulse.py', 'mtime': 1795467692.6535842, 'pid': 2452150}]}, 'pid': 2452145}",
+        "the loop's cgroup is NOT the caller's, and not a descendant of it  — loop=/user.slice/user-1000.slice/user@1000.service/app.slice/cairn-proof-loop-2452129-1.service caller=/user.slice/user-1000.slice/user@1000.service/app.slice/cairn-proof-caller-2452129-1.scope",
+        "the loop sits in a unit the user manager OWNS, not a caller's scope  — {'leaf': 'cairn-proof-loop-2452129-1.service', 'kind': 'service', 'lifetime': 'manager', 'under_user_manager': True}",
         "the launch left the operator's cairn-web-server unit alone  — live unit now logs to: 'StandardOutput=append\\nStandardError=append'",
-        "the loop is still alive after its caller's entire cgroup was killed  — pid 2202907",
-        "and its own trail shows beats CONTINUING across the kill  — beats before=0 after=1",
+        "the loop is still alive after its caller's entire cgroup was killed  — pid 2452145",
+        "and its own trail shows beats CONTINUING across the kill  — beats before=1 after=2",
         "exit 3 under SuccessExitStatus=3 is not a failure  — is-failed rc=4 out='inactive'",
         "and the name is free for the next launch  — rc=0 err=''",
-        "a genuinely crashed unit DOES block its own name (why the clear is needed)  — rc=1 err='Failed to start transient service unit: Unit cairn-proof-wedge-b-2202863-2.service was already loaded or has a fragment file.'",
+        "a genuinely crashed unit DOES block its own name (why the clear is needed)  — rc=1 err='Failed to start transient service unit: Unit cairn-proof-wedge-b-2452129-2.service was already loaded or has a fragment file.'",
         "and a blind reset-failed frees it  — reset rc=0 restart rc=0 err=''",
-        "reset-failed fired blind at a LIVE unit disturbs nothing  — MainPID '2203302' -> '2203302', is-active='active'",
-        "a first loop is up so a second can lose to it  — pid 2203413",
-        "the losing claimant wrote NOTHING to the nohup log  — 0 -> 0 bytes at /tmp/cairn-proof-heartbeat-scratch.4026531836-2202863-rimy3k1v/home-2/.cairn/logs/ground_loop_nohup.log; tail: ''",
-        "and the directly started loser wrote NOTHING either  — 0 -> 0 bytes at /tmp/cairn-proof-heartbeat-scratch.4026531836-2202863-rimy3k1v/home-2/.cairn/logs/ground_loop_nohup.log",
-        "and the losing claimant's exit status is OBSERVABLE from systemd-run --wait (else this tooth is blind)  — systemd-run rc=0, printed 'Running as unit: cairn-proof-loop-2202863-5.service; invocation ID: ba84bbec542b45e7b4d2a4313996a9ba\\n          Finished with result: success\\nMain processes terminated with: code=exited, status=0/SUCCESS\\n               Service runtime: 176ms\\n             CPU time consumed: 95ms\\n                   Memory peak: 8.9M (swap: 0B)\\n'",
+        "reset-failed fired blind at a LIVE unit disturbs nothing  — MainPID '2452375' -> '2452375', is-active='active'",
+        "a first loop is up so a second can lose to it  — pid 2452413",
+        "the losing claimant wrote NOTHING to the nohup log  — 0 -> 0 bytes at /tmp/cairn-proof-heartbeat-scratch.4026531836-2452129-dp34b2q_/home-2/.cairn/logs/ground_loop_nohup.log; tail: ''",
+        "and the directly started loser wrote NOTHING either  — 0 -> 0 bytes at /tmp/cairn-proof-heartbeat-scratch.4026531836-2452129-dp34b2q_/home-2/.cairn/logs/ground_loop_nohup.log",
+        "and the losing claimant's exit status is OBSERVABLE from systemd-run --wait (else this tooth is blind)  — systemd-run rc=0, printed 'Running as unit: cairn-proof-loop-2452129-5.service\\n          Finished with result: success\\nMain processes terminated with: code=exited, status=0/SUCCESS\\n               Service runtime: 172ms\\n             CPU time consumed: 89ms\\n                   Memory peak: 8.5M (swap: 0B)\\n'",
         "and the losing claimant exited 0 — not the old loud 3  — systemd-run rc=0, exits seen: [('exited', '0')]",
-        "and the survivor keeps the claim: the first loop is alive and still the beat record's pid  — first 2203413, record names 2203413, alive=True",
-        "a taken unit name also writes its refusal to the nohup log  — 0 -> 151 bytes; tail='2026-12-14T22:26:36 superclaude: cairn-proof-loop-2202863-4 not started (held): cairn-proof-loop-2202863-4.service is already running; nothing started\\n'",
+        "and the survivor keeps the claim: the first loop is alive and still the beat record's pid  — first 2452413, record names 2452413, alive=True",
+        "a taken unit name also writes its refusal to the nohup log  — 0 -> 151 bytes; tail='2026-12-15T02:19:39 superclaude: cairn-proof-loop-2452129-4 not started (held): cairn-proof-loop-2452129-4.service is already running; nothing started\\n'",
         "systemd-run unreachable: the launch still reaches the binary  — pty output: \" login`, then relaunch): remote: Invalid username or token. Password authentication is not supported for Git operations.\\nfatal: Authentication failed for 'https://github.com/akienm/cc-memory.git/'\\n\\nelevation: none — sudo needs a password and none is held (the shell's; this session never asks again)\\n\"",
-        "and the boot log carries the exec line  — boot log: \"a new session; it stays in this cgroup and dies with it'}\\n2026-12-14T22:26:41 web_server: already listening on port 80\\n2026-12-14T22:26:41 scope: declined by SUPERCLAUDE_NO_SCOPE — launching unbounded\"",
-        "and it SAYS which ground-loop path it took (Law 7 at a diagnostic surface)  — 2026-12-14T22:26:41 ground_loop: {'ok': True, 'how': 'setsid', 'detail': 'cairn-proof-loop-2202863-5: systemd-run unavailable, spawned in a new session; it stays in this cgroup and dies with it'}",
+        "and the boot log carries the exec line  — boot log: \"a new session; it stays in this cgroup and dies with it'}\\n2026-12-15T02:19:44 web_server: already listening on port 80\\n2026-12-15T02:19:44 scope: declined by SUPERCLAUDE_NO_SCOPE — launching unbounded\"",
+        "and it SAYS which ground-loop path it took (Law 7 at a diagnostic surface)  — 2026-12-15T02:19:44 ground_loop: {'ok': True, 'how': 'setsid', 'detail': 'cairn-proof-loop-2452129-5: systemd-run unavailable, spawned in a new session; it stays in this cgroup and dies with it'}",
         "unit name already taken: the launch still reaches the binary  — pty output: \" login`, then relaunch): remote: Invalid username or token. Password authentication is not supported for Git operations.\\nfatal: Authentication failed for 'https://github.com/akienm/cc-memory.git/'\\n\\nelevation: none — sudo needs a password and none is held (the shell's; this session never asks again)\\n\"",
         "--dry-run still exits 0, prints its exec line and starts nothing  — rc=0",
         "the tool's own proof still reads the kernel directly (it must not go hollow)  — readers: ['cairn/tools/cgroup/cgroup.py', 'cairn/tools/cgroup/proofs/test_cgroup.py']",
@@ -42,7 +42,7 @@
         "and this proof reaches the read by importing the tool, not by re-spelling it"
       ],
       "teeth_red": [],
-      "test": "test-073813fdc996",
+      "test": "test-a4e3c139928f",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -73,18 +73,18 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-073813fdc996",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a4e3c139928f",
       "source_fingerprint": "85e06aa5bd2ae96e688965bb2c0aed2b0f0f071788f0d13fb9d5f0d48b8a0782",
       "fingerprint_closure": [
         "cairn/devices/recovery/proofs/test_ground_loop_survives_its_caller.py"
       ],
       "reached": {
-        "cairn/devices/cc": "394ff9f7c2fb9053666439d1cdf5877888c524985b245850713d363593a45515",
+        "cairn/devices/cc": "7dff044fc07478d5e3dc506946028f9c0f5f5c75e5a2ef611c22facd517b1e4b",
         "cairn/devices/system_rackmount": "3cd238ab957ac77f2374d9d3ecb23cf0c38a66c949025ff183a98fad974f031e",
         "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
         "cairn/devices/system_rackmount/tools/launch": "6e581400a5fdcd14ffcfefd27f6119c2ec3e4d730d6a9245fdc82b271de48e8c",
         "cairn/devices/tester": "69d7e80c7eef828714c09636ea0cb20dde6043f549956cd3df70d4b3cf56e90b",
-        "cairn/tools/base": "8090037b3416a6c653314b8ff784c5a9a4b1fb567c8fe2e497dd23e22cf6a554",
+        "cairn/tools/base": "5f8980ec67aa9537fc33c160bd7cebc6210fcc5a3c347837fd3c1e8e19be727a",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
@@ -92,7 +92,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1557492-uocabior/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1557492-bn64pmel/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 3,
@@ -109,12 +109,12 @@
           "disk_bytes": 267943936,
           "entries": 26978,
           "builds": 1,
-          "reuses": 1497
+          "reuses": 2285
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-073813fdc996/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a4e3c139928f/sealed"
       },
       "hollow": {
         "4aafe74aff69": {

@@ -2,12 +2,12 @@
   {
     "claim": "proof test_the_unswapped_arm_measures_swap_first.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-14T22:28:23",
+    "date": "2026-12-15T02:20:53",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.119,
+      "wall_s": 0.084,
       "stdout_tail": "  PASS  an_arm_short_of_swap_reds_as_precondition_unmet\n        {\"short\": [\"the same cap WITHOUT MemorySwapMax does not contain (why the swap limit is not optional): precondition unmet: SwapFree 220 MiB < 512 MiB needed \\u2014 this arm cannot tell contained from killed for lack of swap\"], \"balloons_run_when_short\": 0, \"roomy\": []}\n  PASS  every_balloon_scope_is_collected_on_failure\n        [\"systemd-run\", \"--user\", \"--scope\", \"--quiet\", \"-p\", \"CollectMode=inactive-or-failed\", \"-p\", \"MemoryMax=100M\", \"--\", \"/home/akien/.cairn/venv/bin/python3\", \"-c\", \"b=[]\\nfor i in range(400):\\n    p=bytearray(1024*1024)\\n    for j in range(0,1024*1024,4096): p[j]=1\\n    b.append(p)\\nprint('REACHED', \n\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
@@ -15,7 +15,7 @@
         "every_balloon_scope_is_collected_on_failure"
       ],
       "teeth_red": [],
-      "test": "test-89a3a63972c9",
+      "test": "test-c8ef316f92c5",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -46,14 +46,14 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-89a3a63972c9",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c8ef316f92c5",
       "source_fingerprint": "accec130d4193af15960407871fa34f0bc897fde51fa21415ca30509cf670bd9",
       "fingerprint_closure": [
         "cairn/devices/recovery/proofs/test_the_unswapped_arm_measures_swap_first.py"
       ],
       "reached": {
         "cairn/devices/tester": "69d7e80c7eef828714c09636ea0cb20dde6043f549956cd3df70d4b3cf56e90b",
-        "cairn/tools/base": "8090037b3416a6c653314b8ff784c5a9a4b1fb567c8fe2e497dd23e22cf6a554",
+        "cairn/tools/base": "5f8980ec67aa9537fc33c160bd7cebc6210fcc5a3c347837fd3c1e8e19be727a",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
@@ -61,7 +61,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1557492-3liwvifm/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1557492-kzrhwxns/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -74,12 +74,12 @@
           "disk_bytes": 267943936,
           "entries": 26978,
           "builds": 1,
-          "reuses": 1505
+          "reuses": 2293
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-89a3a63972c9/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c8ef316f92c5/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

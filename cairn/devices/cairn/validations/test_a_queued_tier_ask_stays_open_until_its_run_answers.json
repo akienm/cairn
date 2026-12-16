@@ -2,21 +2,20 @@
   {
     "claim": "proof test_a_queued_tier_ask_stays_open_until_its_run_answers.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-15T23:17:37",
+    "date": "2026-12-16T13:06:22",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.068,
-      "stdout_tail": "  FAIL test_a_queued_reply_keeps_the_ask_open_until_the_run_answers: AssertionError: a queued reply closed the ask: {}\n  ok   test_a_refusal_still_raises_the_tier_trouble\n1/2 passed",
+      "returncode": 0,
+      "wall_s": 0.078,
+      "stdout_tail": "  ok   test_a_queued_reply_keeps_the_ask_open_until_the_run_answers\n  ok   test_a_refusal_still_raises_the_tier_trouble\n2/2 passed",
       "stderr_tail": "",
       "teeth_green": [
+        "test_a_queued_reply_keeps_the_ask_open_until_the_run_answers",
         "test_a_refusal_still_raises_the_tier_trouble"
       ],
-      "teeth_red": [
-        "test_a_queued_reply_keeps_the_ask_open_until_the_run_answers"
-      ],
-      "test": "test-8bae1e9e83f5",
+      "teeth_red": [],
+      "test": "test-0e66c5bd34cf",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -42,27 +41,27 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8bae1e9e83f5",
-      "source_fingerprint": "4ab52bf77e51c9a92f2a844d4ce1a7daa72e6fb877d4d3b89c9a13cfc55a7593",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-0e66c5bd34cf",
+      "source_fingerprint": "6fafb0aa17f4b046b261149a8ec25291933f0cf1a6805f47cfc78e569c2915c7",
       "fingerprint_closure": [
         "cairn/devices/cairn/__init__.py",
         "cairn/devices/cairn/device.py",
         "cairn/devices/cairn/proofs/test_a_queued_tier_ask_stays_open_until_its_run_answers.py"
       ],
       "reached": {
-        "cairn/devices/tester": "69d7e80c7eef828714c09636ea0cb20dde6043f549956cd3df70d4b3cf56e90b",
-        "cairn/tools/base": "bbe280d7cebc739d6328aa2e81b3e7b53739e47c997258e029682daca8d85dea",
+        "cairn/devices/tester": "becfcc62433b6d4a0946ff7df94a2947655c61231f9a141a45f965f1c57a607f",
+        "cairn/tools/base": "f0b74a3131762ae0618b83ea463a217e6b8871986ef8ad0d4c0d06cd94347642",
         "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3819981-rkodwklk/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-625935-cxdcdsbq/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -71,25 +70,34 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 196564076,
-          "disk_bytes": 264445952,
-          "entries": 27019,
+          "bytes": 197394829,
+          "disk_bytes": 265474048,
+          "entries": 27112,
           "builds": 1,
-          "reuses": 64
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8bae1e9e83f5/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-0e66c5bd34cf/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "586cc5e96b7e937a23ad2beebaac815e5220b20205b06761c23327a593925d78",
         "opened": "2026-12-15T23:17:37",
         "last_red": "2026-12-15T23:17:37",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-cairn-proofs-test-a-queued-tier-ask-stays-open-until-its-run-answers",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-16T13:06:22",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "586cc5e96b7e937a23ad2beebaac815e5220b20205b06761c23327a593925d78"
+      },
+      "conditions_moved": {
+        "notified": "n-4ab633c1aa29",
+        "changed": [
+          "env"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

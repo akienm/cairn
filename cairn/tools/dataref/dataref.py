@@ -141,6 +141,9 @@ def _walk(address: str, node, item: list[str], above: list[str]) -> str:
     return _text(node)
 
 
+# The template filters by value and interpolates no table, but the query names ``table`` in
+# ``tables`` so db_domain's client routes the read by it: under a test run the run's own scratch
+# table is in cairn_testing, and a read naming no table goes live (ticket ad3c1f77ccb4).
 _KEY_COLUMN = (
     "SELECT k.column_name FROM information_schema.table_constraints tc"
     " JOIN information_schema.key_column_usage k ON k.constraint_name = tc.constraint_name"
@@ -154,7 +157,7 @@ def _row(address: str, row: _Row, item: list[str]) -> str:
     table, key = row
     from cairn.devices.db_domain.tools.client import store
     try:
-        cols = [r["column_name"] for r in store.query(_KEY_COLUMN, tables={}, params=(table,))]
+        cols = [r["column_name"] for r in store.query(_KEY_COLUMN, tables={"t": table}, params=(table,))]
         if len(cols) == 1:
             ident = '"' + cols[0].replace('"', '""') + '"'
             rows = store.read(table, where=f"{ident}::text = %s", params=(key,))

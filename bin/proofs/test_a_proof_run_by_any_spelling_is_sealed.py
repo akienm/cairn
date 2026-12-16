@@ -42,6 +42,10 @@ PROVES = {"dda0e72b9c67": {
     "3": "test_a_loop_a_sealed_run_spawns_sees_the_swap",
 }, "973ead3631e1": {
     "1": "test_the_proof_reads_the_seal_without_reaching_into_the_tester",
+}, "4d772f2b1c0a": {
+    "1": "test_a_sealed_fixture_proof_leaves_live_cairn_as_it_was",
+    "2": "test_a_run_outside_the_seal_refuses_and_writes_nothing",
+    "3": "test_a_loop_a_sealed_run_spawns_sees_the_swap",
 }}
 
 _TAG = f"{os.getpid()}"

@@ -38,7 +38,7 @@ _REPO_ROOT = Path(__file__).resolve().parents[4]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-PROVES = {
+PROVES = {"bf5bc0caa322": {"1": "every_rewritten_proof_stands_green_over_its_current_source"},
     "149b9a1ab9c4": {
         "1": "test_no_outside_proof_imports_the_inspector",
         "2": "test_every_rewritten_proof_stands_green_over_its_current_source",

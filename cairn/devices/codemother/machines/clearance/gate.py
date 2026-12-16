@@ -46,7 +46,10 @@ Imports no device (RULE 1).
 from __future__ import annotations
 
 import functools
+import json
 import os
+import sys
+import tempfile
 import queue
 import threading
 from pathlib import Path
@@ -65,6 +68,8 @@ _SKIP = {".git", "__pycache__", "node_modules", ".venv", "venv"}
 _QUEUES: dict[str, queue.Queue] = {}
 _WORKERS: dict[str, threading.Thread] = {}
 _START = threading.Lock()
+# park files already put back on the FIFO and not yet settled, for this process
+_PARKED: set[str] = set()
 
 
 def journal_of(ticket, *, roots=None) -> dict:
@@ -231,6 +236,10 @@ class ClearanceGate(DiagnosticBase):
         fileref = (envelope.get("body", {}) or {}).get("fileref")
         if not self._deferred or not isinstance(fileref, str) or not fileref:
             return self._run(envelope)
+        self._enqueue(envelope)
+        return None
+
+    def _enqueue(self, envelope: dict) -> None:
         with _START:
             fifo = _QUEUES.setdefault(DOOR, queue.Queue())
             fifo.put((self, envelope))
@@ -239,10 +248,10 @@ class ClearanceGate(DiagnosticBase):
                 worker = _WORKERS[DOOR] = threading.Thread(
                     target=_work, args=(fifo,), daemon=True, name="codemother-clearance-gate")
                 worker.start()
-        return None
 
     def _settle(self, envelope: dict) -> None:
-        """Run one queued crossing and reply to its asker, whatever the crossing does."""
+        """Run one queued crossing and reply to its asker, whatever the crossing does; then put
+        back on the FIFO every parked BUILDME whose blockers have all reached PROVED."""
         try:
             got = self._run(envelope)
         except Exception as exc:  # the asker hears every failure; nothing dies silently
@@ -250,6 +259,66 @@ class ClearanceGate(DiagnosticBase):
                    "fileref": (envelope.get("body") or {}).get("fileref"),
                    "refusal": type(exc).__name__, "reason": str(exc)}
         self._reply(envelope, got)
+        park = envelope.get("_park")
+        if park:
+            with _START:
+                _PARKED.discard(park)
+            if not got.get("queued"):
+                Path(park).unlink(missing_ok=True)
+        try:
+            self._release_parks()
+        except Exception as exc:  # noqa: BLE001 — the worker lives on; the failure is said
+            print(f"clearance: releasing parked crossings failed: {type(exc).__name__}: {exc}",
+                  file=sys.stderr)
+
+    # --- parked BUILDMEs (ticket 6e39b0ae47eb) -------------------------------
+
+    def _parked_dir(self) -> Path:
+        """``<instance>/devices/codemother/0/machines/clearance/parked`` — instance-space, so a
+        park outlives the process that wrote it."""
+        from cairn.tools.base import address
+        roots = {"instance": Path(self._roots["instance"])} if self._roots is not None else None
+        return address.instance_path(HOLDER, 0, roots=roots) / "machines" / DOOR / "parked"
+
+    def _park(self, envelope: dict, ticket, behind: list[str]) -> Path:
+        d = self._parked_dir()
+        d.mkdir(parents=True, exist_ok=True)
+        from datetime import datetime, timezone
+        doc = {"ticket": ticket.id, "fileref": ticket.fileref, "behind": behind,
+               "sender": envelope.get("sender") or "", "envelope_id": envelope.get("id"),
+               "parked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+        path = d / f"{ticket.id}.json"
+        fd, tmp = tempfile.mkstemp(dir=d, prefix=f".{ticket.id}.", suffix=".json")
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(json.dumps(doc, indent=2) + "\n")
+        os.replace(tmp, path)
+        return path
+
+    def _release_parks(self) -> None:
+        d = self._parked_dir()
+        if not d.is_dir():
+            return
+        from cairn.tools.base import transitions
+        tickets, _, _ = self._where()
+        for f in sorted(d.glob("*.json")):
+            key = str(f)
+            with _START:
+                if key in _PARKED:
+                    continue
+            try:
+                park = json.loads(f.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if any(transitions.ticket_proved(t, tickets_dir=tickets) is False
+                   for t in park.get("behind") or []):
+                continue
+            with _START:
+                if key in _PARKED:
+                    continue
+                _PARKED.add(key)
+            self._enqueue({"id": park.get("envelope_id"), "sender": park.get("sender"),
+                           "body": {"fileref": park.get("fileref") or park.get("ticket")},
+                           "_park": key})
 
     def _reply(self, envelope: dict, got: dict) -> None:
         sender = envelope.get("sender")
@@ -282,6 +351,22 @@ class ClearanceGate(DiagnosticBase):
             return answer(False, fileref=fileref, reason=f"{type(exc).__name__}: {exc}")
         from cairn.devices.codemother.machines.clearance import clearance
         tid, target, proofs = ticket.id, crossing["target"], crossing["proven_by"]
+        if target == "BUILDME":
+            # A BUILDME waits its turn behind another ticket's red-first (ticket 6e39b0ae47eb):
+            # a busy gate queues, it does not refuse (outline 19.8).
+            from cairn.tools.base import transitions
+            tickets_dir, repo, _ = self._where()
+            in_way = transitions.red_first_in_the_way(tid, repo=repo, tickets_dir=tickets_dir)
+            if in_way:
+                behind = sorted({b["ticket"] for b in in_way})
+                park = self._park(envelope, ticket, behind)
+                first = in_way[0]
+                return answer(True, ticket=tid, fileref=ticket.fileref, target=target,
+                              asked_by=asked_by, queued=True, behind=behind, park=str(park),
+                              in_the_way=in_way,
+                              reason=(f"waits for {', '.join(behind)} to reach PROVED; its "
+                                      f"red-first proof {first['proof']} reds "
+                                      f"{first['component']} at PROVED"))
         crossed: dict = {}
 
         def door(workflow, to, **kw):

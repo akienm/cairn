@@ -210,6 +210,13 @@ def cross(tid: str, target: str | None = None, *, why: str | None = None, proven
             err(f"clearance did not answer {tid} within {GATE_TIMEOUT_S:.0f}s: the gate may still "
                 f"cross it; the ticket's cursor is the record ({reply['error']})")
             return 3
+        if reply.get("queued") is True and reply.get("behind"):
+            # A QUEUED CLEARANCE IS NOT A REFUSAL (ticket 6e39b0ae47eb): the gate parked the
+            # crossing behind another ticket's red-first and crosses it when those reach PROVED.
+            out(f"queued behind {', '.join(reply['behind'])}: clearance crosses {tid} into "
+                f"{reply.get('target') or 'its next phase'} when they reach PROVED "
+                f"(park: {reply.get('park')})")
+            return 0
         if not got["queued"] or not reply.get("workflow") or reply.get("after_crossing"):
             err(f"clearance refused {tid} at {reply.get('target') or 'its next phase'}: {_said(reply)}")
             return 1

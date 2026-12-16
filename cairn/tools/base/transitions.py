@@ -1400,9 +1400,14 @@ def written_components(ticket: str | None) -> list[Path]:
     except (OSError, ValueError):
         return []
     paths = bounds.get("in") if isinstance(bounds, dict) else None
-    repo = Path(_REPO_ROOT).resolve()
+    return _components_holding(paths if isinstance(paths, list) else [], Path(_REPO_ROOT).resolve())
+
+
+def _components_holding(paths, repo: Path) -> list[Path]:
+    """For each repo-relative path, the innermost directory between it and ``repo`` holding an
+    intention+why.json, in first-seen order; a path held by no component contributes nothing."""
     out: list[Path] = []
-    for p in paths if isinstance(paths, list) else []:
+    for p in paths:
         here = (repo / str(p)).resolve()
         if not (str(p).endswith("/") or here.is_dir()):
             here = here.parent
@@ -1412,6 +1417,64 @@ def written_components(ticket: str | None) -> list[Path]:
                     out.append(here)
                 break
             here = here.parent
+    return out
+
+
+def ticket_proved(tid: str, *, tickets_dir=None) -> bool | None:
+    """True when ``tid``'s cursor stands at PROVED, False when it stands anywhere else, None when
+    its plan cannot be found or its workflow read (ticket 6e39b0ae47eb)."""
+    found = _tf.find_ticket(tid, tickets_dir)
+    if found is None:
+        return None
+    try:
+        wf = parse_workflow(_tf.read_ticket(found).get("workflow_and_state") or "")
+    except (OSError, ValueError):
+        return None
+    return wf.path[wf.cursor] == "PROVED"
+
+
+def red_first_in_the_way(ticket: str, *, repo=None, tickets_dir=None) -> list[dict]:
+    """Every red-first proof of ANOTHER ticket standing where ``ticket`` writes (ticket
+    6e39b0ae47eb): ``[{component, proof, ticket}]``, one per (proof, ticket) pair.
+
+    The components are the owner's directory and those holding ``bounds.in``. A proof stands in
+    the way when its validation's last verdict is red, its ``PROVES`` names a ticket other than
+    ``ticket``, and that ticket is not PROVED. A ticket whose plan cannot be found blocks nothing.
+    Measured 2026-12-16: b346504188e2 built and sealed whole, then its PROVED crossing was refused
+    on 1ca434d1d73e's red-first proof in a component it writes — a block knowable before BUILDME.
+    """
+    import json as _json
+    from cairn.tools.proof_coverage.proof_coverage import declared
+    repo = Path(repo if repo is not None else _REPO_ROOT).resolve()
+    found = _tf.find_ticket(ticket, tickets_dir)
+    if found is None:
+        return []
+    try:
+        doc = _tf.read_ticket(found)
+    except (OSError, ValueError):
+        return []
+    bounds = doc.get("bounds")
+    paths = list(bounds.get("in") or []) if isinstance(bounds, dict) else []
+    owning = str(doc.get("owning_intention") or "")
+    comps = _components_holding(([owning] if owning else []) + paths, repo)
+    out: list[dict] = []
+    for comp in comps:
+        vdir = comp / "validations"
+        for v in sorted(vdir.glob("*.json")) if vdir.is_dir() else []:
+            proof = comp / "proofs" / (v.stem + ".py")
+            if not proof.is_file():
+                continue
+            try:
+                entries = _json.loads(v.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            last = entries[-1] if isinstance(entries, list) and entries else None
+            if not isinstance(last, dict) or last.get("verdict") != "red":
+                continue
+            for other in sorted(declared(proof)):
+                if other == ticket or ticket_proved(other, tickets_dir=tickets_dir) is not False:
+                    continue
+                out.append({"component": str(comp), "proof": str(proof), "ticket": other})
     return out
 
 

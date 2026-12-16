@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_an_answer_on_another_ticket_is_asked_before_a_new_question.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-16T12:33:05",
+    "caller": "cairn test",
+    "date": "2026-12-16T13:01:11",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.355,
+      "wall_s": 0.352,
       "stdout_tail": "  PASS  test_a_settled_answer_on_another_ticket_opens_nothing_and_is_named\n  PASS  test_an_unsettled_answer_opens_a_question_carrying_the_earlier_answer\n  PASS  test_a_line_no_other_ticket_answered_opens_as_before_with_no_reask\n  PASS  test_a_reask_failing_the_schema_twice_still_opens_naming_the_earlier_id\n  PASS  test_a_same_ticket_answer_settles_without_a_reask\n  PASS  test_the_check_answers_nothing\n  PASS  test_outline_9_3_5_1_3_1_states_the_rule\ngreen — 7 teeth: another ticket's answer on the same line is put to the reader before a question opens, and the check answers nothing",
       "stderr_tail": "",
       "teeth_green": [
@@ -20,7 +20,7 @@
         "test_outline_9_3_5_1_3_1_states_the_rule"
       ],
       "teeth_red": [],
-      "test": "test-9158b881ffae",
+      "test": "test-8fdb7febe9f5",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -46,12 +46,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-9158b881ffae",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8fdb7febe9f5",
       "scans": [
         "cairn/devices/cairn/requirements/09-codemother-device.md"
       ],
@@ -84,7 +85,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-607845-lcraerfs/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-615848-170j_mwc/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -93,34 +94,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 197356727,
-          "disk_bytes": 265437184,
-          "entries": 27110,
+          "bytes": 197357384,
+          "disk_bytes": 265441280,
+          "entries": 27111,
           "builds": 1,
-          "reuses": 2
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-9158b881ffae/sealed"
-      },
-      "reseal_closed": {
-        "proof_sha256": "1019ac461bc2559ba4f824e35eb9b7dbe629d7c59f701b0d812dcacaf4737666",
-        "opened": "2026-12-16T11:59:51",
-        "last_red": "2026-12-16T12:00:45",
-        "passes": 2,
-        "rung": 3,
-        "trouble": "seal-red-cairn-devices-codemother-machines-outline-check-proofs-test-an-answer-on-another-ticket-is-asked-before-a-new-question",
-        "ruling": "b346504188e2",
-        "closed_at": "2026-12-16T12:33:05",
-        "closed_by": "cairn test --reseal",
-        "closed_proof_sha256": "1019ac461bc2559ba4f824e35eb9b7dbe629d7c59f701b0d812dcacaf4737666"
-      },
-      "conditions_moved": {
-        "notified": "n-f7664f927e2f",
-        "changed": [
-          "env"
-        ]
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8fdb7febe9f5/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -2,20 +2,21 @@
   {
     "claim": "proof test_no_cc_proof_spawns_a_bare_bash.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-16T15:23:50",
+    "date": "2026-12-16T16:56:14",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "wall_s": 0.113,
-      "stdout_tail": "no cc proof builds a bare bash argv\n  PASS  test_no_cc_proof_builds_a_bare_bash_argv\nthe edited proofs name the host's bash\n  PASS  test_the_edited_proofs_name_the_hosts_bash",
+      "returncode": 1,
+      "wall_s": 0.14,
+      "stdout_tail": "  FAIL  test_no_cc_proof_builds_a_bare_bash_argv\n        AssertionError: bare 'bash' argv list(s): ['test_cc_counts_mail_without_reading_it.py:106']\nthe edited proofs name the host's bash\n  PASS  test_the_edited_proofs_name_the_hosts_bash",
       "stderr_tail": "",
       "teeth_green": [
-        "test_no_cc_proof_builds_a_bare_bash_argv",
         "test_the_edited_proofs_name_the_hosts_bash"
       ],
-      "teeth_red": [],
-      "test": "test-739f5d69429f",
+      "teeth_red": [
+        "test_no_cc_proof_builds_a_bare_bash_argv"
+      ],
+      "test": "test-f18c9421d144",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -46,11 +47,11 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-739f5d69429f",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-f18c9421d144",
       "scans": [
         "cairn/devices/cc/proofs/test_*.py"
       ],
-      "source_fingerprint": "75ffc4ae648db911e2ffc586f88cfb5c8a089584a9b18b7984b70027491646d8",
+      "source_fingerprint": "43828a29a34f710b4360287efb7bd72a20aa2336669c1b9370702b652f21337f",
       "fingerprint_closure": [
         "cairn/devices/cc/proofs/test_a_build_revert_restores_changed_files_and_drops_added_ones.py",
         "cairn/devices/cc/proofs/test_a_chart_waits_as_long_as_a_gate_can_take.py",
@@ -66,6 +67,7 @@
         "cairn/devices/cc/proofs/test_a_redraft_over_a_standing_validate_berth_is_charted_or_refused.py",
         "cairn/devices/cc/proofs/test_an_idle_cc_session_is_told_it_has_mail.py",
         "cairn/devices/cc/proofs/test_an_unanswered_clearance_is_not_a_refusal.py",
+        "cairn/devices/cc/proofs/test_cc_counts_mail_without_reading_it.py",
         "cairn/devices/cc/proofs/test_cc_device.py",
         "cairn/devices/cc/proofs/test_cc_probes_report_to_the_watch.py",
         "cairn/devices/cc/proofs/test_cc_proofs_reach_no_other_device.py",
@@ -100,7 +102,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-726623-shy5psd_/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-898114-a1884jmb/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -109,16 +111,25 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 197524133,
-          "disk_bytes": 265629696,
-          "entries": 27123,
+          "bytes": 197649967,
+          "disk_bytes": 265793536,
+          "entries": 27141,
           "builds": 1,
           "reuses": 2
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-739f5d69429f/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-f18c9421d144/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "5481731730185edea81e7c2f44707d13f929e77c0bb9603f69c91a187aa465a8",
+        "opened": "2026-12-16T16:56:15",
+        "last_red": "2026-12-16T16:56:15",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-cc-proofs-test-no-cc-proof-spawns-a-bare-bash",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -1,0 +1,102 @@
+[
+  {
+    "claim": "proof test_cc_counts_mail_without_reading_it.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-16T16:56:04",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.328,
+      "stdout_tail": "FAIL test_mail_count_opens_no_message: AttributeError: type object 'CCShim' has no attribute 'mail_count'\nFAIL test_pending_mail_with_a_limit_opens_only_that_many: TypeError: CCShim.pending_mail() got an unexpected keyword argument 'limit'\nFAIL test_the_cc_face_counts_every_message_and_shows_five: AssertionError: the face did not count every message, the 35 unparseable ones included: device: cc\nclass:  cairn/devices/cc/\npending mail: 5\n  - s00\n  - s01\n  - s02\n  - s03\n  - s04\n",
+      "stderr_tail": "scratch: /tmp/testing-136b7a517e17-face-scratch.4026531836-898239-9ff5q74n outlived its run under pid 898251 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "teeth_green": [],
+      "teeth_red": [
+        "test_mail_count_opens_no_message",
+        "test_pending_mail_with_a_limit_opens_only_that_many",
+        "test_the_cc_face_counts_every_message_and_shows_five"
+      ],
+      "test": "test-c80eb5642422",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "0dde2a7af7166a0fb76def9ad15ad78191b98d1ef726f114ebad68ca55fb2deb",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c80eb5642422",
+      "source_fingerprint": "98055305b6a61fe47b2cd306807b8ed05ae6dcd4450cb35487482df6f755b0ac",
+      "fingerprint_closure": [
+        "cairn/devices/cc/__init__.py",
+        "cairn/devices/cc/proofs/test_cc_counts_mail_without_reading_it.py",
+        "cairn/devices/cc/shim.py"
+      ],
+      "reached": {
+        "cairn/devices/recovery/tools/house_root": "025c8f21d811e32a8cc9a01d3b3a1a72ec3c690a94680a48832f99b19460b53f",
+        "cairn/devices/tester": "becfcc62433b6d4a0946ff7df94a2947655c61231f9a141a45f965f1c57a607f",
+        "cairn/tools/base": "1b9d007b35ccdf5dbba662ae47a0f5cfbe630c4f48a8f2fd84e27f33af581e86",
+        "cairn/tools/bus_client": "24e3348f0ad27c43f112f9d363658f943143fb8234f7837e48f2a319ce55ec88",
+        "cairn/tools/scratch": "3e5a340f44a4381031ce2d32206baa7695d0d917276ffd83396205a33bedf449",
+        "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-898114-z7ili9qo/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 197649967,
+          "disk_bytes": 265789440,
+          "entries": 27141,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c80eb5642422/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "0dde2a7af7166a0fb76def9ad15ad78191b98d1ef726f114ebad68ca55fb2deb",
+        "opened": "2026-12-16T16:56:04",
+        "last_red": "2026-12-16T16:56:04",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-cc-proofs-test-cc-counts-mail-without-reading-it",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

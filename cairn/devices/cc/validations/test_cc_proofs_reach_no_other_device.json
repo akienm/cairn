@@ -2,12 +2,12 @@
   {
     "claim": "proof test_cc_proofs_reach_no_other_device.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-16T15:25:37",
+    "date": "2026-12-16T16:56:09",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.368,
+      "wall_s": 0.323,
       "stdout_tail": "PASS test_no_cc_file_imports_another_device\nPASS test_a_reach_past_a_published_tool_still_reds\nPASS test_each_loader_still_judges\nPASS test_each_loader_loads_ccs_probes",
       "stderr_tail": "",
       "teeth_green": [
@@ -17,7 +17,7 @@
         "test_each_loader_loads_ccs_probes"
       ],
       "teeth_red": [],
-      "test": "test-f626db1265f7",
+      "test": "test-213652f75a44",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -48,12 +48,12 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-f626db1265f7",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-213652f75a44",
       "scans": [
         "cairn/devices/cc/**/*.py",
         "cairn/devices/*/tools/*/intention+why.json"
       ],
-      "source_fingerprint": "e8682e198cb3b47cbd0dabb46fcf3c751325ee41330f0840e4c03fb255e3df14",
+      "source_fingerprint": "980ffd885cad1f9b97a4d336609fb28417ef6bc1b2135edc6317ba5b61fc29ed",
       "fingerprint_closure": [
         "cairn/devices/cairn/tools/scratch_bus/intention+why.json",
         "cairn/devices/cc/__init__.py",
@@ -76,6 +76,7 @@
         "cairn/devices/cc/proofs/test_a_redraft_over_a_standing_validate_berth_is_charted_or_refused.py",
         "cairn/devices/cc/proofs/test_an_idle_cc_session_is_told_it_has_mail.py",
         "cairn/devices/cc/proofs/test_an_unanswered_clearance_is_not_a_refusal.py",
+        "cairn/devices/cc/proofs/test_cc_counts_mail_without_reading_it.py",
         "cairn/devices/cc/proofs/test_cc_device.py",
         "cairn/devices/cc/proofs/test_cc_probes_report_to_the_watch.py",
         "cairn/devices/cc/proofs/test_cc_proofs_reach_no_other_device.py",
@@ -122,7 +123,7 @@
       ],
       "reached": {
         "cairn/devices/tester": "becfcc62433b6d4a0946ff7df94a2947655c61231f9a141a45f965f1c57a607f",
-        "cairn/tools/base": "88e29a6b21f2276b9f38332c8606c1232d3e142f060c821bf7e143ac7ab32bc1",
+        "cairn/tools/base": "1b9d007b35ccdf5dbba662ae47a0f5cfbe630c4f48a8f2fd84e27f33af581e86",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/scratch": "3e5a340f44a4381031ce2d32206baa7695d0d917276ffd83396205a33bedf449",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
@@ -130,7 +131,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-730355-kcgwbdct/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-898114-wgarjcah/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -139,16 +140,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 197524752,
-          "disk_bytes": 265633792,
-          "entries": 27124,
+          "bytes": 197649967,
+          "disk_bytes": 265781248,
+          "entries": 27141,
           "builds": 1,
-          "reuses": 6
+          "reuses": 1
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-f626db1265f7/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-213652f75a44/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

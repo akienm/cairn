@@ -1,23 +1,22 @@
 [
   {
     "claim": "proof test_chart_validate_runs_alongside_itself.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-16T01:26:51",
+    "caller": "cairn test",
+    "date": "2026-12-16T09:33:10",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 1.735,
-      "stdout_tail": "  FAIL test_two_concurrent_copies_both_stay_green: AssertionError: rcs=[1, 1] teeth=[]\n  ok   test_a_run_leaves_the_live_counts_unchanged\n  FAIL test_a_lone_copy_stays_green: AssertionError:     assert needle in str(err), \"refusal lacks %r: %s\" % (needle, err)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: refusal lacks 'validate_covers_the_build': validate packet refused — 1 lack(s), all named on this one pass (fix them together, then fire again):\n  - every_criterion_instrument_runs_on_the_sealer: \"the splitter is green under the tester's seal, twice\" (instrument 'python3 proofs/test_splitter.py, twice (composing the instrument of the hypothesis)') carries no command the sealer can start (a repo path head must be git mode 100755; else name its runner, e.g. bin/cairn test <proof>)\n\nRED",
+      "returncode": 0,
+      "wall_s": 2.258,
+      "stdout_tail": "  ok   test_two_concurrent_copies_both_stay_green\n  ok   test_a_run_leaves_the_live_counts_unchanged\n  ok   test_a_lone_copy_stays_green\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
-        "test_a_run_leaves_the_live_counts_unchanged"
-      ],
-      "teeth_red": [
         "test_two_concurrent_copies_both_stay_green",
+        "test_a_run_leaves_the_live_counts_unchanged",
         "test_a_lone_copy_stays_green"
       ],
-      "test": "test-39b16df6721b",
+      "teeth_red": [],
+      "test": "test-5b59e02c97f9",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -37,29 +36,30 @@
         }
       },
       "conditions": {
-        "proof": "caa75258725d37cc08d132ad6b90fb192c0b34643d62a502ca939f99c4a21dbd",
+        "proof": "c649a5dd8daa0c0a33190fe482f627412368bdc69c8a4f64eb316d9cce2f1a4e",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 1800,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-39b16df6721b",
-      "source_fingerprint": "065793bf9581aebf08ac902594d0ba74c37f1c0f9bc4d30647ff4981e4e10277",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-5b59e02c97f9",
+      "source_fingerprint": "76cc4fedf8da779c3b791e726f2a5e37c7a6229a217ccec735ae1cea16a85905",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/validate/proofs/test_chart_validate_runs_alongside_itself.py"
       ],
       "reached": {
-        "cairn/devices/tester": "69d7e80c7eef828714c09636ea0cb20dde6043f549956cd3df70d4b3cf56e90b"
+        "cairn/devices/tester": "8eba26d6bc5643ede1946b0b968d8a20129fa440c0f7fe5913581741122ff0fa"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3819981-807smw1a/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-418549-c5di7qdk/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -68,43 +68,36 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 196564076,
-          "disk_bytes": 264445952,
-          "entries": 27019,
+          "bytes": 197133536,
+          "disk_bytes": 265170944,
+          "entries": 27090,
           "builds": 1,
-          "reuses": 364
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-39b16df6721b/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-5b59e02c97f9/sealed"
       },
-      "reseal_ladder": {
+      "reseal_ruling": "4877ec2b6cfb",
+      "reseal_closed": {
         "proof_sha256": "caa75258725d37cc08d132ad6b90fb192c0b34643d62a502ca939f99c4a21dbd",
         "opened": "2026-12-13T14:40:34",
         "last_red": "2026-12-16T01:26:52",
         "passes": 4,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-codemother-machines-validate-proofs-test-chart-validate-runs-alongside-itself",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-16T09:33:10",
+        "closed_by": "cairn test --seal",
+        "closed_proof_sha256": "c649a5dd8daa0c0a33190fe482f627412368bdc69c8a4f64eb316d9cce2f1a4e"
       },
-      "hollow": {
-        "8979dfa9ac6d": {
-          "cairn/devices/codemother/machines/validate/proofs/test_chart_validate_runs_alongside_itself.py": {
-            "approved": "plan"
-          }
-        }
-      },
-      "hollow_anchor": {
-        "8979dfa9ac6d": {
-          "anchor_rule": "journal",
-          "anchor_journal": "a7366181301354ce76d8076b3abee974e338f073",
-          "anchor_first_build": null,
-          "commit": "a7366181301354ce76d8076b3abee974e338f073"
-        }
-      },
-      "hollow_fingerprint": {
-        "8979dfa9ac6d": "065793bf9581aebf08ac902594d0ba74c37f1c0f9bc4d30647ff4981e4e10277"
+      "conditions_moved": {
+        "notified": "n-b2c8b504d3de",
+        "changed": [
+          "env",
+          "proof"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -2,12 +2,12 @@
   {
     "claim": "proof test_the_three_faces_resolve_a_shim_from_disk.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-15T17:16:22",
+    "date": "2026-12-15T19:13:17",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 3.042,
+      "wall_s": 3.004,
       "stdout_tail": "  PASS  test_i_a_shim_planted_on_disk_is_found_and_a_deleted_one_is_lost\n  PASS  test_ii_all_three_faces_go_to_disk_for_the_named_device\n  PASS  test_iii_a_device_nested_under_a_machine_resolves_where_discovery_says\n  PASS  test_iv_reach_refuses_a_name_no_shim_answers_to\n  PASS  test_v_every_importer_in_class_space_imports_at_the_new_address (232 file(s) named it · 49 module(s) imported for real · 188 parsed)\ngreen — the three faces resolve a shim from the file on disk, a device that is not there refuses loudly, the nested device still resolves, and every importer in class-space was RUN at the new address",
       "stderr_tail": "",
       "teeth_green": [
@@ -18,7 +18,7 @@
         "test_v_every_importer_in_class_space_imports_at_the_new_address"
       ],
       "teeth_red": [],
-      "test": "test-2665bff6b12d",
+      "test": "test-8f365f4e7246",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -49,18 +49,18 @@
       },
       "killed": [
         {
-          "pid": 3365708,
+          "pid": 3506474,
           "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
           "signal": "TERM"
         },
         {
-          "pid": 3365813,
+          "pid": 3506624,
           "cmdline": "/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /home/akien/.cairn/devices/cairn/machines/bus/0 --scratch",
           "signal": "TERM"
         }
       ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2665bff6b12d",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8f365f4e7246",
       "source_fingerprint": "fb286fb6b27c2aab213c0235c25abc3cfdcfcf6da474dc6c5e0d68d9432f9f44",
       "fingerprint_closure": [
         "cairn/tools/bus_client/__init__.py",
@@ -131,7 +131,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1557492-_y_c3ak4/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1557492-6oo93glz/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 16,
@@ -144,13 +144,13 @@
             "devices/cairn/machines/bus/0/stops.jsonl",
             "devices/cc/0/last_known.json",
             "logs/bus.log",
-            "logs/bus/0/20261216.001617.669470.BusDevice.post.json",
-            "logs/bus/0/20261216.001617.689224.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261216.001617.955624.BusDevice.post.json",
-            "logs/bus/0/20261216.001617.989747.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261216.001618.308195.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261216.001618.318596.BusDevice.post.json",
-            "logs/bus/0/20261216.001618.611986.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261216.021312.082780.BusDevice.post.json",
+            "logs/bus/0/20261216.021312.105716.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261216.021312.409850.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261216.021312.436148.BusDevice.post.json",
+            "logs/bus/0/20261216.021312.700262.BusDevice.post.json",
+            "logs/bus/0/20261216.021312.716437.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261216.021313.012819.BusDevice.transit_table_ensured.json",
             "logs/ground_loop_nohup.log"
           ],
           "elided": 0
@@ -158,15 +158,15 @@
         "scratch": {
           "measured": true,
           "bytes": 200176446,
-          "disk_bytes": 268001280,
+          "disk_bytes": 268005376,
           "entries": 26988,
           "builds": 1,
-          "reuses": 5403
+          "reuses": 5776
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2665bff6b12d/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8f365f4e7246/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

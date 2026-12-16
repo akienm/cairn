@@ -154,7 +154,7 @@ def good_packet(hypothesize_berth):
         "hypothesize_ref": hypothesize_berth,
         "criteria": [
             {"claim": "the splitter is green under the tester's seal, twice",
-             "instrument": "python3 proofs/test_splitter.py, twice (composing the instrument of the hypothesis)",
+             "instrument": "`python3 proofs/test_splitter.py`, twice (composing the instrument of the hypothesis)",
              "covers": ["build the alpha splitter"]},
             {"claim": "the composed machinery holds at promotion",
              "instrument": "python3 proofs/test_alpha.py, clean",

@@ -28,6 +28,7 @@ if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 PROVES = {
+    "76781996de94": {"1": "test_a_chartless_verdict_drafts_nothing_and_says_proved_does_not_ask"},
     "133942e8e610": {"1": "test_it_declares_every_file_it_reads_as_text", "2": "test_it_reads_only_its_own_component"},
     "91a27edfdd81": {
         "1": "test_sail_imports_no_device_and_the_old_helpers_are_gone",
@@ -321,12 +322,26 @@ def test_verdict_drafts_every_criterion_and_queues_at_the_verdict_gate():
         assert "dispositions" not in got, "a disposition is the gate's to observe"
         assert [(r["verb"], r["sender"], r["body"]) for r in bus.requests] == [
             ("machines/verdict/queueme", "CC", {"fileref": _TID})], bus.requests
+
+
+def test_a_chartless_verdict_drafts_nothing_and_says_proved_does_not_ask():
+    """Ticket 76781996de94. Until 2026-12-16 the second half of the tooth above asserted that a
+    verdict over a ticket no chart claims exits 1 ("chart it through the gates first"). Ticket
+    bf742e22957d took the verdict lane off PROVED, so that rc=1 printed on every chartless PROVED
+    and taught readers to ignore a red. Now it drafts nothing, queues nothing, errs nothing,
+    exits 0, and says why, naming bf742e22957d."""
+    sail = _sail()
     with _world("PROVEME") as w:
         bus = _Bus()
         said, out = _quiet()
-        assert sail.verdict(_TID, "obs", participant=sail.Asker(bus), tickets_dir=w["store"],
-                            out=out, err=out) == 1
+        errs, err = _quiet()
+        before = _files(w)
+        rc = sail.verdict(_TID, "obs", participant=sail.Asker(bus), tickets_dir=w["store"],
+                          out=out, err=err)
+        assert rc == 0 and errs == [], (rc, errs)
         assert bus.requests == [], bus.requests
+        assert any("bf742e22957d" in s for s in said), said
+        assert _files(w) == before, "a chartless verdict writes nothing to the ticket"
 
 
 def test_verdict_reads_the_commons_copy_when_the_recorded_berth_is_absent():

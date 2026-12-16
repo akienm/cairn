@@ -2,13 +2,13 @@
   {
     "claim": "proof test_sail_queues_the_ticket_at_codemothers_gates.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-15T23:34:28",
+    "date": "2026-12-16T07:27:24",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "wall_s": 5.09,
-      "stdout_tail": "PASS test_sail_imports_no_device_and_the_old_helpers_are_gone\nPASS test_draft_writes_each_stage_without_claim_or_refs\nPASS test_chart_queues_each_stage_in_order_from_cc_and_stops_at_a_fail\nPASS test_cross_with_no_target_queues_at_clearance\nPASS test_a_refused_cross_raises_into_the_scratch_world_only\nPASS test_cross_by_name_is_a_back_edge_or_a_disposition_only\nPASS test_verdict_drafts_every_criterion_and_queues_at_the_verdict_gate\nPASS test_verdict_reads_the_commons_copy_when_the_recorded_berth_is_absent\nPASS test_verdict_reads_the_commons_copy_of_a_berth_recorded_on_windows\nPASS test_close_and_prove_cross_only_at_the_clearance_gate\nPASS test_it_declares_every_file_it_reads_as_text\nPASS test_it_reads_only_its_own_component",
+      "returncode": 1,
+      "wall_s": 4.483,
+      "stdout_tail": "PASS test_sail_imports_no_device_and_the_old_helpers_are_gone\nPASS test_draft_writes_each_stage_without_claim_or_refs\nPASS test_chart_queues_each_stage_in_order_from_cc_and_stops_at_a_fail\nPASS test_cross_with_no_target_queues_at_clearance\nPASS test_a_refused_cross_raises_into_the_scratch_world_only\nPASS test_cross_by_name_is_a_back_edge_or_a_disposition_only\nPASS test_verdict_drafts_every_criterion_and_queues_at_the_verdict_gate\nFAIL test_a_chartless_verdict_drafts_nothing_and_says_proved_does_not_ask: AssertionError: (1, ['fixture91a2a carries no validate berth: chart it through the gates first (sail.py chart)'])\nPASS test_verdict_reads_the_commons_copy_when_the_recorded_berth_is_absent\nPASS test_verdict_reads_the_commons_copy_of_a_berth_recorded_on_windows\nPASS test_close_and_prove_cross_only_at_the_clearance_gate\nPASS test_it_declares_every_file_it_reads_as_text\nPASS test_it_reads_only_its_own_component",
       "stderr_tail": "",
       "teeth_green": [
         "test_sail_imports_no_device_and_the_old_helpers_are_gone",
@@ -24,8 +24,10 @@
         "test_it_declares_every_file_it_reads_as_text",
         "test_it_reads_only_its_own_component"
       ],
-      "teeth_red": [],
-      "test": "test-8a0f45cbe6bc",
+      "teeth_red": [
+        "test_a_chartless_verdict_drafts_nothing_and_says_proved_does_not_ask"
+      ],
+      "test": "test-88bbf081bed4",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -45,24 +47,24 @@
         }
       },
       "conditions": {
-        "proof": "7134f0a81f821c9284309c570a53e04a48633066f82ae28359b217e762536a17",
+        "proof": "02c46d94bd11b8888d2cab4f5d20d07a06e19e35cb916f8e08f71b214d09aff0",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8a0f45cbe6bc",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-88bbf081bed4",
       "scans": [
         "cairn/devices/cc/scripts/sail.py",
         "cairn/devices/cc/scripts/close.sh",
         "cairn/devices/cc/scripts/prove.sh"
       ],
-      "source_fingerprint": "f4bf203e732ee6bfb8dab71cd82da8f63d597554629e97770209a1de3b5b084a",
+      "source_fingerprint": "bfef949500a48fe06d1e479778832b014e18505b502f25f6a72c54ab3ff83d34",
       "fingerprint_closure": [
         "cairn/devices/cc/proofs/test_sail_queues_the_ticket_at_codemothers_gates.py",
         "cairn/devices/cc/scripts/close.sh",
@@ -70,14 +72,14 @@
         "cairn/devices/cc/scripts/sail.py"
       ],
       "reached": {
-        "cairn/devices/codemother": "59835fbc5513641398ceed473d9b3f09db20c4cb3988c8187c4a2290a36b1d5d",
+        "cairn/devices/codemother": "c36dba01f6213e4668edbd065c948149a21b65a8c4d0e591a338320d5cef9afe",
         "cairn/devices/codemother/tools/commons_client": "808c861b8114a8cff406cb647a2921c5a85b474dbeec7bbdd7cb6a1ef50e6873",
-        "cairn/devices/system_rackmount": "3cd238ab957ac77f2374d9d3ecb23cf0c38a66c949025ff183a98fad974f031e",
+        "cairn/devices/system_rackmount": "b4e9b2cd86c36bd5d648c27a15317d8c9efbb437dc9f3995340294dc7ea22ff3",
         "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
-        "cairn/devices/tester": "69d7e80c7eef828714c09636ea0cb20dde6043f549956cd3df70d4b3cf56e90b",
+        "cairn/devices/tester": "9702d9a6bec3d3e7c2e0a800d66df0e3b6c4a1bcc1cbd9ad852325de5d6fe7ea",
         "cairn/machines/ticket": "59b6dd42892b4ebe400d1394177fe1b4a4109d1617c450bee4368bf253968c6b",
         "cairn/tools/artifact": "dca0036f927ebc1c0bfae7c4d96b269084503a8cabe65a7f8acfc8a682d70f37",
-        "cairn/tools/base": "bbe280d7cebc739d6328aa2e81b3e7b53739e47c997258e029682daca8d85dea",
+        "cairn/tools/base": "f0b74a3131762ae0618b83ea463a217e6b8871986ef8ad0d4c0d06cd94347642",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/chain": "5d08b52d4a8841fd3748688d2e0b73d9ee4a87466e4fdc2ab6818f6ff934d91e",
         "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
@@ -93,7 +95,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3819981-biwdhb4x/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-301322-81n3kvfa/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -102,16 +104,25 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 196564076,
-          "disk_bytes": 264445952,
-          "entries": 27019,
+          "bytes": 196979685,
+          "disk_bytes": 265007104,
+          "entries": 27080,
           "builds": 1,
-          "reuses": 168
+          "reuses": 4
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8a0f45cbe6bc/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-88bbf081bed4/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "02c46d94bd11b8888d2cab4f5d20d07a06e19e35cb916f8e08f71b214d09aff0",
+        "opened": "2026-12-16T07:27:25",
+        "last_red": "2026-12-16T07:27:25",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-cc-proofs-test-sail-queues-the-ticket-at-codemothers-gates",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

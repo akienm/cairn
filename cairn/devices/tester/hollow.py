@@ -481,9 +481,15 @@ def writes_to(ticket: dict, *, berths_root=None) -> list[str]:
     tid = ticket.get("id")
     berth = chain_for_ticket(tid, berths_root=berths_root)["decompose"] if tid else None
     if not berth:
+        # NO CHART, THE PLAN IS THE CLAIM (ticket 81cf5c78799b). bf742e22957d took the chart
+        # off the build path; the plan is outcomes (outline 9.3.5.1.2.1), each naming its writes.
+        out = _outcome_writes(ticket)
+        if out:
+            return out
         raise HollowUnmeasurable(
-            f"hollow: ticket {tid} names no decompose berth, so nothing declares "
-            f"which files the build writes. There is no list to check the proof against.")
+            f"hollow: ticket {tid} names no decompose berth and no outcome writes_to, so "
+            f"nothing declares which files the build writes. There is no list to check the "
+            f"proof against.")
     try:
         packet = json.loads(Path(berth).read_text(encoding="utf-8"))
     except (OSError, ValueError) as e:
@@ -1055,6 +1061,16 @@ def _expand_dirs(files: list[str], commit: str, repo_root: Path, *, tid: str) ->
     return list(dict.fromkeys(out)), skips
 
 
+def _outcome_writes(ticket: dict) -> list[str]:
+    """Every outcome's ``writes_to``, in outcome order, deduped (ticket 81cf5c78799b)."""
+    out: list[str] = []
+    for o in ticket.get("outcomes") or []:
+        for f in (o.get("writes_to") or []) if isinstance(o, dict) else []:
+            if isinstance(f, str) and f not in out:
+                out.append(f)
+    return out
+
+
 def approval(ticket: dict, files: list[str]) -> str | None:
     """``'plan'`` when this ticket's plan names every skipped file of a proofs-only build, else None.
 
@@ -1066,7 +1082,8 @@ def approval(ticket: dict, files: list[str]) -> str | None:
     and no question is opened on any path.
     """
     named = ticket.get("writes_to")
-    if isinstance(named, list) and files and all(f in named for f in files):
+    named = (list(named) if isinstance(named, list) else []) + _outcome_writes(ticket)
+    if files and all(f in named for f in files):  # an outcome's writes_to is the plan too (81cf5c78799b)
         return "plan"
     return None
 

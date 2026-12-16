@@ -1,8 +1,9 @@
 """Proof for build_inspector/nexus.py — the graft, additive or it is not a graft. Teeth
 a hollow build could not pass:
 
-  - THE CORPUS TABLE IS BORN OWNED BY THE INSPECTOR: ``build_inspector_failures_nodes``
-    registers under owner 'build_inspector'; a write wearing any other name is refused
+  - THE CORPUS TABLE IS BORN OWNED BY CODEMOTHER: ``codemother_failures_nodes`` registers
+    under owner 'codemother' (ticket b47708649ef3; until 2026-12-16 the inspector's own
+    'build_inspector'); a write wearing any other name is refused
     by db_domain's physics, not manners (Law 6 — the falsifier's own words).
   - AN UNDATED FAILURE MAY NOT TAKE RESIDENCE: the deposit door demands a dated
     provenance (tooth 10's requirement, honored one layer early); a refused deposit
@@ -53,7 +54,8 @@ from cairn.devices.librarian.tools.trees import trees
 # Coverage declaration read by cairn.tools.proof_coverage. Ticket efcb2efe7dd3 moved the cast
 # door's shape check out of transitions.py so the verdict path (inspector -> rehearsal) stops
 # reaching gate_probes and the bus; this tooth is the red it fixes.
-PROVES = {"efcb2efe7dd3": {"1": "test_the_fire_path_never_reaches_the_tree"}}
+PROVES = {"efcb2efe7dd3": {"1": "test_the_fire_path_never_reaches_the_tree"},
+          "b47708649ef3": {"1": "test_the_corpus_table_is_born_owned_by_codemother"}}
 
 _SCRATCH = contextlib.ExitStack()   # the nexus tables this run mints ride store.scratch(): dropped at close, swept by pid if not
 _HELD: list[str] = []
@@ -62,12 +64,12 @@ _HELD: list[str] = []
 def _nexus() -> str:
     """This run's own nexus, minted on first use through tree.scratch_nexus()."""
     if not _HELD:
-        _HELD.append(_SCRATCH.enter_context(scratch_nexus("failures", owner="build_inspector")))
+        _HELD.append(_SCRATCH.enter_context(scratch_nexus("failures", owner="codemother")))
     return _HELD[0]
 
 
 def _table() -> str:
-    return nexus_table(_nexus(), owner="build_inspector")
+    return nexus_table(_nexus(), owner="codemother")
 _PROV = {"source": "proofs/test_inspector_nexus.py", "date": "2026-07-28"}
 
 
@@ -86,23 +88,24 @@ def _refuses(exc, fn, *args, **kwargs):
     raise AssertionError(f"{fn.__name__} must refuse with {exc.__name__} — it did not")
 
 
-def test_the_corpus_table_is_born_owned_by_the_inspector():
-    r = deposit_failure(f"the first failure of an inspector-owned corpus [{_nexus()}]",
+# Renamed by b47708649ef3 from test_the_corpus_table_is_born_owned_by_the_inspector.
+def test_the_corpus_table_is_born_owned_by_codemother():
+    r = deposit_failure(f"the first failure of a codemother-owned corpus [{_nexus()}]",
                         [1.0, 0.0, 0.0], _PROV)
     assert r["duplicate"] is False
-    assert store.owner_of(_table()) == "build_inspector", \
-        "the corpus table must register under owner 'build_inspector' at birth (Law 6)"
+    assert store.owner_of(_table()) == "codemother", \
+        "the corpus table must register under owner 'codemother' at birth (Law 6)"
     try:
         store.write(_table(), "orient", {
             "node_id": "forced", "tree": _nexus(), "content": "should never land",
             "vector": [1.0], "provenance": {"source": "x"}, "standing": "hypothesis"})
-        raise AssertionError("a non-inspector write must be REFUSED by db_domain (Law 6)")
+        raise AssertionError("a write wearing another owner must be REFUSED by db_domain (Law 6)")
     except OwnershipError:
         pass
 
 
 def test_an_undated_failure_may_not_take_residence():
-    before = trees.tree_state(_nexus(), table=_table(), owner="build_inspector")
+    before = trees.tree_state(_nexus(), table=_table(), owner="codemother")
     msg = _refuses(GraftRefused, deposit_failure,
                    "a failure arriving with no date on it",
                    [1.0, 0.0, 0.0], {"source": "somewhere real"})
@@ -110,7 +113,7 @@ def test_an_undated_failure_may_not_take_residence():
     _refuses(trees.DepositRefused, deposit_failure,
              "a dated failure with an empty source",
              [1.0, 0.0, 0.0], {"date": "2026-07-28", "source": ""})
-    assert trees.tree_state(_nexus(), table=_table(), owner="build_inspector") == before, \
+    assert trees.tree_state(_nexus(), table=_table(), owner="codemother") == before, \
         "a refused deposit must leave the corpus exactly where it stood"
 
 

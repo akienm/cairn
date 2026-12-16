@@ -51,6 +51,11 @@ PROVES = {
         "5": "clause_5_watch_counsel_returns_hits",
         "6": "clause_6_the_codemother_proofs_stay_green",
     },
+    # Ticket b47708649ef3: build_inspector's corpus is codemother's, so clause 1's census of
+    # every tree call under cairn/devices/codemother finds no other owner.
+    "b47708649ef3": {
+        "4": "clause_1_every_tree_call_names_codemother",
+    },
 }
 
 FAILURES: list[str] = []

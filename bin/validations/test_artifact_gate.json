@@ -2,12 +2,12 @@
   {
     "claim": "proof test_artifact_gate.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-14T23:54:15",
+    "date": "2026-12-15T23:02:16",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.361,
+      "wall_s": 0.335,
       "stdout_tail": "  PASS  refused: 'mv CairnCommons/tickets/a.json CairnCommons/tickets/b.json'\n  PASS  refused: 'rm CairnCommons/slates/2026-x.json'\n  PASS  refused: 'python3 - <<EOF\\nopen(\"cairn/tools/x/state.json\",\"w\").write(\"{}\")\\nEOF'\n  PASS  refused: 'python3 -c \"import json;json.dump({}, open(\\'CairnCommons/ideas/x.json\\''\n  PASS  refused: 'python3 -c \"from pathlib import Path; Path(\\'cairn/tools/x/validations/'\n  PASS  an empty command is allowed\n  PASS  an unrelated tool is allowed\nWHERE A REDIRECT LANDS (a55a82b351c6)\n  PASS  test_a_redirect_into_a_worktree_copy_is_allowed  — cd-form=allowed hook-cwd-form rc=0\n  PASS  test_a_redirect_that_lands_on_a_record_is_still_refused  — refused=[True, True, True, True]\nTHE HOOK CONTRACT\n  PASS  test_the_pretooluse_gate_refuses_a_write_to_a_record\n  PASS  exit 0 to allow\n  PASS  unreadable stdin allows and says so\nTHE WIRING — the gate stands at PreToolUse for every tool that can write a record\n  PASS  test_the_gate_is_wired_at_pretooluse_for_every_writing_tool  — matchers=['Bash', 'Edit', 'MultiEdit', 'Write']\n\nGREEN\n  PASS   test_it_declares_every_file_it_reads_as_text\n  PASS   test_it_reads_only_its_own_component",
       "stderr_tail": "",
       "teeth_green": [
@@ -65,7 +65,7 @@
         "test_it_reads_only_its_own_component"
       ],
       "teeth_red": [],
-      "test": "test-7f25cffa5d0b",
+      "test": "test-0c1f661f4d7c",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -74,6 +74,10 @@
         "dropped": 0,
         "tables": [],
         "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
           "cairn_testing": {
             "dropped": 0,
             "tables": []
@@ -87,14 +91,12 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2",
-          "CAIRN_TESTER_INSTANCE_SEALED": "6b86b273ff34",
-          "CAIRN_TESTER_REACH_LOG": "79d59e199e82"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-7f25cffa5d0b",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-0c1f661f4d7c",
       "scans": [
         ".claude/settings.json"
       ],
@@ -117,24 +119,25 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /home/akien/.cairn, the instance swap this run INHERITED (a mount point here, bound by an outer tester run that measured it against the live root); the live root is not visible from inside, so the outer run's own wrote_to_instance is the host-side witness",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3819981-eoh2n352/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
-          "count": 2,
-          "paths": [
-            "logs/tester/0/runs/test-7f25cffa5d0b/stderr.txt",
-            "logs/tester/0/runs/test-7f25cffa5d0b/stdout.txt"
-          ],
+          "count": 0,
+          "paths": [],
           "elided": 0
         },
         "scratch": {
-          "measured": false,
-          "why": "no instance swap was built for this run"
+          "measured": true,
+          "bytes": 196564076,
+          "disk_bytes": 264445952,
+          "entries": 27019,
+          "builds": 1,
+          "reuses": 12
         }
       },
       "run_log_carried": {
         "carried": [],
-        "skipped": "this run made no swap"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-0c1f661f4d7c/sealed"
       },
       "hollow": {
         "0b0e12ba2521": {

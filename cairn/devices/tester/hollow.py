@@ -1062,13 +1062,10 @@ def _expand_dirs(files: list[str], commit: str, repo_root: Path, *, tid: str) ->
 
 
 def _outcome_writes(ticket: dict) -> list[str]:
-    """Every outcome's ``writes_to``, in outcome order, deduped (ticket 81cf5c78799b)."""
-    out: list[str] = []
-    for o in ticket.get("outcomes") or []:
-        for f in (o.get("writes_to") or []) if isinstance(o, dict) else []:
-            if isinstance(f, str) and f not in out:
-                out.append(f)
-    return out
+    """Every outcome's ``writes_to``, in outcome order, deduped (ticket 81cf5c78799b), read
+    through the one plan reader clearance also uses (ticket b19e287d0989)."""
+    from cairn.tools.plan_writes import plan_writes
+    return plan_writes.of_outcomes(ticket)
 
 
 def approval(ticket: dict, files: list[str]) -> str | None:
@@ -1081,9 +1078,11 @@ def approval(ticket: dict, files: list[str]) -> str | None:
     list — a field, never prose. A file the plan does not name stays red: the red is the record,
     and no question is opened on any path.
     """
-    named = ticket.get("writes_to")
-    named = (list(named) if isinstance(named, list) else []) + _outcome_writes(ticket)
-    if files and all(f in named for f in files):  # an outcome's writes_to is the plan too (81cf5c78799b)
+    # One reader of the plan, the one clearance reads by (ticket b19e287d0989; cause 4877ec2b6cfb):
+    # the top-level writes_to, then every outcome's (81cf5c78799b).
+    from cairn.tools.plan_writes import plan_writes
+    named = plan_writes.of(ticket)
+    if files and all(f in named for f in files):
         return "plan"
     return None
 

@@ -2,24 +2,22 @@
   {
     "claim": "proof test_hollow_reads_the_plan_outcomes_when_no_chart.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-16T10:25:06",
+    "date": "2026-12-16T10:28:56",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.377,
-      "stdout_tail": "    def test_the_tester_reads_the_plan_through_the_one_reader():\n        \"\"\"Ticket b19e287d0989: the sealer reads the plan through cairn/tools/plan_writes, the reader\n        clearance uses, so the two cannot diverge again (cause 4877ec2b6cfb). With the tool's\n        readers replaced, hollow follows the tool, not a copy of its own.\"\"\"\n        from cairn.tools.plan_writes import plan_writes\n        from cairn.devices.tester.hollow import approval, writes_to\n        t = _ticket([{\"n\": 1, \"claim\": \"a\", \"writes_to\": [PROOF]}])\n        saved = (plan_writes.of, plan_writes.of_outcomes)\n        plan_writes.of = lambda ticket: [OTHER]\n        plan_writes.of_outcomes = lambda ticket: [SRC, OTHER]\n        try:\n>           assert approval(t, [OTHER]) == \"plan\", approval(t, [OTHER])\nE           AssertionError: None\nE           assert None == 'plan'\nE            +  where None = <function approval at 0x74ba624c54e0>({'id': '81cff1x7e0aa', 'outcomes': [{'n': 1, 'claim': 'a', 'writes_to': ['cairn/x/proofs/test_x.py']}]}, ['cairn/x/proofs/test_y.py'])\n\ntest_hollow_reads_the_plan_outcomes_when_no_chart.py:91: AssertionError\n=========================== short test summary info ============================\nFAILED test_hollow_reads_the_plan_outcomes_when_no_chart.py::test_the_tester_reads_the_plan_through_the_one_reader\n1 failed, 3 passed in 0.07s",
+      "returncode": 0,
+      "wall_s": 0.407,
+      "stdout_tail": ".\n  ok   test_no_decompose_berth_reads_every_outcome_writes_to_in_order\n.\n  ok   test_no_berth_and_no_outcome_write_is_unmeasurable_naming_both\n.\n  ok   test_the_outcomes_approve_a_proofs_only_build\n.\n  ok   test_the_tester_reads_the_plan_through_the_one_reader\n                                                                     [100%]\n4 passed in 0.05s",
       "stderr_tail": "",
       "teeth_green": [
         "test_no_decompose_berth_reads_every_outcome_writes_to_in_order",
         "test_no_berth_and_no_outcome_write_is_unmeasurable_naming_both",
-        "test_the_outcomes_approve_a_proofs_only_build"
+        "test_the_outcomes_approve_a_proofs_only_build",
+        "test_the_tester_reads_the_plan_through_the_one_reader"
       ],
-      "teeth_red": [
-        "test_the_tester_reads_the_plan_through_the_one_reader",
-        "test_hollow_reads_the_plan_outcomes_when_no_chart"
-      ],
-      "test": "test-12a8b7e89315",
+      "teeth_red": [],
+      "test": "test-6ec020d5e1bc",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -50,8 +48,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-12a8b7e89315",
-      "source_fingerprint": "174b1f8d37dc0e35c3a07c0b50e259b59ea088dec976011ef2628593e7886fef",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-6ec020d5e1bc",
+      "source_fingerprint": "11ea7d93c0a8d451748e71e1b6f1ac7c2e7b15dc367f2b836b558f312089357e",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/hollow.py",
@@ -73,7 +71,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-484235-mf5fl175/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-489568-j_dvigme/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -82,25 +80,28 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 197235497,
-          "disk_bytes": 265297920,
+          "bytes": 197236298,
+          "disk_bytes": 265289728,
           "entries": 27099,
           "builds": 1,
-          "reuses": 2
+          "reuses": 15
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-12a8b7e89315/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-6ec020d5e1bc/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "486310971ce41cc0fb36e677d39cafe9da19934bf1d0caf3e066724fe2b58fc9",
         "opened": "2026-12-16T10:25:06",
         "last_red": "2026-12-16T10:25:06",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-hollow-reads-the-plan-outcomes-when-no-chart",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-16T10:28:56",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "486310971ce41cc0fb36e677d39cafe9da19934bf1d0caf3e066724fe2b58fc9"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

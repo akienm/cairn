@@ -67,6 +67,17 @@ CLAUSE = re.compile(r"^(\d+(?:\.\d+)*)\s*\(\d+\)$")
 REQUOTE_PATH = HERE / "requote.md"
 REQUOTE_SCHEMA = {"type": "object", "required": ["ticket_says"], "additionalProperties": False,
                   "properties": {"ticket_says": {"type": "string"}}}
+# AN ANSWER ON ANOTHER TICKET IS ASKED BEFORE A NEW QUESTION (ticket b346504188e2, outline
+# 9.3.5.1.3.1). Measured 2026-12-09: outline 1.3.7.1.1 was misread as a conflict on five sibling
+# deletion tickets, each opened a question one measurement answered, and each stopped its land
+# chain; a0648e1d1477 reuses only a same-ticket answer. So a conflict on a line another ticket's
+# outline_check question already answered is put to the reader with that answer: judged settled,
+# it opens nothing; judged not settled, or unread, its question carries the earlier answer. Akien
+# (open-30a4cfae9dc9): "generally I trust you FAR MORE than you do. it's ok." The check answers
+# no question either way.
+SETTLES_PATH = HERE / "settles.md"
+SETTLES_SCHEMA = {"type": "object", "required": ["settled", "why"], "additionalProperties": False,
+                  "properties": {"settled": {"type": "boolean"}, "why": {"type": "string"}}}
 ELIDE = re.compile(r"\.\.\.|\u2026")
 QUOTE_MARKS = "'\"\u201c\u201d\u2018\u2019` ."
 MIN_QUOTE = 12   # folded characters: a span shorter than this is found in almost any ticket
@@ -251,6 +262,34 @@ def _requote(reader, number: str, line: str, c: dict, ticket_text: str, metas: l
     return span if isinstance(span, str) else None
 
 
+def _settles(reader, c: dict, ticket_text: str, earlier: dict, metas: list):
+    """Whether ``earlier`` (another ticket's answered question on c's line) settles conflict c:
+    ``(settled, why)``, or ``(None, None)`` when no read passes the schema in READS tries."""
+    prompt = (SETTLES_PATH.read_text(encoding="utf-8").strip()
+              + f"\n\n=== OUTLINE {c['number']} ===\n{c['text']}"
+              + f"\n=== THIS TICKET'S CONFLICT ===\nThe ticket says: {c['ticket_says']}\n"
+              + f"Why it conflicts: {c['why']}"
+              + f"\n=== THE EARLIER QUESTION ({earlier['id']}, ticket {earlier.get('ticket')}) ===\n"
+              + f"{earlier.get('question', '')}\n=== ITS ANSWER ===\n{earlier.get('answer', '')}"
+              + f"\n=== TICKET ===\n{ticket_text}")
+    for _ in range(READS):
+        got, meta = reader(prompt, SETTLES_SCHEMA)
+        metas.append(dict(meta or {}, settles=c["number"]))
+        if (isinstance(got, dict) and set(got) == {"settled", "why"}
+                and isinstance(got["settled"], bool) and isinstance(got["why"], str)
+                and got["why"].strip()):
+            return got["settled"], got["why"].strip()
+    return None, None
+
+
+def _prior_note(earlier: dict, settled, why) -> str:
+    said = (f" Ticket {earlier.get('ticket')} asked of this line as {earlier['id']}, answered: "
+            f"{earlier.get('answer', '')!r}.")
+    if settled is False:
+        return said + f" The reader judged that answer does not settle this ticket: {why}"
+    return said + " No judgement was read on whether that answer settles this ticket."
+
+
 def render(outline_text: str, ticket_text: str) -> str:
     return (PROMPT_PATH.read_text(encoding="utf-8").strip() + "\n\n=== OUTLINE ===\n"
             + outline_text + "\n=== TICKET ===\n" + ticket_text)
@@ -365,9 +404,9 @@ def _record_path(ticket: str, root, stamp: str) -> Path:
     return path
 
 
-def _conflict_q(ticket: str, c: dict) -> str:
+def _conflict_q(ticket: str, c: dict, prior: str = "") -> str:
     return (f'Ticket {ticket} says {c["ticket_says"]!r}, but outline {c["number"]} reads '
-            f'"{c["text"]}" ({c["why"]}). Which stands, the ticket or the outline?')
+            f'"{c["text"]}" ({c["why"]}).{prior} Which stands, the ticket or the outline?')
 
 
 def _open_q(ticket: str, o: dict) -> str:
@@ -445,7 +484,7 @@ def check(ticket: str, *, reader: Callable = claude_reader, root: Path | str | N
               "ticket_sha256": _sha(ticket_bytes), "touches": [], "conflicts": [],
               "open_questions": [], "unresolved": [], "questions_opened": [],
               "questions_already_open": [], "questions_already_answered": [],
-              "misquoted": []}
+              "misquoted": [], "prior_answers": []}
     qids: list[str] = []
     if doc is None:
         record["lacks"] = lacks
@@ -499,7 +538,8 @@ def check(ticket: str, *, reader: Callable = claude_reader, root: Path | str | N
                 record["open_questions"].append({"n": oq["n"], "number": q,
                                                  "section": hit, "text": oq["text"]})
         record["unresolved"] = unresolved
-        qids = _open_what_stands(ticket, record, base / "questions")
+        qids = _open_what_stands(ticket, record, base / "questions", reader=reader,
+                                 ticket_text=ticket_text, metas=metas)
 
     path = _record_path(ticket, root, datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S"))
     # Through codemother's commons machine (ticket 86f6c0ca7e86, outline 9.4.15): under the house
@@ -513,20 +553,33 @@ def check(ticket: str, *, reader: Callable = claude_reader, root: Path | str | N
     return {"path": str(path), "record": record, "qids": qids}
 
 
-def _open_what_stands(ticket: str, record: dict, qroot: Path) -> list[str]:
+def _open_what_stands(ticket: str, record: dict, qroot: Path, *, reader: Callable | None = None,
+                      ticket_text: str = "", metas: list | None = None) -> list[str]:
     """D9, D10: one question per conflict and per open Q#n, unless one is still open on the
     ticket. A conflict reuses only a question this check opened (its marker is the outline
     line as quoted). An open Q#n reuses any open question on the ticket naming that Q#n,
     whoever opened it (ticket e1d3fd0f2aab: Q#119 and Q#116 each stood twice, once by hand).
     A conflict whose question this check opened is already answered stands on that answer
     and opens nothing (ticket a0648e1d1477: Q#225 re-opened the line Q#221 had answered).
+    A conflict neither finds whose line another ticket's answered outline_check question quotes
+    is put to ``reader`` with that answer (ticket b346504188e2, outline 9.3.5.1.3.1): settled,
+    it opens nothing and the earlier id stands for it; otherwise its question carries the
+    earlier answer. Each such conflict is listed in ``prior_answers``. Nothing is answered here.
     Returns the question id standing for each, in order."""
     open_now = Q.open_for(ticket, root=qroot)
     standing = [q for q in open_now if q.get("source") == SOURCE]
     settled = [q for q in Q.for_ticket(ticket, root=qroot)
                if q.get("resolved") and q.get("source") == SOURCE]
 
+    mine = {q["id"] for q in settled}
+    others = sorted((q for q in Q._all(qroot) if q.get("resolved") and q.get("source") == SOURCE
+                     and q.get("ticket") != ticket and q.get("id") not in mine),
+                    key=lambda q: q.get("answered_at") or "", reverse=True)
+    metas = metas if metas is not None else []
     qids: list[str] = []
+
+    def prior(marker: str) -> dict | None:
+        return next((q for q in others if marker in q.get("question", "")), None)
 
     def already(marker: str) -> str | None:
         return next((q["id"] for q in standing if marker in q.get("question", "")), None)
@@ -549,9 +602,23 @@ def _open_what_stands(ticket: str, record: dict, qroot: Path) -> list[str]:
             record.setdefault("questions_already_answered", []).append(qid)
             qids.append(qid)
             continue
-        q = Q.open_question(ticket, _conflict_q(ticket, c),
+        earlier = prior(f'"{c["text"]}"') if reader is not None else None
+        note, entry = "", None
+        if earlier is not None:
+            settled_, why = _settles(reader, c, ticket_text, earlier, metas)
+            entry = {"number": c["number"], "earlier": earlier["id"], "settled": settled_,
+                     "why": why, "qid": None}
+            record.setdefault("prior_answers", []).append(entry)
+            if settled_ is True:
+                record.setdefault("questions_already_answered", []).append(earlier["id"])
+                qids.append(earlier["id"])
+                continue
+            note = _prior_note(earlier, settled_, why)
+        q = Q.open_question(ticket, _conflict_q(ticket, c, note),
                             "the ticket and the component outline disagree; building it would "
                             "build one of them wrong", source=SOURCE, root=qroot)
+        if entry is not None:
+            entry["qid"] = q["id"]
         record["questions_opened"].append(q["id"])
         qids.append(q["id"])
     for o in record["open_questions"]:

@@ -1,0 +1,93 @@
+[
+  {
+    "claim": "proof test_plan_writes.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-16T09:53:44",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.039,
+      "stdout_tail": "  FAIL test_the_plan_is_the_top_level_then_every_outcome_deduped: ModuleNotFoundError: No module named 'cairn.tools.plan_writes.plan_writes'\nRED (1 failed)",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "test_the_plan_is_the_top_level_then_every_outcome_deduped"
+      ],
+      "test": "test-10c7523765b4",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "2f912a6a1c18ebcd0bede824c934042a7c80c71b3a0b12c042890be00343d4b2",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-10c7523765b4",
+      "source_fingerprint": "f07ecfb59f8c8165fd8296ec9123bf34700ae7b94479f5b3c0674510d7f19f8f",
+      "fingerprint_closure": [
+        "cairn/tools/plan_writes/__init__.py",
+        "cairn/tools/plan_writes/proofs/test_plan_writes.py"
+      ],
+      "reached": {
+        "cairn/devices/tester": "8eba26d6bc5643ede1946b0b968d8a20129fa440c0f7fe5913581741122ff0fa"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-433886-o2j8xs_a/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 197186353,
+          "disk_bytes": 265224192,
+          "entries": 27094,
+          "builds": 1,
+          "reuses": 1
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-10c7523765b4/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "2f912a6a1c18ebcd0bede824c934042a7c80c71b3a0b12c042890be00343d4b2",
+        "opened": "2026-12-16T09:53:44",
+        "last_red": "2026-12-16T09:53:44",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-tools-plan-writes-proofs-test-plan-writes",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

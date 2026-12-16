@@ -43,6 +43,13 @@ PROVES = {
         "2": "test_a_plan_approval_the_plan_does_not_name_is_unresolved",
         "3": "test_the_standing_clearance_proofs_stay_green",
     },
+    # Ticket 1aae1aacbdad: a plan is outcomes and carries writes_to per outcome; clearance reads the plan
+    # through the plan_writes tool, the reader the tester seals by too (cause 81cf5c78799b).
+    "1aae1aacbdad": {
+        "2": "test_a_plan_approval_an_outcome_names_is_covered",
+        "3": "test_clearance_reads_the_plan_through_the_one_reader",
+        "4": "test_a_plan_approval_no_outcome_names_is_unresolved",
+    },
 }
 
 _TID = "bf1cd5d79805"
@@ -86,6 +93,36 @@ def test_a_plan_approval_the_plan_does_not_name_is_unresolved():
         assert got[0]["values"].get("files") == want, (label, got[0])
 
 
+_PLAN_READING = {"a.py": ["test_x"], "p.py": {"approved": "plan"}, "q.py": {"approved": "plan"}}
+
+
+def test_a_plan_approval_an_outcome_names_is_covered():
+    plan = {"outcomes": [{"n": 1, "claim": "c1", "writes_to": ["a.py", "p.py"]},
+                         {"n": 2, "claim": "c2", "writes_to": ["q.py"]}]}
+    got = _lacks(dict(_PLAN_READING), plan)
+    assert got == [], f"a plan approval an outcome names must yield [], got {_kinds(got)}"
+
+
+def test_clearance_reads_the_plan_through_the_one_reader():
+    import importlib
+    tool = importlib.import_module("cairn.tools.plan_writes.plan_writes")
+    real = tool.of
+    tool.of = lambda ticket: ["p.py", "q.py"]
+    try:
+        got = _lacks(dict(_PLAN_READING), {})
+    finally:
+        tool.of = real
+    assert got == [], f"clearance must name what plan_writes.of names, got {_kinds(got)}"
+
+
+def test_a_plan_approval_no_outcome_names_is_unresolved():
+    plan = {"outcomes": [{"n": 1, "claim": "c1", "writes_to": ["a.py", "q.py"]},
+                         {"n": 2, "claim": "c2", "how": "write p.py"}]}
+    got = _lacks(dict(_PLAN_READING), plan)
+    assert _kinds(got) == ["hollow_approval_unresolved"], _kinds(got)
+    assert got[0]["values"].get("files") == ["p.py"], got[0]
+
+
 def test_the_standing_clearance_proofs_stay_green():
     for rel in (_PROOF,
                 "cairn/devices/codemother/machines/clearance/proofs/test_clearance_accepts_a_recorded_approval.py"):
@@ -96,7 +133,7 @@ def test_the_standing_clearance_proofs_stay_green():
 
 def main() -> int:
     failed = 0
-    for name in PROVES[_TID].values():
+    for name in [n for teeth in PROVES.values() for n in teeth.values()]:
         try:
             globals()[name]()
             print(f"  ok   {name}")

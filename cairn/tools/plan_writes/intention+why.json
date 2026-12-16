@@ -1,0 +1,33 @@
+{
+  "component": "plan_writes",
+  "runtime_role": "tool",
+  "role": "charter",
+  "schema_version": "v0 — component-charter shape; migrates into the intention envelope when MAP.md Q6 lands",
+  "node_class": "tool",
+  "public_interface": [
+    "cairn.tools.plan_writes"
+  ],
+  "what": "The one reader of a ticket plan's writes_to. `plan_writes.of(ticket)` is the top-level writes_to (when a list) then every outcome's, in order, deduped; `plan_writes.of_outcomes(ticket)` is the outcomes' alone. Only string entries of a list-valued writes_to count; a malformed shape yields nothing rather than raising or iterating a string by character. It holds no state and reads only the dict it is handed.",
+  "why": "Two judges read one plan: the tester when it seals a proofs-only build {\"approved\": \"plan\"}, and clearance when it re-reads that approval at the PROVED crossing. Ticket 81cf5c78799b taught the tester to read the outcomes' writes_to (a plan is outcomes, outline 9.3.5.1.2.1) and left clearance reading only the top-level list, so on 2026-12-16 4877ec2b6cfb was sealed approved by one judge and refused hollow_approval_unresolved by the other. The orchestrator, for Akien: one reader, not two copies, so the next change to the plan's shape is made once. Neither judge's module is published to the other's device (RULE 1), and cairn/tools/base/ticket_file.py reaches ~75 base seals, so the reader is its own tool.",
+  "entry": "FRESH build, 2026-12-16, ticket 1aae1aacbdad. The rule is lifted from the tester's _outcome_writes (cairn/devices/tester/hollow.py, ticket 81cf5c78799b) and clearance's top-level read (bf1cd5d79805), not copied: both callers move onto it (clearance under 1aae1aacbdad, the tester under b19e287d0989).",
+  "invoke": "`from cairn.tools.plan_writes import plan_writes` then `plan_writes.of(ticket)` or `plan_writes.of_outcomes(ticket)`; callers import at call time so a hollow reading reds a tooth instead of breaking an import. No CLI door. Prove: `python3 cairn/tools/plan_writes/proofs/test_plan_writes.py`.",
+  "state_and_history": "state.json + history.json beside this charter, born at the ticket's BUILDME crossing through clearance.clear (codemother/machines/clearance).",
+  "proof": "proofs/test_plan_writes.py — one tooth pins of() and of_outcomes() over a mixed plan, an outcomes-only plan, a top-level-only plan and seven malformed shapes. The callers' teeth live beside the callers (clearance's test_clearance_reads_a_plan_approval.py replaces of() and watches clearance follow it).",
+  "gates": "proof gate — proofs/test_plan_writes.py. Durability gate: committed + pushed.",
+  "falsifier": "RED on any of: (1) of() returns anything but the top-level list then the outcomes', in order, deduped; (2) of_outcomes() returns a top-level entry; (3) a malformed ticket raises or yields a non-empty list; (4) a judge of a plan approval reads writes_to anywhere but here (the tester's and clearance's teeth replace of() and watch each follow it). WRONG-SHAPE SIGNAL: a plan reader beside this one.",
+  "how_it_learns": "It doesn't, because the rule is the plan's shape: when outline 9.3.5.1.2.1 changes the shape, this one function changes and both judges follow. What learns is the corpus of callers; a third reader found by grep is a call site to move here.",
+  "traces_to": [
+    "Law 1 (the plan's writes are read once, not re-derived per judge)",
+    "Law 8 (prove, then trust: the sealer and the gate must read the same plan)",
+    "Law 6 (a tool has users and not an owner; it carries no state of its own)"
+  ],
+  "owner": "A TOOL HAS USERS, NOT AN OWNER (Law 6). Akien owns the definition of a plan (outline 9.3.5.1.2.1). CC writes the code and the proofs.",
+  "gated_by": [
+    "CC"
+  ],
+  "claim_provenance": {
+    "role": "cc-read",
+    "what": "cc-read",
+    "why": "cc-read"
+  }
+}

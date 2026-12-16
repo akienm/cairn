@@ -1,26 +1,25 @@
 [
   {
     "claim": "proof test_dataref_reads_db.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-16T03:50:59",
+    "caller": "cairn test",
+    "date": "2026-12-16T14:46:45",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.295,
-      "stdout_tail": "  FAIL  a_column_reads_as_text\n        DatarefMiss: db:///cairn/dataref_db_26219_0350575985/row1#token: no table 'dataref_db_26219_0350575985' with a primary key\n  FAIL  a_json_column_is_walked\n        DatarefMiss: db:///cairn/dataref_db_26219_0350575985/row1#j/a/b: no table 'dataref_db_26219_0350575985' with a primary key\n  FAIL  a_secret_masks_and_reads_fresh\n        DatarefMiss: secret:db:///cairn/dataref_db_26219_0350575985/row1#token: no table 'dataref_db_26219_0350575985' with a primary key\n  PASS  a_miss_names_its_address\n  PASS  the_only_way_in_is_the_client\nRED: 3 tooth/teeth failed: ['a_column_reads_as_text', 'a_json_column_is_walked', 'a_secret_masks_and_reads_fresh']",
+      "returncode": 0,
+      "wall_s": 0.796,
+      "stdout_tail": "  PASS  a_column_reads_as_text\n  PASS  a_json_column_is_walked\n  PASS  a_secret_masks_and_reads_fresh\n  PASS  a_miss_names_its_address\n  PASS  the_only_way_in_is_the_client\nGREEN: every tooth passed",
       "stderr_tail": "",
       "teeth_green": [
-        "a_miss_names_its_address",
-        "the_only_way_in_is_the_client"
-      ],
-      "teeth_red": [
         "a_column_reads_as_text",
         "a_json_column_is_walked",
         "a_secret_masks_and_reads_fresh",
-        "3 tooth/teeth failed: ['a_column_reads_as_text', 'a_json_column_is_walked', 'a_secret_masks_and_reads_fresh']"
+        "a_miss_names_its_address",
+        "the_only_way_in_is_the_client",
+        "every tooth passed"
       ],
-      "test": "test-c9e7553dec61",
+      "teeth_red": [],
+      "test": "test-62044cb7b56e",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -40,19 +39,20 @@
         }
       },
       "conditions": {
-        "proof": "509d9a97631cd78a319f92639cc75ec0421db982814f3e340a6a8cd19a5e3a18",
+        "proof": "fb495cbeef8968b7f20ce193f0ec9dfb39100059d744af91f1e3e9e0abde1492",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c9e7553dec61",
-      "source_fingerprint": "e553b137b250156695ce78735280f996cd05750e0d42b48d183f69ee7472a1e3",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-62044cb7b56e",
+      "source_fingerprint": "ee711df39b5e309735d6f3f628b2c79638585a44a0568cce9006bd33ba3a0ec1",
       "fingerprint_closure": [
         "cairn/tools/dataref/__init__.py",
         "cairn/tools/dataref/dataref.py",
@@ -60,14 +60,14 @@
       ],
       "reached": {
         "cairn/devices/db_domain": "d8da0368662c10b8294dfd4627fb0e4d400770226b705c054538db518dd3c972",
-        "cairn/devices/db_domain/tools/client": "8a353391a85a3db152787a5c7814137e11e39ebd7064e31411d28a862e4a0e78",
-        "cairn/devices/tester": "5b17497af07f7c0c8c19c54f46861323315a64a07b9042e26bc093fab29adf76",
+        "cairn/devices/db_domain/tools/client": "b08f915ca18b2bc69ff2b83e3efbecdfa176dc4764fa6bc3c8162bd698b5b685",
+        "cairn/devices/tester": "becfcc62433b6d4a0946ff7df94a2947655c61231f9a141a45f965f1c57a607f",
         "cairn/tools/base": "f0b74a3131762ae0618b83ea463a217e6b8871986ef8ad0d4c0d06cd94347642"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3819981-oaiush0p/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-675129-fet268vk/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -76,46 +76,36 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 196564076,
-          "disk_bytes": 264445952,
-          "entries": 27019,
+          "bytes": 197478044,
+          "disk_bytes": 265576448,
+          "entries": 27119,
           "builds": 1,
-          "reuses": 952
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c9e7553dec61/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-62044cb7b56e/sealed"
       },
-      "reseal_ladder": {
+      "reseal_ruling": "ad3c1f77ccb4",
+      "reseal_closed": {
         "proof_sha256": "509d9a97631cd78a319f92639cc75ec0421db982814f3e340a6a8cd19a5e3a18",
         "opened": "2026-12-13T17:03:42",
         "last_red": "2026-12-16T03:50:59",
         "passes": 4,
         "rung": 3,
         "trouble": "seal-red-cairn-tools-dataref-proofs-test-dataref-reads-db",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-16T14:46:45",
+        "closed_by": "cairn test --seal",
+        "closed_proof_sha256": "fb495cbeef8968b7f20ce193f0ec9dfb39100059d744af91f1e3e9e0abde1492"
       },
-      "hollow": {
-        "eb16737ff959": {
-          "cairn/tools/dataref/dataref.py": [
-            "a_column_reads_as_text",
-            "a_json_column_is_walked",
-            "a_secret_masks_and_reads_fresh",
-            "the_only_way_in_is_the_client"
-          ],
-          "cairn/tools/dataref/intention+why.json": {
-            "notified": "n-1cefe4a7d886"
-          }
-        }
-      },
-      "hollow_anchor": {
-        "eb16737ff959": {
-          "anchor_rule": "journal",
-          "anchor_journal": "9c7767617b05fdd5e2eddb59937061028fe7df35",
-          "anchor_first_build": "70554bc2f1032dd6cf14ed78e3260493dcd59e5f",
-          "commit": "9c7767617b05fdd5e2eddb59937061028fe7df35"
-        }
+      "conditions_moved": {
+        "notified": "n-6c0333549d05",
+        "changed": [
+          "env",
+          "proof"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

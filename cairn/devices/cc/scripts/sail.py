@@ -300,8 +300,11 @@ def verdict(tid: str, observation: str, *, participant=None, tickets_dir=None, o
     t = _ticket(tid, tickets_dir)
     ref = t.berth("validate")
     if not ref:
-        err(f"{tid} carries no validate berth: chart it through the gates first (sail.py chart)")
-        return 1
+        # ticket 76781996de94: bf742e22957d took the verdict off PROVED, so a chartless
+        # ticket has nothing to answer; an rc=1 here was a red every reader learned to skip
+        out(f"{tid}: no chart claims it, so there is no verdict to draft; PROVED does not "
+            f"ask for one (ticket bf742e22957d, outline 9.3.2.2)")
+        return 0
     found = validate_path(ref, commons=commons)
     if found is None:
         from cairn.tools.artifact.artifact import roots

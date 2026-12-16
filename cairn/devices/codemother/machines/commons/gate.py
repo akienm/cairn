@@ -25,6 +25,15 @@ measured at 184e13ec5, where a crossing's records committed onto whatever branch
 out. A failure after the commit stood is said as accepted with ``after_commit``, because the
 records moved.
 
+A COMMIT THAT FAILS PUTS BACK WHAT IT WROTE (ticket 14f41609818f). The writes land before ``git
+commit`` runs, so a refused commit (a hook, a lock) left them standing in the house tree under a reply
+that said refused: the 23:00 run's red ticket d3e725534993, rescued by hand at 17d895294. Now the ask's
+paths are unstaged and every path it wrote is put back as HEAD holds it, through the artifact door
+(``remove`` for a path HEAD lacks, HEAD's bytes rewritten for one it holds), each rollback journaled
+with the commit's own stderr. The journal index never loses a line: its newest entry for each path is
+the rollback, and the next landed ask commits it (Law 7). The refusal is ``CommitFailed`` and its
+reason carries git's words and the paths put back.
+
 ONE FIFO AND ONE WORKER PER PROCESS, copied from the clearance gate (ticket 7c4138f7fa33):
 her device builds its gates afresh at each lookup, so two asks run in arrival order and two
 commits never race for one index. A ``deferred`` gate (the one the shim builds) queues the
@@ -278,9 +287,19 @@ class CommonsGate(DiagnosticBase):
         if not staged:
             return answer(True, **said, sha=_git(root, "rev-parse", "HEAD").strip(),
                           unchanged=True)
-        _git(root, "add", "-A", "--", *paths)
-        _git(root, "commit", "-q", "-m", why, "-m", f"Asked-by: {sender}", "-m", TRAILER,
-             "--", *paths)
+        try:
+            _git(root, "add", "-A", "--", *paths)
+            _git(root, "commit", "-q", "-m", why, "-m", f"Asked-by: {sender}", "-m", TRAILER,
+                 "--", *paths)
+        except RuntimeError as exc:
+            back, stuck = _put_back(root, [] if "commits" in body else planned, paths, why, sender,
+                                    str(exc))
+            reason = (f"the commit failed, so nothing landed; put back as HEAD holds them: "
+                      f"{', '.join(back) or 'none'}")
+            if stuck:
+                reason += f"; COULD NOT put back: {'; '.join(stuck)}"
+            return answer(False, **said, refusal="CommitFailed", reason=f"{reason} — {exc}",
+                          put_back=back)
         try:
             _git(root, "pull", "-q", "--rebase", "--autostash")
             _git(root, "push", "-q")
@@ -288,6 +307,45 @@ class CommonsGate(DiagnosticBase):
             return answer(True, **said, sha=_git(root, "rev-parse", "HEAD").strip(),
                           after_commit=str(exc))
         return answer(True, **said, sha=_git(root, "rev-parse", "HEAD").strip())
+
+
+def _head_bytes(root: Path, rel: str) -> bytes | None:
+    """``rel`` as HEAD holds it, or None when HEAD has no such path."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    out = subprocess.run(["git", "-C", str(root), "show", f"HEAD:{rel}"], capture_output=True,
+                         env=env)
+    return out.stdout if out.returncode == 0 else None
+
+
+def _put_back(root: Path, planned, paths: list[str], why: str, sender: str,
+              failure: str) -> tuple[list[str], list[str]]:
+    """After a failed commit: unstage ``paths`` and put every planned write back as HEAD holds it,
+    through the artifact door so the journal keeps the write and its rollback (ticket
+    14f41609818f). Returns (put back, could not put back with why)."""
+    from cairn.tools.artifact import artifact
+    top = root.resolve()
+    stuck: list[str] = []
+    try:
+        _git(root, "reset", "-q", "--", *paths)
+    except RuntimeError as exc:
+        stuck.append(f"unstage: {exc}")
+    said = f"rolled back: the commit of '{why}' (asked by {sender}) failed: {failure}"
+    back: list[str] = []
+    for p, verb, content in planned:
+        rel = p.relative_to(top).as_posix()
+        try:
+            head = _head_bytes(root, rel)
+            now = p.read_bytes() if p.exists() else None
+            if now == head:
+                continue
+            if head is None:
+                artifact.remove(p, why=said)
+            else:
+                artifact.write(p, head, verb="write" if content is None else verb, why=said)
+            back.append(rel)
+        except Exception as exc:  # noqa: BLE001 — every path is tried; each failure is said
+            stuck.append(f"{rel}: {type(exc).__name__}: {exc}")
+    return back, stuck
 
 
 def _written_by(entry: dict, writer: str) -> bool:

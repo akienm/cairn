@@ -309,8 +309,9 @@ class ClearanceGate(DiagnosticBase):
                 park = json.loads(f.read_text(encoding="utf-8"))
             except (OSError, ValueError):
                 continue
-            if any(transitions.ticket_proved(t, tickets_dir=tickets) is False
-                   for t in park.get("behind") or []):
+            waiting = {t for t in park.get("behind") or []
+                       if transitions.ticket_proved(t, tickets_dir=tickets) is False}
+            if waiting - set(self._cycle_peers(str(park.get("ticket") or ""), waiting)):
                 continue
             with _START:
                 if key in _PARKED:
@@ -319,6 +320,35 @@ class ClearanceGate(DiagnosticBase):
             self._enqueue({"id": park.get("envelope_id"), "sender": park.get("sender"),
                            "body": {"fileref": park.get("fileref") or park.get("ticket")},
                            "_park": key})
+
+    def _cycle_peers(self, tid: str, blockers: set[str]) -> list[str]:
+        """The blockers that sit on a red-first wait-cycle with ``tid`` (ticket c8ccb2a192e6): a
+        blocker whose own in-the-way walk reaches ``tid`` back. Each peer waits on the other to reach
+        PROVED, so no turn comes by waiting; measured 2026-12-16 with 83eb0e01ec78 and bf5bc0caa322.
+        """
+        if not tid or not blockers:
+            return []
+        from cairn.tools.base import transitions
+        tickets_dir, repo, _ = self._where()
+        ways: dict[str, set[str]] = {}
+
+        def way(t: str) -> set[str]:
+            if t not in ways:
+                ways[t] = {b["ticket"] for b in
+                           transitions.red_first_in_the_way(t, repo=repo, tickets_dir=tickets_dir)}
+            return ways[t]
+
+        peers = []
+        for b in sorted(blockers):
+            seen, todo = {b}, [b]
+            while todo:
+                nxt = way(todo.pop())
+                if tid in nxt:
+                    peers.append(b)
+                    break
+                todo.extend(n for n in nxt - seen)
+                seen |= nxt
+        return peers
 
     def _reply(self, envelope: dict, got: dict) -> None:
         sender = envelope.get("sender")
@@ -351,12 +381,19 @@ class ClearanceGate(DiagnosticBase):
             return answer(False, fileref=fileref, reason=f"{type(exc).__name__}: {exc}")
         from cairn.devices.codemother.machines.clearance import clearance
         tid, target, proofs = ticket.id, crossing["target"], crossing["proven_by"]
+        cycle: dict = {}
         if target == "BUILDME":
             # A BUILDME waits its turn behind another ticket's red-first (ticket 6e39b0ae47eb):
             # a busy gate queues, it does not refuse (outline 19.8).
             from cairn.tools.base import transitions
             tickets_dir, repo, _ = self._where()
             in_way = transitions.red_first_in_the_way(tid, repo=repo, tickets_dir=tickets_dir)
+            # A blocker on the same wait-cycle is not in the way (ticket c8ccb2a192e6): each peer's
+            # build greens its own red-first, and waiting would deadlock them.
+            peers = self._cycle_peers(tid, {b["ticket"] for b in in_way})
+            if peers:
+                cycle = {"cycle_peers": peers}
+                in_way = [b for b in in_way if b["ticket"] not in peers]
             if in_way:
                 behind = sorted({b["ticket"] for b in in_way})
                 park = self._park(envelope, ticket, behind)
@@ -376,7 +413,7 @@ class ClearanceGate(DiagnosticBase):
             return crossed["workflow"]
 
         said = {"ticket": tid, "fileref": ticket.fileref, "target": target, "proven_by": proofs,
-                "asked_by": asked_by}
+                "asked_by": asked_by, **cycle}
         try:
             new = ticket.passed(target, participant=self._participant,
                                 history_path=crossing["history_path"],

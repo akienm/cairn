@@ -2,23 +2,22 @@
   {
     "claim": "proof test_a_red_first_cycle_parks_no_peer.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-16T16:40:33",
+    "date": "2026-12-16T16:42:43",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.14,
-      "stdout_tail": "FAIL test_a_two_ticket_cycle_crosses_the_first_asker: AssertionError: X, on a wait-cycle with Y, was not crossed into BUILDME: {'accepted': True, 'verb': 'queueme', 'device': 'codemother', 'door': 'clearance', 'ticket': '0c8ccb2a1921', 'fileref': '/tmp/testing-c8ccb2a192e6-cycle-scratch.4026531836-873325-z_9yda49/commons/tickets/0c8ccb2a1921-the-fixture.json', 'target': 'BUILDME', 'asked_by': 'CC', 'queued': True, 'behind': ['0c8ccb2a1922'], 'park': '/tmp/testing-c8ccb2a192e6-cycle-scratch.4026531836-873325-z_9yda49/instance/devices/codemother/0/machines/clearance/parked/0c8ccb2a1921.json', 'in_the_way': [{'component': '/tmp/testing-c8ccb2a192e6-cycle-scratch.4026531836-873325-z_9yda49/repo/comp', 'proof': '/tmp/testing-c8ccb2a192e6-cycle-scratch.4026531836-873325-z_9yda49/repo/comp/proofs/test_red_first_0c8ccb2a1922.py', 'ticket': '0c8ccb2a1922'}], 'reason': 'waits for 0c8ccb2a1922 to reach PROVED; its red-first proof /tmp/testing-c8ccb2a192e6-cycle-scratch.4026531836-873325-z_9yda49/repo/comp/proofs/test_red_first_0c8ccb2a1922.py reds /tmp/testing-c8ccb2a192e6-cycle-scratch.4026531836-873325-z_9yda49/repo/comp at PROVED'}\nFAIL test_a_park_the_deadlock_left_is_released_when_its_peer_crosses: AssertionError: Y, on a wait-cycle with the parked X, was not crossed: [{'accepted': True, 'verb': 'queueme', 'device': 'codemother', 'door': 'clearance', 'ticket': '0c8ccb2a1922', 'fileref': '/tmp/testing-c8ccb2a192e6-cycle-scratch.4026531836-873325-5b8uxmg4/commons/tickets/0c8ccb2a1922-the-fixture.json', 'target': 'BUILDME', 'asked_by': 'CC', 'queued': True, 'behind': ['0c8ccb2a1921'], 'park': '/tmp/testing-c8ccb2a192e6-cycle-scratch.4026531836-873325-5b8uxmg4/instance/devices/codemother/0/machines/clearance/parked/0c8ccb2a1922.json', 'in_the_way': [{'component': '/tmp/testing-c8ccb2a192e6-cycle-scratch.4026531836-873325-5b8uxmg4/repo/comp', 'proof': '/tmp/testing-c8ccb2a192e6-cycle-scratch.4026531836-873325-5b8uxmg4/repo/comp/proofs/test_red_first_0c8ccb2a1921.py', 'ticket': '0c8ccb2a1921'}], 'reason': 'waits for 0c8ccb2a1921 to reach PROVED; its red-first proof /tmp/testing-c8ccb2a192e6-cycle-scratch.4026531836-873325-5b8uxmg4/repo/comp/proofs/test_red_first_0c8ccb2a1921.py reds /tmp/testing-c8ccb2a192e6-cycle-scratch.4026531836-873325-5b8uxmg4/repo/comp at PROVED'}]\nPASS test_a_one_way_block_still_parks\nFAIL test_a_three_ticket_cycle_crosses_and_the_walk_ends: AssertionError: X, on a three-ticket cycle through 0c8ccb2a1922 and 0c8ccb2a1923, was not crossed naming 0c8ccb2a1922: {'accepted': True, 'verb': 'queueme', 'device': 'codemother', 'door': 'clearance', 'ticket': '0c8ccb2a1921', 'fileref': '/tmp/testing-c8ccb2a192e6-cycle-scratch.4026531836-873325-kjutuvn3/commons/tickets/0c8ccb2a1921-the-fixture.json', 'target': 'BUILDME', 'asked_by': 'CC', 'queued': True, 'behind': ['0c8ccb2a1922'], 'park': '/tmp/testing-c8ccb2a192e6-cycle-scratch.4026531836-873325-kjutuvn3/instance/devices/codemother/0/machines/clearance/parked/0c8ccb2a1921.json', 'in_the_way': [{'component': '/tmp/testing-c8ccb2a192e6-cycle-scratch.4026531836-873325-kjutuvn3/repo/comp', 'proof': '/tmp/testing-c8ccb2a192e6-cycle-scratch.4026531836-873325-kjutuvn3/repo/comp/proofs/test_red_first_0c8ccb2a1922.py', 'ticket': '0c8ccb2a1922'}], 'reason': 'waits for 0c8ccb2a1922 to reach PROVED; its red-first proof /tmp/testing-c8ccb2a192e6-cycle-scratch.4026531836-873325-kjutuvn3/repo/comp/proofs/test_red_first_0c8ccb2a1922.py reds /tmp/testing-c8ccb2a192e6-cycle-scratch.4026531836-873325-kjutuvn3/repo/comp at PROVED'}",
+      "returncode": 0,
+      "wall_s": 0.183,
+      "stdout_tail": "PASS test_a_two_ticket_cycle_crosses_the_first_asker\nPASS test_a_park_the_deadlock_left_is_released_when_its_peer_crosses\nPASS test_a_one_way_block_still_parks\nPASS test_a_three_ticket_cycle_crosses_and_the_walk_ends",
       "stderr_tail": "",
       "teeth_green": [
-        "test_a_one_way_block_still_parks"
-      ],
-      "teeth_red": [
         "test_a_two_ticket_cycle_crosses_the_first_asker",
         "test_a_park_the_deadlock_left_is_released_when_its_peer_crosses",
+        "test_a_one_way_block_still_parks",
         "test_a_three_ticket_cycle_crosses_and_the_walk_ends"
       ],
-      "test": "test-8beaa8606cdb",
+      "teeth_red": [],
+      "test": "test-f97395789d1a",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -49,8 +48,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8beaa8606cdb",
-      "source_fingerprint": "b5d8bd2c056e8492a74ac245ab570d357735d1aef5113a93893ae7d5d32fd06f",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-f97395789d1a",
+      "source_fingerprint": "0862ef5d4e6670af738a1347780e99a0c99ab829f71660700804340552921b53",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/clearance/__init__.py",
         "cairn/devices/codemother/machines/clearance/clearance.py",
@@ -59,11 +58,15 @@
       ],
       "reached": {
         "cairn/devices/codemother": "23b303e12bad0c7e0d3a62b2b293dc5b8136fc3a3af1e8e422a838dba7190123",
+        "cairn/devices/codemother/tools/commons_client": "808c861b8114a8cff406cb647a2921c5a85b474dbeec7bbdd7cb6a1ef50e6873",
         "cairn/devices/tester": "becfcc62433b6d4a0946ff7df94a2947655c61231f9a141a45f965f1c57a607f",
         "cairn/machines/learning_block": "da9b2d0a776c23b66c95df6fd42a542e05ac4d0a1c2a4cfa2f716e010bf0c00b",
         "cairn/machines/ticket": "59b6dd42892b4ebe400d1394177fe1b4a4109d1617c450bee4368bf253968c6b",
+        "cairn/tools/artifact": "dca0036f927ebc1c0bfae7c4d96b269084503a8cabe65a7f8acfc8a682d70f37",
         "cairn/tools/base": "1b9d007b35ccdf5dbba662ae47a0f5cfbe630c4f48a8f2fd84e27f33af581e86",
+        "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
+        "cairn/tools/commons_house": "47edd6725562e049039f5f2a336513b340468e3efb9943006d85fea98cd21535",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
         "cairn/tools/proof_coverage": "fac475ab797971ee3a9228aa321204b58e66cf5cd10b8440ff755383023c50d7",
         "cairn/tools/scratch": "3e5a340f44a4381031ce2d32206baa7695d0d917276ffd83396205a33bedf449",
@@ -73,7 +76,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-873171-648otvwl/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-876358-1jbzfvhh/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -82,25 +85,28 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 197597602,
-          "disk_bytes": 265728000,
+          "bytes": 197600108,
+          "disk_bytes": 265732096,
           "entries": 27138,
           "builds": 1,
-          "reuses": 0
+          "reuses": 5
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8beaa8606cdb/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-f97395789d1a/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "6101bda40e7d9019fc2727977cbac49020ec9b24ffe73d1bd4c6de3edeb626ae",
         "opened": "2026-12-16T16:40:34",
         "last_red": "2026-12-16T16:40:34",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-codemother-machines-clearance-proofs-test-a-red-first-cycle-parks-no-peer",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-16T16:42:43",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "6101bda40e7d9019fc2727977cbac49020ec9b24ffe73d1bd4c6de3edeb626ae"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

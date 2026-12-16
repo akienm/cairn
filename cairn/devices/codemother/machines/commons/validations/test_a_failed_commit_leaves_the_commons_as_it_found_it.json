@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_a_failed_commit_leaves_the_commons_as_it_found_it.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-16T07:47:37",
+    "caller": "cairn test",
+    "date": "2026-12-16T07:48:13",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.595,
+      "wall_s": 0.562,
       "stdout_tail": "  PASS  test_a_refused_commit_leaves_every_written_path_as_head_holds_it\n  PASS  test_the_refusal_carries_the_commits_own_words\n  PASS  test_the_journal_keeps_the_write_and_its_rollback\n  PASS  test_the_next_ask_lands_the_rollback_with_its_own_writes\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
@@ -17,7 +17,7 @@
         "test_the_next_ask_lands_the_rollback_with_its_own_writes"
       ],
       "teeth_red": [],
-      "test": "test-8b1c76fdeb51",
+      "test": "test-d0c3b65c648a",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -43,12 +43,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8b1c76fdeb51",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d0c3b65c648a",
       "source_fingerprint": "f8eb32a5c8db91d6f812471386af691d49c35c1efd9b56b438a5afb13a8fcc1a",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/commons/__init__.py",
@@ -67,7 +68,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-325655-_xp7cw_9/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-327457-ofq6hz9o/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -77,27 +78,15 @@
         "scratch": {
           "measured": true,
           "bytes": 197015974,
-          "disk_bytes": 265048064,
+          "disk_bytes": 265043968,
           "entries": 27082,
           "builds": 1,
-          "reuses": 1
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8b1c76fdeb51/sealed"
-      },
-      "reseal_closed": {
-        "proof_sha256": "b9b76ffc6a6ed1f64c01fa43af27a73ab29a93b517adc96ec20e8180ff0ca9ea",
-        "opened": "2026-12-16T07:46:47",
-        "last_red": "2026-12-16T07:46:47",
-        "passes": 1,
-        "rung": 3,
-        "trouble": "seal-red-cairn-devices-codemother-machines-commons-proofs-test-a-failed-commit-leaves-the-commons-as-it-found-it",
-        "ruling": null,
-        "closed_at": "2026-12-16T07:47:37",
-        "closed_by": "cairn test --reseal",
-        "closed_proof_sha256": "b9b76ffc6a6ed1f64c01fa43af27a73ab29a93b517adc96ec20e8180ff0ca9ea"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d0c3b65c648a/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

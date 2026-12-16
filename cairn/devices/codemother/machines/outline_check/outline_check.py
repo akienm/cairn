@@ -287,7 +287,7 @@ def _prior_note(earlier: dict, settled, why) -> str:
             f"{earlier.get('answer', '')!r}.")
     if settled is False:
         return said + f" The reader judged that answer does not settle this ticket: {why}"
-    return said + " No judgement was read on whether that answer settles this ticket."
+    return said + " On whether that answer settles this ticket, no judgement was read."
 
 
 def render(outline_text: str, ticket_text: str) -> str:

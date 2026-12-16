@@ -4,9 +4,15 @@ The skill is prose-as-implementation: what SKILL.md says IS what a delegated bui
 This proof pins the three structural properties that, if they drift, silently teach the
 wrong liturgy:
 
-  (a) REFUSAL CONTRACT: the prose names the conditions under which the build refuses to
-      proceed — no cast ticket and no berthed chart chain. A SKILL.md that drops these
-      conditions is a SKILL.md that lets a builder start without a charted course.
+  (a) REFUSAL CONTRACT: the prose names the one condition under which the build refuses to
+      proceed — no cast ticket. Since ticket d00f4c3d3fb0 (2026-12-15; the chart lanes left
+      the gates under bf742e22957d) the chart is no longer a precondition: SKILL.md carries
+      no step that fires /chart, reads the chain, or writes a chart verdict, and its step
+      order runs load (0a, which sweeps), then BUILDME (1). Four teeth were removed by that
+      ticket and are named here: test_refuses_without_chart_chain (now
+      test_skill_md_carries_no_chart_step), test_proveme_before_answer_the_chart and
+      test_answer_the_chart_before_proved (step 6 is gone; test_proveme_before_proved
+      keeps the order), and test_ticket_load_then_chart (now test_ticket_load_then_buildme).
 
   (b) STEP ORDER: certain steps MUST precede others because the gate physics demands it.
       A SKILL.md that reorders them is teaching a builder to trip the gates.
@@ -70,36 +76,67 @@ def _gate_names_in_prose(text: str) -> set[str]:
 # ---------------------------------------------------------------------------
 
 
+# What a chart step looks like in the prose: firing /chart, reading the chain, writing or
+# depositing a chart verdict. Ticket d00f4c3d3fb0 pins their absence.
+_CHART_STEP_MARKS = (
+    ("fires /chart", re.compile(r"Fire\s+`/chart")),
+    ("reads or deposits through the chart's live door", re.compile(r"skills\.chart\.live")),
+    ("writes a chart verdict", re.compile(r"write_verdict")),
+    ("answers the chart as a step", re.compile(r"^## \d+\w?\.\s+Answer the chart", re.MULTILINE)),
+    ("charts as a step", re.compile(r"^## \d+\w?\.\s+Chart it", re.MULTILINE)),
+)
+
+
+def _chart_steps_in(text: str) -> list[str]:
+    """The chart-step marks the prose still carries (empty when the chart is off the path)."""
+    return [what for what, pat in _CHART_STEP_MARKS if pat.search(text)]
+
+
+def _preamble(text: str) -> str:
+    """The body of step 0a, the one step before BUILDME that every voyage runs."""
+    steps = _extract_steps(text)
+    return " ".join(body for sid, _, body in steps if sid == "0a")
+
+
 class TestRefusalContract:
-    """The prose must name the two conditions under which the build refuses."""
+    """The prose names the one condition under which the build refuses: no cast ticket."""
 
     def test_refuses_without_cast_ticket(self):
-        text = _read_skill()
-        steps = _extract_steps(text)
-        preamble_steps = [s for s in steps if s[0] in ("0", "0b")]
-        assert preamble_steps, "SKILL.md has no step 0 or 0b — the preamble is gone"
-        preamble_text = " ".join(body for _, _, body in preamble_steps)
+        preamble_text = _preamble(_read_skill())
+        assert preamble_text, "SKILL.md has no step 0a — the preamble is gone"
         assert re.search(r"cast\s+ticket", preamble_text, re.IGNORECASE), (
-            "step 0/0b does not mention a cast ticket — the refusal condition is gone"
+            "step 0a does not mention a cast ticket — the refusal condition is gone"
         )
 
-    def test_refuses_without_chart_chain(self):
+    def test_the_only_precondition_is_a_cast_ticket(self):
+        """Ticket d00f4c3d3fb0 outcome 2: step 0a names the cast ticket as the precondition and
+        no longer names a chart or a chain as one."""
+        preamble_text = _preamble(_read_skill())
+        assert re.search(r"cast\s+ticket", preamble_text, re.IGNORECASE), (
+            "step 0a does not name a cast ticket as the precondition")
+        assert not re.search(r"\bchart|\bchain\b", preamble_text, re.IGNORECASE), (
+            "step 0a still names the chart or the chain as a precondition")
+        mutated = preamble_text + " The build refuses without a berthed chart chain."
+        assert re.search(r"\bchart|\bchain\b", mutated, re.IGNORECASE), "the chart check has no teeth"
+
+    def test_skill_md_carries_no_chart_step(self):
+        """Ticket d00f4c3d3fb0 outcome 1: no step fires /chart, reads the chain, or writes a chart
+        verdict, and the steps run load (0a), then BUILDME (1), with no chart step between."""
         text = _read_skill()
-        steps = _extract_steps(text)
-        preamble_steps = [s for s in steps if s[0] in ("0", "0b")]
-        preamble_text = " ".join(body for _, _, body in preamble_steps)
-        assert re.search(r"chart|chain", preamble_text, re.IGNORECASE), (
-            "step 0/0b does not mention the chart or chain — the refusal condition is gone"
-        )
+        assert _chart_steps_in(text) == [], f"SKILL.md still {_chart_steps_in(text)}"
+        ids = [sid for sid, _, _ in _extract_steps(text)]
+        assert not {"0", "0b", "6"} & set(ids), f"chart steps still numbered: {sorted({'0', '0b', '6'} & set(ids))}"
+        before_buildme = ids[:ids.index("1")]
+        assert before_buildme[0] == "0a" and set(before_buildme) <= {"0a", "0c"}, (
+            f"the steps before BUILDME are {before_buildme}, not load (0a) and the retired rehearsal note")
+        mutated = text + "\n## 0. Chart it\n\nFire `/chart <request>` now.\n"
+        assert _chart_steps_in(mutated), "the chart-step marks have no teeth"
 
     def test_refusal_is_imperative(self):
         """The prose names REFUSING, not just describing — it uses refuse/red/error language."""
-        text = _read_skill()
-        steps = _extract_steps(text)
-        preamble_steps = [s for s in steps if s[0] in ("0", "0b")]
-        preamble_text = " ".join(body for _, _, body in preamble_steps)
+        preamble_text = _preamble(_read_skill())
         assert re.search(r"refus|red\b|error|throw", preamble_text, re.IGNORECASE), (
-            "step 0/0b describes the conditions but never says the build REFUSES — "
+            "step 0a describes the condition but never says the build REFUSES — "
             "the contract became advisory"
         )
 
@@ -120,29 +157,26 @@ class TestStepOrder:
         steps = self._steps()
         assert _step_index(steps, "1") < _step_index(steps, "2")
 
-    def test_proveme_before_answer_the_chart(self):
-        """PROVEME/seal (step 4) must precede answer-the-chart (step 6)."""
+    def test_proveme_before_proved(self):
+        """PROVEME/seal (step 4) must precede the PROVED crossing (step 8)."""
         steps = self._steps()
-        assert _step_index(steps, "4") < _step_index(steps, "6")
-
-    def test_answer_the_chart_before_proved(self):
-        """Answer-the-chart (step 6) must precede PROVED crossing (step 8)."""
-        steps = self._steps()
-        assert _step_index(steps, "6") < _step_index(steps, "8")
+        assert _step_index(steps, "4") < _step_index(steps, "8")
 
     def test_prove_before_seal(self):
         """Prove (step 3) must precede PROVEME/seal (step 4)."""
         steps = self._steps()
         assert _step_index(steps, "3") < _step_index(steps, "4")
 
-    def test_ticket_load_then_chart(self):
-        """Step 0a (load ticket) precedes step 0 (chart) — both before everything else."""
+    def test_ticket_load_then_buildme(self):
+        """Step 0a (load ticket, then sweep) is first, and BUILDME (step 1) is the first
+        numbered step after it — no chart between (ticket d00f4c3d3fb0)."""
         steps = self._steps()
         assert steps[0][0] == "0a", (
             f"first step is {steps[0][0]!r}, not '0a' — ticket load is no longer first"
         )
-        assert steps[1][0] == "0", (
-            f"second step is {steps[1][0]!r}, not '0' — the chart is no longer step 0"
+        after = [sid for sid, _, _ in steps[1:] if sid != "0c"]
+        assert after[0] == "1", (
+            f"the step after load is {after[0]!r}, not '1' — something stands between load and BUILDME"
         )
 
     def test_step_numbers_are_monotonic(self):
@@ -219,11 +253,11 @@ class TestMutationTeeth:
     """Verify the proof has teeth by testing that structural mutations would red."""
 
     def test_reorder_would_red(self):
-        """If step 6 appeared after step 8, the ordering tests would catch it."""
+        """If step 4 appeared after step 8, the ordering tests would catch it."""
         steps = _extract_steps(_read_skill())
-        idx_6 = _step_index(steps, "6")
+        idx_4 = _step_index(steps, "4")
         idx_8 = _step_index(steps, "8")
-        assert idx_6 < idx_8, "this is the live check — a reorder IS a red"
+        assert idx_4 < idx_8, "this is the live check — a reorder IS a red"
 
     def test_missing_gate_would_red(self):
         """If we looked for a nonexistent gate class, the import test would catch it."""
@@ -279,7 +313,11 @@ PROVES = {
     "fa90a440617d": {"1": "test_it_declares_every_file_it_reads_as_text", "2": "test_it_reads_only_its_own_component"},
     "c5b6b128a376": {
         "5": "test_step_3_names_the_call_time_binding_rule",
-    }
+    },
+    "d00f4c3d3fb0": {
+        "1": "test_skill_md_carries_no_chart_step",
+        "2": "test_the_only_precondition_is_a_cast_ticket",
+    },
 }
 
 

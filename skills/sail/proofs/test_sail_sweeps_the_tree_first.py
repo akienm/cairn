@@ -14,6 +14,7 @@ tooth, so a reverted skills/sail/sweep.py reds teeth instead of breaking the imp
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -43,15 +44,22 @@ PROVES = {
         "1": "test_skill_md_calls_the_sweep",
         "2": "test_skill_md_sweeps_before_it_charts",
     },
+    "d00f4c3d3fb0": {"1": "test_skill_md_sweeps_before_it_charts"},
 }
 
 _SKILL_MD = Path(__file__).resolve().parent.parent / "SKILL.md"
 _SWEEP_CALL = "python3 -m skills.sail.sweep"
-_CHART_HEADING = "## 0. Chart it"
+# Since ticket d00f4c3d3fb0 (2026-12-15) the chart is off the build path, so the sweep is the
+# last act before BUILDME rather than the first act before /chart: the anchor moved from the
+# "## 0. Chart it" heading to the BUILDME heading, and a chart step standing between the sweep
+# and BUILDME is itself a red. The tooth names are unchanged; no tooth was removed.
+_CHART_HEADING = "## 1. Journal BUILDME"
+_A_CHART_STEP = re.compile(r"^## \d+\w?\.\s+Chart it")
 
 
 def _sweep_order_problem(text: str) -> str | None:
-    """Why SKILL.md's sweep is not where it must be, or None when it calls it before /chart."""
+    """Why SKILL.md's sweep is not where it must be, or None when it is the last act before
+    BUILDME with no chart step between."""
     lines = text.splitlines()
     sweep = next((i for i, line in enumerate(lines) if _SWEEP_CALL in line), None)
     chart = next((i for i, line in enumerate(lines) if line.startswith(_CHART_HEADING)), None)
@@ -61,6 +69,8 @@ def _sweep_order_problem(text: str) -> str | None:
         return "no /chart heading"
     if sweep > chart:
         return "after /chart"
+    if any(_A_CHART_STEP.match(line) for line in lines[sweep:chart]):
+        return "a chart step between the sweep and BUILDME"
     return None
 
 
@@ -207,6 +217,10 @@ def test_skill_md_sweeps_before_it_charts():
     assert _sweep_order_problem(moved) == "after /chart", _sweep_order_problem(moved)
     headless = "\n".join(line for line in lines if not line.startswith(_CHART_HEADING))
     assert _sweep_order_problem(headless) == "no /chart heading", _sweep_order_problem(headless)
+    at = next(i for i, line in enumerate(lines) if line.startswith(_CHART_HEADING))
+    charted = "\n".join(lines[:at] + ["## 0. Chart it — /sail RUNS /chart", ""] + lines[at:])
+    assert _sweep_order_problem(charted) == "a chart step between the sweep and BUILDME", (
+        _sweep_order_problem(charted))
 
 
 def test_it_declares_every_file_it_reads_as_text():

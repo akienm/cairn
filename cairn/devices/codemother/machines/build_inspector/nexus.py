@@ -10,9 +10,10 @@ imports this module, so the tree CANNOT be consulted at verdict-time — and the
 emit-chokepoint wiring (transitions.py's build gate) is untouched, its own proof the
 falsifier. What grafts is the GROWTH:
 
-  deposit_failure(...)      — a failure into the inspector's own corpus tree
-                              (``build_inspector_failures_nodes``, owner
-                              ``build_inspector``, through chart's nexus verbs → the
+  deposit_failure(...)      — a failure into the corpus tree, which is codemother's
+                              (``codemother_failures_nodes``, owner ``codemother``,
+                              ticket b47708649ef3; until 2026-12-16 the inspector's
+                              own ``build_inspector_failures_nodes``), through chart's nexus verbs → the
                               librarian's tools → db_domain's one gate). The door demands
                               a DATED provenance: an undated failure could never become a
                               sieve's Provenance (tooth 10 refuses a sieve nobody was
@@ -37,7 +38,7 @@ from __future__ import annotations
 
 from cairn.tools.tree.tree import counsel, deposit_learning, propose
 
-OWNER = "build_inspector"
+OWNER = "codemother"
 CORPUS = "failures"
 
 ADMISSION = (

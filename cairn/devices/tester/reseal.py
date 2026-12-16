@@ -476,7 +476,10 @@ def _bound_walk(proof: Path, sha: str):
     The ladder stores only the hash, and git already holds the bytes, so the teeth a moved
     proof removed are read back from history rather than stored twice. The changers are
     measured the same way (ticket 6fc14bbead55): who moved the proof is read off the commits,
-    never claimed in the act. An untagged commit names no ticket and is not attributed."""
+    never claimed in the act. Every id in the comma-separated list at the head of the
+    subject is credited (ticket 948ea93389e7: "A, B: ..." moved the proof for both); an
+    id later in the subject is prose. A non-merge commit with no leading id is a changer
+    named ``untagged:<sha9>``, so rung 4 refuses it by name instead of crediting nobody."""
     walked = _proof_log(proof)
     if walked is None:
         return None, None
@@ -486,9 +489,18 @@ def _bound_walk(proof: Path, sha: str):
         blob = git("show", f"{commit}:{path}", cwd=root, text=False)
         if blob.returncode == 0 and hashlib.sha256(blob.stdout).hexdigest() == sha:
             return blob.stdout, changers
-        lead = re.match(r"([0-9a-f]{12})\b", subject)
-        if lead and lead.group(1) not in changers:
-            changers.append(lead.group(1))
+        lead = re.match(r"([0-9a-f]{12}(?:, ?[0-9a-f]{12})*)\b", subject)
+        if lead:
+            for tid in _TICKET_ID.findall(lead.group(1)):
+                if tid not in changers:
+                    changers.append(tid)
+            continue
+        parents = git("rev-list", "--parents", "-n", "1", commit, cwd=root)
+        if parents.returncode == 0 and len(parents.stdout.split()) > 2:
+            continue  # a merge carries its parents' changes; they were walked
+        tag = f"untagged:{commit[:9]}"
+        if tag not in changers:
+            changers.append(tag)
     return None, None
 
 
@@ -562,6 +574,12 @@ def _ticket_refusal(proof: Path, tids, ladder: dict, *, tickets_dir=None) -> str
     if old is None:
         return (f"git holds no blob of {_rel(proof)} hashing {ladder.get('proof_sha256')}, so "
                 f"the teeth ticket {given} removed cannot be measured")
+    untagged = [c.split(":", 1)[1] for c in changers if c.startswith("untagged:")]
+    if untagged:
+        return (f"commit {', '.join(untagged)} moved the proof since the bound bytes and "
+                f"names no ticket at the head of its subject, so no ticket given can cover "
+                f"it — re-land the change under its ticket ('<id>: ...'), or answer it with a "
+                f"ruling (ticket 948ea93389e7)")
     uncovered = [c for c in changers if c not in tids and not any(c in t for t in bugs_text)]
     if uncovered:
         return (f"ticket {', '.join(uncovered)} also changed the proof since the bound bytes "

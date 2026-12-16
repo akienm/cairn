@@ -128,6 +128,17 @@
         learn in our graph trees how to do that without needing to call an
         LLM." The graph tree that learns which lines a ticket touches is
         what replaces the cheap read, not a second read. -amm
+        - 9.3.5.1.3.1 A conflict on a line another ticket's question has
+          already answered is put to the reader with that answer. If the
+          reader judges the answer settles this ticket too, the check opens
+          nothing and records the earlier answer it stands on. Otherwise,
+          or when no judgement is read, the question opens as above,
+          carrying the earlier id, its answer and the reader's why. The
+          check answers no question. WHY: five sibling deletion tickets
+          each opened a question on 1.3.7.1.1 that one measurement answered
+          (b346504188e2); asked whether a settled conflict may open nothing
+          (open-30a4cfae9dc9), Akien: "generally I trust you FAR MORE than
+          you do. it's ok." - akienasus_cc_0
       - 9.3.5.1.4 A conflict quotes the ticket. The reader gives the ticket's
         own words, verbatim, with '...' for a stretch left out, and the check
         finds them in the ticket. A conflict no read quotes is asked once more,

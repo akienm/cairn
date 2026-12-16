@@ -1,0 +1,99 @@
+[
+  {
+    "claim": "proof test_the_failure_corpus_moves_to_codemother.py passes under python3",
+    "caller": "cairn test",
+    "date": "2026-12-16T10:56:56",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "green",
+    "evidence": {
+      "returncode": 0,
+      "wall_s": 1.091,
+      "stdout_tail": "  PASS  test_the_migration_moves_a_build_inspector_corpus\n        moved=True idempotent=True refused=True defaults=True; first={'ok': True, 'lines': ['testing_b477_move_527681_1056534930: build_inspector_testing_b477_move_527681_1056534930_nodes -> codemother_testing_b477_move_527681_1056534930_nodes: 3 rows, copied 3, 3 in codemother_testing_b477_move_527681_1056534930_nodes; dropped build_inspector_testing_b477_move_527681_1056534930_nodes']} | second={'ok': True, 'lines': ['testing_b477_move_527681_1056534930: build_inspector_testing_b477_move_527681_1056534930_nodes absent — nothing to move']} | clash={'ok': False, 'lines': ['testing_b477_clash_527681_1056540351: MISMATCH — 1 of 1 node ids from build_inspector_testing_b477_clash_527681_1056540351_nodes are not in codemother_testing_b477_clash_527681_1056540351_nodes; copied 0, dropped nothing']}\n  PASS  test_the_live_corpus_is_codemothers\n        build_inspector_failures_nodes owner=None; codemother_failures_nodes owner='codemother' rows=6/6\n\nGREEN",
+      "stderr_tail": "",
+      "teeth_green": [
+        "test_the_migration_moves_a_build_inspector_corpus",
+        "test_the_live_corpus_is_codemothers"
+      ],
+      "teeth_red": [],
+      "test": "test-32f1a7a73572",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 1,
+        "tables": [
+          "codemother_failures_526856_1056377125_nodes"
+        ],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 1,
+            "tables": [
+              "codemother_failures_526856_1056377125_nodes"
+            ]
+          }
+        }
+      },
+      "conditions": {
+        "proof": "9270b90bbcbe893808c745d168abe4ad298847c150f2a02aa6d147e209b50dc1",
+        "fixtures": "b1a86a57a9f6eb282dadd684ac52ac29b70590fd7ead3fd6ec183d02a3049688",
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-32f1a7a73572",
+      "source_fingerprint": "8f28926ad95c5385306d63fc0c4db59ba84e028c0119d27b98d769b820693d8e",
+      "fingerprint_closure": [
+        "cairn/devices/codemother/__init__.py",
+        "cairn/devices/codemother/migrate_learning_to_own_tables.py",
+        "cairn/devices/codemother/proofs/test_the_failure_corpus_moves_to_codemother.py"
+      ],
+      "reached": {
+        "cairn/devices/db_domain": "d8da0368662c10b8294dfd4627fb0e4d400770226b705c054538db518dd3c972",
+        "cairn/devices/db_domain/tools/client": "b08f915ca18b2bc69ff2b83e3efbecdfa176dc4764fa6bc3c8162bd698b5b685",
+        "cairn/devices/librarian": "564cbf3076f6008472bbd5bbf86d89b72947d7ea4d857cfe83e2a67363ef690a",
+        "cairn/devices/librarian/tools/trees": "63206ce93ac9f1fec09acd76721de42c7ca5eabab4fb3b8792ea8ea11006b7fa",
+        "cairn/devices/tester": "becfcc62433b6d4a0946ff7df94a2947655c61231f9a141a45f965f1c57a607f",
+        "cairn/tools/base": "f0b74a3131762ae0618b83ea463a217e6b8871986ef8ad0d4c0d06cd94347642",
+        "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
+        "cairn/tools/tree": "d4c69b8e963288052eab09b3840aeb54bc873e5fb9aed18eed53f04cac71df7f",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-527628-evrlf5rv/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 197295018,
+          "disk_bytes": 265355264,
+          "entries": 27102,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-32f1a7a73572/sealed"
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

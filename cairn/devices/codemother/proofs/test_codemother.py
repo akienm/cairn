@@ -694,7 +694,11 @@ def _the_boat_is_covered(comp, proof, *, boat=_FIXTURE_BOAT, hollow="covered"):
     # None lands no reading at all — the seal stands before hollow has been taken.
     if hollow is not None:
         teeth = [_FIXTURE_TOOTH] if hollow == "covered" else []
-        landed = record_hollow(str(proof), boat, {"fixture.py": teeth})
+        # THE RUN'S VERDICT RIDES BESIDE THE READING (ticket 989ac26e2362), as the tester
+        # seals it (cairn/devices/tester/cli.py): since cc2aa2dbd259 the PROVED gate reads a
+        # verdictless reading as legacy, never covered, and refused both admit teeth here.
+        landed = record_hollow(str(proof), boat, {"fixture.py": teeth},
+                               anchor={"verdict": "green", "reasons": []})
         assert landed is True, (
             f"the hollow reading did not land on {proof}'s seal — the rung would refuse for a "
             "reason the fixture created, not one the gate found")

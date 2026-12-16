@@ -2,37 +2,50 @@
   {
     "claim": "proof test_inspector_nexus.py passes under python3",
     "caller": "cairn test",
-    "date": "2026-12-16T10:58:43",
+    "date": "2026-12-16T11:04:29",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.289,
-      "stdout_tail": "",
-      "stderr_tail": "    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/akien/dev/src/cairn/cairn/devices/codemother/machines/build_inspector/proofs/test_inspector_nexus.py\", line 275, in <module>\n    raise SystemExit(_main())\n                     ~~~~~^^\n  File \"/home/akien/dev/src/cairn/cairn/devices/codemother/machines/build_inspector/proofs/test_inspector_nexus.py\", line 252, in _main\n    test_the_corpus_table_is_born_owned_by_the_inspector,\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nNameError: name 'test_the_corpus_table_is_born_owned_by_the_inspector' is not defined. Did you mean: 'test_the_corpus_table_is_born_owned_by_codemother'?\nException ignored while closing generator <generator object scratch_nexus at 0x70e12c546640>:\nTraceback (most recent call last):\n  File \"/home/akien/dev/src/cairn/cairn/tools/tree/tree.py\", line 99, in scratch_nexus\n  File \"/usr/lib/python3.14/contextlib.py\", line 162, in __exit__\n  File \"/home/akien/dev/src/cairn/cairn/devices/librarian/tools/trees/trees.py\", line 253, in scratch_leaf\n  File \"/usr/lib/python3.14/contextlib.py\", line 162, in __exit__\n  File \"/home/akien/dev/src/cairn/cairn/devices/db_domain/tools/client/store.py\", line 1186, in scratch\n  File \"/home/akien/dev/src/cairn/cairn/devices/db_domain/tools/client/store.py\", line 1136, in _drop_scratch_family\nImportError: sys.meta_path is None, Python is likely shutting down",
-      "teeth_green": [],
+      "returncode": 0,
+      "wall_s": 4.597,
+      "stdout_tail": "  PASS  test_the_corpus_table_is_born_owned_by_codemother\n  PASS  test_an_undated_failure_may_not_take_residence\n  PASS  test_the_founding_questions_are_seeded_but_unbuilt\n  PASS  test_counsel_walks_with_its_floor_visible\n  PASS  test_a_proposal_never_touches_the_registry\n  PASS  test_the_fire_path_never_reaches_the_tree\ngreen — build_inspector/nexus: the corpus is born the inspector's, undated failures are turned away, the founding questions are seeded-but-unbuilt, counsel keeps its labeled floor, a proposal cannot touch the registry, and the verdict path cannot reach the tree — the graft is additive, by construction",
+      "stderr_tail": "",
+      "teeth_green": [
+        "test_the_corpus_table_is_born_owned_by_codemother",
+        "test_an_undated_failure_may_not_take_residence",
+        "test_the_founding_questions_are_seeded_but_unbuilt",
+        "test_counsel_walks_with_its_floor_visible",
+        "test_a_proposal_never_touches_the_registry",
+        "test_the_fire_path_never_reaches_the_tree"
+      ],
       "teeth_red": [],
-      "test": "test-7ad749eb15e3",
+      "test": "test-99b0dd6cf71e",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
-        "dropped": 0,
-        "tables": [],
+        "dropped": 2,
+        "tables": [
+          "codemother_failures_533457_1100387412_nodes",
+          "codemother_failures_535286_1103096710_nodes"
+        ],
         "databases": {
           "cairn": {
             "dropped": 0,
             "tables": []
           },
           "cairn_testing": {
-            "dropped": 0,
-            "tables": []
+            "dropped": 2,
+            "tables": [
+              "codemother_failures_533457_1100387412_nodes",
+              "codemother_failures_535286_1103096710_nodes"
+            ]
           }
         }
       },
       "conditions": {
-        "proof": "6b1bec154b0327daeea2ef744244ace065318b07505a07bc41ffd54e86a40662",
+        "proof": "f837c010e440fb0e671e5e8f12f449494bc6f48884a929030078e05d4497c5e4",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
@@ -44,8 +57,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-7ad749eb15e3",
-      "source_fingerprint": "cf4286780defd0666dd4fd978cccdf707e3554f7cf65f3827d2e4d7c7d28f74f",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-99b0dd6cf71e",
+      "source_fingerprint": "ba3e23d14da283f36bedd52be46a904abf2396baa1c48ce2adee047610a01c22",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/build_inspector/__init__.py",
         "cairn/devices/codemother/machines/build_inspector/inspector.py",
@@ -59,7 +72,9 @@
         "cairn/devices/librarian": "564cbf3076f6008472bbd5bbf86d89b72947d7ea4d857cfe83e2a67363ef690a",
         "cairn/devices/librarian/tools/trees": "63206ce93ac9f1fec09acd76721de42c7ca5eabab4fb3b8792ea8ea11006b7fa",
         "cairn/devices/tester": "becfcc62433b6d4a0946ff7df94a2947655c61231f9a141a45f965f1c57a607f",
+        "cairn/machines/learning_block": "da9b2d0a776c23b66c95df6fd42a542e05ac4d0a1c2a4cfa2f716e010bf0c00b",
         "cairn/machines/nest": "0ba00ab932837370ac12531c46e0fb7d0e954bf73841446308a9a374573a7de8",
+        "cairn/machines/skill_block": "92c31986a43060046d24e02ef916b405edf64dbe2f7aa985246bba96d318fed1",
         "cairn/tools/base": "f0b74a3131762ae0618b83ea463a217e6b8871986ef8ad0d4c0d06cd94347642",
         "cairn/tools/chain": "5d08b52d4a8841fd3748688d2e0b73d9ee4a87466e4fdc2ab6818f6ff934d91e",
         "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
@@ -73,7 +88,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-530146-0ekokj_1/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-536787-dnz5f7wi/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -82,8 +97,8 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 197296751,
-          "disk_bytes": 265367552,
+          "bytes": 197298087,
+          "disk_bytes": 265363456,
           "entries": 27104,
           "builds": 1,
           "reuses": 0
@@ -91,16 +106,26 @@
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-7ad749eb15e3/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-99b0dd6cf71e/sealed"
       },
-      "reseal_ladder": {
+      "reseal_ruling": "b47708649ef3",
+      "reseal_closed": {
         "proof_sha256": "6b1bec154b0327daeea2ef744244ace065318b07505a07bc41ffd54e86a40662",
         "opened": "2026-12-16T10:52:53",
         "last_red": "2026-12-16T10:55:59",
         "passes": 2,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-codemother-machines-build-inspector-proofs-test-inspector-nexus",
-        "ruling": "b47708649ef3"
+        "ruling": "b47708649ef3",
+        "closed_at": "2026-12-16T11:04:30",
+        "closed_by": "cairn test --seal",
+        "closed_proof_sha256": "f837c010e440fb0e671e5e8f12f449494bc6f48884a929030078e05d4497c5e4"
+      },
+      "conditions_moved": {
+        "notified": "n-0df71854adec",
+        "changed": [
+          "proof"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

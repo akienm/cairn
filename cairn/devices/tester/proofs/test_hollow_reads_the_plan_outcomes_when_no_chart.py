@@ -31,6 +31,8 @@ PROVES = {"81cf5c78799b": {
     "1": "test_no_decompose_berth_reads_every_outcome_writes_to_in_order",
     "2": "test_no_berth_and_no_outcome_write_is_unmeasurable_naming_both",
     "3": "test_the_outcomes_approve_a_proofs_only_build",
+}, "b19e287d0989": {
+    "1": "test_the_tester_reads_the_plan_through_the_one_reader",
 }}
 
 ID = "81cff1x7e0aa"
@@ -73,6 +75,26 @@ def test_the_outcomes_approve_a_proofs_only_build():
     assert approval(t, [PROOF, OTHER]) is None
     # the top-level field still approves, as before (ticket bf1cd5d79805)
     assert approval({"id": ID, "writes_to": [OTHER]}, [OTHER]) == "plan"
+
+
+def test_the_tester_reads_the_plan_through_the_one_reader():
+    """Ticket b19e287d0989: the sealer reads the plan through cairn/tools/plan_writes, the reader
+    clearance uses, so the two cannot diverge again (cause 4877ec2b6cfb). With the tool's
+    readers replaced, hollow follows the tool, not a copy of its own."""
+    from cairn.tools.plan_writes import plan_writes
+    from cairn.devices.tester.hollow import approval, writes_to
+    t = _ticket([{"n": 1, "claim": "a", "writes_to": [PROOF]}])
+    saved = (plan_writes.of, plan_writes.of_outcomes)
+    plan_writes.of = lambda ticket: [OTHER]
+    plan_writes.of_outcomes = lambda ticket: [SRC, OTHER]
+    try:
+        assert approval(t, [OTHER]) == "plan", approval(t, [OTHER])
+        assert approval(t, [PROOF]) is None, approval(t, [PROOF])
+        with tempfile.TemporaryDirectory() as berths:
+            got = writes_to(t, berths_root=Path(berths))
+        assert got == [SRC, OTHER], got
+    finally:
+        plan_writes.of, plan_writes.of_outcomes = saved
 
 
 if __name__ == "__main__":

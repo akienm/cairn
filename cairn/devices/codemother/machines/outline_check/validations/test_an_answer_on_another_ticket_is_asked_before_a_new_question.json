@@ -1,0 +1,121 @@
+[
+  {
+    "claim": "proof test_an_answer_on_another_ticket_is_asked_before_a_new_question.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-16T11:59:50",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.315,
+      "stdout_tail": "  FAIL  test_a_settled_answer_on_another_ticket_opens_nothing_and_is_named: AssertionError: 3\n  FAIL  test_an_unsettled_answer_opens_a_question_carrying_the_earlier_answer: AssertionError: Ticket 0badc0ffee02 says 'the widget keeps its own log on disk', but outline 2.1 reads \"The widget keeps no state of its own.\" (a log on disk is state). Which stands, the ticket or the outline?\n  FAIL  test_a_line_no_other_ticket_answered_opens_as_before_with_no_reask: KeyError: 'prior_answers'\n  FAIL  test_a_reask_failing_the_schema_twice_still_opens_naming_the_earlier_id: AssertionError: 3\n  FAIL  test_a_same_ticket_answer_settles_without_a_reask: KeyError: 'prior_answers'\n  PASS  test_the_check_answers_nothing\n  PASS  test_outline_9_3_5_1_3_1_states_the_rule\nred — 5 of 7 teeth: test_a_settled_answer_on_another_ticket_opens_nothing_and_is_named, test_an_unsettled_answer_opens_a_question_carrying_the_earlier_answer, test_a_line_no_other_ticket_answered_opens_as_before_with_no_reask, test_a_reask_failing_the_schema_twice_still_opens_naming_the_earlier_id, test_a_same_ticket_answer_settles_without_a_reask",
+      "stderr_tail": "",
+      "teeth_green": [
+        "test_the_check_answers_nothing",
+        "test_outline_9_3_5_1_3_1_states_the_rule"
+      ],
+      "teeth_red": [
+        "test_a_settled_answer_on_another_ticket_opens_nothing_and_is_named",
+        "test_an_unsettled_answer_opens_a_question_carrying_the_earlier_answer",
+        "test_a_line_no_other_ticket_answered_opens_as_before_with_no_reask",
+        "test_a_reask_failing_the_schema_twice_still_opens_naming_the_earlier_id",
+        "test_a_same_ticket_answer_settles_without_a_reask"
+      ],
+      "test": "test-44756266b122",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "1019ac461bc2559ba4f824e35eb9b7dbe629d7c59f701b0d812dcacaf4737666",
+        "fixtures": "4d2354571af3798fabd15372218727e69cbb1ab5a6fc9ea01cfc7846ad28fe53",
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-44756266b122",
+      "scans": [
+        "cairn/devices/cairn/requirements/09-codemother-device.md"
+      ],
+      "source_fingerprint": "d13e6d3b8a9b342cb2d37bb59511eea4e1b762c5d849d6d4078ebef375a813bd",
+      "fingerprint_closure": [
+        "cairn/devices/cairn/requirements/09-codemother-device.md",
+        "cairn/devices/codemother/machines/outline_check/__init__.py",
+        "cairn/devices/codemother/machines/outline_check/joined.py",
+        "cairn/devices/codemother/machines/outline_check/outline_check.py",
+        "cairn/devices/codemother/machines/outline_check/proofs/test_an_answer_on_another_ticket_is_asked_before_a_new_question.py",
+        "cairn/devices/codemother/machines/outline_check/proofs/test_the_outline_check_opens_a_question_per_conflict.py"
+      ],
+      "reached": {
+        "cairn/devices/codemother": "23b303e12bad0c7e0d3a62b2b293dc5b8136fc3a3af1e8e422a838dba7190123",
+        "cairn/devices/codemother/tools/commons_client": "808c861b8114a8cff406cb647a2921c5a85b474dbeec7bbdd7cb6a1ef50e6873",
+        "cairn/devices/tester": "becfcc62433b6d4a0946ff7df94a2947655c61231f9a141a45f965f1c57a607f",
+        "cairn/machines/rehearsal": "c5721c72edc035fd01f6031408244730cf09b4b7f7eb7268dcb9703b865cd254",
+        "cairn/tools/artifact": "dca0036f927ebc1c0bfae7c4d96b269084503a8cabe65a7f8acfc8a682d70f37",
+        "cairn/tools/base": "f0b74a3131762ae0618b83ea463a217e6b8871986ef8ad0d4c0d06cd94347642",
+        "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
+        "cairn/tools/chain": "5d08b52d4a8841fd3748688d2e0b73d9ee4a87466e4fdc2ab6818f6ff934d91e",
+        "cairn/tools/commons_house": "47edd6725562e049039f5f2a336513b340468e3efb9943006d85fea98cd21535",
+        "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
+        "cairn/tools/orient": "8b7a92f967add79515a266724d53fdc572e0f27204f953d3aa26e1b8f5c5cf81",
+        "cairn/tools/question": "7bd8005e29a633585a79a3bc76455bbe1e01eba5d48ad573d95327e865dc7d12",
+        "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
+        "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-594876-gp5ev0ax/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 197353956,
+          "disk_bytes": 265441280,
+          "entries": 27110,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-44756266b122/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "1019ac461bc2559ba4f824e35eb9b7dbe629d7c59f701b0d812dcacaf4737666",
+        "opened": "2026-12-16T11:59:51",
+        "last_red": "2026-12-16T11:59:51",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-codemother-machines-outline-check-proofs-test-an-answer-on-another-ticket-is-asked-before-a-new-question",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

@@ -1,0 +1,99 @@
+[
+  {
+    "claim": "proof test_a_bare_proof_run_is_refused_at_import.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-16T15:02:46",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.357,
+      "stdout_tail": "  FAIL  test_a_bare_proof_run_exits_2_before_the_line_after_its_import  — AssertionError: a bare proof run that imports the scratch door exited 0, not 2: stdout='' stderr=''\n  ok    test_a_run_carrying_the_run_id_imports_the_door\n  ok    test_a_script_off_proofs_and_an_imported_proof_run_to_their_end\nRED — 2/3",
+      "stderr_tail": "",
+      "teeth_green": [
+        "test_a_run_carrying_the_run_id_imports_the_door",
+        "test_a_script_off_proofs_and_an_imported_proof_run_to_their_end"
+      ],
+      "teeth_red": [
+        "test_a_bare_proof_run_exits_2_before_the_line_after_its_import"
+      ],
+      "test": "test-ba8f7d5bc572",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "491c8adde4eb7bd00372b39424cfb18184c4f68dcf5ead4ee3ca903fa9db9b0c",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-ba8f7d5bc572",
+      "source_fingerprint": "02279f56c8fe45ade8242826e6be7f116dfce388071321496a44530143934279",
+      "fingerprint_closure": [
+        "cairn/tools/scratch/__init__.py",
+        "cairn/tools/scratch/proofs/test_a_bare_proof_run_is_refused_at_import.py",
+        "cairn/tools/scratch/scratch.py"
+      ],
+      "reached": {
+        "cairn/devices/tester": "becfcc62433b6d4a0946ff7df94a2947655c61231f9a141a45f965f1c57a607f",
+        "cairn/tools/base": "f0b74a3131762ae0618b83ea463a217e6b8871986ef8ad0d4c0d06cd94347642",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-699721-0s7wwau8/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 197517122,
+          "disk_bytes": 265629696,
+          "entries": 27124,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-ba8f7d5bc572/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "491c8adde4eb7bd00372b39424cfb18184c4f68dcf5ead4ee3ca903fa9db9b0c",
+        "opened": "2026-12-16T15:02:46",
+        "last_red": "2026-12-16T15:02:46",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-tools-scratch-proofs-test-a-bare-proof-run-is-refused-at-import",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

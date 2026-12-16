@@ -144,6 +144,30 @@ def _refuse_outside_the_seal() -> None:
         f = f.f_back
 
 
+def _refuse_a_bare_proof_run_at_import() -> None:
+    """A proofs/test_*.py run as a script outside the tester is told so the moment it imports this door.
+
+    Ticket 45f6d7b749c3. The call-time refusal above fires only at a proof's first scratch call, after
+    every line before it has run. The import is the earliest the run can be told it is bare. Only a
+    frame whose globals name it ``__main__`` counts: a proof imported by the inspector, the hollow
+    runner or another proof is not a run. The markers are the same two, read by name (RULE 1)."""
+    if os.environ.get(_RUN_ID_VAR) or os.environ.get(_SEAL_MARKER_VAR) == "1":
+        return
+    f = sys._getframe(1)
+    while f is not None:
+        path = f.f_code.co_filename
+        if f.f_globals.get("__name__") == "__main__" and _PROOF_FILE.search(path):
+            sys.stderr.write(
+                f"refused: the proof {path} was run bare, outside the tester's seal (no {_RUN_ID_VAR}, "
+                f"no {_SEAL_MARKER_VAR}). Run it through the tester: bin/cairn test {path} "
+                f"(ticket 45f6d7b749c3)\n")
+            raise SystemExit(2)
+        f = f.f_back
+
+
+_refuse_a_bare_proof_run_at_import()
+
+
 def scratch_dir(prefix: str) -> Path:
     """A temp directory removed when this process exits. The caller writes no cleanup.
     A proof's call outside the tester's seal is refused (``OutsideTheSeal``)."""

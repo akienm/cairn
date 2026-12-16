@@ -2,13 +2,13 @@
   {
     "claim": "proof test_a_killed_runs_scratch_is_swept_by_the_next.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-16T04:23:23",
+    "date": "2026-12-16T15:03:44",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 1.029,
-      "stdout_tail": ".\n  ok   test_a_killed_runs_scratch_dir_is_gone_after_the_next_call\n.\n  ok   test_a_killed_runs_worktree_is_gone_and_deregistered_after_the_next_call\n.\n  ok   test_a_live_owners_dir_and_an_unmarked_dir_survive_the_next_call\n.\n  ok   test_an_entry_from_another_pid_namespace_survives_the_next_call\n                                                                     [100%]\n4 passed in 0.62s",
+      "wall_s": 0.98,
+      "stdout_tail": ".\n  ok   test_a_killed_runs_scratch_dir_is_gone_after_the_next_call\n.\n  ok   test_a_killed_runs_worktree_is_gone_and_deregistered_after_the_next_call\n.\n  ok   test_a_live_owners_dir_and_an_unmarked_dir_survive_the_next_call\n.\n  ok   test_an_entry_from_another_pid_namespace_survives_the_next_call\n                                                                     [100%]\n4 passed in 0.61s",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_killed_runs_scratch_dir_is_gone_after_the_next_call",
@@ -17,7 +17,7 @@
         "test_an_entry_from_another_pid_namespace_survives_the_next_call"
       ],
       "teeth_red": [],
-      "test": "test-dac240aa6fd1",
+      "test": "test-8e25872ac70d",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -43,20 +43,20 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-dac240aa6fd1",
-      "source_fingerprint": "4e2e448b66c2c757fcacb465583ed5d6fbc02187b6a6398ad3be44d94a56145f",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8e25872ac70d",
+      "source_fingerprint": "23745833ca2b70fb7beacf5b5bda6de1787e50fce46ab50efee04f1e3f67aeaf",
       "fingerprint_closure": [
         "cairn/tools/scratch/__init__.py",
         "cairn/tools/scratch/proofs/test_a_killed_runs_scratch_is_swept_by_the_next.py",
         "cairn/tools/scratch/scratch.py"
       ],
       "reached": {
-        "cairn/devices/tester": "5b17497af07f7c0c8c19c54f46861323315a64a07b9042e26bc093fab29adf76",
+        "cairn/devices/tester": "becfcc62433b6d4a0946ff7df94a2947655c61231f9a141a45f965f1c57a607f",
         "cairn/tools/base": "f0b74a3131762ae0618b83ea463a217e6b8871986ef8ad0d4c0d06cd94347642",
         "cairn/tools/proof_coverage": "fac475ab797971ee3a9228aa321204b58e66cf5cd10b8440ff755383023c50d7",
         "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
@@ -65,7 +65,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3819981-0hdx0ucj/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-702724-18p5u337/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -74,16 +74,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 196564076,
-          "disk_bytes": 264445952,
-          "entries": 27019,
+          "bytes": 197520479,
+          "disk_bytes": 265633792,
+          "entries": 27124,
           "builds": 1,
-          "reuses": 1025
+          "reuses": 1
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-dac240aa6fd1/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8e25872ac70d/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

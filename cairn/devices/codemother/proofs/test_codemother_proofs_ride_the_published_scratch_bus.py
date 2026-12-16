@@ -26,7 +26,11 @@ PROOF_TIMEOUT_S = 900   # tooth 2 runs each moved proof
 PROVES = {"00909e6d79e2": {
     "1": "test_no_codemother_file_imports_the_bus_machine",
     "2": "test_every_moved_proof_runs_green_on_scratch_bus",
-}}
+},
+    # test_codemother.py's fixture seals the hollow run's green verdict, so its admit
+    # teeth cross again under the PROVED gate's verdict rung (cc2aa2dbd259).
+    "989ac26e2362": {"1": "test_every_moved_proof_runs_green_on_scratch_bus"},
+}
 
 HERE = Path(__file__).resolve().parent
 MOVED = [

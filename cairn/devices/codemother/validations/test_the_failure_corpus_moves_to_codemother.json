@@ -2,39 +2,35 @@
   {
     "claim": "proof test_the_failure_corpus_moves_to_codemother.py passes under python3",
     "caller": "cairn test",
-    "date": "2026-12-16T10:56:56",
+    "date": "2026-12-16T11:00:09",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 1.091,
-      "stdout_tail": "  PASS  test_the_migration_moves_a_build_inspector_corpus\n        moved=True idempotent=True refused=True defaults=True; first={'ok': True, 'lines': ['testing_b477_move_527681_1056534930: build_inspector_testing_b477_move_527681_1056534930_nodes -> codemother_testing_b477_move_527681_1056534930_nodes: 3 rows, copied 3, 3 in codemother_testing_b477_move_527681_1056534930_nodes; dropped build_inspector_testing_b477_move_527681_1056534930_nodes']} | second={'ok': True, 'lines': ['testing_b477_move_527681_1056534930: build_inspector_testing_b477_move_527681_1056534930_nodes absent — nothing to move']} | clash={'ok': False, 'lines': ['testing_b477_clash_527681_1056540351: MISMATCH — 1 of 1 node ids from build_inspector_testing_b477_clash_527681_1056540351_nodes are not in codemother_testing_b477_clash_527681_1056540351_nodes; copied 0, dropped nothing']}\n  PASS  test_the_live_corpus_is_codemothers\n        build_inspector_failures_nodes owner=None; codemother_failures_nodes owner='codemother' rows=6/6\n\nGREEN",
+      "wall_s": 1.198,
+      "stdout_tail": "  PASS  test_the_migration_moves_a_build_inspector_corpus\n        moved=True idempotent=True refused=True defaults=True; first={'ok': True, 'lines': ['testing_b477_move_531538_1100064832: build_inspector_testing_b477_move_531538_1100064832_nodes -> codemother_testing_b477_move_531538_1100064832_nodes: 3 rows, copied 3, 3 in codemother_testing_b477_move_531538_1100064832_nodes; dropped build_inspector_testing_b477_move_531538_1100064832_nodes']} | second={'ok': True, 'lines': ['testing_b477_move_531538_1100064832: build_inspector_testing_b477_move_531538_1100064832_nodes absent — nothing to move']} | clash={'ok': False, 'lines': ['testing_b477_clash_531538_1100070438: MISMATCH — 1 of 1 node ids from build_inspector_testing_b477_clash_531538_1100070438_nodes are not in codemother_testing_b477_clash_531538_1100070438_nodes; copied 0, dropped nothing']}\n  PASS  test_the_live_corpus_is_codemothers\n        build_inspector_failures_nodes owner=None; codemother_failures_nodes owner='codemother' rows=6/6\n\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
         "test_the_migration_moves_a_build_inspector_corpus",
         "test_the_live_corpus_is_codemothers"
       ],
       "teeth_red": [],
-      "test": "test-32f1a7a73572",
+      "test": "test-02149d10d539",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
-        "dropped": 1,
-        "tables": [
-          "codemother_failures_526856_1056377125_nodes"
-        ],
+        "dropped": 0,
+        "tables": [],
         "databases": {
           "cairn": {
             "dropped": 0,
             "tables": []
           },
           "cairn_testing": {
-            "dropped": 1,
-            "tables": [
-              "codemother_failures_526856_1056377125_nodes"
-            ]
+            "dropped": 0,
+            "tables": []
           }
         }
       },
@@ -51,7 +47,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-32f1a7a73572",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-02149d10d539",
       "source_fingerprint": "8f28926ad95c5385306d63fc0c4db59ba84e028c0119d27b98d769b820693d8e",
       "fingerprint_closure": [
         "cairn/devices/codemother/__init__.py",
@@ -72,7 +68,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-527628-evrlf5rv/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-530146-5v_ix4s7/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -81,16 +77,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 197295018,
-          "disk_bytes": 265355264,
-          "entries": 27102,
+          "bytes": 197296751,
+          "disk_bytes": 265359360,
+          "entries": 27104,
           "builds": 1,
-          "reuses": 0
+          "reuses": 2
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-32f1a7a73572/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-02149d10d539/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

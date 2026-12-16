@@ -1,20 +1,20 @@
 [
   {
     "claim": "proof test_plan_writes.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-16T09:53:44",
+    "caller": "cairn test",
+    "date": "2026-12-16T10:00:36",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.039,
-      "stdout_tail": "  FAIL test_the_plan_is_the_top_level_then_every_outcome_deduped: ModuleNotFoundError: No module named 'cairn.tools.plan_writes.plan_writes'\nRED (1 failed)",
+      "returncode": 0,
+      "wall_s": 0.041,
+      "stdout_tail": "  ok   test_the_plan_is_the_top_level_then_every_outcome_deduped\nGREEN",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_the_plan_is_the_top_level_then_every_outcome_deduped"
       ],
-      "test": "test-10c7523765b4",
+      "teeth_red": [],
+      "test": "test-e602d6ea278d",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -40,15 +40,17 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-10c7523765b4",
-      "source_fingerprint": "f07ecfb59f8c8165fd8296ec9123bf34700ae7b94479f5b3c0674510d7f19f8f",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e602d6ea278d",
+      "source_fingerprint": "11e75ad6914b81b5690cd157d11d57183a018463b70f0027660ec8b6b7712be6",
       "fingerprint_closure": [
         "cairn/tools/plan_writes/__init__.py",
+        "cairn/tools/plan_writes/plan_writes.py",
         "cairn/tools/plan_writes/proofs/test_plan_writes.py"
       ],
       "reached": {
@@ -57,7 +59,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-433886-o2j8xs_a/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-445943-0dky876e/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -66,25 +68,35 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 197186353,
-          "disk_bytes": 265224192,
+          "bytes": 197189262,
+          "disk_bytes": 265228288,
           "entries": 27094,
           "builds": 1,
-          "reuses": 1
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-10c7523765b4/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e602d6ea278d/sealed"
       },
-      "reseal_ladder": {
+      "reseal_ruling": "1aae1aacbdad",
+      "reseal_closed": {
         "proof_sha256": "2f912a6a1c18ebcd0bede824c934042a7c80c71b3a0b12c042890be00343d4b2",
         "opened": "2026-12-16T09:53:44",
         "last_red": "2026-12-16T09:53:44",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-tools-plan-writes-proofs-test-plan-writes",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-16T10:00:36",
+        "closed_by": "cairn test --seal",
+        "closed_proof_sha256": "2f912a6a1c18ebcd0bede824c934042a7c80c71b3a0b12c042890be00343d4b2"
+      },
+      "conditions_moved": {
+        "notified": "n-5f4b1859c222",
+        "changed": [
+          "env"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

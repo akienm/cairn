@@ -1,8 +1,8 @@
 [
   {
     "claim": "proof test_a_queued_clearance_is_not_a_refusal.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-16T15:25:18",
+    "caller": "cairn test",
+    "date": "2026-12-16T15:50:09",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
@@ -14,7 +14,7 @@
         "test_a_queued_reply_with_behind_set_exits_0_and_names_the_wait"
       ],
       "teeth_red": [],
-      "test": "test-5b72f5179a8e",
+      "test": "test-1bfe004e4592",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -40,12 +40,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-5b72f5179a8e",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1bfe004e4592",
       "source_fingerprint": "a650b551120c542cba68ac6212375557069329d516471450561033f060683518",
       "fingerprint_closure": [
         "cairn/devices/cc/proofs/test_a_queued_clearance_is_not_a_refusal.py",
@@ -58,7 +59,7 @@
         "cairn/devices/tester": "becfcc62433b6d4a0946ff7df94a2947655c61231f9a141a45f965f1c57a607f",
         "cairn/machines/ticket": "59b6dd42892b4ebe400d1394177fe1b4a4109d1617c450bee4368bf253968c6b",
         "cairn/tools/artifact": "dca0036f927ebc1c0bfae7c4d96b269084503a8cabe65a7f8acfc8a682d70f37",
-        "cairn/tools/base": "88e29a6b21f2276b9f38332c8606c1232d3e142f060c821bf7e143ac7ab32bc1",
+        "cairn/tools/base": "19f755fd40a2d464a89d4bf5fde19d9654e9d6a6bdd93a3c4ec0dd288e0fc704",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/commons_house": "47edd6725562e049039f5f2a336513b340468e3efb9943006d85fea98cd21535",
         "cairn/tools/scratch": "3e5a340f44a4381031ce2d32206baa7695d0d917276ffd83396205a33bedf449",
@@ -68,7 +69,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-730355-wzn4kqjb/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-781073-ord6yd11/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -77,28 +78,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 197524752,
+          "bytes": 197524989,
           "disk_bytes": 265633792,
           "entries": 27124,
           "builds": 1,
-          "reuses": 3
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-5b72f5179a8e/sealed"
-      },
-      "reseal_closed": {
-        "proof_sha256": "bf9dcfba8e6b0faf1030ffc0bd812b0771d6e922cfbd48baf3b4ceae03776c33",
-        "opened": "2026-12-16T15:23:40",
-        "last_red": "2026-12-16T15:23:40",
-        "passes": 1,
-        "rung": 3,
-        "trouble": "seal-red-cairn-devices-cc-proofs-test-a-queued-clearance-is-not-a-refusal",
-        "ruling": null,
-        "closed_at": "2026-12-16T15:25:18",
-        "closed_by": "cairn test --reseal",
-        "closed_proof_sha256": "bf9dcfba8e6b0faf1030ffc0bd812b0771d6e922cfbd48baf3b4ceae03776c33"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-1bfe004e4592/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

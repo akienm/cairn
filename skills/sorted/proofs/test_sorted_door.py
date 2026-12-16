@@ -385,19 +385,20 @@ def main() -> int:
         ok("consumer: unfiled ticket is not this gate's finding",
            gate("no-such-ticket", tickets_root=tickets_root) == [])
 
-        # 28. the entry gate reports chart+intent+sorted lacks in ONE raise
+        # 28. the entry gate reports intent+sorted lacks in ONE raise, and no chart lack:
+        # bf742e22957d took the chart lane off the gate (ticket b3bbf02c852a)
         from cairn.tools.base.transitions import EntryGateRed, _entry_gate
-        file_ticket({})  # no chart claim, no intent_berth, no sorted_berth
+        file_ticket({})  # no intent_berth, no sorted_berth
         # the fixture tickets root stands behind codemother's inspector for this block only
         with launch(berths=None, tickets_root=tickets_root, crossing_roots=None):
             try:
                 _entry_gate("t")
-                ok("entry gate: triple lack in one raise", False, "gate passed")
+                ok("entry gate: double lack in one raise", False, "gate passed")
             except EntryGateRed as exc:
                 methods = {f["method"] for f in exc.findings}
-                ok("entry gate: triple lack in one raise",
-                   {"buildme_rides_the_chart", "buildme_rides_the_intent",
-                    "buildme_rides_the_sorted"} <= methods,
+                ok("entry gate: double lack in one raise",
+                   {"buildme_rides_the_intent", "buildme_rides_the_sorted"} <= methods
+                   and "buildme_rides_the_chart" not in methods,
                    f"methods seen: {methods}")
 
         # 29. the live trace is byte-identical across this whole proof run

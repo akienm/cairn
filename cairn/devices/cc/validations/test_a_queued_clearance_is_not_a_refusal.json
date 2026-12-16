@@ -1,0 +1,104 @@
+[
+  {
+    "claim": "proof test_a_queued_clearance_is_not_a_refusal.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-16T15:23:40",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.112,
+      "stdout_tail": "FAIL test_a_queued_reply_with_behind_set_exits_0_and_names_the_wait: AssertionError: a queued clearance reply exited 1, not 0: ['clearance refused fixture91a2a at BUILDME: waits for 0000feedbeef to reach PROVED']",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "test_a_queued_reply_with_behind_set_exits_0_and_names_the_wait"
+      ],
+      "test": "test-f5eb432f89fe",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "bf9dcfba8e6b0faf1030ffc0bd812b0771d6e922cfbd48baf3b4ceae03776c33",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-f5eb432f89fe",
+      "source_fingerprint": "5bdd2891438ef5e2d05bef2314f6b3239f83b4d68d5a831e4d044c3260598f9c",
+      "fingerprint_closure": [
+        "cairn/devices/cc/proofs/test_a_queued_clearance_is_not_a_refusal.py",
+        "cairn/devices/cc/proofs/test_sail_queues_the_ticket_at_codemothers_gates.py",
+        "cairn/devices/cc/scripts/sail.py"
+      ],
+      "reached": {
+        "cairn/devices/codemother": "23b303e12bad0c7e0d3a62b2b293dc5b8136fc3a3af1e8e422a838dba7190123",
+        "cairn/devices/codemother/tools/commons_client": "808c861b8114a8cff406cb647a2921c5a85b474dbeec7bbdd7cb6a1ef50e6873",
+        "cairn/devices/tester": "becfcc62433b6d4a0946ff7df94a2947655c61231f9a141a45f965f1c57a607f",
+        "cairn/machines/ticket": "59b6dd42892b4ebe400d1394177fe1b4a4109d1617c450bee4368bf253968c6b",
+        "cairn/tools/artifact": "dca0036f927ebc1c0bfae7c4d96b269084503a8cabe65a7f8acfc8a682d70f37",
+        "cairn/tools/base": "f0b74a3131762ae0618b83ea463a217e6b8871986ef8ad0d4c0d06cd94347642",
+        "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
+        "cairn/tools/commons_house": "47edd6725562e049039f5f2a336513b340468e3efb9943006d85fea98cd21535",
+        "cairn/tools/scratch": "3e5a340f44a4381031ce2d32206baa7695d0d917276ffd83396205a33bedf449",
+        "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-726623-cvld3pcz/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 197524133,
+          "disk_bytes": 265629696,
+          "entries": 27123,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-f5eb432f89fe/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "bf9dcfba8e6b0faf1030ffc0bd812b0771d6e922cfbd48baf3b4ceae03776c33",
+        "opened": "2026-12-16T15:23:40",
+        "last_red": "2026-12-16T15:23:40",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-cc-proofs-test-a-queued-clearance-is-not-a-refusal",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

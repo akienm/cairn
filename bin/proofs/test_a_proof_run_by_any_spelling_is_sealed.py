@@ -5,6 +5,10 @@ Measured 2026-11-18 on akiendelllinux: the live ~/.cairn/devices fixture folders
 <bus proof>`) that no text gate saw. Inside the tester's seal ~/.cairn is a swap (its own
 st_dev); a `systemd-run --user` unit runs in the user manager's mount namespace and sees the
 LIVE tree (dev 66306 against the swap's 50), while a setsid child stays in the seal.
+Since 83eaa778101e (2026-11-20) the swap is a directory on the home filesystem, not a tmpfs,
+so its st_dev is the live one (66306) and only the inode tells the two apart: this proof names
+a tree by (st_dev, st_ino), measured 2026-12-16 as 66306:44853764 inside against
+66306:29109833 live (ticket 4d772f2b1c0a).
 
 This proof runs under the tester's seal (`bin/cairn test --seal <this file>`). It reads the
 live tree from inside the seal through exactly the escape D6 closes for the loop: a
@@ -19,7 +23,7 @@ live tree from inside the seal through exactly the escape D6 closes for the loop
      folder it would make next under live ~/.cairn/devices does not appear.
   6. A LOOP A SEALED RUN SPAWNS STAYS IN THE SEAL (D6, cairn/tools/base/shim.py): inside the
      seal, with the account's HOME, ensure_ground_loop's loop is a process of this run's mount
-     namespace whose ~/.cairn has the swap's st_dev, not the live one.
+     namespace whose ~/.cairn is the swap (st_dev:st_ino), not the live one.
 
     bin/cairn test --seal bin/proofs/test_a_proof_run_by_any_spelling_is_sealed.py
 """
@@ -77,18 +81,25 @@ def _live_listing() -> list[str]:
     return [f"{n} {m}" for n, m in json.loads(r.stdout)]
 
 
-def _live_dev() -> int:
-    r = _outside(["python3", "-c", "import os; print(os.stat(os.path.expanduser('~/.cairn')).st_dev)"])
+def _tree(path) -> str:
+    """A tree's identity, st_dev:st_ino: a bind-mounted swap on the same filesystem keeps st_dev."""
+    st = os.stat(path)
+    return f"{st.st_dev}:{st.st_ino}"
+
+
+def _live_tree() -> str:
+    r = _outside(["python3", "-c",
+                  "import os; s = os.stat(os.path.expanduser('~/.cairn')); print(f'{s.st_dev}:{s.st_ino}')"])
     assert r.returncode == 0, r.stderr[-300:]
-    return int(r.stdout.strip())
+    return r.stdout.strip()
 
 
 def _require_the_seal() -> None:
     # the tester's seal marker, read from the environment (RULE 1: bin does not import the tester)
     assert os.environ.get("CAIRN_TESTER_INSTANCE_SEALED") == "1" and os.environ.get("CAIRN_TESTER_TEST_ID"), \
         "this proof measures from inside the tester's seal: run it with bin/cairn test --seal"
-    assert _live_dev() != os.stat(_CAIRN).st_dev, \
-        "~/.cairn here has the live tree's st_dev: no swap is bound, so nothing below means anything"
+    assert _live_tree() != _tree(_CAIRN), \
+        "~/.cairn here is the live tree (same st_dev:st_ino): no swap is bound, so nothing below means anything"
 
 
 def test_a_sealed_fixture_proof_leaves_live_cairn_as_it_was():
@@ -171,12 +182,12 @@ def test_a_loop_a_sealed_run_spawns_sees_the_swap():
     _PIDS.extend(pids)
     assert pids, (f"no ground loop carrying this run's id is a process this run can see: the spawn said "
                   f"{said} — a unit on the user manager runs outside the seal, on the live tree")
-    my_ns, swap_dev = os.readlink("/proc/self/ns/mnt"), os.stat(_CAIRN).st_dev
+    my_ns, swap_tree = os.readlink("/proc/self/ns/mnt"), _tree(_CAIRN)
     for pid in pids:
         ns = os.readlink(f"/proc/{pid}/ns/mnt")
-        dev = os.stat(f"/proc/{pid}/root{_CAIRN}").st_dev
-        assert ns == my_ns and dev == swap_dev, (f"loop pid {pid} (spawn said {said}) runs in mount namespace "
-                                                 f"{ns}, ~/.cairn st_dev {dev}; this run's are {my_ns}, {swap_dev}")
+        tree = _tree(f"/proc/{pid}/root{_CAIRN}")
+        assert ns == my_ns and tree == swap_tree, (f"loop pid {pid} (spawn said {said}) runs in mount namespace "
+                                                   f"{ns}, ~/.cairn {tree}; this run's are {my_ns}, {swap_tree}")
 
 
 def test_the_proof_reads_the_seal_without_reaching_into_the_tester():

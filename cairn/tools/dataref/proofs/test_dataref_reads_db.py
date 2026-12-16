@@ -36,6 +36,10 @@ PROVES = {"eb16737ff959": {
     "3": "a_secret_masks_and_reads_fresh",
     "4": "a_miss_names_its_address",
     "5": "the_only_way_in_is_the_client",
+}, "ad3c1f77ccb4": {
+    "1": "a_column_reads_as_text",
+    "2": "a_json_column_is_walked",
+    "3": "a_secret_masks_and_reads_fresh",
 }}
 DR = REPO / "cairn/tools/dataref/dataref.py"
 FAILURES: list[str] = []

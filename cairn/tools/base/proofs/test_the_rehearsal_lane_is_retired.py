@@ -28,6 +28,9 @@ PROVES = {
     "a0b0231dde70": {
         "all": "test_a_ticket_with_no_rehearsal_crosses_with_no_rehearsal_lane",
     },
+    "bf742e22957d": {
+        "1": "test_a_ticket_with_no_rehearsal_crosses_with_no_rehearsal_lane",
+    },
 }
 
 # The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).

@@ -2,23 +2,22 @@
   {
     "claim": "proof test_a_proof_run_by_any_spelling_is_sealed.py passes under python3",
     "caller": "cairn test",
-    "date": "2026-12-16T14:51:46",
+    "date": "2026-12-16T14:59:43",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 10.063,
-      "stdout_tail": "  FAIL test_a_sealed_fixture_proof_leaves_live_cairn_as_it_was  — AssertionError: ~/.cairn here has the live tree's st_dev: no swap is bound, so nothing below means anything\n  FAIL test_a_run_outside_the_seal_refuses_and_writes_nothing  — AssertionError: ~/.cairn here has the live tree's st_dev: no swap is bound, so nothing below means anything\n  FAIL test_a_loop_a_sealed_run_spawns_sees_the_swap  — AssertionError: ~/.cairn here has the live tree's st_dev: no swap is bound, so nothing below means anything\n  ok   test_the_proof_reads_the_seal_without_reaching_into_the_tester\n\nRED — 1/4",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-683394-phpluajx outlived its run under pid 683417 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-683394-phpluajx --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-683394-xsydink_ outlived its run under pid 683443 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "returncode": 0,
+      "wall_s": 12.151,
+      "stdout_tail": "  ok   test_a_sealed_fixture_proof_leaves_live_cairn_as_it_was\n  ok   test_a_run_outside_the_seal_refuses_and_writes_nothing\n  ok   test_a_loop_a_sealed_run_spawns_sees_the_swap\n  ok   test_the_proof_reads_the_seal_without_reaching_into_the_tester\n\nGREEN — 4/4",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-691354-tosh3iyo outlived its run under pid 691445 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-691354-tosh3iyo --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-691354-fsdh1_4y outlived its run under pid 691470 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
-        "test_the_proof_reads_the_seal_without_reaching_into_the_tester"
-      ],
-      "teeth_red": [
         "test_a_sealed_fixture_proof_leaves_live_cairn_as_it_was",
         "test_a_run_outside_the_seal_refuses_and_writes_nothing",
-        "test_a_loop_a_sealed_run_spawns_sees_the_swap"
+        "test_a_loop_a_sealed_run_spawns_sees_the_swap",
+        "test_the_proof_reads_the_seal_without_reaching_into_the_tester"
       ],
-      "test": "test-56697231b267",
+      "teeth_red": [],
+      "test": "test-517e31c36653",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -38,7 +37,7 @@
         }
       },
       "conditions": {
-        "proof": "bf757faa19858c726f27e9d8a3b567d84c2b8eceb52d235d7bf8f7c556b51a6a",
+        "proof": "8185c0654861ec4138f78db14e92422c81f8a5c905a3ae73353f2358eea9b65a",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
@@ -50,8 +49,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-56697231b267",
-      "source_fingerprint": "377771e3ab8b248719c32bf2da0ce8c70304d178c8083e5827b8fbccbc497c1c",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-517e31c36653",
+      "source_fingerprint": "2564786456f00d32d8642a8cc2bde31ad103fcebb6f8cc28fd0224bfbac105c7",
       "fingerprint_closure": [
         "bin/proofs/test_a_proof_run_by_any_spelling_is_sealed.py"
       ],
@@ -92,36 +91,55 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-683365-7kurlmlt/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-691282-dzmo15hw/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
-          "count": 1,
+          "count": 8,
           "paths": [
-            "logs/bus.log"
+            "devices/cairn/0/machines/ground_loop/beat.json",
+            "devices/cairn/0/machines/ground_loop/flags/COMMAND_DO_NOT_RESTART.flag",
+            "devices/cairn/0/machines/ground_loop/flags/COMMAND_EXIT.flag",
+            "devices/testing-5bcb-slow/0/last_known.json",
+            "logs/bus.log",
+            "logs/bus/0/20261216.215931.217249._Shim.clear_trouble.json",
+            "logs/ground_loop_nohup.log",
+            "logs/tester/0/runs/test-517e31c36653/bus-bounces.jsonl"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 197491930,
-          "disk_bytes": 265605120,
-          "entries": 27122,
+          "bytes": 197545491,
+          "disk_bytes": 265670656,
+          "entries": 27133,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
-        "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-56697231b267/sealed"
+        "carried": [
+          "bus-bounces.jsonl"
+        ],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-517e31c36653/sealed"
       },
-      "reseal_ladder": {
+      "reseal_ruling": "4d772f2b1c0a",
+      "reseal_closed": {
         "proof_sha256": "bf757faa19858c726f27e9d8a3b567d84c2b8eceb52d235d7bf8f7c556b51a6a",
         "opened": "2026-12-13T09:49:50",
         "last_red": "2026-12-15T23:10:45",
         "passes": 14,
         "rung": 3,
         "trouble": "seal-red-bin-proofs-test-a-proof-run-by-any-spelling-is-sealed",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-16T14:59:43",
+        "closed_by": "cairn test --seal",
+        "closed_proof_sha256": "8185c0654861ec4138f78db14e92422c81f8a5c905a3ae73353f2358eea9b65a"
+      },
+      "conditions_moved": {
+        "notified": "n-66fa55da1e7d",
+        "changed": [
+          "proof"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

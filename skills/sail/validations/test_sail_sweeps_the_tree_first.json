@@ -2,13 +2,13 @@
   {
     "claim": "proof test_sail_sweeps_the_tree_first.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-16T04:33:21",
+    "date": "2026-12-16T05:30:11",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.668,
-      "stdout_tail": ">       assert _sweep_order_problem(text) is None, _sweep_order_problem(text)\nE       AssertionError: a chart step between the sweep and BUILDME\nE       assert 'a chart step between the sweep and BUILDME' is None\nE        +  where 'a chart step between the sweep and BUILDME' = _sweep_order_problem('---\\nname: sail\\ndescription: Run the build under the charted course — the voyage a request earns. Starts by firing /...n- The cheapest path is not the default — get it really right, then move on.\\n\\n## After everything else\\n\\n/compact\\n')\n\ntest_sail_sweeps_the_tree_first.py:204: AssertionError\n____________________ test_skill_md_sweeps_before_it_charts _____________________\n\n    def test_skill_md_sweeps_before_it_charts():\n        text = _SKILL_MD.read_text(encoding=\"utf-8\")\n>       assert _sweep_order_problem(text) is None, _sweep_order_problem(text)\nE       AssertionError: a chart step between the sweep and BUILDME\nE       assert 'a chart step between the sweep and BUILDME' is None\nE        +  where 'a chart step between the sweep and BUILDME' = _sweep_order_problem('---\\nname: sail\\ndescription: Run the build under the charted course — the voyage a request earns. Starts by firing /...n- The cheapest path is not the default — get it really right, then move on.\\n\\n## After everything else\\n\\n/compact\\n')\n\ntest_sail_sweeps_the_tree_first.py:211: AssertionError\n=========================== short test summary info ============================\nFAILED test_sail_sweeps_the_tree_first.py::test_skill_md_calls_the_sweep - As...\nFAILED test_sail_sweeps_the_tree_first.py::test_skill_md_sweeps_before_it_charts\n2 failed, 7 passed in 0.34s",
+      "returncode": 0,
+      "wall_s": 0.715,
+      "stdout_tail": ".\n  ok   test_dirt_in_both_repos_is_stashed_and_named_in_one_trouble\n.\n  ok   test_each_stash_restores_its_paths_byte_identical\n.\n  ok   test_suspects_follow_the_commons_journal\n.\n  ok   test_clean_repos_raise_nothing_and_stash_nothing\n.\n  ok   test_dirt_only_in_commons_stashes_only_there\n.\n  ok   test_skill_md_calls_the_sweep\n.\n  ok   test_skill_md_sweeps_before_it_charts\n.\n  ok   test_it_declares_every_file_it_reads_as_text\n.\n  ok   test_it_reads_only_its_own_component\n                                                                [100%]\n9 passed in 0.34s",
       "stderr_tail": "",
       "teeth_green": [
         "test_dirt_in_both_repos_is_stashed_and_named_in_one_trouble",
@@ -16,15 +16,13 @@
         "test_suspects_follow_the_commons_journal",
         "test_clean_repos_raise_nothing_and_stash_nothing",
         "test_dirt_only_in_commons_stashes_only_there",
+        "test_skill_md_calls_the_sweep",
+        "test_skill_md_sweeps_before_it_charts",
         "test_it_declares_every_file_it_reads_as_text",
         "test_it_reads_only_its_own_component"
       ],
-      "teeth_red": [
-        "test_skill_md_calls_the_sweep",
-        "test_skill_md_sweeps_before_it_charts",
-        "test_sail_sweeps_the_tree_first"
-      ],
-      "test": "test-f5dfec795378",
+      "teeth_red": [],
+      "test": "test-234c72c14f3a",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -50,16 +48,16 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-f5dfec795378",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-234c72c14f3a",
       "scans": [
         "skills/sail/SKILL.md"
       ],
-      "source_fingerprint": "6a7ac74aa9c956602ef48ac2d5ea145366118078440f65d6397362980ff08c2e",
+      "source_fingerprint": "8266a4341396d13b25216dcd38a3ccec739206318e203db4e4547424de0cd3f7",
       "fingerprint_closure": [
         "skills/sail/SKILL.md",
         "skills/sail/proofs/test_sail_sweeps_the_tree_first.py",
@@ -80,7 +78,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3819981-5jae_mds/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-104936-vlzrebvl/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -89,25 +87,34 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 196564076,
-          "disk_bytes": 264445952,
-          "entries": 27019,
+          "bytes": 196714812,
+          "disk_bytes": 264630272,
+          "entries": 27036,
           "builds": 1,
-          "reuses": 1102
+          "reuses": 4
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-f5dfec795378/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-234c72c14f3a/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "80817007c971239d09cccc214cef28222722918301800e7ef7893c9882f46610",
         "opened": "2026-12-15T23:10:07",
         "last_red": "2026-12-16T04:33:21",
         "passes": 2,
         "rung": 3,
         "trouble": "seal-red-skills-sail-proofs-test-sail-sweeps-the-tree-first",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-16T05:30:11",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "80817007c971239d09cccc214cef28222722918301800e7ef7893c9882f46610"
+      },
+      "conditions_moved": {
+        "notified": "n-b1f057e31966",
+        "changed": [
+          "env"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

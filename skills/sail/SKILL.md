@@ -1,14 +1,20 @@
 ---
 name: sail
-description: Run the build under the charted course — the voyage a request earns. Starts by firing /chart, then builds inside what that chain settled; the build's own tool calls are the evidence that goes back to the chain.
+description: Run the build of a cast ticket — the voyage a request earns. Loads the ticket, sweeps the tree, crosses BUILDME and builds inside the ticket's bounds; the build's own tool calls are the evidence that goes back to the packet.
 ---
 
-# /sail — run the build under the charted course
+# /sail — run the build of a cast ticket
 
-You are firing the **build stage**: the voyage a request earns. /sail charts it
-and then spends the model inside what that chain settled, under the discipline
-that has until now lived in habit (the skill-door fact: discipline in habit
-varies; a skill-step fires).
+You are firing the **build stage**: the voyage a request earns. /sail loads the
+cast ticket and spends the model inside what the ticket settled, under the
+discipline that has until now lived in habit (the skill-door fact: discipline in
+habit varies; a skill-step fires).
+
+**No chart.** Since 2026-12-15 (ticket d00f4c3d3fb0, after bf742e22957d took the
+chart lanes off the gates; Akien 2026-12-14: *"so we scrap the pieces of process
+we currently have for those prebuild steps"*) /sail runs load, sweep, BUILDME,
+build, prove, reflect, PROVEME, PROVED. No crossing asks for a chart, and this
+skill fires none. `/chart` stays on disk and callable by hand.
 
 The charter lives beside this file in `intention+why.json`.
 
@@ -17,7 +23,7 @@ load the ticket first (step 0a below) — the ticket's fields are the request.
 
 ## 0a. Load the ticket — through the one door
 
-When ARGUMENTS carries a ticket id (hex), **run this first, before charting**:
+When ARGUMENTS carries a ticket id (hex), **run this first**:
 
 ```bash
 cairn codemother show artifact <id>
@@ -25,15 +31,22 @@ cairn codemother show artifact <id>
 
 This asks CodeMother, who answers every command about the code, for the ticket
 (her show verb hands it to the operator_inbox tool's deep view). Do not search for the ticket file with grep/find; the command
-resolves it. The output is the briefing the chart and the build work from.
+resolves it. The output is the briefing the build works from.
+
+**A cast ticket is the one precondition, and the build refuses without one.** Casting
+is /sorted's job (`CairnCommons/tickets/<id>.json`, through `cairn cast`), so the
+sequence is **/sorted → /sail**. A natural-language request with no ticket is sent
+back to /sorted, never built from the conversation. At the crossing the BUILDME entry
+gate reads the cast ticket's lanes (intent, sorted, answered, claims, outline) and
+throws `EntryGateRed` when one is red.
 
 Then sweep the tree: run `PYTHONPATH=$HOME/dev/src/cairn python3 -m skills.sail.sweep <id>`
-before charting. It stashes any uncommitted change in cairn or CairnCommons and raises
+before BUILDME. It stashes any uncommitted change in cairn or CairnCommons and raises
 one trouble (`orphaned-changes-at-sail`) naming the paths, the stash shas and the
 suspects; it prints `clean` when there is nothing to stash.
 
 Then, **if the plan is not yet outcomes** (it carries `decisions`, or an outcome with no
-claim — `plan.awaiting(ticket)` non-empty), judge it before charting (ticket 4d8a2c6e91f7,
+claim — `plan.awaiting(ticket)` non-empty), judge it before BUILDME (ticket 4d8a2c6e91f7,
 Q#100). Each line is an outcome (give it a claim; clause n stays outcome n) or a constraint (a
 how — Akien's stays verbatim); a line that conflicts with the plan as it now reads either moves
 to the log or is named. Write the packet to your scratchpad and fire:
@@ -46,56 +59,7 @@ PYTHONPATH=$HOME/dev/src/cairn python3 -m skills.sail.judge_plan <id> <scratchpa
 "log"|"named", "why"}]}`. A packet that leaves a line unjudged, or whose result the cast door's
 shape check refuses, writes nothing and names every lack; fix it and fire again. Then read the
 plan once more as a whole: every step should read as current, and each named conflict is yours
-to resolve before the chart.
-
-## 0. Chart it — /sail RUNS /chart; it no longer requires one
-
-**Fire `/chart <request>` now, as this skill's first act**, and work its seven
-stages to their berths before reading step 1. Akien, 2026-08-14: *"slash sail
-should just start with slash chart."* The preamble stopped being a thing the
-caller must remember to have done and became step 0 of the build. A standalone
-/chart is still a real firing — charting without building is a legitimate act —
-but /sail never again refuses for want of one, because it makes its own.
-
-**ONE CHART RUN PER VOYAGE.** The earlier design had a second, mid-build run, and
-the condition on it was never "a correction appeared" — it was **how much had
-changed for that component since the first chart was taken**. Dropped 2026-08-14
-as too complicated, by the person who wanted it: *"this is too complicated, so
-we'll simplify to run at the start of sail only. the thing i wanted to accomplish
-by having two can be dealt with later. it's the least important part."* Feedback
-still fires mid-build (step 9); a second **chart chain** does not.
-
-## 0b. The chain is the input — and the refusal is still PHYSICS
-
-Template-fill from the LAST berthed stage for this request — found by COMMAND,
-never by eyeballing the packets directory (ticket berths-carry-request-identity):
-
-```bash
-PYTHONPATH=$HOME/dev/src/cairn python3 -m skills.chart.live chain <ticket-id>
-```
-
-prints the standing chain (per stage, the latest berth claiming the ticket); the
-deepest non-None entry is your input, deepest link first: validate →
-hypothesize → triage → decompose → survey → constrain → orient. An all-None
-chain **after step 0** means the chart did not berth — a red to dispose, never a
-licence to build from the conversation. And the identity is physics all
-three ways (tickets berths-carry-request-identity + the-claim-rides-every-link):
-every chart door refuses a packet whose ref'd berth claims a DIFFERENT ticket
-(a stale berth from another request reds instead of sailing), and refuses a
-CLAIMLESS packet whose ref'd berth claims (on a claimed chain the claim rides
-every link — it may enter mid-chain, never silently vanish; Akien's ruling:
-no warns, refuse and send back). This is no longer only prose: since 2026-07-29 (ticket
-buildme-rides-the-chart) the emit chokepoint REFUSES a cast ticket's BUILDME
-crossing unless a berthed validate packet claims the ticket — building from
-the conversation is a build error the door itself throws (`EntryGateRed`).
-
-Also required, and required **before step 0 rather than before this one**: a
-**cast ticket** (`CairnCommons/tickets/<id>.json`). Casting is /sorted's job, not
-this skill's — and the order is taught by physics: the chart doors refuse a claim
-on an unfiled ticket, so **/sorted casts BEFORE /chart claims**, and the chart's
-packets carry `"ticket": "<id>"` so the entry gate can find them. Swallowing
-/chart did not swallow /sorted: the sequence is still **/sorted → /sail**, and
-/sail's own first act is the chart.
+to resolve before BUILDME.
 
 ## 0c. Rehearsal — retired until a learner reads the records (since 2026-11-02)
 
@@ -163,11 +127,11 @@ never had.
 
 ## 2. Build inside the berths
 
-- **constrain's bounds are hard edges** — `out` is out; wanting something out
+- **the ticket's bounds are hard edges** — `out` is out; wanting something out
   is a `[Q#n]` line for Akien at the outline line it bears on, never a silent widening.
-- **survey's holdings are what you COMPOSE** — a holding rebuilt in parallel is
-  the stone-1 failure with the survey sitting right there.
-- **survey's absences are what you may BUILD** — each was measured absent;
+- **what already exists is what you COMPOSE** — a holding rebuilt in parallel is
+  the stone-1 failure.
+- **what was measured absent is what you may BUILD** — the ticket's `measured` says so;
   build minimal, grow against need.
 - **The ticket names its model** — `transitions.ticket_model(ticket)` (opus when
   absent). When it differs from the builder's own model, spawn an Agent on that
@@ -193,7 +157,7 @@ budget to say UNRAN; move the import inside the tooth or inside `main()`.
 ## 3b. Reflect on the packet — before PROVEME (ticket 68f563403c8f)
 
 The build is proven and still in hand; after /compact it is gone. Look BACK at the
-prebuild packet — the chart chain, the ticket, the intention — and answer three
+prebuild packet — the ticket and the intention — and answer three
 questions. This is about the packet, never about the build: a finding that would
 change this build's code is a second build and goes to a new ticket.
 
@@ -232,23 +196,6 @@ If the component has a live face, fire it for real once — the proof pins the
 contract, the live fire catches what the fixture world was too clean to show
 (the pattern holds: first live fires keep catching their builders).
 
-## 6. Answer the chart — BEFORE the PROVED crossing (physics since 2026-07-29)
-
-Run the claiming validate berth's **criteria by their instruments**, then write
-the **verdict artifact** through `cairn.devices.codemother.machines.verdict.verdict.write_verdict`: every
-criterion a run verdict (claim verbatim, instrument, outcome, evidence — a
-verdict without both instrument and evidence is narration and the door refuses
-it), every hypothesis in the chain dispositioned `confirmed`|`killed` with the
-deciding observation. A **failed** criterion is a kick-back, not a crossing.
-Then deposit it (`python3 -m skills.chart.live learn <verdict-berth>`) — the
-kills become the hypothesize tree's memory of what killed which.
-
-Skipping this is a build error the door itself throws (ticket
-proved-answers-the-chart): the emit chokepoint REFUSES a claimed ticket's
-forward crossing into PROVED without a complete, passing verdict artifact
-(`ExitGateRed`) — the mirror of step 0's entry gate, done verified by
-instrument at the close.
-
 ## 7. Cross `WATCHME` — emit the probe (only if the ticket carries one)
 
 `WATCHME(<object>)` is a **free summons** (`code-seam@v2`, 2026-07-30): zero or
@@ -272,7 +219,8 @@ re-opens a node whose intention did not work is the **owner's** act (Law 6).
 ## 8. Journal PROVED and settle the records
 
 - Cross PROVED with a note worth reading in a year — the exit gate reads the
-  crossing's ticket and journals its verdict on the record.
+  crossing's ticket, throws `ExitGateRed` when a lane is red, and journals its
+  verdict on the record.
 - Ticket cursor → `[PROVED]` with the story-bearing distinctions.
 - Only if a rehearsal ran over this ticket (0c):
   `cairn rehearse <ticket-id> --proved <proof paths...>` — writes the
@@ -293,11 +241,6 @@ re-opens a node whose intention did not work is the **owner's** act (Law 6).
   truth; the derived phase is a convenience).
 
 ## 9. Deposit the learnings
-
-`python3 -m skills.chart.live learn <berth>` for each berth of this voyage (the
-trees are the durable memory; skipping starves them). A correction surfaced
-mid-build rides orient's brick loop (deposit → counsel → propose), never a
-quiet local fix.
 
 **AND THE TOOL CALLS ARE EVIDENCE ABOUT THE CHART, NOT ONLY ABOUT THE BUILD.**
 Akien, 2026-08-14: /sail *"runs in sail, gets feedback about tool calls that

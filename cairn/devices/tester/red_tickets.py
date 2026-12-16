@@ -52,6 +52,8 @@ from __future__ import annotations
 
 import json
 import subprocess
+import sys
+import traceback
 from cairn.tools.windowless_spawn.windowless_spawn import windowless_kwargs
 import uuid
 from datetime import date
@@ -372,7 +374,8 @@ def _commons_top(tickets_dir, repo: Path) -> Path:
                                            f"at {here} or above it"])
 
 
-def _held(items: list[dict], top: Path, run_record, reason: str) -> None:
+def _held(items: list[dict], top: Path, run_record, reason: str,
+          trace: str | None = None) -> None:
     """The commons machine refused a cast's ask: raise that cast and every one after it as a
     trouble so nothing is lost (ticket bf21d1522d1c). The ``red_tickets:held:`` kind is the one
     recheck.py clears once the red is fixed."""
@@ -386,7 +389,21 @@ def _held(items: list[dict], top: Path, run_record, reason: str) -> None:
                 "(ticket bf21d1522d1c)",
             detail={"kind": item["kind"], "path": item["path"], "keys": item["keys"],
                     "record": str(run_record or item.get("record") or item["path"]),
-                    "refused": reason, "commons": str(top)})
+                    "refused": reason, "commons": str(top),
+                    # everything needed to diagnose it (outline 3.4.3.1; ticket dd3cae0a86c0)
+                    **({"traceback_tail": trace[-4000:]} if trace else {})})
+
+
+def _held_loud(items: list[dict], top: Path, run_record, reason: str, trace: str | None = None) -> None:
+    """``_held``, and if the hold itself cannot be raised, say so on stderr naming the cast's
+    failure, the hold's and every unheld red, then raise (Law 7; ticket dd3cae0a86c0)."""
+    try:
+        _held(items, top, run_record, reason, trace=trace)
+    except Exception as exc:
+        print(f"tester: {len(items)} red(s) could not be cast ({reason}) and could not be held as "
+              f"troubles either ({type(exc).__name__}: {exc}); unheld: "
+              f"{', '.join(item['path'] for item in items)} (ticket dd3cae0a86c0)", file=sys.stderr)
+        raise
 
 
 def _outline_check(plan: Path, repo: Path, top: Path) -> list[Path]:
@@ -478,7 +495,17 @@ def ticket_what_is_new(results, *, scan_orphans: bool = False, repo_root=None,
             try:
                 cast.append(_cast(item, repo, run_record, tickets_dir))
             except CommonsAskRefused as exc:
-                _held(new[n:], top, run_record, str(exc))
+                _held_loud(new[n:], top, run_record, str(exc))
+                break
+            except RedTicketRefused:   # a door's refusal, StoreUnreachable included: its own route
+                raise
+            except Exception as exc:  # noqa: BLE001 — held, never lost (ticket dd3cae0a86c0)
+                # ANY OTHER FAILURE OF A CAST IS HELD TOO (ticket dd3cae0a86c0, measured 2026-12-16:
+                # d3e725534993's ask failed at 06:13:30Z and no held trouble stood anywhere). A
+                # bus.request that raises (ConnectionError) passes the commons client uncaught; it
+                # used to leave this red and every one after it unticketed AND unheld.
+                _held_loud(new[n:], top, run_record, f"{type(exc).__name__}: {exc}",
+                           trace=traceback.format_exc())
                 break
     finally:   # a door's refusal mid-run still checks what was cast before it
         for plan, _ in cast:   # in sequence: one read at a time (ticket a5be53f269ac)

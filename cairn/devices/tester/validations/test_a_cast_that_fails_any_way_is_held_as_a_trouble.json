@@ -2,21 +2,20 @@
   {
     "claim": "proof test_a_cast_that_fails_any_way_is_held_as_a_trouble.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-16T08:30:11",
+    "date": "2026-12-16T08:37:43",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 2.771,
-      "stdout_tail": "            raise OSError(\"testing: the trouble lane is unreachable\")\n    \n        monkeypatch.setattr(diagnostic.ModuleRaiser, \"raise_trouble\", cannot)\n        try:\n            escaped = None\n            try:\n                _run(w)\n            except Exception as exc:  # noqa: BLE001 — the tooth reads what escaped\n                escaped = exc\n            assert escaped is not None, \"a hold that could not be raised went silent\"\n            err = capsys.readouterr().err\n>           assert \"ConnectionError\" in err and \"testing: the bus dropped the ask\" in err, err\nE           AssertionError: \nE           assert ('ConnectionError' in '')\n\ntest_a_cast_that_fails_any_way_is_held_as_a_trouble.py:198: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_cast_that_fails_any_way_is_held_as_a_trouble.py::test_a_cast_that_raises_holds_it_and_every_one_after_it\nFAILED test_a_cast_that_fails_any_way_is_held_as_a_trouble.py::test_a_hold_that_cannot_be_raised_is_loud_and_raises\n2 failed in 1.76s",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-353751-rewcyg_v outlived its run under pid 353767 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-353751-rewcyg_v --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-353751-aop3wirg outlived its run under pid 353792 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
-      "teeth_green": [],
-      "teeth_red": [
+      "returncode": 0,
+      "wall_s": 2.621,
+      "stdout_tail": ".\n  ok   test_a_cast_that_raises_holds_it_and_every_one_after_it\n.\n  ok   test_a_hold_that_cannot_be_raised_is_loud_and_raises\n                                                                       [100%]\n2 passed in 1.60s",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-359733-ioe15fdl outlived its run under pid 359748 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-359733-ioe15fdl --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-359733-47z7wmj7 outlived its run under pid 359772 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "teeth_green": [
         "test_a_cast_that_raises_holds_it_and_every_one_after_it",
-        "test_a_hold_that_cannot_be_raised_is_loud_and_raises",
-        "test_a_cast_that_fails_any_way_is_held_as_a_trouble"
+        "test_a_hold_that_cannot_be_raised_is_loud_and_raises"
       ],
-      "test": "test-f02ff1311d4b",
+      "teeth_red": [],
+      "test": "test-12a034e88e43",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -47,8 +46,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-f02ff1311d4b",
-      "source_fingerprint": "1673f575322cba4a5fee13bef9f9178da595e57d19c5666a305600da3f5d6c33",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-12a034e88e43",
+      "source_fingerprint": "99053348d53c7f2d01e92227054bcb75e6d2559b404109ed06a78ec2f9fad2a4",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/proofs/test_a_cast_that_fails_any_way_is_held_as_a_trouble.py",
@@ -101,7 +100,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-353647-gx189w0l/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-359496-lz63wxt9/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -112,25 +111,28 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 197072783,
-          "disk_bytes": 265097216,
+          "bytes": 197073539,
+          "disk_bytes": 265101312,
           "entries": 27086,
           "builds": 1,
-          "reuses": 0
+          "reuses": 1
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-f02ff1311d4b/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-12a034e88e43/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "1046bb1480f01f04210d6869350c8c81d968135e7f6e6e348b5f2cdb43753b46",
         "opened": "2026-12-16T08:30:12",
         "last_red": "2026-12-16T08:30:12",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-a-cast-that-fails-any-way-is-held-as-a-trouble",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-16T08:37:43",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "1046bb1480f01f04210d6869350c8c81d968135e7f6e6e348b5f2cdb43753b46"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

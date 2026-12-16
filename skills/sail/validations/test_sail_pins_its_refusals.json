@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_sail_pins_its_refusals.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-16T05:29:49",
+    "caller": "cairn test",
+    "date": "2026-12-16T05:30:29",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.189,
+      "wall_s": 0.21,
       "stdout_tail": "  ok   test_the_named_sieve_resolves\n  ok   test_at_least_one_gate_named\n  ok   test_every_named_gate_imports\n  ok   test_known_gates_present\n  ok   test_named_gates_are_exceptions\n  ok   test_empty_skill_would_red\n  ok   test_missing_gate_would_red\n  ok   test_reorder_would_red\n  ok   test_refusal_is_imperative\n  ok   test_refuses_without_cast_ticket\n  ok   test_skill_md_carries_no_chart_step\n  ok   test_the_only_precondition_is_a_cast_ticket\n  ok   test_buildme_before_build\n  ok   test_prove_before_seal\n  ok   test_proveme_before_proved\n  ok   test_step_numbers_are_monotonic\n  ok   test_ticket_load_then_buildme\nGREEN — 18/18 teeth\n  PASS   test_it_declares_every_file_it_reads_as_text\n  PASS   test_it_reads_only_its_own_component",
       "stderr_tail": "",
       "teeth_green": [
@@ -33,7 +33,7 @@
         "test_it_reads_only_its_own_component"
       ],
       "teeth_red": [],
-      "test": "test-0f933514a81c",
+      "test": "test-3f08a444f39c",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -59,12 +59,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-0f933514a81c",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-3f08a444f39c",
       "scans": [
         "skills/sail/SKILL.md"
       ],
@@ -89,7 +90,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-104936-hdr1owl7/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-105800-22yuwgdc/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -98,34 +99,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 196714812,
-          "disk_bytes": 264630272,
-          "entries": 27036,
+          "bytes": 196717802,
+          "disk_bytes": 264642560,
+          "entries": 27038,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-0f933514a81c/sealed"
-      },
-      "reseal_closed": {
-        "proof_sha256": "726612cf07f960eb44a88ae14446d713798014024666309527a0e4f897c7bbd6",
-        "opened": "2026-12-15T23:04:00",
-        "last_red": "2026-12-16T04:32:59",
-        "passes": 2,
-        "rung": 3,
-        "trouble": "seal-red-skills-sail-proofs-test-sail-pins-its-refusals",
-        "ruling": null,
-        "closed_at": "2026-12-16T05:29:49",
-        "closed_by": "cairn test --reseal",
-        "closed_proof_sha256": "726612cf07f960eb44a88ae14446d713798014024666309527a0e4f897c7bbd6"
-      },
-      "conditions_moved": {
-        "notified": "n-245154d944f3",
-        "changed": [
-          "env"
-        ]
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-3f08a444f39c/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

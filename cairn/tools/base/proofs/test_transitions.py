@@ -407,7 +407,8 @@ def _entry_world(d: Path, *, cast=("widget",), claims=()):
 
 
 def test_the_entry_gate_crosses_a_chartless_buildme_for_a_cast_ticket():
-    """bf742e22957d outcome 1 (REWRITES the buildme-rides-the-chart refusal tooth, 2026-07-29):
+    """bf742e22957d outcome 1 (REWRITES the buildme-rides-the-chart refusal tooth, 2026-07-29,
+    removed tooth test_the_entry_gate_refuses_a_chartless_buildme_for_a_cast_ticket):
     the chart lane is retired, so a cast ticket NO berthed chart chain claims crosses into
     BUILDME, journaled clean, and the record names no chart lane. Akien 2026-12-14: "so we
     scrap the pieces of process we currently have for those prebuild steps." Reverting the
@@ -535,7 +536,8 @@ _AT_TICKET_SKILL = "skill@v1: THINKME -> [TICKETME] -> BUILDME -> PROVEME -> LEA
 
 
 def test_the_entry_gate_crosses_a_chartless_skill_buildme_for_a_cast_ticket():
-    """The skill-class mirror of the chartless code-seam tooth (bf742e22957d): the entry gate
+    """The skill-class mirror of the chartless code-seam tooth (bf742e22957d; replaces removed
+    tooth test_the_entry_gate_refuses_a_chartless_skill_buildme_for_a_cast_ticket): the entry gate
     is class-agnostic, so a skill-class voyage naming a cast ticket no chart claims crosses
     into BUILDME exactly as a code-seam one does."""
     import contextlib
@@ -673,7 +675,8 @@ def _cleared(d: Path, **extra) -> dict:
 
 
 def test_the_exit_gate_crosses_an_unanswered_claimed_proved():
-    """bf742e22957d outcome 2 (REWRITES the proved-answers-the-chart refusal tooth, 2026-07-29):
+    """bf742e22957d outcome 2 (REWRITES the proved-answers-the-chart refusal tooth, 2026-07-29,
+    removed tooth test_the_exit_gate_refuses_an_unanswered_proved_and_the_record_stands_still):
     the exit gate's chart lane is retired, so a cast ticket a chart chain claims but never
     answered crosses into PROVED, and the exit note names no chart claim. The durability lane
     is all that stands. Reverting the build puts the lane back, and this raises ExitGateRed."""

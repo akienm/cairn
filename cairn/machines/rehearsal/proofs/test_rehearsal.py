@@ -85,6 +85,7 @@ REPO = Path(__file__).resolve().parents[4]
 # ``clearance.hollow_lacks`` through ``cairn test --hollow``; plain literals, ast-parsed).
 # Clause 6 is the live fire itself; its tooth replays the fire's recorded reads (D15).
 PROVES = {
+    "69e48109b261": {"1": "test_the_entry_gate_lists_five_lanes_and_the_rehearsal_lane_is_retired"},
     "52c31c6aa876": {"1": "test_it_declares_every_file_it_reads_as_text",
                      "2": "test_it_reads_only_its_own_component"},
     "cf80bdb57205": {

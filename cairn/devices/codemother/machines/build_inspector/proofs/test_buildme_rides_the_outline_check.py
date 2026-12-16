@@ -29,6 +29,7 @@ sys.path.insert(0, str(REPO))
 from cairn.tools.scratch.scratch import scratch_dir  # noqa: E402
 
 PROVES = {
+    "c713aade2516": {"1": "test_1_the_entry_gate_lists_the_outline_check_as_its_last_lane"},
     "c66b25d122e6": {
         "1": "test_1_the_entry_gate_lists_the_outline_check_as_its_last_lane",
         "2": "test_2_no_record_is_one_finding_naming_the_command",

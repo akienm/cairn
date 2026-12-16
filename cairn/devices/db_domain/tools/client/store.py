@@ -550,7 +550,15 @@ def create_owned_table(table: str, owner: str, columns: dict[str, str], *, conn=
         raise ValueError(f"{table!r} needs at least one column")
 
     own_conn = conn or connect()
+    # One transaction holds the name's cairn_scratch row FOR SHARE across the check and the
+    # CREATE, so a family drop's tombstone UPDATE serializes against it (ticket d575633a4bc3).
+    # A caller's own non-autocommit connection is already in its transaction.
+    tx = own_conn.autocommit
     try:
+        if tx:
+            with own_conn.cursor() as cur:
+                cur.execute("BEGIN")
+        _refuse_a_tombstoned_name(table, own_conn)
         existing = owner_of(table, conn=own_conn)
         if existing is not None and existing != owner:
             raise OwnershipError(
@@ -574,6 +582,14 @@ def create_owned_table(table: str, owner: str, columns: dict[str, str], *, conn=
                 (table, owner),
             )
         _stamp_creator(table, own_conn)
+        if tx:
+            with own_conn.cursor() as cur:
+                cur.execute("COMMIT")
+    except BaseException:
+        if tx and not own_conn.closed:
+            with own_conn.cursor() as cur:
+                cur.execute("ROLLBACK")
+        raise
     finally:
         if conn is None:
             own_conn.close()
@@ -847,6 +863,8 @@ def drop_table(table: str, owner: str, *, conn=None) -> bool:
 #     daemon (memory reaching-for-daemons-is-drift). A proof killed with SIGKILL mid-run
 #     is cleaned by the next seal, not by a finally block it never reached.
 #
+# A dropped name keeps its row as a TOMBSTONE until its minter is dead (d575633a4bc3, below).
+#
 # THE SWEEP NEVER TOUCHES A TABLE WITHOUT A cairn_scratch ROW. The live set is the
 # registry's non-scratch rows, never a name pattern (the ticket's WRONG INTENT clause).
 
@@ -863,6 +881,10 @@ def _ensure_scratch_registry(conn) -> None:
                 ")"
             ).format(reg=sql.Identifier(_SCRATCH))
         )
+        if not _has_tombstones(cur):
+            cur.execute(
+                sql.SQL("ALTER TABLE {reg} ADD COLUMN IF NOT EXISTS dropped_at timestamptz NULL"
+                        ).format(reg=sql.Identifier(_SCRATCH)))
         cur.execute(
             sql.SQL(
                 "INSERT INTO {reg} (table_name, owner) VALUES (%s, %s) "
@@ -870,6 +892,84 @@ def _ensure_scratch_registry(conn) -> None:
             ).format(reg=sql.Identifier(_REGISTRY)),
             (_SCRATCH, "db_domain"),
         )
+
+
+# ── tombstones (ticket d575633a4bc3) ─────────────────────────────────────────
+#
+# A dropped scratch name keeps its cairn_scratch row with ``dropped_at`` set: a TOMBSTONE.
+# Measured 2026-12-16: cairn_testing held bus_proc_1766394_1713453607 with no owner row and no
+# scratch row, the exact shape of a late create_owned_table racing drop_table's DROP-then-DELETE.
+# The sweep chooses by the registry and never by a name (201a37bf1613 tooth 6), so the registry
+# has to remember the name: create_owned_table refuses a tombstoned name loudly, and
+# sweep_scratch drops whatever stands under a dead minter's tombstone, then reaps the tombstone.
+# Only the minter's own process can mint its name (pid and stamp are in it), so once the minter
+# is dead no re-create can follow. is_scratch, scratch_rows and register_scratch_companion read
+# live rows only; scratch_tombstones() reads the rest.
+
+
+def _has_tombstones(cur) -> bool:
+    """Does cairn_scratch carry the dropped_at column? A registry made before d575633a4bc3 does not
+    until its next _ensure_scratch_registry, and then it holds no tombstone."""
+    cur.execute("SELECT 1 FROM information_schema.columns WHERE table_schema = 'public' "
+                "AND table_name = %s AND column_name = 'dropped_at'", (_SCRATCH,))
+    return cur.fetchone() is not None
+
+
+def _live_only(cur) -> sql.Composable:
+    """The filter that keeps tombstones out of a live-row read."""
+    return sql.SQL(" AND dropped_at IS NULL") if _has_tombstones(cur) else sql.SQL("")
+
+
+def _refuse_a_tombstoned_name(table: str, conn) -> None:
+    """Raise OwnershipError when ``table`` is a dropped scratch name, holding its row FOR SHARE so
+    the caller's CREATE commits before any tombstone UPDATE, or reads it."""
+    with conn.cursor() as cur:
+        cur.execute("SELECT to_regclass(%s) IS NOT NULL", (_SCRATCH,))
+        if not cur.fetchone()[0] or not _has_tombstones(cur):
+            return
+        cur.execute(
+            sql.SQL("SELECT pid, dropped_at FROM {reg} WHERE table_name = %s FOR SHARE").format(
+                reg=sql.Identifier(_SCRATCH)),
+            (table,),
+        )
+        row = cur.fetchone()
+    if row is not None and row[1] is not None:
+        raise OwnershipError(
+            f"{table!r} was dropped as scratch at {row[1].isoformat()} by its minter pid {row[0]}; "
+            "refusing to re-create it — a create after its family's drop would leave a table no "
+            "sweep can see (ticket d575633a4bc3)")
+
+
+def scratch_tombstones(*, conn=None) -> list[dict]:
+    """Every tombstone: table_name, pid, created, companion_of, dropped_at."""
+    own_conn = conn or connect()
+    try:
+        _ensure_scratch_registry(own_conn)
+        with own_conn.cursor(cursor_factory=RealDictCursor) as cur:
+            cur.execute(
+                sql.SQL("SELECT table_name, pid, created, companion_of, dropped_at FROM {reg} "
+                        "WHERE dropped_at IS NOT NULL ORDER BY dropped_at, table_name"
+                        ).format(reg=sql.Identifier(_SCRATCH)))
+            return [dict(r) for r in cur.fetchall()]
+    finally:
+        if conn is None:
+            own_conn.close()
+
+
+def _reap_tombstones(names: list[str], conn) -> None:
+    with conn.cursor() as cur:
+        cur.execute(
+            sql.SQL("DELETE FROM {reg} WHERE table_name = ANY(%s) AND dropped_at IS NOT NULL").format(
+                reg=sql.Identifier(_SCRATCH)),
+            (list(names),),
+        )
+
+
+def _table_stands(table: str, conn) -> bool:
+    with conn.cursor() as cur:
+        cur.execute("SELECT 1 FROM information_schema.tables "
+                    "WHERE table_schema = 'public' AND table_name = %s", (table,))
+        return cur.fetchone() is not None
 
 
 def scratch_name(prefix: str, suffix: str = "") -> str:
@@ -969,8 +1069,8 @@ def is_scratch(table: str, *, conn=None) -> bool:
             if not cur.fetchone()[0]:
                 return False
             cur.execute(
-                sql.SQL("SELECT 1 FROM {reg} WHERE table_name = %s").format(
-                    reg=sql.Identifier(_SCRATCH)),
+                sql.SQL("SELECT 1 FROM {reg} WHERE table_name = %s{live}").format(
+                    reg=sql.Identifier(_SCRATCH), live=_live_only(cur)),
                 (table,),
             )
             return cur.fetchone() is not None
@@ -980,13 +1080,15 @@ def is_scratch(table: str, *, conn=None) -> bool:
 
 
 def scratch_rows(*, conn=None) -> list[dict]:
-    """Every cairn_scratch row: table_name, pid, created, companion_of."""
+    """Every live cairn_scratch row (tombstones are scratch_tombstones'): table_name, pid,
+    created, companion_of."""
     own_conn = conn or connect()
     try:
         _ensure_scratch_registry(own_conn)
         with own_conn.cursor(cursor_factory=RealDictCursor) as cur:
             cur.execute(
                 sql.SQL("SELECT table_name, pid, created, companion_of FROM {reg} "
+                        "WHERE dropped_at IS NULL "
                         "ORDER BY created, table_name").format(reg=sql.Identifier(_SCRATCH)))
             return [dict(r) for r in cur.fetchall()]
     finally:
@@ -1003,7 +1105,8 @@ def register_scratch_companion(table: str, companion: str, *, conn=None) -> None
         _ensure_scratch_registry(own_conn)
         with own_conn.cursor() as cur:
             cur.execute(
-                sql.SQL("SELECT pid, companion_of FROM {reg} WHERE table_name = %s").format(
+                sql.SQL("SELECT pid, companion_of FROM {reg} "
+                        "WHERE table_name = %s AND dropped_at IS NULL").format(
                     reg=sql.Identifier(_SCRATCH)),
                 (table,),
             )
@@ -1026,28 +1129,26 @@ def register_scratch_companion(table: str, companion: str, *, conn=None) -> None
 
 
 def _drop_scratch_family(table: str, conn) -> list[str]:
-    """Drop ``table`` and every companion registered under it, plus their rows in both
-    registries. Owner-gated through ``drop_table`` under each table's recorded owner —
-    the store dropping what the store minted."""
+    """Tombstone ``table`` and every companion registered under it, then drop each through
+    ``drop_table`` under its recorded owner — the store dropping what the store minted. The
+    cairn_scratch rows stay as tombstones (d575633a4bc3): written BEFORE the drops, so a late
+    create either commits first (and is dropped here) or reads the tombstone and is refused."""
     with conn.cursor() as cur:
         cur.execute(
-            sql.SQL("SELECT table_name FROM {reg} WHERE companion_of = %s").format(
+            sql.SQL("SELECT table_name FROM {reg} WHERE companion_of = %s AND dropped_at IS NULL").format(
                 reg=sql.Identifier(_SCRATCH)),
             (table,),
         )
-        companions = [r[0] for r in cur.fetchall()]
-    dropped = []
-    for name in [*companions, table]:
+        names = [*(r[0] for r in cur.fetchall()), table]
+        cur.execute(
+            sql.SQL("UPDATE {reg} SET dropped_at = now() WHERE table_name = ANY(%s) AND dropped_at IS NULL"
+                    ).format(reg=sql.Identifier(_SCRATCH)),
+            (names,),
+        )
+    for name in names:
         owner = owner_of(name, conn=conn) or "db_domain"
         drop_table(name, owner, conn=conn)
-        with conn.cursor() as cur:
-            cur.execute(
-                sql.SQL("DELETE FROM {reg} WHERE table_name = %s").format(
-                    reg=sql.Identifier(_SCRATCH)),
-                (name,),
-            )
-        dropped.append(name)
-    return dropped
+    return names
 
 
 @contextmanager
@@ -1062,13 +1163,23 @@ def scratch(owner: str, prefix: str, columns: dict[str, str], *, conn=None, suff
     own_conn = conn or connect()
     try:
         _ensure_scratch_registry(own_conn)
-        create_owned_table(name, owner, columns, conn=own_conn)
+        # The row first (d575633a4bc3): no scratch table stands for an instant without one.
         with own_conn.cursor() as cur:
             cur.execute(
                 sql.SQL("INSERT INTO {reg} (table_name, pid) VALUES (%s, %s)").format(
                     reg=sql.Identifier(_SCRATCH)),
                 (name, os.getpid()),
             )
+        try:
+            create_owned_table(name, owner, columns, conn=own_conn)
+        except BaseException:
+            with own_conn.cursor() as cur:
+                cur.execute(
+                    sql.SQL("DELETE FROM {reg} WHERE table_name = %s AND dropped_at IS NULL").format(
+                        reg=sql.Identifier(_SCRATCH)),
+                    (name,),
+                )
+            raise
         try:
             yield name
         finally:
@@ -1082,12 +1193,23 @@ def sweep_scratch(*, conn=None, report: list | None = None) -> int:
     """Drop every scratch family whose minter is dead; return how many tables were dropped.
 
     The predicate is the registry row and the pid — never a name. A companion whose parent
-    row is gone is swept on its own pid. Pass a list as ``report`` to receive the dropped
-    names (the tester logs them on the seal's evidence, so a leaker is named, not counted)."""
+    row is gone is swept on its own pid. A dead minter's tombstone is reaped, and a table
+    standing under it (a create that slipped past the family drop) is dropped first
+    (d575633a4bc3); a live minter's tombstone stays. Pass a list as ``report`` to receive the
+    dropped names (the tester logs them on the seal's evidence, so a leaker is named, not
+    counted)."""
     own_conn = conn or connect()
     try:
-        rows = scratch_rows(conn=own_conn)
         dropped: list[str] = []
+        dead_tombs = [t for t in scratch_tombstones(conn=own_conn)
+                      if not minter_alive(t["pid"], t["created"])]
+        for t in dead_tombs:
+            if _table_stands(t["table_name"], own_conn):
+                drop_table(t["table_name"], owner_of(t["table_name"], conn=own_conn) or "db_domain",
+                           conn=own_conn)
+                dropped.append(t["table_name"])
+        _reap_tombstones([t["table_name"] for t in dead_tombs], own_conn)
+        rows = scratch_rows(conn=own_conn)
         parents = {r["table_name"] for r in rows if r["companion_of"] is None}
         for r in rows:
             if r["table_name"] in dropped:
@@ -1096,7 +1218,9 @@ def sweep_scratch(*, conn=None, report: list | None = None) -> int:
                 continue  # rides its parent's verdict
             if minter_alive(r["pid"], r["created"]):
                 continue
-            dropped.extend(_drop_scratch_family(r["table_name"], own_conn))
+            family = _drop_scratch_family(r["table_name"], own_conn)
+            _reap_tombstones(family, own_conn)  # its minter is dead: nothing can re-create them
+            dropped.extend(family)
         if report is not None:
             report.extend(dropped)
         return len(dropped)

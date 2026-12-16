@@ -2,44 +2,38 @@
   {
     "claim": "proof test_a_dropped_scratch_name_cannot_be_reborn.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-16T09:13:57",
+    "date": "2026-12-16T09:15:04",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.643,
-      "stdout_tail": "  RED  test_the_scratch_row_is_written_before_the_table: AssertionError: scratch() created 'tomb_rowfirst_395507_0913553047' before its cairn_scratch row stood: {'tomb_rowfirst_395507_0913553047': False}\n  RED  test_a_dropped_family_leaves_tombstones_the_live_readers_do_not_see: AttributeError: module 'cairn.devices.db_domain.tools.client.store' has no attribute 'scratch_tombstones'\n  RED  test_a_create_after_the_drop_is_refused_and_leaves_nothing: AssertionError: create_owned_table re-created the dropped scratch name 'tomb_race_395507_0913554261'\n  RED  test_a_table_standing_under_a_dead_minters_tombstone_is_swept: AssertionError: one sweep left a table standing under a dead minter's tombstone: ['tomb_owned_395526_0913555727', 'tomb_ownerless_395526_0913556017']\n  RED  test_a_dead_minters_bare_tombstone_is_reaped_and_a_live_ones_survives: AttributeError: module 'cairn.devices.db_domain.tools.client.store' has no attribute 'scratch_tombstones'\nRED - 0/5 teeth",
+      "returncode": 0,
+      "wall_s": 0.875,
+      "stdout_tail": "  ok   test_the_scratch_row_is_written_before_the_table\n  ok   test_a_dropped_family_leaves_tombstones_the_live_readers_do_not_see\n  ok   test_a_create_after_the_drop_is_refused_and_leaves_nothing\n  ok   test_a_table_standing_under_a_dead_minters_tombstone_is_swept\n  ok   test_a_dead_minters_bare_tombstone_is_reaped_and_a_live_ones_survives\nGREEN - 5/5 teeth",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_the_scratch_row_is_written_before_the_table",
         "test_a_dropped_family_leaves_tombstones_the_live_readers_do_not_see",
         "test_a_create_after_the_drop_is_refused_and_leaves_nothing",
         "test_a_table_standing_under_a_dead_minters_tombstone_is_swept",
         "test_a_dead_minters_bare_tombstone_is_reaped_and_a_live_ones_survives"
       ],
-      "test": "test-959fe9574236",
+      "teeth_red": [],
+      "test": "test-4879f81acde4",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
-        "dropped": 2,
-        "tables": [
-          "scratch_exit_393902_0912568476",
-          "scratch_raise_393902_0912569868"
-        ],
+        "dropped": 0,
+        "tables": [],
         "databases": {
           "cairn": {
             "dropped": 0,
             "tables": []
           },
           "cairn_testing": {
-            "dropped": 2,
-            "tables": [
-              "scratch_exit_393902_0912568476",
-              "scratch_raise_393902_0912569868"
-            ]
+            "dropped": 0,
+            "tables": []
           }
         }
       },
@@ -55,8 +49,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-959fe9574236",
-      "source_fingerprint": "bfc6c281035257aac1e2d3d4ab433c97a45dc4963c5f4a77ce3669a32044b41d",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-4879f81acde4",
+      "source_fingerprint": "98d7973590df29f228ae4c028fa8d6ff74391521e7392a9c3c8cad182f7be987",
       "fingerprint_closure": [
         "cairn/devices/db_domain/tools/client/__init__.py",
         "cairn/devices/db_domain/tools/client/proofs/test_a_dropped_scratch_name_cannot_be_reborn.py",
@@ -70,7 +64,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-395406-fgn6muxw/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-398373-85tdvx3_/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -79,7 +73,7 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 197097980,
+          "bytes": 197100484,
           "disk_bytes": 265134080,
           "entries": 27087,
           "builds": 1,
@@ -88,16 +82,19 @@
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-959fe9574236/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-4879f81acde4/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "c72ed1de39df1cc113dbfd78ad2783a44dbda7a46698dc38f57ff558221a8e94",
         "opened": "2026-12-16T09:13:58",
         "last_red": "2026-12-16T09:13:58",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-db-domain-tools-client-proofs-test-a-dropped-scratch-name-cannot-be-reborn",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-16T09:15:04",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "c72ed1de39df1cc113dbfd78ad2783a44dbda7a46698dc38f57ff558221a8e94"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

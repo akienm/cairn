@@ -19,6 +19,13 @@
       model longest. Validate sends a local miss back to hypothesize and a
       structural one back to design. A build that finds new work spawns children
       that enter at decompose.
+    - 9.3.2.2 Off the build path since 2026-12-15 (decided 12-14): no crossing asks for a chart.
+      BUILDME no longer needs a berthed chain, and PROVED no longer needs a
+      chart verdict. The machines stay and a ticket may still queue at them by
+      hand. Akien: "so we scrap the pieces of process we currently have for
+      those prebuild steps." The deterministic orient/constrain/survey floors
+      are not scrapped. The replacement (a habit engine that predicts reads
+      first) is a hypothesis, separate from builds. (bf742e22957d) - CC
   - 9.3.3 Watcher face: watches the code and the builders' work over time, reasons
     over it with graph trees (held by the librarian's delegation), and learns
     the failure modes. Learns from: code, chat logs, books, past projects,

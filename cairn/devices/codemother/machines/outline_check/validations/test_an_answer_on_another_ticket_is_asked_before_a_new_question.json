@@ -1,14 +1,14 @@
 [
   {
     "claim": "proof test_an_answer_on_another_ticket_is_asked_before_a_new_question.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-16T12:00:45",
+    "caller": "cairn test",
+    "date": "2026-12-16T12:31:38",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "red",
     "evidence": {
       "returncode": 1,
-      "wall_s": 0.311,
-      "stdout_tail": "  PASS  test_a_settled_answer_on_another_ticket_opens_nothing_and_is_named\n  PASS  test_an_unsettled_answer_opens_a_question_carrying_the_earlier_answer\n  PASS  test_a_line_no_other_ticket_answered_opens_as_before_with_no_reask\n  FAIL  test_a_reask_failing_the_schema_twice_still_opens_naming_the_earlier_id: AssertionError: Ticket 0badc0ffee02 says 'the widget keeps its own log on disk', but outline 2.1 reads \"The widget keeps no state of its own.\" (a log on disk is state). Ticket 0badc0ffee03 asked of this line as open-09a1adec75a6, answered: 'the outline stands for every deletion ticket; measured in a fixture record'\n  PASS  test_a_same_ticket_answer_settles_without_a_reask\n  PASS  test_the_check_answers_nothing\n  PASS  test_outline_9_3_5_1_3_1_states_the_rule\nred — 1 of 7 teeth: test_a_reask_failing_the_schema_twice_still_opens_naming_the_earlier_id",
+      "wall_s": 0.373,
+      "stdout_tail": "  PASS  test_a_settled_answer_on_another_ticket_opens_nothing_and_is_named\n  PASS  test_an_unsettled_answer_opens_a_question_carrying_the_earlier_answer\n  PASS  test_a_line_no_other_ticket_answered_opens_as_before_with_no_reask\n  FAIL  test_a_reask_failing_the_schema_twice_still_opens_naming_the_earlier_id: AssertionError: Ticket 0badc0ffee02 says 'the widget keeps its own log on disk', but outline 2.1 reads \"The widget keeps no state of its own.\" (a log on disk is state). Ticket 0badc0ffee03 asked of this line as open-0599980b5d0f, answered: 'the outline stands for every deletion ticket; measured in a fixture record'\n  PASS  test_a_same_ticket_answer_settles_without_a_reask\n  PASS  test_the_check_answers_nothing\n  PASS  test_outline_9_3_5_1_3_1_states_the_rule\nred — 1 of 7 teeth: test_a_reask_failing_the_schema_twice_still_opens_naming_the_earlier_id",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_settled_answer_on_another_ticket_opens_nothing_and_is_named",
@@ -21,7 +21,7 @@
       "teeth_red": [
         "test_a_reask_failing_the_schema_twice_still_opens_naming_the_earlier_id"
       ],
-      "test": "test-ff0ddec9545c",
+      "test": "test-14d9f73b3562",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -47,12 +47,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-ff0ddec9545c",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-14d9f73b3562",
       "scans": [
         "cairn/devices/cairn/requirements/09-codemother-device.md"
       ],
@@ -85,7 +86,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-597898-7cwirbpu/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-606167-s_thdqlo/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -94,16 +95,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 197356212,
-          "disk_bytes": 265441280,
+          "bytes": 197356534,
+          "disk_bytes": 265437184,
           "entries": 27110,
           "builds": 1,
-          "reuses": 2
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-ff0ddec9545c/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-14d9f73b3562/sealed"
       },
       "reseal_ladder": {
         "proof_sha256": "1019ac461bc2559ba4f824e35eb9b7dbe629d7c59f701b0d812dcacaf4737666",
@@ -112,7 +113,7 @@
         "passes": 2,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-codemother-machines-outline-check-proofs-test-an-answer-on-another-ticket-is-asked-before-a-new-question",
-        "ruling": null
+        "ruling": "b346504188e2"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

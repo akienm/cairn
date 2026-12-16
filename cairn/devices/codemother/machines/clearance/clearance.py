@@ -855,7 +855,9 @@ def hollow_lacks(ticket: dict, named, *, repo_root=None, seal_reader=None,
         # never folded into unreadable.
         approved = {f: r["approved"] for f, r in reading.items()
                     if isinstance(r, dict) and "approved" in r}
-        named = ticket.get("writes_to") if isinstance(ticket.get("writes_to"), list) else []
+        # One reader of the plan, the one the tester seals by (ticket 1aae1aacbdad; cause 81cf5c78799b).
+        from cairn.tools.plan_writes import plan_writes
+        named = plan_writes.of(ticket)
         unresolved = sorted(f for f, by in approved.items()
                             if not (f in named if by == "plan"
                                     else _approval_holds(tid, by, question_root)))

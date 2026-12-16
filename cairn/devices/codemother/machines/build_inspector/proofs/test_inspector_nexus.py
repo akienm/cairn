@@ -249,7 +249,7 @@ def test_the_fire_path_never_reaches_the_tree():
 def _main() -> int:
     nexus.CORPUS = _nexus()      # the proof runs in a nonce corpus; the live one is Akien's
     checks = [
-        test_the_corpus_table_is_born_owned_by_the_inspector,
+        test_the_corpus_table_is_born_owned_by_codemother,
         test_an_undated_failure_may_not_take_residence,
         test_the_founding_questions_are_seeded_but_unbuilt,
         test_counsel_walks_with_its_floor_visible,

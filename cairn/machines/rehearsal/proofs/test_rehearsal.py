@@ -411,8 +411,9 @@ def test_the_entry_gate_lists_five_lanes_and_the_rehearsal_lane_is_retired():
             ticket_file._TICKETS = saved
             _world.close()
         names = [e["identity"] for e in record]
-        # six: every_outcome_has_its_claim joined (ticket 5c1e0a7d93b2)
-        assert len(names) == 6 and "the_ticket_was_rehearsed" not in names, names
+        # five: every_outcome_has_its_claim joined (ticket 5c1e0a7d93b2) and bf742e22957d took
+        # the chart lane off the gate (ticket 69e48109b261)
+        assert len(names) == 5 and "the_ticket_was_rehearsed" not in names, names
         src = (REPO / "cairn/tools/base/transitions.py").read_text()
         assert src.count('_sieve_lane("the_ticket_was_rehearsed"') == 0
         assert isinstance(ask("buildme_rides_the_rehearsal", TID), list), "the sieve stays for the learner, answered over inspect_wire"

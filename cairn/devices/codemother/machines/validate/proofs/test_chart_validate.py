@@ -55,6 +55,10 @@ from cairn.devices.db_domain.tools.client import store
 from cairn.devices.librarian.tools.trees import trees
 from cairn.tools.scratch.scratch import scratch_dir  # noqa: E402
 
+# ticket 4877ec2b6cfb: the fixture's first instrument is a command the sealer can start, so this tooth
+# meets the coverage judge it was written for (every_criterion_instrument_runs_on_the_sealer, 477f).
+PROVES = {"4877ec2b6cfb": {"1": "test_the_door_composes_the_installed_judges"}}
+
 _SCRATCH = contextlib.ExitStack()   # the nexus tables this run mints ride store.scratch(): dropped at close, swept by pid if not
 _HELD: list[str] = []
 

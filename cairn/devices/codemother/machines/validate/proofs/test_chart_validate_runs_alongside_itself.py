@@ -44,6 +44,8 @@ PROVES = {"8979dfa9ac6d": {
     "1": "test_two_concurrent_copies_both_stay_green",
     "2": "test_a_run_leaves_the_live_counts_unchanged",
     "3": "test_a_lone_copy_stays_green",
+}, "4877ec2b6cfb": {
+    "2": "test_a_lone_copy_stays_green",
 }}
 
 _SUBJECT = Path(__file__).resolve().parent / "test_chart_validate.py"

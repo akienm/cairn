@@ -181,13 +181,23 @@ class CCShim(BaseShim):
         return {"poked": True, "target": target}
 
     @staticmethod
-    def pending_mail(mail_dir: Path | str | None = None) -> list[dict]:
-        """Read pending mail from the instance directory."""
+    def mail_count(mail_dir: Path | str | None = None) -> int:
+        """How many messages are pending, by name, opening none (ticket 136b7a517e17)."""
+        d = Path(mail_dir) if mail_dir else _MAIL_DIR
+        if not d.is_dir():
+            return 0
+        return sum(1 for _ in d.glob("msg-*.json"))
+
+    @staticmethod
+    def pending_mail(mail_dir: Path | str | None = None, limit: int | None = None) -> list[dict]:
+        """Read pending mail from the instance directory; with ``limit``, only the first that many
+        in name order are opened (ticket 136b7a517e17)."""
         d = Path(mail_dir) if mail_dir else _MAIL_DIR
         if not d.is_dir():
             return []
         messages = []
-        for p in sorted(d.glob("msg-*.json")):
+        names = sorted(d.glob("msg-*.json"))
+        for p in names if limit is None else names[:limit]:
             try:
                 messages.append(json.loads(p.read_text()))
             except (json.JSONDecodeError, OSError):

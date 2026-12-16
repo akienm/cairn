@@ -2,20 +2,19 @@
   {
     "claim": "proof test_the_stones_are_pushed.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-15T22:24:54",
+    "date": "2026-12-15T22:45:16",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 2.543,
-      "stdout_tail": "                direct = inspect(\"widget\", history_path=hist_a)\n                assert len(direct) == 1 and direct[0][\"expected\"] != direct[0][\"actual\"], direct\n                assert direct[0][\"code\"] == \"transitions.py::inspect_durability\", direct[0]\n    \n                # (b) push, then untracked dirt -> lands; the lane is clean and the dirt is journaled\n                _git(code, \"push\", \"-q\")\n                (code / \"dirt\").write_text(\"untracked\\n\")\n                new, hist, _ = _cross(comp, witness, classes)\n                assert \"[PROVED]\" in new, new\n                rec = projector.read_history(hist)[-1]\n>               assert rec[\"exit_gate\"].startswith(\"clean —\") and \"stones pushed:\" in rec[\"exit_gate\"], rec[\"exit_gate\"]\nE               AssertionError: clean — ticket 'widget' closes over pushed stones: code ahead=0 dirty=1, commons ahead=0 dirty=3; clean — the exit_gate proved 1 check(s): the_stones_are_pushed\nE               assert (True and 'stones pushed:' in \"clean — ticket 'widget' closes over pushed stones: code ahead=0 dirty=1, commons ahead=0 dirty=3; clean — the exit_gate proved 1 check(s): the_stones_are_pushed\")\nE                +  where True = <built-in method startswith of str object at 0x70d4e534dcb0>('clean —')\nE                +    where <built-in method startswith of str object at 0x70d4e534dcb0> = \"clean — ticket 'widget' closes over pushed stones: code ahead=0 dirty=1, commons ahead=0 dirty=3; clean — the exit_gate proved 1 check(s): the_stones_are_pushed\".startswith\n\ntest_the_stones_are_pushed.py:233: AssertionError\n=========================== short test summary info ============================\nFAILED test_the_stones_are_pushed.py::test_a_proved_crossing_over_unpushed_stones_is_refused_and_dirt_is_journaled\n1 failed in 1.62s",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-3765960-tdssn7e1 outlived its run under pid 3766004 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-3765960-tdssn7e1 --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-3765960-m7a24zu8 outlived its run under pid 3766029 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
-      "teeth_green": [],
-      "teeth_red": [
-        "test_a_proved_crossing_over_unpushed_stones_is_refused_and_dirt_is_journaled",
-        "test_the_stones_are_pushed"
+      "returncode": 0,
+      "wall_s": 2.898,
+      "stdout_tail": ".\n  ok   test_a_proved_crossing_over_unpushed_stones_is_refused_and_dirt_is_journaled\n                                                                        [100%]\n1 passed in 1.98s",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-3810004-em1g1pwt outlived its run under pid 3810050 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-3810004-em1g1pwt --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-3810004-rknw7x4s outlived its run under pid 3810075 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "teeth_green": [
+        "test_a_proved_crossing_over_unpushed_stones_is_refused_and_dirt_is_journaled"
       ],
-      "test": "test-f374cc1745e3",
+      "teeth_red": [],
+      "test": "test-9a1790279f15",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -46,11 +45,11 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-f374cc1745e3",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-9a1790279f15",
       "scans": [
         "skills/commit/intention+why.json"
       ],
-      "source_fingerprint": "0cd5a61808e2e5466ca85799be628371e963306f5edb890b3371f395cb80bb41",
+      "source_fingerprint": "9e263175ed6416a54fb4d13ed1e06226436c443f7ea530c191c13a57e7e1583b",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
         "cairn/tools/base/address.py",
@@ -64,7 +63,10 @@
         "cairn/tools/base/plan.py",
         "cairn/tools/base/plan_shape.py",
         "cairn/tools/base/probe.py",
+        "cairn/tools/base/probes/__init__.py",
+        "cairn/tools/base/probes/the_durability_lane_refuses.py",
         "cairn/tools/base/proofs/test_the_stones_are_pushed.py",
+        "cairn/tools/base/sail_record.py",
         "cairn/tools/base/scheduler.py",
         "cairn/tools/base/script_argv.py",
         "cairn/tools/base/settled.py",
@@ -116,37 +118,42 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3728126-kaykrmix/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3772040-mw_jw7dr/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
-          "count": 2,
+          "count": 4,
           "paths": [
             "logs/bus.log",
-            "logs/charter/0/20261216.052452.509675.charter_projector_append_entry.append_entry.json"
+            "logs/charter/0/20261216.054513.592789.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261216.054513.758063.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261216.054513.926633.charter_projector_append_entry.append_entry.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 196558091,
-          "disk_bytes": 264429568,
-          "entries": 27017,
+          "bytes": 196560049,
+          "disk_bytes": 264445952,
+          "entries": 27021,
           "builds": 1,
-          "reuses": 46
+          "reuses": 45
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-f374cc1745e3/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-9a1790279f15/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "f93350e5589e33417a6f3fda684a58432da11fda2fbc7a6f01455fd3d043fd5a",
         "opened": "2026-12-15T22:24:55",
         "last_red": "2026-12-15T22:24:55",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-tools-base-proofs-test-the-stones-are-pushed",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-15T22:45:16",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "f93350e5589e33417a6f3fda684a58432da11fda2fbc7a6f01455fd3d043fd5a"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

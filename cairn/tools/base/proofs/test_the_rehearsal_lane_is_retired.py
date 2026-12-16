@@ -75,8 +75,9 @@ def test_a_ticket_with_no_rehearsal_crosses_with_no_rehearsal_lane():
             ticket_file._TICKETS = saved
             _world.close()
     assert "the_ticket_was_rehearsed" not in names, f"the retired lane still composes: {names}"
-    # six: every_outcome_has_its_claim joined after the retirement (ticket 5c1e0a7d93b2)
-    assert len(names) == 6, f"exactly the rehearsal lane is gone, no other: {names}"
+    # six: every_outcome_has_its_claim joined after the retirement (ticket 5c1e0a7d93b2);
+    # five: the chart lane retired 2026-12-15 (ticket bf742e22957d)
+    assert len(names) == 5, f"exactly the rehearsal lane is gone, no other: {names}"
     assert isinstance(ask("buildme_rides_the_rehearsal", "widget"), list), "the sieve stays for the learner, answered over inspect_wire"
     sail = (_REPO_ROOT / "skills" / "sail" / "SKILL.md").read_text(encoding="utf-8")
     assert RETIRED in sail, "/sail still tells the builder the rehearsal lane holds the crossing"

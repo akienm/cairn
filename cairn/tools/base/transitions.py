@@ -1245,7 +1245,7 @@ def _exit_gate(ticket: str, *, history_path: str | None = None) -> tuple[str, li
     measured = [r for r in durability["values"]["repos"] if r.get("measured")]
     pushed = ", ".join(f"{r['repo']} ahead={r['ahead_of_upstream']} dirty={r['dirty_paths']}"
                        for r in measured) or "no repo measured"
-    note = ("clean — ticket %r closes over pushed stones: %s; %s"
+    note = ("clean — ticket %r closes over pushed stones; stones pushed: %s; %s"
             % (ticket, pushed, EXIT_GATE._default_note(record)))
 
     def _red(_record, bad):

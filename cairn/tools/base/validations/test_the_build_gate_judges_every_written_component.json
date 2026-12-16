@@ -2,20 +2,20 @@
   {
     "claim": "proof test_the_build_gate_judges_every_written_component.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-15T22:23:42",
+    "date": "2026-12-15T22:44:09",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 1.843,
+      "wall_s": 2.159,
       "stdout_tail": "  PASS  clause_1_a_breach_written_outside_the_owner_reds_the_crossing\n  PASS  clause_2_the_clean_crossing_names_every_component\n\nGREEN",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-3764758-gx6xmwd3 outlived its run under pid 3764764 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-3764758-gx6xmwd3 --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-3764758-55cinrr_ outlived its run under pid 3764791 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-3808837-yugb5xyy outlived its run under pid 3808843 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-3808837-yugb5xyy --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-3808837-ifj62oc4 outlived its run under pid 3808868 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
         "clause_1_a_breach_written_outside_the_owner_reds_the_crossing",
         "clause_2_the_clean_crossing_names_every_component"
       ],
       "teeth_red": [],
-      "test": "test-67a001b3233a",
+      "test": "test-963793f5ecac",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -46,8 +46,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-67a001b3233a",
-      "source_fingerprint": "78813f4aaa9540888f20047619814366a062b048269cad4e2c8a44b3a5e6e3e0",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-963793f5ecac",
+      "source_fingerprint": "bce42af3d2d7122a98d83d2d5a8409efb468d0839d0b557317805647223a2305",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
         "cairn/tools/base/address.py",
@@ -114,46 +114,28 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3728126-859fjpy0/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3772040-fmk9_02u/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 2,
           "paths": [
             "logs/bus.log",
-            "logs/charter/0/20261216.052339.821728.charter_projector_append_entry.append_entry.json"
+            "logs/charter/0/20261216.054406.740121.charter_projector_append_entry.append_entry.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 196558127,
-          "disk_bytes": 264429568,
-          "entries": 27017,
+          "bytes": 196559247,
+          "disk_bytes": 264437760,
+          "entries": 27019,
           "builds": 1,
           "reuses": 36
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-67a001b3233a/sealed"
-      },
-      "reseal_closed": {
-        "proof_sha256": "de94d44760e31f0251d31bd1a1b1234eaebff34a531a30c4735084cec1b1c8ed",
-        "opened": "2026-12-14T18:39:18",
-        "last_red": "2026-12-14T18:39:18",
-        "passes": 1,
-        "rung": 3,
-        "trouble": "seal-red-cairn-tools-base-proofs-test-the-build-gate-judges-every-written-component",
-        "ruling": null,
-        "closed_at": "2026-12-15T22:23:42",
-        "closed_by": "cairn test --reseal",
-        "closed_proof_sha256": "de94d44760e31f0251d31bd1a1b1234eaebff34a531a30c4735084cec1b1c8ed"
-      },
-      "conditions_moved": {
-        "notified": "n-ac9da982057e",
-        "changed": [
-          "env"
-        ]
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-963793f5ecac/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

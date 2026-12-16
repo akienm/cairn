@@ -2,22 +2,23 @@
   {
     "claim": "proof test_a_bare_name_in_two_places_names_both.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-16T06:07:46",
+    "date": "2026-12-16T06:10:32",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "wall_s": 5.57,
-      "stdout_tail": "  PASS  tooth_1_a_bare_name_in_two_places_names_both\n        entries=[{'kind': 'path', 'name': 'x.py', 'found': True, 'at': 'cairn/tools/a/x.py', 'also': ['cairn/tools/b/x.py']}] line='present path x.py (at cairn/tools/a/x.py; also at cairn/tools/b/x.py)'\n  PASS  tooth_2_a_bare_name_in_one_place_rides_as_before\n        entries=[{'kind': 'path', 'name': 'only.py', 'found': True, 'at': 'cairn/tools/a/only.py'}] line='present path only.py (at cairn/tools/a/only.py)'\n  PASS  tooth_3_the_bus_main_is_named_for_5183005fa134\n        line='present path __main__.py (at cairn/tools/bus_client/__main__.py; also at cairn/devices/cairn/machines/bus/__main__.py)'\n  PASS  tooth_4_the_standing_what_exists_proofs_stay_green\n        both green\n4 passed, 0 failed",
+      "returncode": 1,
+      "wall_s": 5.423,
+      "stdout_tail": "  PASS  tooth_1_a_bare_name_in_two_places_names_both\n        entries=[{'kind': 'path', 'name': 'x.py', 'found': True, 'at': 'cairn/tools/a/x.py', 'also': ['cairn/tools/b/x.py']}] line='present path x.py (at cairn/tools/a/x.py; also at cairn/tools/b/x.py)'\n  PASS  tooth_2_a_bare_name_in_one_place_rides_as_before\n        entries=[{'kind': 'path', 'name': 'only.py', 'found': True, 'at': 'cairn/tools/a/only.py'}] line='present path only.py (at cairn/tools/a/only.py)'\n  PASS  tooth_3_the_bus_main_is_named_for_5183005fa134\n        line='present path __main__.py (at cairn/tools/bus_client/__main__.py; also at cairn/devices/cairn/machines/bus/__main__.py)'\n  FAIL  tooth_4_the_standing_what_exists_proofs_stay_green\n        {'test_rehearsal.py': 's-scratch.4026531836-189093-tnm55bnx --scratch); ended it\\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-189093-qxy31dfm outlived its run under pid 189272 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it\\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-189093-ybh1voi5 outlived its run under pid 189216 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it\\n'}\n3 passed, 1 failed",
       "stderr_tail": "",
       "teeth_green": [
         "tooth_1_a_bare_name_in_two_places_names_both",
         "tooth_2_a_bare_name_in_one_place_rides_as_before",
-        "tooth_3_the_bus_main_is_named_for_5183005fa134",
+        "tooth_3_the_bus_main_is_named_for_5183005fa134"
+      ],
+      "teeth_red": [
         "tooth_4_the_standing_what_exists_proofs_stay_green"
       ],
-      "teeth_red": [],
-      "test": "test-8f486afd8e8e",
+      "test": "test-416e70c50487",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -48,8 +49,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8f486afd8e8e",
-      "source_fingerprint": "98244a72fab8de40fd3615d76203996ada73ccd4c265e14939df528438951289",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-416e70c50487",
+      "source_fingerprint": "66589a9bf0841fee90528e15c4c980f539709eeb2a062f9647279490b74272b7",
       "fingerprint_closure": [
         "cairn/machines/rehearsal/__init__.py",
         "cairn/machines/rehearsal/probes/the_rehearsal_predicts_the_build.py",
@@ -104,7 +105,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-185489-ph2hj3t6/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-189058-omsncods/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -115,7 +116,7 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 196840991,
+          "bytes": 196843218,
           "disk_bytes": 264830976,
           "entries": 27063,
           "builds": 1,
@@ -124,19 +125,16 @@
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8f486afd8e8e/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-416e70c50487/sealed"
       },
-      "reseal_closed": {
+      "reseal_ladder": {
         "proof_sha256": "1e51802f59bfe510b8d2de0aefea01b96fdc148613be854170bfa765307d76e8",
-        "opened": "2026-12-16T02:52:01",
-        "last_red": "2026-12-16T05:51:59",
-        "passes": 2,
+        "opened": "2026-12-16T06:10:32",
+        "last_red": "2026-12-16T06:10:32",
+        "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-machines-rehearsal-proofs-test-a-bare-name-in-two-places-names-both",
-        "ruling": null,
-        "closed_at": "2026-12-16T06:07:46",
-        "closed_by": "cairn test --reseal",
-        "closed_proof_sha256": "1e51802f59bfe510b8d2de0aefea01b96fdc148613be854170bfa765307d76e8"
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

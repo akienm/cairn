@@ -36,7 +36,6 @@ SCANS = ["skills/sorted/SKILL.md",
          "skills/sorted/intention+why.json"]
 
 PROVES = {
-    "b3bbf02c852a": {"1": "entry gate: double lack in one raise"},
     "a6d08044ae73": {"1": "test_it_declares_every_file_it_reads_as_text", "2": "test_it_reads_only_its_own_component"},
     "9adc6fddf185": {
     "door": "unresolvable question id refused",

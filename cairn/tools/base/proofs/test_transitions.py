@@ -39,6 +39,11 @@ from cairn.tools.charter import projector
 # ticket 3e08102ef35a clause 3: this proof stands green with every launch() naming ticket_store
 PROVES = {
     "3e08102ef35a": {"3": "test_a_charted_buildme_crosses_and_the_journal_carries_the_entry_verdict"},
+    "bf742e22957d": {
+        "1": "test_the_entry_gate_crosses_a_chartless_buildme_for_a_cast_ticket",
+        "2": "test_the_exit_gate_crosses_an_unanswered_claimed_proved",
+        "3": "test_the_entry_gate_still_refuses_on_every_lane_but_the_chart",
+    },
     "6ea3a8548493": {
         "1": "test_the_demo_teeth_write_nothing_into_the_live_tickets_store",
         "2": "test_demo_gate_refuses_a_demo_flagged_ticket_without_akiens_approval",
@@ -401,11 +406,12 @@ def _entry_world(d: Path, *, cast=("widget",), claims=()):
     return tickets, berths
 
 
-def test_the_entry_gate_refuses_a_chartless_buildme_for_a_cast_ticket():
-    """buildme-rides-the-chart LANDED: the forward crossing INTO BUILDME naming a cast
-    ticket is refused while no berthed chart chain claims it — and NOTHING is journaled.
-    The findings ride the exception complete on the first pass; the refusal names the
-    disposition (run /chart), the same physics as skipping a stage inside the chain."""
+def test_the_entry_gate_crosses_a_chartless_buildme_for_a_cast_ticket():
+    """bf742e22957d outcome 1 (REWRITES the buildme-rides-the-chart refusal tooth, 2026-07-29):
+    the chart lane is retired, so a cast ticket NO berthed chart chain claims crosses into
+    BUILDME, journaled clean, and the record names no chart lane. Akien 2026-12-14: "so we
+    scrap the pieces of process we currently have for those prebuild steps." Reverting the
+    build puts the lane back, and this crossing raises EntryGateRed again."""
     import contextlib
     from cairn.tools.inspect_wire.inspect_wire import ask, launch
     with tempfile.TemporaryDirectory() as d:
@@ -416,16 +422,13 @@ def test_the_entry_gate_refuses_a_chartless_buildme_for_a_cast_ticket():
         _world.enter_context(launch(berths=berths, tickets_root=None, crossing_roots=_built_before_the_verdict(tickets), ticket_store=tickets))
         try:
             hist, state = str(Path(d) / "history.json"), str(Path(d) / "state.json")
-            try:
-                transitions.emit(_AT_TICKET, "BUILDME",
-                                 history_path=hist, state_path=state, ticket="widget")
-            except transitions.EntryGateRed as e:
-                assert [f["method"] for f in e.findings] == ["buildme_rides_the_chart"], e.findings
-                assert "widget" in str(e) and "/chart" in str(e), \
-                    "the refusal must name the ticket and the disposition, first pass"
-            else:
-                raise AssertionError("a chartless BUILDME crossed — the entry gate is not wired")
-            assert not Path(hist).exists(), "a REFUSED crossing must write no record of truth"
+            new = transitions.emit(_AT_TICKET, "BUILDME",
+                                   history_path=hist, state_path=state, ticket="widget")
+            assert "[BUILDME:waiting]" in new
+            rec = projector.read_history(hist)[0]
+            assert rec["entry_gate"].startswith("clean"), rec
+            assert "chart" not in rec["entry_gate"], rec["entry_gate"]
+            assert not [e for e in rec["proved"] if "chart" in e["identity"]], rec["proved"]
         finally:
             _ticket_file._TICKETS = saved
             _world.close()
@@ -446,7 +449,7 @@ def test_a_charted_buildme_crosses_and_the_journal_carries_the_entry_verdict():
                                    history_path=hist, state_path=state, ticket="widget")
             assert "[BUILDME:waiting]" in new
             rec = projector.read_history(hist)[0]
-            assert rec["entry_gate"].startswith("clean — a berthed chart chain claims"), \
+            assert rec["entry_gate"].startswith("clean — the ticket 'widget' names its /intent firing"), \
                 f"the crossing's evidence must say the entry gate ran: {rec}"
             assert rec["ticket"] == "widget"
         finally:
@@ -531,12 +534,10 @@ def test_the_entry_gate_exempt_roster_entry_passes_gated_and_clean():
 _AT_TICKET_SKILL = "skill@v1: THINKME -> [TICKETME] -> BUILDME -> PROVEME -> LEARNME -> PROVED"
 
 
-def test_the_entry_gate_refuses_a_chartless_skill_buildme_for_a_cast_ticket():
-    """ticket skills-ride-the-chokepoint: the entry gate is class-agnostic — it keys
-    on the crossing's own named ticket, never on node_class — so a skill-class
-    voyage naming a cast ticket with no berthed chart chain refuses IDENTICALLY to
-    a code-seam one (mirrors test_the_entry_gate_refuses_a_chartless_buildme_for_a_cast_ticket
-    above, skill@v1 in place of code-seam@v1)."""
+def test_the_entry_gate_crosses_a_chartless_skill_buildme_for_a_cast_ticket():
+    """The skill-class mirror of the chartless code-seam tooth (bf742e22957d): the entry gate
+    is class-agnostic, so a skill-class voyage naming a cast ticket no chart claims crosses
+    into BUILDME exactly as a code-seam one does."""
     import contextlib
     from cairn.tools.inspect_wire.inspect_wire import ask, launch
     with tempfile.TemporaryDirectory() as d:
@@ -547,16 +548,11 @@ def test_the_entry_gate_refuses_a_chartless_skill_buildme_for_a_cast_ticket():
         _world.enter_context(launch(berths=berths, tickets_root=None, crossing_roots=_built_before_the_verdict(tickets), ticket_store=tickets))
         try:
             hist, state = str(Path(d) / "history.json"), str(Path(d) / "state.json")
-            try:
-                transitions.emit(_AT_TICKET_SKILL, "BUILDME",
-                                 history_path=hist, state_path=state, ticket="widget")
-            except transitions.EntryGateRed as e:
-                assert [f["method"] for f in e.findings] == ["buildme_rides_the_chart"], e.findings
-                assert "widget" in str(e) and "/chart" in str(e), \
-                    "the refusal must name the ticket and the disposition, first pass"
-            else:
-                raise AssertionError("a chartless skill-class BUILDME crossed — the entry gate is not wired for class skill")
-            assert not Path(hist).exists(), "a REFUSED crossing must write no record of truth"
+            new = transitions.emit(_AT_TICKET_SKILL, "BUILDME",
+                                   history_path=hist, state_path=state, ticket="widget")
+            assert "[BUILDME:waiting]" in new
+            rec = projector.read_history(hist)[0]
+            assert rec["entry_gate"].startswith("clean") and "chart" not in rec["entry_gate"], rec
         finally:
             _ticket_file._TICKETS = saved
             _world.close()
@@ -580,7 +576,7 @@ def test_a_charted_skill_buildme_crosses_and_the_journal_carries_the_entry_verdi
                                    history_path=hist, state_path=state, ticket="widget")
             assert "[BUILDME:waiting]" in new
             rec = projector.read_history(hist)[0]
-            assert rec["entry_gate"].startswith("clean — a berthed chart chain claims"), \
+            assert rec["entry_gate"].startswith("clean — the ticket 'widget' names its /intent firing"), \
                 f"the crossing's evidence must say the entry gate ran: {rec}"
             assert rec["ticket"] == "widget"
         finally:
@@ -676,13 +672,11 @@ def _cleared(d: Path, **extra) -> dict:
             "proven_seal_date": _FIXTURE_SEAL_DATE, **extra}
 
 
-def test_the_exit_gate_refuses_an_unanswered_proved_and_the_record_stands_still():
-    """proved-answers-the-chart LANDED: the forward crossing INTO PROVED naming a cast,
-    CLAIMED ticket is refused while the chart is unanswered — and the record of truth
-    is byte-identical after the refusal (nothing journaled, nothing touched). The
-    findings ride the exception complete on the first pass; a FAILED criterion refuses
-    as loudly as an unanswered one (PROVED asserts done; a fail is a kick-back)."""
-    import hashlib as _hashlib
+def test_the_exit_gate_crosses_an_unanswered_claimed_proved():
+    """bf742e22957d outcome 2 (REWRITES the proved-answers-the-chart refusal tooth, 2026-07-29):
+    the exit gate's chart lane is retired, so a cast ticket a chart chain claims but never
+    answered crosses into PROVED, and the exit note names no chart claim. The durability lane
+    is all that stands. Reverting the build puts the lane back, and this raises ExitGateRed."""
     import contextlib
     from cairn.tools.inspect_wire.inspect_wire import ask, launch
     with tempfile.TemporaryDirectory() as d:
@@ -693,40 +687,13 @@ def test_the_exit_gate_refuses_an_unanswered_proved_and_the_record_stands_still(
         _world.enter_context(launch(berths=berths, tickets_root=None, crossing_roots=_built_before_the_verdict(tickets), ticket_store=tickets))
         try:
             hist, state = str(Path(d) / "history.json"), str(Path(d) / "state.json")
-            # a real prior record on disk — the refusal must leave it byte-identical
-            # (named here — ticket a-voyage-names-its-ticket tightened the entry door
-            # this setup rides too, so its scaffolding crossing names its ticket now)
-            transitions.emit(_AT_TICKET, "BUILDME", history_path=hist, state_path=state,
-                             ticket="widget")
-            before = _hashlib.sha256(Path(hist).read_bytes()).hexdigest()
-            try:
-                transitions.emit(_AT_LEARN, "PROVED",
-                                 history_path=hist, state_path=state, ticket="widget")
-            except transitions.ExitGateRed as e:
-                assert [f["method"] for f in e.findings] == ["proved_answers_the_chart"], \
-                    e.findings
-                assert "widget" in str(e) and "write_verdict" in str(e), \
-                    "the refusal must name the ticket and the disposition, first pass"
-            else:
-                raise AssertionError("an unanswered PROVED crossed — the exit gate is not wired")
-            assert _hashlib.sha256(Path(hist).read_bytes()).hexdigest() == before, \
-                "a REFUSED crossing must leave the record of truth byte-identical"
-            # answered-and-FAILED: still refused, and the refusal says FAILED
-            packets = berths / "0" / "packets"
-            (packets / "verdict-20260729T000002-feed.json").write_text(json.dumps(
-                {"ticket": "widget",
-                 "validate_ref": str(packets / "validate-20260729T000001-feed.json"),
-                 "verdicts": [{"claim": "c1", "instrument": "cmd", "outcome": "fail",
-                               "evidence": "it broke",
-                               "discriminating_observation": "the failing run itself"}],
-                 "dispositions": _ANSWERED["dispositions"]}))
-            try:
-                transitions.emit(_AT_LEARN, "PROVED",
-                                 history_path=hist, state_path=state, ticket="widget")
-            except transitions.ExitGateRed as e:
-                assert "FAILED" in str(e), "a failed criterion must refuse BY NAME"
-            else:
-                raise AssertionError("a FAILED criterion crossed into PROVED")
+            new = transitions.emit(_AT_LEARN, "PROVED",
+                                   history_path=hist, state_path=state, ticket="widget",
+                                   **_cleared(Path(d)))
+            assert "[PROVED]" in new
+            rec = projector.read_history(hist)[0]
+            assert rec["exit_gate"].startswith("clean — ticket 'widget' closes over pushed stones"), rec
+            assert "chart" not in rec["exit_gate"], rec["exit_gate"]
         finally:
             _ticket_file._TICKETS = saved
             _world.close()
@@ -748,7 +715,7 @@ def test_an_answered_proved_crosses_and_the_journal_carries_the_exit_verdict():
                                    **_cleared(Path(d)))
             assert "[PROVED]" in new
             rec = projector.read_history(hist)[0]
-            assert rec["exit_gate"].startswith("clean — no unanswered chart claim"), \
+            assert rec["exit_gate"].startswith("clean — ticket 'widget' closes over pushed stones"), \
                 f"the crossing's evidence must say the exit gate ran: {rec}"
             assert rec["ticket"] == "widget"
         finally:
@@ -812,7 +779,7 @@ def test_the_exit_gate_requires_a_named_cast_ticket_unclaimed_stays_gated_clean(
                                    **_cleared(base))
             rec = projector.read_history(hist2)[0]
             assert "[PROVED]" in new
-            assert rec["exit_gate"].startswith("clean — no unanswered chart claim"), \
+            assert rec["exit_gate"].startswith("clean — ticket 'widget' closes over pushed stones"), \
                 "a cast-but-unclaimed crossing is gated-and-clean, on the record — untouched by this stone"
         finally:
             _ticket_file._TICKETS = saved
@@ -917,9 +884,11 @@ def test_a_refusal_an_unclaimed_crossing_and_a_back_edge_enqueue_nothing():
         _chain.BERTHS_ROOT = str(berths)
         try:
             hist, state = str(Path(d) / "h1.json"), str(Path(d) / "s1.json")
+            # an UNCLEARED forward PROVED still refuses (the clearance door, not the
+            # retired chart lane, bf742e22957d) and a refusal files nothing
             _expect_refused(lambda: transitions.emit(
                 _AT_LEARN, "PROVED", history_path=hist, state_path=state,
-                ticket="widget"), transitions.ExitGateRed)
+                ticket="widget"), transitions.ClearanceRequiredRed)
             assert not ledger.exists(), \
                 "a REFUSED crossing must leave no ledger line — not even an empty file"
             # (3) back-edge out of LEARNME: ungated, and owes nothing
@@ -945,7 +914,7 @@ def test_a_refusal_an_unclaimed_crossing_and_a_back_edge_enqueue_nothing():
             transitions.emit(_AT_LEARN, "PROVED", history_path=hist, state_path=state,
                              ticket="widget", **_cleared(Path(d)))
             rec = projector.read_history(hist)[0]
-            assert rec["exit_gate"].startswith("clean — no unanswered chart claim"), rec
+            assert rec["exit_gate"].startswith("clean — ticket 'widget' closes over pushed stones"), rec
             assert "deposit_enqueued" not in rec, \
                 "a clean note is not an artifact — an unclaimed crossing files nothing"
             assert not ledger.exists(), "an unclaimed gated-and-clean crossing enqueues nothing"
@@ -1549,7 +1518,8 @@ def test_the_entry_gate_names_every_sieve_so_a_dropped_one_shortens_the_record()
     the_ticket_was_rehearsed 2026-11-01 (ticket 5f2e99bff577) from the_ticket_rehearses_clean.
     Six since 2026-10-26 (ticket c66b25d122e6): the_ticket_was_checked_against_the_outline is the sixth.
     Five again since 2026-11-02 (ticket a0b0231dde70): the rehearsal lane is retired until a
-    learner reads the records."""
+    learner reads the records. Then six with the outline lane, and five again since 2026-12-15
+    (ticket bf742e22957d): the chart lane is retired."""
     import contextlib
     from cairn.tools.inspect_wire.inspect_wire import ask, launch
     with tempfile.TemporaryDirectory() as d:
@@ -1561,7 +1531,6 @@ def test_the_entry_gate_names_every_sieve_so_a_dropped_one_shortens_the_record()
         try:
             record = transitions.inspect_entry("widget")
             assert [e["identity"] for e in record] == [
-                "a_berthed_chart_chain_claims_the_ticket",
                 "the_ticket_names_its_intent_firing",
                 "the_ticket_names_its_sorted_door_firing",
                 "the_ticket_has_every_answer_it_needs",
@@ -1575,14 +1544,13 @@ def test_the_entry_gate_names_every_sieve_so_a_dropped_one_shortens_the_record()
             _ticket_file._TICKETS = saved
             _world.close()
     named = [e["identity"] for e in rec["proved"]]
-    for sieve in ("a_berthed_chart_chain_claims_the_ticket",
-                  "the_ticket_names_its_intent_firing",
+    for sieve in ("the_ticket_names_its_intent_firing",
                   "the_ticket_names_its_sorted_door_firing",
                   "the_ticket_has_every_answer_it_needs",
                                     "the_ticket_was_checked_against_the_outline"):
         assert sieve in named, f"the crossing's record of truth does not name {sieve}: {named}"
     assert rec["entry_gate"].endswith(
-        "the entry_gate proved 6 check(s): a_berthed_chart_chain_claims_the_ticket, "
+        "the entry_gate proved 5 check(s): "
         "the_ticket_names_its_intent_firing, the_ticket_names_its_sorted_door_firing, "
         "the_ticket_has_every_answer_it_needs, every_outcome_has_its_claim, "
         "the_ticket_was_checked_against_the_outline"), \
@@ -1596,7 +1564,10 @@ def test_a_refusals_findings_are_read_back_out_of_the_record_never_built_beside_
     import contextlib
     from cairn.tools.inspect_wire.inspect_wire import ask, launch
     with tempfile.TemporaryDirectory() as d:
-        tickets, berths = _entry_world(Path(d), cast=("widget",), claims=())
+        tickets, berths = _entry_world(Path(d), cast=("widget",), claims=("widget",))
+        # an outcome with no claim reds every_outcome_has_its_claim (the chart lane that
+        # used to red here is retired, bf742e22957d)
+        (tickets / "widget.json").write_text(json.dumps({"outcomes": [{"n": 1}]}))
         saved = _ticket_file._TICKETS
         _world = contextlib.ExitStack()
         _ticket_file._TICKETS = tickets
@@ -1608,16 +1579,65 @@ def test_a_refusals_findings_are_read_back_out_of_the_record_never_built_beside_
             except transitions.EntryGateRed as e:
                 raised = e.findings
             else:
-                raise AssertionError("a chartless ticket passed the entry gate")
+                raise AssertionError("a ticket with an unclaimed outcome passed the entry gate")
         finally:
             _ticket_file._TICKETS = saved
             _world.close()
     assert raised == transitions._findings_of(record), \
         "the refusal's findings and the record's mismatches must be ONE derivation"
-    assert [f["method"] for f in raised] == ["buildme_rides_the_chart"], raised
+    assert [f["method"] for f in raised] == ["every_outcome_has_its_claim"], raised
     # and the record still lists what PASSED beside the one that did not — the half a
     # findings list throws away
-    assert len(record) == 6 and sum(transitions.gate.passed(e) for e in record) == 5, record
+    assert len(record) == 5 and sum(transitions.gate.passed(e) for e in record) == 4, record
+
+
+def test_the_entry_gate_still_refuses_on_every_lane_but_the_chart():
+    """bf742e22957d outcome 3: retiring the chart lane retires nothing else. A cast ticket
+    filed with no intent_berth, no sorted_berth and an outcome with no claim is refused at
+    BUILDME, every one of those lanes named on the first pass, no chart lane among them,
+    and nothing journaled. The inspector reads the fixture tickets root here, so the berth
+    lanes see the fixture ticket rather than an uncast name. The answered and outline
+    lanes read stores this fixture cannot scope: they are pinned here as still composed
+    into the record, and their reds at their own sieves' proofs
+    (cairn/devices/codemother/machines/build_inspector/proofs/test_buildme_rides_the_outline_check.py,
+    cairn/tools/question/proofs/test_question.py)."""
+    import contextlib
+    from cairn.tools.inspect_wire.inspect_wire import ask, launch
+    with tempfile.TemporaryDirectory() as d:
+        # the berth sieves read <dirname(tickets_root)>/CairnCommons/tickets, so the fixture
+        # stands a repo root with a commons beside it
+        repo = Path(d) / "repo"
+        repo.mkdir()
+        tickets = Path(d) / "CairnCommons" / "tickets"
+        tickets.mkdir(parents=True)
+        (tickets / "widget.json").write_text(json.dumps({"outcomes": [{"n": 1}]}))
+        berths = Path(d) / "berths"
+        (berths / "0" / "packets").mkdir(parents=True)
+        saved = _ticket_file._TICKETS
+        _world = contextlib.ExitStack()
+        _ticket_file._TICKETS = tickets
+        _world.enter_context(launch(berths=berths, tickets_root=repo, crossing_roots=_built_before_the_verdict(tickets), ticket_store=tickets))
+        try:
+            hist, state = str(Path(d) / "history.json"), str(Path(d) / "state.json")
+            lanes = [e["identity"] for e in transitions.inspect_entry("widget")]
+            try:
+                transitions.emit(_AT_TICKET, "BUILDME",
+                                 history_path=hist, state_path=state, ticket="widget")
+            except transitions.EntryGateRed as e:
+                methods = [f["method"] for f in e.findings]
+            else:
+                raise AssertionError("a ticket missing its berths and a claim crossed into BUILDME")
+            assert not Path(hist).exists(), "a REFUSED crossing must write no record of truth"
+        finally:
+            _ticket_file._TICKETS = saved
+            _world.close()
+    assert lanes == ["the_ticket_names_its_intent_firing", "the_ticket_names_its_sorted_door_firing",
+                     "the_ticket_has_every_answer_it_needs", "every_outcome_has_its_claim",
+                     "the_ticket_was_checked_against_the_outline"], lanes
+    for lane in ("buildme_rides_the_intent", "buildme_rides_the_sorted",
+                 "every_outcome_has_its_claim"):
+        assert lane in methods, f"lane {lane} no longer refuses: {methods}"
+    assert not [m for m in methods if "chart" in m], methods
 
 
 def test_a_lane_that_refuses_and_names_nothing_still_speaks():

@@ -2,23 +2,24 @@
   {
     "claim": "proof test_entry_gate_jurisdiction.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-15T07:33:21",
+    "date": "2026-12-15T21:59:30",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "wall_s": 5.719,
-      "stdout_tail": "  PASS  test_leg_a_complete_ticket_passes_at_leaving_buildme\n  PASS  test_leg_b_chartless_ticket_refused_at_leaving_buildme\n  PASS  test_leg_c_unticketed_crossing_records_not_checked\n  PASS  test_entry_gate_field_always_present\n  PASS  test_into_buildme_still_refuses_chartless",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-2767408-zh_um75b outlived its run under pid 2767595 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-2767408-zh_um75b --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2767408-ql3qi443 outlived its run under pid 2767622 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it\nscratch: /tmp/bus-scratch.4026531836-2767408-huzcfqyq outlived its run under pid 2767553 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-2767408-huzcfqyq --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2767408-pq808p2n outlived its run under pid 2767578 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2767408-74pi8lc6 outlived its run under pid 2767514 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2767408-_jt6p99k outlived its run under pid 2767441 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "returncode": 1,
+      "wall_s": 4.422,
+      "stdout_tail": "  PASS  test_leg_a_complete_ticket_passes_at_leaving_buildme\n  FAIL  test_leg_b_chartless_ticket_crosses_at_leaving_buildme  — raised EntryGateRed: BUILDME crossing refused for cast ticket 'widget' — 1 finding(s) across 6 check(s), all named on this first pass. Skipping /chart, /intent or the /sorted door is a build error, the same physics that refuses skipping a stage inside the chain; an open question against the ticket is a decision the buil\n  PASS  test_leg_c_unticketed_crossing_records_not_checked\n  PASS  test_entry_gate_field_always_present\n  FAIL  test_into_buildme_crosses_chartless  — raised EntryGateRed: BUILDME crossing refused for cast ticket 'widget' — 1 finding(s) across 6 check(s), all named on this first pass. Skipping /chart, /intent or the /sorted door is a build error, the same physics that refuses skipping a stage inside the chain; an open question against the ticket is a decision the buil",
+      "stderr_tail": "    ~^^\n  File \"/home/akien/dev/src/cairn/cairn/tools/base/proofs/test_entry_gate_jurisdiction.py\", line 195, in test_into_buildme_crosses_chartless\n    new = transitions.emit(_AT_TICKET, \"BUILDME\",\n                           history_path=hist, state_path=state, ticket=\"widget\")\n  File \"/home/akien/dev/src/cairn/cairn/tools/base/transitions.py\", line 1686, in emit\n    entry_note, _rec = _entry_gate(_ticket)\n                       ~~~~~~~~~~~^^^^^^^^^\n  File \"/home/akien/dev/src/cairn/cairn/tools/base/transitions.py\", line 1185, in _entry_gate\n    return ENTRY_GATE.run(record, note=note, red_fn=_red)\n           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/akien/dev/src/cairn/cairn/tools/base/gate_class.py\", line 91, in run\n    raise self.exception_class(msg, self._extract_findings(bad))\ncairn.tools.base.transitions.EntryGateRed: BUILDME crossing refused for cast ticket 'widget' — 1 finding(s) across 6 check(s), all named on this first pass. Skipping /chart, /intent or the /sorted door is a build error, the same physics that refuses skipping a stage inside the chain; an open question against the ticket is a decision the build still owes (answer it: cairn question answer <id> \"his words\"). Nothing was journaled. Fix what is named below, then cross again:\n  [buildme_rides_the_chart] chart chain claims this ticket (expected: True, actual: False, {\"searched\": \"/tmp/tmpp9r2lrvj/berths\"})\nscratch: /tmp/bus-scratch.4026531836-3693915-a_qyis0p outlived its run under pid 3694107 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-3693915-a_qyis0p --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-3693915-k6udkmxt outlived its run under pid 3694134 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it\nscratch: /tmp/bus-scratch.4026531836-3693915-_n55q2uh outlived its run under pid 3694065 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-3693915-_n55q2uh --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-3693915-58dwg1gs outlived its run under pid 3694090 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-3693915-tw5us7yi outlived its run under pid 3694026 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-3693915-q8qsswul outlived its run under pid 3693952 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
         "test_leg_a_complete_ticket_passes_at_leaving_buildme",
-        "test_leg_b_chartless_ticket_refused_at_leaving_buildme",
         "test_leg_c_unticketed_crossing_records_not_checked",
-        "test_entry_gate_field_always_present",
-        "test_into_buildme_still_refuses_chartless"
+        "test_entry_gate_field_always_present"
       ],
-      "teeth_red": [],
-      "test": "test-84717099b6cf",
+      "teeth_red": [
+        "test_leg_b_chartless_ticket_crosses_at_leaving_buildme",
+        "test_into_buildme_crosses_chartless"
+      ],
+      "test": "test-f2a789eb6458",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -38,19 +39,19 @@
         }
       },
       "conditions": {
-        "proof": "0f1980d1a2a63f36de993897a65ca5ff33ece6c2f9112f643f63cbdf368f8ac1",
+        "proof": "3cfa433d3873bd97ff35764a6e6fe3268aeef9810276d986826c7bd1a114866d",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-84717099b6cf",
-      "source_fingerprint": "52b0da8a2a8917a68d0317db56016226e5640ec0a8363cab12f7717c87cda07c",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-f2a789eb6458",
+      "source_fingerprint": "3946b1279fae62d0a7dec37813b390d6df53366ddfc8f663a86175a7cb9c0057",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
         "cairn/tools/base/address.py",
@@ -119,30 +120,39 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1557492-p87bmhq_/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3693846-0j_79ws2/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 4,
           "paths": [
             "logs/bus.log",
-            "logs/charter/0/20261215.143315.331636.charter_projector_append_entry.append_entry.json",
-            "logs/charter/0/20261215.143317.079808.charter_projector_append_entry.append_entry.json",
-            "logs/charter/0/20261215.143317.143999.charter_projector_append_entry.append_entry.json"
+            "logs/charter/0/20261216.045925.360398.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261216.045926.381281.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261216.045926.416587.charter_projector_append_entry.append_entry.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 200180536,
-          "disk_bytes": 267988992,
-          "entries": 26984,
+          "bytes": 196552283,
+          "disk_bytes": 264392704,
+          "entries": 27005,
           "builds": 1,
-          "reuses": 3434
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-84717099b6cf/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-f2a789eb6458/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "3cfa433d3873bd97ff35764a6e6fe3268aeef9810276d986826c7bd1a114866d",
+        "opened": "2026-12-15T21:59:30",
+        "last_red": "2026-12-15T21:59:30",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-tools-base-proofs-test-entry-gate-jurisdiction",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

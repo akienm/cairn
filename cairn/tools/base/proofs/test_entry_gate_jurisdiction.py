@@ -8,7 +8,10 @@ checks as one that crossed into BUILDME.
 
 THREE LEGS:
   A. A complete ticket at BUILDME crosses to PROVEME — the entry gate passes.
-  B. An incomplete ticket (no chart chain) at BUILDME crosses to PROVEME — EntryGateRed.
+  B. A ticket with no chart chain at BUILDME crosses to PROVEME — the gate passes, because
+     the chart lane is retired (ticket bf742e22957d, Akien 2026-12-14: "so we scrap the
+     pieces of process we currently have for those prebuild steps"). Until 2026-12-15 this
+     leg asserted the opposite, an EntryGateRed naming buildme_rides_the_chart.
   C. An unticketed crossing out of BUILDME records "not_checked" — not refused.
 
 PLUS: the entry_gate field always distinguishes states (never absent).
@@ -32,7 +35,8 @@ from cairn.tools.base import ticket_file
 from cairn.tools.charter import projector
 
 # ticket 3e08102ef35a clause 3: this proof stands green with every launch() naming ticket_store
-PROVES = {"3e08102ef35a": {"3": "test_leg_a_complete_ticket_passes_at_leaving_buildme"}}
+PROVES = {"3e08102ef35a": {"3": "test_leg_a_complete_ticket_passes_at_leaving_buildme"},
+          "bf742e22957d": {"1": "test_into_buildme_crosses_chartless"}}
 
 _AT_BUILDME = "code-seam@v1: THINKME -> TICKETME -> [BUILDME] -> PROVEME -> LEARNME -> PROVED"
 _AT_TICKET = "code-seam@v1: THINKME -> [TICKETME] -> BUILDME -> PROVEME -> LEARNME -> PROVED"
@@ -100,10 +104,10 @@ def test_leg_a_complete_ticket_passes_at_leaving_buildme():
             _world.close()
 
 
-def test_leg_b_chartless_ticket_refused_at_leaving_buildme():
-    """A cast ticket with NO chart chain at BUILDME crosses to PROVEME — the widened
-    entry gate fires and REFUSES with EntryGateRed. This is the ticket's core falsifier:
-    route B now refuses for the same reason route A does."""
+def test_leg_b_chartless_ticket_crosses_at_leaving_buildme():
+    """A cast ticket with NO chart chain at BUILDME crosses to PROVEME — the widened entry
+    gate fires, PASSES, and its record carries no chart lane (ticket bf742e22957d). Before
+    2026-12-15 this tooth asserted the refusal; the lane it pinned is retired."""
     import contextlib
     from cairn.tools.inspect_wire.inspect_wire import ask, launch
     with tempfile.TemporaryDirectory() as d:
@@ -118,18 +122,16 @@ def test_leg_b_chartless_ticket_refused_at_leaving_buildme():
             comp.mkdir(exist_ok=True)
             hist = str(comp / "history.json")
             state = str(comp / "state.json")
-            try:
-                transitions.emit(_AT_BUILDME, "PROVEME",
-                                 history_path=hist, state_path=state, ticket="widget")
-            except transitions.EntryGateRed as e:
-                assert "buildme_rides_the_chart" in [f["method"] for f in e.findings], \
-                    f"the refusal must name buildme_rides_the_chart: {e.findings}"
-            else:
-                raise AssertionError(
-                    "a chartless ticket at BUILDME crossed to PROVEME ungated — "
-                    "the widened predicate is not wired")
-            assert not Path(hist).exists(), \
-                "a REFUSED crossing must write no record of truth"
+            extra = {"ticket": "widget"}
+            extra.update(_cleared(comp))
+            new = transitions.emit(_AT_BUILDME, "PROVEME",
+                                   history_path=hist, state_path=state, **extra)
+            assert "[PROVEME:waiting]" in new, f"a chartless ticket did not cross: {new}"
+            rec = projector.read_history(hist)[0]
+            assert rec["entry_gate"].startswith("clean"), \
+                f"the entry gate must pass a chartless ticket: {rec['entry_gate']}"
+            assert "chart" not in json.dumps(rec.get("entry_record") or rec["entry_gate"]), \
+                f"the entry record must carry no chart lane: {rec}"
         finally:
             ticket_file._TICKETS = saved
             _world.close()
@@ -174,9 +176,10 @@ def test_entry_gate_field_always_present():
             f"non-BUILDME crossing must say not_applicable, got: {rec['entry_gate']!r}"
 
 
-def test_into_buildme_still_refuses_chartless():
-    """The original entry gate behavior is unchanged: crossing INTO BUILDME with a
-    chartless cast ticket still raises EntryGateRed."""
+def test_into_buildme_crosses_chartless():
+    """bf742e22957d outcome 1: crossing INTO BUILDME with a cast ticket that no chart chain
+    claims lands, and the entry record carries no chart lane. Until 2026-12-15 this tooth was
+    test_into_buildme_still_refuses_chartless and asserted EntryGateRed."""
     import contextlib
     from cairn.tools.inspect_wire.inspect_wire import ask, launch
     with tempfile.TemporaryDirectory() as d:
@@ -189,14 +192,16 @@ def test_into_buildme_still_refuses_chartless():
         try:
             hist = str(base / "history.json")
             state = str(base / "state.json")
-            try:
-                transitions.emit(_AT_TICKET, "BUILDME",
-                                 history_path=hist, state_path=state, ticket="widget")
-            except transitions.EntryGateRed:
-                pass
-            else:
-                raise AssertionError("crossing INTO BUILDME with no chart should still refuse")
-            assert not Path(hist).exists()
+            new = transitions.emit(_AT_TICKET, "BUILDME",
+                                   history_path=hist, state_path=state, ticket="widget")
+            assert "[BUILDME:waiting]" in new, f"a chartless BUILDME did not cross: {new}"
+            lanes = [e["identity"] for e in transitions.inspect_entry("widget")]
+            assert not [l for l in lanes if "chart" in l], \
+                f"the entry record must carry no chart lane: {lanes}"
+            rec = projector.read_history(hist)[0]
+            assert rec["entry_gate"].startswith("clean"), rec["entry_gate"]
+            assert "chart" not in rec["entry_gate"], \
+                f"the journal's entry verdict must not claim a chart: {rec['entry_gate']}"
         finally:
             ticket_file._TICKETS = saved
             _world.close()
@@ -204,10 +209,10 @@ def test_into_buildme_still_refuses_chartless():
 
 TEETH = [
     test_leg_a_complete_ticket_passes_at_leaving_buildme,
-    test_leg_b_chartless_ticket_refused_at_leaving_buildme,
+    test_leg_b_chartless_ticket_crosses_at_leaving_buildme,
     test_leg_c_unticketed_crossing_records_not_checked,
     test_entry_gate_field_always_present,
-    test_into_buildme_still_refuses_chartless,
+    test_into_buildme_crosses_chartless,
 ]
 
 if __name__ == "__main__":

@@ -1,22 +1,22 @@
 [
   {
     "claim": "proof test_cc_counts_mail_without_reading_it.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-16T16:57:13",
+    "caller": "cairn test",
+    "date": "2026-12-16T16:58:09",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.317,
+      "wall_s": 0.341,
       "stdout_tail": "PASS test_mail_count_opens_no_message\nPASS test_pending_mail_with_a_limit_opens_only_that_many\nPASS test_the_cc_face_counts_every_message_and_shows_five",
-      "stderr_tail": "scratch: /tmp/testing-136b7a517e17-face-scratch.4026531836-901877-vmzfcmq0 outlived its run under pid 901888 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "stderr_tail": "scratch: /tmp/testing-136b7a517e17-face-scratch.4026531836-903799-ldorfn0p outlived its run under pid 903810 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
         "test_mail_count_opens_no_message",
         "test_pending_mail_with_a_limit_opens_only_that_many",
         "test_the_cc_face_counts_every_message_and_shows_five"
       ],
       "teeth_red": [],
-      "test": "test-54c739523e8f",
+      "test": "test-d05b0924e41e",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -42,12 +42,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-54c739523e8f",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d05b0924e41e",
       "source_fingerprint": "20401a190fd63a9df9803393d5a13756fbee1c464a8b0911e7626fe21d81c96a",
       "fingerprint_closure": [
         "cairn/devices/cc/__init__.py",
@@ -66,7 +67,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-901624-_x5bbshs/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-903642-kyl63dgg/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -76,27 +77,15 @@
         "scratch": {
           "measured": true,
           "bytes": 197652472,
-          "disk_bytes": 265785344,
+          "disk_bytes": 265789440,
           "entries": 27141,
           "builds": 1,
-          "reuses": 1
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-54c739523e8f/sealed"
-      },
-      "reseal_closed": {
-        "proof_sha256": "0dde2a7af7166a0fb76def9ad15ad78191b98d1ef726f114ebad68ca55fb2deb",
-        "opened": "2026-12-16T16:56:04",
-        "last_red": "2026-12-16T16:56:04",
-        "passes": 1,
-        "rung": 3,
-        "trouble": "seal-red-cairn-devices-cc-proofs-test-cc-counts-mail-without-reading-it",
-        "ruling": null,
-        "closed_at": "2026-12-16T16:57:13",
-        "closed_by": "cairn test --reseal",
-        "closed_proof_sha256": "0dde2a7af7166a0fb76def9ad15ad78191b98d1ef726f114ebad68ca55fb2deb"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d05b0924e41e/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

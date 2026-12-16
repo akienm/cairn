@@ -92,7 +92,9 @@ def _world(v2: str, *, bound_to: str = _V1) -> Path:
     _git(root, "mv", "widget/proofs/test_old.py", "widget/proofs/test_new.py")
     new.write_text(_V1 + "\n\n# moved to its new address\n", encoding="utf-8", newline="\n")
     _git(root, "add", "-A")
-    _git(root, "commit", "-q", "-m", "renamed and edited")
+    # the mover leads its subject with its ticket, as f942a413f26d did: since ticket
+    # 948ea93389e7 rung 4 refuses a non-merge mover that names no ticket at the head
+    _git(root, "commit", "-q", "-m", f"{_TID}: renamed and edited")
     bound = hashlib.sha256(bound_to.encode("utf-8")).hexdigest()
     ladder = {"proof_sha256": bound, "opened": "2026-11-13T17:00:00",
               "last_red": "2026-11-13T17:00:00", "passes": 1, "rung": 3,

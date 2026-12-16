@@ -85,6 +85,7 @@ REPO = Path(__file__).resolve().parents[4]
 # ``clearance.hollow_lacks`` through ``cairn test --hollow``; plain literals, ast-parsed).
 # Clause 6 is the live fire itself; its tooth replays the fire's recorded reads (D15).
 PROVES = {
+    "69e48109b261": {"1": "test_the_entry_gate_lists_five_lanes_and_the_rehearsal_lane_is_retired"},
     "52c31c6aa876": {"1": "test_it_declares_every_file_it_reads_as_text",
                      "2": "test_it_reads_only_its_own_component"},
     "cf80bdb57205": {
@@ -410,8 +411,9 @@ def test_the_entry_gate_lists_five_lanes_and_the_rehearsal_lane_is_retired():
             ticket_file._TICKETS = saved
             _world.close()
         names = [e["identity"] for e in record]
-        # six: every_outcome_has_its_claim joined (ticket 5c1e0a7d93b2)
-        assert len(names) == 6 and "the_ticket_was_rehearsed" not in names, names
+        # five: every_outcome_has_its_claim joined (ticket 5c1e0a7d93b2) and bf742e22957d took
+        # the chart lane off the gate (ticket 69e48109b261)
+        assert len(names) == 5 and "the_ticket_was_rehearsed" not in names, names
         src = (REPO / "cairn/tools/base/transitions.py").read_text()
         assert src.count('_sieve_lane("the_ticket_was_rehearsed"') == 0
         assert isinstance(ask("buildme_rides_the_rehearsal", TID), list), "the sieve stays for the learner, answered over inspect_wire"

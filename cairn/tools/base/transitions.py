@@ -1103,7 +1103,6 @@ def inspect_entry(ticket: str) -> list[dict]:
     """
     # Lazy on purpose, same boot-order law as the build gate below: the check's cost
     # lands only at the rare journaled BUILDME entry — an event, never a poll.
-    _chart = _judge("buildme_rides_the_chart")
     _intent = _judge("buildme_rides_the_intent")
     _sorted = _judge("buildme_rides_the_sorted")
     _answered = _judge("buildme_has_no_open_questions")
@@ -1111,8 +1110,12 @@ def inspect_entry(ticket: str) -> list[dict]:
 
     code = "transitions.py::inspect_entry"
     return [
-        _sieve_lane("a_berthed_chart_chain_claims_the_ticket", _chart(ticket),
-                    code=code, ticket=ticket),
+        # A chart lane, a_berthed_chart_chain_claims_the_ticket, stood first here 2026-07-29 to
+        # 2026-12-15 (ticket buildme-rides-the-chart). Retired by ticket bf742e22957d: the
+        # prebuild chart packets were CC performing for the graph trees, and "trains the trees"
+        # was never measured. Akien 2026-12-14: "so we scrap the pieces of process we currently
+        # have for those prebuild steps." Its sieve, build_inspector.buildme_rides_the_chart,
+        # stays, and a ticket may still chart by hand (outline 9.3.2.2).
         _sieve_lane("the_ticket_names_its_intent_firing", _intent(ticket),
                     code=code, ticket=ticket),
         _sieve_lane("the_ticket_names_its_sorted_door_firing", _sorted(ticket),
@@ -1141,9 +1144,10 @@ def inspect_entry(ticket: str) -> list[dict]:
 
 
 def _entry_gate(ticket: str) -> tuple[str, list[dict]]:
-    """A cast ticket crossing forward into BUILDME must be claimed by a berthed chart
-    chain — the entry half of packet jurisdiction (the PROVEME exit below is the
-    promotion half). Returns ``(note, record)`` — the journal's line beside the proof record
+    """A cast ticket crossing forward into BUILDME must name its /intent and /sorted
+    firings, owe no answer, carry every outcome's claim and have been read against the
+    outline. Until 2026-12-15 it also had to be claimed by a berthed chart chain; that
+    lane is retired (ticket bf742e22957d). Returns ``(note, record)`` — the journal's line beside the proof record
     it is RENDERED FROM; raises
     ``EntryGateRed`` — findings complete on the first pass — before anything is
     written.
@@ -1162,8 +1166,8 @@ def _entry_gate(ticket: str) -> tuple[str, list[dict]]:
     # at a diagnostic surface). The third addend joined 2026-08-03 (ticket
     # sorted-becomes-a-learning-block).
     record = inspect_entry(ticket)
-    note = ("clean — a berthed chart chain claims ticket %r, the ticket names its "
-            "/intent firing and its /sorted door firing, and no open question stands against it; %s"
+    note = ("clean — the ticket %r names its /intent firing and its /sorted door firing, "
+            "and no open question stands against it; %s"
             % (ticket, ENTRY_GATE._default_note(record)))
 
     def _red(_record, bad):
@@ -1176,7 +1180,7 @@ def _entry_gate(ticket: str) -> tuple[str, list[dict]]:
         return (
             f"BUILDME crossing refused for cast ticket {ticket!r} — {len(findings)} "
             f"finding(s) across {len(_record)} check(s), all named on this first pass. Skipping "
-            "/chart, /intent or the "
+            "/intent or the "
             "/sorted door is a build error, the same physics that refuses skipping a stage "
             "inside the chain; an open question against the ticket is a decision the build "
             "still owes (answer it: cairn question answer <id> \"his words\"). Nothing was journaled. Fix what is named below, then cross "
@@ -1186,22 +1190,15 @@ def _entry_gate(ticket: str) -> tuple[str, list[dict]]:
 
 
 def inspect_exit(ticket: str, *, history_path: str | None = None) -> list[dict]:
-    """THE EXIT GATE'S PROOF RECORD — two lanes, and neither is a formality.
-
-    The sieve it composes answers a compound question (every criterion of the claiming
-    validate berth has a passing run verdict, every hypothesis is dispositioned), and the
-    record deliberately does NOT split that into lanes here: the decomposition belongs to the
-    sieve that owns the rule, and inventing lanes at this door would be a second mouth for
-    build_inspector's question. What the lane adds is the one thing the old sentence could
-    not say — that this check RAN, by name, on this crossing.
+    """THE EXIT GATE'S PROOF RECORD — one lane, the_stones_are_pushed, so the record says by
+    name that the durability check RAN on this crossing (ticket c2460ae6c3d1). The chart lane
+    that stood beside it is retired (ticket bf742e22957d, below).
     """
-    # Lazy on purpose, same boot-order law as the gates below: the check's cost
-    # lands only at the rare journaled PROVED entry — an event, never a poll.
-    _check = _judge("proved_answers_the_chart")
-
-    return [_sieve_lane("the_claiming_chart_is_answered", _check(ticket),
-                        code="transitions.py::inspect_exit", ticket=ticket),
-            inspect_durability(ticket, history_path=history_path)[0]]
+    # A chart lane, the_claiming_chart_is_answered, stood first here 2026-07-29 to 2026-12-15
+    # (ticket proved-answers-the-chart). Retired by ticket bf742e22957d with the BUILDME chart
+    # lane: Akien 2026-12-14, "so we scrap the pieces of process we currently have for those
+    # prebuild steps." Its sieve, build_inspector.proved_answers_the_chart, stays.
+    return [inspect_durability(ticket, history_path=history_path)[0]]
 
 
 def inspect_durability(ticket: str, *, history_path: str | None = None) -> list[dict]:
@@ -1228,10 +1225,10 @@ def _ledger_durability_refusal(entry: dict) -> None:
 
 
 def _exit_gate(ticket: str, *, history_path: str | None = None) -> tuple[str, list[dict]]:
-    """A cast ticket crossing forward into PROVED must have ANSWERED the chart that
-    claims it — every criterion of the claiming validate berth a passing run verdict,
-    every hypothesis dispositioned confirmed-or-killed, all in a durable verdict
-    artifact (cairn/devices/codemother/machines/verdict/verdict.py). Returns ``(note, record)``
+    """A cast ticket crossing forward into PROVED must close over pushed stones (the
+    durability lane). Until 2026-12-15 it also had to have ANSWERED the chart that
+    claimed it, in a verdict artifact; that lane is retired (ticket bf742e22957d) and
+    its sieve stays for a ticket charted by hand. Returns ``(note, record)``
     — the journal's line beside the proof record it is RENDERED FROM;
     raises ``ExitGateRed`` — findings complete on the first pass — before
     anything is written.
@@ -1248,7 +1245,7 @@ def _exit_gate(ticket: str, *, history_path: str | None = None) -> tuple[str, li
     measured = [r for r in durability["values"]["repos"] if r.get("measured")]
     pushed = ", ".join(f"{r['repo']} ahead={r['ahead_of_upstream']} dirty={r['dirty_paths']}"
                        for r in measured) or "no repo measured"
-    note = ("clean — no unanswered chart claim stands against ticket %r; stones pushed: %s; %s"
+    note = ("clean — ticket %r closes over pushed stones: %s; %s"
             % (ticket, pushed, EXIT_GATE._default_note(record)))
 
     def _red(_record, bad):
@@ -1259,13 +1256,6 @@ def _exit_gate(ticket: str, *, history_path: str | None = None) -> tuple[str, li
             for f in findings
         ]
         heads = []
-        if any(e["identity"] == "the_claiming_chart_is_answered" for e in bad):
-            heads.append(
-                f"PROVED crossing refused: cast ticket {ticket!r} has not answered its chart — "
-                "PROVED asserts done, and done is verified in the world by the instrument, "
-                "never the narration. Nothing was journaled. Run the claiming validate berth's "
-                "criteria, write the verdict artifact (cairn.devices.codemother.machines.verdict.verdict.write_verdict), "
-                "deposit it, then cross again:")
         if any(e["identity"] == "the_stones_are_pushed" for e in bad):
             _ledger_durability_refusal({"at": datetime.now().isoformat(timespec="seconds"),
                                         "ticket": ticket, "repos": durability["values"]["repos"]})

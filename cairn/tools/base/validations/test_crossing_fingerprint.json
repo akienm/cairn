@@ -2,14 +2,14 @@
   {
     "claim": "proof test_crossing_fingerprint.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-15T03:36:52",
+    "date": "2026-12-15T22:21:17",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 1.576,
+      "wall_s": 1.566,
       "stdout_tail": "  PASS  test_emit_produces_fingerprinted_records\n  PASS  test_fingerprint_is_deterministic\n  PASS  test_inspector_sieve_passes_untampered\n  PASS  test_inspector_sieve_reds_tampered\n  PASS  test_inspector_sieve_skips_records_without_fingerprint\n  PASS  test_verify_returns_false_on_tampered\n  PASS  test_verify_returns_false_when_no_fingerprint\n  PASS  test_verify_returns_true_on_untampered\ngreen — crossing records carry a sha256 fingerprint computed from canonical JSON; verify_crossing_fingerprint returns True on untampered and False on tampered; the inspector sieve reds tampered entries and skips pre-existing records without fingerprints; fingerprints are deterministic",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-2544109-uu10ujml outlived its run under pid 2544115 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-2544109-uu10ujml --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2544109-yfnx47yy outlived its run under pid 2544140 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-3762757-uj8nhp26 outlived its run under pid 3762763 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-3762757-uj8nhp26 --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-3762757-cxrmjd4b outlived its run under pid 3762788 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
         "test_emit_produces_fingerprinted_records",
         "test_fingerprint_is_deterministic",
@@ -21,7 +21,7 @@
         "test_verify_returns_true_on_untampered"
       ],
       "teeth_red": [],
-      "test": "test-42524c2ad485",
+      "test": "test-f284cf78acff",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -47,13 +47,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-42524c2ad485",
-      "source_fingerprint": "8ecceeedab9ab6156d0cd4e9ceeb547b546b39f520331b677845a6e94fdb9bcc",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-f284cf78acff",
+      "source_fingerprint": "6d95f6f76c903f2824a34572fdba72ce03196119b1f6843fb2da364732d23fe7",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
         "cairn/tools/base/address.py",
@@ -116,34 +116,34 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1557492-9f9p6fb_/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3728126-oku9z45m/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 8,
           "paths": [
             "logs/bus.log",
-            "logs/charter/0/20261215.103649.225608.charter_projector_append_entry.append_entry.json",
-            "logs/charter/0/20261215.103649.268174.charter_projector_append_entry.append_entry.json",
-            "logs/charter/0/20261215.103649.311588.charter_projector_append_entry.append_entry.json",
-            "logs/charter/0/20261215.103649.360807.charter_projector_append_entry.append_entry.json",
-            "logs/charter/0/20261215.103649.445705.charter_projector_append_entry.append_entry.json",
-            "logs/charter/0/20261215.103649.569403.charter_projector_append_entry.append_entry.json",
-            "logs/charter/0/20261215.103649.611077.charter_projector_append_entry.append_entry.json"
+            "logs/charter/0/20261216.052114.316132.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261216.052114.363631.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261216.052114.406488.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261216.052114.456999.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261216.052114.541194.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261216.052114.660584.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261216.052114.700622.charter_projector_append_entry.append_entry.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 200166248,
-          "disk_bytes": 267988992,
-          "entries": 26988,
+          "bytes": 196560567,
+          "disk_bytes": 264454144,
+          "entries": 27023,
           "builds": 1,
-          "reuses": 2587
+          "reuses": 22
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-42524c2ad485/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-f284cf78acff/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

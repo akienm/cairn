@@ -2,19 +2,19 @@
   {
     "claim": "proof test_the_rehearsal_lane_is_retired.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-15T07:33:29",
+    "date": "2026-12-15T22:24:40",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "wall_s": 1.484,
-      "stdout_tail": "  PASS  test_a_ticket_with_no_rehearsal_crosses_with_no_rehearsal_lane\ngreen — 1 tooth: the entry gate composes six lanes and no rehearsal lane; the sieve stays; /sail and the rehearsal charter say the lane is retired",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-2767694-oeq5sm9x outlived its run under pid 2767760 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-2767694-oeq5sm9x --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2767694-fddaqysn outlived its run under pid 2767785 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2767694-vcbdagdk outlived its run under pid 2767725 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
-      "teeth_green": [
+      "returncode": 1,
+      "wall_s": 1.227,
+      "stdout_tail": "  FAIL  test_a_ticket_with_no_rehearsal_crosses_with_no_rehearsal_lane: AssertionError: exactly the rehearsal lane is gone, no other: ['the_ticket_names_its_intent_firing', 'the_ticket_names_its_sorted_door_firing', 'the_ticket_has_every_answer_it_needs', 'every_outcome_has_its_claim', 'the_ticket_was_checked_against_the_outline']\nred — 1 of 1 teeth: test_a_ticket_with_no_rehearsal_crosses_with_no_rehearsal_lane",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-3765828-x8ripqbd outlived its run under pid 3765834 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-3765828-x8ripqbd --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-3765828-gcqqebvv outlived its run under pid 3765858 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "teeth_green": [],
+      "teeth_red": [
         "test_a_ticket_with_no_rehearsal_crosses_with_no_rehearsal_lane"
       ],
-      "teeth_red": [],
-      "test": "test-f7e690f495c2",
+      "test": "test-3e894633a571",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -40,17 +40,17 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-f7e690f495c2",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-3e894633a571",
       "scans": [
         "skills/sail/SKILL.md",
         "cairn/machines/rehearsal/intention+why.json"
       ],
-      "source_fingerprint": "efd120969cbc7ab05b8670f0458854d8ca73667e51e3a5cc68f136146803e8e1",
+      "source_fingerprint": "b85825deafdd8c2d9b8d2873c4d65a9db11bac233b5fffeb1815906ac40a7e80",
       "fingerprint_closure": [
         "cairn/machines/rehearsal/intention+why.json",
         "cairn/tools/base/__init__.py",
@@ -117,7 +117,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1557492-bxhzz14u/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3728126-b5p03h0p/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -128,16 +128,25 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 200160459,
-          "disk_bytes": 267956224,
-          "entries": 26979,
+          "bytes": 196549486,
+          "disk_bytes": 264417280,
+          "entries": 27014,
           "builds": 1,
-          "reuses": 3435
+          "reuses": 44
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-f7e690f495c2/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-3e894633a571/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "a04a01ce697838646711d164cb48ca944dd172ba98ec1d1c2342483ac8db5e6b",
+        "opened": "2026-12-15T22:24:41",
+        "last_red": "2026-12-15T22:24:41",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-tools-base-proofs-test-the-rehearsal-lane-is-retired",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

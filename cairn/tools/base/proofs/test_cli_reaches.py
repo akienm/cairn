@@ -17,6 +17,8 @@ CAIRN_BIN = os.path.join(REPO_ROOT, "bin", "cairn")
 DEVICES_DIR = os.path.join(REPO_ROOT, "cairn", "devices")
 INSTANCE_ROOT = os.path.expanduser("~/.cairn/devices")
 
+PROVES = {"83eb0e01ec78": {"1": "each_shimmed_device_resolves"}}
+
 
 def _shimmed_devices():
     """Return device names that have a shim.py at the device level."""

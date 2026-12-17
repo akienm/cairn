@@ -27,8 +27,8 @@ from pathlib import Path
 PROOF_TIMEOUT_S = 300  # tooth 9 walks the live corpus by ONE sieve: 40 s whole proof on 2026-12-17 (ticket 68327f31404b);
 #   it was 900 while tooth 9 ran a whole-repo inspect(): 153 s on 2026-10-13 (ticket 8383a32d20c5), 854 s on 2026-12-17
 
-_T9 = '9 — THE LIVE CORPUS, BY INVARIANT AND NEVER BY COUNT. Today it is zero; the point of'
-PROVES = {"68327f31404b": {"1": _T9, "2": _T9}}
+PROVES = {"68327f31404b": {"1": "9 — THE LIVE CORPUS, BY INVARIANT AND NEVER BY COUNT. Today it is zero; the point of",
+                          "2": "9 — THE LIVE CORPUS, BY INVARIANT AND NEVER BY COUNT. Today it is zero; the point of"}}
 
 class _Teeth:
     """Announce-style teeth for a monolithic proof (ticket 77f15efd5a96): the proof is one

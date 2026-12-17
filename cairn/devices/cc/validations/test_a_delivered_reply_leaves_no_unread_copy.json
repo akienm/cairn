@@ -2,20 +2,20 @@
   {
     "claim": "proof test_a_delivered_reply_leaves_no_unread_copy.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-16T18:00:19",
+    "date": "2026-12-16T18:01:13",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.165,
-      "stdout_tail": "FAIL test_a_reply_is_ledgered_answered_and_not_berthed: AssertionError: a reply berthed a copy: ['msg-20261217T010018-aba73dc4.json']\nFAIL test_answered_mail_names_the_berthed_replies_and_removes_none: AttributeError: type object 'CCShim' has no attribute 'answered_mail'",
+      "returncode": 0,
+      "wall_s": 0.201,
+      "stdout_tail": "PASS test_a_reply_is_ledgered_answered_and_not_berthed\nPASS test_answered_mail_names_the_berthed_replies_and_removes_none",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_a_reply_is_ledgered_answered_and_not_berthed",
         "test_answered_mail_names_the_berthed_replies_and_removes_none"
       ],
-      "test": "test-0571a529c9d5",
+      "teeth_red": [],
+      "test": "test-5f95a7c68926",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -46,14 +46,14 @@
       },
       "killed": [
         {
-          "pid": 1014957,
+          "pid": 1018221,
           "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
           "signal": "TERM"
         }
       ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-0571a529c9d5",
-      "source_fingerprint": "5b49ffec558e3cade1f41a027247129af57f1bc3030f9ac8c26a90028a724071",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-5f95a7c68926",
+      "source_fingerprint": "ae53dec27ab1e726c9dbe3f079218bbbd08e00208e22a275451b63f1af733e29",
       "fingerprint_closure": [
         "cairn/devices/cc/__init__.py",
         "cairn/devices/cc/proofs/test_a_delivered_reply_leaves_no_unread_copy.py",
@@ -73,7 +73,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1014898-v_9vy74v/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1018114-_ye8htwm/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 4,
@@ -87,8 +87,8 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 197768484,
-          "disk_bytes": 265928704,
+          "bytes": 197773394,
+          "disk_bytes": 265924608,
           "entries": 27150,
           "builds": 1,
           "reuses": 0
@@ -96,16 +96,19 @@
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-0571a529c9d5/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-5f95a7c68926/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "c954a1847d14fb071f3dad53739cbcb0052bbfa7a21e20b57684f31ff87af0d7",
         "opened": "2026-12-16T18:00:20",
         "last_red": "2026-12-16T18:00:20",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-cc-proofs-test-a-delivered-reply-leaves-no-unread-copy",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-16T18:01:13",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "c954a1847d14fb071f3dad53739cbcb0052bbfa7a21e20b57684f31ff87af0d7"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

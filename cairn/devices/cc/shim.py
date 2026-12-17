@@ -43,6 +43,12 @@ _CLAUDE_CMD = ["claude"]
 _CAIRN_ROOT = Path(__file__).resolve().parents[3]
 
 
+def _is_answer(envelope: dict) -> bool:
+    """A reply to an ask, and not a returned letter (ticket 5ffe256efdfb)."""
+    body = envelope.get("body") if isinstance(envelope.get("body"), dict) else {}
+    return bool(envelope.get("reply_to")) and not body.get("is_bounce")
+
+
 def _ledger(event: dict, ledger: Path | None = None) -> None:
     """Append one line to the mail ledger: the record the mail probe counts, because
     consume_mail deletes what it reads and the mail folder cannot count deliveries."""
@@ -81,9 +87,19 @@ class CCShim(BaseShim):
         """Persist the envelope to the instance mail directory.
 
         CC is not started by the shim, so routing to a device is not possible.
-        Instead, messages land as files that the mailcheck hook picks up."""
-        _MAIL_DIR.mkdir(parents=True, exist_ok=True)
+        Instead, messages land as files that the mailcheck hook picks up.
+
+        A REPLY IS ITS ASKER'S TO TAKE (ticket 5ffe256efdfb; the bus says the same for its no-receiver
+        branch, ticket 6b1e13704e17). The asker correlates by ``reply_to`` and takes the answer off
+        the bus; the copy written here was read by nobody, and 14,297 of them stood unread on
+        2026-12-16. So a reply is ledgered as ``answered`` and not berthed. A bounce still berths:
+        a returned letter must reach its sender."""
         now = datetime.now(timezone.utc)
+        if _is_answer(envelope):
+            _ledger({"event": "answered", "envelope": envelope.get("id"), "reply_to": envelope.get("reply_to"),
+                     "at": now.isoformat(), "from": envelope.get("from", envelope.get("sender", "unknown"))})
+            return {"persisted": False, "answered": envelope.get("reply_to")}
+        _MAIL_DIR.mkdir(parents=True, exist_ok=True)
         msg_id = f"msg-{now.strftime('%Y%m%dT%H%M%S')}-{uuid.uuid4().hex[:8]}"
         record = {
             "id": msg_id,
@@ -187,6 +203,24 @@ class CCShim(BaseShim):
         if not d.is_dir():
             return 0
         return sum(1 for _ in d.glob("msg-*.json"))
+
+    @staticmethod
+    def answered_mail(mail_dir: Path | str | None = None) -> list[Path]:
+        """The berthed records that are replies to an ask, which a reply never is from 5ffe256efdfb on.
+        The paths feed the recoverable delete, ``bin/cmd/trash``; nothing here removes a file.
+        A record that will not parse is not an answer and stays."""
+        d = Path(mail_dir) if mail_dir else _MAIL_DIR
+        if not d.is_dir():
+            return []
+        out = []
+        for p in sorted(d.glob("msg-*.json")):
+            try:
+                env = json.loads(p.read_text()).get("envelope")
+            except (json.JSONDecodeError, OSError, AttributeError):
+                continue
+            if isinstance(env, dict) and _is_answer(env):
+                out.append(p)
+        return out
 
     @staticmethod
     def pending_mail(mail_dir: Path | str | None = None, limit: int | None = None) -> list[dict]:

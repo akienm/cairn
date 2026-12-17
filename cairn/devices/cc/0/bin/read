@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# cairn cc read [N|all] — read the oldest N certifications (default 5) and keep them in the read berth,
+# ledgered (ticket 0319b5806020). bin/cairn runs a word as a script only when the instance bin holds
+# one of that name, so without this file `cairn cc read` went to the bus resolver (ticket aafeb3a4fafa).
+# The reading itself stays in the sibling launcher, one door.
+set -euo pipefail
+exec "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/cc" read "$@"

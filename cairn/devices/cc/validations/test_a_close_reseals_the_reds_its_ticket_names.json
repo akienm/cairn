@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_a_close_reseals_the_reds_its_ticket_names.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-17T06:22:06",
+    "caller": "cairn test",
+    "date": "2026-12-17T06:22:51",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.123,
+      "wall_s": 0.127,
       "stdout_tail": "the close commits the seal its reseal wrote beside a proof outside the plan, and no other\n  PASS  test_the_close_commits_the_seals_its_reseal_wrote\nclose.sh reseals the reds its ticket names after PROVED and carries the RESEAL and RED proofs\n  PASS  test_the_close_reseals_what_its_ticket_names_after_proved",
       "stderr_tail": "",
       "teeth_green": [
@@ -15,7 +15,7 @@
         "test_the_close_reseals_what_its_ticket_names_after_proved"
       ],
       "teeth_red": [],
-      "test": "test-68eb8d39aebb",
+      "test": "test-aca711a05dcf",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -41,12 +41,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-68eb8d39aebb",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-aca711a05dcf",
       "scans": [
         "cairn/devices/cc/scripts/close.sh",
         "cairn/devices/cc/scripts/house_paths.py"
@@ -64,7 +65,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1636302-j0n44yed/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1639477-u4o58pa3/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -74,27 +75,15 @@
         "scratch": {
           "measured": true,
           "bytes": 200508206,
-          "disk_bytes": 279412736,
+          "disk_bytes": 279408640,
           "entries": 30411,
           "builds": 1,
-          "reuses": 4
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-68eb8d39aebb/sealed"
-      },
-      "reseal_closed": {
-        "proof_sha256": "23b011fea483fb4aa0e185025db764e76fdedf5c6b2a86e6e5664aa09b7c81ff",
-        "opened": "2026-12-17T06:20:44",
-        "last_red": "2026-12-17T06:20:44",
-        "passes": 1,
-        "rung": 3,
-        "trouble": "seal-red-cairn-devices-cc-proofs-test-a-close-reseals-the-reds-its-ticket-names",
-        "ruling": null,
-        "closed_at": "2026-12-17T06:22:06",
-        "closed_by": "cairn test --reseal",
-        "closed_proof_sha256": "23b011fea483fb4aa0e185025db764e76fdedf5c6b2a86e6e5664aa09b7c81ff"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-aca711a05dcf/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

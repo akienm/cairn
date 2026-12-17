@@ -2,13 +2,13 @@
   {
     "claim": "proof test_db_reaches_postgres_over_tcp.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-16T01:31:33",
+    "date": "2026-12-17T01:22:04",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.513,
-      "stdout_tail": ".\n  ok   test_no_socket_dials_tcp_loopback\n.\n  ok   test_a_present_socket_stays_on_the_socket\n.\n  ok   test_the_choice_has_two_branches\n                                                                      [100%]\n3 passed in 0.12s",
+      "wall_s": 0.38,
+      "stdout_tail": ".\n  ok   test_no_socket_dials_tcp_loopback\n.\n  ok   test_a_present_socket_stays_on_the_socket\n.\n  ok   test_the_choice_has_two_branches\n                                                                      [100%]\n3 passed in 0.09s",
       "stderr_tail": "",
       "teeth_green": [
         "test_no_socket_dials_tcp_loopback",
@@ -16,7 +16,7 @@
         "test_the_choice_has_two_branches"
       ],
       "teeth_red": [],
-      "test": "test-9166ff3ab9fe",
+      "test": "test-556eb52861a5",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -47,7 +47,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-9166ff3ab9fe",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-556eb52861a5",
       "source_fingerprint": "4c8ac03e2fc7ad6364d43dc1ab80ab4eb15449f88ff55e163f6048419fe594f7",
       "fingerprint_closure": [
         "cairn/devices/db_domain/__init__.py",
@@ -55,9 +55,9 @@
         "cairn/devices/db_domain/tools/__init__.py"
       ],
       "reached": {
-        "cairn/devices/db_domain/tools/client": "bc5aae9f3a187796a9d7cdd3ee87c86c8603325ca02d628a4c15c66f251d781b",
-        "cairn/devices/tester": "69d7e80c7eef828714c09636ea0cb20dde6043f549956cd3df70d4b3cf56e90b",
-        "cairn/tools/base": "bbe280d7cebc739d6328aa2e81b3e7b53739e47c997258e029682daca8d85dea",
+        "cairn/devices/db_domain/tools/client": "d6a60d6e9c979f25991c8f3aaf617fba495a8e3e738a14abcccf06fc676d829c",
+        "cairn/devices/tester": "46bf96616882d3f3c29c2a994542a8228877b1034b477a696f29ea1ac8a3471b",
+        "cairn/tools/base": "e92f8a59179b571dfdb21e506fa9fd43310bc8dcec6294dc867a8c4adf994e19",
         "cairn/tools/proof_coverage": "fac475ab797971ee3a9228aa321204b58e66cf5cd10b8440ff755383023c50d7",
         "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
@@ -65,7 +65,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3819981-y8tjiaov/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1178562-tt696hnk/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -74,16 +74,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 196564076,
-          "disk_bytes": 264445952,
-          "entries": 27019,
+          "bytes": 200354105,
+          "disk_bytes": 279240704,
+          "entries": 30402,
           "builds": 1,
-          "reuses": 394
+          "reuses": 404
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-9166ff3ab9fe/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-556eb52861a5/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

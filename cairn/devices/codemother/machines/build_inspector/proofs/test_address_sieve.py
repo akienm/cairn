@@ -24,7 +24,11 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-PROOF_TIMEOUT_S = 900  # tooth 9 walks the live corpus; measured 153 s on 2026-10-13, over the 120 s default (ticket 8383a32d20c5)
+PROOF_TIMEOUT_S = 300  # tooth 9 walks the live corpus by ONE sieve: 40 s whole proof on 2026-12-17 (ticket 68327f31404b);
+#   it was 900 while tooth 9 ran a whole-repo inspect(): 153 s on 2026-10-13 (ticket 8383a32d20c5), 854 s on 2026-12-17
+
+_T9 = '9 — THE LIVE CORPUS, BY INVARIANT AND NEVER BY COUNT. Today it is zero; the point of'
+PROVES = {"68327f31404b": {"1": _T9, "2": _T9}}
 
 class _Teeth:
     """Announce-style teeth for a monolithic proof (ticket 77f15efd5a96): the proof is one
@@ -57,7 +61,8 @@ tooth = _Teeth()
 _REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent.parent.parent.parent
 sys.path.insert(0, str(_REPO_ROOT))
 
-from cairn.devices.codemother.machines.build_inspector.inspector import SIEVES, inspect  # noqa: E402
+from cairn.devices.codemother.machines.build_inspector.inspector import (  # noqa: E402
+    SIEVES, device_census, inspect)
 from cairn.tools.scratch.scratch import scratch_dir  # noqa: E402
 
 _SIEVE = "address_is_resolved_never_spelled"
@@ -185,13 +190,26 @@ def main() -> None:
     #     the seat is that it stops being zero the moment somebody spells one. So what is
     #     asserted is that the sieve RAN against every real component, and that anything it
     #     caught names a file that exists on disk.
+    #     ONE SIEVE, NOT THE NEST (ticket 68327f31404b): a whole-repo inspect() shakes every
+    #     sieve and cost 854 s wall / 861 s cpu on 2026-12-17 (153 s on 2026-10-13), past this
+    #     proof's 900 s budget, so the tooth timed out and sealed nothing. The sieve under test
+    #     is shaken over every live census row exactly as _inspect's fire() calls it,
+    #     SIEVES[name](row, root / row["dir"]), and costs ~6 s; tooth 8 keeps proving the seat
+    #     is in the nest the whole-repo sweep runs.
     tooth('9 — THE LIVE CORPUS, BY INVARIANT AND NEVER BY COUNT. Today it is zero; the point of')
-    live = inspect()
-    for comp, scores in live["gradation"].items():
-        assert _SIEVE in scores, \
-            f"the sieve did not run against {comp} — absent means not-shaken, and a " \
+    live_root = _REPO_ROOT / "cairn"
+    rows = device_census(root=live_root)["measured"]["components"]
+    assert rows, "the live census measured no component — a sweep over nothing passes everything"
+    live_findings = []
+    for row in rows:
+        comp_dir = live_root / row["dir"]
+        assert comp_dir.is_dir(), f"the census row names no directory: {row['dir']}"
+        caught = SIEVES[_SIEVE](row, comp_dir)
+        assert isinstance(caught, list), \
+            f"the sieve did not run against {row['dir']} — absent means not-shaken, and a " \
             "component silently exempt from a gate is the vacuous green"
-    for f in live["findings"]:
+        live_findings += caught
+    for f in live_findings:
         if f["method"] != _SIEVE:
             continue
         if "refusal" in f["values"]:

@@ -4,6 +4,20 @@
 # No arguments keeps this launcher's own face: the device, its class, and its pending mail.
 set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"/../../../../.. && pwd)"
+# `cairn cc read [N|all]` reads the oldest N certifications (default 5) and keeps them in the read
+# berth, ledgered (ticket 0319b5806020). It reads the mailbox from disk, as the face does.
+if [ "${1:-}" = read ]; then
+  exec python3 -c "
+import sys; sys.path.insert(0, '$REPO_ROOT')
+from cairn.devices.cc.shim import CCShim
+arg = sys.argv[1] if len(sys.argv) > 1 else '5'
+limit = None if arg == 'all' else int(arg)
+got = CCShim.read_mail(limit=limit)
+for m in got:
+    print(f'  - {CCShim.mail_line(m)}')
+print(f'read: {len(got)} · unread: {CCShim.mail_count()}')
+" "${@:2}"
+fi
 if [ $# -gt 0 ]; then
   exec python3 -c "
 import sys; sys.path.insert(0, '$REPO_ROOT')
@@ -20,5 +34,5 @@ print(f'device: {shim.device_id}')
 print(f'class:  cairn/devices/cc/')
 print(f'pending mail: {shim.mail_count()}')
 for m in shim.pending_mail(limit=5):
-    print(f'  - {m.get(\"subject\", m.get(\"path\", \"?\"))}')
+    print(f'  - {CCShim.mail_line(m)}')
 "

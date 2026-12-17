@@ -35,6 +35,8 @@ from cairn.tools.windowless_spawn.windowless_spawn import detached_kwargs
 
 _INSTANCE_ROOT = address.instance_path("cc", 0)
 _MAIL_DIR = _INSTANCE_ROOT / "mail"
+# The read berth: a message CC has read moves here unchanged, out of the unread mailbox (0319b5806020).
+_READ_DIR = _INSTANCE_ROOT / "mail_read"
 _LEDGER = _INSTANCE_ROOT / "mail_ledger.jsonl"
 # Claude Code writes one <pid>.json per running session here (name, status idle|busy).
 # It is Claude Code's internal record, so it is read defensively and never written.
@@ -237,6 +239,46 @@ class CCShim(BaseShim):
             except (json.JSONDecodeError, OSError):
                 continue
         return messages
+
+    @staticmethod
+    def read_mail(mail_dir: Path | str | None = None, read_dir: Path | str | None = None,
+                  limit: int | None = None, ledger: Path | str | None = None) -> list[dict]:
+        """Read the first ``limit`` pending messages in name order (all when None) and keep them
+        (ticket 0319b5806020): each moves unchanged into the read berth and is ledgered
+        ``consumed`` with ``how: read``, the line the mail probe counts. A message that will not
+        parse stays where it is and is not ledgered. consume_mail, which deletes, is untouched."""
+        d = Path(mail_dir) if mail_dir else _MAIL_DIR
+        r = Path(read_dir) if read_dir else _READ_DIR
+        if not d.is_dir():
+            return []
+        messages = []
+        for p in sorted(d.glob("msg-*.json")):
+            if limit is not None and len(messages) >= limit:
+                break
+            try:
+                record = json.loads(p.read_text())
+            except (json.JSONDecodeError, OSError):
+                continue
+            if not isinstance(record, dict):
+                continue
+            r.mkdir(parents=True, exist_ok=True)
+            os.replace(p, r / p.name)
+            messages.append(record)
+            _ledger({"event": "consumed", "id": record.get("id", p.stem), "how": "read",
+                     "at": datetime.now(timezone.utc).isoformat(),
+                     "session": os.environ.get("CLAUDE_CODE_SESSION_ID", "")}, ledger)
+        return messages
+
+    @staticmethod
+    def mail_line(record: dict) -> str:
+        """One line for a message (ticket 0319b5806020): a certification names its ticket,
+        component and crossing; any other record shows its subject, else its id."""
+        env = record.get("envelope") if isinstance(record.get("envelope"), dict) else {}
+        body = env.get("body") if isinstance(env.get("body"), dict) else {}
+        if env.get("verb") == "certified" and body.get("ticket"):
+            return (f"certified {body.get('ticket')} {body.get('component', '?')} "
+                    f"{body.get('from', '?')} -> {body.get('to', '?')}")
+        return str(record.get("subject") or record.get("id") or record.get("path") or "?")
 
     @staticmethod
     def consume_mail(mail_dir: Path | str | None = None) -> list[dict]:

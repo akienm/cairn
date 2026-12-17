@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_dataref_reads_db.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-16T17:57:49",
+    "caller": "cairn test",
+    "date": "2026-12-16T17:58:05",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.566,
+      "wall_s": 0.565,
       "stdout_tail": "  PASS  a_column_reads_as_text\n  PASS  a_json_column_is_walked\n  PASS  a_secret_masks_and_reads_fresh\n  PASS  a_miss_names_its_address\n  PASS  the_only_way_in_is_the_client\n  PASS  the_charter_names_the_db_scheme\nGREEN: every tooth passed",
       "stderr_tail": "",
       "teeth_green": [
@@ -20,7 +20,7 @@
         "every tooth passed"
       ],
       "teeth_red": [],
-      "test": "test-efa04a2b1211",
+      "test": "test-c49ade8f6e87",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -46,12 +46,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-efa04a2b1211",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c49ade8f6e87",
       "scans": [
         "cairn/tools/dataref/intention+why.json"
       ],
@@ -71,7 +72,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1009069-srmdhepq/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1009529-j32eun1u/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -89,7 +90,7 @@
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-efa04a2b1211/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c49ade8f6e87/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

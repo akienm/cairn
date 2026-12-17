@@ -30,6 +30,7 @@ PROOF_TIMEOUT_S = 60
 
 PROVES = {
     "e294add8df87": {"1": "test_the_live_overlay_loads_and_names_a_host_with_an_endpoint"},
+    "617d9557e702": {"1": "test_the_live_overlay_loads_and_names_a_host_with_an_endpoint"},
 }
 
 
@@ -45,8 +46,8 @@ def test_the_live_overlay_loads_and_names_a_host_with_an_endpoint():
     hollow = {name: h for name, h in hosts.items()
               if not (isinstance(h, dict) and isinstance(h.get("endpoint"), str) and h["endpoint"].strip())}
     assert not hollow, f"hosts in {path} with no endpoint: {sorted(hollow)}"
+    print("ok test_the_live_overlay_loads_and_names_a_host_with_an_endpoint")
 
 
 if __name__ == "__main__":
     test_the_live_overlay_loads_and_names_a_host_with_an_endpoint()
-    print("green")

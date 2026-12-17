@@ -103,7 +103,8 @@ def test_the_cc_face_counts_every_message_and_shows_five():
     _mailbox(home / ".cairn" / "devices" / "cc" / "0" / "mail", good=5)
     env = {k: v for k, v in os.environ.items()}
     env["HOME"] = str(home)
-    got = subprocess.run(["bash", str(_FACE)], capture_output=True, text=True, env=env, timeout=60)
+    from cairn.tools.base.script_argv import bash_script_argv
+    got = subprocess.run(bash_script_argv(_FACE), capture_output=True, text=True, env=env, timeout=60)
     assert got.returncode == 0, f"the face exited {got.returncode}: {got.stderr[-600:]}"
     lines = got.stdout.splitlines()
     assert f"pending mail: {_N}" in lines, (

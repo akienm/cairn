@@ -18,7 +18,9 @@ live table. Every unit and child a tooth starts is stopped in its finally, the u
      is open, a request is in flight, an ask is unanswered, an envelope is undelivered, or a
      shim held by spec is wired — and exits 'idle' once each is released. Then a RemoteBus
      handle opened before an idle exit respawns a bus at the same home, and a re-held fixture
-     echo (bus_proof_echo, never a real device) is answered by the new pid;
+     echo (bus_proof_echo, never a real device) is answered by the new pid. Held past N, each
+     bus says what it stands on; each hold is timed from the driver's arm and each exit from its
+     release, and one guard arms late on purpose (ticket b4eac45bcf4d);
   3. test_n_is_read_not_guessed: with CAIRN_BUS_IDLE_S unset N is 1800 (a bus so served is
      still up past 3 s), and every stop record (idle, signal, verb) carries idle_s_max.
 
@@ -28,9 +30,11 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import signal
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -42,6 +46,9 @@ PROVES = {"c234aae2c0b9": {
     "1": "test_a_scratch_bus_with_nothing_open_ends_itself",
     "2": "test_nothing_standing_is_lost_across_an_idle_exit",
     "3": "test_n_is_read_not_guessed",
+}, "b4eac45bcf4d": {
+    "1": "test_nothing_standing_is_lost_across_an_idle_exit",
+    "2": "test_a_live_bus_never_idles",
 }}
 
 _MODULE = "cairn.devices.cairn.machines.bus"
@@ -50,15 +57,28 @@ _START_S = 30.0
 _EXIT_S = 30.0
 _N = 2.0
 _HOLD_S = 3 * _N   # a guard holds the bus this long: well past N
+_POLL_S = 0.05     # how often _answering looks for bus.sock: the proof sees it up to this late
+# A SLOW ARM (ticket b4eac45bcf4d). The wired guard's reds (every sealed reseal from 2026-12-14
+# 10:26, 5 of 5; 0 of 85 bare loops) all carried "armed" and "released" and no idle line, ~28 s
+# longer than a green: the arm (hold_class -> a shim's start -> ensure_ground_loop, which under
+# the tester's seal asks systemd with 30 s timeouts) ate the window the guard counted from the
+# first answer. A guard now times the exit from the release, and one guard arms this late on
+# purpose with a window shorter than the delay, so a clock counted from the answer reds again.
+_SLOW_ARM_S = 8.0
+_SLOW_EXIT_S = 5.0
+# What a bus held past N says it is standing on (server._standing), per guard mode.
+_STANDING = {"flight": "request(s) in flight", "asked": "ask(s) unanswered",
+             "pending": "envelope(s) undelivered", "wired": "held by spec and wired: bus_proof_echo"}
 
 # serve() at a scratch home over a throwaway table. mode 'none' serves as it is; any other
 # mode arms one standing thing before serve_forever and releases it after _HOLD_S, so the
 # bus's own exit, after the release and not before, is the guard's measurement.
 _DRIVER = r"""
-import sys, threading
+import sys, threading, time
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
 home, mode, scratch, hold = Path(sys.argv[2]), sys.argv[3], sys.argv[4] == "1", float(sys.argv[5])
+arm_delay = float(sys.argv[6]) if len(sys.argv) > 6 else 0.0
 from cairn.devices.cairn.machines.bus import server
 from cairn.devices.cairn.machines.bus.bus import BusDevice
 ECHO = "cairn.devices.cairn.machines.bus.proofs.bus_proof_echo:BusProofEchoShim"
@@ -86,12 +106,16 @@ def arm(srv):
     return None
 
 def forever(self, poll_interval=0.5):
+    began = time.monotonic()
     for th in threading.enumerate():
         if th.name == "bus-backlog":
             th.join(30)   # the start's backlog pass first: nothing it does touches what is armed
+    if arm_delay:
+        time.sleep(arm_delay)   # a slow arm on purpose (b4eac45bcf4d): the window opens at the release
     release = arm(self)
     if release is not None:
-        print(f"driver: armed {mode}", file=sys.stderr, flush=True)
+        print(f"driver: armed {mode} {time.monotonic() - began:.2f}s after serving", file=sys.stderr,
+              flush=True)
         def _let_go():
             release()
             print(f"driver: released {mode}", file=sys.stderr, flush=True)
@@ -130,16 +154,16 @@ def _stops(home: Path) -> list[dict]:
     return [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
 
 
-def _answering(proc: subprocess.Popen, home: Path) -> float:
+def _answering(proc: subprocess.Popen, home: Path, said: "_Said | None" = None) -> float:
     """Wait for bus.sock; returns the monotonic moment it appeared."""
     deadline = time.monotonic() + _START_S
     while time.monotonic() < deadline:
         if (home / "bus.sock").exists():
             return time.monotonic()
         if proc.poll() is not None:
-            raise AssertionError(f"the bus exited {proc.returncode} before it answered: "
-                                 f"{proc.stdout.read()[-800:]}")
-        time.sleep(0.05)
+            out = said.text() if said is not None else proc.stdout.read()
+            raise AssertionError(f"the bus exited {proc.returncode} before it answered: {out[-800:]}")
+        time.sleep(_POLL_S)
     raise AssertionError(f"no bus.sock at {home} within {_START_S:.0f}s")
 
 
@@ -150,10 +174,11 @@ def _serve(home: Path, n: float | None) -> subprocess.Popen:
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 
 
-def _driven(home: Path, mode: str, *, scratch: bool, n: float | None) -> subprocess.Popen:
+def _driven(home: Path, mode: str, *, scratch: bool, n: float | None,
+            arm_delay: float = 0.0) -> subprocess.Popen:
     return subprocess.Popen(
         [sys.executable, "-c", _DRIVER, str(_REPO), str(home), mode, "1" if scratch else "0",
-         str(_HOLD_S)],
+         str(_HOLD_S), str(arm_delay)],
         cwd=str(_REPO), env=_env(home, n), stdin=subprocess.DEVNULL,
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 
@@ -166,6 +191,46 @@ def _ended(proc: subprocess.Popen, within: float) -> tuple[int, str]:
         out, _ = proc.communicate()
         raise AssertionError(f"the bus did not exit within {within:.0f}s: {out[-800:]}")
     return proc.returncode, out
+
+
+class _Said:
+    """A driven bus's output, read as it comes, so a guard can wait on what the driver said
+    (ticket b4eac45bcf4d): the hold is timed from "armed" and the exit from "released"."""
+
+    def __init__(self, proc: subprocess.Popen):
+        self.proc, self.lines = proc, []
+        self._reader = threading.Thread(target=self._read, daemon=True)
+        self._reader.start()
+
+    def _read(self) -> None:
+        for line in self.proc.stdout:
+            self.lines.append(line)
+
+    def text(self) -> str:
+        return "".join(self.lines)
+
+    def wait(self, what: str, within: float) -> None:
+        deadline = time.monotonic() + within
+        while time.monotonic() < deadline:
+            if what in self.text():
+                return
+            if self.proc.poll() is not None and not self._reader.is_alive():
+                break
+            time.sleep(_POLL_S)
+        if what not in self.text():
+            raise AssertionError(f"no {what!r} within {within:.0f}s: {self.text()[-800:]}")
+
+    def ended(self, within: float) -> tuple[int, str]:
+        try:
+            rc = self.proc.wait(timeout=within)
+        except subprocess.TimeoutExpired:
+            self.proc.kill()
+            self.proc.wait()
+            self._reader.join(10)
+            raise AssertionError(f"the bus did not exit within {within:.0f}s of the release: "
+                                 f"{self.text()[-800:]}")
+        self._reader.join(10)
+        return rc, self.text()
 
 
 def _reap(proc: subprocess.Popen) -> None:
@@ -198,7 +263,10 @@ def test_a_scratch_bus_with_nothing_open_ends_itself():
         rc, out = _ended(proc, _N + _EXIT_S)
         lived = time.monotonic() - at
         assert rc == 0, f"an idle exit is a clean exit, got {rc}: {out[-800:]}"
-        assert lived >= _N, f"the bus exited {lived:.2f}s after it answered, before N={_N}"
+        # The proof sees bus.sock up to one poll after the bus starts its idle clock, so its
+        # own clock may read up to _POLL_S short (measured 1.99 s, 2026-12-16, b4eac45bcf4d);
+        # the exact bound is the bus's own idle_s >= N, which _idle_line reads below.
+        assert lived >= _N - _POLL_S, f"the bus exited {lived:.2f}s after it answered, before N={_N}"
         line = _idle_line(home, out, _N)
         assert float(line.get("idle_s_max") or 0) >= _N, f"idle_s_max below N: {line!r}"
         assert "idle" in out and "nothing open or standing" in out, f"no idle line in the bus log: {out[-600:]}"
@@ -228,18 +296,24 @@ def test_a_live_bus_never_idles():
         _reap(proc)
 
 
-def _guard(mode: str) -> None:
-    """One standing thing keeps a short-N scratch bus up past N; released, the bus idles out."""
+def _guard(mode: str, *, arm_delay: float = 0.0, exit_s: float = _EXIT_S) -> None:
+    """One standing thing keeps a short-N scratch bus up past N, and the bus says what it stands
+    on; released, the bus idles out. The hold is timed from the driver's "armed" and the exit
+    from its "released" (ticket b4eac45bcf4d): how long a start or an arm takes is not the
+    bus's idle exit, and a window counted from the first answer measured both."""
     home = _home(f"guard-{mode}")
-    proc = _driven(home, mode, scratch=True, n=_N)
+    proc = _driven(home, mode, scratch=True, n=_N, arm_delay=arm_delay)
+    said = _Said(proc)
     try:
-        _answering(proc, home)
+        _answering(proc, home, said)
+        said.wait(f"driver: armed {mode}", _START_S + arm_delay)
         time.sleep(_HOLD_S - 1.0)   # past N by 2N, and before the release
-        assert proc.poll() is None, (
-            f"[{mode}] the bus exited while it stood: {proc.stdout.read()[-800:]}")
+        assert proc.poll() is None, f"[{mode}] the bus exited while it stood: {said.text()[-800:]}"
         assert _stops(home) == [], f"[{mode}] a stop while it stood: {_stops(home)!r}"
-        rc, out = _ended(proc, 1.0 + _N + _EXIT_S)
-        assert f"driver: released {mode}" in out, f"[{mode}] never released: {out[-800:]}"
+        said.wait(f"driver: released {mode}", _START_S)
+        rc, out = said.ended(1.0 + _N + exit_s)
+        assert re.search(rf"standing: .*{re.escape(_STANDING[mode])}", out), (
+            f"[{mode}] held past N, the bus never said what it stood on: {out[-800:]}")
         line = _idle_line(home, out, _N)
         assert rc == 0, f"[{mode}] rc {rc}: {line!r}"
     finally:
@@ -308,7 +382,8 @@ def _respawn() -> None:
 
 def test_nothing_standing_is_lost_across_an_idle_exit():
     _open_connection_guard()
-    for mode in ("flight", "asked", "pending", "wired"):
+    _guard("flight", arm_delay=_SLOW_ARM_S, exit_s=_SLOW_EXIT_S)   # a window from the answer reds
+    for mode in ("asked", "pending", "wired"):
         _guard(mode)
     _respawn()
 

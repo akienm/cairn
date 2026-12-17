@@ -11,6 +11,10 @@ when it is a validations/*.json the ticket's plan names, or the validation besid
 (proofs/<stem>.py -> validations/<stem>.json); the plan is the ticket's top-level writes_to, every
 decision's writes_to and bounds.in. Source, a proof included, is never selected: it lands by its own
 hand's commit. The shared journal rides along only when a validation is selected.
+
+After PROVED, close.sh re-runs the reds the ticket names (bin/cairn test --reseal --named-by, c8b95b8c8dae) and
+passes the proofs it ran as further arguments: each one's seal joins the selection when it is dirty, plan
+or no plan, because that run wrote it. A proof may be named absolute; it is read against the house.
 """
 from __future__ import annotations
 
@@ -79,22 +83,25 @@ def seals_of(paths: set[str]) -> set[str]:
     return out
 
 
-def own_paths(tid: str, commons: str) -> list[str]:
+def own_paths(tid: str, commons: str, resealed: list[str] | tuple[str, ...] = ()) -> list[str]:
     plan = _plan(tid, commons)
     if plan is None:
         return []
     dirty = _dirty()
-    own = sorted(seals_of(_named(plan)) & dirty)
+    here = os.getcwd()
+    ran = {os.path.relpath(p, here).replace(os.sep, "/") if os.path.isabs(p) else p for p in resealed}
+    own = sorted((seals_of(_named(plan)) | seals_of(ran)) & dirty)
     if own and JOURNAL in dirty:
         own.append(JOURNAL)
     return own
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) != 2 or not argv[0]:
-        print("usage: house_paths.py <ticket id> <commons>   (cwd = the cairn house tree)", file=sys.stderr)
+    if len(argv) < 2 or not argv[0]:
+        print("usage: house_paths.py <ticket id> <commons> [resealed proof ...]   (cwd = the cairn house tree)",
+              file=sys.stderr)
         return 2
-    for p in own_paths(argv[0], argv[1]):
+    for p in own_paths(argv[0], argv[1], argv[2:]):
         print(p)
     return 0
 

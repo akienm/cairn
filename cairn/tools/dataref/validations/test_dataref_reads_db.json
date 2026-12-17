@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_dataref_reads_db.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-16T17:58:05",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-17T03:40:45",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.565,
+      "wall_s": 0.56,
       "stdout_tail": "  PASS  a_column_reads_as_text\n  PASS  a_json_column_is_walked\n  PASS  a_secret_masks_and_reads_fresh\n  PASS  a_miss_names_its_address\n  PASS  the_only_way_in_is_the_client\n  PASS  the_charter_names_the_db_scheme\nGREEN: every tooth passed",
       "stderr_tail": "",
       "teeth_green": [
@@ -20,7 +20,7 @@
         "every tooth passed"
       ],
       "teeth_red": [],
-      "test": "test-c49ade8f6e87",
+      "test": "test-bf7abbd7ed02",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -46,13 +46,12 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c49ade8f6e87",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-bf7abbd7ed02",
       "scans": [
         "cairn/tools/dataref/intention+why.json"
       ],
@@ -66,13 +65,13 @@
       "reached": {
         "cairn/devices/db_domain": "009f2de1ff9d4c5a3e2773d1bf62a3761e32c6bace9533fa4cf44381b16a8b73",
         "cairn/devices/db_domain/tools/client": "d6a60d6e9c979f25991c8f3aaf617fba495a8e3e738a14abcccf06fc676d829c",
-        "cairn/devices/tester": "becfcc62433b6d4a0946ff7df94a2947655c61231f9a141a45f965f1c57a607f",
-        "cairn/tools/base": "e92f8a59179b571dfdb21e506fa9fd43310bc8dcec6294dc867a8c4adf994e19"
+        "cairn/devices/tester": "46bf96616882d3f3c29c2a994542a8228877b1034b477a696f29ea1ac8a3471b",
+        "cairn/tools/base": "1663fcef4400ebd144eb6f0a4410e1eb231a12dea168e224ac0f9760b337e805"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1009529-j32eun1u/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1178562-9p5rx4q2/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -81,16 +80,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 197767282,
-          "disk_bytes": 265916416,
-          "entries": 27149,
+          "bytes": 200354105,
+          "disk_bytes": 279248896,
+          "entries": 30402,
           "builds": 1,
-          "reuses": 0
+          "reuses": 969
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c49ade8f6e87/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-bf7abbd7ed02/sealed"
       },
       "hollow": {
         "d46b6964c093": {
@@ -102,9 +101,6 @@
           }
         }
       },
-      "hollow_fingerprint": {
-        "d46b6964c093": "d404287c11b38f90ee1aeca82a4a17ba0d02a95cf85811e83794ec24a8642d5b"
-      },
       "hollow_anchor": {
         "d46b6964c093": {
           "anchor_rule": "journal",
@@ -114,6 +110,9 @@
           "verdict": "green",
           "reasons": []
         }
+      },
+      "hollow_fingerprint": {
+        "d46b6964c093": "d404287c11b38f90ee1aeca82a4a17ba0d02a95cf85811e83794ec24a8642d5b"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

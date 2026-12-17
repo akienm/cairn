@@ -9,9 +9,19 @@ One tooth per numbered falsifier clause:
 
   1. fifty finds over one keyed leaf ask the catalog for its columns at most once.
   2. find's median over a 300-node keyed leaf is at most 4x a store.read of the same leaf by key.
-  3. a name a scratch keyed leaf held, reused by a vectored scratch leaf after the first drops, is
-     refused by find with WalkRefused.
+  3. a scratch keyed leaf takes its remembered shape with it when it drops. (Re-aimed by ticket
+     1ab37721c46f: the tooth used to re-create the dropped name as a vectored leaf and ask find
+     to refuse it, and since ticket d575633a4bc3 a dropped scratch name is a tombstone that is
+     never minted again, so that scenario can no longer arise; what it guarded, that no shape
+     outlives its leaf, is asserted on the memory itself. Approved by the orchestrator for
+     Akien, 2026-12-17.)
   4. the charter beside trees.py says find remembers a keyed table's shape.
+
+And for ticket 1ab37721c46f:
+
+  1. (clause 3 above, re-aimed.)
+  2. a dropped scratch name minted again through scratch_leaf is refused with store's named
+     OwnershipError citing d575633a4bc3, never a raw UniqueViolation on cairn_scratch_pkey.
 
 Requires the db_domain provisioning; every leaf is scratch, and its nodes are forgotten before it
 drops.
@@ -36,8 +46,11 @@ if str(_REPO_ROOT) not in sys.path:
 PROVES = {"fe263b21cece": {
     "1": "fifty_finds_ask_the_shape_at_most_once",
     "2": "a_keyed_find_is_within_four_reads",
-    "3": "a_reused_name_is_judged_by_its_new_shape",
+    "3": "a_dropped_leaf_takes_its_remembered_shape_with_it",
     "4": "the_charter_names_the_remembered_shape",
+}, "1ab37721c46f": {
+    "1": "a_dropped_leaf_takes_its_remembered_shape_with_it",
+    "2": "a_dropped_name_minted_again_is_refused_by_name",
 }}
 
 # The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
@@ -117,7 +130,18 @@ def a_keyed_find_is_within_four_reads():
     assert find <= 4 * read, f"find {find:.3f} ms is more than 4x the read {read:.3f} ms"
 
 
-def a_reused_name_is_judged_by_its_new_shape():
+def a_dropped_leaf_takes_its_remembered_shape_with_it():
+    t = _trees()
+    with t.scratch_leaf("kfdrop", keyed=True) as table:
+        t.deposit_keyed(f"testing {_RUN}: the keyed tenant of a dropped leaf", f"d-{_RUN}",
+                        PROV, table=table, owner=t.OWNER)
+        assert len(t.find(f"d-{_RUN}", table=table)) == 1
+        assert table in t._KEYED, f"find over keyed {table} did not remember its shape"
+        t.forget_leaf(table)
+    assert table not in t._KEYED, f"{table} dropped and its remembered shape stayed behind"
+
+
+def a_dropped_name_minted_again_is_refused_by_name():
     t, store = _trees(), _store()
     name = f"kfreuse_{_RUN}"
     real = store.scratch_name
@@ -125,18 +149,11 @@ def a_reused_name_is_judged_by_its_new_shape():
     try:
         with t.scratch_leaf("kfreuse", keyed=True) as table:
             assert table == name, table
-            t.deposit_keyed(f"testing {_RUN}: the keyed tenant of a reused name", f"r-{_RUN}",
-                            PROV, table=table, owner=t.OWNER)
-            assert len(t.find(f"r-{_RUN}", table=table)) == 1
-            t.forget_leaf(table)
-        with t.scratch_leaf("kfreuse") as table:
-            assert table == name, table
-            try:
-                t.find(f"r-{_RUN}", table=table)
-            except t.WalkRefused:
-                pass
-            else:
-                raise AssertionError("find over the vectored tenant of a reused name was not refused")
+        try:
+            with t.scratch_leaf("kfreuse"):
+                raise AssertionError(f"{name} was dropped and scratch_leaf minted it again")
+        except store.OwnershipError as exc:
+            assert "d575633a4bc3" in str(exc), f"refused, but not by d575's name: {exc}"
     finally:
         store.scratch_name = real
 
@@ -148,7 +165,8 @@ def the_charter_names_the_remembered_shape():
 
 TEETH = [fifty_finds_ask_the_shape_at_most_once,
          a_keyed_find_is_within_four_reads,
-         a_reused_name_is_judged_by_its_new_shape,
+         a_dropped_leaf_takes_its_remembered_shape_with_it,
+         a_dropped_name_minted_again_is_refused_by_name,
          the_charter_names_the_remembered_shape]
 
 

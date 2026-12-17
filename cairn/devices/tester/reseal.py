@@ -698,7 +698,8 @@ def _clear_a_raise_a_green_settles(proof: Path, rel: str, raiser, trouble_root=N
 def reseal(proof_path, *, ruling_id: str | None = None, tester=None, raiser=None,
            skip_settled: bool = False,
            timeout: int = 120, isolation: str | None = None,
-           index_only: bool = False, trouble_root=None, rerun_proven: bool = False) -> dict:
+           index_only: bool = False, trouble_root=None, rerun_proven: bool = False,
+           written=None) -> dict:
     """ONE proof through the ladder. Runs it, then disposes of what the run measured.
 
     Raises ``ResealRefused`` at rung 4 — BEFORE the run, before any write — when the proof
@@ -750,6 +751,15 @@ def reseal(proof_path, *, ruling_id: str | None = None, tester=None, raiser=None
             trail = read_validations(str(proof))
             closure = closure_of(trail[-1]) if trail else None
             dirty = dirty_against_index(os.path.relpath(proof, base), closure, base)
+            # A SEAL THIS SAME RUN WROTE IS NOT A CLOSURE THE COMMIT LACKS (ticket c51bda971407).
+            # Measured 2026-12-16: 12 of 63 red-first lands held the new proof for a sibling's
+            # validation the same hook run had just resealed (and then staged). A new proof has no
+            # seal, so its closure is the whole component root, and an earlier proof's write lands
+            # inside it. ``written`` holds the seals earlier proofs of this run wrote (absolute
+            # paths); stage_clean_seals stages each one whose own closure is clean, so the commit
+            # carries it. Any other dirty file, a seal dirty before the run included, still holds.
+            if written:
+                dirty = [f for f in dirty if str((base / f).resolve()) not in written]
             if dirty:
                 return {"proof": rel, "outcome": "held", "rung": 1, "ran": False,
                         "because": dirty,
@@ -1146,15 +1156,18 @@ def reseal_all(proofs, *, ruling_id: str | None = None, tester=None, raiser=None
                 refusals.append({"proof": _rel(member), "refusal": str(cycle)})
             gone = {id(m) for m in cycle.members}
             proofs = [p for p in proofs if id(p) not in gone]
+    written = set()   # the seals this run wrote, so a later proof's hold does not count them (c51bda971407)
     for proof in proofs:
         try:
             before = hollow_tickets(proof)
             r = reseal(proof, ruling_id=ruling_id, tester=tester, raiser=raiser,
                        skip_settled=skip_settled, timeout=timeout,
                        index_only=index_only, trouble_root=trouble_root,
-                       rerun_proven=rerun_proven)
+                       rerun_proven=rerun_proven, written=written)
             r["hollow_voided"] = voided_hollows(proof, before)
             results.append(r)
+            if r.get("outcome") in ("resealed", "sealed", "red"):
+                written.add(str(Path(validations_path_for(str(proof))).resolve()))
         except ResealRefused as refusal:
             refusals.append({"proof": _rel(proof), "refusal": str(refusal)})
     counts = {}

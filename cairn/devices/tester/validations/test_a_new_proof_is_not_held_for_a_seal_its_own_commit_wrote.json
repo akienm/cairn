@@ -2,22 +2,23 @@
   {
     "claim": "proof test_a_new_proof_is_not_held_for_a_seal_its_own_commit_wrote.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-16T18:49:01",
+    "date": "2026-12-16T18:53:09",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "red",
     "evidence": {
       "returncode": 1,
-      "wall_s": 0.535,
-      "stdout_tail": "  ok   test_a_dirty_file_the_run_did_not_write_still_holds_the_new_proof\n                                                                       [100%]\n=================================== FAILURES ===================================\n___ test_a_new_proof_behind_a_sibling_the_run_resealed_is_sealed_and_staged ____\n\n    def test_a_new_proof_behind_a_sibling_the_run_resealed_is_sealed_and_staged():\n        repo = _red_first_commit()\n        out, fake = _hook_run(repo)\n        assert out[\"refusals\"] == [], out[\"refusals\"]\n        assert fake.ran[0] == \"test_a_scan.py\", f\"the sibling must run first, as in the measured holds: {fake.ran}\"\n        new = _outcome(out, _NEW)\n>       assert new[\"outcome\"] != \"held\", (\n            f\"the new proof was held for the seal its own run wrote: {new.get('because')}\")\nE       AssertionError: the new proof was held for the seal its own run wrote: ['widget/validations/test_a_scan.json']\nE       assert 'held' != 'held'\n\ntest_a_new_proof_is_not_held_for_a_seal_its_own_commit_wrote.py:147: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_new_proof_is_not_held_for_a_seal_its_own_commit_wrote.py::test_a_new_proof_behind_a_sibling_the_run_resealed_is_sealed_and_staged\n1 failed, 1 passed in 0.19s",
+      "wall_s": 0.646,
+      "stdout_tail": "                    # POSIX _communicate already populated the output so\n                    # far into the TimeoutExpired exception.\n                    process.wait()\n                raise\n            except:  # Including KeyboardInterrupt, communicate handled that.\n                process.kill()\n                # We don't call process.wait() as .__exit__ does that for us.\n                raise\n            retcode = process.poll()\n            if check and retcode:\n>               raise CalledProcessError(retcode, process.args,\n                                         output=stdout, stderr=stderr)\nE               subprocess.CalledProcessError: Command '['git', '-C', '/tmp/cairn-redfirst-scratch.4026531836-1077050-kcyx2l02/repo', 'add', '--', '.artifact-journal.jsonl']' returned non-zero exit status 128.\n\n/usr/lib/python3.14/subprocess.py:578: CalledProcessError\n----------------------------- Captured stderr call -----------------------------\nfatal: pathspec '.artifact-journal.jsonl' did not match any files\n=========================== short test summary info ============================\nFAILED test_a_new_proof_is_not_held_for_a_seal_its_own_commit_wrote.py::test_a_new_proof_behind_a_sibling_the_run_resealed_is_sealed_and_staged\n1 failed, 1 passed in 0.29s",
       "stderr_tail": "",
       "teeth_green": [
-        "test_a_dirty_file_the_run_did_not_write_still_holds_the_new_proof"
+        "test_a_dirty_file_the_run_did_not_write_still_holds_the_new_proof",
+        "bytes or a string to the subprocess's stdin.  If you use this argument"
       ],
       "teeth_red": [
         "test_a_new_proof_behind_a_sibling_the_run_resealed_is_sealed_and_staged",
         "test_a_new_proof_is_not_held_for_a_seal_its_own_commit_wrote"
       ],
-      "test": "test-64c23ad59800",
+      "test": "test-bac05aafffb1",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -48,8 +49,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-64c23ad59800",
-      "source_fingerprint": "6c52a676c886df1460c3d7c094ab5d6242a3c0bfeada25b23ca06ed76b7af7f0",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-bac05aafffb1",
+      "source_fingerprint": "aa9077a6cefc48314c4c6501f4b830c13243d5195a9e456d7f04361dbbe58758",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -80,7 +81,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1072206-t5fr8m8a/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1076543-yaj185yu/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -89,22 +90,22 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 197118377,
-          "disk_bytes": 265281536,
+          "bytes": 197120225,
+          "disk_bytes": 265277440,
           "entries": 27154,
           "builds": 1,
-          "reuses": 0
+          "reuses": 4
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-64c23ad59800/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-bac05aafffb1/sealed"
       },
       "reseal_ladder": {
         "proof_sha256": "041e0cf6e312a511d2698479a364cc4edba163cc767765a1b5ed4f607ec300ab",
         "opened": "2026-12-16T18:49:01",
-        "last_red": "2026-12-16T18:49:01",
-        "passes": 1,
+        "last_red": "2026-12-16T18:53:09",
+        "passes": 2,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-a-new-proof-is-not-held-for-a-seal-its-own-commit-wrote",
         "ruling": null

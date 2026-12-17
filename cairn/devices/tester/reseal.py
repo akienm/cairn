@@ -419,6 +419,82 @@ def proofs_touching(staged: list[str], *, root: Path | None = None,
     return out
 
 
+# A RED THE WORLD FIXED IS RE-RUN BY NAME (ticket a52f0742edda). Measured 2026-12-16: bus
+# test_serve_returns_after_its_threads read red ~5 h over a world d575633a4bc3 had fixed, because the
+# settled lane skips a red whose closure has not moved and the fix lay outside that closure. A fix
+# inside the closure already moves the fingerprint; this is the key for one outside it. A ticket's
+# plan and a red seal's tail share an identifier (bus_proc_1766394_1713453607 in both); an
+# identifier is a token of 10+ characters carrying a digit, an underscore, a dot or a slash, and not a
+# date, so plain words never match. Measured over the live house 2026-12-17: at 8+ with dates, d575's
+# plan reached 3 reds through '2026-11-08', 'db_domain' and 'bin/cairn', none of them its fault.
+# And a token MANY tickets carry is the house's vocabulary, not a fault's name: over 2014 plans the
+# fault tokens stood in 1-2 (cairn_scratch_pkey 1, bus_proc_1766394_1713453607 2) and the noise in 24+
+# (inference_domain 115, json.dumps 109, web_server 41), so a token more than HOUSE_WORD_OVER
+# tickets carry selects nothing. Every match is RE-RUN, never re-labelled: its verdict comes from
+# the run.
+HOUSE_WORD_OVER = 10
+_IDENT_TOKEN = re.compile(r"[A-Za-z0-9_./-]+")
+_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+
+def identifiers(text: str) -> set[str]:
+    """The identifier tokens in ``text``: 10+ characters, carrying a digit, ``_``, ``.`` or ``/``,
+    and not a date."""
+    out = set()
+    for tok in _IDENT_TOKEN.findall(text or ""):
+        tok = tok.strip("./-")
+        if (len(tok) >= 10 and any(c.isdigit() or c in "_./" for c in tok)
+                and not _DATE.match(tok)):
+            out.add(tok)
+    return out
+
+
+def ticket_text(doc) -> str:
+    """Every string VALUE a ticket carries, one per line. Keys stay out: a plan's own field names
+    (``writes_to``, ``owning_intention``) are identifiers by shape and name nothing in the world."""
+    if isinstance(doc, dict):
+        return "\n".join(ticket_text(v) for v in doc.values())
+    if isinstance(doc, (list, tuple)):
+        return "\n".join(ticket_text(v) for v in doc)
+    return doc if isinstance(doc, str) else ""
+
+
+def house_words(texts, *, over: int = HOUSE_WORD_OVER) -> set[str]:
+    """The identifiers more than ``over`` of ``texts`` carry: vocabulary, not a fault's name."""
+    from collections import Counter
+    seen = Counter()
+    for t in texts:
+        seen.update(identifiers(t))
+    return {tok for tok, n in seen.items() if n > over}
+
+
+def reds_named_by(text: str, *, root: Path | None = None, common=()) -> list[Path]:
+    """The proofs whose LATEST seal is red and whose red tail (stdout_tail, stderr_tail,
+    teeth_red) carries an identifier ``text`` also carries and ``common`` does not, in
+    seal-path order."""
+    base = Path(root or REPO_ROOT)
+    wanted = identifiers(text) - set(common)
+    out = []
+    if not wanted:
+        return out
+    for val in sorted(base.rglob("validations/*.json")):
+        proof = val.parent.parent / "proofs" / (val.stem + ".py")
+        if not proof.is_file():
+            continue
+        try:
+            trail = read_validations(path=str(val))
+        except (OSError, ValueError):
+            continue
+        last = trail[-1] if isinstance(trail, list) and trail else None
+        if not isinstance(last, dict) or last.get("verdict") != RED:
+            continue
+        ev = last.get("evidence") if isinstance(last.get("evidence"), dict) else {}
+        tail = "\n".join(str(ev.get(k) or "") for k in ("stdout_tail", "stderr_tail", "teeth_red"))
+        if identifiers(tail) & wanted:
+            out.append(proof)
+    return out
+
+
 _TICKET_ID = re.compile(r"[0-9a-f]{12}")
 
 

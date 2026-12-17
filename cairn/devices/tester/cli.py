@@ -46,6 +46,7 @@ invisible while it was being worked around.
     cairn test --reseal                         the four-rung ladder over what git has staged
     cairn test --reseal --ruling <id> <path>    rung 4: reseal over a proof whose bytes moved (id: question, ruling, or ticket)
     cairn test --seal --ruling <id> <path>      rung 4: the same gate, asked by the plain seal
+    cairn test --reseal --named-by <ticket>     re-run the reds whose tail names what the ticket names
     cairn test --reseal-install                 install the pre-commit hook that fires it
     cairn test --exec "<command>"               run any command under the instance seal (exit passes through; 2 when no seal)
     cairn test --drive-a-failed-run <scratch>   a proof killed by its timeout under a scratch instance root
@@ -255,7 +256,30 @@ def _reseal_ladder(args) -> int:
     """
     from cairn.devices.tester import reseal as door
 
-    if args.targets:
+    named_by = getattr(args, "named_by", None)
+    if named_by:
+        # A TICKET NAMES ITS REDS (a52f0742edda): the reds whose tail carries an identifier the
+        # ticket carries, run whatever the settled lane says, because a hand named them.
+        if args.targets:
+            print("reseal: --named-by selects its own proofs; name targets or a ticket, not both.",
+                  file=sys.stderr)
+            return 2
+        from cairn.tools.base.ticket_file import find_ticket, plans, read_ticket
+        plan = find_ticket(named_by)
+        if plan is None:
+            print(f"reseal: --named-by {named_by}: no ticket carries that id; nothing was run.",
+                  file=sys.stderr)
+            return 2
+        def texts():
+            for p in plans():
+                try:
+                    yield door.ticket_text(read_ticket(p))
+                except (OSError, ValueError):
+                    continue
+        proofs = [p.resolve() for p in door.reds_named_by(
+            door.ticket_text(read_ticket(plan)), common=door.house_words(texts()))]
+        scope = f"{len(proofs)} red proof(s) whose tail ticket {named_by} names"
+    elif args.targets:
         proofs = [p.resolve() for p in discover(args.targets)]
         scope = f"{len(proofs)} named proof(s)"
     else:
@@ -270,7 +294,7 @@ def _reseal_ladder(args) -> int:
     # NAMED TARGETS ALWAYS RUN. No targets is the hook, and the hook is the automatic
     # caller Law 1 is about; a hand that types a proof name is asking for that proof.
     outcome = door.reseal_all(proofs, ruling_id=args.ruling, timeout=args.timeout,
-                              skip_settled=not args.targets, index_only=bool(args.stage))
+                              skip_settled=not (args.targets or named_by), index_only=bool(args.stage))
     for r in outcome["results"]:
         if r["outcome"] == "unchanged":
             if not args.quiet:
@@ -611,6 +635,9 @@ def main(argv: list[str] | None = None) -> int:
              "lists the proof, or a code-seam whose PROVES names it; either way the proof must "
              "name the ticket and every tooth it removed",
     )
+    ap.add_argument("--named-by", metavar="TICKET", dest="named_by",
+                    help="with --reseal: re-run every proof sealed red whose red tail carries an "
+                         "identifier the ticket's plan carries (ticket a52f0742edda)")
     ap.add_argument("--stage", action="store_true",
                     help="with --reseal: git-add each seal whose whole closure matches the "
                          "index, plus the artifact journal (the pre-commit hook passes this)")

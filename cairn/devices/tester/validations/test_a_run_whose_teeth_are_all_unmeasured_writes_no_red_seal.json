@@ -1,0 +1,138 @@
+[
+  {
+    "claim": "proof test_a_run_whose_teeth_are_all_unmeasured_writes_no_red_seal.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-17T07:15:51",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 17.324,
+      "stdout_tail": "            seal = _last(val)\n>           assert seal[\"verdict\"] == \"owed\", f\"{door}: an all-UNMEASURED run sealed {seal['verdict']!r}, not 'owed'\"\nE           AssertionError: run_proof: an all-UNMEASURED run sealed 'red', not 'owed'\nE           assert 'red' == 'owed'\nE             \nE             - owed\nE             + red\n\ntest_a_run_whose_teeth_are_all_unmeasured_writes_no_red_seal.py:106: AssertionError\n_____________ test_the_tallies_count_owed_apart_from_green_and_red _____________\n\n    def test_the_tallies_count_owed_apart_from_green_and_red():\n>       from cairn.devices.tester.cli import tally_line\nE       ImportError: cannot import name 'tally_line' from 'cairn.devices.tester.cli' (/home/akien/dev/src/cairn/cairn/devices/tester/cli.py)\n\ntest_a_run_whose_teeth_are_all_unmeasured_writes_no_red_seal.py:119: ImportError\n=========================== short test summary info ============================\nFAILED test_a_run_whose_teeth_are_all_unmeasured_writes_no_red_seal.py::test_an_all_unmeasured_run_seals_owed_by_name\nFAILED test_a_run_whose_teeth_are_all_unmeasured_writes_no_red_seal.py::test_the_tallies_count_owed_apart_from_green_and_red\n2 failed, 2 passed in 16.99s",
+      "stderr_tail": "",
+      "teeth_green": [
+        "test_a_run_naming_no_tooth_still_writes_red",
+        "test_a_crashed_run_with_unmeasured_lines_still_writes_red"
+      ],
+      "teeth_red": [
+        "test_an_all_unmeasured_run_seals_owed_by_name",
+        "test_the_tallies_count_owed_apart_from_green_and_red",
+        "test_a_run_whose_teeth_are_all_unmeasured_writes_no_red_seal"
+      ],
+      "test": "test-33132744c5f2",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "eeb5bc5eb11e0b33618679dfaa53e85878d08c3d8acf18d893f0d1cd8751ac67",
+        "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-33132744c5f2",
+      "source_fingerprint": "9ce7dcfafdd1fd93c4cec516ccfb42003e71b597566c2280c223ff3fed8c4031",
+      "fingerprint_closure": [
+        "cairn/devices/tester/__init__.py",
+        "cairn/devices/tester/cli.py",
+        "cairn/devices/tester/conditions.py",
+        "cairn/devices/tester/device.py",
+        "cairn/devices/tester/isolation.py",
+        "cairn/devices/tester/proofs/test_a_run_whose_teeth_are_all_unmeasured_writes_no_red_seal.py",
+        "cairn/devices/tester/reach/sitecustomize.py",
+        "cairn/devices/tester/red_tickets.py",
+        "cairn/devices/tester/reseal.py",
+        "cairn/devices/tester/runs.py",
+        "cairn/devices/tester/scratch_sweep.py",
+        "cairn/devices/tester/working_bytes.py"
+      ],
+      "reached": {
+        "cairn/devices/db_domain": "009f2de1ff9d4c5a3e2773d1bf62a3761e32c6bace9533fa4cf44381b16a8b73",
+        "cairn/devices/db_domain/tools/client": "6d917b95af432e1e60c2a9c53e7a01e3b46c1a7bc68ae6d3cd7fa2f875e5dbe9",
+        "cairn/devices/system_rackmount": "5c783baf8bee93b3fe8df5df08f487fdf7f9caded4811710fdbf647cee903f0f",
+        "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
+        "cairn/devices/trouble": "cfb4ffd8343b38f518c49ca686e8646df0bd14ccb5339401a58316ab17cde11f",
+        "cairn/devices/trouble/tools/store": "9d40f05cf900466122f50118dc7c57848139c4ee35262525d398382ede3c55b0",
+        "cairn/tools/artifact": "dca0036f927ebc1c0bfae7c4d96b269084503a8cabe65a7f8acfc8a682d70f37",
+        "cairn/tools/base": "d78819f3ba60c7ac0245ee847900cfd840900e7ad02526abc41fae7cd8a908be",
+        "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
+        "cairn/tools/proof_coverage": "fac475ab797971ee3a9228aa321204b58e66cf5cd10b8440ff755383023c50d7",
+        "cairn/tools/proof_discovery": "df3d5e971e360eff7d3e9a61ec60660b40c984af77e09bb0c3c131b3f297a3f3",
+        "cairn/tools/scratch": "3e5a340f44a4381031ce2d32206baa7695d0d917276ffd83396205a33bedf449",
+        "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
+        "cairn/tools/validation_store": "30ce1a66e0b258eb2499dbb933a2a930e5a2fe74f19d4c675b13e3e32e5e1c71",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1749868-idkhf4f5/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 15,
+          "paths": [
+            "logs/tester/0/20261217.141535.857961.TesterDevice.run_proof.json",
+            "logs/tester/0/20261217.141539.288065.TesterDevice.run_proof.json",
+            "logs/tester/0/20261217.141542.647430.TesterDevice.run_proof.json",
+            "logs/tester/0/20261217.141546.025814.TesterDevice.run_proof.json",
+            "logs/tester/0/20261217.141549.421806.TesterDevice.run_proof.json",
+            "logs/tester/0/runs/test-0b05eb5afb68/stderr.txt",
+            "logs/tester/0/runs/test-0b05eb5afb68/stdout.txt",
+            "logs/tester/0/runs/test-47ced70fd88e/stderr.txt",
+            "logs/tester/0/runs/test-47ced70fd88e/stdout.txt",
+            "logs/tester/0/runs/test-67b84fe617fd/stderr.txt",
+            "logs/tester/0/runs/test-67b84fe617fd/stdout.txt",
+            "logs/tester/0/runs/test-790cbbdb8262/stderr.txt",
+            "logs/tester/0/runs/test-790cbbdb8262/stdout.txt",
+            "logs/tester/0/runs/test-b6838eb3b0b9/stderr.txt",
+            "logs/tester/0/runs/test-b6838eb3b0b9/stdout.txt"
+          ],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 200664202,
+          "disk_bytes": 279633920,
+          "entries": 30444,
+          "builds": 1,
+          "reuses": 1
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-33132744c5f2/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "eeb5bc5eb11e0b33618679dfaa53e85878d08c3d8acf18d893f0d1cd8751ac67",
+        "opened": "2026-12-17T07:15:51",
+        "last_red": "2026-12-17T07:15:51",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-tester-proofs-test-a-run-whose-teeth-are-all-unmeasured-writes-no-red-seal",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

@@ -4,10 +4,10 @@
 Measured 2026-11-18: on dda0e72b9c67 (an outcomes plan) three `cairn rehearse --decide "FIXME n"`
 calls were refused 'outcomes[3] has no claim' — the symptom of decide's own claimless append —
 and the builder spent a peer round trip learning that a shaped plan answers a FIXME at
-build_inspector's door (inspector.py --answer-fixme, ticket e1d5f00a2b6c).
+the answer door (ticket_log --answer-fixme, ticket e1d5f00a2b6c; moved out of the judge by e4b145028ce4).
 
   (1) decide(step='FIXME 1', writes_to, reads) on an outcomes-plan ticket carrying a fixme list,
-      in a scratch commons, raises Refused naming 'inspector.py --answer-fixme', and the ticket
+      in a scratch commons, raises Refused naming 'ticket_log --answer-fixme', and the ticket
       file's bytes are unchanged;
   (2) the same decide on a decisions-plan ticket still appends its 'FIXME 1' line.
 
@@ -88,7 +88,7 @@ def test_clause_1_an_outcomes_fixme_decide_names_the_answer_door() -> None:
                              writes_to=["proofs/test_x.py"], reads=[])
             ok, detail = False, f"landed {entry}"
         except R.Refused as e:
-            ok, detail = "inspector.py --answer-fixme" in str(e), f"refused: {e}"
+            ok, detail = "ticket_log --answer-fixme" in str(e), f"refused: {e}"
         same = w.ticket.read_bytes() == before
     check("test_clause_1_an_outcomes_fixme_decide_names_the_answer_door", ok and same,
           f"{detail[:600]}; bytes unchanged {same}")

@@ -1,21 +1,22 @@
 [
   {
     "claim": "proof test_a_fixme_answer_commits_through_the_one_writer.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-17T09:56:41",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-17T10:54:22",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 1.335,
-      "stdout_tail": "ok   test_an_answer_under_the_house_is_one_machine_commit_and_leaves_it_clean\nok   test_the_gate_counts_the_committed_answer_and_a_refusal_commits_nothing\n2 passed, 0 failed",
-      "stderr_tail": "emit: e4b1_fixme_fixture_ticket entered FIXME but did not resolve to one ticket file, so its fixme list was not written\nscratch: /tmp/bus-scratch.4026531836-1907442-q_ws7v7u outlived its run under pid 1907512 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-1907442-q_ws7v7u --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-1907442-hl1bbfjq outlived its run under pid 1907535 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "wall_s": 1.417,
+      "stdout_tail": "ok   test_an_answer_under_the_house_is_one_machine_commit_and_leaves_it_clean\nok   test_the_gate_counts_the_committed_answer_and_a_refusal_commits_nothing\nok   test_no_caller_names_the_answer_door_in_the_judge\n3 passed, 0 failed",
+      "stderr_tail": "emit: e4b1_fixme_fixture_ticket entered FIXME but did not resolve to one ticket file, so its fixme list was not written\nscratch: /tmp/bus-scratch.4026531836-7699-9zokk4_w outlived its run under pid 7769 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-7699-9zokk4_w --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-7699-in7wuus4 outlived its run under pid 7794 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
         "test_an_answer_under_the_house_is_one_machine_commit_and_leaves_it_clean",
-        "test_the_gate_counts_the_committed_answer_and_a_refusal_commits_nothing"
+        "test_the_gate_counts_the_committed_answer_and_a_refusal_commits_nothing",
+        "test_no_caller_names_the_answer_door_in_the_judge"
       ],
       "teeth_red": [],
-      "test": "test-77cdae338926",
+      "test": "test-60517a9c0fa0",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -35,20 +36,19 @@
         }
       },
       "conditions": {
-        "proof": "b658305c7aa17bdbd50fcfed0946e28180b2d84e944d9f12008b2688c68bf168",
+        "proof": "e0ef1f29a4c9f2ee809d670c0786f3bed7d15989e419ad5ef9d8f184bf314c1d",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-77cdae338926",
-      "source_fingerprint": "90c08b5fa80b4a700476dafe48d37866c3bbb89faa5a47dfc81592f2f4d4c863",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-60517a9c0fa0",
+      "source_fingerprint": "5021bfe6cf47d02e06ac5590d4f65ed9f0f5390a1699b26199ee140cb2c34d52",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/build_inspector/__init__.py",
         "cairn/devices/codemother/machines/build_inspector/inspector.py",
@@ -92,49 +92,28 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1907418-ztbhauhu/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-7313-8ys68vyq/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 2,
           "paths": [
             "logs/bus.log",
-            "logs/charter/0/20261217.165638.901285.charter_projector_append_entry.append_entry.json"
+            "logs/charter/0/20261217.175419.873839.charter_projector_append_entry.append_entry.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 200720333,
-          "disk_bytes": 279650304,
-          "entries": 30428,
+          "bytes": 200741778,
+          "disk_bytes": 279670784,
+          "entries": 30429,
           "builds": 1,
-          "reuses": 0
+          "reuses": 5
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-77cdae338926/sealed"
-      },
-      "hollow": {
-        "e4b145028ce4": {
-          "cairn/devices/codemother/machines/build_inspector/inspector.py": [
-            "test_an_answer_under_the_house_is_one_machine_commit_and_leaves_it_clean",
-            "test_the_gate_counts_the_committed_answer_and_a_refusal_commits_nothing"
-          ]
-        }
-      },
-      "hollow_fingerprint": {
-        "e4b145028ce4": "90c08b5fa80b4a700476dafe48d37866c3bbb89faa5a47dfc81592f2f4d4c863"
-      },
-      "hollow_anchor": {
-        "e4b145028ce4": {
-          "anchor_rule": "journal",
-          "anchor_journal": "e906e86a28d54f89e9404b9813cefa9c28a11c41",
-          "anchor_first_build": "1c396cb06891f24976865d090a777fa2407e9708",
-          "commit": "e906e86a28d54f89e9404b9813cefa9c28a11c41",
-          "verdict": "green",
-          "reasons": []
-        }
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-60517a9c0fa0/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -2,26 +2,25 @@
   {
     "claim": "proof test_the_house_commons_has_one_writer_reds_every_crossing.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-17T09:49:40",
+    "date": "2026-12-17T11:44:35",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 3.887,
-      "stdout_tail": "  green an_unsigned_commit_after_the_cutover_reds_the_inspection\n  green a_signed_history_reads_green\n  green an_unresolvable_cutover_is_loud\n  green every_crossing_reads_the_one_writer_check\n  RED   the_inspector_reads_the_house_without_reaching_the_bus: AssertionError: the inspector reaches the bus through its imports: ['cairn/tools/bus_client/__init__.py', 'cairn/tools/bus_client/bus_client.py', 'cairn/tools/bus_client/remote.py', 'cairn/tools/bus_client/roster.py', 'cairn/tools/bus_client/tls.py']\n  RED   the_inspector_names_no_device_module: AssertionError: the inspector names a device module: ['from cairn.devices.codemother.tools.commons_client import client as _commons']\n  green the_device_modules_reexport_the_tool\n5 passed, 2 failed out of 7",
+      "returncode": 0,
+      "wall_s": 4.153,
+      "stdout_tail": "  green an_unsigned_commit_after_the_cutover_reds_the_inspection\n  green a_signed_history_reads_green\n  green an_unresolvable_cutover_is_loud\n  green every_crossing_reads_the_one_writer_check\n  green the_inspector_reads_the_house_without_reaching_the_bus\n  green the_inspector_names_no_device_module\n  green the_device_modules_reexport_the_tool\n7 passed, 0 failed out of 7",
       "stderr_tail": "",
       "teeth_green": [
         "an_unsigned_commit_after_the_cutover_reds_the_inspection",
         "a_signed_history_reads_green",
         "an_unresolvable_cutover_is_loud",
         "every_crossing_reads_the_one_writer_check",
+        "the_inspector_reads_the_house_without_reaching_the_bus",
+        "the_inspector_names_no_device_module",
         "the_device_modules_reexport_the_tool"
       ],
-      "teeth_red": [
-        "the_inspector_reads_the_house_without_reaching_the_bus: AssertionError: the inspector reaches the bus through its imports: ['cairn/tools/bus_client/__init__.py', 'cairn/tools/bus_client/bus_client.py', 'cairn/tools/bus_client/remote.py', 'cairn/tools/bus_client/roster.py', 'cairn/tools/bus_client/tls.py']",
-        "the_inspector_names_no_device_module: AssertionError: the inspector names a device module: ['from cairn.devices.codemother.tools.commons_client import client as _commons']"
-      ],
-      "test": "test-aa2547723d0b",
+      "teeth_red": [],
+      "test": "test-ff1933473132",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -52,8 +51,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-aa2547723d0b",
-      "source_fingerprint": "2d0dfb11c06974b754674b298192b6d0e2ff976f451b7021d9936d8ee40bf3d5",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-ff1933473132",
+      "source_fingerprint": "80d1a11bdf4af9177ce0a3834bad9ebcae1cb5fdab55a4aab36b48582f31caed",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/build_inspector/__init__.py",
         "cairn/devices/codemother/machines/build_inspector/inspector.py",
@@ -79,7 +78,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1858823-e95skj9s/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-7313-o8s0ree1/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -88,25 +87,28 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 200688913,
-          "disk_bytes": 279605248,
-          "entries": 30423,
+          "bytes": 200727770,
+          "disk_bytes": 279654400,
+          "entries": 30425,
           "builds": 1,
           "reuses": 54
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-aa2547723d0b/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-ff1933473132/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "d264979e7f106d084ef395fde41eea324fc5c8414e70f802b4cda04a9c4f4f5c",
         "opened": "2026-12-17T09:54:24",
         "last_red": "2026-12-17T09:54:24",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-codemother-machines-build-inspector-proofs-test-the-house-commons-has-one-writer-reds-every-crossing",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-17T11:44:35",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "d264979e7f106d084ef395fde41eea324fc5c8414e70f802b4cda04a9c4f4f5c"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

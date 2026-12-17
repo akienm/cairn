@@ -935,7 +935,7 @@ def decide(ticket: str, step: str, line: str, *, by: str, root: Path | str | Non
     from ``by``. On an outcomes plan (ticket aa3e9a70db47 D6) the lines are ``outcomes``: a line
     with no ``by`` (a migrated one) refuses no author, an outcome that has a claim is not
     rewritten (its claim is judged at build-open), and a new line carries no ``by``. A ``FIXME <k>`` with no live line appends a new line on a
-    decisions plan; on an outcomes plan it is refused naming ``inspector.py --answer-fixme``,
+    decisions plan; on an outcomes plan it is refused naming ``ticket_log --answer-fixme``,
     the door that answers a kick-back there (ticket 7373983f9418). Any 'unlisted: <text>'
     appends a new line. The next pass reads the edited ticket, so a clean pointer goes stale
     by construction.
@@ -1003,8 +1003,8 @@ def decide(ticket: str, step: str, line: str, *, by: str, root: Path | str | Non
             # claimless outcome the shape check would refuse (ticket 7373983f9418)
             k = step.split()[1]
             raise Refused(f"{ticket}'s plan is outcomes-shaped: a FIXME is answered at the "
-                          f"inspector's door, not by a new plan line — python3 "
-                          f"cairn/devices/codemother/machines/build_inspector/inspector.py --answer-fixme {ticket} {k} "
+                          f"answer door, not by a new plan line — python3 -m "
+                          f"cairn.tools.base.ticket_log --answer-fixme {ticket} {k} "
                           f"\"<text>\" --by {by.strip()}; nothing written")
     if target is not None and key == "outcomes" and isinstance(target.get("claim"), str) \
             and target["claim"].strip():

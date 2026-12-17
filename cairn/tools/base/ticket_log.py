@@ -225,3 +225,74 @@ def reconstruct(plan_doc: dict, log: list[dict], state: dict | None = None) -> d
         key = "outcomes" if "outcomes" in doc else "decisions"
         doc[key] = sorted([*doc.get(key, []), *retired], key=lambda d: d.get("n"))
     return doc
+
+
+class FixmeAnswerRefused(ValueError):
+    """``answer_fixme`` refused before writing anything; the message names the lack."""
+
+
+def answer_fixme(ticket: str, n: int, text: str, *, by: str = "cc", house=None,
+                 bus=None) -> dict:
+    """THE FIXME ANSWER DOOR (ticket e1d5f00a2b6c): write ``{text, by, at}`` onto fixme entry
+    ``n`` of ``ticket``, in its STATE file, so a shaped (outcomes) plan answers a kick-back
+    without the decisions line its shape forbids. The inspector's ``crossing_fixme`` counts the
+    answer when its ``at`` is at or after the latest kick-back. Refuses, writing nothing, a
+    ticket that does not resolve, one with no fixme list, an ``n`` outside 1..N and a blank
+    text. Returns the answer written.
+
+    THE ANSWER COMMITS THROUGH THE ONE WRITER (ticket e4b145028ce4): the bytes ride
+    ``commons_client.write``, so under the house commons the answer is the commons machine's one
+    commit (``Commons-Writer: codemother``) and the house is left clean; anywhere else it goes
+    through the artifact door. The bare door wrote and never committed, and a dirty house holds
+    every crossing (measured 2026-12-17 on 1ab37721c46f). The door lived in the inspector until
+    then; it moved here because the inspector is a judge that may reach no bus, and this module
+    is the ticket writer that already does. ``house`` and ``bus`` pass through to the client."""
+    from datetime import timezone
+    from cairn.tools.base import ticket_file as _tf
+    path = _tf.find_ticket(ticket) if isinstance(ticket, str) and ticket.strip() else None
+    if path is None:
+        raise FixmeAnswerRefused(f"no ticket file resolves for {ticket!r}; nothing was written")
+    fixme = _tf.read_ticket(path).get("fixme")
+    if not isinstance(fixme, list) or not fixme:
+        raise FixmeAnswerRefused(f"ticket {ticket!r} has no fixme list to answer; nothing was written")
+    if not (isinstance(n, int) and 1 <= n <= len(fixme)):
+        raise FixmeAnswerRefused(f"ticket {ticket!r} has fixme entries 1..{len(fixme)}, not {n!r}; "
+                                 "nothing was written")
+    if not str(text or "").strip():
+        raise FixmeAnswerRefused(f"a blank answer to FIXME {n} on {ticket!r} answers nothing; "
+                                 "nothing was written")
+    if not isinstance(fixme[n - 1], dict):
+        raise FixmeAnswerRefused(f"fixme entry {n} on {ticket!r} is not an object; nothing was written")
+    answer = {"text": str(text).strip(), "by": str(by or "cc"),
+              "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    fixme = [dict(e) if isinstance(e, dict) else e for e in fixme]
+    fixme[n - 1]["answer"] = answer
+    from cairn.devices.codemother.tools.commons_client import client as commons_client
+    sp, verb, body = _tf.state_write(path, {"fixme": fixme}, verb="answer")
+    commons_client.write(sp, verb, body, f"{ticket}: FIXME {n} answered by {by}", bus=bus, house=house)
+    return answer
+
+
+def _main(argv: list[str]) -> int:
+    import sys
+    if argv[:1] == ["--answer-fixme"]:
+        rest = argv[1:]
+        by = "cc"
+        if "--by" in rest:
+            k = rest.index("--by")
+            by, rest = rest[k + 1], rest[:k] + rest[k + 2:]
+        if len(rest) == 3 and rest[1].isdigit():
+            try:
+                print(json.dumps(answer_fixme(rest[0], int(rest[1]), rest[2], by=by), indent=2))
+            except FixmeAnswerRefused as e:
+                print(f"refused: {e}", file=sys.stderr)
+                return 1
+            return 0
+    print("usage: python3 -m cairn.tools.base.ticket_log --answer-fixme <ticket> <n> <text> "
+          "[--by <who>]", file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    import sys
+    sys.exit(_main(sys.argv[1:]))

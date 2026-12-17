@@ -125,7 +125,7 @@ def _gate(hist: str) -> str | None:
 
 
 def test_a_shaped_ticket_answered_through_the_door_crosses_out():
-    from cairn.devices.codemother.machines.build_inspector.inspector import answer_fixme
+    from cairn.tools.base.ticket_log import answer_fixme  # moved out of the judge (e4b145028ce4)
     hist, _kick = _kicked()
     with _Corpus(_SHAPED, {"fixme": _entries(1)}) as plan:
         before = plan.read_bytes()
@@ -152,7 +152,7 @@ def test_an_entry_answer_counts_only_after_the_latest_kick_back():
 
 
 def test_a_decisions_plans_fixme_n_still_counts():
-    from cairn.devices.codemother.machines.build_inspector.inspector import answer_fixme
+    from cairn.tools.base.ticket_log import answer_fixme  # moved out of the judge (e4b145028ce4)
     hist, kick = _kicked()
     plan = {"title": "a decisions fixture", "falsifier": {"clauses": [{"n": 1, "claim": "c"}]},
             "decisions": [{"n": 1, "step": "FIXME 1", "text": "answered the old way",
@@ -164,7 +164,7 @@ def test_a_decisions_plans_fixme_n_still_counts():
 
 
 def test_the_door_refuses_and_writes_nothing():
-    from cairn.devices.codemother.machines.build_inspector.inspector import FixmeAnswerRefused, answer_fixme
+    from cairn.tools.base.ticket_log import FixmeAnswerRefused, answer_fixme
     for state, n, text, why in (({"fixme": _entries(1)}, 2, "an answer", "entry 2 does not stand"),
                                 ({"fixme": _entries(1)}, 1, "   ", "a blank text"),
                                 ({}, 1, "an answer", "no fixme list")):

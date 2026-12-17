@@ -72,3 +72,9 @@
 - 10.6 COMMANDS: cairn cc -> pending mail count; cairn cc superclaude (shortcut:
   cairn superclaude); the hooks (mailcheck, askscan, turnscan, artifactgate,
   deletegate); slate; skilldial.
+  - 10.6.1 The cc instance bin also carries: cairn cc brief [n] (the top n items
+    by the shim's fixed priority, answered with the bus down; b88d4a8a0952);
+    cairn cc reviewed <fixit>=<priority> ... (records CC's review of the fixits'
+    priorities and clears the briefing's review item; 93ced771770e); cairn cc
+    read [N|all] (reads the oldest N certifications, default 5, into the read
+    berth, ledgered; 0319b5806020, aafeb3a4fafa). - akienasus_cc_0

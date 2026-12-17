@@ -24,7 +24,8 @@ ANYWHERE ELSE, a scratch commons a proof pointed the artifact door at with ``set
 included, the write goes through ``artifact.write`` as it did before, asks nothing, and returns None:
 a scratch proof stays git-free.
 
-A refusal, a bounce or a timeout raises ``CommonsAskRefused`` naming the machine's reason (Law 7).
+A refusal or a bounce raises ``CommonsAskRefused`` naming the machine's reason (Law 7); a wait that
+runs out raises its subclass ``CommonsAskStillRunning``, naming the envelope (ticket f7b07bdfb0c3).
 It never falls back to a hand write, because a hand write is the N-writer tree this retires.
 
 Published by codemother (its charter says ``published_by_device``), so a builder in another device
@@ -34,12 +35,20 @@ may import it (RULE 1). It imports nothing of codemother's own: it speaks to her
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
 
 HOLDER = "codemother"
 VERB = "machines/commons/queueme"
 SENDER = "commons_client"
-TIMEOUT_S = 120.0
+# The wait is the bus's ceiling, the bound c709647fa594 gave clearance (ticket f7b07bdfb0c3).
+# Measured 2026-12-17, n=3 in ~20 min: at 120 s a commons write said "gave no answer" while her
+# machine sat behind the hourly tier's whole-repo inspect (envelope f556b3784b78, 593 s CPU at
+# 21:10) and answered no commons ask from 20:46 to 21:14; a write asked at 21:18 landed in 9.6 s.
+# The machine is a FIFO, so the wait a caller sees includes the asks queued ahead of it: one
+# write's cost does not bound it, and the bus's ceiling does.
+TIMEOUT_S = 890.0
+_ENVELOPE = re.compile(r"envelope ([0-9a-f]{12,32})\b")  # the id the bus client names on a timeout
 _REPO = Path(__file__).resolve().parents[5]
 HOUSE: Path | None = None    # a proof names its scratch house here; None reads house()
 # The resolver lives in the tool cairn/tools/commons_house, which dials nothing and is no device, so
@@ -73,6 +82,12 @@ def _resolve(path, root: Path) -> Path:
 class CommonsAskRefused(RuntimeError):
     """The commons machine did not land the write: refused, bounced or silent. Nothing was written
     by the caller."""
+
+
+class CommonsAskStillRunning(CommonsAskRefused):
+    """The wait ran out while the machine still holds the ask (ticket f7b07bdfb0c3): it lands or
+    refuses on its own. A CommonsAskRefused, so every caller catches it unchanged; its words say
+    still running and name the envelope, never refused, because the machine refused nothing."""
 
 
 def _under(p: Path, root: Path) -> bool:
@@ -157,7 +172,13 @@ def _ask(asked: list[dict], why: str, *, bus, sender: str, timeout: float,
         reply = bus.request(sender=sender, to=HOLDER, verb=VERB, body=body, timeout=timeout,
                             why=f"{sender} asks the commons machine to land {rel}: {why}")
     except TimeoutError as exc:
-        raise CommonsAskRefused(f"{HOLDER} {VERB} gave no answer for {rel}: {exc}") from exc
+        env = getattr(exc, "envelope_id", None)
+        if not env:
+            m = _ENVELOPE.search(str(exc))
+            env = m.group(1) if m else "unnamed"
+        raise CommonsAskStillRunning(
+            f"{HOLDER} {VERB} is still running the ask for {rel} (envelope {env}) after "
+            f"{timeout:.0f}s: it lands or refuses on its own ({exc})") from exc
     got = dict((reply or {}).get("body") or {})
     if got.get("is_bounce"):
         raise CommonsAskRefused(f"{HOLDER} {VERB} bounced for {rel}: "

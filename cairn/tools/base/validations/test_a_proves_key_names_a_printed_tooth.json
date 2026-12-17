@@ -2,22 +2,21 @@
   {
     "claim": "proof test_a_proves_key_names_a_printed_tooth.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-16T17:10:25",
+    "date": "2026-12-16T17:14:14",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.52,
-      "stdout_tail": "               ^^^^^^^^^^^^^^^^^^^^\n\ntest_a_proves_key_names_a_printed_tooth.py:106: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nrepo = PosixPath('/tmp/testing-e32a70291ece-unsealed-scratch.4026531836-920996-n6vy6u2e/repo')\ntickets = PosixPath('/tmp/testing-e32a70291ece-unsealed-scratch.4026531836-920996-n6vy6u2e/tickets')\n\n    def _lane(repo: Path, tickets: Path) -> list[dict]:\n        from cairn.tools.base import transitions\n>       return transitions.outcomes_awaiting_claims(_T, repo=repo, tickets_dir=tickets)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: outcomes_awaiting_claims() got an unexpected keyword argument 'repo'\n\ntest_a_proves_key_names_a_printed_tooth.py:76: TypeError\n=========================== short test summary info ============================\nFAILED test_a_proves_key_names_a_printed_tooth.py::test_a_key_the_proof_never_prints_is_refused_naming_the_printed_name\nFAILED test_a_proves_key_names_a_printed_tooth.py::test_a_printed_label_or_a_defined_tooth_passes\nFAILED test_a_proves_key_names_a_printed_tooth.py::test_no_seal_or_no_declaration_leaves_nothing_to_compare\n3 failed in 0.11s",
+      "returncode": 0,
+      "wall_s": 0.491,
+      "stdout_tail": ".\n  ok   test_a_key_the_proof_never_prints_is_refused_naming_the_printed_name\n.\n  ok   test_a_printed_label_or_a_defined_tooth_passes\n.\n  ok   test_no_seal_or_no_declaration_leaves_nothing_to_compare\n                                                                      [100%]\n3 passed in 0.08s",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_a_key_the_proof_never_prints_is_refused_naming_the_printed_name",
         "test_a_printed_label_or_a_defined_tooth_passes",
-        "test_no_seal_or_no_declaration_leaves_nothing_to_compare",
-        "test_a_proves_key_names_a_printed_tooth"
+        "test_no_seal_or_no_declaration_leaves_nothing_to_compare"
       ],
-      "test": "test-daef9b6a207b",
+      "teeth_red": [],
+      "test": "test-e09db3a0f5c2",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -48,8 +47,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-daef9b6a207b",
-      "source_fingerprint": "3484c86ac965d1a9bd32de21c0698b4e8a651336a8d427968eba11c3c653d210",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e09db3a0f5c2",
+      "source_fingerprint": "1b54dc070b7023b7835453568404f2b4db9d845b43788cc332309b0607a5d980",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
         "cairn/tools/base/diagnostic.py",
@@ -73,7 +72,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-920949-i9z49xod/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-925838-leo8v3iu/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -82,25 +81,28 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 197680467,
-          "disk_bytes": 265814016,
+          "bytes": 197682972,
+          "disk_bytes": 265826304,
           "entries": 27143,
           "builds": 1,
-          "reuses": 0
+          "reuses": 17
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-daef9b6a207b/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e09db3a0f5c2/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "d6f7a1b4b80c5153a8e2450ac9e536f9ca5b1f12dbdf3fe3e1b08947ff315eee",
         "opened": "2026-12-16T17:10:26",
         "last_red": "2026-12-16T17:10:26",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-tools-base-proofs-test-a-proves-key-names-a-printed-tooth",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-16T17:14:14",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "d6f7a1b4b80c5153a8e2450ac9e536f9ca5b1f12dbdf3fe3e1b08947ff315eee"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

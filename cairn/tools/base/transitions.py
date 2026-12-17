@@ -1067,13 +1067,15 @@ def _clean_tree_gate(comp_dir: Path, ticket: str | None = None) -> tuple[str, li
     return f"clean — both trees committed at the PROVEME entry of {comp_dir.name}", record
 
 
-def outcomes_awaiting_claims(ticket: str) -> list[dict]:
+def outcomes_awaiting_claims(ticket: str, *, repo=None, tickets_dir=None) -> list[dict]:
     """The BUILDME lane ``every_outcome_has_its_claim`` (ticket 5c1e0a7d93b2): one finding naming
     every outcome of the ticket's plan with no claim (``plan.awaiting``), else []. A ticket that
     resolves to no plan is [] — the chokepoint's own refusal names that; an unreadable plan is a
-    finding (Law 7)."""
+    finding (Law 7). The same lane reads the key each outcome has in the ticket's sealed proofs
+    (``proves_keys_unprinted``, ticket e32a70291ece): an outcome's claim and the tooth that
+    proves it are one question, so the check rides here rather than as a lane of its own."""
     from cairn.tools.base import plan
-    found = _tf.find_ticket(ticket)
+    found = _tf.find_ticket(ticket, tickets_dir)
     if found is None:
         return []
     try:
@@ -1082,11 +1084,82 @@ def outcomes_awaiting_claims(ticket: str) -> list[dict]:
         return [{"about": "the ticket's plan is readable", "expected": True, "actual": False,
                  "compare": "exact", "method": "every_outcome_has_its_claim",
                  "component": ticket, "values": {"error": str(exc)}}]
-    if not waiting:
+    out = [] if not waiting else [
+        {"about": "every outcome has its claim", "expected": [], "actual": waiting,
+         "compare": "exact", "method": "every_outcome_has_its_claim", "component": ticket,
+         "values": {"awaiting": waiting, "plan": found.name}}]
+    return out + proves_keys_unprinted(ticket, repo=repo, tickets_dir=tickets_dir)
+
+
+def proves_keys_unprinted(ticket: str, *, repo=None, tickets_dir=None) -> list[dict]:
+    """One finding per ``PROVES`` key of ``ticket`` that names no tooth its proof prints
+    (ticket e32a70291ece). The proofs read are those in the components the ticket writes
+    (owner plus ``bounds.in``, as ``red_first_in_the_way`` reads them) that carry a seal.
+
+    A key stands when the seal's last entry printed it (green or red) or the proof defines a
+    function of that name (a tooth skipped on this box prints nothing). A seal that printed no
+    tooth at all (a proof that died before its first) is read only for the measured slip: a bare
+    key whose ``test_``-prefixed name the proof defines. An unsealed proof printed nothing and is
+    not read. Measured 2026-12-16: 83eb0e01ec78 and bf5bc0caa322 crossed BUILDME keyed bare while
+    their proofs printed ``test_<name>``, and the hollow reading then called three green teeth
+    "not green at HEAD". Over the corpus that day, 1 key of 3,679 named neither a printed tooth
+    nor a function (5f2e99bff577's, already PROVED)."""
+    import ast as _ast
+    import json as _json
+    from cairn.tools.proof_coverage.proof_coverage import declared
+    repo = Path(repo if repo is not None else _REPO_ROOT).resolve()
+    found = _tf.find_ticket(ticket, tickets_dir)
+    if found is None:
         return []
-    return [{"about": "every outcome has its claim", "expected": [], "actual": waiting,
-             "compare": "exact", "method": "every_outcome_has_its_claim", "component": ticket,
-             "values": {"awaiting": waiting, "plan": found.name}}]
+    try:
+        doc = _tf.read_ticket(found)
+    except (OSError, ValueError):
+        return []
+    bounds = doc.get("bounds")
+    paths = list(bounds.get("in") or []) if isinstance(bounds, dict) else []
+    owning = str(doc.get("owning_intention") or "")
+    out: list[dict] = []
+    for comp in _components_holding(([owning] if owning else []) + paths, repo):
+        pdir = comp / "proofs"
+        for proof in sorted(pdir.glob("*.py")) if pdir.is_dir() else []:
+            try:
+                src = proof.read_text(encoding="utf-8")
+            except OSError:
+                continue
+            if ticket not in src:
+                continue
+            mine = declared(proof).get(ticket)
+            if not mine:
+                continue
+            try:
+                entries = _json.loads((comp / "validations" / (proof.stem + ".json")).read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            last = entries[-1] if isinstance(entries, list) and entries else None
+            ev = last.get("evidence") if isinstance(last, dict) else None
+            if not isinstance(ev, dict):
+                continue
+            printed = [str(t) for t in list(ev.get("teeth_green") or []) + list(ev.get("teeth_red") or [])]
+            try:
+                defs = {n.name for n in _ast.walk(_ast.parse(src))
+                        if isinstance(n, (_ast.FunctionDef, _ast.AsyncFunctionDef))}
+            except SyntaxError:
+                defs = set()
+            rel = proof.relative_to(repo).as_posix() if repo in proof.parents else str(proof)
+            for clause, tooth in sorted(mine.items()):
+                if tooth in printed or tooth in defs:
+                    continue
+                use = sorted({t for t in printed if t.endswith(tooth) or tooth.endswith(t)}
+                             | ({"test_" + tooth} & defs))
+                if not printed and not use:
+                    continue
+                out.append({"about": f"outcome {clause}'s PROVES key names a tooth {proof.name} prints",
+                            "expected": use[0] if len(use) == 1 else "a tooth name the proof prints",
+                            "actual": tooth, "compare": "exact", "method": "every_outcome_has_its_claim",
+                            "component": ticket,
+                            "values": {"proof": rel, "clause": clause, "declared": tooth, "use": use,
+                                       "printed": printed}})
+    return out
 
 
 def inspect_entry(ticket: str) -> list[dict]:
@@ -1127,6 +1200,7 @@ def inspect_entry(ticket: str) -> list[dict]:
                     code=code, ticket=ticket),
         # Beside it (ticket 5c1e0a7d93b2): an outcome still awaiting its claim is a judgement
         # the build is owed — the migration leaves one, the cast door never admits one.
+        # Since ticket e32a70291ece it also reads each outcome's PROVES key in the sealed proofs.
         _sieve_lane("every_outcome_has_its_claim", outcomes_awaiting_claims(ticket),
                     code=code, ticket=ticket),
         # A fifth lane, the_ticket_was_rehearsed, stood here 2026-09-15 to 2026-11-02 (tickets

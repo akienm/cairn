@@ -11,8 +11,10 @@ store.scratch (dropped on exit, swept by pid if not); no live row is read.
   3. a Secret over a db: address shows stars in str, repr and an f-string, and .secret is the
      value; after the row is updated the next .secret and the next Dataref .value read the new one.
   4. a missing row, column or table, a database other than cairn, a NULL column, an address with
-     no row, and one naming a host each raise DatarefMiss naming the address, with no value from
-     the table in the message and no chained exception.
+     no row, and one naming a host each raise DatarefMiss naming the address and its own reason
+     (ticket d46b6964c093), with no value from the table in the message and no chained exception.
+  6. the charter's what names the db: scheme and the client it reads through, so the story of
+     dataref cannot drop the scheme its code serves (ticket d46b6964c093).
   5. dataref.py imports no database driver and no socket: its only way to Postgres is
      cairn.devices.db_domain.tools.client.store.
 
@@ -40,6 +42,9 @@ PROVES = {"eb16737ff959": {
     "1": "a_column_reads_as_text",
     "2": "a_json_column_is_walked",
     "3": "a_secret_masks_and_reads_fresh",
+}, "d46b6964c093": {
+    "1": "a_miss_names_its_address",
+    "2": "the_charter_names_the_db_scheme",
 }}
 DR = REPO / "cairn/tools/dataref/dataref.py"
 FAILURES: list[str] = []
@@ -98,17 +103,20 @@ def a_secret_masks_and_reads_fresh(t: str, token: str) -> None:
 
 def a_miss_names_its_address(t: str, token: str) -> None:
     from cairn.tools.dataref import DatarefMiss, ref
+    # Each case names the reason its miss must give, beside the address (ticket d46b6964c093): a
+    # dataref that refused every db: address as an unknown scheme named the address too, so
+    # without the reason this tooth passed on the code it was written to replace.
     cases = {
-        "missing row": f"db:///cairn/{t}/nope#token",
-        "missing column": f"secret:db:///cairn/{t}/row1#nocolumn",
-        "missing table": "db:///cairn/no_such_table_eb16737ff959/row1#token",
-        "other database": f"db:///postgres/{t}/row1#token",
-        "null column": f"db:///cairn/{t}/row1#gone",
-        "no row": f"db:///cairn/{t}",
-        "host": f"db://akiendell/cairn/{t}/row1#token",
+        "missing row": (f"db:///cairn/{t}/nope#token", "no row in"),
+        "missing column": (f"secret:db:///cairn/{t}/row1#nocolumn", "no column"),
+        "missing table": ("db:///cairn/no_such_table_eb16737ff959/row1#token", "no table"),
+        "other database": (f"db:///postgres/{t}/row1#token", "db_domain's database is"),
+        "null column": (f"db:///cairn/{t}/row1#gone", "is NULL"),
+        "no row": (f"db:///cairn/{t}", "a db: address is db:///"),
+        "host": (f"db://akiendell/cairn/{t}/row1#token", "names host"),
     }
     bad = {}
-    for name, addr in cases.items():
+    for name, (addr, reason) in cases.items():
         try:
             r = ref(addr)
             _ = r.secret if hasattr(r, "secret") else r.value
@@ -116,11 +124,20 @@ def a_miss_names_its_address(t: str, token: str) -> None:
         except DatarefMiss as e:
             msg = str(e)
             chained = e.__cause__ or (None if e.__suppress_context__ else e.__context__)
-            if addr not in msg or token in msg or chained is not None:
-                bad[name] = f"named={addr in msg} leaked={token in msg} chained={type(chained).__name__ if chained else None}"
+            if addr not in msg or reason not in msg or token in msg or chained is not None:
+                bad[name] = (f"named={addr in msg} reason={reason in msg} leaked={token in msg} "
+                             f"chained={type(chained).__name__ if chained else None}: {msg[:160]}")
         except Exception as e:  # noqa: BLE001
             bad[name] = f"raised {type(e).__name__}, not DatarefMiss"
     check("a_miss_names_its_address", not bad, f"{bad}")
+
+
+def the_charter_names_the_db_scheme() -> None:
+    """The charter's what names db: and db_domain's client (ticket d46b6964c093). Reverting the charter
+    redded no tooth on eb16737ff959's hollow (tester notice n-9759c1fd2413)."""
+    what = json.loads((DR.parent / "intention+why.json").read_text(encoding="utf-8")).get("what", "")
+    lacks = [w for w in ("db:", "cairn.devices.db_domain.tools.client") if w not in what]
+    check("the_charter_names_the_db_scheme", not lacks, f"the charter's what lacks {lacks}")
 
 
 def the_only_way_in_is_the_client() -> None:
@@ -146,6 +163,7 @@ def main() -> int:
         for name in list(PROVES["eb16737ff959"].values())[:4]:
             guarded(name, globals()[name], t, token)
     guarded("the_only_way_in_is_the_client", the_only_way_in_is_the_client)
+    guarded("the_charter_names_the_db_scheme", the_charter_names_the_db_scheme)
     if FAILURES:
         print(f"RED: {len(FAILURES)} tooth/teeth failed: {FAILURES}")
         return 1

@@ -2891,13 +2891,21 @@ class FixmeAnswerRefused(ValueError):
     """``answer_fixme`` refused before writing anything; the message names the lack."""
 
 
-def answer_fixme(ticket: str, n: int, text: str, *, by: str = "cc") -> dict:
+def answer_fixme(ticket: str, n: int, text: str, *, by: str = "cc", house=None,
+                 bus=None) -> dict:
     """THE FIXME ANSWER DOOR (ticket e1d5f00a2b6c): write ``{text, by, at}`` onto fixme entry
     ``n`` of ``ticket``, in its STATE file, so a shaped (outcomes) plan answers a kick-back
     without the decisions line its shape forbids. ``crossing_fixme`` counts the answer when its
     ``at`` is at or after the latest kick-back. Refuses, writing nothing, a ticket that does
     not resolve, one with no fixme list, an ``n`` outside 1..N and a blank text. Returns the
-    answer written."""
+    answer written.
+
+    THE ANSWER COMMITS THROUGH THE ONE WRITER (ticket e4b145028ce4): the bytes ride
+    ``commons_client.write``, so under the house commons the answer is the commons machine's
+    one commit (``Commons-Writer: codemother``) and the house is left clean; anywhere else it
+    goes through the artifact door as before. The bare door wrote and never committed, and a
+    dirty house holds every crossing (measured 2026-12-17 on 1ab37721c46f). ``house`` and
+    ``bus`` pass through to the client, so a proof aims the answer at a scratch house."""
     path = _tf.find_ticket(ticket) if isinstance(ticket, str) and ticket.strip() else None
     if path is None:
         raise FixmeAnswerRefused(f"no ticket file resolves for {ticket!r}; nothing was written")
@@ -2916,7 +2924,9 @@ def answer_fixme(ticket: str, n: int, text: str, *, by: str = "cc") -> dict:
               "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     fixme = [dict(e) if isinstance(e, dict) else e for e in fixme]
     fixme[n - 1]["answer"] = answer
-    _tf.write_state(path, {"fixme": fixme}, verb="answer", why=f"{ticket}: FIXME {n} answered by {by}")
+    from cairn.devices.codemother.tools.commons_client import client as _commons
+    sp, verb, body = _tf.state_write(path, {"fixme": fixme}, verb="answer")
+    _commons.write(sp, verb, body, f"{ticket}: FIXME {n} answered by {by}", bus=bus, house=house)
     return answer
 
 

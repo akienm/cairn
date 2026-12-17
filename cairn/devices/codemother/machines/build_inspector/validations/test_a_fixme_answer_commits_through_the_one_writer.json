@@ -2,20 +2,20 @@
   {
     "claim": "proof test_a_fixme_answer_commits_through_the_one_writer.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-17T09:02:56",
+    "date": "2026-12-17T09:04:26",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.751,
-      "stdout_tail": "FAIL test_an_answer_under_the_house_is_one_machine_commit_and_leaves_it_clean: TypeError: answer_fixme() got an unexpected keyword argument 'house'\nFAIL test_the_gate_counts_the_committed_answer_and_a_refusal_commits_nothing: TypeError: answer_fixme() got an unexpected keyword argument 'house'\n0 passed, 2 failed",
-      "stderr_tail": "emit: e4b1_fixme_fixture_ticket entered FIXME but did not resolve to one ticket file, so its fixme list was not written\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-1855754-w_vjexuv outlived its run under pid 1855812 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
-      "teeth_green": [],
-      "teeth_red": [
+      "returncode": 0,
+      "wall_s": 1.338,
+      "stdout_tail": "ok   test_an_answer_under_the_house_is_one_machine_commit_and_leaves_it_clean\nok   test_the_gate_counts_the_committed_answer_and_a_refusal_commits_nothing\n2 passed, 0 failed",
+      "stderr_tail": "emit: e4b1_fixme_fixture_ticket entered FIXME but did not resolve to one ticket file, so its fixme list was not written\nscratch: /tmp/bus-scratch.4026531836-1859199-l5t6blxe outlived its run under pid 1859269 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-1859199-l5t6blxe --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-1859199-ww0950qt outlived its run under pid 1859294 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "teeth_green": [
         "test_an_answer_under_the_house_is_one_machine_commit_and_leaves_it_clean",
         "test_the_gate_counts_the_committed_answer_and_a_refusal_commits_nothing"
       ],
-      "test": "test-371b395b0a98",
+      "teeth_red": [],
+      "test": "test-a8fe67fa9e8d",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -46,8 +46,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-371b395b0a98",
-      "source_fingerprint": "6b6d9c81928499d36d17b1844b1b60fb03f8e92dc4347e848ea69c33b751fe4a",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a8fe67fa9e8d",
+      "source_fingerprint": "90c08b5fa80b4a700476dafe48d37866c3bbb89faa5a47dfc81592f2f4d4c863",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/build_inspector/__init__.py",
         "cairn/devices/codemother/machines/build_inspector/inspector.py",
@@ -57,6 +57,7 @@
         "cairn/devices/cairn": "1d6f0ede370097d40cf20f8010604a427be1ab10cee1f42b3666fb0969b9948e",
         "cairn/devices/cairn/machines/bus": "3a515f75bf45ecdc32a440f68ca00d6c2027ec236e772139297191c201563c49",
         "cairn/devices/cairn/machines/ground_loop": "8358c324256b64ce0585380a1e9769862fd8b118e7ecb7a51e45fcdc36baf786",
+        "cairn/devices/cairn/machines/sleep_cycle": "dab8fd3139353148423fc0ff47c2762b3effe9990bbb236c7cb7c55e3ef38a39",
         "cairn/devices/cairn/tools/scratch_bus": "bfd20a2b8f30dc5d5731f6321a4739127d4e516025b2580ab964536715b19d17",
         "cairn/devices/codemother": "cbd46e351f4e08555689a77da3d85332b310b024bfb00a4c749871eed20e7fab",
         "cairn/devices/codemother/machines/chart_gate": "1e9a167fc5049d155dd45d189099508e657c9845b7c794e8ab0c15da4378aa50",
@@ -77,6 +78,7 @@
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/chain": "5d08b52d4a8841fd3748688d2e0b73d9ee4a87466e4fdc2ab6818f6ff934d91e",
         "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
+        "cairn/tools/commons_house": "47edd6725562e049039f5f2a336513b340468e3efb9943006d85fea98cd21535",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
         "cairn/tools/import_sieve": "24affc98c2661117eee57acc913d97ef89ea948b25788401a1c705e61ffc9f11",
         "cairn/tools/inspect_wire": "26e1fa5239e35e3d4f0248385ffa803c713b52ff83a76880ca2b6d9557d970e6",
@@ -89,37 +91,40 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1855691-3o88bd27/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1858823-d9kr0su7/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 2,
           "paths": [
             "logs/bus.log",
-            "logs/charter/0/20261217.160254.270631.charter_projector_append_entry.append_entry.json"
+            "logs/charter/0/20261217.160423.594616.charter_projector_append_entry.append_entry.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 200700902,
+          "bytes": 200702933,
           "disk_bytes": 279629824,
           "entries": 30427,
           "builds": 1,
-          "reuses": 0
+          "reuses": 5
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-371b395b0a98/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a8fe67fa9e8d/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "b658305c7aa17bdbd50fcfed0946e28180b2d84e944d9f12008b2688c68bf168",
         "opened": "2026-12-17T09:02:56",
         "last_red": "2026-12-17T09:02:56",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-codemother-machines-build-inspector-proofs-test-a-fixme-answer-commits-through-the-one-writer",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-17T09:04:26",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "b658305c7aa17bdbd50fcfed0946e28180b2d84e944d9f12008b2688c68bf168"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

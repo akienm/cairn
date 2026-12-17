@@ -2,25 +2,26 @@
   {
     "claim": "proof test_the_inspectors_own_source_answers_what_outside_proofs_asked.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-17T00:32:20",
+    "date": "2026-12-17T09:56:15",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "wall_s": 7.928,
-      "stdout_tail": "  green  the_exemption_sieve_def_stands_in_the_inspector\n  green  test_the_inspector_never_reaches_the_crossing\n  green  crossing_durability_composes_repo_truth_and_shells_no_git\n  green  the_verdict_path_cannot_reach_the_graph_tree\n  green  every_inspector_sieve_is_a_record_sieve\n  green  the_inspector_never_says_follow_up\n  green  the_inspector_edge_no_longer_imports_transitions",
+      "returncode": 1,
+      "wall_s": 8.169,
+      "stdout_tail": "  green  the_exemption_sieve_def_stands_in_the_inspector\n  RED    test_the_inspector_never_reaches_the_crossing: AssertionError: cairn/devices/codemother/machines/build_inspector/inspector.py -> cairn/devices/codemother/tools/commons_client/client.py -> cairn/tools/bus_client/__init__.py; cairn/devices/codemother/machines/build_inspector/inspector.py -> cairn/devices/codemother/tools/commons_client/client.py -> cairn/tools/bus_client/__init__.py -> cairn/tools/bus_client/bus_client.py; cairn/devices/codemother/machines/build_inspector/inspector.py -> cairn/devices/codemother/tools/commons_client/client.py -> cairn/tools/bus_client/__init__.py -> cairn/tools/bus_client/bus_client.py -> cairn/tools/bus_client/remote.py\n  green  crossing_durability_composes_repo_truth_and_shells_no_git\n  green  the_verdict_path_cannot_reach_the_graph_tree\n  green  every_inspector_sieve_is_a_record_sieve\n  green  the_inspector_never_says_follow_up\n  green  the_inspector_edge_no_longer_imports_transitions",
       "stderr_tail": "",
       "teeth_green": [
         "the_exemption_sieve_def_stands_in_the_inspector",
-        "test_the_inspector_never_reaches_the_crossing",
         "crossing_durability_composes_repo_truth_and_shells_no_git",
         "the_verdict_path_cannot_reach_the_graph_tree",
         "every_inspector_sieve_is_a_record_sieve",
         "the_inspector_never_says_follow_up",
         "the_inspector_edge_no_longer_imports_transitions"
       ],
-      "teeth_red": [],
-      "test": "test-bde067e561b0",
+      "teeth_red": [
+        "test_the_inspector_never_reaches_the_crossing"
+      ],
+      "test": "test-75317fdf6a51",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -46,13 +47,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-bde067e561b0",
-      "source_fingerprint": "6569fd957b2d21089be8586d1022f132ce17da233f2988348f13d7c753761823",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-75317fdf6a51",
+      "source_fingerprint": "4b888a3424ed2464f150549152802c3591938542f684a4e166d3bd205487fc89",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/build_inspector/__init__.py",
         "cairn/devices/codemother/machines/build_inspector/inspector.py",
@@ -60,9 +61,9 @@
       ],
       "reached": {
         "cairn/devices/codemother": "cbd46e351f4e08555689a77da3d85332b310b024bfb00a4c749871eed20e7fab",
-        "cairn/devices/tester": "46bf96616882d3f3c29c2a994542a8228877b1034b477a696f29ea1ac8a3471b",
+        "cairn/devices/tester": "0aa4c1dbd97fac0849435b09caf40894d8266040a8e21b15319ce286543ba31f",
         "cairn/machines/nest": "0ba00ab932837370ac12531c46e0fb7d0e954bf73841446308a9a374573a7de8",
-        "cairn/tools/base": "e92f8a59179b571dfdb21e506fa9fd43310bc8dcec6294dc867a8c4adf994e19",
+        "cairn/tools/base": "d78819f3ba60c7ac0245ee847900cfd840900e7ad02526abc41fae7cd8a908be",
         "cairn/tools/chain": "5d08b52d4a8841fd3748688d2e0b73d9ee4a87466e4fdc2ab6818f6ff934d91e",
         "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
@@ -74,7 +75,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1178562-o207qh9c/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1858823-jqgx8_p_/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -83,16 +84,25 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 200354105,
-          "disk_bytes": 279240704,
-          "entries": 30402,
+          "bytes": 200688913,
+          "disk_bytes": 279609344,
+          "entries": 30423,
           "builds": 1,
-          "reuses": 280
+          "reuses": 60
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-bde067e561b0/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-75317fdf6a51/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "a79fb6bc2114325e9319a4cf4916420451d41629ceb71cade7f81cc02e5a6b3f",
+        "opened": "2026-12-17T09:56:15",
+        "last_red": "2026-12-17T09:56:15",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-codemother-machines-build-inspector-proofs-test-the-inspectors-own-source-answers-what-outside-proofs-asked",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

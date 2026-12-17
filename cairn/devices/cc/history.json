@@ -86072,5 +86072,101 @@
     "fingerprint": "febda973983209cd8c082780968e2e7313c287b64064594f2f46dd65b38b9533",
     "at": "2026-12-17T06:24:41",
     "seq": 189
+  },
+  {
+    "from": "THINKME",
+    "to": "TICKETME",
+    "standing": "TICKETME",
+    "workflow": "bug@v1: THINKME -> [TICKETME:waiting] -> BUILDME -> PROVEME -> PROVED",
+    "direction": "forward",
+    "entry_gate": "not_applicable",
+    "proved": [
+      {
+        "identity": "the_target_is_in_the_vocabulary",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_rules",
+        "expected": "'TICKETME' in the bug@v1 vocabulary",
+        "actual": "'TICKETME' in the bug@v1 vocabulary",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_rules",
+        "values": {
+          "target": "TICKETME",
+          "vocabulary": [
+            "THINKME",
+            "TICKETME",
+            "BUILDME",
+            "PROVEME",
+            "PROVED"
+          ],
+          "dispositions": [
+            "DROPPED",
+            "RETIRED",
+            "SUPERSEDED"
+          ]
+        }
+      },
+      {
+        "identity": "the_crossing_moves_the_cursor",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_rules",
+        "expected": "THINKME -> TICKETME moves the cursor off position 0",
+        "actual": "THINKME -> TICKETME moves the cursor off position 0",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_rules",
+        "values": {
+          "target": "TICKETME",
+          "cursor": 0,
+          "resolved": 1
+        }
+      },
+      {
+        "identity": "the_crossing_is_a_legal_edge",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_rules",
+        "expected": "THINKME -> TICKETME",
+        "actual": "THINKME -> TICKETME",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_rules",
+        "values": {
+          "target": "TICKETME",
+          "legal_from_here": [
+            "BUILDME",
+            "DROPPED",
+            "RETIRED",
+            "SUPERSEDED",
+            "TICKETME"
+          ],
+          "direction": "forward"
+        }
+      },
+      {
+        "identity": "crossing_lands_on_main",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::_on_main_gate",
+        "expected": "the repo holding 'cc' stands on main",
+        "actual": "the repo holding 'cc' stands on main",
+        "fatality": "none",
+        "source": "transitions._on_main_gate",
+        "values": {
+          "component": "cc",
+          "repo": "/home/akien/dev/src/cairn"
+        }
+      }
+    ],
+    "checks_proved": 4,
+    "certificate": "certificates/e294add8df87-TICKETME-20261217T224106Z-b0b1.cert.json",
+    "cleared_by": "CC",
+    "actor": "CC",
+    "proven_by": [
+      "cairn/devices/inferenceproxy/proofs/test_this_box_holds_its_hosts_overlay.py"
+    ],
+    "proven_seal_date": "2026-12-17T14:53:15",
+    "delegated": false,
+    "ticket": "e294add8df87",
+    "why": "e294add8df87 queued at clearance by CC",
+    "asked_by": "CC",
+    "fingerprint": "e291320d62b87a3122485f8a34a05d4ea21c5f170ed43e335425aa2ae060bf01",
+    "at": "2026-12-17T15:41:24",
+    "seq": 190
   }
 ]

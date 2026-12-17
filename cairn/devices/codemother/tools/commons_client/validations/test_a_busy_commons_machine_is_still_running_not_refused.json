@@ -1,0 +1,103 @@
+[
+  {
+    "claim": "proof test_a_busy_commons_machine_is_still_running_not_refused.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-17T14:40:37",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.806,
+      "stdout_tail": "\n    def test_a_bounce_and_a_refusal_still_refuse():\n        from cairn.devices.codemother.tools.commons_client import client\n        cases = (({\"body\": {\"accepted\": False, \"is_bounce\": True, \"reason\": \"no handler for it\"}},\n                  \"no handler for it\"),\n                 ({\"body\": {\"accepted\": False, \"reason\": \"testing: the tree is not on main\"}},\n                  \"testing: the tree is not on main\"))\n        for answer, reason in cases:\n            try:\n                _ask(_Bus(answer), timeout=890.0)\n>           except client.CommonsAskStillRunning as got:\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE           AttributeError: module 'cairn.devices.codemother.tools.commons_client.client' has no attribute 'CommonsAskStillRunning'\n\ntest_a_busy_commons_machine_is_still_running_not_refused.py:96: AttributeError\n=========================== short test summary info ============================\nFAILED test_a_busy_commons_machine_is_still_running_not_refused.py::test_the_wait_is_the_bus_ceiling\nFAILED test_a_busy_commons_machine_is_still_running_not_refused.py::test_an_outrun_wait_says_still_running_with_its_envelope\nFAILED test_a_busy_commons_machine_is_still_running_not_refused.py::test_a_bounce_and_a_refusal_still_refuse\n3 failed in 0.12s",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "test_the_wait_is_the_bus_ceiling",
+        "test_an_outrun_wait_says_still_running_with_its_envelope",
+        "test_a_bounce_and_a_refusal_still_refuse",
+        "test_a_busy_commons_machine_is_still_running_not_refused"
+      ],
+      "test": "test-ce70ec9f7df6",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "b2ccde31eb4bf047af199795d4f5152e041ace745109e3fd94d0ae47f1b96d26",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-ce70ec9f7df6",
+      "source_fingerprint": "5a4ddb5bcba7837f7e2b1aa46a3ab09866399555938f4987f6b2c77db1bb58fc",
+      "fingerprint_closure": [
+        "cairn/devices/codemother/tools/commons_client/__init__.py",
+        "cairn/devices/codemother/tools/commons_client/client.py",
+        "cairn/devices/codemother/tools/commons_client/proofs/test_a_busy_commons_machine_is_still_running_not_refused.py"
+      ],
+      "reached": {
+        "cairn/devices/codemother": "cbd46e351f4e08555689a77da3d85332b310b024bfb00a4c749871eed20e7fab",
+        "cairn/devices/tester": "0aa4c1dbd97fac0849435b09caf40894d8266040a8e21b15319ce286543ba31f",
+        "cairn/tools/base": "46e73c3d5b2c5074c2102cb7b5ff68f88341ae89581943ec770cac3dc5d22661",
+        "cairn/tools/commons_house": "47edd6725562e049039f5f2a336513b340468e3efb9943006d85fea98cd21535",
+        "cairn/tools/proof_coverage": "fac475ab797971ee3a9228aa321204b58e66cf5cd10b8440ff755383023c50d7",
+        "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-454525-ayyl4uuw/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 201322278,
+          "disk_bytes": 280322048,
+          "entries": 30483,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-ce70ec9f7df6/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "b2ccde31eb4bf047af199795d4f5152e041ace745109e3fd94d0ae47f1b96d26",
+        "opened": "2026-12-17T14:40:39",
+        "last_red": "2026-12-17T14:40:39",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-codemother-tools-commons-client-proofs-test-a-busy-commons-machine-is-still-running-not-refused",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

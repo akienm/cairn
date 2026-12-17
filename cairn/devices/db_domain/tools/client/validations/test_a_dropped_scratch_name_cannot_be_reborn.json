@@ -2,12 +2,12 @@
   {
     "claim": "proof test_a_dropped_scratch_name_cannot_be_reborn.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-17T01:23:11",
+    "date": "2026-12-17T07:04:16",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.918,
+      "wall_s": 0.966,
       "stdout_tail": "  ok   test_the_scratch_row_is_written_before_the_table\n  ok   test_a_dropped_family_leaves_tombstones_the_live_readers_do_not_see\n  ok   test_a_create_after_the_drop_is_refused_and_leaves_nothing\n  ok   test_a_table_standing_under_a_dead_minters_tombstone_is_swept\n  ok   test_a_dead_minters_bare_tombstone_is_reaped_and_a_live_ones_survives\nGREEN - 5/5 teeth",
       "stderr_tail": "",
       "teeth_green": [
@@ -18,7 +18,7 @@
         "test_a_dead_minters_bare_tombstone_is_reaped_and_a_live_ones_survives"
       ],
       "teeth_red": [],
-      "test": "test-995d39740765",
+      "test": "test-15eb74daefc0",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -44,13 +44,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-995d39740765",
-      "source_fingerprint": "98d7973590df29f228ae4c028fa8d6ff74391521e7392a9c3c8cad182f7be987",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-15eb74daefc0",
+      "source_fingerprint": "2c8adf4fc848a91570b759e04819f0d44071aa88559114506890bd9cfcff2a4a",
       "fingerprint_closure": [
         "cairn/devices/db_domain/tools/client/__init__.py",
         "cairn/devices/db_domain/tools/client/proofs/test_a_dropped_scratch_name_cannot_be_reborn.py",
@@ -58,13 +58,13 @@
       ],
       "reached": {
         "cairn/devices/db_domain": "009f2de1ff9d4c5a3e2773d1bf62a3761e32c6bace9533fa4cf44381b16a8b73",
-        "cairn/devices/tester": "46bf96616882d3f3c29c2a994542a8228877b1034b477a696f29ea1ac8a3471b",
-        "cairn/tools/base": "e92f8a59179b571dfdb21e506fa9fd43310bc8dcec6294dc867a8c4adf994e19"
+        "cairn/devices/tester": "1e030dfa893aa49bc5122fd5340577162a7119eeffc0a72b93114ec57ce0dd02",
+        "cairn/tools/base": "d78819f3ba60c7ac0245ee847900cfd840900e7ad02526abc41fae7cd8a908be"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1178562-loqd0dcg/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1725051-agxu7dle/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -73,40 +73,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 200354105,
-          "disk_bytes": 279248896,
-          "entries": 30402,
+          "bytes": 200618267,
+          "disk_bytes": 279531520,
+          "entries": 30420,
           "builds": 1,
-          "reuses": 408
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-995d39740765/sealed"
-      },
-      "hollow": {
-        "d575633a4bc3": {
-          "cairn/devices/db_domain/tools/client/store.py": [
-            "test_a_create_after_the_drop_is_refused_and_leaves_nothing",
-            "test_a_dead_minters_bare_tombstone_is_reaped_and_a_live_ones_survives",
-            "test_a_dropped_family_leaves_tombstones_the_live_readers_do_not_see",
-            "test_a_table_standing_under_a_dead_minters_tombstone_is_swept",
-            "test_the_scratch_row_is_written_before_the_table"
-          ]
-        }
-      },
-      "hollow_anchor": {
-        "d575633a4bc3": {
-          "anchor_rule": "journal",
-          "anchor_journal": "3a3e4f62c4fa2bd197a376e8936d5fc3455c49be",
-          "anchor_first_build": "3d834bd22104c422c4946963bcd5937fb14e26ed",
-          "commit": "3a3e4f62c4fa2bd197a376e8936d5fc3455c49be",
-          "verdict": "green",
-          "reasons": []
-        }
-      },
-      "hollow_fingerprint": {
-        "d575633a4bc3": "98d7973590df29f228ae4c028fa8d6ff74391521e7392a9c3c8cad182f7be987"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-15eb74daefc0/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -1164,12 +1164,22 @@ def scratch(owner: str, prefix: str, columns: dict[str, str], *, conn=None, suff
     try:
         _ensure_scratch_registry(own_conn)
         # The row first (d575633a4bc3): no scratch table stands for an instant without one.
+        # A NAME THAT ALREADY HAS A ROW IS REFUSED BY NAME (ticket 1ab37721c46f): a tombstone is
+        # d575's named OwnershipError, never the raw UniqueViolation on cairn_scratch_pkey this
+        # INSERT raised before create_owned_table could judge the name (measured 2026-12-17 on
+        # the trees scratch_leaf path).
         with own_conn.cursor() as cur:
             cur.execute(
-                sql.SQL("INSERT INTO {reg} (table_name, pid) VALUES (%s, %s)").format(
+                sql.SQL("INSERT INTO {reg} (table_name, pid) VALUES (%s, %s) "
+                        "ON CONFLICT (table_name) DO NOTHING").format(
                     reg=sql.Identifier(_SCRATCH)),
                 (name, os.getpid()),
             )
+            taken = cur.rowcount == 0
+        if taken:
+            _refuse_a_tombstoned_name(name, own_conn)
+            raise OwnershipError(f"{name!r} already has a live cairn_scratch row; refusing to mint "
+                                 "it twice (ticket 1ab37721c46f)")
         try:
             create_owned_table(name, owner, columns, conn=own_conn)
         except BaseException:

@@ -112,9 +112,14 @@ PROVES = {
     # ticket 5f2e99bff577 (Akien 2026-11-01): the lane needs a rehearsal recorded, clean or not
     "5f2e99bff577": {
         "1": "test_the_sieve_reds_no_run_and_a_stale_design_by_name_and_reads_an_unclean_current_one_green",
-        "2": "test_the_entry_gate_lists_five_lanes_and_the_fifth_is_the_rehearsal",
+        # clause 2 (the lane is named the_ticket_was_rehearsed) retired with the lane itself on
+        # 2026-11-02 (ticket a0b0231dde70, outline 17.6); its tooth was renamed to what it now
+        # pins, that no entry lane carries the name, so the key follows it (ticket c30e678ac12b).
+        "2": "test_the_entry_gate_lists_five_lanes_and_the_rehearsal_lane_is_retired",
         "3": "test_the_machine_is_a_package",
     },
+    # ticket c30e678ac12b: a PROVED ticket keyed to a tooth that no longer exists is a dangling claim
+    "c30e678ac12b": {"1": "test_every_proves_key_names_a_tooth_this_proof_defines"},
 }
 
 # The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
@@ -655,6 +660,16 @@ def test_it_reads_only_its_own_component():
     """Ticket 52c31c6aa876 clause 2: every file this proof declares it reads lies in cairn/machines/rehearsal/ (RULE 1, outline 19.6)."""
     outside = [x for x in SCANS if not x.startswith("cairn/machines/rehearsal/")]
     assert outside == [], f"declared reads outside cairn/machines/rehearsal/: {outside}"
+
+
+def test_every_proves_key_names_a_tooth_this_proof_defines():
+    """Every PROVES key here names a function this file defines (ticket c30e678ac12b). 5f2e99bff577's
+    clause 2 named a tooth renamed away on 2026-11-02 and nothing noticed for six weeks."""
+    import ast
+    tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
+    defs = {n.name for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))}
+    dangling = [(t, c, k) for t, m in PROVES.items() for c, k in m.items() if k not in defs]
+    assert dangling == [], f"PROVES keys naming no tooth this proof defines: {dangling}"
 
 
 def main() -> int:

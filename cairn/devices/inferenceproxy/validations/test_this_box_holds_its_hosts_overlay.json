@@ -1,18 +1,20 @@
 [
   {
-    "claim": "proof test_this_box_holds_its_hosts_overlay.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-17T01:35:02",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "claim": "proof test_this_box_holds_its_hosts_overlay.py passes under python3.exe",
+    "caller": "cairn test",
+    "date": "2026-12-17T14:53:15",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
+    "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.067,
-      "stdout_tail": "green",
-      "stderr_tail": "zero teeth printed: exit 0 with no tooth named on stdout",
-      "teeth_green": [],
+      "wall_s": 0.289,
+      "stdout_tail": "ok test_the_live_overlay_loads_and_names_a_host_with_an_endpoint",
+      "stderr_tail": "",
+      "teeth_green": [
+        "test_the_live_overlay_loads_and_names_a_host_with_an_endpoint"
+      ],
       "teeth_red": [],
-      "test": "test-443010b0362c",
+      "test": "test-d4b7854875cf",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -32,19 +34,27 @@
         }
       },
       "conditions": {
-        "proof": "e909c8762d550f9250de2590bd5b5e35af2a0264006fc91763299bbfe130826a",
+        "proof": "c3b4a869e04a1fbafdae4f9f61f15f01c31a3e4b08486345b1c23b119dcf5f0a",
         "fixtures": null,
-        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
-        "isolation": "none seal=open instance-seal=sealed",
+        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
+        "isolation": "none seal=open instance-seal=indeterminate",
         "timeout": 60,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_TESTER_CALLER_CWD": "ad0b4de978ff",
+          "CAIRN_USER": "836de6cab5e5",
+          "CAIRN_VENV": "401de015ec34"
         }
       },
-      "killed": [],
+      "killed": [
+        {
+          "unit": null,
+          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
+        }
+      ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-443010b0362c",
-      "source_fingerprint": "c9bf7bbb9ab450a7dcb0274355d3d867c2584fb74b926de02e525b353020491a",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-d4b7854875cf",
+      "source_fingerprint": "0d193b390cfb84bc336a552dee07d2bd459b88a3c051fb9cb03108e38c1c949f",
       "fingerprint_closure": [
         "cairn/devices/inferenceproxy/__init__.py",
         "cairn/devices/inferenceproxy/machines/__init__.py",
@@ -52,42 +62,49 @@
       ],
       "reached": {
         "cairn/devices/inferenceproxy/machines/route": "01a92bba2982e2d30e1c2799fb4916eae73b7eaeced4aa87c43a18be1b6804b9",
-        "cairn/devices/tester": "46bf96616882d3f3c29c2a994542a8228877b1034b477a696f29ea1ac8a3471b",
+        "cairn/devices/tester": "0aa4c1dbd97fac0849435b09caf40894d8266040a8e21b15319ce286543ba31f",
         "cairn/machines/nest": "0ba00ab932837370ac12531c46e0fb7d0e954bf73841446308a9a374573a7de8",
-        "cairn/tools/base": "e92f8a59179b571dfdb21e506fa9fd43310bc8dcec6294dc867a8c4adf994e19",
+        "cairn/tools/base": "46e73c3d5b2c5074c2102cb7b5ff68f88341ae89581943ec770cac3dc5d22661",
         "cairn/tools/import_sieve": "24affc98c2661117eee57acc913d97ef89ea948b25788401a1c705e61ffc9f11"
       },
       "seals_read": [],
       "instance_seal": {
-        "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1178562-wterxncp/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "verdict": "indeterminate",
+        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
         "wrote_to_instance": {
-          "measured": true,
-          "count": 0,
-          "paths": [],
-          "elided": 0
+          "measured": false,
+          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
         },
         "scratch": {
-          "measured": true,
-          "bytes": 200354105,
-          "disk_bytes": 279244800,
-          "entries": 30402,
-          "builds": 1,
-          "reuses": 444
+          "measured": false,
+          "why": "no instance swap was built for this run"
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-443010b0362c/sealed"
+        "skipped": "this run made no swap"
       },
-      "reseal_ladder": {
+      "reseal_ruling": "617d9557e702",
+      "reseal_closed": {
         "proof_sha256": "e909c8762d550f9250de2590bd5b5e35af2a0264006fc91763299bbfe130826a",
         "opened": "2026-12-16T01:51:07",
         "last_red": "2026-12-17T01:35:02",
         "passes": 2,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-inferenceproxy-proofs-test-this-box-holds-its-hosts-overlay",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-17T14:53:15",
+        "closed_by": "cairn test --seal",
+        "closed_proof_sha256": "c3b4a869e04a1fbafdae4f9f61f15f01c31a3e4b08486345b1c23b119dcf5f0a"
+      },
+      "conditions_moved": {
+        "notified": "n-ace7250e895b",
+        "changed": [
+          "env",
+          "interpreter",
+          "isolation",
+          "proof"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

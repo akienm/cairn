@@ -1,21 +1,21 @@
 [
   {
     "claim": "proof test_the_failure_corpus_moves_to_codemother.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-16T11:08:23",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-16T23:44:19",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 1.185,
-      "stdout_tail": "  PASS  test_the_migration_moves_a_build_inspector_corpus\n        moved=True idempotent=True refused=True defaults=True; first={'ok': True, 'lines': ['testing_b477_move_542516_1108208551: build_inspector_testing_b477_move_542516_1108208551_nodes -> codemother_testing_b477_move_542516_1108208551_nodes: 3 rows, copied 3, 3 in codemother_testing_b477_move_542516_1108208551_nodes; dropped build_inspector_testing_b477_move_542516_1108208551_nodes']} | second={'ok': True, 'lines': ['testing_b477_move_542516_1108208551: build_inspector_testing_b477_move_542516_1108208551_nodes absent — nothing to move']} | clash={'ok': False, 'lines': ['testing_b477_clash_542516_1108214123: MISMATCH — 1 of 1 node ids from build_inspector_testing_b477_clash_542516_1108214123_nodes are not in codemother_testing_b477_clash_542516_1108214123_nodes; copied 0, dropped nothing']}\n  PASS  test_the_live_corpus_is_codemothers\n        build_inspector_failures_nodes owner=None; codemother_failures_nodes owner='codemother' rows=6/6\n\nGREEN",
+      "wall_s": 1.077,
+      "stdout_tail": "  PASS  test_the_migration_moves_a_build_inspector_corpus\n        moved=True idempotent=True refused=True defaults=True; first={'ok': True, 'lines': ['testing_b477_move_1278603_2344172096: build_inspector_testing_b477_move_1278603_2344172096_nodes -> codemother_testing_b477_move_1278603_2344172096_nodes: 3 rows, copied 3, 3 in codemother_testing_b477_move_1278603_2344172096_nodes; dropped build_inspector_testing_b477_move_1278603_2344172096_nodes']} | second={'ok': True, 'lines': ['testing_b477_move_1278603_2344172096: build_inspector_testing_b477_move_1278603_2344172096_nodes absent — nothing to move']} | clash={'ok': False, 'lines': ['testing_b477_clash_1278603_2344177237: MISMATCH — 1 of 1 node ids from build_inspector_testing_b477_clash_1278603_2344177237_nodes are not in codemother_testing_b477_clash_1278603_2344177237_nodes; copied 0, dropped nothing']}\n  PASS  test_the_live_corpus_is_codemothers\n        build_inspector_failures_nodes owner=None; codemother_failures_nodes owner='codemother' rows=6/6\n\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
         "test_the_migration_moves_a_build_inspector_corpus",
         "test_the_live_corpus_is_codemothers"
       ],
       "teeth_red": [],
-      "test": "test-438420fabd70",
+      "test": "test-c93ba6d2bb55",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -41,13 +41,12 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-438420fabd70",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c93ba6d2bb55",
       "source_fingerprint": "8f28926ad95c5385306d63fc0c4db59ba84e028c0119d27b98d769b820693d8e",
       "fingerprint_closure": [
         "cairn/devices/codemother/__init__.py",
@@ -55,20 +54,20 @@
         "cairn/devices/codemother/proofs/test_the_failure_corpus_moves_to_codemother.py"
       ],
       "reached": {
-        "cairn/devices/db_domain": "d8da0368662c10b8294dfd4627fb0e4d400770226b705c054538db518dd3c972",
-        "cairn/devices/db_domain/tools/client": "b08f915ca18b2bc69ff2b83e3efbecdfa176dc4764fa6bc3c8162bd698b5b685",
+        "cairn/devices/db_domain": "009f2de1ff9d4c5a3e2773d1bf62a3761e32c6bace9533fa4cf44381b16a8b73",
+        "cairn/devices/db_domain/tools/client": "d6a60d6e9c979f25991c8f3aaf617fba495a8e3e738a14abcccf06fc676d829c",
         "cairn/devices/librarian": "564cbf3076f6008472bbd5bbf86d89b72947d7ea4d857cfe83e2a67363ef690a",
         "cairn/devices/librarian/tools/trees": "63206ce93ac9f1fec09acd76721de42c7ca5eabab4fb3b8792ea8ea11006b7fa",
-        "cairn/devices/tester": "becfcc62433b6d4a0946ff7df94a2947655c61231f9a141a45f965f1c57a607f",
-        "cairn/tools/base": "f0b74a3131762ae0618b83ea463a217e6b8871986ef8ad0d4c0d06cd94347642",
-        "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
+        "cairn/devices/tester": "46bf96616882d3f3c29c2a994542a8228877b1034b477a696f29ea1ac8a3471b",
+        "cairn/tools/base": "e92f8a59179b571dfdb21e506fa9fd43310bc8dcec6294dc867a8c4adf994e19",
+        "cairn/tools/scratch": "3e5a340f44a4381031ce2d32206baa7695d0d917276ffd83396205a33bedf449",
         "cairn/tools/tree": "d4c69b8e963288052eab09b3840aeb54bc873e5fb9aed18eed53f04cac71df7f",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-541042-7uql7jc5/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1178562-478kdh16/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -77,16 +76,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 197299880,
-          "disk_bytes": 265375744,
-          "entries": 27105,
+          "bytes": 200354105,
+          "disk_bytes": 279240704,
+          "entries": 30402,
           "builds": 1,
-          "reuses": 2
+          "reuses": 214
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-438420fabd70/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c93ba6d2bb55/sealed"
       },
       "hollow": {
         "b47708649ef3": {
@@ -101,9 +100,6 @@
           ]
         }
       },
-      "hollow_fingerprint": {
-        "b47708649ef3": "8f28926ad95c5385306d63fc0c4db59ba84e028c0119d27b98d769b820693d8e"
-      },
       "hollow_anchor": {
         "b47708649ef3": {
           "anchor_rule": "journal",
@@ -113,6 +109,9 @@
           "verdict": "green",
           "reasons": []
         }
+      },
+      "hollow_fingerprint": {
+        "b47708649ef3": "8f28926ad95c5385306d63fc0c4db59ba84e028c0119d27b98d769b820693d8e"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -1223,6 +1223,177 @@ def _judged_as_retirement(tid: str, ticket: dict, anchor: dict, record: Path | N
             "deletions": retiring, "verdict": "red" if reasons else "green", "reasons": reasons}
 
 
+# A PROOFS-ONLY HOLLOW MEASURES WHAT ITS PROOF PROVES (ticket 8c1999f78ca5). Measured 2026-12-16:
+# d46b6964c093 and c30e678ac12b each crossed PROVED on "0 file(s) measured · 0 hollow · 2 skipped",
+# verdict green, the plan approval (bf1cd5d79805, af394c12b62a) standing as the whole reading. A
+# proofs-only build never touches its subject, so reverting this ticket's own build changes
+# nothing; the counterfactual that does is the subject as it stood before the ticket the proof's
+# PROVES certifies was built. Each declared tooth must red under at least one such revert. With
+# nothing to revert the run is UNMEASURED and red, unless an answered question bound to this
+# ticket says why (the deterministic-red rule: fixed, or a decision, never a paragraph).
+UNMEASURED = ("unmeasured: a proofs-only build, and no subject of its proof could be reverted to "
+              "before a ticket its PROVES names was built, so no reading says its teeth catch "
+              "anything. A measurement of nothing is not a pass: name the subject in SCANS, or "
+              "bind an answered question to this ticket saying why it cannot be measured")
+
+
+def _module_level(tree, name: str):
+    """The module-level ``name = ...`` assignment node, or None."""
+    import ast
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == name
+                                                for t in node.targets):
+            return node
+    return None
+
+
+def subject_files(proofs: list[str], instrument: frozenset[str], repo_root: Path) -> list[str]:
+    """What the proofs read and do not own: each proof's SCANS files and the ``cairn`` modules it
+    imports, minus the instrument and anything under ``proofs/``. Read by AST at HEAD."""
+    import ast
+    root = Path(repo_root)
+    out: set[str] = set()
+    for rel in proofs:
+        path = root / rel
+        try:
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+        except (OSError, SyntaxError, ValueError):
+            continue
+        node = _module_level(tree, "SCANS")
+        if node is not None:
+            try:
+                val = ast.literal_eval(node.value)
+            except ValueError:
+                val = []
+            for f in val if isinstance(val, (list, tuple)) else []:
+                if isinstance(f, str) and "*" not in f and (root / f).is_file():
+                    out.add(_inside(f, root))
+        for n in ast.walk(tree):
+            names: list[str] = []
+            if isinstance(n, ast.Import):
+                names = [a.name for a in n.names]
+            elif isinstance(n, ast.ImportFrom) and n.module and not n.level:
+                names = [n.module] + [f"{n.module}.{a.name}" for a in n.names]
+            for name in names:
+                if name.split(".", 1)[0] == "cairn":
+                    out.update(_module_files(name, root, path.parent))
+    return sorted(f for f in out if f not in instrument and "proofs" not in Path(f).parts)
+
+
+def proves_anchor(rel: str, tickets: list[str], repo_root: Path) -> tuple[str, str] | None:
+    """``(parent, ticket)``: of the tickets whose commits touch ``rel``, the one built most
+    recently, and the parent of its oldest commit there; None when no ticket touched it."""
+    best = None
+    for t in tickets:
+        log = _git_ok(repo_root, "log", "--format=%H %ct", f"--grep={t}", "--", rel).stdout
+        rows = [r.split() for r in log.splitlines() if len(r.split()) == 2]
+        if not rows:
+            continue
+        oldest, ct = rows[-1]
+        parent = _git_ok(repo_root, "rev-parse", "--verify", "-q", oldest + "^").stdout.strip()
+        if parent and (best is None or int(ct) > best[2]):
+            best = (parent, t, int(ct))
+    return (best[0], best[1]) if best else None
+
+
+def splice_proves(head_text: str, old_text: str) -> str | None:
+    """``head_text`` with its PROVES block replaced by ``old_text``'s, or None when either has
+    none or the two blocks are the same."""
+    import ast
+    try:
+        hn = _module_level(ast.parse(head_text), "PROVES")
+        on = _module_level(ast.parse(old_text), "PROVES")
+    except (SyntaxError, ValueError):
+        return None
+    if hn is None or on is None:
+        return None
+    hl, ol = head_text.splitlines(keepends=True), old_text.splitlines(keepends=True)
+    old_block = ol[on.lineno - 1:on.end_lineno]
+    if old_block == hl[hn.lineno - 1:hn.end_lineno]:
+        return None
+    return "".join(hl[:hn.lineno - 1] + old_block + hl[hn.end_lineno:])
+
+
+def answered_question(ticket: dict, tid: str, commons: Path) -> str | None:
+    """The id of a question the ticket's ``questions`` field names, bound to this ticket and
+    answered by Akien, else None. The rule is clearance's ``_approval_holds`` (ticket
+    ec4ca415f43d), which re-reads the sealed id at PROVED; holding the same rule here keeps a
+    green hollow from becoming a red crossing. Read through the question tool's ``read``."""
+    from cairn.tools.question import question as question_mod
+    qs = ticket.get("questions")
+    for q in qs if isinstance(qs, list) else []:
+        qid = q if isinstance(q, str) else (q.get("id") if isinstance(q, dict) else None)
+        if not isinstance(qid, str) or not qid.strip() or "/" in qid:
+            continue
+        try:
+            rec = question_mod.read(qid, Path(commons) / "questions")
+        except (question_mod.Refused, OSError, ValueError):
+            continue
+        if (rec.get("resolved") is True and rec.get("ticket") == tid
+                and str(rec.get("answered_by") or "").startswith("Akien")):
+            return str(rec.get("id") or qid)
+    return None
+
+
+def measure_subject(tid: str, ticket: dict, proofs: list[str], declared_teeth: dict[str, list[str]],
+                    instrument: frozenset[str], wt: Path, repo_root: Path, commons: Path,
+                    commit: str, run_all, baseline: dict[str, set[str]],
+                    log=lambda _msg: None) -> dict:
+    """Revert each subject of a proofs-only build to before the ticket its proof certifies, and
+    its own PROVES block to before this build; ``reasons`` is empty only when every declared tooth
+    redded under some reading, or nothing could be read and an answered question says why."""
+    teeth = {t for p in proofs for t in declared_teeth[p]}
+    tickets = sorted({k for p in proofs for k in declared(Path(repo_root) / p) if k != tid})
+    readings: dict[str, dict] = {}
+
+    def read(key: str, anchor: str, by: str, *, only_if_redded: bool = False) -> None:
+        after, after_ran, _ = run_all()
+        redded = sorted({x for p in proofs for x in (baseline[p] - after[p]) if x in declared_teeth[p]})
+        broke = sorted(p for p in proofs if after_ran.get(p, 0) == 0)
+        if only_if_redded and not redded:
+            # a PROVES block no tooth reads is not a subject; it neither covers nor counts
+            log(f"  (PROVES of {key} reverted, no declared tooth reads it)")
+            return
+        readings[key] = {"anchor": anchor, "ticket": by, "redded": redded, "unran": broke}
+        log(f"  {'ok    ' if redded else 'HOLLOW'} subject {key} (before {by}, {anchor[:12]}) → "
+            + (", ".join(redded) if redded else "no declared tooth redded"))
+
+    for rel in subject_files(proofs, instrument, repo_root):
+        anchor = proves_anchor(rel, tickets, repo_root)
+        if anchor is None:
+            continue
+        try:
+            if _revert(wt, anchor[0], rel, repo_root=repo_root) == "unchanged":
+                continue
+            read(rel, anchor[0], anchor[1])
+        finally:
+            _restore(wt, rel)
+    for rel in proofs:
+        old = _git_ok(repo_root, "show", f"{commit}:{rel}")
+        new = splice_proves((wt / rel).read_text(encoding="utf-8"), old.stdout) \
+            if old.returncode == 0 else None
+        if new is None:
+            continue
+        try:
+            (wt / rel).write_text(new, encoding="utf-8")
+            read(f"{rel}::PROVES", commit, tid, only_if_redded=True)
+        finally:
+            _restore(wt, rel)
+    caught = {t for r in readings.values() for t in r["redded"]}
+    reasons: list[str] = []
+    answered = None
+    if not readings:
+        answered = answered_question(ticket, tid, commons)
+        if answered is None:
+            reasons.append(UNMEASURED)
+    elif teeth - caught:
+        reasons.append(
+            f"hollow subject: declared teeth {sorted(teeth - caught)} redded under none of the "
+            f"{len(readings)} subject reading(s) ({', '.join(sorted(readings))}), so nothing shows "
+            f"they catch the code they guard")
+    return {"readings": readings, "answered": answered, "reasons": reasons}
+
+
 def measure(ticket_id: str, *, repo_root: Path = REPO_ROOT, commons: Path = COMMONS,
             berths_root=None, timeout: int = 120, tester=None, log=lambda _msg: None,
             proofs: list[str] | None = None, patches: list[str] | None = None) -> dict:
@@ -1806,6 +1977,15 @@ def measure(ticket_id: str, *, repo_root: Path = REPO_ROOT, commons: Path = COMM
                 and any(s["why"] == SKIP_INSTRUMENT for s in skipped):
             if approval(ticket, only):
                 approved = {f: "plan" for f in only}
+    subject: dict = {}
+    if not measured and approved:
+        # THE PLAN APPROVES THE WRITES; IT DOES NOT MEASURE THE PROOF (ticket 8c1999f78ca5).
+        subject = measure_subject(tid, ticket, proofs, declared_teeth, instrument, wt,
+                                  Path(repo_root), commons, commit, run_all, baseline, log=log)
+        reasons.extend(subject["reasons"])
+        if subject["answered"]:
+            # sealed as {"approved": <qid>}, which clearance re-reads as his answer on this ticket
+            approved = {f: subject["answered"] for f in approved}
     if not measured and not approved:
         # THE SKIP LIST IS NOT AN ESCAPE HATCH. Every file skipped and none measured is a run
         # that proved nothing, and reporting it green would make "add it to the skip list" the
@@ -1820,7 +2000,7 @@ def measure(ticket_id: str, *, repo_root: Path = REPO_ROOT, commons: Path = COMM
             "baseline_green": {k: sorted(v) for k, v in baseline.items()},
             "measured": measured, "skipped": skipped, "hollow": hollow_files, "unseen": unseen, "unran": unran,
             "unchanged": unchanged, "unplanned": unplanned, "moved": moved, "move_units": move_units, "revert_mode": revert_mode,
-            "approved": approved, "hollow_not_run": not_run, "patches": patch_sha,
+            "approved": approved, "subject": subject, "hollow_not_run": not_run, "patches": patch_sha,
             "commons_commit": ccommit, "commons_worktree": str(cwt) if cwt else None,
             "commons_anchor_rule": canchor["anchor_rule"] if canchor else None,
             "anchor_rule": anchor["anchor_rule"], "anchor_journal": anchor["anchor_journal"],

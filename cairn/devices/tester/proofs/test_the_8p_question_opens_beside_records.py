@@ -84,9 +84,11 @@ def _asks_nothing(repo, commons, berths, label):
 
 def test_instrument_and_record_skips_are_approved_by_the_plan():
     """writes_to = the instrument, its import and the build's own validation record, and the plan
-    names all three: the run is green, approved is "plan" on every skipped file, the record
-    included, --seal records each as {"approved": "plan"}, and no question is opened."""
-    from cairn.devices.tester.hollow import SKIP_INSTRUMENT, SKIP_RECORD
+    names all three: approved is "plan" on every skipped file, the record included, --seal records
+    each as {"approved": "plan"}, and no question is opened. RE-READ BY 8c1999f78ca5: the plan
+    approves the writes and does not measure the proof, so with nothing to revert the run is red
+    'unmeasured' and exits 1."""
+    from cairn.devices.tester.hollow import SKIP_INSTRUMENT, SKIP_RECORD, UNMEASURED
     repo, commons, berths = _world([INSTRUMENT, HELPER, RECORD])
     f = ap._measure(repo, commons, berths)
     skips = {s["file"]: s["why"] for s in f["skipped"]}
@@ -94,9 +96,9 @@ def test_instrument_and_record_skips_are_approved_by_the_plan():
     assert not f["measured"] and not f["unchanged"], (f["measured"], f["unchanged"])
     assert f.get("approved") == {INSTRUMENT: "plan", HELPER: "plan", RECORD: "plan"}, \
         (f.get("approved"), f["reasons"])
-    assert f["verdict"] == "green", f["reasons"]
+    assert UNMEASURED in f["reasons"] and f["verdict"] == "red", f["reasons"]
     rc, sealed, out = ap._run_cli(repo, commons, berths, ["--hollow", FIXTURE, "--seal", "-q"])
-    assert rc == 0, out
+    assert rc == 1, out
     assert all(sealed.get(x) == {"approved": "plan"} for x in (INSTRUMENT, HELPER, RECORD)), sealed
     assert ap._asked(commons) == [], ap._asked(commons)
 

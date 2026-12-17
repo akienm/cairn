@@ -42,7 +42,7 @@ from cairn.tools.proof_coverage.proof_coverage import print_teeth_main  # noqa: 
 PROVES = {"780f85c3b243": {"1": "test_the_standing_hollow_proofs_stay_green"},  # ticket 780f85c3b243: the red tooth reseals green
           
     "bf1cd5d79805": {
-        "1": "test_a_plan_naming_every_skipped_file_approves_green_and_seals_plan_asking_nothing",
+        "1": "test_a_plan_naming_every_skipped_file_approves_the_writes_seals_plan_and_asks_nothing",
         "2": "test_a_plan_that_does_not_name_every_skipped_file_stays_red_and_asks_nothing",
         "3": "test_an_empty_run_that_is_not_only_the_instrument_stays_red_with_a_naming_plan",
         "4": "test_the_standing_hollow_proofs_stay_green",
@@ -137,19 +137,23 @@ def _asked(commons: Path) -> list[dict]:
             if q.get("raised_by") == "tester"]
 
 
-def test_a_plan_naming_every_skipped_file_approves_green_and_seals_plan_asking_nothing():
-    """45c1's shape under F50: the plan's writes_to names the instrument and its import. The run
-    is green, the finding carries "plan" on every skipped file, --seal records each as
-    {"approved": "plan"}, and no question is opened."""
+def test_a_plan_naming_every_skipped_file_approves_the_writes_seals_plan_and_asks_nothing():
+    """45c1's shape under F50: the plan's writes_to names the instrument and its import, so the
+    finding carries "plan" on every skipped file, --seal records each as {"approved": "plan"}, and
+    no question is opened. RE-READ BY 8c1999f78ca5: the plan approves the writes and does not
+    measure the proof. This fixture's proof has nothing it could revert, so the run is red
+    'unmeasured' and exits 1, never "0 hollow" green."""
+    from cairn.devices.tester.hollow import UNMEASURED
     repo, commons, berths = _instrument_only()
     _plan(commons, [INSTRUMENT, HELPER, "elsewhere.py"])
     f = _measure(repo, commons, berths)
     assert not f["measured"], f["measured"]
     assert f.get("approved") == {INSTRUMENT: "plan", HELPER: "plan"}, (f.get("approved"), f["reasons"])
     assert not any("measured nothing" in r for r in f["reasons"]), f["reasons"]
-    assert f["verdict"] == "green", f["reasons"]
+    assert UNMEASURED in f["reasons"], f["reasons"]
+    assert f["verdict"] == "red", f["reasons"]
     rc, sealed, out = _run_cli(repo, commons, berths, ["--hollow", FIXTURE, "--seal", "-q"])
-    assert rc == 0, out
+    assert rc == 1, out
     assert sealed == {INSTRUMENT: {"approved": "plan"}, HELPER: {"approved": "plan"}}, sealed
     assert _asked(commons) == [], _asked(commons)
 

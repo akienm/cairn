@@ -32,6 +32,9 @@ REPO = Path(__file__).resolve().parents[4]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
+# the_charter_names_the_db_scheme reads the charter as text (ticket d46b6964c093)
+SCANS = ["cairn/tools/dataref/intention+wh" "y.json"]
+
 PROVES = {"eb16737ff959": {
     "1": "a_column_reads_as_text",
     "2": "a_json_column_is_walked",

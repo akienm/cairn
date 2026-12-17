@@ -2,12 +2,12 @@
   {
     "claim": "proof test_logger_for_bash.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-15T23:05:50",
+    "date": "2026-12-16T23:05:06",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 4.361,
+      "wall_s": 3.421,
       "stdout_tail": "  PASS  test_the_record_keeps_argument_boundaries\n  PASS  test_the_functions_survive_export_to_a_child\n  PASS  test_sourcing_never_truncates_the_record\n  PASS  test_trim_keeps_the_newest_lines\n  PASS  test_the_line_cap_actually_bounds_the_file\n  PASS  test_an_attached_shell_records_what_it_ran_with_real_exit_codes\n  PASS  test_the_first_prompt_does_not_record_the_history_it_inherited\n  PASS  test_a_shell_with_no_history_still_records_its_first_command\n  PASS  test_sourcing_leaks_no_errexit_or_nounset\n  PASS  test_sourcing_is_silent\n  PASS  test_an_unwritable_target_warns_once_and_does_not_kill_the_caller\n  PASS  test_an_unwritable_target_still_says_so\n  PASS  test_every_line_carries_its_pid_so_concurrent_shells_stay_separable\n  PASS  test_a_multiline_message_is_still_one_record\n  PASS  test_a_trim_leaves_evidence_that_it_trimmed\n  PASS  test_two_shells_writing_at_once_keep_both_records\n  PASS  test_a_child_process_renames_the_namespace_without_touching_the_parents\n  PASS  test_the_install_is_idempotent_and_reversible\n  PASS  test_the_trace_wire_fires_once_per_shell_green_and_red\ngreen — logger_for_bash: the recorded exit code is the command's (not the pipe's), stderr reaches the file, the record keeps argument boundaries, sourcing neither truncates nor leaks a `set`, trim keeps the newest N, every line carries its pid so concurrent shells stay separable, and the four defects it was grafted to fix are measured still present in the original",
       "stderr_tail": "",
       "teeth_green": [
@@ -35,7 +35,7 @@
         "test_the_trace_wire_fires_once_per_shell_green_and_red"
       ],
       "teeth_red": [],
-      "test": "test-3817e3b2ec8a",
+      "test": "test-1e329bc467f9",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -66,24 +66,24 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-3817e3b2ec8a",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1e329bc467f9",
       "source_fingerprint": "cbe6bb02d48b0460ac164fc3cae1c52e9ab94fac35fdd8b9afc273928dc3201c",
       "fingerprint_closure": [
         "bin/proofs/test_logger_for_bash.py"
       ],
       "reached": {
-        "cairn/devices/tester": "69d7e80c7eef828714c09636ea0cb20dde6043f549956cd3df70d4b3cf56e90b",
+        "cairn/devices/tester": "46bf96616882d3f3c29c2a994542a8228877b1034b477a696f29ea1ac8a3471b",
         "cairn/machines/learning_block": "da9b2d0a776c23b66c95df6fd42a542e05ac4d0a1c2a4cfa2f716e010bf0c00b",
-        "cairn/tools/base": "bbe280d7cebc739d6328aa2e81b3e7b53739e47c997258e029682daca8d85dea",
+        "cairn/tools/base": "e92f8a59179b571dfdb21e506fa9fd43310bc8dcec6294dc867a8c4adf994e19",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
-        "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
+        "cairn/tools/scratch": "3e5a340f44a4381031ce2d32206baa7695d0d917276ffd83396205a33bedf449",
         "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3819981-wovtdmse/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1178562-rtvw8wmh/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -94,16 +94,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 196564764,
-          "disk_bytes": 264445952,
-          "entries": 27019,
+          "bytes": 200354793,
+          "disk_bytes": 279236608,
+          "entries": 30402,
           "builds": 1,
           "reuses": 29
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-3817e3b2ec8a/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-1e329bc467f9/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

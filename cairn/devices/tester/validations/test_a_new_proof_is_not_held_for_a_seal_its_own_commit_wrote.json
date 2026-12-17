@@ -1,0 +1,116 @@
+[
+  {
+    "claim": "proof test_a_new_proof_is_not_held_for_a_seal_its_own_commit_wrote.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-16T18:49:01",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.535,
+      "stdout_tail": "  ok   test_a_dirty_file_the_run_did_not_write_still_holds_the_new_proof\n                                                                       [100%]\n=================================== FAILURES ===================================\n___ test_a_new_proof_behind_a_sibling_the_run_resealed_is_sealed_and_staged ____\n\n    def test_a_new_proof_behind_a_sibling_the_run_resealed_is_sealed_and_staged():\n        repo = _red_first_commit()\n        out, fake = _hook_run(repo)\n        assert out[\"refusals\"] == [], out[\"refusals\"]\n        assert fake.ran[0] == \"test_a_scan.py\", f\"the sibling must run first, as in the measured holds: {fake.ran}\"\n        new = _outcome(out, _NEW)\n>       assert new[\"outcome\"] != \"held\", (\n            f\"the new proof was held for the seal its own run wrote: {new.get('because')}\")\nE       AssertionError: the new proof was held for the seal its own run wrote: ['widget/validations/test_a_scan.json']\nE       assert 'held' != 'held'\n\ntest_a_new_proof_is_not_held_for_a_seal_its_own_commit_wrote.py:147: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_new_proof_is_not_held_for_a_seal_its_own_commit_wrote.py::test_a_new_proof_behind_a_sibling_the_run_resealed_is_sealed_and_staged\n1 failed, 1 passed in 0.19s",
+      "stderr_tail": "",
+      "teeth_green": [
+        "test_a_dirty_file_the_run_did_not_write_still_holds_the_new_proof"
+      ],
+      "teeth_red": [
+        "test_a_new_proof_behind_a_sibling_the_run_resealed_is_sealed_and_staged",
+        "test_a_new_proof_is_not_held_for_a_seal_its_own_commit_wrote"
+      ],
+      "test": "test-64c23ad59800",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "041e0cf6e312a511d2698479a364cc4edba163cc767765a1b5ed4f607ec300ab",
+        "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-64c23ad59800",
+      "source_fingerprint": "6c52a676c886df1460c3d7c094ab5d6242a3c0bfeada25b23ca06ed76b7af7f0",
+      "fingerprint_closure": [
+        "cairn/devices/tester/__init__.py",
+        "cairn/devices/tester/conditions.py",
+        "cairn/devices/tester/device.py",
+        "cairn/devices/tester/isolation.py",
+        "cairn/devices/tester/notices.py",
+        "cairn/devices/tester/proofs/test_a_new_proof_is_not_held_for_a_seal_its_own_commit_wrote.py",
+        "cairn/devices/tester/reach/sitecustomize.py",
+        "cairn/devices/tester/reseal.py",
+        "cairn/devices/tester/runs.py",
+        "cairn/devices/tester/scratch_sweep.py",
+        "cairn/devices/tester/working_bytes.py"
+      ],
+      "reached": {
+        "cairn/devices/db_domain": "009f2de1ff9d4c5a3e2773d1bf62a3761e32c6bace9533fa4cf44381b16a8b73",
+        "cairn/devices/db_domain/tools/client": "d6a60d6e9c979f25991c8f3aaf617fba495a8e3e738a14abcccf06fc676d829c",
+        "cairn/devices/system_rackmount": "b4e9b2cd86c36bd5d648c27a15317d8c9efbb437dc9f3995340294dc7ea22ff3",
+        "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
+        "cairn/tools/artifact": "dca0036f927ebc1c0bfae7c4d96b269084503a8cabe65a7f8acfc8a682d70f37",
+        "cairn/tools/base": "e92f8a59179b571dfdb21e506fa9fd43310bc8dcec6294dc867a8c4adf994e19",
+        "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
+        "cairn/tools/proof_coverage": "fac475ab797971ee3a9228aa321204b58e66cf5cd10b8440ff755383023c50d7",
+        "cairn/tools/scratch": "3e5a340f44a4381031ce2d32206baa7695d0d917276ffd83396205a33bedf449",
+        "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
+        "cairn/tools/validation_store": "30ce1a66e0b258eb2499dbb933a2a930e5a2fe74f19d4c675b13e3e32e5e1c71",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1072206-t5fr8m8a/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 197118377,
+          "disk_bytes": 265281536,
+          "entries": 27154,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-64c23ad59800/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "041e0cf6e312a511d2698479a364cc4edba163cc767765a1b5ed4f607ec300ab",
+        "opened": "2026-12-16T18:49:01",
+        "last_red": "2026-12-16T18:49:01",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-tester-proofs-test-a-new-proof-is-not-held-for-a-seal-its-own-commit-wrote",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

@@ -1,14 +1,14 @@
 [
   {
     "claim": "proof test_a_busy_commons_machine_is_still_running_not_refused.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-17T14:42:07",
+    "caller": "cairn test",
+    "date": "2026-12-17T14:43:46",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.916,
-      "stdout_tail": ".\n  ok   test_the_wait_is_the_bus_ceiling\n.\n  ok   test_an_outrun_wait_says_still_running_with_its_envelope\n.\n  ok   test_a_bounce_and_a_refusal_still_refuse\n                                                                      [100%]\n3 passed in 0.07s",
+      "wall_s": 0.559,
+      "stdout_tail": ".\n  ok   test_the_wait_is_the_bus_ceiling\n.\n  ok   test_an_outrun_wait_says_still_running_with_its_envelope\n.\n  ok   test_a_bounce_and_a_refusal_still_refuse\n                                                                      [100%]\n3 passed in 0.03s",
       "stderr_tail": "",
       "teeth_green": [
         "test_the_wait_is_the_bus_ceiling",
@@ -16,7 +16,7 @@
         "test_a_bounce_and_a_refusal_still_refuse"
       ],
       "teeth_red": [],
-      "test": "test-da1457235af7",
+      "test": "test-e9465d8ee83b",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -42,12 +42,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-da1457235af7",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e9465d8ee83b",
       "source_fingerprint": "e86a88fe2794a7af9016aee53ee7a41a7f6f713ad44a24944e86de35a39ae1c1",
       "fingerprint_closure": [
         "cairn/devices/codemother/tools/commons_client/__init__.py",
@@ -66,7 +67,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-461727-0sm5lz3_/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-466289-i3ju9sd4/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -75,8 +76,8 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 201318974,
-          "disk_bytes": 280317952,
+          "bytes": 201323262,
+          "disk_bytes": 280322048,
           "entries": 30483,
           "builds": 1,
           "reuses": 0
@@ -84,19 +85,7 @@
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-da1457235af7/sealed"
-      },
-      "reseal_closed": {
-        "proof_sha256": "b2ccde31eb4bf047af199795d4f5152e041ace745109e3fd94d0ae47f1b96d26",
-        "opened": "2026-12-17T14:40:39",
-        "last_red": "2026-12-17T14:40:39",
-        "passes": 1,
-        "rung": 3,
-        "trouble": "seal-red-cairn-devices-codemother-tools-commons-client-proofs-test-a-busy-commons-machine-is-still-running-not-refused",
-        "ruling": null,
-        "closed_at": "2026-12-17T14:42:07",
-        "closed_by": "cairn test --reseal",
-        "closed_proof_sha256": "b2ccde31eb4bf047af199795d4f5152e041ace745109e3fd94d0ae47f1b96d26"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e9465d8ee83b/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

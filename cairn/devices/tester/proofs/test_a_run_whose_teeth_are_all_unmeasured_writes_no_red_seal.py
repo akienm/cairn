@@ -24,7 +24,6 @@ any host.
 from __future__ import annotations
 
 import json
-import platform
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -32,6 +31,8 @@ from pathlib import Path
 _REPO_ROOT = Path(__file__).resolve().parents[4]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
+
+from cairn.devices.system_rackmount.tools.host import host  # the system device names the box (5ccc7f05c932)
 
 PROVES = {"4df5829e57b8": {
     "1": "test_an_all_unmeasured_run_seals_owed_by_name",
@@ -110,7 +111,7 @@ def test_an_all_unmeasured_run_seals_owed_by_name():
         assert "not a Windows box" in owed["tooth_a"] and "no Git Bash here" in owed["tooth_b"], (
             f"{door}: the owed teeth lost their reasons: {owed!r}")
         here = ev.get("unmeasured_on") or {}
-        assert here.get("host") == platform.node(), f"{door}: the seal names host {here!r}"
+        assert here.get("host") == host.host_name(), f"{door}: the seal names host {here!r}"
         if door == "reseal":
             assert out.get("outcome") == "owed", f"reseal reported {out.get('outcome')!r}, not 'owed'"
 

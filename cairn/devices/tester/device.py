@@ -1142,9 +1142,9 @@ class TesterDevice(BaseDevice):
                     **base_evidence,
                 }
                 if verdict == OWED:
-                    import platform as _platform
+                    from cairn.devices.system_rackmount.tools.host import host as _host
                     evidence["owed_teeth"] = owed
-                    evidence["unmeasured_on"] = {"host": _platform.node(), "os": os.name}
+                    evidence["unmeasured_on"] = {"host": _host.host_name(), "os": os.name}
                 if verdict == RED:
                     not_run = unran_only(proc.stdout)
                     if not_run:

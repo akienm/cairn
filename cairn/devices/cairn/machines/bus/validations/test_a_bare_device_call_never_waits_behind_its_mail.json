@@ -2,21 +2,20 @@
   {
     "claim": "proof test_a_bare_device_call_never_waits_behind_its_mail.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-17T06:46:42",
+    "date": "2026-12-17T06:47:27",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 3.566,
-      "stdout_tail": "  RED   test_a_bare_call_answers_while_the_device_takes_its_mail: AssertionError: a bare call on testing-bare-plain was still waiting after 2s behind the letter its device is taking\n  green test_a_bare_call_that_wakes_its_device_still_waits_for_the_lock\n1 passed, 1 failed out of 2",
+      "returncode": 0,
+      "wall_s": 1.516,
+      "stdout_tail": "  green test_a_bare_call_answers_while_the_device_takes_its_mail\n  green test_a_bare_call_that_wakes_its_device_still_waits_for_the_lock\n2 passed, 0 failed out of 2",
       "stderr_tail": "",
       "teeth_green": [
+        "test_a_bare_call_answers_while_the_device_takes_its_mail",
         "test_a_bare_call_that_wakes_its_device_still_waits_for_the_lock"
       ],
-      "teeth_red": [
-        "test_a_bare_call_answers_while_the_device_takes_its_mail"
-      ],
-      "test": "test-857f015afc2f",
+      "teeth_red": [],
+      "test": "test-945966195d1e",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -47,14 +46,14 @@
       },
       "killed": [
         {
-          "pid": 1690000,
+          "pid": 1693398,
           "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
           "signal": "TERM"
         }
       ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-857f015afc2f",
-      "source_fingerprint": "ee842af99b35a3da6f2f9fc0c1782785947174a9f91df0e6b1d04b8bdd642351",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-945966195d1e",
+      "source_fingerprint": "859d18e57767719a0b78d83b45e42bea7cccf91072c7478fb4aa5988b5be23b6",
       "fingerprint_closure": [
         "cairn/devices/cairn/machines/bus/__init__.py",
         "cairn/devices/cairn/machines/bus/bus.py",
@@ -79,7 +78,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1689896-erwrpufq/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1693249-4uwnw9cb/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 6,
@@ -95,7 +94,7 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 200627255,
+          "bytes": 200629284,
           "disk_bytes": 279556096,
           "entries": 30426,
           "builds": 1,
@@ -104,16 +103,19 @@
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-857f015afc2f/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-945966195d1e/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "9d7e1689c37aedb8d482852fbc16d056d5eb611d1ca1d858911d6b942a6e7bc9",
         "opened": "2026-12-17T06:46:43",
         "last_red": "2026-12-17T06:46:43",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-cairn-machines-bus-proofs-test-a-bare-device-call-never-waits-behind-its-mail",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-17T06:47:27",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "9d7e1689c37aedb8d482852fbc16d056d5eb611d1ca1d858911d6b942a6e7bc9"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

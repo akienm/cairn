@@ -62,6 +62,7 @@ except ImportError:   # Windows: no getrusage, so a stop line's maxrss is null
 
 from cairn.devices.cairn.machines.bus.bus import ASK_HORIZON_S, BusDevice
 from cairn.tools.base.diagnostic import DiagnosticBase
+from cairn.tools.base.shim import BaseShim
 from cairn.tools.base import testing_mark
 
 try:                      # the claim's two spellings: flock on Linux, a byte lock on Windows
@@ -606,8 +607,19 @@ class BusProcess(DiagnosticBase):
     def op_verbs(self, req: dict):
         shim = (self.hold_class(req["shim"], wire=False) if req.get("shim")
                 else self.hold_name(req["device"], wire=False))
+        argv = list(req.get("verbs") or [])
+        # A BARE CALL NEVER WAITS BEHIND THE DEVICE'S MAIL (ticket 05910a26e40c). BaseShim's
+        # ``_bare`` reads only the device's name, so it needs no lock; the shim's lock is held
+        # for as long as its device takes a letter, and the tester takes run-every-proof as
+        # one letter. Measured 2026-12-17: ``bin/cairn tester`` timed out after 30s inside
+        # that sweep, and test_cli_reaches sealed red. A ``_bare`` a device overrides may
+        # wake it (harbor_master, librarian), so that one still takes the lock.
+        if not argv and getattr(type(shim), "_bare", None) is BaseShim._bare:
+            result = shim.resolve(argv)
+            return {"ok": True, "exit": int(result.get("exit", 1)), "text": result.get("text", ""),
+                    "json": result.get("data")}
         with self._holding(shim.device_id):
-            result = shim.resolve(list(req.get("verbs") or []))
+            result = shim.resolve(argv)
         return {"ok": True, "exit": int(result.get("exit", 1)), "text": result.get("text", ""),
                 "json": result.get("data")}
 

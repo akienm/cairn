@@ -1142,9 +1142,9 @@ class TesterDevice(BaseDevice):
                     **base_evidence,
                 }
                 if verdict == OWED:
-                    import socket as _socket
+                    import platform as _platform
                     evidence["owed_teeth"] = owed
-                    evidence["unmeasured_on"] = {"host": _socket.gethostname(), "os": os.name}
+                    evidence["unmeasured_on"] = {"host": _platform.node(), "os": os.name}
                 if verdict == RED:
                     not_run = unran_only(proc.stdout)
                     if not_run:

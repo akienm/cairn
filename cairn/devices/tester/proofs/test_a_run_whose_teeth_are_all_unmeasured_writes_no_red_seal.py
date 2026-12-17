@@ -24,7 +24,7 @@ any host.
 from __future__ import annotations
 
 import json
-import socket
+import platform
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -110,7 +110,7 @@ def test_an_all_unmeasured_run_seals_owed_by_name():
         assert "not a Windows box" in owed["tooth_a"] and "no Git Bash here" in owed["tooth_b"], (
             f"{door}: the owed teeth lost their reasons: {owed!r}")
         here = ev.get("unmeasured_on") or {}
-        assert here.get("host") == socket.gethostname(), f"{door}: the seal names host {here!r}"
+        assert here.get("host") == platform.node(), f"{door}: the seal names host {here!r}"
         if door == "reseal":
             assert out.get("outcome") == "owed", f"reseal reported {out.get('outcome')!r}, not 'owed'"
 

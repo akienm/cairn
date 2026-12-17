@@ -60,7 +60,17 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from cairn.devices.tester.device import GREEN, PROOF_BUDGET_ENV, TIMEOUT, SealUnavailable, TesterDevice
+from cairn.devices.tester.device import GREEN, OWED, PROOF_BUDGET_ENV, TIMEOUT, SealUnavailable, TesterDevice
+
+
+def tally_line(total: int, n_red: int, n_refused: int, n_timeouts: int, n_owed: int) -> str:
+    """The run's closing count. An OWED proof (ticket 4df5829e57b8) is its own column, counted in
+    neither green nor red: a proof this host could not measure is not one that passed."""
+    n_green = total - n_red - n_refused - n_timeouts - n_owed
+    return (f"{total} proof{'s' if total != 1 else ''} · {n_green} green · {n_red} red"
+            + (f" · {n_owed} owed" if n_owed else "")
+            + (f" · {n_timeouts} timeout" if n_timeouts else "")
+            + (f" · {n_refused} seal-refused" if n_refused else ""))
 from cairn.devices.tester.working_bytes import UnnormalizedClosure
 from cairn.devices.tester.isolation import NETWORK_SEAL_RETIRED
 from cairn.devices.tester.scratch_sweep import sweep as sweep_scratch
@@ -722,6 +732,7 @@ def main(argv: list[str] | None = None) -> int:
     reds: list[tuple[Path, dict]] = []
     refused: list[tuple[Path, str]] = []
     timeouts: list[tuple[Path, dict]] = []
+    owed: list[tuple[Path, dict]] = []
     persisted = 0
     # WHAT SEAL EACH PERSISTED RECORD ACTUALLY CARRIES (ticket 481221f45884). The count alone
     # cannot tell a record taken under a netns from one taken with the route wide open, and the
@@ -806,6 +817,11 @@ def main(argv: list[str] | None = None) -> int:
         if sweep.get("dropped") or sweep.get("error"):
             print(f"  swept  {sweep.get('dropped', 0)} scratch table(s) before {rel}: "
                   f"{', '.join(sweep.get('tables', [])) or sweep.get('error')}")
+        if verdict == OWED:
+            print(f"  OWED   {rel}  (unmeasured on this host: "
+                  f"{', '.join(record['evidence'].get('owed_teeth') or {})})")
+            owed.append((proof, record))
+            continue
         if verdict == GREEN:
             if not args.quiet:
                 seal = record["evidence"]["seal"]["verdict"]
@@ -830,16 +846,13 @@ def main(argv: list[str] | None = None) -> int:
                     print(f"    {line}")
 
     total, n_red = len(proofs), len(reds)
-    n_green = total - n_red - len(refused) - len(timeouts)
     # THE ISOLATION IS A DISTRIBUTION NOW, NOT A WORD. It used to print the one hoisted value,
     # which was true only because every proof got the same one. A batch that reproduces each
     # proof's own seal genuinely runs several, so the line reports what actually happened —
     # collapsing them back to one word would be a diagnostic surface stating a convenient
     # shape instead of the measurement (Law 7).
     spread = " ".join(f"{k}={v}" for k, v in sorted(isolations.items()))
-    print(f"\n{total} proof{'s' if total != 1 else ''} · {n_green} green · {n_red} red"
-          + (f" · {len(timeouts)} timeout" if timeouts else "")
-          + (f" · {len(refused)} seal-refused" if refused else "")
+    print("\n" + tally_line(total, n_red, len(refused), len(timeouts), len(owed))
           + (f" · isolation {spread}" if (args.netns or args.seal) and spread else ""))
     if timeouts:
         budgets = sorted({r.get("evidence", {}).get("timeout_s", args.timeout) for _, r in timeouts})

@@ -339,6 +339,8 @@ def _run(proofs, repo, *, tester, raiser, ticketer, home, commit, timeout, troub
             commits.append(sha)
         batches.append({"component": rel, "seconds": time.monotonic() - start})
     red = [_rel(r["proof"], repo) for r in results if r.get("outcome") == "red"]
+    # owed (ticket 4df5829e57b8): proofs this host could not measure, counted apart from red
+    owed = [_rel(r["proof"], repo) for r in results if r.get("outcome") == "owed"]
     # A FAILED COMPONENT IS TICKETED, NOT ONLY REPORTED (Law 7; ticket 13dde9c94a6f outcome 3):
     # the reply names it for the asker, and the ticketer files it so it is not lost.
     raised = [{"kind": "failed", "path": f["component"], "keys": [f"failed:{f['component']}"],
@@ -354,13 +356,13 @@ def _run(proofs, repo, *, tester, raiser, ticketer, home, commit, timeout, troub
                                          **({"unmeasured": list(unmeasured)} if unmeasured else {}))
     wall = sum(b["seconds"] for b in batches)
     reply = {"proofs": [{"proof": _rel(r["proof"], repo), "verdict": _verdict(r)} for r in results],
-             "red": red, "refusals": refusals, "commits": commits, "batches": batches,
+             "red": red, "owed": owed, "refusals": refusals, "commits": commits, "batches": batches,
              "wall_seconds": wall, "orphans": orphans, "failed": failed}
     if proofs:
         with open(home / record, "a", encoding="utf-8") as rec:
             rec.write(json.dumps({"at": datetime.now().isoformat(timespec="seconds"),
                                   "proofs": len(proofs), "components": len(batches),
-                                  "red": len(red), "commits": len(commits),
+                                  "red": len(red), "owed": len(owed), "commits": len(commits),
                                   "orphans": len(orphans), "failed": len(failed),
                                   "wall_seconds": wall, **(note or {})}) + "\n")
     return reply

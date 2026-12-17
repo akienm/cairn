@@ -81,6 +81,12 @@ PROOF_BUDGET_ENV = "CAIRN_TESTER_PROOF_BUDGET"
 # record["verdict"] out of run_proof and is never persisted, which is why it lives here and
 # not beside GREEN and RED in the store: no validation on disk may carry it.
 TIMEOUT = "timeout"
+# A RUN THAT MEASURED NOTHING HERE IS OWED (ticket 4df5829e57b8): exit 0, no tooth green, no
+# FAIL, and every tooth it named printed UNMEASURED. This host could not measure it, so the
+# seal says so — which host, which teeth, why — and reads neither green nor red: a proof
+# nobody ran never reads as one that passed, nor as one that failed (Law 7, outline 9.4.8.1).
+# Unlike TIMEOUT it IS persisted: the owed record is the measurement this host can make.
+OWED = "owed"
 
 # WHERE A VALIDATION GOES, named at every call site. Two values, because two are what the
 # corpus needs: seal through the store's door, or write nothing. There is deliberately no
@@ -477,6 +483,27 @@ def unran_only(stdout: str) -> list[str]:
     if not fails or not all("UNRAN" in ln for ln in fails):
         return []
     return [re.match(r"\s*FAIL\s+(\S+?):?(?:\s|$)", ln).group(1) for ln in fails]
+
+
+def unmeasured_only(stdout: str, returncode, teeth_green) -> dict:
+    """``{tooth: reason}`` for an exit-0 run that named no green tooth and no FAIL, and printed
+    at least one ``UNMEASURED  <tooth>: <reason>`` line; ``{}`` for every other run.
+
+    Ticket 4df5829e57b8. The shape is the one seven proofs print for a tooth only another
+    host can run. Exit non-zero, a FAIL line, or any green tooth means the run measured
+    something here, and the existing verdict stands."""
+    import re
+    if returncode != 0 or teeth_green:
+        return {}
+    lines = stdout.splitlines()
+    if any(re.match(r"\s*FAIL\s", ln) for ln in lines):
+        return {}
+    owed = {}
+    for ln in lines:
+        m = re.match(r"\s*UNMEASURED\s+([^\s:]+):?\s*(.*)$", ln)
+        if m:
+            owed[m.group(1)] = m.group(2).strip(" —-")
+    return owed
 
 
 def _teeth(stdout: str) -> dict:
@@ -1087,7 +1114,10 @@ class TesterDevice(BaseDevice):
                 # leaned on by a peer (Law 8: a hollow green is worse than a red). Same path
                 # as a timeout: the verdict is RED, teeth_green stays an EMPTY list, never
                 # absent, and the detail rides stderr_tail — never a ninth field.
-                if verdict == GREEN and not teeth["teeth_green"]:
+                owed = unmeasured_only(proc.stdout, proc.returncode, teeth["teeth_green"])
+                if owed:
+                    verdict = OWED
+                elif verdict == GREEN and not teeth["teeth_green"]:
                     verdict = RED
                     stderr = (stderr.rstrip("\n") + "\n" if stderr else "") + \
                         "zero teeth printed: exit 0 with no tooth named on stdout\n"
@@ -1111,6 +1141,10 @@ class TesterDevice(BaseDevice):
                     **teeth,
                     **base_evidence,
                 }
+                if verdict == OWED:
+                    import socket as _socket
+                    evidence["owed_teeth"] = owed
+                    evidence["unmeasured_on"] = {"host": _socket.gethostname(), "os": os.name}
                 if verdict == RED:
                     not_run = unran_only(proc.stdout)
                     if not_run:
@@ -1259,6 +1293,10 @@ class TesterDevice(BaseDevice):
         # tooth read UNRAN, so this host measured nothing about them. The standing seal stays
         # byte-identical, and the run says by name which teeth were not run.
         not_run = evidence.get("not_run_teeth") if verdict == RED else None
+        if verdict == OWED:
+            print(f"tester: {proof_path} OWED — every tooth it named is unmeasured on "
+                  f"{evidence['unmeasured_on']['host']} ({', '.join(evidence['owed_teeth'])}); "
+                  f"its run is owed by a host that can measure it, neither green nor red", file=sys.stderr)
         if not_run:
             print(f"tester: {proof_path} NOT SEALED — every failing tooth was not run on this host "
                   f"({', '.join(not_run)}); the standing seal is untouched", file=sys.stderr)

@@ -82,7 +82,7 @@ from datetime import datetime
 from pathlib import Path
 
 from cairn.devices.tester.conditions import compare
-from cairn.devices.tester.device import GREEN, RED, TIMEOUT, TesterDevice
+from cairn.devices.tester.device import GREEN, OWED, RED, TIMEOUT, TesterDevice
 from cairn.devices.tester.scratch_sweep import sweep as sweep_scratch
 from cairn.tools.base.address import component_of
 from cairn.tools.validation_store.validation_store import (
@@ -984,6 +984,16 @@ def reseal(proof_path, *, ruling_id: str | None = None, tester=None, raiser=None
         if _stale:
             raise ResealRefused(f"{rel}: " + refusal_text(_stale))
 
+    # AN OWED RUN SEALS OWED (ticket 4df5829e57b8): this host measured nothing about the proof,
+    # so the seal says which host and which teeth, neither green nor red, and no trouble fires.
+    if record["verdict"] == OWED:
+        persist_validation({**record, "evidence": evidence}, proof_path=str(proof))
+        owed = evidence.get("owed_teeth") or {}
+        return {"proof": rel, "outcome": "owed", "rung": 1, "ran": True, "owed_teeth": owed,
+                "unmeasured_on": evidence.get("unmeasured_on"),
+                "why": ("every tooth it named is unmeasured on this host (" + ", ".join(owed)
+                        + "); sealed owed — its run is owed by a host that can measure it")}
+
     if record["verdict"] == GREEN:
         # ── RUNG 2 CLOSES (or rung 4 does, when a ruling rode along) ──────────────────
         if ruling_id:
@@ -1242,7 +1252,7 @@ def reseal_all(proofs, *, ruling_id: str | None = None, tester=None, raiser=None
                        rerun_proven=rerun_proven, written=written)
             r["hollow_voided"] = voided_hollows(proof, before)
             results.append(r)
-            if r.get("outcome") in ("resealed", "sealed", "red"):
+            if r.get("outcome") in ("resealed", "sealed", "red", "owed"):
                 written.add(str(Path(validations_path_for(str(proof))).resolve()))
         except ResealRefused as refusal:
             refusals.append({"proof": _rel(proof), "refusal": str(refusal)})

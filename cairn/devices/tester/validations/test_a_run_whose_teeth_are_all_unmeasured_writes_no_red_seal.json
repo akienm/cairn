@@ -2,24 +2,22 @@
   {
     "claim": "proof test_a_run_whose_teeth_are_all_unmeasured_writes_no_red_seal.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-17T07:15:51",
+    "date": "2026-12-17T07:24:59",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 17.324,
-      "stdout_tail": "            seal = _last(val)\n>           assert seal[\"verdict\"] == \"owed\", f\"{door}: an all-UNMEASURED run sealed {seal['verdict']!r}, not 'owed'\"\nE           AssertionError: run_proof: an all-UNMEASURED run sealed 'red', not 'owed'\nE           assert 'red' == 'owed'\nE             \nE             - owed\nE             + red\n\ntest_a_run_whose_teeth_are_all_unmeasured_writes_no_red_seal.py:106: AssertionError\n_____________ test_the_tallies_count_owed_apart_from_green_and_red _____________\n\n    def test_the_tallies_count_owed_apart_from_green_and_red():\n>       from cairn.devices.tester.cli import tally_line\nE       ImportError: cannot import name 'tally_line' from 'cairn.devices.tester.cli' (/home/akien/dev/src/cairn/cairn/devices/tester/cli.py)\n\ntest_a_run_whose_teeth_are_all_unmeasured_writes_no_red_seal.py:119: ImportError\n=========================== short test summary info ============================\nFAILED test_a_run_whose_teeth_are_all_unmeasured_writes_no_red_seal.py::test_an_all_unmeasured_run_seals_owed_by_name\nFAILED test_a_run_whose_teeth_are_all_unmeasured_writes_no_red_seal.py::test_the_tallies_count_owed_apart_from_green_and_red\n2 failed, 2 passed in 16.99s",
+      "returncode": 0,
+      "wall_s": 26.449,
+      "stdout_tail": ".\n  ok   test_an_all_unmeasured_run_seals_owed_by_name\n.\n  ok   test_the_tallies_count_owed_apart_from_green_and_red\n.\n  ok   test_a_run_naming_no_tooth_still_writes_red\n.\n  ok   test_a_crashed_run_with_unmeasured_lines_still_writes_red\n                                                                     [100%]\n4 passed in 26.10s",
       "stderr_tail": "",
       "teeth_green": [
+        "test_an_all_unmeasured_run_seals_owed_by_name",
+        "test_the_tallies_count_owed_apart_from_green_and_red",
         "test_a_run_naming_no_tooth_still_writes_red",
         "test_a_crashed_run_with_unmeasured_lines_still_writes_red"
       ],
-      "teeth_red": [
-        "test_an_all_unmeasured_run_seals_owed_by_name",
-        "test_the_tallies_count_owed_apart_from_green_and_red",
-        "test_a_run_whose_teeth_are_all_unmeasured_writes_no_red_seal"
-      ],
-      "test": "test-33132744c5f2",
+      "teeth_red": [],
+      "test": "test-f895b4e5dab6",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -50,8 +48,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-33132744c5f2",
-      "source_fingerprint": "9ce7dcfafdd1fd93c4cec516ccfb42003e71b597566c2280c223ff3fed8c4031",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-f895b4e5dab6",
+      "source_fingerprint": "e56b608948983b88d5c7dde15c5db814cc28ed18dd96e64f89e488383c6632e7",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/cli.py",
@@ -64,6 +62,7 @@
         "cairn/devices/tester/reseal.py",
         "cairn/devices/tester/runs.py",
         "cairn/devices/tester/scratch_sweep.py",
+        "cairn/devices/tester/tiers.py",
         "cairn/devices/tester/working_bytes.py"
       ],
       "reached": {
@@ -86,50 +85,59 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1749868-idkhf4f5/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1754396-0tizzl9b/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
-          "count": 15,
+          "count": 21,
           "paths": [
-            "logs/tester/0/20261217.141535.857961.TesterDevice.run_proof.json",
-            "logs/tester/0/20261217.141539.288065.TesterDevice.run_proof.json",
-            "logs/tester/0/20261217.141542.647430.TesterDevice.run_proof.json",
-            "logs/tester/0/20261217.141546.025814.TesterDevice.run_proof.json",
-            "logs/tester/0/20261217.141549.421806.TesterDevice.run_proof.json",
-            "logs/tester/0/runs/test-0b05eb5afb68/stderr.txt",
-            "logs/tester/0/runs/test-0b05eb5afb68/stdout.txt",
-            "logs/tester/0/runs/test-47ced70fd88e/stderr.txt",
-            "logs/tester/0/runs/test-47ced70fd88e/stdout.txt",
-            "logs/tester/0/runs/test-67b84fe617fd/stderr.txt",
-            "logs/tester/0/runs/test-67b84fe617fd/stdout.txt",
-            "logs/tester/0/runs/test-790cbbdb8262/stderr.txt",
-            "logs/tester/0/runs/test-790cbbdb8262/stdout.txt",
-            "logs/tester/0/runs/test-b6838eb3b0b9/stderr.txt",
-            "logs/tester/0/runs/test-b6838eb3b0b9/stdout.txt"
+            "logs/tester/0/20261217.142434.057885.TesterDevice.run_proof.json",
+            "logs/tester/0/20261217.142437.427556.TesterDevice.run_proof.json",
+            "logs/tester/0/20261217.142440.754987.TesterDevice.run_proof.json",
+            "logs/tester/0/20261217.142444.141825.TesterDevice.run_proof.json",
+            "logs/tester/0/20261217.142448.145947.TesterDevice.run_proof.json",
+            "logs/tester/0/20261217.142452.737889.TesterDevice.run_proof.json",
+            "logs/tester/0/20261217.142456.823579.TesterDevice.run_proof.json",
+            "logs/tester/0/runs/test-05f09bf98eb6/stderr.txt",
+            "logs/tester/0/runs/test-05f09bf98eb6/stdout.txt",
+            "logs/tester/0/runs/test-381d92f27d1f/stderr.txt",
+            "logs/tester/0/runs/test-381d92f27d1f/stdout.txt",
+            "logs/tester/0/runs/test-3be898fff45e/stderr.txt",
+            "logs/tester/0/runs/test-3be898fff45e/stdout.txt",
+            "logs/tester/0/runs/test-c1ecaaf159a6/stderr.txt",
+            "logs/tester/0/runs/test-c1ecaaf159a6/stdout.txt",
+            "logs/tester/0/runs/test-e2efd9fcb9e6/stderr.txt",
+            "logs/tester/0/runs/test-e2efd9fcb9e6/stdout.txt",
+            "logs/tester/0/runs/test-eb3ddb1e865a/stderr.txt",
+            "logs/tester/0/runs/test-eb3ddb1e865a/stdout.txt",
+            "logs/tester/0/runs/test-fdb18cba5c64/stderr.txt",
+            "logs/tester/0/runs/test-fdb18cba5c64/stdout.txt"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 200664202,
-          "disk_bytes": 279633920,
-          "entries": 30444,
+          "bytes": 200675560,
+          "disk_bytes": 279654400,
+          "entries": 30452,
           "builds": 1,
-          "reuses": 1
+          "reuses": 31
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-33132744c5f2/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-f895b4e5dab6/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "eeb5bc5eb11e0b33618679dfaa53e85878d08c3d8acf18d893f0d1cd8751ac67",
         "opened": "2026-12-17T07:15:51",
         "last_red": "2026-12-17T07:15:51",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-a-run-whose-teeth-are-all-unmeasured-writes-no-red-seal",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-17T07:24:59",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "eeb5bc5eb11e0b33618679dfaa53e85878d08c3d8acf18d893f0d1cd8751ac67"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

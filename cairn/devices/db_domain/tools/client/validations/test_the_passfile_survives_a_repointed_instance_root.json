@@ -2,12 +2,12 @@
   {
     "claim": "proof test_the_passfile_survives_a_repointed_instance_root.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-16T09:16:08",
+    "date": "2026-12-17T01:24:17",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.129,
+      "wall_s": 0.105,
       "stdout_tail": "repointed root: passfile names the startup pgpass\n  PASS  test_a_repointed_root_still_finds_the_startup_passfile\na pgpass under the current root still wins\n  PASS  test_an_untouched_root_names_its_own_passfile\na scratch-HOME child finds the box's pgpass\n  PASS  test_a_scratch_home_child_finds_the_box_passfile",
       "stderr_tail": "",
       "teeth_green": [
@@ -16,7 +16,7 @@
         "test_a_scratch_home_child_finds_the_box_passfile"
       ],
       "teeth_red": [],
-      "test": "test-df83cb779e6f",
+      "test": "test-a93bb1ae29d0",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -42,12 +42,12 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-df83cb779e6f",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a93bb1ae29d0",
       "source_fingerprint": "a85595ab8545b673e89b53ff16901d0f3889908a8003ea7a05cec27975fcbd90",
       "fingerprint_closure": [
         "cairn/devices/db_domain/tools/client/__init__.py",
@@ -55,16 +55,16 @@
         "cairn/devices/db_domain/tools/client/store.py"
       ],
       "reached": {
-        "cairn/devices/db_domain": "d8da0368662c10b8294dfd4627fb0e4d400770226b705c054538db518dd3c972",
-        "cairn/devices/tester": "8eba26d6bc5643ede1946b0b968d8a20129fa440c0f7fe5913581741122ff0fa",
-        "cairn/tools/base": "f0b74a3131762ae0618b83ea463a217e6b8871986ef8ad0d4c0d06cd94347642",
-        "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
+        "cairn/devices/db_domain": "009f2de1ff9d4c5a3e2773d1bf62a3761e32c6bace9533fa4cf44381b16a8b73",
+        "cairn/devices/tester": "46bf96616882d3f3c29c2a994542a8228877b1034b477a696f29ea1ac8a3471b",
+        "cairn/tools/base": "e92f8a59179b571dfdb21e506fa9fd43310bc8dcec6294dc867a8c4adf994e19",
+        "cairn/tools/scratch": "3e5a340f44a4381031ce2d32206baa7695d0d917276ffd83396205a33bedf449",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-398373-b504obok/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1178562-ry9r4n6p/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -73,16 +73,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 197100484,
-          "disk_bytes": 265134080,
-          "entries": 27087,
+          "bytes": 200354105,
+          "disk_bytes": 279248896,
+          "entries": 30402,
           "builds": 1,
-          "reuses": 9
+          "reuses": 417
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-df83cb779e6f/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a93bb1ae29d0/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

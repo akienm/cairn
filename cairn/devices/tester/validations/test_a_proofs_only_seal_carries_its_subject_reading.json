@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_a_proofs_only_seal_carries_its_subject_reading.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-17T06:32:47",
+    "caller": "cairn test",
+    "date": "2026-12-17T06:42:43",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.684,
+      "wall_s": 0.64,
       "stdout_tail": "  green test_a_proofs_only_seal_carries_its_subject_reading\n  green test_the_summary_names_the_subject_reading\n  green test_a_seal_with_no_subject_reading_carries_no_subject_key\n3 passed, 0 failed out of 3",
       "stderr_tail": "",
       "teeth_green": [
@@ -16,7 +16,7 @@
         "test_a_seal_with_no_subject_reading_carries_no_subject_key"
       ],
       "teeth_red": [],
-      "test": "test-e0bedff71ccf",
+      "test": "test-81bfea0ece0e",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -42,12 +42,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e0bedff71ccf",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-81bfea0ece0e",
       "source_fingerprint": "46e5b18be944a9f088a2d84746f606bbae136a488083398898cb34b5484c11bb",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
@@ -90,44 +91,32 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1656110-59yil4k9/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1677613-6j65q5ib/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 6,
           "paths": [
-            "logs/bus/0/20261217.133244.819032.BusDevice.post.json",
-            "logs/bus/0/20261217.133244.908114.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261217.133244.969347.BusDevice.post.json",
-            "logs/bus/0/20261217.133245.050929.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261217.133245.106176.BusDevice.post.json",
-            "logs/bus/0/20261217.133245.189918.BusDevice.transit_table_ensured.json"
+            "logs/bus/0/20261217.134240.847254.BusDevice.post.json",
+            "logs/bus/0/20261217.134240.920061.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261217.134240.986919.BusDevice.post.json",
+            "logs/bus/0/20261217.134241.102906.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261217.134241.146249.BusDevice.post.json",
+            "logs/bus/0/20261217.134241.238542.BusDevice.transit_table_ensured.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 200544566,
-          "disk_bytes": 279482368,
-          "entries": 30421,
+          "bytes": 200617075,
+          "disk_bytes": 279552000,
+          "entries": 30427,
           "builds": 1,
-          "reuses": 7
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e0bedff71ccf/sealed"
-      },
-      "reseal_closed": {
-        "proof_sha256": "a80a071536dffccd0a20e02c202b6d15b659e2c17ad68c3f6a2db1da233bbc46",
-        "opened": "2026-12-17T06:30:45",
-        "last_red": "2026-12-17T06:30:45",
-        "passes": 1,
-        "rung": 3,
-        "trouble": "seal-red-cairn-devices-tester-proofs-test-a-proofs-only-seal-carries-its-subject-reading",
-        "ruling": null,
-        "closed_at": "2026-12-17T06:32:47",
-        "closed_by": "cairn test --reseal",
-        "closed_proof_sha256": "a80a071536dffccd0a20e02c202b6d15b659e2c17ad68c3f6a2db1da233bbc46"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-81bfea0ece0e/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -2,13 +2,13 @@
   {
     "claim": "proof test_cli.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-15T23:29:59",
+    "date": "2026-12-16T23:25:29",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.136,
-      "stdout_tail": "  last beat:   0.0s ago\nPASS: status returns 0 and reads the record\nPASS: status prints the changed count and no trigger lines\nground_loop: stop signaled (flag copied to instance folder)\n  pid 3945933 will exit on next beat cycle\nPASS: stop copies COMMAND_EXIT.flag to instance folder\nPASS: stop is idempotent (already signaled)\nusage: cairn groundloop <command>\n\ncommands:\n  status          report up/down (the held lock), pid, beats, age\n  stop            signal the loop to exit on next beat\n  start           spawn the ground loop daemon\n  restart         stop + start\n\nPASS: help returns 0\nPASS: unknown command returns 1\nPASS: bin/cmd/groundloop exists and is executable\n\n7 passed, 0 failed out of 7",
+      "wall_s": 0.135,
+      "stdout_tail": "  last beat:   0.0s ago\nPASS: status returns 0 and reads the record\nPASS: status prints the changed count and no trigger lines\nground_loop: stop signaled (flag copied to instance folder)\n  pid 1258915 will exit on next beat cycle\nPASS: stop copies COMMAND_EXIT.flag to instance folder\nPASS: stop is idempotent (already signaled)\nusage: cairn groundloop <command>\n\ncommands:\n  status          report up/down (the held lock), pid, beats, age\n  stop            signal the loop to exit on next beat\n  start           spawn the ground loop daemon\n  restart         stop + start\n\nPASS: help returns 0\nPASS: unknown command returns 1\nPASS: bin/cmd/groundloop exists and is executable\n\n7 passed, 0 failed out of 7",
       "stderr_tail": "ground_loop: stop already signaled\nground_loop: unknown command 'bogus'\nusage: cairn groundloop <command>\n\ncommands:\n  status          report up/down (the held lock), pid, beats, age\n  stop            signal the loop to exit on next beat\n  start           spawn the ground loop daemon\n  restart         stop + start\n",
       "teeth_green": [
         "status returns 0 and reads the record",
@@ -20,7 +20,7 @@
         "bin/cmd/groundloop exists and is executable"
       ],
       "teeth_red": [],
-      "test": "test-12c10acdbfa3",
+      "test": "test-0e0e7ae63ce1",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -51,7 +51,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-12c10acdbfa3",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-0e0e7ae63ce1",
       "source_fingerprint": "594eef0f99efdfee4b8d29077e7799ec36577bb6f8b8cabe9244dde734fc1d3d",
       "fingerprint_closure": [
         "cairn/devices/cairn/machines/ground_loop/__init__.py",
@@ -61,18 +61,18 @@
         "cairn/devices/cairn/machines/ground_loop/proofs/test_cli.py"
       ],
       "reached": {
-        "cairn/devices/cairn": "fb702d7b7c055aa98eace209867be173bafbf6d092a9df1c2f8d4b4e004544a4",
-        "cairn/devices/tester": "69d7e80c7eef828714c09636ea0cb20dde6043f549956cd3df70d4b3cf56e90b",
-        "cairn/tools/base": "bbe280d7cebc739d6328aa2e81b3e7b53739e47c997258e029682daca8d85dea",
+        "cairn/devices/cairn": "1d6f0ede370097d40cf20f8010604a427be1ab10cee1f42b3666fb0969b9948e",
+        "cairn/devices/tester": "46bf96616882d3f3c29c2a994542a8228877b1034b477a696f29ea1ac8a3471b",
+        "cairn/tools/base": "e92f8a59179b571dfdb21e506fa9fd43310bc8dcec6294dc867a8c4adf994e19",
         "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
-        "cairn/tools/scratch": "a2fac0e8dcbd86cb379032b8ab6594cc0ed786de2ab57dea4a4f2b0fdb45ba27",
+        "cairn/tools/scratch": "3e5a340f44a4381031ce2d32206baa7695d0d917276ffd83396205a33bedf449",
         "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3819981-e994a7u9/cairn and not in /home/akien/.cairn; all 13 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1178562-3ikudu9m/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -81,16 +81,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 196564076,
-          "disk_bytes": 264445952,
-          "entries": 27019,
+          "bytes": 200354105,
+          "disk_bytes": 279236608,
+          "entries": 30402,
           "builds": 1,
           "reuses": 131
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-12c10acdbfa3/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-0e0e7ae63ce1/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

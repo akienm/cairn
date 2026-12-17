@@ -1068,7 +1068,16 @@ class _HomeWatch(DiagnosticBase):
             return
         n = self.idle_n
         s = idle.idle_s()
-        if s < n or self._standing() is not None:
+        if s < n:
+            return
+        why = self._standing()
+        if why is not None:
+            # A scratch bus that outlives N says once what it stands on (ticket b4eac45bcf4d,
+            # Law 7): a red that read "did not exit" had nothing in the log to name its cause.
+            if why != getattr(self, "_said_standing", None):
+                print(f"bus: idle {s:.1f}s past N={n:g}s, standing: {why}", file=sys.stderr,
+                      flush=True)
+                self._said_standing = why
             return
         print(f"bus: idle {s:.1f}s with nothing open or standing — exiting",
               file=sys.stderr, flush=True)

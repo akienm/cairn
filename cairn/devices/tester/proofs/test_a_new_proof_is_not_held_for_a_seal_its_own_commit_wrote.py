@@ -110,6 +110,8 @@ def _red_first_commit() -> Path:
     _git(repo, "config", "user.name", "red-first proof")
     (repo / "widget" / "code.py").write_text("VALUE = 1\n", encoding="utf-8", newline="\n")
     (repo / "widget" / "notes.md").write_text("notes\n", encoding="utf-8", newline="\n")
+    # stage_clean_seals stages the artifact journal beside what it staged, as the live repo carries one
+    (repo / ".artifact-journal.jsonl").write_text("", encoding="utf-8")
     for rel in (_SCAN, _OTHER):
         (repo / rel).write_text("assert True\n", encoding="utf-8", newline="\n")
         persist_validation(_record(repo / rel), proof_path=str(repo / rel))

@@ -2,22 +2,21 @@
   {
     "claim": "proof test_a_proofs_only_seal_carries_its_subject_reading.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-17T06:30:45",
+    "date": "2026-12-17T06:32:47",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.636,
-      "stdout_tail": "  RED   test_a_proofs_only_seal_carries_its_subject_reading: AssertionError: the seal's anchor carries subject None, not the finding's readings\n  RED   test_the_summary_names_the_subject_reading: AssertionError: no summary line names the subject reading of a/subject.py:\n\ntesting0c1ee: 0 file(s) measured · 0 hollow · 1 skipped · reverted to 000000000000 (first-build-commit)\n  APPROVED /tmp/testing-0c1ee1b8e6d3-summaryscratch.4026531836-1651721-vofkj8gk/a_fixture_component/proofs/test_fixture.py -> plan (the ticket plan names it)\nSEALED — hollow evidence landed on 1 of 1 standing validation(s) through the store's door.\n\n  green test_a_seal_with_no_subject_reading_carries_no_subject_key\n1 passed, 2 failed out of 3",
+      "returncode": 0,
+      "wall_s": 0.684,
+      "stdout_tail": "  green test_a_proofs_only_seal_carries_its_subject_reading\n  green test_the_summary_names_the_subject_reading\n  green test_a_seal_with_no_subject_reading_carries_no_subject_key\n3 passed, 0 failed out of 3",
       "stderr_tail": "",
       "teeth_green": [
+        "test_a_proofs_only_seal_carries_its_subject_reading",
+        "test_the_summary_names_the_subject_reading",
         "test_a_seal_with_no_subject_reading_carries_no_subject_key"
       ],
-      "teeth_red": [
-        "test_a_proofs_only_seal_carries_its_subject_reading",
-        "test_the_summary_names_the_subject_reading"
-      ],
-      "test": "test-a086d161b555",
+      "teeth_red": [],
+      "test": "test-e0bedff71ccf",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -48,8 +47,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a086d161b555",
-      "source_fingerprint": "b461380ec3ec35e5f5672751bfadc937f92149df8b3018f5aa75dbab5de79bad",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e0bedff71ccf",
+      "source_fingerprint": "46e5b18be944a9f088a2d84746f606bbae136a488083398898cb34b5484c11bb",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/cli.py",
@@ -91,41 +90,44 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1650040-ks8j4tsh/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1656110-59yil4k9/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 6,
           "paths": [
-            "logs/bus/0/20261217.133042.949294.BusDevice.post.json",
-            "logs/bus/0/20261217.133043.025913.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261217.133043.090797.BusDevice.post.json",
-            "logs/bus/0/20261217.133043.170324.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261217.133043.215666.BusDevice.post.json",
-            "logs/bus/0/20261217.133043.288199.BusDevice.transit_table_ensured.json"
+            "logs/bus/0/20261217.133244.819032.BusDevice.post.json",
+            "logs/bus/0/20261217.133244.908114.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261217.133244.969347.BusDevice.post.json",
+            "logs/bus/0/20261217.133245.050929.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261217.133245.106176.BusDevice.post.json",
+            "logs/bus/0/20261217.133245.189918.BusDevice.transit_table_ensured.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 200543809,
-          "disk_bytes": 279478272,
+          "bytes": 200544566,
+          "disk_bytes": 279482368,
           "entries": 30421,
           "builds": 1,
-          "reuses": 1
+          "reuses": 7
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a086d161b555/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e0bedff71ccf/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "a80a071536dffccd0a20e02c202b6d15b659e2c17ad68c3f6a2db1da233bbc46",
         "opened": "2026-12-17T06:30:45",
         "last_red": "2026-12-17T06:30:45",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-a-proofs-only-seal-carries-its-subject-reading",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-17T06:32:47",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "a80a071536dffccd0a20e02c202b6d15b659e2c17ad68c3f6a2db1da233bbc46"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

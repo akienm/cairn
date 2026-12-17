@@ -150,6 +150,13 @@ def _hollow_run(args) -> int:
     n_meas, n_skip = len(finding["measured"]), len(finding["skipped"])
     print(f"\n{finding['ticket']}: {n_meas} file(s) measured · {len(finding['hollow'])} hollow "
           f"· {n_skip} skipped · reverted to {finding['commit'][:12]} ({finding['anchor_rule']})")
+    # THE SUBJECT READING IS THE MEASUREMENT OF A PROOFS-ONLY BUILD (ticket 0c1ee1b8e6d3, after
+    # 8c1999f78ca5). The count above is of writes_to files, so an approved proofs-only build
+    # read "0 file(s) measured" while its subject was reverted and its teeth went red
+    # (measured 2026-12-17 on 38766e251ed4). Each subject reading is named here.
+    for rel, r in sorted(((finding.get("subject") or {}).get("readings") or {}).items()):
+        print(f"  subject {rel} (before {r.get('ticket')}, {str(r.get('anchor'))[:12]}) redded "
+              f"{', '.join(r.get('redded') or []) or 'nothing'}")
 
     if args.seal:
         # AN UNREADABLE FILE IS SEALED AS UNREADABLE, NEVER AS A TOOTH LIST.
@@ -219,6 +226,12 @@ def _hollow_run(args) -> int:
             # the map as covered and crossed over the red. Beside the reading, never inside it.
             anchor["verdict"] = finding["verdict"]
             anchor["reasons"] = list(finding["reasons"])
+            # THE SUBJECT READING rides the anchor when there is one (ticket 0c1ee1b8e6d3): a
+            # proofs-only seal stored only {"approved": "plan"}, so the record could not tell a
+            # measured seal from a plan-only one (38766e251ed4). Absent, nothing is written.
+            readings = (finding.get("subject") or {}).get("readings")
+            if readings:
+                anchor["subject"] = readings
             landed = record_hollow(str(REPO_ROOT / rel), finding["ticket"], reading, anchor=anchor)
             persisted += 1 if landed else 0
             if landed:

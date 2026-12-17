@@ -1020,25 +1020,47 @@ def persist_validation(
     # (``evidence.hollow_fingerprint[t]``), and each ticket's reading rides a new seal whose
     # fingerprint equals that stamp or the prior seal's. A reading with no stamp (landed
     # before this) keeps the prior-seal rule alone.
+    #
+    # AND A DROPPED READING LEAVES ITS VOIDING ON THE SEAL (ticket c1f4737ead44). Until
+    # 2026-12-17 a reading the carry dropped vanished without a trace: the next reader saw "no
+    # hollow ever taken" where one had been taken and expired with the code it measured, and
+    # had to re-derive that from git history after the fact (069d3a52ad59 tried to, by running
+    # git at read time). So the drop is recorded when it is known:
+    # ``evidence.hollow_voided[t] = {seal_fingerprint, reading_fingerprint, new_fingerprint}``.
+    # A voiding rides every later seal unchanged, and goes the moment a reading for that ticket
+    # lands again (record_hollow writes ``hollow[t]``, through this same door).
     _prior_ev = (standing_trail[-1].get("evidence") or {}) if standing_trail else {}
     _new_ev = record.get("evidence") or {}
-    if isinstance(_prior_ev, dict) and isinstance(_new_ev, dict) and "hollow" not in _new_ev:
-        def _keyed(key):
-            v = _prior_ev.get(key)
+    if isinstance(_prior_ev, dict) and isinstance(_new_ev, dict):
+        def _keyed(src, key):
+            v = src.get(key)
             return v if isinstance(v, dict) else {}
-        _prior_hollow, _prior_anchor = _keyed("hollow"), _keyed("hollow_anchor")
-        _prior_stamp = _keyed("hollow_fingerprint")
-        _fp = _prior_ev.get("source_fingerprint")
-        _new_fp = _new_ev.get("source_fingerprint")
-        kept = [t for t in _prior_hollow
-                if _new_fp and (_new_fp == _fp or _new_fp == _prior_stamp.get(t))]
-        # The anchor and the stamp a reading was taken against ride with that reading and
-        # expire with it.
-        for key, prior in (("hollow", _prior_hollow), ("hollow_anchor", _prior_anchor),
-                           ("hollow_fingerprint", _prior_stamp)):
-            carried = {t: prior[t] for t in kept if t in prior}
-            if carried and key not in _new_ev:
-                _new_ev = {**_new_ev, key: carried}
+        _voided = dict(_keyed(_new_ev, "hollow_voided") or _keyed(_prior_ev, "hollow_voided"))
+        if "hollow" not in _new_ev:
+            _prior_hollow = _keyed(_prior_ev, "hollow")
+            _prior_anchor = _keyed(_prior_ev, "hollow_anchor")
+            _prior_stamp = _keyed(_prior_ev, "hollow_fingerprint")
+            _fp = _prior_ev.get("source_fingerprint")
+            _new_fp = _new_ev.get("source_fingerprint")
+            kept = [t for t in _prior_hollow
+                    if _new_fp and (_new_fp == _fp or _new_fp == _prior_stamp.get(t))]
+            # The anchor and the stamp a reading was taken against ride with that reading and
+            # expire with it.
+            for key, prior in (("hollow", _prior_hollow), ("hollow_anchor", _prior_anchor),
+                               ("hollow_fingerprint", _prior_stamp)):
+                carried = {t: prior[t] for t in kept if t in prior}
+                if carried and key not in _new_ev:
+                    _new_ev = {**_new_ev, key: carried}
+            for t in _prior_hollow:
+                if t not in kept:
+                    _voided[t] = {"seal_fingerprint": _fp,
+                                  "reading_fingerprint": _prior_stamp.get(t),
+                                  "new_fingerprint": _new_fp}
+        _standing = _keyed(_new_ev, "hollow")
+        _voided = {t: v for t, v in _voided.items() if t not in _standing}
+        _new_ev = {k: v for k, v in _new_ev.items() if k != "hollow_voided"}
+        if _voided:
+            _new_ev["hollow_voided"] = _voided
         record["evidence"] = _new_ev
 
     change = verdict_change(standing_trail, record)

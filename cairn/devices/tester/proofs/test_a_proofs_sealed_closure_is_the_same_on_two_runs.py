@@ -29,11 +29,10 @@ from cairn.devices.tester import device as D
 from cairn.devices.tester import isolation as I
 from cairn.tools.base import scheduler
 
-PROVES = {
+PROVES = {"71ff46bd8f47": {
     "1": "test_a_due_entry_in_live_state_is_not_due_in_the_snapshot",
     "2": "test_the_snapshot_fires_nothing_at_a_later_clock_and_two_agree",
-    "3": "test_a_killed_child_is_named_as_an_unread_reading",
-}
+    "3": "test_a_killed_child_is_named_as_an_unread_reading"}}
 
 REPO = Path(__file__).resolve().parents[4]
 SCHEDULE = REPO / "cairn" / "devices" / "cairn" / "0" / "schedule.json"

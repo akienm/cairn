@@ -2,12 +2,12 @@
   {
     "claim": "proof test_verb.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-18T05:11:00",
+    "date": "2026-12-18T10:42:28",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.463,
+      "wall_s": 0.555,
       "stdout_tail": "  PASS  test_post_carries_verb_in_envelope\n  PASS  test_deliver_resolves_verb_to_handler\n  PASS  test_unknown_verb_goes_red\n  PASS  test_no_verbs_unknown_verb_refuses\n  PASS  test_empty_verb_falls_back_to_receive\n  PASS  test_probe_carries_verb\n  PASS  test_verb_column_in_transit_table\n  PASS  test_probe_default_verb_is_empty\n8/8 green — the verb resolves, unknown goes RED, legacy falls back",
       "stderr_tail": "",
       "teeth_green": [
@@ -21,7 +21,7 @@
         "test_probe_default_verb_is_empty"
       ],
       "teeth_red": [],
-      "test": "test-79ba4f89d697",
+      "test": "test-28c207eb2ae7",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -52,13 +52,13 @@
       },
       "killed": [
         {
-          "pid": 1662187,
+          "pid": 2037158,
           "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
           "signal": "TERM"
         }
       ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-79ba4f89d697",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-28c207eb2ae7",
       "source_fingerprint": "e647fda91e4ad4396a89235f835f0b9bea2b287918e5aab73a8cfd467750d074",
       "fingerprint_closure": [
         "cairn/devices/cairn/machines/bus/__init__.py",
@@ -72,7 +72,7 @@
         "cairn/devices/db_domain/tools/client": "6d917b95af432e1e60c2a9c53e7a01e3b46c1a7bc68ae6d3cd7fa2f875e5dbe9",
         "cairn/devices/recovery/tools/house_root": "025c8f21d811e32a8cc9a01d3b3a1a72ec3c690a94680a48832f99b19460b53f",
         "cairn/devices/tester": "2f7b09193388a1b3c3d93a3f81def04967be1a2f4baa4a38d10f8617d9dc8001",
-        "cairn/tools/base": "c2d9b363eb5f4f0116f0d174b479a3d654cb5e6fffe9ff78c2e53e8765369bb6",
+        "cairn/tools/base": "828df1902c2869a6dd3a06f718c81d7fb02c4c8fb4f972ef98f29265020035ad",
         "cairn/tools/bus_client": "24e3348f0ad27c43f112f9d363658f943143fb8234f7837e48f2a319ce55ec88",
         "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
         "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
@@ -81,7 +81,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-830766-m946_lcf/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-830766-usgsw83b/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 7,
@@ -89,25 +89,25 @@
             "devices/cairn/0/machines/ground_loop/beat.json",
             "devices/cairn/0/machines/ground_loop/flags/COMMAND_DO_NOT_RESTART.flag",
             "devices/cairn/0/machines/ground_loop/flags/COMMAND_EXIT.flag",
-            "logs/bus/0/20261218.121058.003988.BusDevice.post.json",
-            "logs/bus/0/20261218.121058.172482.BusDevice.post.json",
-            "logs/bus/0/20261218.121058.282049.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261218.174226.175980.BusDevice.post.json",
+            "logs/bus/0/20261218.174226.395277.BusDevice.post.json",
+            "logs/bus/0/20261218.174226.533384.BusDevice.transit_table_ensured.json",
             "logs/ground_loop_nohup.log"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 205396426,
-          "disk_bytes": 284438528,
+          "bytes": 205395978,
+          "disk_bytes": 284422144,
           "entries": 30496,
           "builds": 1,
-          "reuses": 2283
+          "reuses": 3372
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-79ba4f89d697/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-28c207eb2ae7/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

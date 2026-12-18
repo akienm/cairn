@@ -2,12 +2,12 @@
   {
     "claim": "proof test_shutdown_ends_the_sessions_after_their_slates_then_stops.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-18T00:22:26",
+    "date": "2026-12-18T04:59:52",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 6.864,
+      "wall_s": 7.011,
       "stdout_tail": "session box_cc_weather: asked to save its slate\nsession box_cc_orchestrator: asked to save its slate\nsession box_cc_weather: ended (pid 5001; its loop will not relaunch it (weather))\nsession box_cc_orchestrator: ended (pid 6001; its loop will not relaunch it (orchestrator))\nsession box_cc_0: this one, ending last\nsession box_cc_0: ended (pid 7001; its loop will not relaunch it (0))\nok   test_the_do_not_restart_flag_stands_before_the_kill\nsession box_cc_weather: asked to save its slate\nsession box_cc_orchestrator: asked to save its slate\nsession box_cc_weather: ended (pid 5001; its loop will not relaunch it (weather))\nsession box_cc_orchestrator: ended (pid 6001; its loop will not relaunch it (orchestrator))\nsession box_cc_0: this one, ending last\nsession box_cc_0: ended (pid 7001; its loop will not relaunch it (0))\nsession box_cc_weather: asked to save its slate\nsession box_cc_orchestrator: asked to save its slate\nsession box_cc_weather: ended (pid 5001; its loop will not relaunch it (weather))\nsession box_cc_orchestrator: ended (pid 6001; its loop will not relaunch it (orchestrator))\nok   test_others_then_stop_then_the_caller_last\nok   test_the_wrapper_reaches_the_verb_and_refuses_what_it_does_not_know\n5 passed, 0 failed",
       "stderr_tail": "cairn shutdown: REFUSED — no slate landed in 900s from: box_cc_orchestrator. Nothing was ended and the system was not stopped.\ncairn shutdown: REFUSED — this session (box_cc_0) has no slate written in the last 30 minutes; run /saveslate first. Nothing was asked or ended.",
       "teeth_green": [
@@ -18,7 +18,7 @@
         "test_the_wrapper_reaches_the_verb_and_refuses_what_it_does_not_know"
       ],
       "teeth_red": [],
-      "test": "test-5e0902d6a5ab",
+      "test": "test-6ef0ed96552c",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -49,7 +49,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-5e0902d6a5ab",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-6ef0ed96552c",
       "source_fingerprint": "92b0b1f79d4ae5fa4b6ddc070852f038304b4f37dc1a2b12ce16ab8dc03c3d55",
       "fingerprint_closure": [
         "cairn/devices/cairn/__init__.py",
@@ -67,7 +67,7 @@
         "cairn/devices/system_rackmount/tools/launch": "6e581400a5fdcd14ffcfefd27f6119c2ec3e4d730d6a9245fdc82b271de48e8c",
         "cairn/devices/tester": "2f7b09193388a1b3c3d93a3f81def04967be1a2f4baa4a38d10f8617d9dc8001",
         "cairn/machines/learning_block": "da9b2d0a776c23b66c95df6fd42a542e05ac4d0a1c2a4cfa2f716e010bf0c00b",
-        "cairn/tools/base": "1095d668bc4fe68c3f677faf775bd2adfbf0d4ad900a61714306296538e191e5",
+        "cairn/tools/base": "c2d9b363eb5f4f0116f0d174b479a3d654cb5e6fffe9ff78c2e53e8765369bb6",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
         "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
         "cairn/tools/scratch": "3e5a340f44a4381031ce2d32206baa7695d0d917276ffd83396205a33bedf449",
@@ -77,7 +77,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-830766-w4y4vnxd/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-830766-95u97owv/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -87,15 +87,15 @@
         "scratch": {
           "measured": true,
           "bytes": 205385759,
-          "disk_bytes": 284409856,
+          "disk_bytes": 284413952,
           "entries": 30490,
           "builds": 1,
-          "reuses": 1217
+          "reuses": 2226
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-5e0902d6a5ab/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-6ef0ed96552c/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

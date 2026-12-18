@@ -2,23 +2,23 @@
   {
     "claim": "proof test_stop_is_prompt.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-16T23:25:56",
+    "date": "2026-12-17T18:43:16",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 1.629,
-      "stdout_tail": "the loop's stop costs the beat in flight, not the cadence\n  ok   the fixture loop completed a beat and is now in its cadence sleep  — beats=1 exited=None\n  ok   it is still alive to be signalled (not a runner that exited early)\n  ok   SIGTERM in the sleep exits under 30s (cadence is 60s)  — 0.03s\n  ok   the bound is derived from the runner's cadence, not written here  — BOUND_S=30.0 CADENCE_S=60.0\n  ok   the stop was clean, not a crash  — rc=0\n\nGREEN — the wait is woken, not served out.",
+      "wall_s": 1.617,
+      "stdout_tail": "the loop's stop costs the beat in flight, not the cadence\n  ok   the fixture loop completed a beat and is now in its cadence sleep  — beats=1 exited=None\n  ok   it is still alive to be signalled (not a runner that exited early)\n  ok   SIGTERM in the sleep exits under 30s (cadence is 60s)  — 0.02s\n  ok   the bound is derived from the runner's cadence, not written here  — BOUND_S=30.0 CADENCE_S=60.0\n  ok   the stop was clean, not a crash  — rc=0\n\nGREEN — the wait is woken, not served out.",
       "stderr_tail": "",
       "teeth_green": [
         "the fixture loop completed a beat and is now in its cadence sleep  — beats=1 exited=None",
         "it is still alive to be signalled (not a runner that exited early)",
-        "SIGTERM in the sleep exits under 30s (cadence is 60s)  — 0.03s",
+        "SIGTERM in the sleep exits under 30s (cadence is 60s)  — 0.02s",
         "the bound is derived from the runner's cadence, not written here  — BOUND_S=30.0 CADENCE_S=60.0",
         "the stop was clean, not a crash  — rc=0"
       ],
       "teeth_red": [],
-      "test": "test-8bf3a6dad3d3",
+      "test": "test-71b90e2f0313",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -49,7 +49,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8bf3a6dad3d3",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-71b90e2f0313",
       "source_fingerprint": "d98647feec9b4fc5d34230f4147b5e548d938876cacd57269645be5ef80935f1",
       "fingerprint_closure": [
         "cairn/devices/cairn/machines/ground_loop/__init__.py",
@@ -59,16 +59,16 @@
         "cairn/devices/cairn/machines/ground_loop/proofs/test_stop_is_prompt.py"
       ],
       "reached": {
-        "cairn/devices/cairn": "1d6f0ede370097d40cf20f8010604a427be1ab10cee1f42b3666fb0969b9948e",
-        "cairn/devices/tester": "46bf96616882d3f3c29c2a994542a8228877b1034b477a696f29ea1ac8a3471b",
-        "cairn/tools/base": "e92f8a59179b571dfdb21e506fa9fd43310bc8dcec6294dc867a8c4adf994e19",
+        "cairn/devices/cairn": "834e2e55cdf2a8580579e100081044ed315dd41edc6653505d205b685094dd5c",
+        "cairn/devices/tester": "2f7b09193388a1b3c3d93a3f81def04967be1a2f4baa4a38d10f8617d9dc8001",
+        "cairn/tools/base": "46e73c3d5b2c5074c2102cb7b5ff68f88341ae89581943ec770cac3dc5d22661",
         "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1178562-ykj2e4lq/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-830766-3zmf1dz5/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -77,16 +77,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 200354105,
-          "disk_bytes": 279236608,
-          "entries": 30402,
+          "bytes": 205385759,
+          "disk_bytes": 284413952,
+          "entries": 30490,
           "builds": 1,
-          "reuses": 135
+          "reuses": 136
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8bf3a6dad3d3/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-71b90e2f0313/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

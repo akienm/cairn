@@ -350,21 +350,34 @@ def _run(proofs, repo, *, tester, raiser, ticketer, home, commit, timeout, troub
     # in the same call so a proof red both ways is one ticket
     # ``unmeasured``: the weekly run's hollows that could not be read (module doc), handed in
     # only when there are some, so a ticketer that predates the kind is asked as before
-    if red or orphans or raised or scan_orphans or also or unmeasured:
-        (ticketer or default_ticketer())(results + list(also), scan_orphans=scan_orphans, repo_root=repo,
-                                         orphans=orphans, failed=raised,
-                                         **({"unmeasured": list(unmeasured)} if unmeasured else {}))
-    wall = sum(b["seconds"] for b in batches)
+    # THE RECORD IS WRITTEN WHATEVER THE TICKETER DOES (ticket 5283c90876ef, Law 7): measured
+    # 2026-12-14, the 10:33 hourly's ticketer raised RedTicketRefused after the last component and
+    # the run left no record line, so what failed was recorded nowhere. The ticketer runs inside
+    # the try; the record, carrying the failed list and the ticketer's error, is appended in the
+    # finally; the raise still reaches the caller.
+    ticketer_error = None
+    try:
+        if red or orphans or raised or scan_orphans or also or unmeasured:
+            (ticketer or default_ticketer())(results + list(also), scan_orphans=scan_orphans, repo_root=repo,
+                                             orphans=orphans, failed=raised,
+                                             **({"unmeasured": list(unmeasured)} if unmeasured else {}))
+    except Exception as exc:  # noqa: BLE001 — recorded below, then re-raised
+        ticketer_error = f"{type(exc).__name__}: {exc}"
+        raise
+    finally:
+        wall = sum(b["seconds"] for b in batches)
+        if proofs:
+            with open(home / record, "a", encoding="utf-8") as rec:
+                rec.write(json.dumps({"at": datetime.now().isoformat(timespec="seconds"),
+                                      "proofs": len(proofs), "components": len(batches),
+                                      "red": len(red), "owed": len(owed), "commits": len(commits),
+                                      "orphans": len(orphans), "failed": failed,
+                                      "wall_seconds": wall,
+                                      **({"ticketer_error": ticketer_error} if ticketer_error else {}),
+                                      **(note or {})}) + "\n")
     reply = {"proofs": [{"proof": _rel(r["proof"], repo), "verdict": _verdict(r)} for r in results],
              "red": red, "owed": owed, "refusals": refusals, "commits": commits, "batches": batches,
              "wall_seconds": wall, "orphans": orphans, "failed": failed}
-    if proofs:
-        with open(home / record, "a", encoding="utf-8") as rec:
-            rec.write(json.dumps({"at": datetime.now().isoformat(timespec="seconds"),
-                                  "proofs": len(proofs), "components": len(batches),
-                                  "red": len(red), "owed": len(owed), "commits": len(commits),
-                                  "orphans": len(orphans), "failed": len(failed),
-                                  "wall_seconds": wall, **(note or {})}) + "\n")
     return reply
 
 

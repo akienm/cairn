@@ -429,7 +429,7 @@ def proofs_touching(staged: list[str], *, root: Path | None = None,
 # plan reached 3 reds through '2026-11-08', 'db_domain' and 'bin/cairn', none of them its fault.
 # And a token MANY tickets carry is the house's vocabulary, not a fault's name: over 2014 plans the
 # fault tokens stood in 1-2 (cairn_scratch_pkey 1, bus_proc_1766394_1713453607 2) and the noise in 24+
-# (inference_domain 115, json.dumps 109, web_server 41), so a token more than HOUSE_WORD_OVER
+# (the inference proxy's old device name 115, json.dumps 109, web_server 41), so a token more than HOUSE_WORD_OVER
 # tickets carry selects nothing. Every match is RE-RUN, never re-labelled: its verdict comes from
 # the run.
 HOUSE_WORD_OVER = 10

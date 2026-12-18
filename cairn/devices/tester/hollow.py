@@ -1563,6 +1563,8 @@ def measure(ticket_id: str, *, repo_root: Path = REPO_ROOT, commons: Path = COMM
         ran: dict[str, int] = {}
         why_none: dict[str, str] = {}
         not_run_seen.clear()
+        red_seen.clear()
+        rc_seen.clear()
         for rel in proofs:
             path = wt / rel
             if not path.is_file():
@@ -1579,6 +1581,11 @@ def measure(ticket_id: str, *, repo_root: Path = REPO_ROOT, commons: Path = COMM
             # every failing tooth printed UNRAN, so it wrote no red). Kept, never dropped one
             # line later — the baseline reads it (ticket 09f5cc38e16f).
             not_run_seen[rel] = set(ev.get("not_run_teeth") or [])
+            # WHICH TEETH PRINTED RED, AND THE EXIT, kept beside the greens (ticket 99b45158b389):
+            # a declared tooth missing from the greens either ran and failed or was never printed
+            # at all, and only the red set tells the two apart.
+            red_seen[rel] = set(ev.get("teeth_red") or [])
+            rc_seen[rel] = ev.get("returncode")
             if not ran[rel]:
                 # A PROOF THAT PRINTED NO TOOTH AT ALL DID NOT FAIL — IT NEVER RAN, and the
                 # two are a different finding with a different fix. The record already knows
@@ -1609,6 +1616,8 @@ def measure(ticket_id: str, *, repo_root: Path = REPO_ROOT, commons: Path = COMM
         return set(record["evidence"].get("teeth_green") or [])
 
     not_run_seen: dict[str, set[str]] = {}
+    red_seen: dict[str, set[str]] = {}
+    rc_seen: dict[str, int | None] = {}
     baseline, baseline_ran, baseline_why = run_all()
     # A TOOTH THIS HOST DID NOT RUN MEASURED NOTHING, so it is neither green nor red at HEAD
     # (ticket 09f5cc38e16f; outline 9.4.8.1). Measured 2026-11-23: 8c829d9b38b8's Linux hollow
@@ -1645,10 +1654,28 @@ def measure(ticket_id: str, *, repo_root: Path = REPO_ROOT, commons: Path = COMM
         # at nine healthy teeth instead of at one number. Law 7 — a diagnostic surface may not
         # collapse an error into a coherent shape, and "not green" was exactly that shape:
         # true as far as it went, and wrong about what to do next.
-        detail = {rel: {"teeth_not_green": lost,
-                        "of_declared": len(declared_teeth[rel]),
-                        "teeth_that_ran_at_all": baseline_ran[rel],
-                        "cause": baseline_why.get(rel, "the tooth ran at HEAD and its assertion failed")}
+        #
+        # AND PER TOOTH, ONCE THE PROOF PRINTED ANY (ticket 99b45158b389). Measured 2026-12-06 on
+        # 67e4fe740c19: two teeth were reported "ran at HEAD and its assertion failed" while the
+        # proof exited 0 with both passing — its runner printed only FAIL lines, so neither name
+        # appeared at all. A tooth in the proof's red set ran and failed; any other missing tooth
+        # was never named, and the cause says so with the exit it came with.
+        def _cause(rel: str, tooth: str) -> str:
+            if tooth in red_seen.get(rel, set()):
+                return "the tooth ran at HEAD and its assertion failed"
+            return (f"not named in the proof's output at HEAD (exit {rc_seen.get(rel)}): neither "
+                    f"green nor red, so its runner never printed it")
+
+        detail = {rel: ({"teeth_not_green": lost,
+                         "of_declared": len(declared_teeth[rel]),
+                         "teeth_that_ran_at_all": baseline_ran[rel],
+                         "cause": "see causes",
+                         "causes": {t: _cause(rel, t) for t in lost}}
+                        if baseline_ran[rel] else
+                        {"teeth_not_green": lost,
+                         "of_declared": len(declared_teeth[rel]),
+                         "teeth_that_ran_at_all": baseline_ran[rel],
+                         "cause": baseline_why.get(rel, "the tooth ran at HEAD and its assertion failed")})
                   for rel, lost in missing.items()}
         raise HollowUnmeasurable(
             f"hollow: no reversion reading can be attributed to a file — "

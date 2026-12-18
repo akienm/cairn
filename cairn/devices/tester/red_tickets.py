@@ -205,6 +205,13 @@ def _carried_rel(x: str, repo: Path) -> str:
     return (_rel(x, repo) or x) if Path(x).is_absolute() else x
 
 
+def _fix_rel(item: dict) -> str:
+    """The repo-relative file an item's ticket fixes: a failed component's charter, since the cast
+    door resolves ``fixes`` to files and a component's directory is not one (ticket 5283c90876ef,
+    measured 2026-12-14: every failed-component cast was refused); any other kind, its path."""
+    return f"{item['path']}/{CHARTER}" if item.get("kind") == "failed" else item["path"]
+
+
 def _fixes_path(rel: str, repo: Path) -> str:
     """The ``fixes`` entry for ``rel``: repo-relative in the live repo, which is the root the
     cast door and every fixit reader resolve against; absolute for any other repo (a proof's
@@ -323,7 +330,7 @@ def _cast(item: dict, repo: Path, run_record: str | None, tickets_dir) -> Path:
         "bounds": {"in": writes or [rel], "out": ["every other component"]},
         "measured": [{"when": date.today().isoformat(), "saw": saw,
                       "how": f"the tester's run, record {record}; keys {', '.join(keys)}"}],
-        "fixes": [_fixes_path(rel, repo)], "node_class": "code-seam", "workflow_and_state": WORKFLOW,
+        "fixes": [_fixes_path(_fix_rel(item), repo)], "node_class": "code-seam", "workflow_and_state": WORKFLOW,
         "watchme": because, "intent_berth": because, "sorted_berth": fired["berth"],
         **({"writes_to": writes} if red else {}),
     }
@@ -481,10 +488,10 @@ def ticket_what_is_new(results, *, scan_orphans: bool = False, repo_root=None,
     fixes, bounds = carried(repo, tickets_dir)
     new = []
     for item in items:
-        if item["path"] in fixes or (item["kind"] == "red" and item["path"] in bounds):
+        if _fix_rel(item) in fixes or (item["kind"] == "red" and item["path"] in bounds):
             continue
         new.append(item)
-        fixes.add(item["path"])
+        fixes.add(_fix_rel(item))
     if not new:
         return []
     top = _commons_top(tickets_dir, repo)

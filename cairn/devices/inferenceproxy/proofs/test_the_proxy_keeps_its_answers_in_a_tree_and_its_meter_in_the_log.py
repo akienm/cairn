@@ -82,6 +82,8 @@ PROVES = {
 }, "a4c8bf408dc2": {
     "1": "live_the_table_is_gone_and_the_meter_carried",
     "2": "the_home_meter_probe_asks_home_and_posts_to_the_watch",
+}, "a9c0383eaee0": {
+    "1": "every_other_proof_under_the_device_stays_green",
 }}
 
 # The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).

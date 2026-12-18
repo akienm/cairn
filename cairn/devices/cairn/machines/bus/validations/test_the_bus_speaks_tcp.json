@@ -2,14 +2,14 @@
   {
     "claim": "proof test_the_bus_speaks_tcp.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-18T00:33:05",
+    "date": "2026-12-18T05:10:32",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 113.433,
-      "stdout_tail": "  ok   a pinned box may not shut this box's bus down\n         -> {'ok': False, 'error': \"'shutdown' is not open across the LAN — one of ('call', 'stats', 'verbs')\"}\n  ok   an unpinned box is refused at the handshake\n         -> {'refused': 'ConnectionResetError: [Errno 104] Connection reset by peer'}\n  ok   a box with no certificate may only ask, and the ask is held, not pinned\n         -> first={'home': 'boxa', 'home_fingerprint': '5abbaf1e9c0b0da068da45aecdfcc4b246c620e83ba7ff4f2ffccb1c76cfa32f', 'mine': '105c4a07814b9d87d0b336fe4ba20f6c3ffffa1a561db9358eecd8268d5e62fd', 'reply': {'ok': True, 'held': True, 'box': 'boxa', 'fingerprint': '5abbaf1e9c0b0da068da45aecdfcc4b246c620e83ba7ff4f2ffccb1c76cfa32f'}} asks={'boxd': '105c4a07814b9d87d0b336fe4ba20f6c3ffffa1a561db9358eecd8268d5e62fd'}\n  ok   the LAN port answers only a pinned box and refuses plain TCP\n         trees equalized: 1790 now-only path(s) into pre (0 skipped), 310 pre-only path(s) into now (0 skipped)\n  ok   the latency trees copy whole when the repo's files belong to a group the sandbox cannot set\n         -> both trees copied\n  ok   the two latency trees hold the same set of file paths under cairn/ and bin/\n         -> pre-only [] (0), now-only [] (0); 3435 paths\n         unix p50 pre-build 16217 us, now 16250 us (rounds [16253, 16194, 16217] / [16250, 16337, 16018], pre spread 59 us); plant 4865 us; beside it pre-build 15961 us, planted 21370 us (rounds [15854, 16116, 15961] / [21370, 21474, 21351]); tcp loopback p50 16149 us\n  ok   the Unix-socket p50 stays within 10% of its pre-build baseline; TCP loopback is measured\n         -> pre=16217us now=16250us tcp=16149us\n  ok   over equal trees the now tree's Unix-socket p50 is within 10% of the pre tree's\n         -> pre=16217us now=16250us\n  ok   a planted 2 ms sleep at the top of _Handler.handle reds the 10% bound\n         -> pre=15961us planted=21370us plant=4865us (bound 17557us)\nGREEN — the bus speaks TCP on a box with no AF_UNIX, and only to pinned boxes",
-      "stderr_tail": "",
+      "wall_s": 111.425,
+      "stdout_tail": "  ok   a pinned box may not shut this box's bus down\n         -> {'ok': False, 'error': \"'shutdown' is not open across the LAN — one of ('call', 'stats', 'verbs')\"}\n  ok   an unpinned box is refused at the handshake\n         -> {'refused': 'ConnectionResetError: [Errno 104] Connection reset by peer'}\n  ok   a box with no certificate may only ask, and the ask is held, not pinned\n         -> first={'home': 'boxa', 'home_fingerprint': 'e61e6008eec38ec18a3688bef7bdab43f52ba13bd6b13197f49088c25f120528', 'mine': '30b2cf4392d44730e8819af52880c92671fd1bc05c2e9d71942afc22bf612ed0', 'reply': {'ok': True, 'held': True, 'box': 'boxa', 'fingerprint': 'e61e6008eec38ec18a3688bef7bdab43f52ba13bd6b13197f49088c25f120528'}} asks={'boxd': '30b2cf4392d44730e8819af52880c92671fd1bc05c2e9d71942afc22bf612ed0'}\n  ok   the LAN port answers only a pinned box and refuses plain TCP\n         trees equalized: 1790 now-only path(s) into pre (0 skipped), 310 pre-only path(s) into now (0 skipped)\n  ok   the latency trees copy whole when the repo's files belong to a group the sandbox cannot set\n         -> both trees copied\n  ok   the two latency trees hold the same set of file paths under cairn/ and bin/\n         -> pre-only [] (0), now-only [] (0); 3435 paths\n         unix p50 pre-build 15445 us, now 15064 us (rounds [15445, 15869, 15230] / [16340, 15023, 15064], pre spread 638 us); plant 4737 us; beside it pre-build 15556 us, planted 21343 us (rounds [15019, 15737, 15556] / [21332, 21359, 21343]); tcp loopback p50 15687 us\n  ok   the Unix-socket p50 stays within 10% of its pre-build baseline; TCP loopback is measured\n         -> pre=15445us now=15064us tcp=15687us\n  ok   over equal trees the now tree's Unix-socket p50 is within 10% of the pre tree's\n         -> pre=15445us now=15064us\n  ok   a planted 2 ms sleep at the top of _Handler.handle reds the 10% bound\n         -> pre=15556us planted=21343us plant=4737us (bound 17112us)\nGREEN — the bus speaks TCP on a box with no AF_UNIX, and only to pinned boxes",
+      "stderr_tail": "scratch: /tmp/bus-tcpscratch.4026531836-1655253-pesh4b4g outlived its run under pid 1661169 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-tcpscratch.4026531836-1655253-pesh4b4g/tcp --scratch --tcp); ended it",
       "teeth_green": [
         "with no AF_UNIX a fresh RemoteBus().list() answers from a bus it lazily started over TCP 127.0.0.1",
         "a request with the wrong loopback key is refused",
@@ -29,7 +29,7 @@
         "a planted 2 ms sleep at the top of _Handler.handle reds the 10% bound"
       ],
       "teeth_red": [],
-      "test": "test-379300c6b96b",
+      "test": "test-276b54575479",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -60,7 +60,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-379300c6b96b",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-276b54575479",
       "source_fingerprint": "7000d9e61d5c7b38ff7b7cacc641e7eae2badc78106edf17ff5cf4ca8778b6e3",
       "fingerprint_closure": [
         "cairn/devices/cairn/machines/bus/__init__.py",
@@ -75,7 +75,7 @@
         "cairn/devices/db_domain/tools/client": "6d917b95af432e1e60c2a9c53e7a01e3b46c1a7bc68ae6d3cd7fa2f875e5dbe9",
         "cairn/devices/recovery/tools/house_root": "025c8f21d811e32a8cc9a01d3b3a1a72ec3c690a94680a48832f99b19460b53f",
         "cairn/devices/tester": "2f7b09193388a1b3c3d93a3f81def04967be1a2f4baa4a38d10f8617d9dc8001",
-        "cairn/tools/base": "1095d668bc4fe68c3f677faf775bd2adfbf0d4ad900a61714306296538e191e5",
+        "cairn/tools/base": "c2d9b363eb5f4f0116f0d174b479a3d654cb5e6fffe9ff78c2e53e8765369bb6",
         "cairn/tools/bus_client": "24e3348f0ad27c43f112f9d363658f943143fb8234f7837e48f2a319ce55ec88",
         "cairn/tools/scratch": "3e5a340f44a4381031ce2d32206baa7695d0d917276ffd83396205a33bedf449",
         "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
@@ -84,54 +84,42 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-830766-p3a_e45c/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-830766-io1i556c/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 16,
           "paths": [
             "logs/bus.log",
-            "logs/bus/0/20261218.073110.360947.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261218.073110.891123.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261218.073114.209984.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261218.073122.166388.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261218.073129.942412.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261218.073137.892302.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261218.073145.701120.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261218.073153.632062.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261218.073201.548740.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261218.073209.365098.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261218.073219.498393.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261218.073227.354352.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261218.073237.632071.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261218.073245.396219.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261218.073255.701976.BusDevice.transit_table_ensured.json"
+            "logs/bus/0/20261218.120839.591692.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261218.120840.093088.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261218.120843.390174.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261218.120851.099615.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261218.120858.856241.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261218.120906.533893.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261218.120913.975968.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261218.120921.493498.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261218.120929.074596.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261218.120936.636485.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261218.120946.913867.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261218.120954.500004.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261218.121004.685583.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261218.121012.320697.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261218.121022.587338.BusDevice.transit_table_ensured.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
           "bytes": 205403643,
-          "disk_bytes": 284487680,
+          "disk_bytes": 284491776,
           "entries": 30508,
           "builds": 1,
-          "reuses": 1270
+          "reuses": 2279
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-379300c6b96b/sealed"
-      },
-      "reseal_closed": {
-        "proof_sha256": "bb8783a3eb02ddf3366524083f50b254a23cbc8837debd7110ad9f1b2742e14b",
-        "opened": "2026-12-17T18:41:23",
-        "last_red": "2026-12-17T18:41:23",
-        "passes": 1,
-        "rung": 3,
-        "trouble": "seal-red-cairn-devices-cairn-machines-bus-proofs-test-the-bus-speaks-tcp",
-        "ruling": null,
-        "closed_at": "2026-12-18T00:33:05",
-        "closed_by": "cairn test --reseal",
-        "closed_proof_sha256": "bb8783a3eb02ddf3366524083f50b254a23cbc8837debd7110ad9f1b2742e14b"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-276b54575479/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

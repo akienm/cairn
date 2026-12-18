@@ -2,12 +2,12 @@
   {
     "claim": "proof test_diagnostic_emit.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-17T01:54:42",
+    "date": "2026-12-17T20:54:54",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.076,
+      "wall_s": 0.08,
       "stdout_tail": "  PASS  test_a_real_device_emits_at_the_subscribe_gate_and_the_inspector_crawls_it\n  PASS  test_law6_isolation_another_subscription_does_not_bleed_in\n  PASS  test_law6_the_breadcrumb_is_thin_no_owned_reading_leaks\n  PASS  test_law7_a_silenced_device_holds_and_an_unwired_one_reaches_disk\ngreen — system_rackmount is the diagnostic chain's first REAL producer: it emits a thin breadcrumb at the subscribe gate (Law 6, held-never-dropped Law 7) and the inspector crawls it into a coherent, isolated findings slice — the method measured in situ (Law 3)",
       "stderr_tail": "",
       "teeth_green": [
@@ -17,7 +17,7 @@
         "test_law7_a_silenced_device_holds_and_an_unwired_one_reaches_disk"
       ],
       "teeth_red": [],
-      "test": "test-28be860b46be",
+      "test": "test-e3b110ae8128",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -48,7 +48,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-28be860b46be",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e3b110ae8128",
       "source_fingerprint": "9df09fdabbeba7bac9df4327625fde6141a3e231254a60e8411bedb410defc85",
       "fingerprint_closure": [
         "cairn/devices/system_rackmount/__init__.py",
@@ -56,15 +56,15 @@
         "cairn/devices/system_rackmount/rackmount.py"
       ],
       "reached": {
-        "cairn/devices/tester": "46bf96616882d3f3c29c2a994542a8228877b1034b477a696f29ea1ac8a3471b",
+        "cairn/devices/tester": "2f7b09193388a1b3c3d93a3f81def04967be1a2f4baa4a38d10f8617d9dc8001",
         "cairn/machines/diagnostic_inspector": "01ff1fb1ea6c90057c09191b1e3e9b1cdb960aa86f67c8b7573ec51eb2e19bf7",
-        "cairn/tools/base": "e92f8a59179b571dfdb21e506fa9fd43310bc8dcec6294dc867a8c4adf994e19",
+        "cairn/tools/base": "46e73c3d5b2c5074c2102cb7b5ff68f88341ae89581943ec770cac3dc5d22661",
         "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1178562-15n9ez_z/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-830766-r21_ycym/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -73,16 +73,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 200354105,
-          "disk_bytes": 279244800,
-          "entries": 30402,
+          "bytes": 205385759,
+          "disk_bytes": 284409856,
+          "entries": 30490,
           "builds": 1,
-          "reuses": 516
+          "reuses": 519
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-28be860b46be/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e3b110ae8128/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

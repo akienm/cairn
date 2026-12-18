@@ -2,12 +2,12 @@
   {
     "claim": "proof test_compiler.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-17T22:41:54",
+    "date": "2026-12-18T08:52:05",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.149,
+      "wall_s": 0.15,
       "stdout_tail": "  PASS  test_a_copy_is_byte_identical_to_its_source\n  PASS  test_every_charter_in_the_repo_is_copied_not_just_the_package\n  PASS  test_a_removed_source_removes_its_copy\n  PASS  test_a_hand_edited_copy_is_overwritten\n  PASS  test_the_store_charter_is_never_touched\n  PASS  test_a_name_collision_is_loud_never_last_write_wins\n  PASS  test_the_plan_is_deterministic\n  PASS  test_the_real_repo_reaches_both_trees_and_every_charter\n  PASS  test_verify_catches_a_drifted_copy\n  PASS  test_verify_catches_a_missing_copy\n  PASS  test_verify_catches_an_extra_file\n  PASS  test_verify_ignores_underscore_prefixed_files\n  PASS  test_verify_does_not_write\n  PASS  test_verify_reports_green_over_a_clean_lab\n  PASS  test_verify_on_the_real_repo\ngreen — intentions_model_compiler (15 teeth): the copier (byte-identical, reaches both trees, removes stale, overwrites drift, collision raises, store charter untouched, deterministic) + verify_lab (catches drift/missing/extra, ignores _-prefixed, never writes, green on clean lab, green on the real repo)",
       "stderr_tail": "",
       "teeth_green": [
@@ -28,7 +28,7 @@
         "test_verify_on_the_real_repo"
       ],
       "teeth_red": [],
-      "test": "test-d00f6760166f",
+      "test": "test-f49f3d1d7fb7",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -59,7 +59,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d00f6760166f",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-f49f3d1d7fb7",
       "source_fingerprint": "2d4ab4f0e02bef55c50e64a67632706fc721e06dd662ff36db0cf52907e4d502",
       "fingerprint_closure": [
         "cairn/tools/intentions_model_compiler/__init__.py",
@@ -69,7 +69,7 @@
       "reached": {
         "cairn/devices/tester": "2f7b09193388a1b3c3d93a3f81def04967be1a2f4baa4a38d10f8617d9dc8001",
         "cairn/machines/learning_block": "da9b2d0a776c23b66c95df6fd42a542e05ac4d0a1c2a4cfa2f716e010bf0c00b",
-        "cairn/tools/base": "1095d668bc4fe68c3f677faf775bd2adfbf0d4ad900a61714306296538e191e5",
+        "cairn/tools/base": "828df1902c2869a6dd3a06f718c81d7fb02c4c8fb4f972ef98f29265020035ad",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
         "cairn/tools/scratch": "3e5a340f44a4381031ce2d32206baa7695d0d917276ffd83396205a33bedf449",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
@@ -77,7 +77,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-830766-xtyixb6o/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-830766-5t8dajol/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -87,15 +87,15 @@
         "scratch": {
           "measured": true,
           "bytes": 205385759,
-          "disk_bytes": 284409856,
+          "disk_bytes": 284405760,
           "entries": 30490,
           "builds": 1,
-          "reuses": 994
+          "reuses": 3111
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d00f6760166f/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-f49f3d1d7fb7/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

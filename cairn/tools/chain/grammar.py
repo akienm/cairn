@@ -53,7 +53,8 @@ import os
 import re
 from pathlib import Path
 
-from cairn.tools.base.address import AmbiguousComponent, component_dir, instance_path
+from cairn.tools.base import address as _address
+from cairn.tools.base.address import AmbiguousComponent, instance_path
 from cairn.tools.gate import gate
 from cairn.tools.orient.orient import device_census
 
@@ -100,16 +101,22 @@ _TICKET_RE = re.compile(r"^[a-z][a-z0-9-]*$")
 _HEX_ID_RE = re.compile(r"^[0-9a-f]{12}$")
 
 _ROSTER_MEMO: dict[str, list[str]] = {}
+# component_home's walk, per root: every component directory grouped by its bare name.
+# Same lifetime and same door as _ROSTER_MEMO (ticket 0efb6a807fcd).
+_HOMES_MEMO: dict[str, dict[str, list[Path]]] = {}
 
 
 def forget_roster(root: str | None = None) -> None:
-    """Drop the memo below — the whole one, or one root's. The door for a caller that
-    KNOWS the tree changed under it (a proof that just wrote a component; a process that
-    installed one). Not a timer, not a poll: the write is the event."""
+    """Drop the memos below — the whole of them, or one root's: the roster and the walk
+    ``component_home`` answers from. The door for a caller that KNOWS the tree changed
+    under it (a proof that just wrote a component; a process that installed one). Not a
+    timer, not a poll: the write is the event."""
     if root is None:
         _ROSTER_MEMO.clear()
+        _HOMES_MEMO.clear()
     else:
         _ROSTER_MEMO.pop(root, None)
+        _HOMES_MEMO.pop(root, None)
 
 
 def component_roster(root: str = CAIRN_ROOT) -> list[str]:
@@ -168,9 +175,34 @@ def component_home(name: str, root: str = CAIRN_ROOT) -> str | None:
     ``AmbiguousComponent`` (re-exported from this module for the same reason) when two
     rungs do. That refusal is the whole value of routing through here: a leg that
     concatenated ``cairn/<name>/`` would silently pick a rung, and the first name to
-    break it is ``orient`` itself — a tool and a machine, three rungs apart."""
-    home = component_dir(name, os.path.join(root, "cairn"))
-    return os.path.relpath(str(home), root) if home is not None else None
+    break it is ``orient`` itself — a tool and a machine, three rungs apart.
+
+    ONE WALK PER ROOT, PER PROCESS (ticket 0efb6a807fcd). Until 2026-12-18 each call went
+    through ``address.component_dir``, which walks the whole package tree to answer one
+    name. Measured that day: one pass of the orient probe floor_earns_its_label made 5056
+    lookups, 105.3s of its 110.6s, and the orient proof timed out at its 120s budget on 20
+    runs (trouble orient-probes-proof-times-out-at-its-budget). So the walk is held here
+    the way ``component_roster`` holds its census, and ``forget_roster`` drops both.
+
+    The answer is still ``component_dir``'s: the homes whose directory NAME is ``name``,
+    none -> ``None``, more than one -> ``AmbiguousComponent``. Only the walk is held, never
+    the answer, so the refusal is raised fresh on every call and is never memoized."""
+    homes = _homes(root).get(name, [])
+    if len(homes) > 1:
+        raise AmbiguousComponent(name, list(homes))
+    return os.path.relpath(str(homes[0]), root) if homes else None
+
+
+def _homes(root: str) -> dict[str, list[Path]]:
+    """Every component directory under ``<root>/cairn``, grouped by name, walked once per
+    root until ``forget_roster``."""
+    held = _HOMES_MEMO.get(root)
+    if held is None:
+        held = {}
+        for d in _address.component_dirs(os.path.join(root, "cairn"))[0]:
+            held.setdefault(d.name, []).append(d)
+        _HOMES_MEMO[root] = held
+    return held
 
 
 def component_of(ref: str, root: str = CAIRN_ROOT) -> str | None:

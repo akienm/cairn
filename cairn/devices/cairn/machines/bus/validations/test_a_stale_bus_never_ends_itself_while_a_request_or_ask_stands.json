@@ -1,0 +1,111 @@
+[
+  {
+    "claim": "proof test_a_stale_bus_never_ends_itself_while_a_request_or_ask_stands.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-19T12:54:10",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 7.484,
+      "stdout_tail": "  FAIL  test_a_stale_bus_with_an_ask_standing_does_not_begin_its_drain: AssertionError: the bus ended past its cap while it held an unanswered ask: bus: serving /run/user/1000/cairn-bus-71b55557d0.sock pid 3532585 root /home/akien/dev/src/cairn\nbus: backlog {'seen': 0, 'passed': 0}\nbus: stale by its code and nothing held — exiting for the new code\nbus: drain cut 1 request(s): 1 ask(s) \n  FAIL  test_a_stale_drain_past_its_cap_serves_on: AssertionError: the stale drain did not begin: {'ok': False, 'error': 'this server has no stale drain to begin'}\n  PASS  test_the_shutdown_verbs_drain_still_cuts_at_its_cap",
+      "stderr_tail": "",
+      "teeth_green": [
+        "test_the_shutdown_verbs_drain_still_cuts_at_its_cap"
+      ],
+      "teeth_red": [
+        "test_a_stale_bus_with_an_ask_standing_does_not_begin_its_drain",
+        "test_a_stale_drain_past_its_cap_serves_on"
+      ],
+      "test": "test-926f81fbb670",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "3c6189c26687cc1ac77e954c1ca094531ccb8c937fb95bf2f1e04bcefa6786e5",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-926f81fbb670",
+      "source_fingerprint": "7eb9bf382384414a535afcd51c2f27c066675520732c550926619f0017fc96c7",
+      "fingerprint_closure": [
+        "cairn/devices/cairn/machines/bus/__init__.py",
+        "cairn/devices/cairn/machines/bus/bus.py",
+        "cairn/devices/cairn/machines/bus/proofs/test_a_stale_bus_never_ends_itself_while_a_request_or_ask_stands.py",
+        "cairn/devices/cairn/machines/bus/server.py"
+      ],
+      "reached": {
+        "cairn/devices/cairn": "834e2e55cdf2a8580579e100081044ed315dd41edc6653505d205b685094dd5c",
+        "cairn/devices/db_domain": "009f2de1ff9d4c5a3e2773d1bf62a3761e32c6bace9533fa4cf44381b16a8b73",
+        "cairn/devices/db_domain/tools/client": "6d917b95af432e1e60c2a9c53e7a01e3b46c1a7bc68ae6d3cd7fa2f875e5dbe9",
+        "cairn/devices/recovery/tools/house_root": "025c8f21d811e32a8cc9a01d3b3a1a72ec3c690a94680a48832f99b19460b53f",
+        "cairn/devices/tester": "b5a422afa1491972b08eb551c20f81f7cd8452481a8f6ee2509b2de40039e0cf",
+        "cairn/tools/base": "02d72ebf2b759df37b4454482794048481f96a550adf4316d58f6f64ac8b8a53",
+        "cairn/tools/bus_client": "24e3348f0ad27c43f112f9d363658f943143fb8234f7837e48f2a319ce55ec88",
+        "cairn/tools/scratch": "3e5a340f44a4381031ce2d32206baa7695d0d917276ffd83396205a33bedf449",
+        "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3532540-lsfo2ls4/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 3,
+          "paths": [
+            "logs/bus/0/20261219.195359.604524.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261219.195402.872367.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261219.195403.363733.BusDevice.transit_table_ensured.json"
+          ],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 610004516,
+          "disk_bytes": 725405696,
+          "entries": 49071,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-926f81fbb670/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "3c6189c26687cc1ac77e954c1ca094531ccb8c937fb95bf2f1e04bcefa6786e5",
+        "opened": "2026-12-19T12:54:10",
+        "last_red": "2026-12-19T12:54:10",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-cairn-machines-bus-proofs-test-a-stale-bus-never-ends-itself-while-a-request-or-ask-stands",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

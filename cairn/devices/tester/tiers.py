@@ -11,7 +11,7 @@ ee4e874a2d61). ``reseal_yellow`` is that reseal, reached over the bus as the tes
      reached component moved, and a component waiting on its dependents). This module keeps no
      second reading of yellow and imports nothing of codemother's (RULE 1); an absent or refusing
      codemother raises InspectRefused and nothing is resealed;
-  3. per component, in sorted order, it reseals that component's yellow proofs through
+  3. per component, in seal_order (dependencies first, cycles named; ticket bf66856e64d9), it reseals that component's yellow proofs through
      ``reseal_all(..., rerun_proven=True)`` — a yellow proof mostly still stands proven by its own
      fingerprint, and only a re-run re-takes its reached digests — and COMMITS that component's
      reseals, path-limited, before starting the next. A run killed after component k leaves 1..k
@@ -22,6 +22,13 @@ ee4e874a2d61). ``reseal_yellow`` is that reseal, reached over the bus as the tes
 
 CONVERGENCE (a labeled hypothesis, the ticket's constraint): a green reseal whose own fingerprint
 did not move leaves the component's seal digest where it was, so one run settles what it read.
+Measured 2026-12-18 it did not: path order sealed a dependent before what it reached, and a seal
+whose closure drifted (ticket 71ff46bd8f47) moved its digest mid-pass. So the pass seals in
+``seal_order``, and reseal-yellow ends with ONE settle round: inspect is asked again, and a pass
+member it still names as reaching another pass member that moved is resealed once more; what
+inspect names after that is the reply's ``unsettled``, never looped on (ticket bf66856e64d9). The
+order and the settle both read inspect's report, never a seal (RULE 1: the yellow reading is
+codemother's, and tiers keeps no second one).
 
 THE DAILY TIER (ticket cd40ac53f08a, outline 9.4.2.3.7.3: "Daily, in sleep: every proof").
 ``run_every_proof`` is the same run over a different set: every tracked ``*/proofs/test_*.py``
@@ -176,7 +183,9 @@ def reseal_yellow(root=None, *, tester=None, raiser=None, ticketer=None, home=No
         return _run(yellow_proofs(report, census), census.parent, tester=tester, raiser=raiser,
                     ticketer=ticketer, home=home, commit=commit, timeout=timeout,
                     trouble_root=trouble_root, rerun_proven=True, scan_orphans=False,
-                    label=f"{TICKET} reseal-yellow", record=RECORD_NAME)
+                    label=f"{TICKET} reseal-yellow", record=RECORD_NAME,
+                    edges=reached_edges(report, census),
+                    reask=lambda: reached_edges(ask_inspect(root), census))
     return _locked("reseal-yellow", home, run)
 
 
@@ -307,18 +316,22 @@ def _locked(name: str, home, run):
 
 def _run(proofs, repo, *, tester, raiser, ticketer, home, commit, timeout, trouble_root,
          rerun_proven, scan_orphans, label, record, also=(), note=None,
-         unmeasured=()) -> dict:
+         unmeasured=(), edges=(), reask=None) -> dict:
     from cairn.devices.tester import reseal as reseal_mod
     home = Path(home) if home is not None else _home()
     groups: dict[Path, list[Path]] = {}
     for p in proofs:
         groups.setdefault(p.parent.parent, []).append(p)
     results, refusals, commits, batches, orphans, failed = [], [], [], [], [], []
-    for comp in sorted(groups, key=lambda c: c.as_posix()):
+    order, cycles = seal_order(groups, edges)
+    settled_once: set[Path] = set()
+
+    def one(comp: Path, proofs_of) -> None:
+        nonlocal results, refusals, commits, batches, orphans, failed
         start = time.monotonic()
         rel = comp.relative_to(repo).as_posix()
-        present = [p for p in groups[comp] if p.is_file()]
-        orphans += [_orphan(p, repo) for p in groups[comp] if not p.is_file()]
+        present = [p for p in proofs_of if p.is_file()]
+        orphans += [_orphan(p, repo) for p in proofs_of if not p.is_file()]
         # ONE COMPONENT'S FAILURE NEVER ABORTS THE REST (ticket 13dde9c94a6f): an Exception is
         # recorded in the reply and the run goes on; a kill (BaseException) still stops it.
         try:
@@ -338,6 +351,21 @@ def _run(proofs, repo, *, tester, raiser, ticketer, home, commit, timeout, troub
         if sha:
             commits.append(sha)
         batches.append({"component": rel, "seconds": time.monotonic() - start})
+
+    for comp in order:
+        one(comp, groups[comp])
+    # THE SETTLE ROUND (ticket bf66856e64d9 outcome 3): a component sealed in this pass whose
+    # recorded reach of another pass member no longer matches that member's seal is resealed once
+    # more; what still moves after that round is named, never looped on.
+    unsettled: list[str] = []
+    if reask is not None:
+        for comp in _movers(order, reask()):
+            settled_once.add(comp)
+            one(comp, [p for p in groups[comp] if p.is_file()])
+        if settled_once:
+            unsettled = [c.relative_to(repo).as_posix() for c in _movers(order, reask())]
+        # a proof resealed twice is answered once, by its last run
+        results = list({str(r.get("proof")): r for r in results}.values())
     red = [_rel(r["proof"], repo) for r in results if r.get("outcome") == "red"]
     # owed (ticket 4df5829e57b8): proofs this host could not measure, counted apart from red
     owed = [_rel(r["proof"], repo) for r in results if r.get("outcome") == "owed"]
@@ -377,8 +405,112 @@ def _run(proofs, repo, *, tester, raiser, ticketer, home, commit, timeout, troub
                                       **(note or {})}) + "\n")
     reply = {"proofs": [{"proof": _rel(r["proof"], repo), "verdict": _verdict(r)} for r in results],
              "red": red, "owed": owed, "refusals": refusals, "commits": commits, "batches": batches,
-             "wall_seconds": wall, "orphans": orphans, "failed": failed}
+             "wall_seconds": wall, "orphans": orphans, "failed": failed,
+             "order": [c.relative_to(repo).as_posix() for c in order], "cycles": cycles,
+             "resettled": sorted(c.relative_to(repo).as_posix() for c in settled_once),
+             "unsettled": unsettled}
     return reply
+
+
+def reached_edges(report: dict, root) -> set[tuple[Path, Path]]:
+    """{(dependent component, component it reached)}, read from inspect's yellow (RULE 1: tiers
+    reads inspect's report, never a seal). Each ``component-waits-on-dependents`` names the reached
+    component at ``at`` and each dependent by its proof in ``waiting_on``: the same pairs the
+    dependent-side finding names, seen from the reached side. Inspect gives that kind no red
+    component (red wins), so a pass never orders after a red one: it carries no edge here."""
+    root = Path(root)
+    repo = root.parent
+    out: set[tuple[Path, Path]] = set()
+    for y in report.get("yellow") or []:
+        if y.get("kind") == "component-waits-on-dependents":
+            out.update(((repo / w).parent.parent, root / y["at"]) for w in y.get("waiting_on") or [])
+    return out
+
+
+def seal_order(groups, edges=()) -> tuple[list[Path], list[list[str]]]:
+    """THE ORDER ONE PASS SEALS IN (ticket bf66856e64d9, outline 9.4.2.3.7.2; Q#342).
+
+    A component's seals record the seal digest of every component its proofs reached. Sealed
+    before what it reaches, it records a digest the pass then moves, and reads yellow again the
+    next hour: the tier never converged (measured 2026-12-18: 108 components, one 84-member cycle
+    in the reached graph). So the pass's components are condensed into their strongly connected
+    components (Tarjan) over ``edges`` (``reached_edges``: inspect's report) and the condensation
+    is sealed dependencies first, ties alphabetical by the smallest member's path; inside a cycle
+    the members seal alphabetically, and each cycle is returned by name. Only edges between the
+    pass's own components count: the tier's reach is unchanged (that is Q#342, Akien's). Returns
+    (components in order, [[cycle members, repo-relative]])."""
+    comps = sorted(groups, key=lambda c: c.as_posix())
+    repo = _common_repo(comps)
+    rel = {c: (c.relative_to(repo).as_posix() if repo else c.as_posix()) for c in comps}
+    member = set(comps)
+    deps: dict[Path, list[Path]] = {c: [] for c in comps}
+    for d, r in edges:
+        if d in member and r in member and d != r and r not in deps[d]:
+            deps[d].append(r)
+    for c in comps:
+        deps[c].sort(key=lambda d: d.as_posix())
+    index: dict[Path, int] = {}
+    low: dict[Path, int] = {}
+    stack: list[Path] = []
+    on: set[Path] = set()
+    sccs: list[list[Path]] = []
+    for root in comps:  # iterative Tarjan: an 84-member cycle is deep for recursion's comfort
+        if root in index:
+            continue
+        work = [(root, 0)]
+        while work:
+            v, i = work.pop()
+            if i == 0:
+                index[v] = low[v] = len(index)
+                stack.append(v)
+                on.add(v)
+            if i < len(deps[v]):
+                work.append((v, i + 1))
+                w = deps[v][i]
+                if w not in index:
+                    work.append((w, 0))
+                elif w in on:
+                    low[v] = min(low[v], index[w])
+                continue
+            if low[v] == index[v]:
+                scc = []
+                while True:
+                    w = stack.pop()
+                    on.discard(w)
+                    scc.append(w)
+                    if w == v:
+                        break
+                sccs.append(sorted(scc, key=lambda c: c.as_posix()))
+            if work:
+                parent = work[-1][0]
+                low[parent] = min(low[parent], low[v])
+    of = {c: n for n, scc in enumerate(sccs) for c in scc}
+    needs = {n: {of[d] for c in scc for d in deps[c]} - {n} for n, scc in enumerate(sccs)}
+    order: list[Path] = []
+    done: set[int] = set()
+    while len(done) < len(sccs):
+        ready = [n for n in range(len(sccs)) if n not in done and needs[n] <= done]
+        n = min(ready, key=lambda k: sccs[k][0].as_posix())
+        order += sccs[n]
+        done.add(n)
+    cycles = [[rel[c] for c in scc] for scc in sccs if len(scc) > 1]
+    return order, sorted(cycles)
+
+
+def _common_repo(comps):
+    """The repo the components sit in: the parent of their census root (``<repo>/cairn/<dir>``)."""
+    for c in comps:
+        for parent in c.parents:
+            if parent.name == "cairn" and (parent.parent / ".git").exists():
+                return parent.parent
+    return None
+
+
+def _movers(order, edges) -> list[Path]:
+    """The pass members inspect still names as reaching another pass member whose seal moved."""
+    member = set(order)
+    hit = {d for d, r in edges if d in member and r in member and d != r}
+    return [c for c in order if c in hit]
 
 
 def _orphan(proof: Path, repo: Path) -> dict:

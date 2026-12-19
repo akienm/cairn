@@ -2,22 +2,21 @@
   {
     "claim": "proof test_one_reseal_yellow_pass_seals_dependencies_before_dependents.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-19T11:01:34",
+    "date": "2026-12-19T12:00:13",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 4.513,
-      "stdout_tail": "test_one_reseal_yellow_pass_seals_dependencies_before_dependents.py:145: AssertionError\n______ test_after_one_pass_nothing_reads_yellow_from_a_move_the_pass_made ______\n\n    def test_after_one_pass_nothing_reads_yellow_from_a_move_the_pass_made():\n        for name in WORLDS:\n            repo, tester, reply = _pass(name)\n            after = _inspect(repo).get(\"yellow\") or []\n            assert after == [], f\"world {name} still reads yellow after one pass: {after} (runs {tester.runs})\"\n>           assert reply.get(\"unsettled\") == [], f\"world {name} names something unsettled: {reply.get('unsettled')}\"\nE           AssertionError: world pq names something unsettled: None\nE           assert None == []\nE            +  where None = <built-in method get of dict object at 0x7194ec147380>('unsettled')\nE            +    where <built-in method get of dict object at 0x7194ec147380> = {'proofs': [{'proof': 'cairn/p/proofs/test_p.py', 'verdict': 'green'}, {'proof': 'cairn/q/proofs/test_q.py', 'verdict': 'green'}], 'red': [], 'owed': [], 'refusals': [], ...}.get\n\ntest_one_reseal_yellow_pass_seals_dependencies_before_dependents.py:155: AssertionError\n=========================== short test summary info ============================\nFAILED test_one_reseal_yellow_pass_seals_dependencies_before_dependents.py::test_a_component_seals_after_what_it_reaches\nFAILED test_one_reseal_yellow_pass_seals_dependencies_before_dependents.py::test_a_cycle_is_named_and_sealed_in_a_stated_order\nFAILED test_one_reseal_yellow_pass_seals_dependencies_before_dependents.py::test_after_one_pass_nothing_reads_yellow_from_a_move_the_pass_made\n3 failed in 3.13s",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-3349901-l6ce8abg outlived its run under pid 3349915 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-3349901-l6ce8abg --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-3349901-qfra3i_q outlived its run under pid 3349941 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
-      "teeth_green": [],
-      "teeth_red": [
+      "returncode": 0,
+      "wall_s": 3.198,
+      "stdout_tail": ".\n  ok   test_a_component_seals_after_what_it_reaches\n.\n  ok   test_a_cycle_is_named_and_sealed_in_a_stated_order\n.\n  ok   test_after_one_pass_nothing_reads_yellow_from_a_move_the_pass_made\n                                                                      [100%]\n3 passed in 2.11s",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-3437036-morg1rep outlived its run under pid 3437051 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-3437036-morg1rep --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-3437036-ir4sbt0l outlived its run under pid 3437103 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "teeth_green": [
         "test_a_component_seals_after_what_it_reaches",
         "test_a_cycle_is_named_and_sealed_in_a_stated_order",
-        "test_after_one_pass_nothing_reads_yellow_from_a_move_the_pass_made",
-        "test_one_reseal_yellow_pass_seals_dependencies_before_dependents"
+        "test_after_one_pass_nothing_reads_yellow_from_a_move_the_pass_made"
       ],
-      "test": "test-f54fff52abd5",
+      "teeth_red": [],
+      "test": "test-b1ba40966258",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -48,8 +47,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-f54fff52abd5",
-      "source_fingerprint": "bc9578fd5a086ea2ec2acab8d500aac4a4647859b1a46edd2353adf4c6a8b946",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b1ba40966258",
+      "source_fingerprint": "6fc422cbf1f94545cf8001af501e1595503bf48e2ed27c8c232b9adfa8e5031c",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -103,7 +102,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3348237-q2nspytx/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3436311-050mmlq_/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -114,25 +113,28 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 605969338,
-          "disk_bytes": 721289216,
-          "entries": 49037,
+          "bytes": 606060132,
+          "disk_bytes": 721403904,
+          "entries": 49045,
           "builds": 1,
-          "reuses": 1
+          "reuses": 3
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-f54fff52abd5/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b1ba40966258/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "121087d7cc0d6d7923e50fc6bd74a3fd04218562e03dd62facc478de60b31198",
         "opened": "2026-12-19T11:01:35",
         "last_red": "2026-12-19T11:01:35",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-one-reseal-yellow-pass-seals-dependencies-before-dependents",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-19T12:00:13",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "121087d7cc0d6d7923e50fc6bd74a3fd04218562e03dd62facc478de60b31198"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

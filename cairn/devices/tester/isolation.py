@@ -57,6 +57,7 @@ from __future__ import annotations
 import atexit
 import errno
 import itertools
+import json
 import os
 import shutil
 import stat
@@ -530,12 +531,37 @@ def pristine_snapshot() -> str:
     dst = Path(tempfile.mkdtemp(prefix=f"{_PRISTINE_PREFIX}{os.getpid()}-", dir=swap_root())) / "cairn"
     shutil.copytree(_INSTANCE_ROOT, dst, ignore=_snapshot_ignore,
                     symlinks=True, ignore_dangling_symlinks=True)
+    _still_the_schedules(dst)
     _pristine["dir"], _pristine["top"] = str(dst), top
     _pristine["builds"] += 1
     if not _pristine_atexit_armed:
         atexit.register(_drop_pristine)
         _pristine_atexit_armed = True
     return str(dst)
+
+
+# A SEALED RUN FIRES NO SCHEDULED ENTRY (ticket 71ff46bd8f47, outline 9.4.2.3.7.2). The copy carries
+# each device's ``scheduler/last_fired.json``, and the run's own cairn device serves its schedule
+# on the beat: measured 2026-12-18, an entry due by the wall clock fired inside the sandbox when a
+# beat fell in the run, and its process (codemother's build_inspector) joined the reach, so one
+# proof sealed a 15-file closure or a 22-file one on an unchanged tree. Every stamp in the copy is
+# set past any slot, so nothing is due however long the batch reuses it; a proof that measures the
+# scheduler writes its own last_fired in scratch. A proof that asks a device over the bus still
+# reaches it: only the clock-driven wake goes.
+_NOTHING_DUE = "2999-12-31T00:00:00+00:00"
+
+
+def _still_the_schedules(snapshot: Path) -> None:
+    for fired in snapshot.glob("devices/*/*/scheduler/last_fired.json"):
+        try:
+            stamps = json.loads(fired.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            stamps = None
+        if not isinstance(stamps, dict):
+            # unreadable is no list: the shim seeds a fresh one on first sight and fires nothing
+            fired.unlink(missing_ok=True)
+            continue
+        fired.write_text(json.dumps({k: _NOTHING_DUE for k in stamps}), encoding="utf-8")
 
 
 def pristine_stats() -> dict:

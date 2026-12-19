@@ -366,20 +366,41 @@ def _read_reach(path: str) -> list[str] | None:
     """Every file the run's python processes logged through ``reach/sitecustomize.py``, or
     ``None`` when the log cannot be read. A line that does not parse is skipped, not fatal:
     a process killed mid-write loses its own line and nobody else's."""
+    return _reach_reading(path)[0]
+
+
+def _reach_reading(path: str) -> tuple[list[str] | None, list[int]]:
+    """``(files, unread)``: the files as ``_read_reach`` gives them, and the pids that wrote a start
+    line (in the sibling ``<path>.start``) and no exit line in the log (ticket 71ff46bd8f47). An unread pid is a process the run started whose
+    loads nobody recorded (killed, or ended in ``os._exit``): its reach is unknown, so the seal
+    names it rather than recording a closure smaller than what ran."""
     try:
         with open(path, encoding="utf-8") as fh:
             lines = fh.read().splitlines()
     except OSError:
-        return None
-    files = []
+        return None, []
+    try:
+        with open(path + ".start", encoding="utf-8") as fh:
+            start_lines = fh.read().splitlines()
+    except OSError:
+        start_lines = []
+    files, ended = [], set()
+    for row in _rows(lines):
+        if isinstance(row.get("files"), list):
+            files.extend(f for f in row["files"] if isinstance(f, str))
+            ended.add(row.get("pid"))
+    started = {row["pid"] for row in _rows(start_lines) if isinstance(row.get("pid"), int)}
+    return files, sorted(started - ended)
+
+
+def _rows(lines: list[str]):
     for line in lines:
         try:
             row = json.loads(line)
         except ValueError:
             continue
-        if isinstance(row, dict) and isinstance(row.get("files"), list):
-            files.extend(f for f in row["files"] if isinstance(f, str))
-    return files
+        if isinstance(row, dict):
+            yield row
 
 
 def _reached(files: list[str], proof_path) -> dict | None:
@@ -1200,8 +1221,13 @@ class TesterDevice(BaseDevice):
             # A run raced by an edit seals nothing green; that is the conservative direction,
             # and it is a real case — this session's own 22-minute re-seal batch overlapped
             # edits to the very files it was sealing.
-            reach = _read_reach(reach_out)
+            reach, unread = _reach_reading(reach_out)
             closure = _read_closure(closure_out, str(proof_path), extra=reach or ())
+            if unread and closure is not None:
+                # AN INCOMPLETE READING IS NAMED, NEVER SEALED SMALLER (ticket 71ff46bd8f47, Law 7):
+                # a process that started and logged no loads read files nobody knows.
+                evidence["reach_unread"] = unread
+                closure = None
             tree_moved = source_fingerprint(str(proof_path)) != dir_fp_before
             # WHAT THE PROOF READS AS TEXT (ticket 76a5e369f7b6): its SCANS globs join the
             # closure, and the globs ride the seal so closure_of re-expands them on each read.
@@ -1238,6 +1264,9 @@ class TesterDevice(BaseDevice):
                 evidence["fingerprint_closure_absent"] = (
                     "the tree moved under the run — sealed against the pre-run directory hash, "
                     "so this seal reads expired until the proof is re-run" if tree_moved else
+                    f"{len(evidence['reach_unread'])} process(es) the run started wrote no reach line "
+                    "(killed, or ended in os._exit), so what they loaded is unknown — sealed against "
+                    "the component directory, never a smaller closure" if evidence.get("reach_unread") else
                     "the runner reported no closure it could attribute to this proof (a "
                     "killed or timed-out proof imports nothing it can report, and a proof "
                     "outside the repo cannot appear in a repo-relative closure) — sealed "
@@ -1263,7 +1292,7 @@ class TesterDevice(BaseDevice):
         finally:
             if made:
                 shutil.rmtree(Path(made).parent, ignore_errors=True)
-            for channel in (closure_out, closure_out + ".seals", reach_out):
+            for channel in (closure_out, closure_out + ".seals", reach_out, reach_out + ".start"):
                 try:
                     os.unlink(channel)
                 except OSError:

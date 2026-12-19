@@ -33,6 +33,14 @@ the same day), so none of them invents a path.
 
 A process that ends in ``os._exit`` (a forked worker) skips ``atexit`` and logs nothing; the
 seal reads only what was logged, and an absence is not invented into a reach.
+
+EVERY PROCESS ALSO SAYS IT STARTED (ticket 71ff46bd8f47). At load it appends ``{"pid": ...}``
+to a SIBLING file, the log's path plus ``.start``, so a process that started and never wrote its
+exit line (killed, or ended in ``os._exit``) is visible as an absence the tester can name: an
+incomplete reading, never a smaller closure. The sibling, not the log: the log's contract stays
+one ``{pid, files}`` line per process, which its readers rely on (measured 2026-12-18: start lines
+in the log itself broke three teeth that read every line's ``files``). A fork does not re-run
+this module, so a forked worker writes no start line and is not counted unread.
 """
 
 import atexit
@@ -53,9 +61,12 @@ def _log_what_was_loaded():
     main = sys.modules.get("__main__")
     if _SCRIPT and not isinstance(getattr(main, "__file__", None), str):
         files = sorted(set(files) | {_SCRIPT})
-    line = (json.dumps({"pid": os.getpid(), "files": files}) + "\n").encode("utf-8")
+    _append(_LOG, (json.dumps({"pid": os.getpid(), "files": files}) + "\n").encode("utf-8"))
+
+
+def _append(path: str, line: bytes) -> None:
     try:
-        fd = os.open(_LOG, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
+        fd = os.open(path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
     except OSError:
         return
     try:
@@ -65,6 +76,7 @@ def _log_what_was_loaded():
 
 
 if _LOG:
+    _append(_LOG + ".start", (json.dumps({"pid": os.getpid()}) + "\n").encode("utf-8"))
     atexit.register(_log_what_was_loaded)
 
 

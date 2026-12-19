@@ -2,12 +2,12 @@
   {
     "claim": "proof test_breadcrumb_log.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-19T07:09:25",
+    "date": "2026-12-19T16:45:13",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.167,
+      "wall_s": 0.141,
       "stdout_tail": "  PASS  a_file_that_will_not_parse_is_loud\n  PASS  a_record_emitted_in_one_process_is_read_back_in_another\n  PASS  an_unserializable_payload_degrades_but_the_crossing_is_still_recorded\n  PASS  construction_touches_no_disk\n  PASS  each_emission_is_its_own_file\n  PASS  running_this_proof_writes_nothing_into_the_live_tree\n  PASS  the_address_comes_from_the_one_owner\n  PASS  the_disk_log_drops_into_the_inspector_unchanged\n  PASS  two_devices_get_two_trails\ngreen — breadcrumb log: 39 assertions over 9 teeth. A record emitted by a device in one process is read back from disk in another (the tooth the trouble demanded); the trail appends and never rewrites; its address comes from the one owner and lands in the owning device instance's own space; it drops into the Inspector with inspector.py untouched; and the two failure modes stay different — a payload degrades, a corrupt trail is loud.",
       "stderr_tail": "",
       "teeth_green": [
@@ -22,7 +22,7 @@
         "two_devices_get_two_trails"
       ],
       "teeth_red": [],
-      "test": "test-10c2d7a66ec6",
+      "test": "test-590b219c59ab",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -53,7 +53,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-10c2d7a66ec6",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-590b219c59ab",
       "source_fingerprint": "5eea9a09f5e2de93a08851a67bc451048e1403b623fa3abe924a8515c1840e0d",
       "fingerprint_closure": [
         "cairn/machines/diagnostic_inspector/__init__.py",
@@ -61,13 +61,13 @@
         "cairn/machines/diagnostic_inspector/proofs/test_breadcrumb_log.py"
       ],
       "reached": {
-        "cairn/devices/tester": "f22786c8a04450d13f4739ce561b96b249c53b5729d9d8b180039c19eece86db",
-        "cairn/tools/base": "828df1902c2869a6dd3a06f718c81d7fb02c4c8fb4f972ef98f29265020035ad"
+        "cairn/devices/tester": "b5a422afa1491972b08eb551c20f81f7cd8452481a8f6ee2509b2de40039e0cf",
+        "cairn/tools/base": "02d72ebf2b759df37b4454482794048481f96a550adf4316d58f6f64ac8b8a53"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2368510-eh7xqpfa/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3552062-cqpg28d8/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -76,16 +76,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 205506996,
-          "disk_bytes": 284561408,
-          "entries": 30514,
+          "bytes": 610098508,
+          "disk_bytes": 725524480,
+          "entries": 49073,
           "builds": 1,
-          "reuses": 2840
+          "reuses": 563
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-10c2d7a66ec6/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-590b219c59ab/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

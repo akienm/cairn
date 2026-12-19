@@ -1,0 +1,102 @@
+[
+  {
+    "claim": "proof test_component_home_walks_the_tree_once_per_root.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-19T12:45:51",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.09,
+      "stdout_tail": "  FAIL  clause_1_many_lookups_walk_once\n        8 lookups, 8 walks (want 1); got=['cairn/tools/alpha', 'cairn/tools/beta', 'cairn/devices/delta', 'cairn/tools/alpha', None, 'cairn/tools/beta', 'cairn/devices/delta', 'cairn/tools/alpha']\n  FAIL  clause_2_forgetting_finds_a_component_written_after_the_walk\n        before=None after_root=['cairn/tools/gamma', 'cairn/tools/alpha'] after_all=['cairn/machines/epsilon', 'cairn/tools/gamma'] walks: 4 after forget_roster(root) (want 2), 6 after forget_roster() (want 3)\n  FAIL  clause_3_refusals_are_answered_every_time\n        orient raised=[True, True, True] nobody=[None, None, None] walks=6 (want 1)\n\nRED — 3 failure(s)\n  - clause_1_many_lookups_walk_once\n  - clause_2_forgetting_finds_a_component_written_after_the_walk\n  - clause_3_refusals_are_answered_every_time",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "clause_1_many_lookups_walk_once",
+        "clause_2_forgetting_finds_a_component_written_after_the_walk",
+        "clause_3_refusals_are_answered_every_time"
+      ],
+      "test": "test-0cf046c1e8fc",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "f4535ae7ad9b0a102f6bc173d1aa67aaf6d41ab5d696a5cd2aa24816d86c66ac",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-0cf046c1e8fc",
+      "source_fingerprint": "01017b32e068817d70a31c1e017bdabaa163fe2d6bc880485375d98a3e36f751",
+      "fingerprint_closure": [
+        "cairn/tools/chain/__init__.py",
+        "cairn/tools/chain/grammar.py",
+        "cairn/tools/chain/proofs/test_component_home_walks_the_tree_once_per_root.py"
+      ],
+      "reached": {
+        "cairn/devices/tester": "b5a422afa1491972b08eb551c20f81f7cd8452481a8f6ee2509b2de40039e0cf",
+        "cairn/tools/base": "02d72ebf2b759df37b4454482794048481f96a550adf4316d58f6f64ac8b8a53",
+        "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
+        "cairn/tools/orient": "8b7a92f967add79515a266724d53fdc572e0f27204f953d3aa26e1b8f5c5cf81",
+        "cairn/tools/scratch": "3e5a340f44a4381031ce2d32206baa7695d0d917276ffd83396205a33bedf449",
+        "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3520940-s2o2u_jr/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 609975877,
+          "disk_bytes": 725340160,
+          "entries": 49057,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-0cf046c1e8fc/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "f4535ae7ad9b0a102f6bc173d1aa67aaf6d41ab5d696a5cd2aa24816d86c66ac",
+        "opened": "2026-12-19T12:45:51",
+        "last_red": "2026-12-19T12:45:51",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-tools-chain-proofs-test-component-home-walks-the-tree-once-per-root",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

@@ -2,12 +2,12 @@
   {
     "claim": "proof test_a_command_runs_under_the_seal_by_exec.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-19T00:59:16",
+    "date": "2026-12-19T06:22:05",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 4.337,
+      "wall_s": 3.318,
       "stdout_tail": "  PASS  test_exec_runs_the_command_with_the_seal_marker\n  PASS  test_a_write_inside_exec_never_reaches_the_live_root\n  PASS  test_exit_code_and_stdout_pass_through_unchanged\n  PASS  test_no_bwrap_and_no_inherited_seal_refuses_never_bare\n  PASS  test_the_charter_publishes_the_entry\n  PASS  test_the_whole_falsifier_holds_end_to_end\ngreen — cairn test --exec runs any command under the instance seal, or refuses",
       "stderr_tail": "",
       "teeth_green": [
@@ -19,7 +19,7 @@
         "test_the_whole_falsifier_holds_end_to_end"
       ],
       "teeth_red": [],
-      "test": "test-618f50ce2d9c",
+      "test": "test-b80a6cb7b840",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -50,7 +50,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-618f50ce2d9c",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b80a6cb7b840",
       "scans": [
         "cairn/devices/tester/intention+why.json"
       ],
@@ -81,7 +81,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2368510-rrfxjpal/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2368510-iewmup3e/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -91,15 +91,15 @@
         "scratch": {
           "measured": true,
           "bytes": 205506996,
-          "disk_bytes": 284569600,
+          "disk_bytes": 284565504,
           "entries": 30514,
           "builds": 1,
-          "reuses": 1627
+          "reuses": 2682
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-618f50ce2d9c/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b80a6cb7b840/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

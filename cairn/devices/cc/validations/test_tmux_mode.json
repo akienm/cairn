@@ -2,13 +2,13 @@
   {
     "claim": "proof test_tmux_mode.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-18T22:47:32",
+    "date": "2026-12-19T04:10:24",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 2.126,
-      "stdout_tail": ".\n  ok   test_pending_mail_returns_empty_for_no_dir\n.\n  ok   test_mailcheck_outputs_notification_when_mail_waiting\n.\n  ok   test_mailcheck_silent_when_no_mail\n.\n  ok   test_is_idle_returns_false_when_no_tmux_session\n.\n  ok   test_inject_refuses_when_not_idle\n.\n  ok   test_inject_succeeds_when_idle\n.\n  ok   test_launcher_dry_run_shows_tmux_when_flag_set\n.\n  ok   test_launcher_dry_run_no_tmux_by_default\n.\n  ok   test_launcher_env_var_enables_tmux\n                                                             [100%]\n12 passed in 1.70s",
+      "wall_s": 1.62,
+      "stdout_tail": ".\n  ok   test_pending_mail_returns_empty_for_no_dir\n.\n  ok   test_mailcheck_outputs_notification_when_mail_waiting\n.\n  ok   test_mailcheck_silent_when_no_mail\n.\n  ok   test_is_idle_returns_false_when_no_tmux_session\n.\n  ok   test_inject_refuses_when_not_idle\n.\n  ok   test_inject_succeeds_when_idle\n.\n  ok   test_launcher_dry_run_shows_tmux_when_flag_set\n.\n  ok   test_launcher_dry_run_no_tmux_by_default\n.\n  ok   test_launcher_env_var_enables_tmux\n                                                             [100%]\n12 passed in 1.27s",
       "stderr_tail": "",
       "teeth_green": [
         "test_deliver_persists_mail_to_disk",
@@ -25,7 +25,7 @@
         "test_launcher_env_var_enables_tmux"
       ],
       "teeth_red": [],
-      "test": "test-7206df82dc91",
+      "test": "test-657ba05a8961",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -56,13 +56,13 @@
       },
       "killed": [
         {
-          "pid": 2762122,
+          "pid": 3033655,
           "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
           "signal": "TERM"
         }
       ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-7206df82dc91",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-657ba05a8961",
       "source_fingerprint": "8aa40b3bb81a7096394f84d435f5fd403ebc7ca433d219180388054a4d8bd579",
       "fingerprint_closure": [
         "cairn/devices/cc/__init__.py",
@@ -90,7 +90,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2368510-00viy28v/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2368510-i24otfg9/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 11,
@@ -112,15 +112,15 @@
         "scratch": {
           "measured": true,
           "bytes": 205515728,
-          "disk_bytes": 284594176,
+          "disk_bytes": 284585984,
           "entries": 30519,
           "builds": 1,
-          "reuses": 1300
+          "reuses": 2340
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-7206df82dc91/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-657ba05a8961/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

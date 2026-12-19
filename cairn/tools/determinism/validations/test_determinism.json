@@ -2,12 +2,12 @@
   {
     "claim": "proof test_determinism.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-18T08:49:40",
+    "date": "2026-12-19T08:15:22",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 102.704,
+      "wall_s": 118.225,
       "stdout_tail": "  ok   test_a_pure_imports_are_pure\n  ok   test_b_shelling_out_does_not_cost_purity\n  ok   test_c_a_computed_argv_is_not_chased\n  ok   test_d_off_box_state_is_reported_but_does_not_set_the_verdict\n  ok   test_e_the_llm_in_the_fire_path_reaches_an_oracle\n  ok   test_f_a_sleep_seam_does_not_red_the_fire_path\n  ok   test_g_a_seam_reachable_from_the_fire_path_still_counts\n  ok   test_h_an_llm_off_the_path_is_not_caught\n  ok   test_i_a_charter_with_no_code_is_not_on_the_roster\n  ok   test_j_the_hollow_floor_refuses_an_unread_tree\n  ok   test_k_the_real_corpus_is_read_by_invariant\n  ok   test_l2_calling_a_gate_does_not_make_you_one\n  ok   test_l_a_gate_is_derived_from_the_import_not_from_a_charter\n  ok   test_m_a_gate_that_reaches_an_oracle_is_a_violation\n  ok   test_n_a_gate_may_not_have_a_sleep_seam_either\n  ok   test_o_a_non_gate_reaching_an_oracle_is_not_a_violation\n  ok   test_p_the_gate_tool_is_not_counted_as_one_of_its_own_gates\n  ok   test_q_the_real_corpus_has_gates_and_not_one_consults_an_oracle\n\ngreen: 0 failing",
       "stderr_tail": "",
       "teeth_green": [
@@ -32,7 +32,7 @@
         "0 failing"
       ],
       "teeth_red": [],
-      "test": "test-90334b57d2f8",
+      "test": "test-dd54891b3107",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -63,7 +63,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-90334b57d2f8",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-dd54891b3107",
       "source_fingerprint": "79ff91458adbd5613492f6201191866a0e5fa33eca9f5ecb26025341da4b3794",
       "fingerprint_closure": [
         "cairn/tools/determinism/__init__.py",
@@ -71,8 +71,8 @@
         "cairn/tools/determinism/proofs/test_determinism.py"
       ],
       "reached": {
-        "cairn/devices/tester": "2f7b09193388a1b3c3d93a3f81def04967be1a2f4baa4a38d10f8617d9dc8001",
-        "cairn/tools/base": "828df1902c2869a6dd3a06f718c81d7fb02c4c8fb4f972ef98f29265020035ad",
+        "cairn/devices/tester": "f22786c8a04450d13f4739ce561b96b249c53b5729d9d8b180039c19eece86db",
+        "cairn/tools/base": "02d72ebf2b759df37b4454482794048481f96a550adf4316d58f6f64ac8b8a53",
         "cairn/tools/import_sieve": "24affc98c2661117eee57acc913d97ef89ea948b25788401a1c705e61ffc9f11",
         "cairn/tools/scratch": "3e5a340f44a4381031ce2d32206baa7695d0d917276ffd83396205a33bedf449",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
@@ -80,7 +80,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-830766-d51y8nkv/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2368510-mvzefv23/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -89,16 +89,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 205385759,
-          "disk_bytes": 284405760,
-          "entries": 30490,
+          "bytes": 205506996,
+          "disk_bytes": 284561408,
+          "entries": 30514,
           "builds": 1,
-          "reuses": 3099
+          "reuses": 3129
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-90334b57d2f8/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-dd54891b3107/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

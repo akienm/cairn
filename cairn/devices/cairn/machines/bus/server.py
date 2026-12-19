@@ -169,6 +169,7 @@ class _InFlight(DiagnosticBase):
         self._open: set[int] = set()   # connections accepted and not yet closed (ticket ffc5f97a4382)
         self._next = 0
         self.deadline: float | None = None
+        self.stale = False   # a stale drain is never cut at its cap (ticket 378093a0a65a)
 
     def opened(self, key: int) -> None:
         with self._cv:
@@ -199,15 +200,17 @@ class _InFlight(DiagnosticBase):
     def draining(self) -> bool:
         return self.deadline is not None
 
-    def begin(self, cap: float) -> bool:
-        """Start the drain; True only for the call that started it (a second shutdown joins)."""
+    def begin(self, cap: float, *, stale: bool = False) -> bool:
+        """Start the drain; True only for the call that started it (a second shutdown joins).
+        ``stale`` marks a drain begun because the code moved, which serves on past its cap."""
         with self._cv:
             if self.deadline is not None:
                 return False
             self.deadline = time.monotonic() + cap
+            self.stale = stale
             return True
 
-    def wait(self, *, asks=None, door_shut: bool = False) -> list[str]:
+    def wait(self, *, asks=None, door_shut: bool = False, past_cap=None) -> list[str]:
         """Block until nothing is held or the cap passes; what is still held when it returns.
 
         A STALE DRAIN STRANDS NOTHING (ticket ffc5f97a4382). Measured 2026-12-07: the drain
@@ -216,8 +219,15 @@ class _InFlight(DiagnosticBase):
         holds an ask until its reply); while any stands, the wait goes on. With ``door_shut``
         the listener is already closed, so every connection accepted counts too, and nothing
         held must stay true for ``_DOOR_SETTLE_S`` so a dial already in the kernel's backlog is
-        accepted and answered before the exit."""
+        accepted and answered before the exit.
+
+        A STALE BUS DOES NOT END ITSELF WHILE A REQUEST IS IN FLIGHT (ticket 378093a0a65a).
+        Measured 2026-12-19: a stale drain's 600 s cap cut 'call, call, 2 ask(s) unanswered',
+        one of them a BUILDME crossing mid commons-write. With ``past_cap`` (a stale drain) the
+        cap passing calls it once with what stands, and the wait goes on with no cap; only the
+        shutdown verb's drain is cut at its cap."""
         quiet = None
+        said = False
         with self._cv:
             while True:
                 now = time.monotonic()
@@ -237,14 +247,90 @@ class _InFlight(DiagnosticBase):
                 elif now - quiet >= _DOOR_SETTLE_S:
                     return []
                 left = self.deadline - now
-                if left <= 0:
+                if left <= 0 and past_cap is None:
                     return standing
+                if left <= 0:
+                    if not said:
+                        said = True
+                        self._cv.release()   # say it outside the lock: a trouble may dial the bus
+                        try:
+                            past_cap(list(standing))
+                        finally:
+                            self._cv.acquire()
+                        continue
+                    left = 1.0
                 self._cv.wait(min(left, 0.05) if (n or door_shut) else left)
 
 
 # HYPOTHESIS (ticket ffc5f97a4382): serve_forever's select wakes at once on a ready accept, so a
 # dial in the backlog when the door shuts is accepted well inside this quiet window.
 _DOOR_SETTLE_S = 0.25
+
+
+def _end_if_stale_and_drained(server) -> None:
+    """A live bus stale by its code ends itself once nothing is held and no ask stands
+    (tickets 503a3f419f29, 378093a0a65a): the drain begins at zero, so a caller arriving in the
+    same moment is served and waited for, and the exit is the shutdown verb's own (final_flush,
+    then serve_forever ends). Called after every request and on every serve_forever tick, so
+    an ask answered with no request after it still begins the drain. Measured 2026-12-19: the
+    check read held requests only, and the drain began with codemother's inspect ask standing."""
+    process = getattr(server, "process", None)
+    if process is None or not process.code_stale:
+        return
+    held = process.in_flight
+    if held.count or held.draining or getattr(process.bus, "_asked", None):
+        return
+    if not held.begin(_drain_cap(), stale=True):
+        return
+    stop = getattr(server, "stop", None)
+    if stop is not None:
+        stop.set("stale, drained", {"stamp": process.stamp, "code_stamp": code_stamp()})
+    print("bus: stale by its code and nothing held — exiting for the new code",
+          file=sys.stderr, flush=True)
+    threading.Thread(target=_drain_then_stop, args=(server,), daemon=True).start()
+
+
+def _drain_then_stop(server) -> None:
+    # Held work first, door open: a newer caller is still served (ticket 1029d5146152). Then
+    # the door shuts and the last look counts every connection accepted (ffc5f97a4382). A
+    # stale drain is never cut at its cap: it says once what stands, and serves on (378093a0a65a).
+    process = server.process
+    bus = process.bus
+    held = process.in_flight
+
+    def asks() -> int:
+        return len(getattr(bus, "_asked", None) or {})
+
+    said: list[bool] = []
+
+    def past_cap(standing: list[str]) -> None:
+        if said:   # once per drain, whichever phase passes the cap first
+            return
+        said.append(True)
+        what = ", ".join(standing)
+        print(f"bus: stale drain past its {_drain_cap():g}s cap, serving on: {what}",
+              file=sys.stderr, flush=True)
+        try:
+            bus.raise_trouble(
+                "bus-stale-drain-held-past-its-cap",
+                why=f"a bus stale by its code is still holding work past its drain cap "
+                    f"({_drain_cap():g}s), so it serves on rather than cut it: {what}",
+                detail={"standing": standing, "cap_s": _drain_cap()})
+        except Exception as exc:  # noqa: BLE001 — the line above already said it (Law 7)
+            print(f"bus: could not raise the past-cap trouble: {type(exc).__name__}: {exc}",
+                  file=sys.stderr, flush=True)
+    hook = past_cap if held.stale else None
+    cut = held.wait(asks=asks, past_cap=hook)
+    shut = getattr(server, "shut_door", None)
+    if shut is not None:
+        shut()
+        cut = held.wait(asks=asks, door_shut=True, past_cap=hook)
+    if cut:
+        print(f"bus: drain cut {len(cut)} request(s): {', '.join(cut)}", flush=True)
+    try:
+        final_flush(process.bus, server.home)
+    finally:
+        server.shutdown()
 
 
 def _drain_cap() -> float:
@@ -863,43 +949,10 @@ class _Handler(DiagnosticBase, socketserver.StreamRequestHandler):
         self._end_if_stale_and_drained()
 
     def _end_if_stale_and_drained(self) -> None:
-        """A live bus stale by its code ends itself once nothing is held (ticket 503a3f419f29):
-        the drain begins at zero, so a caller arriving in the same moment is served and waited
-        for, and the exit is the shutdown verb's own (final_flush, then serve_forever ends)."""
-        process = getattr(self.server, "process", None)
-        if process is None or not process.code_stale:
-            return
-        held = process.in_flight
-        if held.count or held.draining:
-            return
-        if not held.begin(_drain_cap()):
-            return
-        stop = getattr(self.server, "stop", None)
-        if stop is not None:
-            stop.set("stale, drained", {"stamp": process.stamp, "code_stamp": code_stamp()})
-        print("bus: stale by its code and nothing held — exiting for the new code",
-              file=sys.stderr, flush=True)
-        threading.Thread(target=self._drain_then_stop, daemon=True).start()
+        _end_if_stale_and_drained(self.server)
 
     def _drain_then_stop(self) -> None:
-        # Held work first, door open: a newer caller is still served (ticket 1029d5146152). Then
-        # the door shuts and the last look counts every connection accepted (ffc5f97a4382).
-        process = self.server.process
-        bus = process.bus
-
-        def asks() -> int:
-            return len(getattr(bus, "_asked", None) or {})
-        cut = process.in_flight.wait(asks=asks)
-        shut = getattr(self.server, "shut_door", None)
-        if shut is not None:
-            shut()
-            cut = process.in_flight.wait(asks=asks, door_shut=True)
-        if cut:
-            print(f"bus: drain cut {len(cut)} request(s): {', '.join(cut)}", flush=True)
-        try:
-            final_flush(self.server.process.bus, self.server.home)
-        finally:
-            self.server.shutdown()
+        _drain_then_stop(self.server)
 
     def admit(self, req: dict) -> dict | None:
         return None
@@ -1049,6 +1102,7 @@ class _HomeWatch(DiagnosticBase):
             threading.Thread(target=self.shutdown, daemon=True).start()
             self.home = None
             return
+        _end_if_stale_and_drained(self)
         self._idle_exit()
 
     def _standing(self) -> str | None:

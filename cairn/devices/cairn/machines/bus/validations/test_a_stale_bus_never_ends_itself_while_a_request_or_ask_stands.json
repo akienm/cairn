@@ -2,22 +2,21 @@
   {
     "claim": "proof test_a_stale_bus_never_ends_itself_while_a_request_or_ask_stands.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-19T12:54:10",
+    "date": "2026-12-19T12:58:32",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 7.484,
-      "stdout_tail": "  FAIL  test_a_stale_bus_with_an_ask_standing_does_not_begin_its_drain: AssertionError: the bus ended past its cap while it held an unanswered ask: bus: serving /run/user/1000/cairn-bus-71b55557d0.sock pid 3532585 root /home/akien/dev/src/cairn\nbus: backlog {'seen': 0, 'passed': 0}\nbus: stale by its code and nothing held — exiting for the new code\nbus: drain cut 1 request(s): 1 ask(s) \n  FAIL  test_a_stale_drain_past_its_cap_serves_on: AssertionError: the stale drain did not begin: {'ok': False, 'error': 'this server has no stale drain to begin'}\n  PASS  test_the_shutdown_verbs_drain_still_cuts_at_its_cap",
+      "returncode": 0,
+      "wall_s": 13.515,
+      "stdout_tail": "  PASS  test_a_stale_bus_with_an_ask_standing_does_not_begin_its_drain\n  PASS  test_a_stale_drain_past_its_cap_serves_on\n  PASS  test_the_shutdown_verbs_drain_still_cuts_at_its_cap",
       "stderr_tail": "",
       "teeth_green": [
+        "test_a_stale_bus_with_an_ask_standing_does_not_begin_its_drain",
+        "test_a_stale_drain_past_its_cap_serves_on",
         "test_the_shutdown_verbs_drain_still_cuts_at_its_cap"
       ],
-      "teeth_red": [
-        "test_a_stale_bus_with_an_ask_standing_does_not_begin_its_drain",
-        "test_a_stale_drain_past_its_cap_serves_on"
-      ],
-      "test": "test-926f81fbb670",
+      "teeth_red": [],
+      "test": "test-38c8326f0d15",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -48,8 +47,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-926f81fbb670",
-      "source_fingerprint": "7eb9bf382384414a535afcd51c2f27c066675520732c550926619f0017fc96c7",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-38c8326f0d15",
+      "source_fingerprint": "fe688f395380084263dfafa9d9e1ccbb58e1bc431c6379904ff722d9ab9ca3ed",
       "fingerprint_closure": [
         "cairn/devices/cairn/machines/bus/__init__.py",
         "cairn/devices/cairn/machines/bus/bus.py",
@@ -71,38 +70,41 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3532540-lsfo2ls4/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3535289-ip27_71e/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 3,
           "paths": [
-            "logs/bus/0/20261219.195359.604524.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261219.195402.872367.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261219.195403.363733.BusDevice.transit_table_ensured.json"
+            "logs/bus/0/20261219.195816.239822.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261219.195822.081356.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261219.195827.609940.BusDevice.transit_table_ensured.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 610004516,
-          "disk_bytes": 725405696,
-          "entries": 49071,
+          "bytes": 610014742,
+          "disk_bytes": 725430272,
+          "entries": 49073,
           "builds": 1,
-          "reuses": 0
+          "reuses": 10
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-926f81fbb670/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-38c8326f0d15/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "3c6189c26687cc1ac77e954c1ca094531ccb8c937fb95bf2f1e04bcefa6786e5",
         "opened": "2026-12-19T12:54:10",
         "last_red": "2026-12-19T12:54:10",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-cairn-machines-bus-proofs-test-a-stale-bus-never-ends-itself-while-a-request-or-ask-stands",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-19T12:58:32",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "3c6189c26687cc1ac77e954c1ca094531ccb8c937fb95bf2f1e04bcefa6786e5"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

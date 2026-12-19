@@ -2,13 +2,13 @@
   {
     "claim": "proof test_a_gone_clients_request_is_not_run.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-19T12:55:38",
+    "date": "2026-12-19T13:18:07",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 4.97,
-      "stdout_tail": ".\n  ok   test_a_request_past_its_deadline_is_not_run\n.\n  ok   test_a_handed_over_ask_is_not_replayed\n.\n  ok   test_a_request_whose_socket_closed_is_not_run\n                                                                      [100%]\n3 passed in 4.56s",
+      "wall_s": 3.418,
+      "stdout_tail": ".\n  ok   test_a_request_past_its_deadline_is_not_run\n.\n  ok   test_a_handed_over_ask_is_not_replayed\n.\n  ok   test_a_request_whose_socket_closed_is_not_run\n                                                                      [100%]\n3 passed in 3.05s",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_request_past_its_deadline_is_not_run",
@@ -16,7 +16,7 @@
         "test_a_request_whose_socket_closed_is_not_run"
       ],
       "teeth_red": [],
-      "test": "test-c7e72b0fa69b",
+      "test": "test-01871799f189",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -42,18 +42,18 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [
         {
-          "pid": 3535572,
+          "pid": 3564046,
           "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
           "signal": "TERM"
         }
       ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c7e72b0fa69b",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-01871799f189",
       "source_fingerprint": "991a2c1d90a5011bd93f47675fc8d655884724d79e2b31352200e33b9a972fb7",
       "fingerprint_closure": [
         "cairn/devices/cairn/machines/bus/__init__.py",
@@ -82,7 +82,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3535289-yxdvxkpt/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3552062-n_4za38e/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 16,
@@ -91,33 +91,33 @@
             "devices/cairn/0/machines/ground_loop/flags/COMMAND_DO_NOT_RESTART.flag",
             "devices/cairn/0/machines/ground_loop/flags/COMMAND_EXIT.flag",
             "devices/testing-ee88c2126abc-x/0/last_known.json",
-            "logs/bus/0/20261219.195532.416755.BusDevice.post.json",
-            "logs/bus/0/20261219.195532.417530.BusDevice.post.json",
-            "logs/bus/0/20261219.195532.492825.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261219.195532.856938.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261219.195532.869542.BusDevice.post.json",
-            "logs/bus/0/20261219.195532.876214.BusDevice.post.json",
-            "logs/bus/0/20261219.195532.876384.BusDevice.delivered.json",
-            "logs/bus/0/20261219.195532.897780.BusDevice.post.json",
-            "logs/bus/0/20261219.195534.512980.BusDevice.post.json",
-            "logs/bus/0/20261219.195534.514094.BusDevice.delivered.json",
-            "logs/bus/0/20261219.195534.515880.BusDevice.delivered.json",
+            "logs/bus/0/20261219.201801.603267.BusDevice.post.json",
+            "logs/bus/0/20261219.201801.604069.BusDevice.post.json",
+            "logs/bus/0/20261219.201801.678343.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261219.201802.054921.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261219.201802.069265.BusDevice.post.json",
+            "logs/bus/0/20261219.201802.076458.BusDevice.post.json",
+            "logs/bus/0/20261219.201802.076643.BusDevice.delivered.json",
+            "logs/bus/0/20261219.201802.099555.BusDevice.post.json",
+            "logs/bus/0/20261219.201803.708022.BusDevice.post.json",
+            "logs/bus/0/20261219.201803.709311.BusDevice.delivered.json",
+            "logs/bus/0/20261219.201803.710117.BusDevice.delivered.json",
             "logs/ground_loop_nohup.log"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 610017373,
-          "disk_bytes": 725467136,
-          "entries": 49082,
+          "bytes": 610109925,
+          "disk_bytes": 725561344,
+          "entries": 49087,
           "builds": 1,
-          "reuses": 3
+          "reuses": 4
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c7e72b0fa69b/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-01871799f189/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

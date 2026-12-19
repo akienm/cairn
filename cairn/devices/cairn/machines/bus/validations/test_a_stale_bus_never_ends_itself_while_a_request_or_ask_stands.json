@@ -2,12 +2,12 @@
   {
     "claim": "proof test_a_stale_bus_never_ends_itself_while_a_request_or_ask_stands.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-19T12:58:32",
+    "date": "2026-12-19T13:22:17",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 13.515,
+      "wall_s": 13.488,
       "stdout_tail": "  PASS  test_a_stale_bus_with_an_ask_standing_does_not_begin_its_drain\n  PASS  test_a_stale_drain_past_its_cap_serves_on\n  PASS  test_the_shutdown_verbs_drain_still_cuts_at_its_cap",
       "stderr_tail": "",
       "teeth_green": [
@@ -16,7 +16,7 @@
         "test_the_shutdown_verbs_drain_still_cuts_at_its_cap"
       ],
       "teeth_red": [],
-      "test": "test-38c8326f0d15",
+      "test": "test-001d2fb2f659",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -42,12 +42,12 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-38c8326f0d15",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-001d2fb2f659",
       "source_fingerprint": "fe688f395380084263dfafa9d9e1ccbb58e1bc431c6379904ff722d9ab9ca3ed",
       "fingerprint_closure": [
         "cairn/devices/cairn/machines/bus/__init__.py",
@@ -70,41 +70,29 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3535289-ip27_71e/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3552062-43j1ccj7/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 3,
           "paths": [
-            "logs/bus/0/20261219.195816.239822.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261219.195822.081356.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261219.195827.609940.BusDevice.transit_table_ensured.json"
+            "logs/bus/0/20261219.202200.735897.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261219.202206.599168.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261219.202212.155221.BusDevice.transit_table_ensured.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 610014742,
-          "disk_bytes": 725430272,
-          "entries": 49073,
+          "bytes": 610107294,
+          "disk_bytes": 725532672,
+          "entries": 49078,
           "builds": 1,
-          "reuses": 10
+          "reuses": 18
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-38c8326f0d15/sealed"
-      },
-      "reseal_closed": {
-        "proof_sha256": "3c6189c26687cc1ac77e954c1ca094531ccb8c937fb95bf2f1e04bcefa6786e5",
-        "opened": "2026-12-19T12:54:10",
-        "last_red": "2026-12-19T12:54:10",
-        "passes": 1,
-        "rung": 3,
-        "trouble": "seal-red-cairn-devices-cairn-machines-bus-proofs-test-a-stale-bus-never-ends-itself-while-a-request-or-ask-stands",
-        "ruling": null,
-        "closed_at": "2026-12-19T12:58:32",
-        "closed_by": "cairn test --reseal",
-        "closed_proof_sha256": "3c6189c26687cc1ac77e954c1ca094531ccb8c937fb95bf2f1e04bcefa6786e5"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-001d2fb2f659/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

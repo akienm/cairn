@@ -2,12 +2,12 @@
   {
     "claim": "proof test_a_wake_never_waits_under_the_hold_lock.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-19T12:59:26",
+    "date": "2026-12-19T13:23:11",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 2.596,
+      "wall_s": 2.506,
       "stdout_tail": "  green a_verb_that_mails_a_sleeper_while_its_own_mail_arrives_finishes\n  green a_busy_shim_never_stalls_an_unrelated_wake\n  green a_shim_woken_from_two_threads_is_wired_once\n3 passed, 0 failed out of 3",
       "stderr_tail": "",
       "teeth_green": [
@@ -16,7 +16,7 @@
         "a_shim_woken_from_two_threads_is_wired_once"
       ],
       "teeth_red": [],
-      "test": "test-a63155edf988",
+      "test": "test-45b421954043",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -42,18 +42,18 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [
         {
-          "pid": 3536937,
+          "pid": 3566174,
           "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
           "signal": "TERM"
         }
       ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a63155edf988",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-45b421954043",
       "source_fingerprint": "b64458b2c2c52bd478358b9495a9cf5531ba64fc4713b5944c88874e9a7fc813",
       "fingerprint_closure": [
         "cairn/devices/cairn/machines/bus/__init__.py",
@@ -79,7 +79,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3535289-ibmhauwr/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3552062-gj059u88/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 8,
@@ -97,16 +97,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 610006852,
-          "disk_bytes": 725413888,
-          "entries": 49069,
+          "bytes": 610099404,
+          "disk_bytes": 725520384,
+          "entries": 49074,
           "builds": 1,
-          "reuses": 14
+          "reuses": 22
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a63155edf988/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-45b421954043/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

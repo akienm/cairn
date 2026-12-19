@@ -2,13 +2,13 @@
   {
     "claim": "proof test_a_shutdown_drains_what_it_holds.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-18T22:33:06",
+    "date": "2026-12-19T03:55:27",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 16.068,
-      "stdout_tail": ".\n  ok   test_a_request_in_flight_gets_its_answer\n.\n  ok   test_a_draining_bus_serves_a_newer_caller\n.\n  ok   test_the_bus_exits_at_the_first_idle_moment\n.\n  ok   test_the_drain_cap_cuts_and_names_what_it_held\n.\n  ok   test_an_idle_shutdown_is_unchanged\n                                                                    [100%]\n5 passed in 15.71s",
+      "wall_s": 16.232,
+      "stdout_tail": ".\n  ok   test_a_request_in_flight_gets_its_answer\n.\n  ok   test_a_draining_bus_serves_a_newer_caller\n.\n  ok   test_the_bus_exits_at_the_first_idle_moment\n.\n  ok   test_the_drain_cap_cuts_and_names_what_it_held\n.\n  ok   test_an_idle_shutdown_is_unchanged\n                                                                    [100%]\n5 passed in 15.85s",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_request_in_flight_gets_its_answer",
@@ -18,7 +18,7 @@
         "test_an_idle_shutdown_is_unchanged"
       ],
       "teeth_red": [],
-      "test": "test-1138dcf66644",
+      "test": "test-9a084716169b",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -49,7 +49,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1138dcf66644",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-9a084716169b",
       "source_fingerprint": "7b484827bde7a5a0fbb85e6495934113d1349466a06e9bedae7b77b0b439864e",
       "fingerprint_closure": [
         "cairn/devices/cairn/machines/bus/__init__.py",
@@ -74,31 +74,31 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2368510-u7ukxvz2/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2368510-7_c5gzhd/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 5,
           "paths": [
-            "logs/bus/0/20261219.053249.334603.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261219.053253.068044.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261219.053257.817085.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261219.053301.522373.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261219.053304.274672.BusDevice.transit_table_ensured.json"
+            "logs/bus/0/20261219.105509.606841.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261219.105513.341707.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261219.105518.128205.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261219.105521.924322.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261219.105524.686776.BusDevice.transit_table_ensured.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
           "bytes": 205516158,
-          "disk_bytes": 284602368,
+          "disk_bytes": 284594176,
           "entries": 30521,
           "builds": 1,
-          "reuses": 1222
+          "reuses": 2249
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-1138dcf66644/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-9a084716169b/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

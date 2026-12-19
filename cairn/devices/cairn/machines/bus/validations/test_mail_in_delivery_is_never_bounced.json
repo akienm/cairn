@@ -2,20 +2,20 @@
   {
     "claim": "proof test_mail_in_delivery_is_never_bounced.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-19T13:00:19",
+    "date": "2026-12-19T13:25:39",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 1.746,
-      "stdout_tail": ".\n  ok   test_the_backlog_pass_never_bounces_mail_being_taken\n.\n  ok   test_backlog_mail_nobody_answers_still_returns\n                                                                       [100%]\n2 passed in 1.41s",
+      "wall_s": 1.778,
+      "stdout_tail": ".\n  ok   test_the_backlog_pass_never_bounces_mail_being_taken\n.\n  ok   test_backlog_mail_nobody_answers_still_returns\n                                                                       [100%]\n2 passed in 1.44s",
       "stderr_tail": "",
       "teeth_green": [
         "test_the_backlog_pass_never_bounces_mail_being_taken",
         "test_backlog_mail_nobody_answers_still_returns"
       ],
       "teeth_red": [],
-      "test": "test-5562e26dfe52",
+      "test": "test-1daef9dac541",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -41,18 +41,18 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [
         {
-          "pid": 3537371,
+          "pid": 3568985,
           "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
           "signal": "TERM"
         }
       ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-5562e26dfe52",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1daef9dac541",
       "source_fingerprint": "0e77fcae7b26099d3c81749d0fd0d0a3e2bbd5c40159f74b10d8802e7ddd8690",
       "fingerprint_closure": [
         "cairn/devices/cairn/machines/bus/__init__.py",
@@ -81,7 +81,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3535289-hmi6uosc/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3552062-7kz1t0cq/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 7,
@@ -90,26 +90,26 @@
             "devices/cairn/0/machines/ground_loop/flags/COMMAND_DO_NOT_RESTART.flag",
             "devices/cairn/0/machines/ground_loop/flags/COMMAND_EXIT.flag",
             "devices/testing-5bcb-slow/0/last_known.json",
-            "logs/bus/0/20261219.200015.667675._Shim.clear_trouble.json",
+            "logs/bus/0/20261219.202536.143589._Shim.clear_trouble.json",
             "logs/ground_loop_nohup.log",
-            "logs/tester/0/runs/test-5562e26dfe52/bus-bounces.jsonl"
+            "logs/tester/0/runs/test-1daef9dac541/bus-bounces.jsonl"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 610032993,
-          "disk_bytes": 725450752,
-          "entries": 49077,
+          "bytes": 610125465,
+          "disk_bytes": 725561344,
+          "entries": 49082,
           "builds": 1,
-          "reuses": 18
+          "reuses": 34
         }
       },
       "run_log_carried": {
         "carried": [
           "bus-bounces.jsonl"
         ],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-5562e26dfe52/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-1daef9dac541/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

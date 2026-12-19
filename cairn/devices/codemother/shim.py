@@ -131,7 +131,9 @@ INSPECT_JUDGES: dict[str, str] = {
         "claim_provenance", "proofs_exist", "constraint_enforcement_holds",
         "crossing_fingerprints_verified", "the_nest", "declared_runners", "_workflow_cursor",
         "proof_covers_the_ticket", "buildme_rides_the_rehearsal", "build_started",
-        "_source_fingerprint", "sieve_names", "sieve_seeds", "run_sieve", "proven_space")},
+        "_source_fingerprint", "sieve_names", "sieve_seeds", "run_sieve", "proven_space",
+        # ticket 3ecc37cfc29a: the hourly tier's yellow list, without the whole-repo shake
+        "yellow_set")},
     "list_runs": "cairn.devices.codemother.machines.build_inspector.run_record",
 }
 

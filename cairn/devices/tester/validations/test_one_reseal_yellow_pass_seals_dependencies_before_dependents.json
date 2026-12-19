@@ -1,22 +1,22 @@
 [
   {
     "claim": "proof test_one_reseal_yellow_pass_seals_dependencies_before_dependents.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-19T12:00:13",
+    "caller": "cairn test",
+    "date": "2026-12-19T12:02:12",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 3.198,
-      "stdout_tail": ".\n  ok   test_a_component_seals_after_what_it_reaches\n.\n  ok   test_a_cycle_is_named_and_sealed_in_a_stated_order\n.\n  ok   test_after_one_pass_nothing_reads_yellow_from_a_move_the_pass_made\n                                                                      [100%]\n3 passed in 2.11s",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-3437036-morg1rep outlived its run under pid 3437051 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-3437036-morg1rep --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-3437036-ir4sbt0l outlived its run under pid 3437103 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "wall_s": 3.723,
+      "stdout_tail": ".\n  ok   test_a_component_seals_after_what_it_reaches\n.\n  ok   test_a_cycle_is_named_and_sealed_in_a_stated_order\n.\n  ok   test_after_one_pass_nothing_reads_yellow_from_a_move_the_pass_made\n                                                                      [100%]\n3 passed in 2.63s",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-3440891-ndikuqzp outlived its run under pid 3440905 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-3440891-ndikuqzp --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-3440891-ffzyqmi4 outlived its run under pid 3440930 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
         "test_a_component_seals_after_what_it_reaches",
         "test_a_cycle_is_named_and_sealed_in_a_stated_order",
         "test_after_one_pass_nothing_reads_yellow_from_a_move_the_pass_made"
       ],
       "teeth_red": [],
-      "test": "test-b1ba40966258",
+      "test": "test-44e579dcdb0e",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -42,12 +42,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 600,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b1ba40966258",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-44e579dcdb0e",
       "source_fingerprint": "6fc422cbf1f94545cf8001af501e1595503bf48e2ed27c8c232b9adfa8e5031c",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
@@ -102,7 +103,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3436311-050mmlq_/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3440782-52z3mjrh/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -113,28 +114,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 606060132,
-          "disk_bytes": 721403904,
+          "bytes": 606076593,
+          "disk_bytes": 721420288,
           "entries": 49045,
           "builds": 1,
-          "reuses": 3
+          "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b1ba40966258/sealed"
-      },
-      "reseal_closed": {
-        "proof_sha256": "121087d7cc0d6d7923e50fc6bd74a3fd04218562e03dd62facc478de60b31198",
-        "opened": "2026-12-19T11:01:35",
-        "last_red": "2026-12-19T11:01:35",
-        "passes": 1,
-        "rung": 3,
-        "trouble": "seal-red-cairn-devices-tester-proofs-test-one-reseal-yellow-pass-seals-dependencies-before-dependents",
-        "ruling": null,
-        "closed_at": "2026-12-19T12:00:13",
-        "closed_by": "cairn test --reseal",
-        "closed_proof_sha256": "121087d7cc0d6d7923e50fc6bd74a3fd04218562e03dd62facc478de60b31198"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-44e579dcdb0e/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

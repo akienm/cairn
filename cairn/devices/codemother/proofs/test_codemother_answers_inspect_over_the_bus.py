@@ -38,6 +38,8 @@ PROVES = {"266d39d56d06": {
     "3": "test_a_workflow_a_path_and_a_ticket_cross_and_rebuild_equal",
 }, "0c2c3f53c2be": {
     "6": "test_every_allow_listed_judge_answers_as_the_direct_call",
+}, "3ecc37cfc29a": {
+    "3": "test_every_allow_listed_judge_answers_as_the_direct_call",
 }}
 
 NOW = datetime(2026, 11, 13, 12, 0, 0)
@@ -184,6 +186,8 @@ def _cases() -> dict:
         "run_sieve": [(["claim_provenance", {"component": "foo"}, w / "cairn/devices/foo"], {}),
                       (["no_sieve_has_this_name"], {})],
         "proven_space": [([], {})],
+        # ticket 3ecc37cfc29a: the hourly tier's yellow list, without the whole-repo shake
+        "yellow_set": [([], {"root": w / "cairn/devices"})],
     }
 
 

@@ -2,14 +2,14 @@
   {
     "claim": "proof test_reseal_yellow_reseals_yellow_and_its_dependents.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-19T21:01:17",
+    "date": "2026-12-20T06:40:03",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 4.176,
-      "stdout_tail": ".\n  ok   test_a_yellow_component_and_its_dependent_reseal_and_a_reads_green\n.\n  ok   test_nothing_yellow_runs_no_proof_and_replies_an_empty_set\n.\n  ok   test_a_dependent_that_reseals_red_is_ticketed_and_named_red\n.\n  ok   test_the_yellow_set_is_inspects_both_kinds_and_tiers_reads_no_seal\n.\n  ok   test_the_verb_asks_inspect_over_the_bus_and_a_refusal_reseals_nothing\n.\n  ok   test_sealing_goes_only_through_reseal_all_and_the_reply_names_each_verdict\n.\n  ok   test_rerun_proven_reruns_a_proven_proof_and_moves_its_reached\n.\n  ok   test_each_component_commits_before_the_next_and_a_kill_keeps_the_first\n.\n  ok   test_a_second_run_is_refused_by_name_and_the_wall_time_is_recorded_once\n                                                                [100%]\n9 passed in 2.95s",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-3956728-1m2ildin outlived its run under pid 3956742 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-3956728-1m2ildin --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-3956728-uogkzyj_ outlived its run under pid 3956767 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "wall_s": 3.722,
+      "stdout_tail": ".\n  ok   test_a_yellow_component_and_its_dependent_reseal_and_a_reads_green\n.\n  ok   test_nothing_yellow_runs_no_proof_and_replies_an_empty_set\n.\n  ok   test_a_dependent_that_reseals_red_is_ticketed_and_named_red\n.\n  ok   test_the_yellow_set_is_inspects_both_kinds_and_tiers_reads_no_seal\n.\n  ok   test_the_verb_asks_inspect_over_the_bus_and_a_refusal_reseals_nothing\n.\n  ok   test_sealing_goes_only_through_reseal_all_and_the_reply_names_each_verdict\n.\n  ok   test_rerun_proven_reruns_a_proven_proof_and_moves_its_reached\n.\n  ok   test_each_component_commits_before_the_next_and_a_kill_keeps_the_first\n.\n  ok   test_a_second_run_is_refused_by_name_and_the_wall_time_is_recorded_once\n                                                                [100%]\n9 passed in 2.62s",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-166850-ogmgxcun outlived its run under pid 166865 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-166850-ogmgxcun --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-166850-z2rosb2e outlived its run under pid 166891 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
         "test_a_yellow_component_and_its_dependent_reseal_and_a_reads_green",
         "test_nothing_yellow_runs_no_proof_and_replies_an_empty_set",
@@ -22,7 +22,7 @@
         "test_a_second_run_is_refused_by_name_and_the_wall_time_is_recorded_once"
       ],
       "teeth_red": [],
-      "test": "test-62396ab4fd95",
+      "test": "test-6b0b20b46a29",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -53,7 +53,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-62396ab4fd95",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-6b0b20b46a29",
       "source_fingerprint": "c6270dfa675011614ce77552edceee407a7f8a68a85389829cfefb40bb2a61f8",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
@@ -90,7 +90,7 @@
         "cairn/devices/trouble/tools/store": "9d40f05cf900466122f50118dc7c57848139c4ee35262525d398382ede3c55b0",
         "cairn/machines/nest": "0ba00ab932837370ac12531c46e0fb7d0e954bf73841446308a9a374573a7de8",
         "cairn/tools/artifact": "dca0036f927ebc1c0bfae7c4d96b269084503a8cabe65a7f8acfc8a682d70f37",
-        "cairn/tools/base": "400335cdbbf4f65c3ad89b26743010484a793f0e22b7f394741cc58e8117c277",
+        "cairn/tools/base": "3ec9a0d6b62c23000266c2bd5f3c5046f0bc6b6c8d85855ccb1b0c08bc20f729",
         "cairn/tools/bus_client": "24e3348f0ad27c43f112f9d363658f943143fb8234f7837e48f2a319ce55ec88",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/chain": "9e0b7084fcf07baa5392b437a961dd082b29def6d146937ea67f23ef7810ce0b",
@@ -111,7 +111,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3552062-zk89ywsh/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3552062-k763wt8d/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -122,16 +122,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 610103823,
-          "disk_bytes": 725536768,
+          "bytes": 610103820,
+          "disk_bytes": 725540864,
           "entries": 49074,
           "builds": 1,
-          "reuses": 1292
+          "reuses": 2781
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-62396ab4fd95/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-6b0b20b46a29/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

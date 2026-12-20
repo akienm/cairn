@@ -1,0 +1,92 @@
+[
+  {
+    "claim": "proof test_a_json_tool_ticket_glob_is_refused.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-20T09:29:25",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.046,
+      "stdout_tail": "RED: no gate at cairn/devices/cc/0/bin/jsontoolgate",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "no gate at cairn/devices/cc/0/bin/jsontoolgate"
+      ],
+      "test": "test-d01d16057baa",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "85a4c20a29063226d09c7cf51a74c5501763afb55125ece80fe87f5566fd11a2",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d01d16057baa",
+      "source_fingerprint": "afda65e1e21f0c54ca16fcc69d7f699d0c181305beb7d8b27161b526f8e35373",
+      "fingerprint_closure": [
+        "cairn/devices/cc/proofs/test_a_json_tool_ticket_glob_is_refused.py"
+      ],
+      "reached": {
+        "cairn/devices/tester": "b5a422afa1491972b08eb551c20f81f7cd8452481a8f6ee2509b2de40039e0cf"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-306509-6syll2cp/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 606382134,
+          "disk_bytes": 721899520,
+          "entries": 49104,
+          "builds": 1,
+          "reuses": 0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d01d16057baa/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "85a4c20a29063226d09c7cf51a74c5501763afb55125ece80fe87f5566fd11a2",
+        "opened": "2026-12-20T09:29:25",
+        "last_red": "2026-12-20T09:29:25",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-cc-proofs-test-a-json-tool-ticket-glob-is-refused",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

@@ -2,12 +2,12 @@
   {
     "claim": "proof test_the_cast_door_reads_a_plan_of_outcomes.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-20T00:36:12",
+    "date": "2026-12-20T03:42:34",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.13,
+      "wall_s": 0.127,
       "stdout_tail": "  PASS  an_outcomes_plan_casts\n        outcomes kept=True; no decisions/falsifier=True; keys=['bounds', 'constraints', 'how', 'id', 'intention', 'measured', 'outcomes', 'owning_intention', 'resources', 'title', 'traces_to', 'why']\n  PASS  a_plan_the_door_cannot_read_is_refused\n        four unreadable plans refused by name, none landed\n  PASS  both_shapes_read_the_same\n        same=True (clauses new=[{'n': 1, 'claim': 'testing: the door reads outcomes'}, {'n': 2, 'claim': 'testing: the lane holds a claimless one'}] old=[{'n': 1, 'claim': 'testing: the door reads outcomes'}, {'n': 2, 'claim': 'testing: the lane holds a claimless one'}]; steps new=[{'n': 1, 'text': 'testing: the door reads outcomes', 'writes_to': ['cairn/tools/base/plan.py'], 'reads': ['cairn/tools/base/transitions.py'], 'after': []}, {'n': 2, 'text': 'testing: the lane holds a claimless one', 'writes_to': ['cairn/tools/base/transitions.py'], 'reads': [], 'after': []}] old=[{'n': 1, 'text': 'testing: the door reads outcomes', 'writes_to': ['cairn/tools/base/plan.py'], 'reads': ['cairn/tools/base/tra\n  PASS  the_lane_holds_a_claimless_outcome\n        claimless refused=True ({'identity': 'every_outcome_has_its_claim', 'location': 'cairn/tools/base/transitions.py', 'code': 'transitions.py::inspect_entry', 'expected': [], 'actual': ['every outcome has its claim'], 'fatality': 'closes the gate', 'source': 'transitions.inspect_entry', 'values': {'findings': [{'about': 'every outcome has its claim', 'expected': [], 'actual': [2], 'compare': 'exact', 'method': 'every_outcome_has_its_claim', 'component': '5c1e000d0001', 'values': {'awaiting': [2], 'plan': '5c1e000d0001-testing-a-migrated-plan.json'}}], 'ticket': '5c1e000d0001'}}); claim given passes=True; beside the answers lane=True; lanes=['the_ticket_names_its_intent_firing', 'the_ticket_name\n  PASS  a_retired_outcome_rejoins_its_outcomes\n        split left [{'n': 1, 'claim': 'testing: the door reads outcomes', 'writes_to': ['cairn/tools/base/plan.py'], 'reads': ['cairn/tools/base/transitions.py']}, {'n': 3, 'claim': 'testing: three', 'writes_to': [], 'reads': []}]; logged=[{'claim': 'testing: retired', 'n': 2, 'reads': [], 'retired': '2026-11-14: testing', 'writes_to': []}]; read back=[{'n': 1, 'claim': 'testing: the door reads outcomes', 'writes_to': ['cairn/tools/base/plan.py'], 'reads': ['cairn/tools/base/transitions.py']}, {'claim': 'testing: retired', 'n': 2, 'reads': [], 'retired': '2026-11-14: testing', 'writes_to': []}, {'n': 3, 'claim': 'testing: three', 'writes_to': [], 'reads': []}]; direct=[{'n': 1, 'claim': 'testing: th\n\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
@@ -18,7 +18,7 @@
         "a_retired_outcome_rejoins_its_outcomes"
       ],
       "teeth_red": [],
-      "test": "test-5a85ab5810ee",
+      "test": "test-67e88e02f7e0",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -49,7 +49,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-5a85ab5810ee",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-67e88e02f7e0",
       "scans": [
         "cairn/tools/base/intention+why.json"
       ],
@@ -84,7 +84,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3552062-ppmwwhoc/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3552062-mbn4jt8c/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -97,12 +97,12 @@
           "disk_bytes": 725528576,
           "entries": 49073,
           "builds": 1,
-          "reuses": 1912
+          "reuses": 2297
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-5a85ab5810ee/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-67e88e02f7e0/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

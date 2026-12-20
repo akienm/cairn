@@ -2,22 +2,21 @@
   {
     "claim": "proof test_a_reseal_yellow_posted_before_a_tier_run_began_folds_into_it.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-19T17:39:57",
+    "date": "2026-12-19T17:56:34",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.139,
-      "stdout_tail": "  FAIL test_an_ask_posted_before_the_last_run_began_folds_into_it: AssertionError: want a fold into the run that began after the post: {'proofs': [], 'ran': 'stub'}\n  ok   test_an_ask_posted_after_a_running_run_began_is_not_folded_into_it\n  ok   test_an_ask_posted_after_the_last_run_began_runs\n2/3 passed",
+      "returncode": 0,
+      "wall_s": 0.132,
+      "stdout_tail": "  ok   test_an_ask_posted_before_the_last_run_began_folds_into_it\n  ok   test_an_ask_posted_after_a_running_run_began_is_not_folded_into_it\n  ok   test_an_ask_posted_after_the_last_run_began_runs\n3/3 passed",
       "stderr_tail": "",
       "teeth_green": [
+        "test_an_ask_posted_before_the_last_run_began_folds_into_it",
         "test_an_ask_posted_after_a_running_run_began_is_not_folded_into_it",
         "test_an_ask_posted_after_the_last_run_began_runs"
       ],
-      "teeth_red": [
-        "test_an_ask_posted_before_the_last_run_began_folds_into_it"
-      ],
-      "test": "test-5ac20b2fe928",
+      "teeth_red": [],
+      "test": "test-9135c4970157",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -54,8 +53,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-5ac20b2fe928",
-      "source_fingerprint": "21a7bcaccd2e02c90d5b311677f8346000e89d20365296d1cb07a77b3a56ce72",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-9135c4970157",
+      "source_fingerprint": "65db2ea4ab04c50b2f7d2feee1da1e9deb6b211aa37837a06cd788976d36befd",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -79,7 +78,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3773365-f5ar89g1/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3780638-fy1ibrwo/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -89,24 +88,27 @@
         "scratch": {
           "measured": true,
           "bytes": 610167543,
-          "disk_bytes": 725630976,
+          "disk_bytes": 725635072,
           "entries": 49085,
           "builds": 1,
-          "reuses": 1
+          "reuses": 29
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-5ac20b2fe928/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-9135c4970157/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "b0a5f5b26355f6dd07b9bb05b5775ea006e77c039d80a89235335dfc4cd2e7f1",
         "opened": "2026-12-19T17:39:57",
         "last_red": "2026-12-19T17:39:57",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-a-reseal-yellow-posted-before-a-tier-run-began-folds-into-it",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-19T17:56:34",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "b0a5f5b26355f6dd07b9bb05b5775ea006e77c039d80a89235335dfc4cd2e7f1"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -767,6 +767,20 @@ UNTICKETED_PREFIX = "tester-red-unticketed:"
 UNTICKETED_CLEARS_FOR = "cc"
 
 
+def _not_before(started: str, posted: str) -> bool:
+    """True when a run that began at ``started`` began at or after an ask ``posted``."""
+    from datetime import datetime
+    try:
+        return datetime.fromisoformat(started) >= datetime.fromisoformat(posted)
+    except (TypeError, ValueError):
+        return False
+
+
+def _folded(run: dict, posted) -> dict:
+    return {"folded": run["run"], "tier": run.get("tier"), "started": run["started"],
+            "posted": posted, "ran": None}
+
+
 class TesterDevice(BaseDevice):
     """Runs proofs and attests verdicts — the spine's notary, minimal version.
 
@@ -849,10 +863,21 @@ class TesterDevice(BaseDevice):
         on it (ticket 810fb2fc4a15, outline 9.4.2.3.7.2; ``tiers.reseal_yellow``). The yellow set
         is codemother's ``inspect`` asked over the bus; each component's reseals commit before
         the next starts. A run already holding the lock, or a refusing codemother, replies
-        ``{refused}`` and resealed nothing."""
+        ``{refused}`` and resealed nothing.
+
+        A COVERED ASK FOLDS (ticket 91a3a77c7eeb). An ask posted before the last tier run began
+        is covered by that run, which read its set after the post: it answers ``{folded: run,
+        tier, started, posted}`` and runs nothing, so asks stacked behind a long run collapse to
+        one. An ask posted after a run began is never folded into it, held lock or not; what a
+        busy ask answers is ticket 6b37edfde910's."""
         from cairn.devices.tester import tiers
         from cairn.tools.inspect_wire.inspect_wire import InspectRefused
+        envelope = envelope or {}
         root = (envelope.get("body") or {}).get("root")
+        posted = envelope.get("date")
+        last = tiers.last_run()
+        if posted and last and _not_before(last["started"], posted):
+            return _folded(last, posted)
         try:
             return tiers.reseal_yellow(root=root)
         except (tiers.ResealYellowBusy, InspectRefused) as refused:

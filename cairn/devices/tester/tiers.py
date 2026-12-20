@@ -308,10 +308,36 @@ def _locked(name: str, home, run):
         except (BlockingIOError, OSError) as exc:
             raise ResealYellowBusy(f"{name} refused: a tier run is already running (lock "
                                    f"{home / LOCK_NAME} is held); this run ran no proof") from exc
+        _write_run_stamp(home, name)
         try:
             return run()
         finally:
             flock.unlock(held)
+
+
+# THE RUN STAMP (ticket 91a3a77c7eeb). Every tier reads its set at its own start, so a run that
+# began after a reseal-yellow ask was posted covers that ask. The stamp names the last run to take
+# the one tier lock and when it began, in bus.post's envelope 'date' shape (local, to the second).
+RUN_STAMP_NAME = "tier-run.json"
+
+
+def _write_run_stamp(home: Path, name: str) -> None:
+    import uuid
+    stamp = {"run": uuid.uuid4().hex, "tier": name,
+             "started": datetime.now().isoformat(timespec="seconds")}
+    tmp = home / (RUN_STAMP_NAME + ".tmp")
+    tmp.write_text(json.dumps(stamp))
+    os.replace(tmp, home / RUN_STAMP_NAME)
+
+
+def last_run(home=None) -> dict | None:
+    """The last tier run to take the lock: {run, tier, started}, or None if none ever has."""
+    home = Path(home) if home is not None else _home()
+    try:
+        stamp = json.loads((home / RUN_STAMP_NAME).read_text())
+    except (OSError, ValueError):
+        return None
+    return stamp if isinstance(stamp, dict) and stamp.get("run") and stamp.get("started") else None
 
 
 def _run(proofs, repo, *, tester, raiser, ticketer, home, commit, timeout, trouble_root,

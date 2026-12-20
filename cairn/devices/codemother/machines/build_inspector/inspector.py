@@ -4472,8 +4472,9 @@ _SKIP_WALK = frozenset({".git", "__pycache__", "node_modules", ".venv", "venv"})
 
 
 def _reached_seals(repo_root: Path) -> list[tuple[str, dict]]:
-    """Every current seal under ``repo_root`` that recorded what it reached: ``(proof, reached)``,
-    the proof repo-relative. Read once per ``inspect()`` and handed to each row's reader, so a
+    """Every current seal under ``repo_root`` that recorded what it reached and that a reseal on this
+    host can rewrite (``_rewritable_here``, ticket a4ee5cb36a73): ``(proof, reached)``, the proof
+    repo-relative. Read once per ``inspect()`` and handed to each row's reader, so a
     sweep walks the tree once, not once per component."""
     out = []
     root = Path(repo_root)
@@ -4491,9 +4492,41 @@ def _reached_seals(repo_root: Path) -> list[tuple[str, dict]]:
             seal = records[-1] if isinstance(records, list) and records else records
             reached = (seal.get("evidence") or {}).get("reached") if isinstance(seal, dict) else None
             if isinstance(reached, dict) and reached:
-                proof = (Path(dirpath).parent / "proofs" / (name[:-5] + ".py")).relative_to(root)
-                out.append((proof.as_posix(), reached))
+                proof = Path(dirpath).parent / "proofs" / (name[:-5] + ".py")
+                if not _rewritable_here(seal, proof):
+                    continue
+                out.append((proof.relative_to(root).as_posix(), reached))
     return out
+
+
+def _sealed_on_windows(seal: dict) -> bool | None:
+    """The OS a seal was taken on, read from what it records: True for Windows, False for POSIX,
+    None when it names neither. MEASURED 2026-12-20 over all 1156 seals on main: every one names
+    ``evidence.conditions.interpreter``, 1150 a /... path and 6 a C:\\...\\python3.exe."""
+    interpreter = ((seal.get("evidence") or {}).get("conditions") or {}).get("interpreter")
+    if not isinstance(interpreter, str) or not interpreter:
+        return None
+    if interpreter.startswith("/"):
+        return False
+    if (len(interpreter) > 2 and interpreter[1] == ":") or "\\" in interpreter:
+        return True
+    return None
+
+
+def _rewritable_here(seal: dict, proof: Path) -> bool:
+    """Can a reseal on this host rewrite this seal? Ticket a4ee5cb36a73 (MEASURED 2026-12-20: 8
+    seals no reseal here rewrites held 36 components waiting on dependents every hourly tier,
+    4.06 h of a 5.4 h pass). No, when its verdict is not green (a red or an owed reseals to
+    what it is), when its proof file is gone (an orphan), or when it was taken on another
+    operating system (its teeth print UNRAN here and the tester writes nothing). Only the WAIT
+    reads this: each such seal stays as loud as it was at its own address (component_color, the
+    seal walk, ``a_reached_component_moved``, the tester's orphan scan), and a dependent this
+    host can rerun still yellows itself through ``a_reached_component_moved``. A seal that names
+    no OS counts, as before."""
+    if seal.get("verdict") != "green" or not proof.is_file():
+        return False
+    windows = _sealed_on_windows(seal)
+    return windows is None or windows == (os.name == "nt")
 
 
 def yellow_until_dependents_reseal(row: dict, comp_dir: Path, repo_root: Path = _REPO_ROOT,

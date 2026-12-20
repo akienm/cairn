@@ -2,12 +2,12 @@
   {
     "claim": "proof test_shim.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-20T03:41:23",
+    "date": "2026-12-20T15:44:28",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.296,
+      "wall_s": 0.225,
       "stdout_tail": "  PASS  test_a_pulse_fires_due_probes_and_holds_the_rest\n  PASS  test_a_batch_does_not_die_on_one_bad_probe\n  PASS  test_an_armed_and_never_fired_probe_is_loud\n  PASS  test_a_horizon_is_declared_not_inferred\n  PASS  test_the_device_is_started_on_demand\n  PASS  test_a_shim_with_no_start_hook_refuses_loudly\n  PASS  test_it_is_a_shim\n  PASS  test_bounce_fires_on_unknown_verb\n  PASS  test_handle_bounce_default_emits_diagnostic\n  PASS  test_handle_bounce_override_fires\n  PASS  test_is_bounce_guard_prevents_infinite_loop\n  PASS  test_last_known_is_none_before_boot\n  PASS  test_contract_default_is_empty\n  PASS  test_contract_readable_without_waking\n  PASS  test_contract_override_declares_capabilities\ngreen — BaseShim: probes fire, device wakes on demand, bounce returns to sender, last-known captured, contract declared",
       "stderr_tail": "",
       "teeth_green": [
@@ -28,7 +28,7 @@
         "test_contract_override_declares_capabilities"
       ],
       "teeth_red": [],
-      "test": "test-c1f5ab0d07b2",
+      "test": "test-99de48766e45",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -59,13 +59,13 @@
       },
       "killed": [
         {
-          "pid": 60526,
+          "pid": 541421,
           "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
           "signal": "TERM"
         }
       ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c1f5ab0d07b2",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-99de48766e45",
       "source_fingerprint": "b0e78233227e66835542b3a8fb5bb77866b685c80da0c175ff49c8c1c9249284",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
@@ -94,7 +94,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3552062-jybsea7g/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-308380-q1_w1ufm/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 6,
@@ -110,16 +110,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 610099846,
-          "disk_bytes": 725532672,
-          "entries": 49074,
+          "bytes": 610289062,
+          "disk_bytes": 725811200,
+          "entries": 49107,
           "builds": 1,
-          "reuses": 2292
+          "reuses": 669
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c1f5ab0d07b2/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-99de48766e45/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -2,7 +2,7 @@
 
 Outline 9.4.2.3.7.2 (the hourly tier): a component that passed its own proofs at commit is in
 service, yellow, until what depends on it is resealed (ticket ee4e874a2d61). ``reseal-yellow`` is
-the tester's bus verb that does that reseal: it reads the yellow set from codemother's ``inspect``
+the tester's bus verb that does that reseal: it reads the yellow set from codemother's ``yellow_set``
 over the bus, reseals each yellow component's proofs and the dependent proofs waiting on it, one
 component at a time, commits each component's reseals before starting the next, tickets the reds
 through red_tickets, and records its wall time once at the end.
@@ -42,7 +42,9 @@ PROVES = {"810fb2fc4a15": {
     "6": "test_sealing_goes_only_through_reseal_all_and_the_reply_names_each_verdict",
     "7": "test_rerun_proven_reruns_a_proven_proof_and_moves_its_reached",
     "8": "test_each_component_commits_before_the_next_and_a_kill_keeps_the_first",
-    "9": "test_a_second_run_is_refused_by_name_and_the_wall_time_is_recorded_once"}}
+    "9": "test_a_second_run_is_refused_by_name_and_the_wall_time_is_recorded_once"},
+          "eea6630cd0aa": {
+    "2": "test_a_yellow_component_and_its_dependent_reseal_and_a_reads_green"}}
 
 A_PROOFS = ["cairn/a/proofs/test_a.py", "cairn/a/proofs/test_a2.py"]
 B_PROOF = "cairn/b/proofs/test_b.py"
@@ -147,8 +149,9 @@ class _Ticketer:
 
 
 def _inspect(repo: Path) -> dict:
+    # the hourly tier reads yellow_set, never the whole inspect (ticket eea6630cd0aa)
     from cairn.tools.inspect_wire.inspect_wire import ask
-    return ask("inspect", root=repo / "cairn")
+    return {"yellow": ask("yellow_set", root=repo / "cairn")}
 
 
 def _waits(report: dict, component: str) -> list:

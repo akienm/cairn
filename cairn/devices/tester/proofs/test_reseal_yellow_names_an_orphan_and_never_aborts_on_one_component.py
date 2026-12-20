@@ -8,7 +8,7 @@ uncommitted, and every component after cc never ran. Outline 9.4.2.3.7.5: every 
 sees is ticketed, not raised.
 
 Fixture: the 810f world (scratch git repo, components cairn/a and cairn/b, stand-in tester,
-raiser and ticketer), with tiers.ask_inspect replaced by a report naming the yellow set directly.
+raiser and ticketer), with tiers.ask_yellow replaced by a report naming the yellow set directly.
 
 Teeth a hollow build could not pass:
   1. AN ORPHAN SEAL IS NAMED AND THE RUN GOES ON: the yellow set names a proof in cairn/a whose
@@ -134,7 +134,7 @@ class _Ticketer:
 
 def _run(repo: Path, monkeypatch, **kw) -> dict:
     from cairn.devices.tester import tiers
-    monkeypatch.setattr(tiers, "ask_inspect", lambda root=None: _report())
+    monkeypatch.setattr(tiers, "ask_yellow", lambda root=None: _report())
     kw.setdefault("tester", _Tester(repo))
     kw.setdefault("raiser", _Raiser())
     kw.setdefault("ticketer", _Ticketer())

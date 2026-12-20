@@ -9,7 +9,7 @@ record line, so ~/.cairn/reseal-yellow.jsonl got no line, and what failed in cai
 recorded nowhere (Law 7; outline 9.4.2.3.7.5).
 
 Fixture: the 810f/13dde world (scratch git repo, components cairn/a and cairn/b, stand-in tester,
-raiser and ticketer), with tiers.ask_inspect replaced by a report naming the yellow set directly.
+raiser and ticketer), with tiers.ask_yellow replaced by a report naming the yellow set directly.
 
 Teeth a hollow build could not pass:
   1. THE RECORD SURVIVES A RAISE AFTER THE LAST COMPONENT: the tester raises on a's proof, so the run
@@ -134,7 +134,7 @@ def test_the_record_survives_a_raise_after_the_last_component(monkeypatch):
     from cairn.devices.tester import tiers
     repo = _world("rec")
     home = Path(scratch_dir("testing-rf-home-"))
-    monkeypatch.setattr(tiers, "ask_inspect", lambda root=None: _report())
+    monkeypatch.setattr(tiers, "ask_yellow", lambda root=None: _report())
     ticketer = _RaisingTicketer()
     raised = None
     try:

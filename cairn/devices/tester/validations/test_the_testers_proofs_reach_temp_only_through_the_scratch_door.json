@@ -2,19 +2,19 @@
   {
     "claim": "proof test_the_testers_proofs_reach_temp_only_through_the_scratch_door.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-19T11:02:36",
+    "date": "2026-12-19T17:40:56",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 7.048,
+      "wall_s": 8.16,
       "stdout_tail": "  PASS  test_the_testers_proofs_name_no_bare_temp_reach\ngreen — every tester proof takes its temp directory through the scratch door",
       "stderr_tail": "",
       "teeth_green": [
         "test_the_testers_proofs_name_no_bare_temp_reach"
       ],
       "teeth_red": [],
-      "test": "test-b5147ed1d450",
+      "test": "test-38d0c58d11a3",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -40,16 +40,22 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b5147ed1d450",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-38d0c58d11a3",
       "scans": [
         "cairn/devices/tester/**/proofs/test_*.py"
       ],
-      "source_fingerprint": "845a195a3e0bb1c2db132719d1829b932f1666bfb249f23b29d3437021133f04",
+      "source_fingerprint": "33ad0e098468e116b68e2c47dc3eacd2b9b331e24645b1a036aeecaa297e2afc",
       "fingerprint_closure": [
         "cairn/devices/tester/proofs/test_a_build_commit_names_its_ticket_in_its_subject.py",
         "cairn/devices/tester/proofs/test_a_cast_red_commits_past_the_armed_path_check.py",
@@ -88,6 +94,7 @@
         "cairn/devices/tester/proofs/test_a_red_whose_cast_a_door_refuses_raises_a_trouble.py",
         "cairn/devices/tester/proofs/test_a_reseal_names_the_tickets_whose_hollow_it_voids.py",
         "cairn/devices/tester/proofs/test_a_reseal_that_cannot_run_raises_a_trouble.py",
+        "cairn/devices/tester/proofs/test_a_reseal_yellow_posted_before_a_tier_run_began_folds_into_it.py",
         "cairn/devices/tester/proofs/test_a_run_owns_what_it_started.py",
         "cairn/devices/tester/proofs/test_a_run_stops_the_units_it_started.py",
         "cairn/devices/tester/proofs/test_a_run_that_cannot_run_a_tooth_writes_no_red_seal.py",
@@ -195,7 +202,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3348237-czbe5_w3/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3773365-jy4sqs_j/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -204,16 +211,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 605964011,
-          "disk_bytes": 721281024,
-          "entries": 49036,
+          "bytes": 610167543,
+          "disk_bytes": 725630976,
+          "entries": 49085,
           "builds": 1,
           "reuses": 3
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b5147ed1d450/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-38d0c58d11a3/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

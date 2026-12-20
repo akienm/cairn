@@ -2,12 +2,12 @@
   {
     "claim": "proof test_shutdown_ends_the_sessions_after_their_slates_then_stops.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-20T03:54:25",
+    "date": "2026-12-20T10:10:43",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 7.365,
+      "wall_s": 7.144,
       "stdout_tail": "session box_cc_weather: asked to save its slate\nsession box_cc_orchestrator: asked to save its slate\nsession box_cc_weather: ended (pid 5001; its loop will not relaunch it (weather))\nsession box_cc_orchestrator: ended (pid 6001; its loop will not relaunch it (orchestrator))\nsession box_cc_0: this one, ending last\nsession box_cc_0: ended (pid 7001; its loop will not relaunch it (0))\nok   test_the_do_not_restart_flag_stands_before_the_kill\nsession box_cc_weather: asked to save its slate\nsession box_cc_orchestrator: asked to save its slate\nsession box_cc_weather: ended (pid 5001; its loop will not relaunch it (weather))\nsession box_cc_orchestrator: ended (pid 6001; its loop will not relaunch it (orchestrator))\nsession box_cc_0: this one, ending last\nsession box_cc_0: ended (pid 7001; its loop will not relaunch it (0))\nsession box_cc_weather: asked to save its slate\nsession box_cc_orchestrator: asked to save its slate\nsession box_cc_weather: ended (pid 5001; its loop will not relaunch it (weather))\nsession box_cc_orchestrator: ended (pid 6001; its loop will not relaunch it (orchestrator))\nok   test_others_then_stop_then_the_caller_last\nok   test_the_wrapper_reaches_the_verb_and_refuses_what_it_does_not_know\n5 passed, 0 failed",
       "stderr_tail": "cairn shutdown: REFUSED — no slate landed in 900s from: box_cc_orchestrator. Nothing was ended and the system was not stopped.\ncairn shutdown: REFUSED — this session (box_cc_0) has no slate written in the last 30 minutes; run /saveslate first. Nothing was asked or ended.",
       "teeth_green": [
@@ -18,7 +18,7 @@
         "test_the_wrapper_reaches_the_verb_and_refuses_what_it_does_not_know"
       ],
       "teeth_red": [],
-      "test": "test-7b69688f847f",
+      "test": "test-ea5b7ef77419",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -49,7 +49,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-7b69688f847f",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-ea5b7ef77419",
       "source_fingerprint": "92b0b1f79d4ae5fa4b6ddc070852f038304b4f37dc1a2b12ce16ab8dc03c3d55",
       "fingerprint_closure": [
         "cairn/devices/cairn/__init__.py",
@@ -77,7 +77,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3552062-_etpiwrq/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-308380-a8agt5be/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -86,16 +86,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 610098508,
-          "disk_bytes": 725532672,
-          "entries": 49073,
+          "bytes": 610287719,
+          "disk_bytes": 725803008,
+          "entries": 49106,
           "builds": 1,
-          "reuses": 2348
+          "reuses": 7
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-7b69688f847f/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-ea5b7ef77419/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

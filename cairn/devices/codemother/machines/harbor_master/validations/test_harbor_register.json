@@ -2,12 +2,12 @@
   {
     "claim": "proof test_harbor_register.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-19T22:32:37",
+    "date": "2026-12-20T05:06:36",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 7.871,
+      "wall_s": 7.668,
       "stdout_tail": "    (fleet: 2046 open, 113 in port, 0 finding(s))\n  PASS  test_fleet_queries_both_berths_nonempty\n  PASS  test_register_is_an_index_not_a_rival_record\n  PASS  test_every_boat_points_back_to_an_existing_source\n  PASS  test_open_and_in_port_are_exhaustive_and_berth_disjoint\n  PASS  test_the_scan_reaches_both_roots\ngreen — the fleet register queries both berths of the real fleet (non-hollow), stays an index over the one reader's labels and the components' own cursors (no drift, Law 7; prose standings are findings), points every boat back to its source, and covers the fleet exactly (open ∪ in_port, disjoint) — harbor_master child a",
       "stderr_tail": "",
       "teeth_green": [
@@ -18,7 +18,7 @@
         "test_the_scan_reaches_both_roots"
       ],
       "teeth_red": [],
-      "test": "test-ed009ebf3a79",
+      "test": "test-b703220b67e9",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -49,7 +49,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-ed009ebf3a79",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b703220b67e9",
       "source_fingerprint": "9f5d83019f6aeef3133a76046516db06640d2864f7b0d83a805fa98c29a4abad",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/harbor_master/__init__.py",
@@ -59,7 +59,7 @@
       "reached": {
         "cairn/devices/codemother": "78381b548f711ed625ccc73a618440587739acca33d106817a7063f5f67864ac",
         "cairn/devices/tester": "b5a422afa1491972b08eb551c20f81f7cd8452481a8f6ee2509b2de40039e0cf",
-        "cairn/tools/base": "400335cdbbf4f65c3ad89b26743010484a793f0e22b7f394741cc58e8117c277",
+        "cairn/tools/base": "3ec9a0d6b62c23000266c2bd5f3c5046f0bc6b6c8d85855ccb1b0c08bc20f729",
         "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
         "cairn/tools/operator_inbox": "fe2d9d338ff436ae551da80ac51f55750142d9795447d4d6859f7d9d808b7e15",
@@ -68,7 +68,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3552062-uc96dkzx/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3552062-cbe6yzgm/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -78,15 +78,15 @@
         "scratch": {
           "measured": true,
           "bytes": 610098508,
-          "disk_bytes": 725532672,
+          "disk_bytes": 725528576,
           "entries": 49073,
           "builds": 1,
-          "reuses": 1555
+          "reuses": 2559
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-ed009ebf3a79/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b703220b67e9/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

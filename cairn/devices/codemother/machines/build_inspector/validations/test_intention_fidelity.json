@@ -2,13 +2,13 @@
   {
     "claim": "proof test_intention_fidelity.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-19T04:41:22",
+    "date": "2026-12-19T11:37:37",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.126,
-      "stdout_tail": "  PASS  test_the_sieve_is_registered  — SIEVES['intention_fidelity'] = <function intention_fidelity at 0x7e223a5ebab0>\n  PASS  test_a_rewritten_falsifier_reds  — reasons ['over-claiming', 'over-hedging']; charter_on_disk []\n  PASS  test_a_faithful_falsifier_passes  — 0 finding(s): []\n  PASS  test_a_proofs_only_ticket_leaves_the_pairs  — 0 finding(s): []\n  PASS  test_a_code_ticket_with_the_same_drift_still_reds  — reasons ['over-claiming', 'over-hedging']\n\nGREEN",
+      "wall_s": 0.159,
+      "stdout_tail": "  PASS  test_the_sieve_is_registered  — SIEVES['intention_fidelity'] = <function intention_fidelity at 0x7fd3a6ce7e20>\n  PASS  test_a_rewritten_falsifier_reds  — reasons ['over-claiming', 'over-hedging']; charter_on_disk []\n  PASS  test_a_faithful_falsifier_passes  — 0 finding(s): []\n  PASS  test_a_proofs_only_ticket_leaves_the_pairs  — 0 finding(s): []\n  PASS  test_a_code_ticket_with_the_same_drift_still_reds  — reasons ['over-claiming', 'over-hedging']\n\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
         "test_the_sieve_is_registered",
@@ -18,7 +18,7 @@
         "test_a_code_ticket_with_the_same_drift_still_reds"
       ],
       "teeth_red": [],
-      "test": "test-5916bca21d6c",
+      "test": "test-e036e5b592f6",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -44,23 +44,29 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-5916bca21d6c",
-      "source_fingerprint": "3ab5b4a9664706c766514f78e861ac38c130fe11232ab18ab714592ac0a989dd",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e036e5b592f6",
+      "source_fingerprint": "11a79a6b44d117d413c6d38a0569cbd25d7788bfbedadccd70291d3b258ab55a",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/build_inspector/__init__.py",
         "cairn/devices/codemother/machines/build_inspector/inspector.py",
         "cairn/devices/codemother/machines/build_inspector/proofs/test_intention_fidelity.py"
       ],
       "reached": {
-        "cairn/devices/codemother": "9ed2d448e983929c017fc0de25aeb4bc1f2d9d8095328c50c81280c8dbaba8e3",
-        "cairn/devices/tester": "f22786c8a04450d13f4739ce561b96b249c53b5729d9d8b180039c19eece86db",
+        "cairn/devices/codemother": "bd609ef54e02d5fc98a87a678bdaf657cd15a927f0c51570cf27f498d397ec59",
+        "cairn/devices/tester": "c0622cb18e4389c1cd2d0d16744890c1d95f5ea39a819d1c1c948dac1d8f54ed",
         "cairn/machines/nest": "0ba00ab932837370ac12531c46e0fb7d0e954bf73841446308a9a374573a7de8",
-        "cairn/tools/base": "828df1902c2869a6dd3a06f718c81d7fb02c4c8fb4f972ef98f29265020035ad",
+        "cairn/tools/base": "02d72ebf2b759df37b4454482794048481f96a550adf4316d58f6f64ac8b8a53",
         "cairn/tools/chain": "5d08b52d4a8841fd3748688d2e0b73d9ee4a87466e4fdc2ab6818f6ff934d91e",
         "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
@@ -73,7 +79,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2368510-pmhehblc/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3395733-sv25qgiw/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -82,16 +88,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 205506996,
-          "disk_bytes": 284565504,
-          "entries": 30514,
+          "bytes": 606039950,
+          "disk_bytes": 721358848,
+          "entries": 49039,
           "builds": 1,
-          "reuses": 2414
+          "reuses": 42
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-5916bca21d6c/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e036e5b592f6/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

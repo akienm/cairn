@@ -6854,6 +6854,57 @@ def proven_space() -> list[str]:
     return sorted(_PROVEN_SPACE)
 
 
+def yellow_set(*, root: Path | None = None, rows: list | None = None,
+               reds: set | None = None) -> list[dict]:
+    """The yellow list inspect() carries, read alone (ticket 3ecc37cfc29a).
+
+    Two kinds, in inspect()'s order: a proof whose reached component moved
+    (a_reached_component_moved, per row), then a component in service whose dependents wait for
+    the hourly reseal (ticket ee4e874a2d61, outline 9.4.2.3.7.1). A component component_color
+    reds is red, never yellow: red wins.
+
+    WHY IT STANDS ALONE. The hourly tier needs only this list, and until 2026-12-17 it asked the
+    whole-repo inspect for it: every sieve over every row, ~854 s CPU inside the bus process,
+    every hour. Measured that day: envelope f556b3784b78 (21:00:02 UTC) held codemother's ask
+    thread at 593 s CPU at 21:10, and codemother answered no commons ask from 20:46 to 21:14.
+    This list alone read in 57.7 s wall over the same tree (census 3.1, component_color 2.3,
+    a_reached_component_moved 51.7, dependents 0.6).
+
+    inspect() passes its own rows and the reds its shake found, so one reading serves both;
+    called alone, the census gives the rows and the nest, narrowed to component_color and shaken
+    as inspect() shakes it, gives the reds (outline 9.4.3.3.3: built with the nest machine).
+    No other sieve runs. The scans here hold no module cache, so nothing is cleared."""
+    root = root or (_REPO_ROOT / "cairn")
+    if rows is None:
+        rows = device_census(root=root)["measured"]["components"]
+    if reds is None:
+        # Through the nest machine (outline 9.4.3.3.3, open-2149625321b1): the_nest() narrowed to
+        # component_color, shaken as inspect() shakes it, so the reds are its reds by construction.
+        narrowed = [(band, [n for n in names if n == "component_color"]) for band, names in the_nest()]
+        narrowed = [(band, names) for band, names in narrowed if names]
+
+        def fire(name, row):
+            return SIEVES[name](row, root / row["dir"])
+        shaken = base_nest.shake(narrowed, {row["dir"]: row for row in rows}, fire)
+        reds = {f["component"] for f in shaken["findings"]}
+    yellow = []
+    repo_root = Path(root).resolve().parent
+    for row in rows:
+        for f in a_reached_component_moved(row, root / row["dir"], repo_root=repo_root):
+            f["at"] = row["dir"]
+            yellow.append(f)
+    seals = _reached_seals(repo_root)
+    for row in rows:
+        if row["component"] in reds:
+            continue
+        waits = yellow_until_dependents_reseal(row, root / row["dir"], repo_root, seals=seals)
+        if waits:
+            yellow.append({"kind": "component-waits-on-dependents", "component": row["component"],
+                           "at": row["dir"],
+                           "waiting_on": [w["dependent_proof"] for w in waits]})
+    return yellow
+
+
 def inspect(*, root: Path | None = None, component: str | None = None,
             ticket: str | None = None) -> dict:
     """The sweep, inside one pinned journal listing (ticket 7bdcd8a801df): the tree does not
@@ -6952,24 +7003,8 @@ def _inspect(*, root: Path | None = None, component: str | None = None,
     # about different things — the exact drift a proof record exists to make impossible.
     # Yellow rides beside the findings, never among them: the build gate renders from the proof
     # record below, and a yellow there would refuse a crossing (ticket 50e0581737e8).
-    yellow = []
-    repo_root = Path(root).resolve().parent
-    for row in rows:
-        for f in a_reached_component_moved(row, root / row["dir"], repo_root=repo_root):
-            f["at"] = row["dir"]
-            yellow.append(f)
-    # A component in service whose dependents wait for the hourly reseal (ticket ee4e874a2d61,
-    # outline 9.4.2.3.7.1). A component component_color reds is red, never yellow: red wins.
     reds = {f["component"] for f in shaken["findings"] if f["method"] == "component_color"}
-    seals = _reached_seals(repo_root)
-    for row in rows:
-        if row["component"] in reds:
-            continue
-        waits = yellow_until_dependents_reseal(row, root / row["dir"], repo_root, seals=seals)
-        if waits:
-            yellow.append({"kind": "component-waits-on-dependents", "component": row["component"],
-                           "at": row["dir"],
-                           "waiting_on": [w["dependent_proof"] for w in waits]})
+    yellow = yellow_set(root=root, rows=rows, reds=reds)
     record = proof_record(shaken["gradation"], shaken["findings"])
     return {
         "inspector": "build_inspector",

@@ -7,7 +7,8 @@ ee4e874a2d61). ``reseal_yellow`` is that reseal, reached over the bus as the tes
 
   1. it takes the run lock without waiting; a run already holding it refuses this one by name,
      and nothing runs;
-  2. it asks codemother's ``inspect`` over the bus for the yellow set (both kinds: a proof whose
+  2. it asks codemother's ``yellow_set`` over the bus (ticket eea6630cd0aa; never the whole-repo
+     ``inspect``, which held her ask thread ~14 min an hour) for the yellow set (both kinds: a proof whose
      reached component moved, and a component waiting on its dependents). This module keeps no
      second reading of yellow and imports nothing of codemother's (RULE 1); an absent or refusing
      codemother raises InspectRefused and nothing is resealed;
@@ -106,32 +107,40 @@ def _home() -> Path:
     return Path(ROOTS["instance"])
 
 
-def ask_inspect(root=None) -> dict:
-    """codemother's inspect report, asked over the bus. Inside a proof (or a held scratch world)
-    the ask rides inspect_wire's scratch codemother; otherwise the live one. A refusal raises."""
+def ask_yellow(root=None) -> dict:
+    """codemother's yellow set, asked over the bus as ``{"yellow": [...]}``: her judge
+    ``yellow_set``, never the whole-repo ``inspect`` (ticket eea6630cd0aa). Inside a proof (or a
+    held scratch world) the ask rides inspect_wire's scratch codemother; otherwise the live one.
+    A refusal raises.
+
+    WHY NOT inspect. Until 2026-12-17 this asked ``inspect`` for one list of its reply: every sieve
+    over every row, ~854 s CPU inside the bus process, every hour. Measured that day: envelope
+    f556b3784b78 (21:00:02 UTC) held codemother's ask thread at 593 s CPU at 21:10, and she answered
+    no commons ask from 20:46 to 21:14. yellow_set reads the same list (ticket 3ecc37cfc29a) in
+    57.7 s over the same tree."""
     from cairn.tools.inspect_wire import inspect_wire as iw
     kwargs = {} if root is None else {"root": Path(root)}
     if "bus" in iw._HELD or os.environ.get(_PROOF_ENV):
-        return iw.ask("inspect", **kwargs)
+        return {"yellow": iw.ask("yellow_set", **kwargs)}
     from cairn.tools.bus_client.bus_client import reach
     try:
         reply = reach("codemother").request(
             sender="tester", to="codemother", channel="personal", verb="inspect",
             why=f"reseal-yellow ({TICKET}): the yellow set",
-            body={"judge": "inspect", "args": iw.wire_encode([]), "kwargs": iw.wire_encode(kwargs)},
+            body={"judge": "yellow_set", "args": iw.wire_encode([]), "kwargs": iw.wire_encode(kwargs)},
             timeout=_INSPECT_TIMEOUT)
     except Exception as exc:  # noqa: BLE001 — every failure to reach her is the same refusal
-        raise iw.InspectRefused("inspect", f"no answer from codemother over the bus: "
-                                           f"{type(exc).__name__}: {exc}") from exc
+        raise iw.InspectRefused("yellow_set", f"no answer from codemother over the bus: "
+                                              f"{type(exc).__name__}: {exc}") from exc
     body = (reply or {}).get("body") or {}
     if (reply or {}).get("sender") != "codemother" or not body.get("accepted"):
-        raise iw.InspectRefused("inspect", body.get("reason") or f"no answer from codemother: {reply}",
+        raise iw.InspectRefused("yellow_set", body.get("reason") or f"no answer from codemother: {reply}",
                                 body.get("raised"))
-    return iw.wire_decode(body["data"])
+    return {"yellow": iw.wire_decode(body["data"])}
 
 
 def yellow_proofs(report: dict, root) -> list[Path]:
-    """The proofs inspect's yellow names, deduped and sorted. ``root`` is the census root inspect
+    """The proofs the yellow set names, deduped and sorted. ``root`` is the census root it
     read (``at`` is relative to it); ``waiting_on`` is relative to its parent, the repo."""
     root = Path(root)
     repo = root.parent
@@ -178,14 +187,14 @@ def reseal_yellow(root=None, *, tester=None, raiser=None, ticketer=None, home=No
     Returns {proofs: [{proof, verdict}], red, commits, batches, wall_seconds, refusals,
     orphans, failed}."""
     def run():
-        report = ask_inspect(root)
+        report = ask_yellow(root)
         census = _census(root)
         return _run(yellow_proofs(report, census), census.parent, tester=tester, raiser=raiser,
                     ticketer=ticketer, home=home, commit=commit, timeout=timeout,
                     trouble_root=trouble_root, rerun_proven=True, scan_orphans=False,
                     label=f"{TICKET} reseal-yellow", record=RECORD_NAME,
                     edges=reached_edges(report, census),
-                    reask=lambda: reached_edges(ask_inspect(root), census))
+                    reask=lambda: reached_edges(ask_yellow(root), census))
     return _locked("reseal-yellow", home, run)
 
 

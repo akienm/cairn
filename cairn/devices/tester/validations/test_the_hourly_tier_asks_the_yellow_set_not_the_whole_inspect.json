@@ -2,21 +2,20 @@
   {
     "claim": "proof test_the_hourly_tier_asks_the_yellow_set_not_the_whole_inspect.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-19T18:58:53",
+    "date": "2026-12-19T19:03:27",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.685,
-      "stdout_tail": "                       TimeoutError(\"testing: no answer\")):\n            bus = _Bus(answer)\n            tiers, seen = _live(monkeypatch, bus)\n            try:\n                tiers.reseal_yellow(root=root, home=Path(scratch_dir(\"testing-eea6-home-\")))\n            except iw.InspectRefused as exc:\n>               assert \"yellow_set\" in str(exc) or getattr(exc, \"judge\", None) == \"yellow_set\", (\n                    f\"the refusal does not name yellow_set: {exc!r}\")\nE               AssertionError: the refusal does not name yellow_set: InspectRefused(\"inspect 'inspect' refused: testing: refused\")\nE               assert ('yellow_set' in \"inspect 'inspect' refused: testing: refused\" or 'inspect' == 'yellow_set'\nE                +  where \"inspect 'inspect' refused: testing: refused\" = str(InspectRefused(\"inspect 'inspect' refused: testing: refused\"))\nE                 \nE                 - yellow_set\nE                 + inspect)\n\ntest_the_hourly_tier_asks_the_yellow_set_not_the_whole_inspect.py:103: AssertionError\n=========================== short test summary info ============================\nFAILED test_the_hourly_tier_asks_the_yellow_set_not_the_whole_inspect.py::test_the_live_ask_names_yellow_set_and_never_inspect\nFAILED test_the_hourly_tier_asks_the_yellow_set_not_the_whole_inspect.py::test_a_refusing_codemother_raises_and_reseals_nothing\n2 failed in 0.18s",
+      "returncode": 0,
+      "wall_s": 0.548,
+      "stdout_tail": ".\n  ok   test_the_live_ask_names_yellow_set_and_never_inspect\n.\n  ok   test_a_refusing_codemother_raises_and_reseals_nothing\n                                                                       [100%]\n2 passed in 0.06s",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_the_live_ask_names_yellow_set_and_never_inspect",
-        "test_a_refusing_codemother_raises_and_reseals_nothing",
-        "test_the_hourly_tier_asks_the_yellow_set_not_the_whole_inspect"
+        "test_a_refusing_codemother_raises_and_reseals_nothing"
       ],
-      "test": "test-9aa5d00095b0",
+      "teeth_red": [],
+      "test": "test-6658fe914a78",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -53,8 +52,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-9aa5d00095b0",
-      "source_fingerprint": "18e1edb5b449b22a25fe031960d3c5d9e0ff208b16accd575103d8dfe55eaf01",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-6658fe914a78",
+      "source_fingerprint": "10c0e0e3970e093704e1ba7e58c00c9ce628d72e044e0e0effd25cb5dd1da678",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/proofs/test_the_hourly_tier_asks_the_yellow_set_not_the_whole_inspect.py",
@@ -76,7 +75,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3844560-xn_7koqs/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3852257-t0ce4dx1/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -89,21 +88,24 @@
           "disk_bytes": 725655552,
           "entries": 49089,
           "builds": 1,
-          "reuses": 4
+          "reuses": 9
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-9aa5d00095b0/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-6658fe914a78/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "9d6de5491160e9c914b625b43b1c851152592f16dac6538ce7bdf226a859e43c",
         "opened": "2026-12-19T18:58:53",
         "last_red": "2026-12-19T18:58:53",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-the-hourly-tier-asks-the-yellow-set-not-the-whole-inspect",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-19T19:03:27",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "9d6de5491160e9c914b625b43b1c851152592f16dac6538ce7bdf226a859e43c"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

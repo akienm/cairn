@@ -140,7 +140,25 @@ def check(name: str, ok: bool, detail: str = "") -> None:
 
 
 def _run(*argv: str, timeout: int = 60) -> subprocess.CompletedProcess:
-    return subprocess.run(list(argv), capture_output=True, text=True, timeout=timeout)
+    return subprocess.run(_marked(list(argv)), capture_output=True, text=True, timeout=timeout)
+
+
+def _marked(argv: list[str]) -> list[str]:
+    """A unit this proof starts with its OWN systemd-run carries the run's test id (ticket a65c57253113).
+
+    The launcher marks the units it starts (tickets f04d5ef26a48, 2120e74dcf44); this proof's
+    stand-ins (the wedges, the direct loser, the taken names) went through bare systemd-run and
+    carried nothing, so when a tester timeout killed this proof the run's kill
+    (runs.stop_its_units, ticket c64adc092835) could not find them. Measured 2026-12-20 14:00:
+    the recovery reseal's inner `cairn test --timeout 25` killed this file after it had started
+    cairn-proof-loop-<pid>-4 (`/bin/sleep 60`), and that unit was still loaded when the outer
+    tooth looked. Only the mark: no CollectMode, because the wedge-b arm measures a failed unit
+    holding its own name. A scope is not marked: it dies with the processes in it. A bare run,
+    with no test id, is unchanged."""
+    test_id = os.environ.get("CAIRN_TESTER_TEST_ID")
+    if not test_id or argv[:1] != ["systemd-run"] or "--scope" in argv:
+        return argv
+    return [argv[0], f"--setenv=CAIRN_TESTER_TEST_ID={test_id}", *argv[1:]]
 
 
 # THE RED-FIRST HOLD (ticket a65c57253113). Set by no proof: a person demonstrating the leak sets it

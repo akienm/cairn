@@ -3,13 +3,13 @@
     "name": "sleep",
     "cadence": "hourly",
     "verb": "sleep-check",
-    "why": "Outline 5.3.3.1 and 5.9.3.2: sleep is one entry on Cairn's list. Hourly is how often the sleep decision is asked; the decision itself keeps the 23:00 clock and its quiet and away overrides (5.3.3.4). Daily proofs ride inside it (9.4.2.3.7.3; ticket c811a8b1b8c7). Listed before test-tier-hourly: the shim serves in list order, so in one slot the daily is asked first and the hourly yields to it (ticket 7f744cd1da4b)."
+    "why": "Outline 5.3.3.1 and 5.9.3.2: sleep is one entry on Cairn's list. Hourly is how often the sleep decision is asked; the decision itself keeps the 23:00 clock and its quiet and away overrides (5.3.3.4). It asks the tester nothing: the daily run is its own entry, test-tier-daily (9.4.2.3.7.2; ticket 5f010cd07eae)."
   },
   {
-    "name": "test-tier-hourly",
-    "cadence": "hourly",
-    "verb": "ask-tester-reseal-yellow",
-    "why": "Outline 9.4.2.3.7.2: hourly, the tester reseals every yellow component and the dependents waiting on it. Cairn asks; the tester runs (ticket c811a8b1b8c7)."
+    "name": "test-tier-daily",
+    "cadence": "daily@23:00",
+    "verb": "ask-tester-run-every-proof",
+    "why": "Outline 9.4.2.3.7.2: daily at 23:00, the tester runs every proof, an integration test that the tests of changed files and implemented intentions missed nothing (Akien, Q#336). It replaced the hourly, which never finished inside its hour (ticket 5f010cd07eae). Cairn asks; the tester runs."
   },
   {
     "name": "test-tier-weekly",

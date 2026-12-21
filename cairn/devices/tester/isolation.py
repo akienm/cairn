@@ -494,7 +494,8 @@ def _sweep_orphaned_snapshots(tmp: str | None = None) -> list[str]:
 # overlay) is the other answer and is out of this ticket's bounds: bwrap 0.9.0 here has no
 # ``--overlay``.
 _PRISTINE_PREFIX = "cairn-instance-pristine-"
-_pristine: dict = {"dir": None, "top": None, "built": 0.0, "builds": 0, "reuses": 0}
+_pristine: dict = {"dir": None, "top": None, "built": 0.0, "builds": 0, "reuses": 0,
+                   "manifest": None, "refreshes": 0, "refresh_bytes": 0, "refresh_s": 0.0}
 _pristine_atexit_armed = False
 
 # AND THE COPY HAS AN AGE (ticket 3be2b40b8c31). A batch was one process when this cache was
@@ -535,7 +536,7 @@ def _drop_pristine() -> None:
             if d:
                 shutil.rmtree(Path(d).parent, ignore_errors=True)
         _pristine_retired.clear()
-        _pristine["dir"] = _pristine["top"] = None
+        _pristine["dir"] = _pristine["top"] = _pristine["manifest"] = None
 
 
 def _retire(d: str) -> None:
@@ -561,8 +562,9 @@ def _release(d: str) -> None:
 def pristine_snapshot() -> str:
     """The batch's ONE copy of the live instance root, built on first use and reused after.
 
-    Rebuilt if the live root's top-level set has moved under it (see above), if the copy has
-    vanished, or if it is older than _PRISTINE_MAX_AGE_S. The caller does NOT own it and must not
+    Rebuilt if the live root's top-level set has moved under it (see above) or if the copy has
+    vanished. Older than _PRISTINE_MAX_AGE_S, it is refreshed in place (only what changed is
+    copied) while no reader holds a lease on it, and rebuilt whole while one does. The caller does NOT own it and must not
     remove it. It is swept at process exit, by the next process's ``_sweep_orphaned_snapshots``,
     or, once replaced, when the last lease on it is released.
     """
@@ -579,19 +581,108 @@ def _current_pristine() -> str:
     if d and Path(d).is_dir() and _pristine.get("top") == top and fresh:
         _pristine["reuses"] += 1
         return str(d)
+    if (d and Path(d).is_dir() and _pristine.get("top") == top and not _pristine_readers.get(d)
+            and _pristine.get("manifest") is not None):
+        try:
+            _refresh(Path(d))
+            return str(d)
+        except OSError:
+            pass   # a refresh that could not finish falls back to the whole rebuild below
     if d:
         _retire(str(d))
         _pristine["dir"] = None
     dst = Path(tempfile.mkdtemp(prefix=f"{_PRISTINE_PREFIX}{os.getpid()}-", dir=swap_root())) / "cairn"
+    # The manifest is read BEFORE the copy: a file that moves during the copy then reads as
+    # changed at the next refresh and is copied again, never as current while the copy is old.
+    manifest = _manifest(Path(_INSTANCE_ROOT))
     shutil.copytree(_INSTANCE_ROOT, dst, ignore=_snapshot_ignore,
                     symlinks=True, ignore_dangling_symlinks=True)
     _still_the_schedules(dst)
     _pristine["dir"], _pristine["top"], _pristine["built"] = str(dst), top, time.monotonic()
+    _pristine["manifest"] = manifest
     _pristine["builds"] += 1
     if not _pristine_atexit_armed:
         atexit.register(_drop_pristine)
         _pristine_atexit_armed = True
     return str(dst)
+
+
+# PAST ITS BOUND THE COPY IS REFRESHED, NOT REBUILT (ticket 240646eb4f0b). Measured 2026-12-21:
+# a whole rebuild of the live root (689 MB as copied) took 5.4-13.7 s with a tier running, once a
+# minute under the 60 s bound, while in those minutes ONE file (2398 bytes) changed and a
+# size+mtime walk of the 46829 kept files took 0.42-0.56 s. So each build records a manifest of the
+# live root as copied, and a copy past its bound whose top-level set is unchanged is brought up to
+# date by copying only what differs. Two things still rebuild whole: a top-level change (the key
+# above), and a copy a reader holds a lease on, because a leased copy is never changed in place —
+# the reader's cp would see a file change under it. The rebuild retires the old copy as before.
+def _manifest(root: Path) -> dict:
+    """relative path -> (size, st_mtime_ns, kind) for every entry the snapshot keeps.
+
+    The walk applies _snapshot_ignore exactly as copytree does, so a bulk folder appears as its
+    empty directory and nothing under it. kind is "d", "l" or "f"; a symlink is not followed.
+    """
+    out: dict = {}
+
+    def walk(directory: Path, rel: str) -> None:
+        try:
+            names = os.listdir(directory)
+        except OSError:
+            return
+        skip = _snapshot_ignore(str(directory), names)
+        for name in names:
+            if name in skip:
+                continue
+            path = directory / name
+            try:
+                st = os.lstat(path)
+            except OSError:
+                continue
+            r = f"{rel}/{name}" if rel else name
+            if stat.S_ISLNK(st.st_mode):
+                out[r] = (st.st_size, st.st_mtime_ns, "l")
+            elif stat.S_ISDIR(st.st_mode):
+                out[r] = (0, 0, "d")
+                walk(path, r)
+            elif stat.S_ISREG(st.st_mode):
+                out[r] = (st.st_size, st.st_mtime_ns, "f")
+
+    walk(root, "")
+    return out
+
+
+def _refresh(dst: Path) -> None:
+    """Bring the unleased pristine at ``dst`` up to the live root. The caller holds the lock."""
+    t0 = time.monotonic()
+    live = Path(_INSTANCE_ROOT)
+    old, new = _pristine["manifest"], _manifest(live)
+    copied = 0
+    # Gone, or changed kind: removed deepest first, so a directory goes after what was in it.
+    for rel in sorted((r for r in old if new.get(r, (0, 0, None))[2] != old[r][2]),
+                      key=lambda r: r.count("/"), reverse=True):
+        p = dst / rel
+        if p.is_dir() and not p.is_symlink():
+            shutil.rmtree(p, ignore_errors=True)
+        else:
+            p.unlink(missing_ok=True)
+    for rel in sorted(new, key=lambda r: r.count("/")):
+        size, mtime, kind = new[rel]
+        was = old.get(rel)
+        if was is not None and was[2] == kind and (kind == "d" or was[:2] == (size, mtime)):
+            continue
+        src, out = live / rel, dst / rel
+        if kind == "d":
+            out.mkdir(parents=True, exist_ok=True)
+        elif kind == "l":
+            out.unlink(missing_ok=True)
+            os.symlink(os.readlink(src), out)
+        else:
+            out.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, out)
+            copied += size
+    _still_the_schedules(dst)
+    _pristine["manifest"], _pristine["built"] = new, time.monotonic()
+    _pristine["refreshes"] += 1
+    _pristine["refresh_bytes"], _pristine["refresh_s"] = copied, round(time.monotonic() - t0, 3)
 
 
 # A SEALED RUN FIRES NO SCHEDULED ENTRY (ticket 71ff46bd8f47, outline 9.4.2.3.7.2). The copy carries
@@ -625,7 +716,10 @@ def pristine_stats() -> dict:
     it rides into every seal's evidence, so the claim is read off the record rather than
     off this docstring.
     """
-    return {"builds": _pristine["builds"], "reuses": _pristine["reuses"]}
+    return {"builds": _pristine["builds"], "reuses": _pristine["reuses"],
+            "refreshes": _pristine.get("refreshes", 0),
+            "last_refresh_bytes": _pristine.get("refresh_bytes", 0),
+            "last_refresh_s": _pristine.get("refresh_s", 0.0)}
 
 
 def snapshot_instance_space() -> str:

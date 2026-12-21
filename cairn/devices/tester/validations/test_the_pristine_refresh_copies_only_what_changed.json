@@ -2,22 +2,21 @@
   {
     "claim": "proof test_the_pristine_refresh_copies_only_what_changed.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-21T15:23:17",
+    "date": "2026-12-21T16:09:53",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.144,
-      "stdout_tail": "  FAIL  test_past_the_bound_only_what_changed_is_copied: AssertionError: the unchanged file was copied again (its inode moved): the pristine was rebuilt whole, not refreshed\n  PASS  test_a_leased_copy_is_never_changed_in_place\n  FAIL  test_a_refreshed_copy_keeps_the_snapshots_rules: AssertionError: nothing was refreshed past the bound (0 refreshes), so the rules below were not measured over a refreshed copy\nred — 2 of 3 teeth failed",
+      "returncode": 0,
+      "wall_s": 0.134,
+      "stdout_tail": "  PASS  test_past_the_bound_only_what_changed_is_copied\n  PASS  test_a_leased_copy_is_never_changed_in_place\n  PASS  test_a_refreshed_copy_keeps_the_snapshots_rules\ngreen — past its bound the pristine copies only what changed, and keeps its rules",
       "stderr_tail": "",
       "teeth_green": [
-        "test_a_leased_copy_is_never_changed_in_place"
-      ],
-      "teeth_red": [
         "test_past_the_bound_only_what_changed_is_copied",
+        "test_a_leased_copy_is_never_changed_in_place",
         "test_a_refreshed_copy_keeps_the_snapshots_rules"
       ],
-      "test": "test-a6def05ec2ca",
+      "teeth_red": [],
+      "test": "test-7e794e1f5e28",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -48,8 +47,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a6def05ec2ca",
-      "source_fingerprint": "abdd2f044ee43d6d71d4bf9aef5c8d7bab6f40f226852b87d182c0611e904381",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-7e794e1f5e28",
+      "source_fingerprint": "754004467904b8f73b8efc474b079100b72d4f7c4c55f0938b69e87446195039",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/isolation.py",
@@ -69,7 +68,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1662583-2z9iare1/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1668526-g_ouq_av/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -78,25 +77,31 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 607003537,
-          "disk_bytes": 722800640,
-          "entries": 49223,
-          "builds": 2,
-          "reuses": 2
+          "bytes": 607022932,
+          "disk_bytes": 722841600,
+          "entries": 49225,
+          "builds": 1,
+          "reuses": 73,
+          "refreshes": 30,
+          "last_refresh_bytes": 2400,
+          "last_refresh_s": 1.041
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a6def05ec2ca/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-7e794e1f5e28/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "44b08f07b0030638ca40789fbadedf3340125c88f2130387a72cad17b0c4ccd2",
         "opened": "2026-12-21T15:23:17",
         "last_red": "2026-12-21T15:23:17",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-the-pristine-refresh-copies-only-what-changed",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-21T16:09:53",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "44b08f07b0030638ca40789fbadedf3340125c88f2130387a72cad17b0c4ccd2"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -130,7 +130,16 @@ def red_keys(results, repo: Path) -> list[dict]:
             if proof else None
         if rel is None or not _is_proof(rel):
             continue
-        teeth = [t for t in (ev.get("teeth_red") or r.get("teeth_red") or []) if t] or ["*"]
+        # AN UNRAN TOOTH IS NOT RED (ticket 6d27661852ff; outline 9.4.2.3.4, 9.4.8.1.4). A tooth
+        # this host could not run prints UNRAN (device.unran_only reads the same word), and a
+        # ticket cast for it asks a fix nobody here can make (346711ee75b6, five Windows-only
+        # teeth). Only the teeth that really ran red are keyed; a result left with none casts
+        # nothing. A result that named no teeth at all still reads '*'.
+        named = [t for t in (ev.get("teeth_red") or r.get("teeth_red") or []) if t]
+        teeth = [t for t in named if "UNRAN" not in str(t)]
+        if named and not teeth:
+            continue
+        teeth = teeth or ["*"]
         e = out.setdefault(rel, {"kind": "red", "path": rel, "keys": [],
                                  "record": r.get("record") or _record_of(repo / rel)})
         e["keys"] += [f"red:{rel}::{t}" for t in teeth if f"red:{rel}::{t}" not in e["keys"]]
@@ -234,9 +243,12 @@ def _wording(item: dict) -> tuple[str, str, str, str]:
     exception, so a failure caught to keep the run going is still a record, Law 7)."""
     rel, keys, kind = item["path"], item["keys"], item["kind"]
     if kind == "red":
-        return (f"the red proof {rel} reseals green",
+        # PROVED, NOT JUST GREEN (ticket 6d27661852ff; outline 9.4.2.3.7.5, 9.4.2.3.8, 17.11.7.2):
+        # a fixit is done when its proof is sealed green AND its hollow is measured.
+        return (f"the red proof {rel} is sealed green and hollow-measured",
                 f"{rel} ran red; teeth red: {', '.join(k.split('::', 1)[1] for k in keys)}",
-                "the proof reseals green", "reseals green")
+                "the proof is sealed green and its hollow is measured: with the fix taken away it reds",
+                "is sealed green and hollow-measured")
     if kind == "unmeasured":
         return (f"the hollow of {item.get('ticket')} over {rel} can be measured again",
                 f"the weekly run could not measure the standing hollow of ticket {item.get('ticket')} "
@@ -282,8 +294,12 @@ def _cast(item: dict, repo: Path, run_record: str | None, tickets_dir) -> Path:
         "skill": "sorted", "title": title,
         "assumption_check": f"Measured by the tester: {saw}. Run record: {record}.",
         "builder_check": ((f"Find why {rel} reds. Outline 9.4.2.3.7.6: \"{OUTLINE_9_4_2_3_7_6}\" "
-                           f"For this ticket: record code-or-tooth, and why, as a measured row in "
-                           f"the same act as the fix, so that {falsifier}. The red proof carries a PROVES "
+                           f"For this ticket: a code fix widens writes_to to the code it changes. A "
+                           f"tooth change is written in the proof itself, whose why names this ticket, "
+                           f"what it tests, why it changed and any tooth it removed (17.11.7.2), and it "
+                           f"passes corrosion in the same act (9.4.2.3.7.6, 17.11.6). PROVED is: "
+                           f"{falsifier} (9.4.2.3.7.5); a proof whose hollow is empty stands only on "
+                           f"Akien's answered approval (9.4.2.3.8). The red proof carries a PROVES "
                            f"key naming this ticket, and writes_to names the red proof beside its "
                            f"validation. Keys: {', '.join(keys)}.") if red else
                           f"Find why {rel} {_finding(item['kind'])}"

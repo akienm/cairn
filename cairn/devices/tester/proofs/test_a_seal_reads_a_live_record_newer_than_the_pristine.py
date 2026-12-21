@@ -98,18 +98,26 @@ def test_a_swap_made_after_the_age_bound_carries_the_live_record():
         root.joinpath(*_BEAT).write_text('{"last_run": "LATER"}')
         soon = _iso_mod.snapshot_instance_space()
         builds_soon = _iso_mod.pristine_stats()["builds"]
+        refreshes_soon = _iso_mod.pristine_stats().get("refreshes", 0)
         time.sleep(_AGE_WAIT_S)
         late = _iso_mod.snapshot_instance_space()
         seen = Path(late).joinpath(*_BEAT).read_text()
-        builds_late = _iso_mod.pristine_stats()["builds"]
+        # Past the bound the copy is rebuilt whole or, since ticket 240646eb4f0b, refreshed in
+        # place: either one is the copy brought up to date, and exactly one must have happened.
+        builds_late = (_iso_mod.pristine_stats()["builds"]
+                       + _iso_mod.pristine_stats().get("refreshes", 0) - refreshes_soon)
         _drop(first, soon, late)
         # The cache is still a cache: inside the bound the copy is reused, so this is not a
         # build that copies the live root for every proof and passes for that reason.
-        assert builds_soon == 1, f"a swap inside the age bound rebuilt the pristine ({builds_soon} builds)"
+        # A refresh counts too (ticket 240646eb4f0b): inside the bound nothing is brought up to date.
+        assert builds_soon + refreshes_soon == 1, (
+            f"a swap inside the age bound rebuilt or refreshed the pristine ({builds_soon} builds, "
+            f"{refreshes_soon} refreshes)")
         assert seen == '{"last_run": "LATER"}', (
             f"a swap made {_AGE_WAIT_S:.0f} s after the record changed carried {seen}: the pristine "
             f"outlived its age bound")
-        assert builds_late == 2, f"expected one rebuild past the bound, saw {builds_late} builds"
+        assert builds_late == 2, (
+            f"expected one rebuild or refresh past the bound, saw {builds_late} builds and refreshes")
 
 
 def test_a_rebuild_leaves_the_old_copy_until_its_reader_is_done():

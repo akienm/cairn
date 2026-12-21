@@ -2,12 +2,12 @@
   {
     "claim": "proof test_shim.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-20T15:44:28",
+    "date": "2026-12-20T22:12:01",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.225,
+      "wall_s": 0.254,
       "stdout_tail": "  PASS  test_a_pulse_fires_due_probes_and_holds_the_rest\n  PASS  test_a_batch_does_not_die_on_one_bad_probe\n  PASS  test_an_armed_and_never_fired_probe_is_loud\n  PASS  test_a_horizon_is_declared_not_inferred\n  PASS  test_the_device_is_started_on_demand\n  PASS  test_a_shim_with_no_start_hook_refuses_loudly\n  PASS  test_it_is_a_shim\n  PASS  test_bounce_fires_on_unknown_verb\n  PASS  test_handle_bounce_default_emits_diagnostic\n  PASS  test_handle_bounce_override_fires\n  PASS  test_is_bounce_guard_prevents_infinite_loop\n  PASS  test_last_known_is_none_before_boot\n  PASS  test_contract_default_is_empty\n  PASS  test_contract_readable_without_waking\n  PASS  test_contract_override_declares_capabilities\ngreen — BaseShim: probes fire, device wakes on demand, bounce returns to sender, last-known captured, contract declared",
       "stderr_tail": "",
       "teeth_green": [
@@ -28,7 +28,7 @@
         "test_contract_override_declares_capabilities"
       ],
       "teeth_red": [],
-      "test": "test-99de48766e45",
+      "test": "test-54602fb09772",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -59,13 +59,13 @@
       },
       "killed": [
         {
-          "pid": 541421,
+          "pid": 817687,
           "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
           "signal": "TERM"
         }
       ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-99de48766e45",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-54602fb09772",
       "source_fingerprint": "b0e78233227e66835542b3a8fb5bb77866b685c80da0c175ff49c8c1c9249284",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
@@ -82,7 +82,7 @@
         "cairn/tools/base/testing_mark.py"
       ],
       "reached": {
-        "cairn/devices/cairn": "231a5c55cf6bfe48e3dfac093d45ac02b6a634910feb2c012f886dc92f0d8863",
+        "cairn/devices/cairn": "0e01549ffd2169b14e82dfc2b28f7cdcb94d1195ebc9631d6b5740a0711e9721",
         "cairn/devices/cairn/machines/ground_loop": "8358c324256b64ce0585380a1e9769862fd8b118e7ecb7a51e45fcdc36baf786",
         "cairn/devices/recovery/tools/house_root": "025c8f21d811e32a8cc9a01d3b3a1a72ec3c690a94680a48832f99b19460b53f",
         "cairn/devices/tester": "b5a422afa1491972b08eb551c20f81f7cd8452481a8f6ee2509b2de40039e0cf",
@@ -94,7 +94,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-308380-q1_w1ufm/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-308380-8lsch9oo/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 6,
@@ -111,15 +111,15 @@
         "scratch": {
           "measured": true,
           "bytes": 610289062,
-          "disk_bytes": 725811200,
+          "disk_bytes": 725807104,
           "entries": 49107,
           "builds": 1,
-          "reuses": 669
+          "reuses": 1741
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-99de48766e45/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-54602fb09772/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -2,12 +2,12 @@
   {
     "claim": "proof test_survey_probes_report_to_the_watch.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-20T17:57:05",
+    "date": "2026-12-21T04:04:52",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 17.562,
+      "wall_s": 21.498,
       "stdout_tail": "  PASS  test_every_standing_survey_probe_posts_watch\n  PASS  test_every_standing_survey_spec_names_the_receiver\n  PASS  test_survey_probes_report_to_the_watch\ngreen — every standing survey probe reports {ticket, holds, finding} to the watch verb",
       "stderr_tail": "",
       "teeth_green": [
@@ -16,18 +16,24 @@
         "test_survey_probes_report_to_the_watch"
       ],
       "teeth_red": [],
-      "test": "test-ba6bb77a54e3",
+      "test": "test-8b69caee0bd7",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
-        "dropped": 0,
-        "tables": [],
+        "dropped": 2,
+        "tables": [
+          "bus_proc_1135351_0403558555_delivery",
+          "bus_proc_1135351_0403558555"
+        ],
         "databases": {
           "cairn": {
-            "dropped": 0,
-            "tables": []
+            "dropped": 2,
+            "tables": [
+              "bus_proc_1135351_0403558555_delivery",
+              "bus_proc_1135351_0403558555"
+            ]
           },
           "cairn_testing": {
             "dropped": 0,
@@ -47,7 +53,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-ba6bb77a54e3",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8b69caee0bd7",
       "source_fingerprint": "7875ea358176bc166e6593afcceb5a666ce5aed72e14f4f7b014d413cca0e2cc",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/survey/__init__.py",
@@ -78,7 +84,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-308380-h2sugaru/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-308380-5ljowhpx/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -88,15 +94,15 @@
         "scratch": {
           "measured": true,
           "bytes": 610287719,
-          "disk_bytes": 725807104,
+          "disk_bytes": 725798912,
           "entries": 49106,
           "builds": 1,
-          "reuses": 966
+          "reuses": 2556
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-ba6bb77a54e3/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8b69caee0bd7/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

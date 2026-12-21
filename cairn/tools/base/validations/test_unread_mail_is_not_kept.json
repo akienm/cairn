@@ -2,13 +2,13 @@
   {
     "claim": "proof test_unread_mail_is_not_kept.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-20T22:18:38",
+    "date": "2026-12-21T03:59:38",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.418,
-      "stdout_tail": ".\n  ok   test_an_undeclared_device_keeps_no_mail\n.\n  ok   test_a_declared_device_keeps_exactly_the_mail_it_got\n.\n  ok   test_both_devices_accept_the_mail\n                                                                      [100%]\n3 passed in 0.05s",
+      "wall_s": 0.521,
+      "stdout_tail": ".\n  ok   test_an_undeclared_device_keeps_no_mail\n.\n  ok   test_a_declared_device_keeps_exactly_the_mail_it_got\n.\n  ok   test_both_devices_accept_the_mail\n                                                                      [100%]\n3 passed in 0.07s",
       "stderr_tail": "",
       "teeth_green": [
         "test_an_undeclared_device_keeps_no_mail",
@@ -16,18 +16,28 @@
         "test_both_devices_accept_the_mail"
       ],
       "teeth_red": [],
-      "test": "test-bfeb59a53570",
+      "test": "test-2c9d1162637a",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
-        "dropped": 0,
-        "tables": [],
+        "dropped": 4,
+        "tables": [
+          "bus_proc_1121584_0358488826_delivery",
+          "bus_proc_1121584_0358488826",
+          "bus_proc_1123974_0359124018_delivery",
+          "bus_proc_1123974_0359124018"
+        ],
         "databases": {
           "cairn": {
-            "dropped": 0,
-            "tables": []
+            "dropped": 4,
+            "tables": [
+              "bus_proc_1121584_0358488826_delivery",
+              "bus_proc_1121584_0358488826",
+              "bus_proc_1123974_0359124018_delivery",
+              "bus_proc_1123974_0359124018"
+            ]
           },
           "cairn_testing": {
             "dropped": 0,
@@ -47,7 +57,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-bfeb59a53570",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2c9d1162637a",
       "source_fingerprint": "fde862af21d705be297552a83954b73ab62443fab5e23a771263ebef2a2083c0",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
@@ -70,30 +80,30 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-308380-klk4em24/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-308380-spja6uq4/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 4,
           "paths": [
-            "logs/base/0/20261221.051834.190293._Undeclared.received.json",
-            "logs/base/0/20261221.051834.192620._Declared.received.json",
-            "logs/base/0/20261221.051834.193587._Undeclared.received.json",
-            "logs/base/0/20261221.051834.194067._Declared.received.json"
+            "logs/base/0/20261221.105934.412905._Undeclared.received.json",
+            "logs/base/0/20261221.105934.415622._Declared.received.json",
+            "logs/base/0/20261221.105934.416809._Undeclared.received.json",
+            "logs/base/0/20261221.105934.417378._Declared.received.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
           "bytes": 610296607,
-          "disk_bytes": 725831680,
+          "disk_bytes": 725827584,
           "entries": 49112,
           "builds": 1,
-          "reuses": 1769
+          "reuses": 2540
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-bfeb59a53570/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2c9d1162637a/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

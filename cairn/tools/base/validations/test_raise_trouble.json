@@ -2,13 +2,13 @@
   {
     "claim": "proof test_raise_trouble.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-20T22:10:49",
+    "date": "2026-12-21T03:50:29",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.51,
-      "stdout_tail": ".\n  ok   test_a_raise_without_an_IDENTITY_or_a_WHY_is_refused_HERE[-a real why]\n.\n  ok   test_a_raise_without_an_IDENTITY_or_a_WHY_is_refused_HERE[   -a real why]\n.\n  ok   test_a_raise_without_an_IDENTITY_or_a_WHY_is_refused_HERE[a-defect-]\n.\n  ok   test_a_raise_without_an_IDENTITY_or_a_WHY_is_refused_HERE[a-defect-   ]\n.\n  ok   test_an_UNWIRED_notifier_still_lands_the_record\n.\n  ok   test_a_WIRED_notifier_is_poked_with_the_record\n.\n  ok   test_a_REFUSING_notifier_does_not_cost_the_RECORD\n.\n  ok   test_a_MODULE_raiser_files_under_the_component_it_NAMES\n.\n  ok   test_an_UNNAMED_module_raiser_is_refused\n                                                            [100%]\n13 passed in 0.14s",
+      "wall_s": 0.442,
+      "stdout_tail": ".\n  ok   test_a_raise_without_an_IDENTITY_or_a_WHY_is_refused_HERE[-a real why]\n.\n  ok   test_a_raise_without_an_IDENTITY_or_a_WHY_is_refused_HERE[   -a real why]\n.\n  ok   test_a_raise_without_an_IDENTITY_or_a_WHY_is_refused_HERE[a-defect-]\n.\n  ok   test_a_raise_without_an_IDENTITY_or_a_WHY_is_refused_HERE[a-defect-   ]\n.\n  ok   test_an_UNWIRED_notifier_still_lands_the_record\n.\n  ok   test_a_WIRED_notifier_is_poked_with_the_record\n.\n  ok   test_a_REFUSING_notifier_does_not_cost_the_RECORD\n.\n  ok   test_a_MODULE_raiser_files_under_the_component_it_NAMES\n.\n  ok   test_an_UNNAMED_module_raiser_is_refused\n                                                            [100%]\n13 passed in 0.11s",
       "stderr_tail": "",
       "teeth_green": [
         "test_raising_does_not_pull_the_trouble_DEVICE_into_the_process",
@@ -23,18 +23,24 @@
         "test_an_UNNAMED_module_raiser_is_refused"
       ],
       "teeth_red": [],
-      "test": "test-2b0aec06ce80",
+      "test": "test-f846c94b9d80",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
-        "dropped": 0,
-        "tables": [],
+        "dropped": 2,
+        "tables": [
+          "bus_proc_1106130_0350071702_delivery",
+          "bus_proc_1106130_0350071702"
+        ],
         "databases": {
           "cairn": {
-            "dropped": 0,
-            "tables": []
+            "dropped": 2,
+            "tables": [
+              "bus_proc_1106130_0350071702_delivery",
+              "bus_proc_1106130_0350071702"
+            ]
           },
           "cairn_testing": {
             "dropped": 0,
@@ -54,7 +60,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2b0aec06ce80",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-f846c94b9d80",
       "source_fingerprint": "cc57668c45cdde9793a0035ca897e10fa4cd2845d1707a430f905915388178ef",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
@@ -73,7 +79,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-308380-t5s1x37k/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-308380-079bqyqm/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -83,15 +89,15 @@
         "scratch": {
           "measured": true,
           "bytes": 610287719,
-          "disk_bytes": 725803008,
+          "disk_bytes": 725807104,
           "entries": 49106,
           "builds": 1,
-          "reuses": 1736
+          "reuses": 2507
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2b0aec06ce80/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-f846c94b9d80/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

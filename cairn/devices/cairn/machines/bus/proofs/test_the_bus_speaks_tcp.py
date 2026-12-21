@@ -77,6 +77,10 @@ PROVES = {
     "0ef1c37afd86": {
         "1": "the latency trees copy whole when the repo's files belong to a group the sandbox cannot set",
     },
+    # Ruled TOOTH 2026-12-20 (00b9507d055b): the bound reads the per-round now/pre ratio.
+    "00b9507d055b": {
+        "1": "the bound reads the median per-round now/pre ratio: equal trees hold 1.10 and the planted sleep crosses it",
+    },
 }
 
 # The baseline is MEASURED IN THE RUN, never recorded (ticket 5183005fa134, D8). A recorded
@@ -454,18 +458,32 @@ def tooth_c_latency(base: Path) -> None:
         _stop(thome, no_unix=True)
     p_pre, p_now, p_slow = statistics.median(pre), statistics.median(now), statistics.median(slow)
     p_pre_e = statistics.median(pre_e)
+    # THE BOUND READS EACH ROUND'S PAIR, NOT EACH TREE'S MEDIAN (ticket 00b9507d055b). Under a
+    # tier the rounds fall in two modes, ~16 ms and ~20 ms, in both trees alike. A median of three
+    # is whichever mode drew two of them, so it flips. Measured on the seals of 2026-12-20:
+    #   16:14  pre [16637, 19839, 19775], now [16742, 20387, 16640]: read green at -15%
+    #   22:41  pre [16220, 16066, 20597], now [16125, 20710, 19756]: read red at +22%
+    # Each round benches the pre tree and then the now tree back to back, so the two share
+    # that round's load. The bound reads the median of the per-round now/pre ratios.
+    # Over the last 38 seals the median-of-medians crossed 1.10 three times, the fastest round five
+    # times, the mean twice, and the paired ratio once (2026-12-17 18:41, two of three rounds
+    # +45% and +52%). Since the plant was sized from the run (64630aa04ad6), the planted pair
+    # never read under 1.20.
+    r_now = statistics.median(n / p for p, n in zip(pre, now))
+    r_slow = statistics.median(n / p for p, n in zip(pre_e, slow))
     print(f"         unix p50 pre-build {p_pre:.0f} us, now {p_now:.0f} us "
           f"(rounds {[round(x) for x in pre]} / {[round(x) for x in now]}, pre spread "
           f"{max(pre) - min(pre):.0f} us); plant {plant * 1e6:.0f} us; beside it pre-build "
           f"{p_pre_e:.0f} us, planted {p_slow:.0f} us (rounds {[round(x) for x in pre_e]} / "
           f"{[round(x) for x in slow]}); tcp loopback p50 {tcp:.0f} us")
-    within = p_pre == p_pre and p_now == p_now and p_now <= p_pre * 1.10
+    within = r_now == r_now and r_now <= 1.10
     ok(PROVES["5183005fa134"]["c"], within and tcp == tcp,
-       f"pre={p_pre:.0f}us now={p_now:.0f}us tcp={tcp:.0f}us")
-    ok(PROVES["1bfbc0832d8c"]["2"], within, f"pre={p_pre:.0f}us now={p_now:.0f}us")
-    ok(PROVES["1bfbc0832d8c"]["3"], p_pre_e == p_pre_e and p_slow == p_slow and p_slow > p_pre_e * 1.10,
-       f"pre={p_pre_e:.0f}us planted={p_slow:.0f}us plant={plant * 1e6:.0f}us "
-       f"(bound {p_pre_e * 1.10:.0f}us)")
+       f"pre={p_pre:.0f}us now={p_now:.0f}us paired now/pre {r_now:.3f} tcp={tcp:.0f}us")
+    ok(PROVES["1bfbc0832d8c"]["2"], within, f"paired now/pre {r_now:.3f} (bound 1.10)")
+    ok(PROVES["1bfbc0832d8c"]["3"], r_slow == r_slow and r_slow > 1.10,
+       f"paired planted/pre {r_slow:.3f} plant={plant * 1e6:.0f}us (bound 1.10)")
+    ok(PROVES["00b9507d055b"]["1"], within and r_slow == r_slow and r_slow > 1.10,
+       f"paired now/pre {r_now:.3f}, planted/pre {r_slow:.3f} (bound 1.10)")
 
 
 def main() -> int:

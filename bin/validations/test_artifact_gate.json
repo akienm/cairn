@@ -2,12 +2,12 @@
   {
     "claim": "proof test_artifact_gate.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-21T08:32:05",
+    "date": "2026-12-21T10:23:03",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.401,
+      "wall_s": 0.337,
       "stdout_tail": "  PASS  refused: 'mv CairnCommons/tickets/a.json CairnCommons/tickets/b.json'\n  PASS  refused: 'rm CairnCommons/slates/2026-x.json'\n  PASS  refused: 'python3 - <<EOF\\nopen(\"cairn/tools/x/state.json\",\"w\").write(\"{}\")\\nEOF'\n  PASS  refused: 'python3 -c \"import json;json.dump({}, open(\\'CairnCommons/ideas/x.json\\''\n  PASS  refused: 'python3 -c \"from pathlib import Path; Path(\\'cairn/tools/x/validations/'\n  PASS  an empty command is allowed\n  PASS  an unrelated tool is allowed\nWHERE A REDIRECT LANDS (a55a82b351c6)\n  PASS  test_a_redirect_into_a_worktree_copy_is_allowed  — cd-form=allowed hook-cwd-form rc=0\n  PASS  test_a_redirect_that_lands_on_a_record_is_still_refused  — refused=[True, True, True, True]\nTHE HOOK CONTRACT\n  PASS  test_the_pretooluse_gate_refuses_a_write_to_a_record\n  PASS  exit 0 to allow\n  PASS  unreadable stdin allows and says so\nTHE WIRING — the gate stands at PreToolUse for every tool that can write a record\n  PASS  test_the_gate_is_wired_at_pretooluse_for_every_writing_tool  — matchers=['Bash', 'Edit', 'MultiEdit', 'Write']\n\nGREEN\n  PASS   test_it_declares_every_file_it_reads_as_text\n  PASS   test_it_reads_only_its_own_component",
       "stderr_tail": "",
       "teeth_green": [
@@ -65,7 +65,7 @@
         "test_it_reads_only_its_own_component"
       ],
       "teeth_red": [],
-      "test": "test-285ee0f60bed",
+      "test": "test-11d33020d021",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -90,17 +90,15 @@
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
-        "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
-        }
+        "env": {}
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-285ee0f60bed",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-11d33020d021",
       "scans": [
         ".claude/settings.json"
       ],
-      "source_fingerprint": "f09a60abf334e452c94daa23520eb278458ee169e97f73bd6f771ea1eae0a9a5",
+      "source_fingerprint": "cd52dcddf4083c39b4c3645ebe099ec1a0f37fb8e4aa6398245ddeb725b875dd",
       "fingerprint_closure": [
         ".claude/settings.json",
         "bin/cmd/artifactgate",
@@ -109,7 +107,7 @@
       "reached": {
         "cairn/devices/system_rackmount": "7a352672cb2b6dc33aa8e8ec9637e15960bb343565d4decc89b9a39897c41e12",
         "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
-        "cairn/devices/tester": "b5a422afa1491972b08eb551c20f81f7cd8452481a8f6ee2509b2de40039e0cf",
+        "cairn/devices/tester": "d1520774480952f44cb4d7a44fc3018369f9f5a22e64f5cdaa7a964210b0faac",
         "cairn/tools/artifact": "dca0036f927ebc1c0bfae7c4d96b269084503a8cabe65a7f8acfc8a682d70f37",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/proof_reads": "d3e95068737eff1322592788e451ab7a110f95a655dba80dbfb1d2116ee0c47b",
@@ -119,7 +117,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-308380-g82g27uo/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1441676-3vi3qykv/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -128,55 +126,23 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 610287719,
-          "disk_bytes": 725803008,
-          "entries": 49106,
+          "bytes": 606786928,
+          "disk_bytes": 722399232,
+          "entries": 49155,
           "builds": 1,
-          "reuses": 3271
+          "reuses": 1
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-285ee0f60bed/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-11d33020d021/sealed"
       },
-      "hollow": {
+      "hollow_voided": {
         "0b0e12ba2521": {
-          "bin/proofs/test_a_bash_write_around_the_door_is_named_after_it_runs.py": {
-            "approved": "plan"
-          },
-          "bin/proofs/test_artifact_gate.py": {
-            "approved": "plan"
-          },
-          "bin/proofs/test_delete_gate.py": {
-            "approved": "plan"
-          },
-          "bin/proofs/test_no_bin_proof_spawns_a_bare_bash.py": {
-            "approved": "plan"
-          },
-          "bin/proofs/test_proof_gate.py": {
-            "approved": "plan"
-          },
-          "bin/proofs/test_retention_window_probe.py": {
-            "approved": "plan"
-          },
-          "bin/proofs/test_the_instance_address_proof_compares_posix.py": {
-            "approved": "plan"
-          },
-          "bin/proofs/test_the_linux_launcher_execs_the_python_dispatcher.py": {
-            "approved": "plan"
-          }
+          "seal_fingerprint": "f09a60abf334e452c94daa23520eb278458ee169e97f73bd6f771ea1eae0a9a5",
+          "reading_fingerprint": "f09a60abf334e452c94daa23520eb278458ee169e97f73bd6f771ea1eae0a9a5",
+          "new_fingerprint": "cd52dcddf4083c39b4c3645ebe099ec1a0f37fb8e4aa6398245ddeb725b875dd"
         }
-      },
-      "hollow_anchor": {
-        "0b0e12ba2521": {
-          "anchor_rule": "journal",
-          "anchor_journal": "149690c29111776728c32e9406c23153f6c9d3b5",
-          "anchor_first_build": null,
-          "commit": "149690c29111776728c32e9406c23153f6c9d3b5"
-        }
-      },
-      "hollow_fingerprint": {
-        "0b0e12ba2521": "f09a60abf334e452c94daa23520eb278458ee169e97f73bd6f771ea1eae0a9a5"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

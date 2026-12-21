@@ -2,13 +2,13 @@
   {
     "claim": "proof test_hooks_launch_through_the_venv_python.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-21T01:04:54",
+    "date": "2026-12-21T10:23:22",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.384,
-      "stdout_tail": ".\n  ok   test_a_hook_runs_under_the_venv_interpreter_not_path_python3\n.\n  ok   test_a_hook_that_cannot_find_its_interpreter_exits_2\n.\n  ok   test_every_registration_launches_through_the_hook_verb\n                                                                      [100%]\n3 passed in 0.08s",
+      "wall_s": 0.414,
+      "stdout_tail": ".\n  ok   test_a_hook_runs_under_the_venv_interpreter_not_path_python3\n.\n  ok   test_a_hook_that_cannot_find_its_interpreter_exits_2\n.\n  ok   test_every_registration_launches_through_the_hook_verb\n                                                                      [100%]\n3 passed in 0.09s",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_hook_runs_under_the_venv_interpreter_not_path_python3",
@@ -16,7 +16,7 @@
         "test_every_registration_launches_through_the_hook_verb"
       ],
       "teeth_red": [],
-      "test": "test-eaa98aa99a47",
+      "test": "test-d7b53eadd726",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -41,25 +41,23 @@
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
-        "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
-        }
+        "env": {}
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-eaa98aa99a47",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d7b53eadd726",
       "scans": [
         ".claude/settings.json"
       ],
-      "source_fingerprint": "2671de8b9a099b20572591da5ad69477511cb27815f7d8d51dd30988f09425f5",
+      "source_fingerprint": "7af03c45a750bb57b82fbb832bdedf0c664cfd3bbd0bf2d3678d7233fd4b5878",
       "fingerprint_closure": [
         ".claude/settings.json",
         "bin/cairn.py",
         "bin/proofs/test_hooks_launch_through_the_venv_python.py"
       ],
       "reached": {
-        "cairn/devices/tester": "b5a422afa1491972b08eb551c20f81f7cd8452481a8f6ee2509b2de40039e0cf",
-        "cairn/tools/base": "2879f51562558a83a9d1f0441c32dffd4080a1708b047293ef7f79ea23e0406a",
+        "cairn/devices/tester": "d1520774480952f44cb4d7a44fc3018369f9f5a22e64f5cdaa7a964210b0faac",
+        "cairn/tools/base": "cbb770bdcc7b36ad573b0abb7c44878e81f9be4aedfdd7353f06188197afa712",
         "cairn/tools/proof_coverage": "fac475ab797971ee3a9228aa321204b58e66cf5cd10b8440ff755383023c50d7",
         "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
@@ -67,7 +65,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-308380-o1qujtjg/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1441676-4n_v6p59/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -76,16 +74,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 610287719,
-          "disk_bytes": 725803008,
-          "entries": 49106,
+          "bytes": 606786928,
+          "disk_bytes": 722399232,
+          "entries": 49155,
           "builds": 1,
-          "reuses": 2171
+          "reuses": 3
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-eaa98aa99a47/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d7b53eadd726/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

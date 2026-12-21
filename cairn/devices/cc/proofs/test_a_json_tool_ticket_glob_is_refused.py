@@ -37,7 +37,11 @@ _REPO_ROOT = Path(__file__).resolve().parents[4]
 _GATE = _REPO_ROOT / "cairn" / "devices" / "cc" / "0" / "bin" / "jsontoolgate"
 _SETTINGS = _REPO_ROOT / ".claude" / "settings.json"
 
-PROVES = {"c515a40a68da": [1, 2, 3]}
+PROVES = {"c515a40a68da": {
+    "1": "test_a_glob_or_multi_path_json_tool_read_is_refused",
+    "2": "test_a_single_file_read_passes",
+    "3": "test_the_settings_registration_resolves_to_the_gate",
+}}
 
 REFUSED = [
     # the three measured shapes
@@ -71,6 +75,10 @@ PASSES = [
 
 
 def _load_gate():
+    """The gate is an extensionless command, so import it by location. Absent, this raises,
+    and every tooth that needs it reds on "no gate"."""
+    if not _GATE.is_file():
+        raise AssertionError(f"no gate at {_GATE.relative_to(_REPO_ROOT)}")
     spec = importlib.util.spec_from_loader(
         "jsontoolgate", importlib.machinery.SourceFileLoader("jsontoolgate", str(_GATE)))
     mod = importlib.util.module_from_spec(spec)
@@ -83,43 +91,38 @@ def _hook(payload: dict) -> subprocess.CompletedProcess:
                           capture_output=True, text=True, timeout=30)
 
 
-def main() -> int:
-    failures: list[str] = []
-    if not _GATE.is_file():
-        print(f"RED: no gate at {_GATE.relative_to(_REPO_ROOT)}")
-        return 1
+def test_a_glob_or_multi_path_json_tool_read_is_refused():
+    """Outcome 1: every REFUSED command is refused, the refusal names the way through, and
+    the hook blocks the measured command with exit 2."""
     gate = _load_gate()
-
-    # 1 — refused, and the refusal carries the way through
+    allowed = [c for c in REFUSED if gate.verdict(c) is None]
+    assert not allowed, f"allowed, should refuse: {allowed}"
     for cmd in REFUSED:
         why = gate.verdict(cmd)
-        if why is None:
-            failures.append(f"1: allowed, should refuse: {cmd!r}")
-            continue
         for need in ("cairn codemother show artifact", "json.load"):
-            if need not in why:
-                failures.append(f"1: refusal for {cmd!r} does not name {need!r}")
-
-    # 2 — the reads that cannot write pass
-    for cmd in PASSES:
-        why = gate.verdict(cmd)
-        if why is not None:
-            failures.append(f"2: refused, should allow: {cmd!r}")
-
-    # the hook contract, end to end
+            assert need in why, f"refusal for {cmd!r} does not name {need!r}"
     r = _hook({"tool_name": "Bash", "tool_input": {"command": REFUSED[0]}})
-    if r.returncode != 2 or "cairn codemother show artifact" not in r.stderr:
-        failures.append(f"hook: measured command gave exit {r.returncode}, want 2 with the way through")
-    r = _hook({"tool_name": "Bash", "tool_input": {"command": PASSES[0]}})
-    if r.returncode != 0:
-        failures.append(f"hook: one-file read gave exit {r.returncode}, want 0")
-    r = _hook({"tool_name": "Read", "tool_input": {"file_path": "tickets/abc-*.json"}})
-    if r.returncode != 0:
-        failures.append(f"hook: non-Bash tool gave exit {r.returncode}, want 0")
+    assert r.returncode == 2, f"hook gave exit {r.returncode} on the measured command, want 2"
+    assert "cairn codemother show artifact" in r.stderr, "hook refusal lacks the way through"
 
-    # 3 — registered as a PreToolUse Bash hook, and the path resolves to this gate
+
+def test_a_single_file_read_passes():
+    """Outcome 2: one named file, stdin, and a quoted glob pass, through verdict() and the
+    hook; a tool that is not Bash passes untouched. This half stops a refuse-everything gate
+    from passing outcome 1."""
+    gate = _load_gate()
+    refused = [c for c in PASSES if gate.verdict(c) is not None]
+    assert not refused, f"refused, should allow: {refused}"
+    r = _hook({"tool_name": "Bash", "tool_input": {"command": PASSES[0]}})
+    assert r.returncode == 0, f"hook gave exit {r.returncode} on a one-file read, want 0"
+    r = _hook({"tool_name": "Read", "tool_input": {"file_path": "tickets/abc-*.json"}})
+    assert r.returncode == 0, f"hook gave exit {r.returncode} on a non-Bash tool, want 0"
+
+
+def test_the_settings_registration_resolves_to_the_gate():
+    """Outcome 3: a PreToolUse hook with matcher Bash in .claude/settings.json names a path
+    that resolves to this gate."""
     settings = json.loads(_SETTINGS.read_text(encoding="utf-8"))
-    registered = False
     for entry in settings.get("hooks", {}).get("PreToolUse", []):
         if "Bash" not in entry.get("matcher", "").split("|"):
             continue
@@ -129,18 +132,23 @@ def main() -> int:
                 continue
             target = cmd.split()[-1].replace("$CLAUDE_PROJECT_DIR", str(_REPO_ROOT))
             if Path(target).resolve() == _GATE.resolve():
-                registered = True
-    if not registered:
-        failures.append("3: no PreToolUse Bash hook in .claude/settings.json resolves to the gate")
+                return
+    raise AssertionError("no PreToolUse Bash hook in .claude/settings.json resolves to the gate")
 
-    for f in failures:
-        print("RED:", f)
-    if failures:
-        return 1
-    print(f"GREEN: {len(REFUSED)} refused with the way through, {len(PASSES)} passed, "
-          "hook contract held, registration resolves")
-    return 0
+
+def main() -> int:
+    fails = 0
+    tests = [(n, f) for n, f in list(globals().items()) if n.startswith("test_") and callable(f)]
+    for name, fn in tests:
+        try:
+            fn()
+            print(f"  ok   {name}")
+        except Exception as exc:  # noqa: BLE001
+            fails += 1
+            print(f"  FAIL {name}  — {type(exc).__name__}: {exc}")
+    print(f"\n{'GREEN' if not fails else 'RED'} — {len(tests) - fails}/{len(tests)}")
+    return 1 if fails else 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())

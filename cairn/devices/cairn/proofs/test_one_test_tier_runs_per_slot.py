@@ -1,13 +1,15 @@
-"""Proof for ticket 7f744cd1da4b — Cairn's list runs one test tier per slot: sleep is served before
-the hourly, and the hourly yields to a daily in flight (outline 9.4.2.3.7.2-3; trouble
-the-hourly-and-daily-tiers-collide-in-one-slot).
+"""Proof for ticket 7f744cd1da4b — Cairn's list runs one test tier per slot (outline 9.4.2.3.7.2;
+trouble the-hourly-and-daily-tiers-collide-in-one-slot) — and for ticket 5f010cd07eae, which took
+the daily ask out of sleep and the hourly off the list.
 
-One tooth, one outcome:
+Teeth:
 
-  1. schedule.json lists sleep before test-tier-hourly. Served by the real cairn shim at a slot
-     where sleep (an away window) and the hourly are both due, the tester is asked
-     run-every-proof once and reseal-yellow never; while that daily runs, the hourly's own
-     answer reads outcome 'yielded'.
+  7f74 1. Served by the real cairn shim at the 23:00 slot, where sleep (an away window) and the
+     daily are both due, the tester is asked run-every-proof once and nothing else; while that
+     daily runs, an on-demand reseal-yellow ask reads outcome 'yielded'.
+  5f01 2. Minting the sleep cycle asks the tester nothing.
+  5f01 3. The list served at a 22:00 slot, with every entry but sleep one slot of its own behind,
+     asks the tester for no tier.
 
 The owed-daily debt (a refused daily paid at the next slot) is its child ticket, held on
 open-d3ecc504e388; its teeth live with it.
@@ -34,9 +36,15 @@ _REPO_ROOT = Path(__file__).resolve().parents[4]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-PROVES = {"7f744cd1da4b": {
-    "1": "test_in_one_slot_the_daily_is_asked_and_the_hourly_yields",
-}}
+PROVES = {
+    "7f744cd1da4b": {
+        "1": "test_in_one_slot_only_the_daily_is_asked_and_an_ask_beside_it_yields",
+    },
+    "5f010cd07eae": {
+        "2": "test_minting_the_sleep_cycle_asks_the_tester_nothing",
+        "3": "test_a_22_00_slot_asks_the_tester_for_no_tier",
+    },
+}
 
 TIER_VERBS = ("reseal-yellow", "run-every-proof", "weekly-run")
 
@@ -126,24 +134,41 @@ def _troubles(*holders) -> list[str]:
             if r.get("gate") == "raise_trouble"]
 
 
-def test_in_one_slot_the_daily_is_asked_and_the_hourly_yields():
-    from cairn.devices.cairn.tools.scratch_bus import scratch_bus
+def _local_at(hour: int) -> datetime:
+    """Today at ``hour``:00:30 local, aware: a moment just past that hour's slot."""
+    return datetime.now().astimezone().replace(hour=hour, minute=0, second=30, microsecond=0)
+
+
+def _one_slot_behind(entries, now, *, skip=()) -> dict:
+    """last_fired for every entry not in ``skip``: the slot before its latest, so each is due."""
+    out = {}
+    for e in entries:
+        if e["name"] in skip:
+            continue
+        slot = scheduler_mod().latest_slot(e["cadence"], now)
+        out[e["name"]] = scheduler_mod().latest_slot(e["cadence"], slot - timedelta(seconds=1)).isoformat()
+    return out
+
+
+def scheduler_mod():
     from cairn.tools.base import scheduler
+    return scheduler
+
+
+def test_in_one_slot_only_the_daily_is_asked_and_an_ask_beside_it_yields():
+    from cairn.devices.cairn.tools.scratch_bus import scratch_bus
+    scheduler = scheduler_mod()
     entries, bad = scheduler.read_list(scheduler.schedule_path("cairn"))
     assert bad == [], bad
-    names = [e["name"] for e in entries]
-    assert names.index("sleep") < names.index("test-tier-hourly"), names
     tester = _StubTester()
     tester.release.clear()                       # the daily is still running
     with tempfile.TemporaryDirectory(prefix="proof-7f74-slot-") as d, \
             scratch_bus.scratch_bus("p7f74_slot") as bus:
         cairn, roots, fired = _rig(bus, Path(d), tester)
-        now = datetime.now(timezone.utc)
-        hourly = scheduler.latest_slot("hourly", now)
-        fired.write_text(json.dumps({
-            "test-tier-hourly": (hourly - timedelta(hours=1)).isoformat(),
-            "sleep": (hourly - timedelta(hours=1)).isoformat(),
-            "test-tier-weekly": scheduler.latest_slot("weekly@Sun 02:00", now).isoformat()}))
+        now = _local_at(23)
+        stamps = _one_slot_behind(entries, now)
+        stamps["test-tier-weekly"] = scheduler.latest_slot("weekly@Sun 02:00", now).isoformat()
+        fired.write_text(json.dumps(stamps))
         verbs = cairn._device.declared_verbs()
         verbs["away"]({"body": {"act": "set", "start": (now - timedelta(hours=1)).isoformat(),
                                 "end": (now + timedelta(hours=1)).isoformat(),
@@ -154,25 +179,61 @@ def test_in_one_slot_the_daily_is_asked_and_the_hourly_yields():
         t.join(15)
         assert not t.is_alive(), "the serve did not return while the daily was running"
         out = served["out"]
-        assert sorted(r.get("name") for r in out) == ["sleep", "test-tier-hourly"], out
-        assert _wait(lambda: tester.asked == ["run-every-proof"]), tester.asked
-        answer = verbs["ask-tester-reseal-yellow"]({"body": {"scheduled": "test-tier-hourly"}})
+        assert "sleep" in [r.get("name") for r in out], out
+        assert _wait(lambda: "run-every-proof" in tester.asked), tester.asked
+        answer = verbs["ask-tester-reseal-yellow"]({"body": {"scheduled": "on-demand"}})
         assert answer["outcome"] == "yielded", answer
         time.sleep(0.3)
         assert tester.asked == ["run-every-proof"], tester.asked
         tester.release.set()
 
 
+def test_minting_the_sleep_cycle_asks_the_tester_nothing():
+    from cairn.devices.cairn.tools.scratch_bus import scratch_bus
+    tester = _StubTester()
+    with tempfile.TemporaryDirectory(prefix="proof-5f01-mint-") as d, \
+            scratch_bus.scratch_bus("p5f01_mint") as bus:
+        cairn, roots, _ = _rig(bus, Path(d), tester)
+        minted = cairn._device.declared_verbs()["sleep-cycle"]({"body": {"act": "mint"}})
+        assert minted.get("cycle"), minted
+        time.sleep(0.5)
+        assert tester.asked == [], f"minting the sleep cycle asked the tester {tester.asked}"
+
+
+def test_a_22_00_slot_asks_the_tester_for_no_tier():
+    from cairn.devices.cairn.tools.scratch_bus import scratch_bus
+    scheduler = scheduler_mod()
+    entries, bad = scheduler.read_list(scheduler.schedule_path("cairn"))
+    assert bad == [], bad
+    tester = _StubTester()
+    with tempfile.TemporaryDirectory(prefix="proof-5f01-2200-") as d, \
+            scratch_bus.scratch_bus("p5f01_2200") as bus:
+        cairn, roots, fired = _rig(bus, Path(d), tester)
+        now = _local_at(22)
+        # The list as it stood an hour before: every entry fired at its latest slot as of 21:00, so
+        # only what the 22:00 hour brings is due. Sleep fired this slot (its own clock is not what
+        # this tooth measures).
+        before = now - timedelta(hours=1)
+        stamps = {e["name"]: scheduler.latest_slot(e["cadence"], before).isoformat() for e in entries}
+        stamps["sleep"] = scheduler.latest_slot("hourly", now).isoformat()
+        fired.write_text(json.dumps(stamps))
+        out = cairn._serve_schedule(now)
+        time.sleep(0.5)
+        assert tester.asked == [], (
+            f"the 22:00 slot asked the tester {tester.asked} (served {[r.get('name') for r in out]})")
+
+
 def main() -> int:
     failed = 0
-    for name in PROVES["7f744cd1da4b"].values():
+    names = [n for teeth in PROVES.values() for n in teeth.values()]
+    for name in names:
         try:
             globals()[name]()
             print(f"  ok   {name}")
         except Exception as exc:  # noqa: BLE001
             failed += 1
             print(f"  FAIL {name}: {type(exc).__name__}: {exc}")
-    print(f"{len(PROVES['7f744cd1da4b']) - failed}/{len(PROVES['7f744cd1da4b'])} passed")
+    print(f"{len(names) - failed}/{len(names)} passed")
     return 1 if failed else 0
 
 

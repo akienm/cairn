@@ -1,17 +1,21 @@
-"""Proof for ticket c811a8b1b8c7 — Cairn's scheduled list asks the tester for the hourly, daily
-and weekly runs (outline 9.4.2.3.7, 5.9, 5.3.3.1).
+"""Proof for ticket c811a8b1b8c7 — Cairn's scheduled list asks the tester for the daily and
+weekly runs (outline 9.4.2.3.7, 5.9, 5.3.3.1) — and for ticket 5f010cd07eae, which made the full
+run daily at 23:00 as its own entry and took the hourly off the list (outline 9.4.2.3.7.2).
 
 Teeth, one per outcome:
 
-  1. Cairn's schedule.json carries test-tier-hourly, sleep and test-tier-weekly. Served by the
-     real cairn shim at a moment both test tiers are due, the tester is sent reseal-yellow once
-     and weekly-run once, and the serve returns while the tester is still running (the ask
+  c811 1. Cairn's schedule.json carries test-tier-daily, sleep and test-tier-weekly. Served by
+     the real cairn shim at a moment both test tiers are due, the tester is sent run-every-proof
+     once and weekly-run once, and the serve returns while the tester is still running (the ask
      never holds Cairn's pulse). Served again at the same moment, nothing is sent again.
-  2. sleep-check inside an away window mints a cycle through Cairn's own sleep, which sends
-     run-every-proof to the tester once; a second sleep-check, with that cycle already run,
-     is not due and sends nothing.
-  3. A tester that refuses raises a trouble naming the tier; a tester with no such verb bounces
-     and the bounce is raised. The ask's own answer says asked, never done.
+  c811 2. sleep-check inside an away window mints a cycle through Cairn's own sleep; a second
+     sleep-check, with that cycle already run, is not due and mints nothing. (The daily ask left
+     sleep with 5f010cd07eae; that sleep now asks the tester nothing is that ticket's tooth 2.)
+  c811 3. A tester that refuses raises a trouble naming the tier; a tester with no such verb
+     bounces and the bounce is raised. The ask's own answer says asked, never done.
+  5f01 1. schedule.json carries test-tier-daily at daily@23:00 and no test-tier-hourly, and the
+     list served at a 23:00 slot, with every tier entry a slot behind, asks the tester
+     run-every-proof once and reseal-yellow never.
 
 THE WORLD IS A SCRATCH BUS (cairn/devices/cairn/tools/scratch_bus) holding the real cairn shim,
 pointed at temp roots, and a stub tester that records what it is asked. Every diagnostic is
@@ -33,11 +37,16 @@ _REPO_ROOT = Path(__file__).resolve().parents[4]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-PROVES = {"c811a8b1b8c7": {
-    "1": "test_the_list_sends_the_hourly_and_weekly_asks_once_without_holding_the_pulse",
-    "2": "test_sleep_on_the_list_sends_the_daily_ask_once_inside_cairns_own_sleep",
-    "3": "test_a_refused_or_bounced_ask_is_raised_and_never_reads_as_done",
-}}
+PROVES = {
+    "c811a8b1b8c7": {
+        "1": "test_the_list_sends_the_daily_and_weekly_asks_once_without_holding_the_pulse",
+        "2": "test_sleep_on_the_list_mints_cairns_own_sleep_once",
+        "3": "test_a_refused_or_bounced_ask_is_raised_and_never_reads_as_done",
+    },
+    "5f010cd07eae": {
+        "1": "test_at_23_00_the_list_asks_run_every_proof_once_and_reseal_yellow_never",
+    },
+}
 
 TIER_VERBS = ("reseal-yellow", "run-every-proof", "weekly-run")
 
@@ -130,13 +139,13 @@ def _troubles(*holders) -> list[str]:
             if r.get("gate") == "raise_trouble"]
 
 
-def test_the_list_sends_the_hourly_and_weekly_asks_once_without_holding_the_pulse():
+def test_the_list_sends_the_daily_and_weekly_asks_once_without_holding_the_pulse():
     from cairn.devices.cairn.tools.scratch_bus import scratch_bus
     from cairn.tools.base import scheduler
     entries, bad = scheduler.read_list(scheduler.schedule_path("cairn"))
     assert bad == [], bad
     got = {e["name"]: (e["cadence"], e["verb"]) for e in entries}
-    want = {"test-tier-hourly": ("hourly", "ask-tester-reseal-yellow"),
+    want = {"test-tier-daily": ("daily@23:00", "ask-tester-run-every-proof"),
             "sleep": ("hourly", "sleep-check"),
             "test-tier-weekly": ("weekly@Sun 02:00", "ask-tester-weekly-run")}
     assert got == want, got
@@ -146,10 +155,10 @@ def test_the_list_sends_the_hourly_and_weekly_asks_once_without_holding_the_puls
             scratch_bus.scratch_bus("c811_list") as bus:
         cairn, roots, fired = _rig(bus, Path(d), tester)
         now = datetime.now(timezone.utc)
-        hourly = scheduler.latest_slot("hourly", now)
+        daily = scheduler.latest_slot("daily@23:00", now)
         weekly = scheduler.latest_slot("weekly@Sun 02:00", now)
         # Both tiers fired one slot ago; sleep was never seen, so it seeds and fires nothing.
-        fired.write_text(json.dumps({"test-tier-hourly": (hourly - timedelta(hours=1)).isoformat(),
+        fired.write_text(json.dumps({"test-tier-daily": (daily - timedelta(days=1)).isoformat(),
                                      "test-tier-weekly": (weekly - timedelta(days=7)).isoformat()}))
         served = {}
         t = threading.Thread(target=lambda: served.setdefault("out", cairn._serve_schedule(now)))
@@ -157,17 +166,17 @@ def test_the_list_sends_the_hourly_and_weekly_asks_once_without_holding_the_puls
         t.join(10)
         assert not t.is_alive(), "the serve did not return while the tester was still running"
         out = served["out"]
-        assert sorted(r.get("name") for r in out) == ["test-tier-hourly", "test-tier-weekly"], out
+        assert sorted(r.get("name") for r in out) == ["test-tier-daily", "test-tier-weekly"], out
         assert all(r.get("outcome") == "ok" for r in out), out
-        assert _wait(lambda: sorted(tester.asked) == ["reseal-yellow", "weekly-run"]), tester.asked
+        assert _wait(lambda: sorted(tester.asked) == ["run-every-proof", "weekly-run"]), tester.asked
         tester.release.set()
         again = cairn._serve_schedule(now)
         assert again == [], again
         time.sleep(0.3)
-        assert sorted(tester.asked) == ["reseal-yellow", "weekly-run"], tester.asked
+        assert sorted(tester.asked) == ["run-every-proof", "weekly-run"], tester.asked
 
 
-def test_sleep_on_the_list_sends_the_daily_ask_once_inside_cairns_own_sleep():
+def test_sleep_on_the_list_mints_cairns_own_sleep_once():
     from cairn.devices.cairn.machines.sleep_cycle import token
     from cairn.devices.cairn.tools.scratch_bus import scratch_bus
     tester = _StubTester()
@@ -183,11 +192,46 @@ def test_sleep_on_the_list_sends_the_daily_ask_once_inside_cairns_own_sleep():
         assert first["due"] is True and first["minted"], first
         cycle = token.standing(roots)
         assert cycle is not None and cycle["cycle_id"] == first["minted"], cycle
-        assert _wait(lambda: tester.asked == ["run-every-proof"]), tester.asked
         second = verbs["sleep-check"]({"body": {"scheduled": "sleep"}})
         assert second["due"] is False and not second["minted"], second
+        assert token.standing(roots)["cycle_id"] == first["minted"], token.standing(roots)
+
+
+def _local_at(hour: int) -> datetime:
+    """Today at ``hour``:00:30 local, aware: a moment just past that hour's slot."""
+    return datetime.now().astimezone().replace(hour=hour, minute=0, second=30, microsecond=0)
+
+
+def test_at_23_00_the_list_asks_run_every_proof_once_and_reseal_yellow_never():
+    from cairn.devices.cairn.tools.scratch_bus import scratch_bus
+    from cairn.tools.base import scheduler
+    entries, bad = scheduler.read_list(scheduler.schedule_path("cairn"))
+    assert bad == [], bad
+    got = {e["name"]: e["cadence"] for e in entries}
+    assert got.get("test-tier-daily") == "daily@23:00", (
+        f"schedule.json carries no test-tier-daily at daily@23:00: {got}")
+    assert "test-tier-hourly" not in got, f"schedule.json still carries test-tier-hourly: {got}"
+    tester = _StubTester()
+    with tempfile.TemporaryDirectory(prefix="proof-5f01-daily-") as d, \
+            scratch_bus.scratch_bus("p5f01_daily") as bus:
+        cairn, roots, fired = _rig(bus, Path(d), tester)
+        now = _local_at(23)
+        # Every entry but sleep fired one slot of its own ago, so each is due now; sleep was
+        # never seen, so it seeds and fires nothing.
+        stamps = {}
+        for e in entries:
+            if e["name"] == "sleep":
+                continue
+            slot = scheduler.latest_slot(e["cadence"], now)
+            stamps[e["name"]] = scheduler.latest_slot(e["cadence"], slot - timedelta(seconds=1)).isoformat()
+        stamps["test-tier-weekly"] = scheduler.latest_slot("weekly@Sun 02:00", now).isoformat()
+        fired.write_text(json.dumps(stamps))
+        out = cairn._serve_schedule(now)
+        assert [r.get("name") for r in out] == ["test-tier-daily"], out
+        assert _wait(lambda: tester.asked == ["run-every-proof"]), tester.asked
         time.sleep(0.3)
-        assert tester.asked == ["run-every-proof"], tester.asked
+        assert tester.asked == ["run-every-proof"], (
+            f"at 23:00 the tester was asked {tester.asked}, not run-every-proof once")
 
 
 def test_a_refused_or_bounced_ask_is_raised_and_never_reads_as_done():
@@ -213,14 +257,15 @@ def test_a_refused_or_bounced_ask_is_raised_and_never_reads_as_done():
 
 def main() -> int:
     failed = 0
-    for name in PROVES["c811a8b1b8c7"].values():
+    names = [n for teeth in PROVES.values() for n in teeth.values()]
+    for name in names:
         try:
             globals()[name]()
             print(f"  ok   {name}")
         except Exception as exc:  # noqa: BLE001
             failed += 1
             print(f"  FAIL {name}: {type(exc).__name__}: {exc}")
-    print(f"{len(PROVES['c811a8b1b8c7']) - failed}/{len(PROVES['c811a8b1b8c7'])} passed")
+    print(f"{len(names) - failed}/{len(names)} passed")
     return 1 if failed else 0
 
 

@@ -1,14 +1,14 @@
 [
   {
     "claim": "proof test_a_reseal_never_seals_a_smaller_closure_than_a_seal_that_still_holds.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-21T09:49:02",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-21T11:59:05",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 28.78,
-      "stdout_tail": ".\n  ok   test_a_reseal_that_read_less_keeps_the_holding_closure\n.\n  ok   test_the_components_seal_digest_does_not_move\n.\n  ok   test_a_seal_that_no_longer_holds_is_not_unioned\n                                                                      [100%]\n3 passed in 28.48s",
+      "wall_s": 27.294,
+      "stdout_tail": ".\n  ok   test_a_reseal_that_read_less_keeps_the_holding_closure\n.\n  ok   test_the_components_seal_digest_does_not_move\n.\n  ok   test_a_seal_that_no_longer_holds_is_not_unioned\n                                                                      [100%]\n3 passed in 26.98s",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_reseal_that_read_less_keeps_the_holding_closure",
@@ -16,7 +16,7 @@
         "test_a_seal_that_no_longer_holds_is_not_unioned"
       ],
       "teeth_red": [],
-      "test": "test-7f2abac0c8d4",
+      "test": "test-5fe32e697adf",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -42,14 +42,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-7f2abac0c8d4",
-      "source_fingerprint": "4f9098776521814ad6d48d3c18ab864811ce1b59d3dcca322e854464fd1b7f29",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-5fe32e697adf",
+      "source_fingerprint": "5c41e3f38209caba511856bd3edfcc596755c7d448f9770e1b03fc4f5e116ecc",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -74,58 +73,44 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1391856-i26uzdip/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1499249-1sqiublk/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 12,
           "paths": [
-            "logs/tester/0/20261221.164835.767747.TesterDevice.run_proof.json",
-            "logs/tester/0/20261221.164843.187381.TesterDevice.run_proof.json",
-            "logs/tester/0/20261221.164850.840619.TesterDevice.run_proof.json",
-            "logs/tester/0/20261221.164858.518471.TesterDevice.run_proof.json",
-            "logs/tester/0/runs/test-7630bcc71c74/stderr.txt",
-            "logs/tester/0/runs/test-7630bcc71c74/stdout.txt",
-            "logs/tester/0/runs/test-7f7107ad35b9/stderr.txt",
-            "logs/tester/0/runs/test-7f7107ad35b9/stdout.txt",
-            "logs/tester/0/runs/test-8509069f7344/stderr.txt",
-            "logs/tester/0/runs/test-8509069f7344/stdout.txt",
-            "logs/tester/0/runs/test-f90aca883d4b/stderr.txt",
-            "logs/tester/0/runs/test-f90aca883d4b/stdout.txt"
+            "logs/tester/0/20261221.185840.244332.TesterDevice.run_proof.json",
+            "logs/tester/0/20261221.185846.016764.TesterDevice.run_proof.json",
+            "logs/tester/0/20261221.185853.721248.TesterDevice.run_proof.json",
+            "logs/tester/0/20261221.185901.299204.TesterDevice.run_proof.json",
+            "logs/tester/0/runs/test-283cd8e77d64/stderr.txt",
+            "logs/tester/0/runs/test-283cd8e77d64/stdout.txt",
+            "logs/tester/0/runs/test-3203cce02147/stderr.txt",
+            "logs/tester/0/runs/test-3203cce02147/stdout.txt",
+            "logs/tester/0/runs/test-9a435b73bd04/stderr.txt",
+            "logs/tester/0/runs/test-9a435b73bd04/stdout.txt",
+            "logs/tester/0/runs/test-f3924f1302e2/stderr.txt",
+            "logs/tester/0/runs/test-f3924f1302e2/stdout.txt"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 610593945,
-          "disk_bytes": 726188032,
-          "entries": 49146,
-          "builds": 1,
-          "reuses": 0
+          "bytes": 610742271,
+          "disk_bytes": 726433792,
+          "entries": 49194,
+          "builds": 8,
+          "reuses": 21
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-7f2abac0c8d4/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-5fe32e697adf/sealed"
       },
-      "hollow": {
+      "hollow_voided": {
         "4a2ea166a202": {
-          "cairn/devices/tester/device.py": [
-            "test_a_reseal_that_read_less_keeps_the_holding_closure",
-            "test_the_components_seal_digest_does_not_move"
-          ]
-        }
-      },
-      "hollow_fingerprint": {
-        "4a2ea166a202": "4f9098776521814ad6d48d3c18ab864811ce1b59d3dcca322e854464fd1b7f29"
-      },
-      "hollow_anchor": {
-        "4a2ea166a202": {
-          "anchor_rule": "journal",
-          "anchor_journal": "42edab2271af36b249fae30887974b08ade7f976",
-          "anchor_first_build": "c7451f00eb85c5b37a2afde689932b15f2446867",
-          "commit": "42edab2271af36b249fae30887974b08ade7f976",
-          "verdict": "green",
-          "reasons": []
+          "seal_fingerprint": "4f9098776521814ad6d48d3c18ab864811ce1b59d3dcca322e854464fd1b7f29",
+          "reading_fingerprint": "4f9098776521814ad6d48d3c18ab864811ce1b59d3dcca322e854464fd1b7f29",
+          "new_fingerprint": "5c41e3f38209caba511856bd3edfcc596755c7d448f9770e1b03fc4f5e116ecc"
         }
       }
     },

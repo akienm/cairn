@@ -2,20 +2,20 @@
   {
     "claim": "proof test_a_seal_reads_a_live_record_newer_than_the_pristine.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-21T11:44:51",
+    "date": "2026-12-21T12:06:46",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 61.133,
-      "stdout_tail": "  FAIL  test_a_swap_made_after_the_age_bound_carries_the_live_record: AssertionError: a swap made 61 s after the record changed carried {\"last_run\": \"FIRST\"}: the pristine outlived its age bound\n  FAIL  test_a_rebuild_leaves_the_old_copy_until_its_reader_is_done: AssertionError: the rebuild removed the old copy while a reader was copying out of it\nred — 2 of 2 teeth failed",
+      "returncode": 0,
+      "wall_s": 61.156,
+      "stdout_tail": "  PASS  test_a_swap_made_after_the_age_bound_carries_the_live_record\n  PASS  test_a_rebuild_leaves_the_old_copy_until_its_reader_is_done\ngreen — a late swap carries the live record, and a rebuild waits for its reader",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_a_swap_made_after_the_age_bound_carries_the_live_record",
         "test_a_rebuild_leaves_the_old_copy_until_its_reader_is_done"
       ],
-      "test": "test-5116aaecb8a8",
+      "teeth_red": [],
+      "test": "test-6798e1534ef8",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -46,8 +46,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-5116aaecb8a8",
-      "source_fingerprint": "dd3444bad9b0872f1edccf822b1de0ed89562ee8e89db4a9b78197c434a723ff",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-6798e1534ef8",
+      "source_fingerprint": "9da06f81e14a8632647a91ae57f43aa02c13b28e8eabe3ad2d5923a8cf80ff8b",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/isolation.py",
@@ -67,7 +67,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1495062-ugx_7xix/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1499249-a9g1w4r0/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -76,25 +76,28 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 610690449,
-          "disk_bytes": 726343680,
-          "entries": 49171,
-          "builds": 1,
-          "reuses": 1
+          "bytes": 610712208,
+          "disk_bytes": 726368256,
+          "entries": 49175,
+          "builds": 12,
+          "reuses": 26
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-5116aaecb8a8/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-6798e1534ef8/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "bcda83c1e3e4cd25f6df4f141c6541c9160a78fc18c85aa75291ab75329a93ca",
         "opened": "2026-12-21T11:44:51",
         "last_red": "2026-12-21T11:44:51",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-a-seal-reads-a-live-record-newer-than-the-pristine",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-21T12:06:46",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "bcda83c1e3e4cd25f6df4f141c6541c9160a78fc18c85aa75291ab75329a93ca"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

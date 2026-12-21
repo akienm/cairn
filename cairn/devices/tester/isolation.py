@@ -65,6 +65,8 @@ import subprocess
 from cairn.tools.windowless_spawn.windowless_spawn import windowless_kwargs
 import sys
 import tempfile
+import threading
+import time
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from pathlib import Path
@@ -492,8 +494,29 @@ def _sweep_orphaned_snapshots(tmp: str | None = None) -> list[str]:
 # overlay) is the other answer and is out of this ticket's bounds: bwrap 0.9.0 here has no
 # ``--overlay``.
 _PRISTINE_PREFIX = "cairn-instance-pristine-"
-_pristine: dict = {"dir": None, "top": None, "builds": 0, "reuses": 0}
+_pristine: dict = {"dir": None, "top": None, "built": 0.0, "builds": 0, "reuses": 0}
 _pristine_atexit_armed = False
+
+# AND THE COPY HAS AN AGE (ticket 3be2b40b8c31). A batch was one process when this cache was
+# built. A tier is not: it runs inside the bus process, so "per process" came to mean "for the
+# bus's lifetime". Measured 2026-12-21: the bus (pid 308380, up since 12-20 09:30) built its one
+# pristine at 12-20 10:08 and reused it 2221 times. The 01:19 seal of test_the_beat_calls_nothing
+# read a ground-loop beat 54697 s old while the live loop beat every minute. A copy older than
+# _PRISTINE_MAX_AGE_S is rebuilt. The bound is the beat (heartbeat.CADENCE_S, 60 s), because the
+# live readers measure state that moves on the beat. The top-level key above still holds as well.
+_PRISTINE_MAX_AGE_S = 60.0
+
+# A RETIRED COPY IS REMOVED ONLY WHEN NO READER HOLDS IT (ticket 3be2b40b8c31). The bus is a
+# ThreadingUnixStreamServer, and the tester declares run and exec beside its tier verbs, so two
+# threads of one process can be in here at once. Measured 2026-12-21: no code sends run or exec to
+# the bus today, and the tier verbs exclude each other by the tier lock. But the interface allows
+# it, and a rebuild that removed a copy another thread was still cp-ing out of would hand that
+# proof a world with holes in it. So the choice of copy and every removal happen under one lock,
+# and a reader holds a lease on its copy until its cp is done. The pristine is never bound into a
+# sandbox; only the per-proof swap copied from it is. The cp is the only read to wait for.
+_pristine_lock = threading.Lock()
+_pristine_readers: dict = {}      # dir -> leases held
+_pristine_retired: set = set()    # dirs replaced while a lease still held them
 
 
 def _live_top_level() -> list[str]:
@@ -507,32 +530,63 @@ def _live_top_level() -> list[str]:
 
 def _drop_pristine() -> None:
     """Remove this process's pristine copy. Registered with atexit ONCE, and never raises."""
-    d = _pristine.get("dir")
-    if d:
-        shutil.rmtree(Path(d).parent, ignore_errors=True)
+    with _pristine_lock:
+        for d in [_pristine.get("dir"), *_pristine_retired]:
+            if d:
+                shutil.rmtree(Path(d).parent, ignore_errors=True)
+        _pristine_retired.clear()
         _pristine["dir"] = _pristine["top"] = None
+
+
+def _retire(d: str) -> None:
+    """Called under the lock: remove an old copy now if no reader holds it, else on the last release."""
+    if _pristine_readers.get(d):
+        _pristine_retired.add(d)
+    else:
+        shutil.rmtree(Path(d).parent, ignore_errors=True)
+
+
+def _release(d: str) -> None:
+    with _pristine_lock:
+        n = _pristine_readers.get(d, 0) - 1
+        if n > 0:
+            _pristine_readers[d] = n
+            return
+        _pristine_readers.pop(d, None)
+        if d in _pristine_retired:
+            _pristine_retired.discard(d)
+            shutil.rmtree(Path(d).parent, ignore_errors=True)
 
 
 def pristine_snapshot() -> str:
     """The batch's ONE copy of the live instance root, built on first use and reused after.
 
-    Rebuilt only if the live root's top-level set has moved under it (see above) or if the
-    copy has vanished. The caller does NOT own it and must not remove it — it is swept at
-    process exit, and by the next process's ``_sweep_orphaned_snapshots``.
+    Rebuilt if the live root's top-level set has moved under it (see above), if the copy has
+    vanished, or if it is older than _PRISTINE_MAX_AGE_S. The caller does NOT own it and must not
+    remove it. It is swept at process exit, by the next process's ``_sweep_orphaned_snapshots``,
+    or, once replaced, when the last lease on it is released.
     """
+    with _pristine_lock:
+        return _current_pristine()
+
+
+def _current_pristine() -> str:
+    """pristine_snapshot's body. The caller holds _pristine_lock."""
     global _pristine_atexit_armed
     top = _live_top_level()
     d = _pristine.get("dir")
-    if d and Path(d).is_dir() and _pristine.get("top") == top:
+    fresh = time.monotonic() - (_pristine.get("built") or 0.0) < _PRISTINE_MAX_AGE_S
+    if d and Path(d).is_dir() and _pristine.get("top") == top and fresh:
         _pristine["reuses"] += 1
         return str(d)
     if d:
-        shutil.rmtree(Path(d).parent, ignore_errors=True)
+        _retire(str(d))
+        _pristine["dir"] = None
     dst = Path(tempfile.mkdtemp(prefix=f"{_PRISTINE_PREFIX}{os.getpid()}-", dir=swap_root())) / "cairn"
     shutil.copytree(_INSTANCE_ROOT, dst, ignore=_snapshot_ignore,
                     symlinks=True, ignore_dangling_symlinks=True)
     _still_the_schedules(dst)
-    _pristine["dir"], _pristine["top"] = str(dst), top
+    _pristine["dir"], _pristine["top"], _pristine["built"] = str(dst), top, time.monotonic()
     _pristine["builds"] += 1
     if not _pristine_atexit_armed:
         atexit.register(_drop_pristine)
@@ -591,10 +645,15 @@ def snapshot_instance_space() -> str:
     at once.
     """
     _sweep_orphaned_snapshots()
-    src = pristine_snapshot()
-    swap = Path(tempfile.mkdtemp(prefix=f"{_SEAL_PREFIX}{os.getpid()}-", dir=swap_root())) / "cairn"
-    r = subprocess.run(["cp", "-a", "--reflink=auto", src, str(swap)],
-                       capture_output=True, text=True, **windowless_kwargs())
+    with _pristine_lock:
+        src = _current_pristine()
+        _pristine_readers[src] = _pristine_readers.get(src, 0) + 1
+    try:
+        swap = Path(tempfile.mkdtemp(prefix=f"{_SEAL_PREFIX}{os.getpid()}-", dir=swap_root())) / "cairn"
+        r = subprocess.run(["cp", "-a", "--reflink=auto", src, str(swap)],
+                           capture_output=True, text=True, **windowless_kwargs())
+    finally:
+        _release(src)
     if r.returncode != 0:
         # LOUD, and it takes the run down. A half-copied swap is worse than no swap: the
         # subject would read a world with holes in it and the seal would call the missing

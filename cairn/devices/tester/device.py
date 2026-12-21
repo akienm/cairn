@@ -767,6 +767,49 @@ UNTICKETED_PREFIX = "tester-red-unticketed:"
 UNTICKETED_CLEARS_FOR = "cc"
 
 
+def _standing_seal(proof_path) -> dict | None:
+    """The seal a run of ``proof_path`` replaces, read through the store (None if never sealed)."""
+    from cairn.tools.validation_store.validation_store import read_validations
+    try:
+        trail = read_validations(str(proof_path))
+    except Exception:  # noqa: BLE001 — an unreadable trail is no seal to union with; the store names it
+        return None
+    return trail[-1] if trail else None
+
+
+def _union_with_holding(proof_path, closure: list, prior: dict | None) -> tuple[list, dict | None]:
+    """A green run's closure, widened to the closure of the seal it replaces while that seal holds.
+
+    Ticket 4a2ea166a202, precedent 71ff46bd8f47 (an incomplete reading is named, never sealed
+    smaller). MEASURED 2026-12-20: cairn/tools/base test_console_pane sealed 14 files in 11 of 12
+    seals, 15 (cairn/tools/base/scheduler.py too) at 2026-12-19T17:39, 14 again at 00:26, on a
+    tree with no code moved; each flip moved base's seal_digest and re-yellowed the 80 components
+    whose seals reached base. A complete reading that happened to read less is the same lie in
+    the other direction: the code the old seal measured has not changed, so the new seal keeps
+    measuring it. The union holds only while the replaced seal HOLDS (green, and its fingerprint
+    recomputes equal over its own closure now): once any file of it changes, this run's closure
+    is sealed alone, so the union never outlives a code change. Returns (closure, kept), kept
+    naming the replaced seal's date and the files it added, or None when nothing was added.
+    """
+    from cairn.tools.validation_store.validation_store import sealed_fingerprint_now
+    if not isinstance(prior, dict) or prior.get("verdict") != GREEN:
+        return closure, None
+    evidence = prior.get("evidence") or {}
+    old = evidence.get("fingerprint_closure")
+    if not isinstance(old, list) or not evidence.get("source_fingerprint"):
+        return closure, None
+    try:
+        holds = sealed_fingerprint_now(str(proof_path), prior) == evidence["source_fingerprint"]
+    except Exception:  # noqa: BLE001 — a closure file gone or unreadable: the old seal does not hold
+        holds = False
+    if not holds:
+        return closure, None
+    added = sorted(set(old) - set(closure))
+    if not added:
+        return closure, None
+    return sorted(set(closure) | set(old)), {"date": prior.get("date"), "files": added}
+
+
 class TesterDevice(BaseDevice):
     """Runs proofs and attests verdicts — the spine's notary, minimal version.
 
@@ -1240,6 +1283,11 @@ class TesterDevice(BaseDevice):
                 from cairn.tools.validation_store.validation_store import scan_matches
                 closure = sorted(set(closure) | set(scan_matches(scans)[0]))
                 evidence["scans"] = scans
+            if closure is not None and not tree_moved and verdict == GREEN:
+                # NEVER A SMALLER CLOSURE THAN A SEAL THAT STILL HOLDS (ticket 4a2ea166a202).
+                closure, kept = _union_with_holding(proof_path, closure, _standing_seal(proof_path))
+                if kept:
+                    evidence["closure_kept_from"] = kept
             if closure is not None and not tree_moved:
                 evidence["source_fingerprint"] = source_fingerprint(
                     str(proof_path), closure=closure)

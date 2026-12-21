@@ -2,12 +2,12 @@
   {
     "claim": "proof test_a_snapshot_leaves_the_bulk_folders_behind.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-21T04:30:25",
+    "date": "2026-12-21T09:17:36",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.178,
+      "wall_s": 0.14,
       "stdout_tail": "  PASS  test_the_bulk_folders_arrive_empty_and_the_rest_byte_equal\n  PASS  test_a_write_into_an_emptied_folder_is_named\n  PASS  test_each_emptied_folder_is_present_and_writable\ngreen — the bulk folders arrive empty, writable, and a write into them is named",
       "stderr_tail": "",
       "teeth_green": [
@@ -16,7 +16,7 @@
         "test_each_emptied_folder_is_present_and_writable"
       ],
       "teeth_red": [],
-      "test": "test-9d66e1e9c0d2",
+      "test": "test-277b33bb197d",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -42,13 +42,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-9d66e1e9c0d2",
-      "source_fingerprint": "7309a8ca0865a201df556923daddfb435ecc0e71b43ad1b6bfac94c9dd454927",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-277b33bb197d",
+      "source_fingerprint": "69826667d35432eef8fa13b842d157ed12edc2ed1b27b73bb3d527536eeda441",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -72,7 +72,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-308380-aa_2uc3j/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1356593-7dxybije/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -81,16 +81,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 610287719,
-          "disk_bytes": 725807104,
-          "entries": 49106,
+          "bytes": 606598340,
+          "disk_bytes": 722169856,
+          "entries": 49127,
           "builds": 1,
-          "reuses": 2636
+          "reuses": 42
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-9d66e1e9c0d2/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-277b33bb197d/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

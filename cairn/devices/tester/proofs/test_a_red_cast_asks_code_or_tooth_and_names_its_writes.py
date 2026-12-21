@@ -27,6 +27,11 @@ Tooth 1 read the question from D1, the decision the cast door seeded from the so
 builder_check. d415ab2bcf29 retires that seed (the door seeds no decisions), so tooth 1 now reads
 the same words where they ride: the ticket's how and the sorted berth's builder_check.
 
+Ticket 6d27661852ff changed tooth 4's expected claim, and only that (outline 17.11.7.2): a red's
+claim was "the proof reseals green", and PROVED needs the hollow measured too (9.4.2.3.7.5,
+9.4.2.3.8), so the claim now says both. What the tooth tests is unchanged: one outcome, its
+claim the falsifier.
+
     bin/cairn test cairn/devices/tester/proofs/test_a_red_cast_asks_code_or_tooth_and_names_its_writes.py
 """
 from __future__ import annotations
@@ -174,7 +179,8 @@ def test_a_red_and_an_orphan_cast_as_one_outcome(monkeypatch):
         red, orphan = _red(w), _orphan(w)
         for doc in (red, orphan):
             assert "decisions" not in doc and "falsifier" not in doc, sorted(doc)
-        want_red = [{"n": 1, "claim": "the proof reseals green", "writes_to": [PROOF, SEAL],
+        want_red = [{"n": 1, "claim": "the proof is sealed green and its hollow is measured: "
+                                      "with the fix taken away it reds", "writes_to": [PROOF, SEAL],
                      "reads": [PROOF], "after": []}]
         want_orphan = [{"n": 1, "claim": "the path belongs to a component or is gone",
                         "writes_to": [], "reads": [STRAY], "after": []}]

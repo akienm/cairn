@@ -2,13 +2,13 @@
   {
     "claim": "proof test_inferenceproxy_answers_the_bus.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-20T21:07:02",
+    "date": "2026-12-21T01:12:02",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "red",
     "evidence": {
       "returncode": 1,
-      "wall_s": 2.958,
-      "stdout_tail": "        quoted = tmp / \"orient-20261017T132655-quoted.json\"\n        quoted.write_text(json.dumps({\"request\": f\"why does the chart say {_UNAVAILABLE}?\",\n                                      \"unknowns\": [\"nothing unknown\"]}))\n        reported = tmp / \"orient-20261017T132655-reported.json\"\n        reported.write_text(json.dumps({\"request\": \"chart a ticket\",\n                                        \"unknowns\": [f\"{_UNAVAILABLE}: nothing answered\"]}))\n        named = _reports_unavailable([str(quoted), str(reported)])\n        assert named == [str(reported)], f\"the predicate named {named}, not the one reporting berth\"\n        packets = os.path.expanduser(\"~/.cairn/devices/chart/0/packets\")\n        late = [p for p in glob.glob(f\"{packets}/orient-*.json\")\n                if os.path.basename(p)[7:15] > \"20260907\"]\n        bad = _reports_unavailable(late)\n>       assert not bad, f\"{len(bad)} packets report the tree stratum unavailable: {bad[:3]}\"\nE       AssertionError: 2 packets report the tree stratum unavailable: ['/home/akien/.cairn/devices/chart/0/packets/orient-20261209T181528-4111c8f3f0c0.json', '/home/akien/.cairn/devices/chart/0/packets/orient-20261209T181751-4111c8f3f0c0.json']\nE       assert not ['/home/akien/.cairn/devices/chart/0/packets/orient-20261209T181528-4111c8f3f0c0.json', '/home/akien/.cairn/devices/chart/0/packets/orient-20261209T181751-4111c8f3f0c0.json']\n\ntest_inferenceproxy_answers_the_bus.py:132: AssertionError\n=========================== short test summary info ============================\nFAILED test_inferenceproxy_answers_the_bus.py::test_no_orient_packet_since_the_fix_reports_the_tree_stratum_unavailable\n1 failed, 3 passed in 2.61s",
+      "wall_s": 3.031,
+      "stdout_tail": "        quoted = tmp / \"orient-20261017T132655-quoted.json\"\n        quoted.write_text(json.dumps({\"request\": f\"why does the chart say {_UNAVAILABLE}?\",\n                                      \"unknowns\": [\"nothing unknown\"]}))\n        reported = tmp / \"orient-20261017T132655-reported.json\"\n        reported.write_text(json.dumps({\"request\": \"chart a ticket\",\n                                        \"unknowns\": [f\"{_UNAVAILABLE}: nothing answered\"]}))\n        named = _reports_unavailable([str(quoted), str(reported)])\n        assert named == [str(reported)], f\"the predicate named {named}, not the one reporting berth\"\n        packets = os.path.expanduser(\"~/.cairn/devices/chart/0/packets\")\n        late = [p for p in glob.glob(f\"{packets}/orient-*.json\")\n                if os.path.basename(p)[7:15] > \"20260907\"]\n        bad = _reports_unavailable(late)\n>       assert not bad, f\"{len(bad)} packets report the tree stratum unavailable: {bad[:3]}\"\nE       AssertionError: 2 packets report the tree stratum unavailable: ['/home/akien/.cairn/devices/chart/0/packets/orient-20261209T181528-4111c8f3f0c0.json', '/home/akien/.cairn/devices/chart/0/packets/orient-20261209T181751-4111c8f3f0c0.json']\nE       assert not ['/home/akien/.cairn/devices/chart/0/packets/orient-20261209T181528-4111c8f3f0c0.json', '/home/akien/.cairn/devices/chart/0/packets/orient-20261209T181751-4111c8f3f0c0.json']\n\ntest_inferenceproxy_answers_the_bus.py:132: AssertionError\n=========================== short test summary info ============================\nFAILED test_inferenceproxy_answers_the_bus.py::test_no_orient_packet_since_the_fix_reports_the_tree_stratum_unavailable\n1 failed, 3 passed in 2.63s",
       "stderr_tail": "",
       "teeth_green": [
         "test_the_device_is_listed_and_its_face_answers_the_bus",
@@ -19,7 +19,7 @@
         "test_no_orient_packet_since_the_fix_reports_the_tree_stratum_unavailable",
         "test_inferenceproxy_answers_the_bus"
       ],
-      "test": "test-5824cad61027",
+      "test": "test-1ea1b6321dc3",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -50,18 +50,18 @@
       },
       "killed": [
         {
-          "pid": 754686,
+          "pid": 959541,
           "cmdline": "/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /home/akien/.cairn/devices/cairn/machines/bus/0 --scratch",
           "signal": "TERM"
         },
         {
-          "pid": 754710,
+          "pid": 959565,
           "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
           "signal": "TERM"
         }
       ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-5824cad61027",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1ea1b6321dc3",
       "source_fingerprint": "517518e8df95b81fa4ef5d5fda799144e4513ad7348222502004af546d55442e",
       "fingerprint_closure": [
         "cairn/devices/inferenceproxy/__init__.py",
@@ -73,8 +73,8 @@
         "cairn/devices/inferenceproxy/shim.py"
       ],
       "reached": {
-        "cairn/devices/cairn": "0e01549ffd2169b14e82dfc2b28f7cdcb94d1195ebc9631d6b5740a0711e9721",
-        "cairn/devices/cairn/machines/bus": "1216a1d704e060ad51b86e9e3c4ebb859a62913b579598c788820ba52f1f2a4b",
+        "cairn/devices/cairn": "231a5c55cf6bfe48e3dfac093d45ac02b6a634910feb2c012f886dc92f0d8863",
+        "cairn/devices/cairn/machines/bus": "e1d11d30cb353488642d8cd5333394b9513e847b162ab43fc03644af03e6cb7d",
         "cairn/devices/cairn/machines/ground_loop": "8358c324256b64ce0585380a1e9769862fd8b118e7ecb7a51e45fcdc36baf786",
         "cairn/devices/cairn/machines/sleep_cycle": "dab8fd3139353148423fc0ff47c2762b3effe9990bbb236c7cb7c55e3ef38a39",
         "cairn/devices/db_domain": "009f2de1ff9d4c5a3e2773d1bf62a3761e32c6bace9533fa4cf44381b16a8b73",
@@ -86,7 +86,7 @@
         "cairn/devices/tester": "b5a422afa1491972b08eb551c20f81f7cd8452481a8f6ee2509b2de40039e0cf",
         "cairn/machines/nest": "0ba00ab932837370ac12531c46e0fb7d0e954bf73841446308a9a374573a7de8",
         "cairn/tools/artifact": "dca0036f927ebc1c0bfae7c4d96b269084503a8cabe65a7f8acfc8a682d70f37",
-        "cairn/tools/base": "cbb770bdcc7b36ad573b0abb7c44878e81f9be4aedfdd7353f06188197afa712",
+        "cairn/tools/base": "2879f51562558a83a9d1f0441c32dffd4080a1708b047293ef7f79ea23e0406a",
         "cairn/tools/bus_client": "24e3348f0ad27c43f112f9d363658f943143fb8234f7837e48f2a319ce55ec88",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/data_recorder": "b19ea32c160d91e158b40899f2d423aef3890952532c84fd309877cbdd203e71",
@@ -101,7 +101,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-308380-odo17uts/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-308380-52bvar4b/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 39,
@@ -117,34 +117,34 @@
             "devices/inferenceproxy/0/tools/data_recorder/metrics/reading.json",
             "devices/inferenceproxy/0/tools/data_recorder/metrics/records.jsonl",
             "logs/bus.log",
-            "logs/bus/0/20261221.040656.051232.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261221.040656.108594.BusDevice.post.json",
-            "logs/bus/0/20261221.040656.125516.BusDevice.post.json",
-            "logs/bus/0/20261221.040656.242103.BusDevice.post.json",
-            "logs/bus/0/20261221.040656.242437.BusDevice.delivered.json",
-            "logs/bus/0/20261221.040656.249586.BusDevice.delivered.json",
-            "logs/bus/0/20261221.040656.255487.BusDevice.post.json",
-            "logs/bus/0/20261221.040656.297212.BusDevice.post.json",
-            "logs/bus/0/20261221.040656.313029.BusDevice.post.json",
-            "logs/bus/0/20261221.040656.416823.BusDevice.post.json",
-            "logs/bus/0/20261221.040656.417125.BusDevice.delivered.json",
-            "logs/bus/0/20261221.040656.417390.BusDevice.delivered.json",
-            "logs/bus/0/20261221.040656.417839.BusDevice.post.json",
-            "logs/bus/0/20261221.040656.418085.BusDevice.delivered.json",
-            "logs/bus/0/20261221.040656.420912.BusDevice.delivered.json",
-            "logs/bus/0/20261221.040656.505419.BusDevice.post.json",
-            "logs/bus/0/20261221.040658.104209.BusDevice.post.json",
-            "logs/bus/0/20261221.040658.104349.BusDevice.delivered.json",
-            "logs/bus/0/20261221.040658.105370.BusDevice.delivered.json",
-            "logs/cairn/0/20261221.040656.247606.CairnShim.clear_trouble.json",
-            "logs/cairn/0/20261221.040656.249243.CairnShim.clear_trouble.json",
+            "logs/bus/0/20261221.081155.835295.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261221.081155.895661.BusDevice.post.json",
+            "logs/bus/0/20261221.081155.912234.BusDevice.post.json",
+            "logs/bus/0/20261221.081156.030430.BusDevice.post.json",
+            "logs/bus/0/20261221.081156.030700.BusDevice.delivered.json",
+            "logs/bus/0/20261221.081156.035714.BusDevice.delivered.json",
+            "logs/bus/0/20261221.081156.041992.BusDevice.post.json",
+            "logs/bus/0/20261221.081156.085653.BusDevice.post.json",
+            "logs/bus/0/20261221.081156.102577.BusDevice.post.json",
+            "logs/bus/0/20261221.081156.213379.BusDevice.post.json",
+            "logs/bus/0/20261221.081156.213655.BusDevice.delivered.json",
+            "logs/bus/0/20261221.081156.213923.BusDevice.delivered.json",
+            "logs/bus/0/20261221.081156.214303.BusDevice.post.json",
+            "logs/bus/0/20261221.081156.214483.BusDevice.delivered.json",
+            "logs/bus/0/20261221.081156.216808.BusDevice.delivered.json",
+            "logs/bus/0/20261221.081156.304160.BusDevice.post.json",
+            "logs/bus/0/20261221.081157.923272.BusDevice.post.json",
+            "logs/bus/0/20261221.081157.923408.BusDevice.delivered.json",
+            "logs/bus/0/20261221.081157.924326.BusDevice.delivered.json",
+            "logs/cairn/0/20261221.081156.034357.CairnShim.clear_trouble.json",
+            "logs/cairn/0/20261221.081156.035430.CairnShim.clear_trouble.json",
             "logs/ground_loop_nohup.log",
-            "logs/inferenceproxy/0/20261221.040656.419346.InferenceDomainShim.clear_trouble.json",
-            "logs/inferenceproxy/0/20261221.040656.420642.InferenceDomainShim.clear_trouble.json",
-            "logs/inferenceproxy/0/20261221.040656.560132.inferenceproxy_domain_resolve.miss.json",
-            "logs/inferenceproxy/0/20261221.040658.103907.inferenceproxy_domain_resolve.resolve.json",
-            "logs/inferenceproxy/0/20261221.040658.105076.InferenceDomainShim.clear_trouble.json",
-            "logs/inferenceproxy/0/tickets/20261221T040658102379-8153620324cd-754686-1.json"
+            "logs/inferenceproxy/0/20261221.081156.215484.InferenceDomainShim.clear_trouble.json",
+            "logs/inferenceproxy/0/20261221.081156.216531.InferenceDomainShim.clear_trouble.json",
+            "logs/inferenceproxy/0/20261221.081156.362103.inferenceproxy_domain_resolve.miss.json",
+            "logs/inferenceproxy/0/20261221.081157.923064.inferenceproxy_domain_resolve.resolve.json",
+            "logs/inferenceproxy/0/20261221.081157.924091.InferenceDomainShim.clear_trouble.json",
+            "logs/inferenceproxy/0/tickets/20261221T081157921507-b229d2332b1a-959541-1.json"
           ],
           "elided": 0
         },
@@ -154,18 +154,18 @@
           "disk_bytes": 725950464,
           "entries": 49142,
           "builds": 1,
-          "reuses": 1552
+          "reuses": 2194
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-5824cad61027/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-1ea1b6321dc3/sealed"
       },
       "reseal_ladder": {
         "proof_sha256": "c9feebf79f5e48eb573f0f8c42f586064e4836a6c205dbe17902a0ce50e40ea4",
         "opened": "2026-12-13T14:50:26",
-        "last_red": "2026-12-20T21:07:03",
-        "passes": 17,
+        "last_red": "2026-12-21T01:12:02",
+        "passes": 18,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-inferenceproxy-proofs-test-inferenceproxy-answers-the-bus",
         "ruling": null

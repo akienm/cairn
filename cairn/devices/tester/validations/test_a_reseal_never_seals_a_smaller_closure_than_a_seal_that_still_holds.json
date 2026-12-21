@@ -1,0 +1,124 @@
+[
+  {
+    "claim": "proof test_a_reseal_never_seals_a_smaller_closure_than_a_seal_that_still_holds.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-21T08:55:08",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 25.132,
+      "stdout_tail": "\ntmp_path = PosixPath('/tmp/pytest-of-akien/pytest-189/test_the_components_seal_diges0')\n\n    def test_the_components_seal_digest_does_not_move(tmp_path):\n        a = _digest_of(_first(), tmp_path / \"a\")\n        b = _digest_of(_second(), tmp_path / \"b\")\n        c = _digest_of(_RUNS[\"bare\"], tmp_path / \"c\")\n        assert a != c, \"the digest does not see a closure change: the tooth would pass for nothing\"\n>       assert a == b, \"the reseal moved the component's seal_digest on an unchanged tree\"\nE       AssertionError: the reseal moved the component's seal_digest on an unchanged tree\nE       assert '4348724c9b85...44f31f6073f51' == '2514c98972a7...75d29ce93c482'\nE         \nE         - 2514c98972a72375edc9dfd5f3f2bcab194999e4917f041cc6e75d29ce93c482\nE         + 4348724c9b85f62f65d16fd065313d29c8af9fa0d39cf54832a44f31f6073f51\n\ntest_a_reseal_never_seals_a_smaller_closure_than_a_seal_that_still_holds.py:123: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_reseal_never_seals_a_smaller_closure_than_a_seal_that_still_holds.py::test_a_reseal_that_read_less_keeps_the_holding_closure\nFAILED test_a_reseal_never_seals_a_smaller_closure_than_a_seal_that_still_holds.py::test_the_components_seal_digest_does_not_move\n2 failed, 1 passed in 24.70s",
+      "stderr_tail": "",
+      "teeth_green": [
+        "test_a_seal_that_no_longer_holds_is_not_unioned"
+      ],
+      "teeth_red": [
+        "test_a_reseal_that_read_less_keeps_the_holding_closure",
+        "test_the_components_seal_digest_does_not_move",
+        "test_a_reseal_never_seals_a_smaller_closure_than_a_seal_that_still_holds"
+      ],
+      "test": "test-d620c79e6e48",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "4b9c99a03263afd80ad68124c2a1c0b2e18ce91ed1147ae0b74dac5aa977d9d8",
+        "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d620c79e6e48",
+      "source_fingerprint": "013ca49daeb56460a362a21c3911c22dbde5251455561784098d3a96147442e6",
+      "fingerprint_closure": [
+        "cairn/devices/tester/__init__.py",
+        "cairn/devices/tester/conditions.py",
+        "cairn/devices/tester/device.py",
+        "cairn/devices/tester/isolation.py",
+        "cairn/devices/tester/proofs/test_a_reseal_never_seals_a_smaller_closure_than_a_seal_that_still_holds.py",
+        "cairn/devices/tester/reach/sitecustomize.py",
+        "cairn/devices/tester/runs.py"
+      ],
+      "reached": {
+        "cairn/devices/system_rackmount": "7a352672cb2b6dc33aa8e8ec9637e15960bb343565d4decc89b9a39897c41e12",
+        "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
+        "cairn/devices/trouble": "cfb4ffd8343b38f518c49ca686e8646df0bd14ccb5339401a58316ab17cde11f",
+        "cairn/devices/trouble/tools/store": "9d40f05cf900466122f50118dc7c57848139c4ee35262525d398382ede3c55b0",
+        "cairn/tools/base": "cbb770bdcc7b36ad573b0abb7c44878e81f9be4aedfdd7353f06188197afa712",
+        "cairn/tools/proof_coverage": "fac475ab797971ee3a9228aa321204b58e66cf5cd10b8440ff755383023c50d7",
+        "cairn/tools/scratch": "c12e1003932444963e46b54e87cedfd4183de98d8e24a0828cd42a151b8c5a93",
+        "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
+        "cairn/tools/validation_store": "323bcc3e7edbe4317becf19736d9af288fa4e862cb8819b13286c5e3e4a792d2",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1352457-lo5s939n/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 12,
+          "paths": [
+            "logs/tester/0/20261221.155446.243977.TesterDevice.run_proof.json",
+            "logs/tester/0/20261221.155452.301187.TesterDevice.run_proof.json",
+            "logs/tester/0/20261221.155458.387557.TesterDevice.run_proof.json",
+            "logs/tester/0/20261221.155504.733515.TesterDevice.run_proof.json",
+            "logs/tester/0/runs/test-3a67e5268035/stderr.txt",
+            "logs/tester/0/runs/test-3a67e5268035/stdout.txt",
+            "logs/tester/0/runs/test-964a45e503e7/stderr.txt",
+            "logs/tester/0/runs/test-964a45e503e7/stdout.txt",
+            "logs/tester/0/runs/test-def9bd543e15/stderr.txt",
+            "logs/tester/0/runs/test-def9bd543e15/stdout.txt",
+            "logs/tester/0/runs/test-e1ff3b3b3b1d/stderr.txt",
+            "logs/tester/0/runs/test-e1ff3b3b3b1d/stdout.txt"
+          ],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 606609578,
+          "disk_bytes": 722198528,
+          "entries": 49144,
+          "builds": 1,
+          "reuses": 1
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d620c79e6e48/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "4b9c99a03263afd80ad68124c2a1c0b2e18ce91ed1147ae0b74dac5aa977d9d8",
+        "opened": "2026-12-21T08:55:09",
+        "last_red": "2026-12-21T08:55:09",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-tester-proofs-test-a-reseal-never-seals-a-smaller-closure-than-a-seal-that-still-holds",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

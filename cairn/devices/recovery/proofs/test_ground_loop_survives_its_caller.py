@@ -136,6 +136,23 @@ def _run(*argv: str, timeout: int = 60) -> subprocess.CompletedProcess:
     return subprocess.run(list(argv), capture_output=True, text=True, timeout=timeout)
 
 
+# THE RED-FIRST HOLD (ticket a65c57253113). Set by no proof: a person demonstrating the leak sets it
+# on the outer run, and the tester hands it down through test_a_unit_a_test_run_starts_is_the_runs'
+# inner `cairn test --timeout 25`. With it set, this proof takes arm four's name
+# cairn-proof-loop-<pid>-4 first, exactly as arm four does, and parks, so that timeout lands while
+# the unit is up every time. Without it the kill lands wherever the run has got to: on 2026-12-20
+# arm one ran the full 25 s at 08:55 (green, the leak hidden) and 2 s at 13:59 (red).
+HOLD_AT_TAKEN_ENV = "CAIRN_GROUND_LOOP_HOLD_AT_TAKEN"
+
+
+def _hold_at_taken() -> None:
+    taken = f"cairn-proof-loop-{_TAG}-4"
+    _UNITS.append(taken)
+    _run("systemd-run", "--user", "--unit", taken, "--quiet", "--", "/bin/sleep", "60")
+    print(f"    {HOLD_AT_TAKEN_ENV}: took {taken}; parked until the caller's timeout", flush=True)
+    time.sleep(600)
+
+
 def _unit(kind: str, n: int) -> str:
     name = f"cairn-proof-{kind}-{_TAG}-{n}"
     _UNITS.append(name)
@@ -722,6 +739,8 @@ def main() -> int:
 
     print(f"the heartbeat outlives its caller — scratch at {_SCRATCH}")
     try:
+        if os.environ.get(HOLD_AT_TAKEN_ENV):
+            _hold_at_taken()
         arms_one_and_two()
         arm_three_the_wedge()
         arm_four_legibility()

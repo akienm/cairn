@@ -228,7 +228,7 @@
         operator.
       - 9.4.2.3.6 Test runs are transient (30 days, 4.3.2); seals are records of
         truth (git).
-      - 9.4.2.3.7 Test tiers: commit, hourly, daily and weekly. Each tier runs
+      - 9.4.2.3.7 Test tiers: commit, daily and weekly. Each tier runs
         only what it must, so a commit needs only its own proofs and
         the long runs wait for the long tiers; nothing runs just in
         case.
@@ -237,22 +237,20 @@
           puts the component in service, yellow: proven where it
           changed, not yet measured against what depends on it.
           In service needs only the best we can do now: 80% trust.
-        - 9.4.2.3.7.2 Hourly: an entry on Cairn's scheduled list (5.9) reseals every
-          yellow component and everything that depends on it. Commit a
-          is fine and commit b is fine, and an hour later the run finds
-          a new red. That is the system doing what it was designed to do,
-          and the window to search is one hour's
-          landings.
-          [Q#342: "everything that depends on it" reached the whole suite on
-          12-14: 1120 proofs, 107 components, 5.2 h, 13 red, and the run
-          refused the 05:00-09:00 hourlies while it held the lock. What
-          should the hourly reach? (a) direct dependents only, one level,
-          and the daily catches the rest; (b) all dependents, as now, so an
-          hourly can be a full-suite run; (c) all dependents capped by the
-          hour, the rest waiting for the next hour or the daily. CC leans
-          (a) or (c): 9.4.2.3.7 says each tier runs only what it must, and
-          a five-hour run loses the one-hour window. - akienasus_cc_0]
-        - 9.4.2.3.7.3 Daily, in sleep (5.3.3): every proof.
+        - 9.4.2.3.7.2 Daily at 23:00: an entry of its own on Cairn's
+          scheduled list (5.9) asks the tester for every proof. "the
+          point behind daily runs is not to produce seals, it's to do an
+          integration test. to make sure the tests of changed files and
+          implemented intentions hadn't missed anything." - Akien, Q#336,
+          2026-12-21. There is no hourly: it never finished inside its
+          hour (12-13..12-15, 1.75 h to 5.62 h, back to back), so it held
+          the tier lock through every gap. "we should perhaps do dailies
+          not hourlies", "we can start those at 11pm" - Akien,
+          2026-12-15 (ticket 5f010cd07eae). Q#342 (how far the hourly
+          reaches) went with the hourly: "huh? if we don't have hourlies
+          why is any of this relevnt?" - Akien, 2026-12-21.
+        - 9.4.2.3.7.3 Retired into 9.4.2.3.7.2: the daily no longer rides
+          sleep (5.3.3); it has its own clock (ticket 5f010cd07eae).
         - 9.4.2.3.7.4 Weekly: what is too long or too host-bound to run daily,
           such as hollow re-runs of every proof and each box's own
           run of the proofs it can run.
@@ -272,7 +270,7 @@
         - 9.4.2.3.7.7 A tier ask that finds a run in progress is queued, never
           refused: the tester receipts it, answers that it is queued, and
           runs it when the lock frees, so a queued daily runs as soon as the
-          hourly before it ends. Once a run starts it is automated to the
+          run before it ends. Once a run starts it is automated to the
           end; the only judgement is the eval of its reds at the end
           (9.4.2.3.7.6). WHY: the tester exists to manage the testing, so a
           caller says "please take care of this" and is done; a refusal

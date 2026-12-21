@@ -91,6 +91,7 @@ class CairnDevice(BaseDevice):
                 "metrics": self._handle_metrics,
                 "beat": self._handle_beat,
                 "ask-tester-reseal-yellow": self._handle_ask_reseal_yellow,
+                "ask-tester-run-every-proof": self._handle_ask_run_every_proof,
                 "ask-tester-weekly-run": self._handle_ask_weekly_run,
                 "sleep-check": self._handle_sleep_check}
 
@@ -98,9 +99,17 @@ class CairnDevice(BaseDevice):
 
     TESTER = "tester"
 
+    def _handle_ask_run_every_proof(self, envelope: dict) -> dict:
+        """The daily tier (9.4.2.3.7.2, ticket 5f010cd07eae): ask the tester for every proof. The
+        entry ``test-tier-daily`` (daily@23:00) in this instance's schedule.json pokes it. It
+        used to ride sleep's mint; sleep fired on its own overrides and the hourly's lock, so the
+        daily has its own clock now and sleep asks the tester nothing."""
+        return self._ask_tester("run-every-proof", "daily", envelope)
+
     def _handle_ask_reseal_yellow(self, envelope: dict) -> dict:
-        """The hourly tier (9.4.2.3.7.2): ask the tester to reseal yellow. Cairn asks; the tester
-        runs. The entry ``test-tier-hourly`` in this instance's schedule.json pokes it.
+        """Reseal yellow, on demand: ask the tester to reseal yellow. Cairn asks; the tester runs.
+        No list entry pokes it since ticket 5f010cd07eae took the hourly off the list (it never
+        finished inside its hour); the verb stays for a hand that wants it.
 
         ONE TIER PER SLOT (ticket 7f744cd1da4b). The daily and the hourly share the tester's one
         tier lock, so on 2026-12-14 00:00 the hourly took it and the daily was refused. Sleep is
@@ -247,7 +256,7 @@ class CairnDevice(BaseDevice):
         """Sleep on Cairn's list (outline 5.3.3.1, 5.9.3.2): ask the sleep decision now. The
         decision (``idle.pulse``) keeps the 23:00 clock and its quiet and away overrides (5.3.3.4);
         when it is due it mints through this device's own ``sleep-cycle`` handler, never a bus
-        of its own, so Cairn's own sleep, the daily tier's ask included, runs before the hand."""
+        of its own, so Cairn's own sleep runs before the hand."""
         from cairn.devices.cairn.machines.sleep_cycle import idle
         record = idle.pulse(roots=self._roots,
                             ask=lambda: self._handle_sleep_cycle({"body": {"act": "mint"}}))
@@ -306,11 +315,10 @@ class CairnDevice(BaseDevice):
             # Cairn runs its own sleep first, then hands the token round the rack (outline
             # 5.3.3.1, ticket 4de7baf7e255): the sweep precedes the first hand.
             logs = self._forget_logs()
-            # The daily tier rides Cairn's own sleep (outline 9.4.2.3.7.3; ticket c811a8b1b8c7):
-            # asked once, and gone before the token's first hand.
-            daily = self._ask_tester("run-every-proof", "daily")
+            # The daily tier no longer rides sleep: it is its own entry, test-tier-daily at 23:00
+            # (outline 9.4.2.3.7.2; ticket 5f010cd07eae).
             cycle = token.mint(self._bus, roots=self._roots, roster_root=self._roster_root)
-            return {"cycle": cycle, "logs": logs, "daily": daily}
+            return {"cycle": cycle, "logs": logs}
         if act == "show":
             return {"cycle": token.standing(self._roots)}
         return {"accepted": False, "reason": f"sleep-cycle takes act mint|show, got {act!r}"}

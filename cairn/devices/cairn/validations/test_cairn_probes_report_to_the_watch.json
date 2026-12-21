@@ -2,12 +2,12 @@
   {
     "claim": "proof test_cairn_probes_report_to_the_watch.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-21T09:56:08",
+    "date": "2026-12-21T13:51:18",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 1.281,
+      "wall_s": 1.809,
       "stdout_tail": "  PASS  test_every_standing_cairn_probe_posts_watch\n  PASS  test_every_standing_cairn_spec_names_the_receiver\n  PASS  test_cairn_probes_report_to_the_watch\ngreen — every standing cairn probe reports {ticket, holds, finding} to the watch verb",
       "stderr_tail": "",
       "teeth_green": [
@@ -16,7 +16,7 @@
         "test_cairn_probes_report_to_the_watch"
       ],
       "teeth_red": [],
-      "test": "test-5d7950f224d5",
+      "test": "test-dd5ea37eceb3",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -42,13 +42,19 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-5d7950f224d5",
-      "source_fingerprint": "53691b540b64b2cb6e5b38faf54341325c3b48b359fa3b0aebb346100555a1ec",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-dd5ea37eceb3",
+      "source_fingerprint": "523760a256d3a811d04fbf8397496cb208d45702701e0438502f292fe68f526b",
       "fingerprint_closure": [
         "cairn/devices/cairn/__init__.py",
         "cairn/devices/cairn/device.py",
@@ -56,7 +62,7 @@
         "cairn/devices/cairn/proofs/test_cairn_probes_report_to_the_watch.py"
       ],
       "reached": {
-        "cairn/devices/tester": "d1520774480952f44cb4d7a44fc3018369f9f5a22e64f5cdaa7a964210b0faac",
+        "cairn/devices/tester": "5e71ff569da7f4beb2406779522a33f0f10a84d2b41cde27637469a6b4e2faba",
         "cairn/devices/trouble": "cfb4ffd8343b38f518c49ca686e8646df0bd14ccb5339401a58316ab17cde11f",
         "cairn/devices/trouble/tools/store": "9d40f05cf900466122f50118dc7c57848139c4ee35262525d398382ede3c55b0",
         "cairn/tools/base": "cbb770bdcc7b36ad573b0abb7c44878e81f9be4aedfdd7353f06188197afa712",
@@ -65,7 +71,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1404986-vb474d4p/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1598146-griktc8u/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -74,16 +80,16 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 610575411,
-          "disk_bytes": 726138880,
-          "entries": 49134,
+          "bytes": 606953250,
+          "disk_bytes": 722698240,
+          "entries": 49199,
           "builds": 1,
           "reuses": 2
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-5d7950f224d5/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-dd5ea37eceb3/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

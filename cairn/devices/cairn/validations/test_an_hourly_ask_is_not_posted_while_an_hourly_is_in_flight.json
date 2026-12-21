@@ -2,22 +2,21 @@
   {
     "claim": "proof test_an_hourly_ask_is_not_posted_while_an_hourly_is_in_flight.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-21T09:54:52",
+    "date": "2026-12-21T09:55:59",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 2.007,
-      "stdout_tail": "  FAIL test_a_second_hourly_yields_to_an_open_hourly: AssertionError: {'asked': 'reseal-yellow', 'tier': 'hourly', 'to': 'tester', 'envelope': 'be6ccd6698044a2fbac1bbad71fb807a', 'scheduled': 'test-tier-hourly', 'slot': None, 'outcome': 'asked'}\n  FAIL test_an_open_ask_past_its_stale_bound_leaves_loudly_and_the_hourly_asks: AssertionError: ['0abc457de0d6467889b6da48fe70502d', 'bf228be1bb56494ea349ce594bae25ab']\n  ok   test_an_answered_hourly_lets_the_next_one_ask\n1/3 passed",
+      "returncode": 0,
+      "wall_s": 1.958,
+      "stdout_tail": "  ok   test_a_second_hourly_yields_to_an_open_hourly\n  ok   test_an_open_ask_past_its_stale_bound_leaves_loudly_and_the_hourly_asks\n  ok   test_an_answered_hourly_lets_the_next_one_ask\n3/3 passed",
       "stderr_tail": "",
       "teeth_green": [
+        "test_a_second_hourly_yields_to_an_open_hourly",
+        "test_an_open_ask_past_its_stale_bound_leaves_loudly_and_the_hourly_asks",
         "test_an_answered_hourly_lets_the_next_one_ask"
       ],
-      "teeth_red": [
-        "test_a_second_hourly_yields_to_an_open_hourly",
-        "test_an_open_ask_past_its_stale_bound_leaves_loudly_and_the_hourly_asks"
-      ],
-      "test": "test-2f6e449b5725",
+      "teeth_red": [],
+      "test": "test-6e80113237a0",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -48,14 +47,14 @@
       },
       "killed": [
         {
-          "pid": 1402372,
+          "pid": 1405055,
           "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
           "signal": "TERM"
         }
       ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2f6e449b5725",
-      "source_fingerprint": "50c7c56b3b50c4aae40af979848d7cc77bcdd81679a5273137183c6b088e9baf",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-6e80113237a0",
+      "source_fingerprint": "b078ad327bd81b6f9026b15e5ea07acc52c4c7b91f8ad7940e2b421eeff5f114",
       "fingerprint_closure": [
         "cairn/devices/cairn/__init__.py",
         "cairn/devices/cairn/device.py",
@@ -83,73 +82,72 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1402333-01uc5i47/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1404986-edvn0a0e/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
-          "count": 38,
+          "count": 34,
           "paths": [
             "devices/cairn/0/last_known.json",
             "devices/cairn/0/machines/ground_loop/beat.json",
             "devices/cairn/0/machines/ground_loop/flags/COMMAND_DO_NOT_RESTART.flag",
             "devices/cairn/0/machines/ground_loop/flags/COMMAND_EXIT.flag",
-            "logs/bus/0/20261221.165447.683289.BusDevice.post.json",
-            "logs/bus/0/20261221.165447.768236.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261221.165447.781148.BusDevice.post.json",
-            "logs/bus/0/20261221.165447.792674.BusDevice.post.json",
-            "logs/bus/0/20261221.165447.813181.BusDevice.post.json",
-            "logs/bus/0/20261221.165447.813618.BusDevice.post.json",
-            "logs/bus/0/20261221.165447.813944.BusDevice.post.json",
-            "logs/bus/0/20261221.165447.814047.BusDevice.delivered.json",
-            "logs/bus/0/20261221.165447.814344.BusDevice.delivered.json",
-            "logs/bus/0/20261221.165447.814782.BusDevice.delivered.json",
-            "logs/bus/0/20261221.165447.819943.BusDevice.delivered.json",
-            "logs/bus/0/20261221.165447.863247.BusDevice.post.json",
-            "logs/bus/0/20261221.165447.936796.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261221.165447.948013.BusDevice.post.json",
-            "logs/bus/0/20261221.165447.959578.BusDevice.post.json",
-            "logs/bus/0/20261221.165448.780317.BusDevice.post.json",
-            "logs/bus/0/20261221.165448.780734.BusDevice.post.json",
-            "logs/bus/0/20261221.165448.780814.BusDevice.post.json",
-            "logs/bus/0/20261221.165448.781154.BusDevice.delivered.json",
-            "logs/bus/0/20261221.165448.781470.BusDevice.delivered.json",
-            "logs/bus/0/20261221.165448.781666.BusDevice.delivered.json",
-            "logs/bus/0/20261221.165448.785227.BusDevice.delivered.json",
-            "logs/bus/0/20261221.165448.848866.BusDevice.post.json",
-            "logs/bus/0/20261221.165448.921022.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261221.165448.932348.BusDevice.post.json",
-            "logs/bus/0/20261221.165448.943450.BusDevice.post.json",
-            "logs/bus/0/20261221.165448.943790.BusDevice.post.json",
-            "logs/bus/0/20261221.165448.943971.BusDevice.delivered.json",
-            "logs/bus/0/20261221.165448.945337.BusDevice.delivered.json",
-            "logs/bus/0/20261221.165448.964091.BusDevice.post.json",
-            "logs/bus/0/20261221.165448.964560.BusDevice.post.json",
-            "logs/bus/0/20261221.165448.964833.BusDevice.delivered.json",
-            "logs/bus/0/20261221.165448.965074.BusDevice.delivered.json",
+            "logs/bus/0/20261221.165554.373109.BusDevice.post.json",
+            "logs/bus/0/20261221.165554.469285.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261221.165554.482973.BusDevice.post.json",
+            "logs/bus/0/20261221.165554.501093.BusDevice.post.json",
+            "logs/bus/0/20261221.165554.822076.BusDevice.post.json",
+            "logs/bus/0/20261221.165554.823177.BusDevice.delivered.json",
+            "logs/bus/0/20261221.165554.835743.BusDevice.delivered.json",
+            "logs/bus/0/20261221.165554.913512.BusDevice.post.json",
+            "logs/bus/0/20261221.165555.023891.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261221.165555.035909.BusDevice.post.json",
+            "logs/bus/0/20261221.165555.048967.BusDevice.post.json",
+            "logs/bus/0/20261221.165555.872387.BusDevice.post.json",
+            "logs/bus/0/20261221.165555.893580.BusDevice.post.json",
+            "logs/bus/0/20261221.165555.894374.BusDevice.post.json",
+            "logs/bus/0/20261221.165555.895499.BusDevice.delivered.json",
+            "logs/bus/0/20261221.165555.896085.BusDevice.delivered.json",
+            "logs/bus/0/20261221.165555.897300.BusDevice.delivered.json",
+            "logs/bus/0/20261221.165555.907915.BusDevice.delivered.json",
+            "logs/bus/0/20261221.165555.949292.BusDevice.post.json",
+            "logs/bus/0/20261221.165556.025290.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261221.165556.036886.BusDevice.post.json",
+            "logs/bus/0/20261221.165556.051544.BusDevice.post.json",
+            "logs/bus/0/20261221.165556.051902.BusDevice.post.json",
+            "logs/bus/0/20261221.165556.052087.BusDevice.delivered.json",
+            "logs/bus/0/20261221.165556.053613.BusDevice.delivered.json",
+            "logs/bus/0/20261221.165556.072292.BusDevice.post.json",
+            "logs/bus/0/20261221.165556.072681.BusDevice.post.json",
+            "logs/bus/0/20261221.165556.072869.BusDevice.delivered.json",
+            "logs/bus/0/20261221.165556.073064.BusDevice.delivered.json",
             "logs/ground_loop_nohup.log"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 610586232,
-          "disk_bytes": 726274048,
-          "entries": 49168,
+          "bytes": 610591040,
+          "disk_bytes": 726269952,
+          "entries": 49166,
           "builds": 1,
-          "reuses": 0
+          "reuses": 1
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2f6e449b5725/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-6e80113237a0/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "174aeb72f1ad87369ac0ecde07b2b6d96748942c661145130c25d37789dd8dc3",
         "opened": "2026-12-21T09:54:52",
         "last_red": "2026-12-21T09:54:52",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-cairn-proofs-test-an-hourly-ask-is-not-posted-while-an-hourly-is-in-flight",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-21T09:55:59",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "174aeb72f1ad87369ac0ecde07b2b6d96748942c661145130c25d37789dd8dc3"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

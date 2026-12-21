@@ -7,7 +7,9 @@ DataRecorder for later evaluation.
 
 from __future__ import annotations
 
+import os
 import threading
+import time
 import uuid
 from datetime import datetime, timezone
 
@@ -104,16 +106,60 @@ class CairnDevice(BaseDevice):
         tier lock, so on 2026-12-14 00:00 the hourly took it and the daily was refused. Sleep is
         served first now (schedule.json order), and while a daily ask is still in flight in this
         process the hourly yields and asks nothing: the daily's set (every proof) holds every
-        yellow, so the yielded hourly loses no reseal."""
+        yellow, so the yielded hourly loses no reseal.
+
+        AN HOURLY YIELDS TO AN HOURLY TOO (ticket 9091a747be36). Measured 2026-12-19: a 13:00
+        reseal-yellow ran over 4 h and the hourly asked again at 14:00-17:00; the asks stacked in
+        the bus behind the run, to run back-to-back. Any open tier ask, daily or hourly, is
+        yielded to; the next run reseals every yellow, so a yielded hourly loses nothing. An ask
+        open past the stale bound is dropped first, loudly (``_drop_stale_asks``)."""
+        self._drop_stale_asks()
         with self._asks_lock:
-            running = next((k for k, a in self._asks.items() if a.get("tier") == "daily"), None)
+            open_tiers = [(k, a.get("tier")) for k, a in self._asks.items()
+                          if a.get("tier") in ("daily", "hourly")]
+        running, tier = next(((k, t) for k, t in open_tiers if t == "daily"),
+                             open_tiers[0] if open_tiers else (None, None))
         if running is not None:
             body = (envelope or {}).get("body") or {}
-            self.emit("hourly_yielded", pointer=running, values={"slot": body.get("slot")})
+            self.emit("hourly_yielded", pointer=running,
+                      values={"slot": body.get("slot"), "to_tier": tier})
             return {"asked": None, "tier": "hourly", "to": self.TESTER,
                     "scheduled": body.get("scheduled"), "slot": body.get("slot"),
-                    "outcome": "yielded", "to_daily": running}
+                    "outcome": "yielded", f"to_{tier}": running}
         return self._ask_tester("reseal-yellow", "hourly", envelope)
+
+    # An open tier ask older than this is taken for lost (ticket 9091a747be36). Measured
+    # 2026-12-19: two hourly asks were delivered to a bus that was then replaced, and their
+    # answers never came, so they would have stood open for good. CC's hypothesis (outline
+    # 0.6.1): 12 h, above the longest measured tier run (the daily, about 9 h on 2026-12-19).
+    TIER_ASK_STALE_S = 12 * 3600.0
+    TIER_ASK_STALE_ENV = "CAIRN_TIER_ASK_STALE_S"
+
+    def _tier_ask_stale_s(self) -> float:
+        raw = os.environ.get(self.TIER_ASK_STALE_ENV)
+        try:
+            return float(raw) if raw else self.TIER_ASK_STALE_S
+        except ValueError:
+            return self.TIER_ASK_STALE_S
+
+    def _drop_stale_asks(self) -> None:
+        """Take every tier ask open past the stale bound out of the book, one trouble each
+        (Law 7: a lost answer is said, never silently forgotten)."""
+        bound = self._tier_ask_stale_s()
+        now = time.monotonic()
+        with self._asks_lock:
+            stale = [(k, a) for k, a in self._asks.items()
+                     if now - a.get("opened", now) > bound]
+            for k, _a in stale:
+                self._asks.pop(k, None)
+        for k, a in stale:
+            self.raise_trouble(
+                f"tester-{a.get('tier')}-ask-stood-unanswered-past-its-bound",
+                why=f"Cairn asked the tester for {a.get('verb')} ({a.get('tier')} tier) and no "
+                    f"answer came within {bound:.0f}s; the ask is taken for lost and no longer "
+                    f"holds the hourly off (ticket 9091a747be36)",
+                detail={"verb": a.get("verb"), "tier": a.get("tier"), "envelope": k,
+                        "bound_s": bound})
 
     def _handle_ask_weekly_run(self, envelope: dict) -> dict:
         """The weekly tier (9.4.2.3.7.4): ask the tester for its weekly run."""
@@ -141,7 +187,7 @@ class CairnDevice(BaseDevice):
                                detail=record)
             return {**record, "outcome": "unwired"}
         with self._asks_lock:
-            self._asks[ask_id] = {"verb": verb, "tier": tier}
+            self._asks[ask_id] = {"verb": verb, "tier": tier, "opened": time.monotonic()}
         leaving = threading.Event()
 
         def _post() -> None:

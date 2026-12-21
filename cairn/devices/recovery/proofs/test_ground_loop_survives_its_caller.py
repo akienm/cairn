@@ -77,7 +77,14 @@ SUPERCLAUDE = REPO / "cairn" / "devices" / "cc" / "superclaude.py"
 # user, so they came here with their words unchanged. None of them reads a cgroup.
 SOLE_READER = REPO / "cairn" / "tools" / "cgroup" / "cgroup.py"
 
-PROVES = {"4aafe74aff69": {"1": "exactly one file READS /proc/<pid>/cgroup from python"}}
+PROVES = {
+    "4aafe74aff69": {"1": "exactly one file READS /proc/<pid>/cgroup from python"},
+    "a65c57253113": {
+        "1": "the hold takes arm four's own taken unit name and parks there",
+        "2": "inside a tester run, a unit this proof starts with its own systemd-run carries the run's test id",
+        "3": "outside a tester run, and for a scope, the systemd-run argv is unchanged",
+    },
+}
 
 
 def is_descendant(inner: str | None, outer: str | None) -> bool:
@@ -151,6 +158,63 @@ def _hold_at_taken() -> None:
     _run("systemd-run", "--user", "--unit", taken, "--quiet", "--", "/bin/sleep", "60")
     print(f"    {HOLD_AT_TAKEN_ENV}: took {taken}; parked until the caller's timeout", flush=True)
     time.sleep(600)
+
+
+# ── ARM 0 — this proof's own units carry the run's test id (ticket a65c57253113) ──
+
+def _argv_sent(call, env: dict[str, str | None]) -> tuple[list[list[str]], list[float]]:
+    """Run ``call`` with subprocess.run and time.sleep stood in, under ``env``; return the argvs
+    it would have sent and the sleeps it would have taken. Nothing is started: this measures
+    what the proof SENDS, which is the whole of the mark (no tooth here starts a unit)."""
+    sent: list[list[str]] = []
+    slept: list[float] = []
+    real_run, real_sleep = subprocess.run, time.sleep
+    saved = {k: os.environ.get(k) for k in env}
+    units_before = list(_UNITS)
+    subprocess.run = lambda argv, *a, **k: (sent.append(list(argv)),
+                                            subprocess.CompletedProcess(argv, 0, "", ""))[1]
+    time.sleep = lambda s: slept.append(s)
+    try:
+        for k, v in env.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+        call()
+    finally:
+        subprocess.run, time.sleep = real_run, real_sleep
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+        _UNITS[:] = units_before
+    return sent, slept
+
+
+def arm_zero_the_mark() -> None:
+    # No detail on these teeth's own lines: they are declared in PROVES, and a printed detail
+    # joins the tooth's name. What was sent prints on the next line instead.
+    taken = f"cairn-proof-loop-{_TAG}-4"
+    sent, slept = _argv_sent(_hold_at_taken, {"CAIRN_TESTER_TEST_ID": None})
+    check("the hold takes arm four's own taken unit name and parks there",
+          len(sent) == 1 and sent[0][:1] == ["systemd-run"] and taken in sent[0]
+          and "--scope" not in sent[0] and bool(slept) and max(slept) >= 60)
+    print(f"    hold sent {sent}, slept {slept}")
+
+    unit = ["systemd-run", "--user", "--unit", f"cairn-proof-mark-{_TAG}", "--quiet", "--", "/bin/true"]
+    scope = ["systemd-run", "--user", "--scope", "--quiet", "--", "/bin/true"]
+    tid = f"a65c-mark-{_TAG}"
+    inside, _ = _argv_sent(lambda: _run(*unit), {"CAIRN_TESTER_TEST_ID": tid})
+    check("inside a tester run, a unit this proof starts with its own systemd-run carries the run's test id",
+          len(inside) == 1 and f"--setenv=CAIRN_TESTER_TEST_ID={tid}" in inside[0])
+    print(f"    inside a run: {inside}")
+
+    bare, _ = _argv_sent(lambda: _run(*unit), {"CAIRN_TESTER_TEST_ID": None})
+    scoped, _ = _argv_sent(lambda: _run(*scope), {"CAIRN_TESTER_TEST_ID": tid})
+    check("outside a tester run, and for a scope, the systemd-run argv is unchanged",
+          bare == [unit] and scoped == [scope])
+    print(f"    bare: {bare}; scope inside a run: {scoped}")
 
 
 def _unit(kind: str, n: int) -> str:
@@ -739,6 +803,7 @@ def main() -> int:
 
     print(f"the heartbeat outlives its caller — scratch at {_SCRATCH}")
     try:
+        arm_zero_the_mark()
         if os.environ.get(HOLD_AT_TAKEN_ENV):
             _hold_at_taken()
         arms_one_and_two()

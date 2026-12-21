@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""jsontoolgate — the PreToolUse gate on a json.tool "read" that can write (ticket c515a40a68da).
+
+THE MEASURED FAILURE, n=3 (2026-11-18 e56a68e651c2, 2026-11-20 e215f7524659, 2026-12-17
+68327f31404b). ``python3 -m json.tool INFILE OUTFILE``: the second path is where it WRITES.
+A ticket glob ``tickets/<id>-*.json`` expands to the plan and its ``.state.json``, so a
+command meant to read a ticket wrote the plan over its state file, silently and unjournaled.
+The third time came through ``| head -80``, which made the command look read-only.
+
+WHY A GATE (Law 4): the rule "read one file with json.tool" already lived in memory after the
+first two, and the third happened anyway. A mind going fast is the component that needs it.
+
+ONE PREDICATE, NO EXEMPTION ROSTER (deletegate's lesson): a json.tool invocation is refused
+when its positional arguments hold an UNQUOTED glob character (``*`` ``?`` ``[``) or number
+two or more. Any unquoted glob is refused, not only a ticket glob, because the shell decides
+how many names a glob becomes and the gate cannot see that. A quoted glob is one literal name
+and passes; stdin (``< file`` or ``cmd | json.tool``) passes; one named file passes.
+
+IT READS THE TEXT, NOT A PARSE. The arguments run from ``-m json.tool`` to the first unquoted
+``|`` ``;`` ``&`` ``)`` backtick or newline. Options (``--indent N`` takes a value) and
+redirect targets (``< f``, ``> f``, ``2>f``) are not positionals. ``$(...)``, ``eval`` and
+here-document bodies are not reasoned about: a false refuse costs one retyped command, a false
+allow costs a ticket's state. A refusal that puzzles you is that trade. Split the command.
+
+THE REFUSAL CARRIES THE WAY THROUGH: ``cairn codemother show artifact <id>`` for a ticket, or
+one file and one ``json.load``.
+
+Contract: stdin JSON ``{tool_name, tool_input.command}``; exit 0 allows, exit 2 blocks with
+stderr fed back. Registered in ``.claude/settings.json`` under ``hooks.PreToolUse``, matcher
+``Bash``. Proof: ``cairn/devices/cc/proofs/test_a_json_tool_ticket_glob_is_refused.py``.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+
+_INVOKE = re.compile(r"-m\s*json\.tool\b")
+_SEPARATORS = "|;&)`\n"
+_GLOB = "*?["
+_VALUED_OPTIONS = ("--indent",)
+
+REFUSAL = """REFUSED — json.tool with a glob or two paths writes its second path.
+
+  blocked: {command}
+
+`python3 -m json.tool IN OUT` WRITES to OUT. A ticket glob like tickets/<id>-*.json
+expands to the plan AND its .state.json, so this "read" overwrites the state file,
+silently and unjournaled. Measured n=3 (2026-11-18, 2026-11-20, 2026-12-17); the third
+came through a pipe that looked read-only.
+
+Read one file instead:
+
+  cairn codemother show artifact <id>          a ticket, the door's own view
+  python3 -c 'import json,sys; print(json.dumps(json.load(open(sys.argv[1])), indent=2))' <one file>
+  python3 -m json.tool <one file>              one named path, never a glob
+
+If this refusal is wrong here, that is a finding worth recording: say so to Akien."""
+
+
+def _arguments(text: str) -> list[tuple[str, bool]]:
+    """The words after ``json.tool`` up to the first unquoted separator, each with whether it
+    carries an unquoted glob character. Redirects and their targets are dropped."""
+    words: list[tuple[str, bool]] = []
+    word, globbed, started, quote = "", False, False, None
+    redirect_pending = False
+
+    def flush():
+        nonlocal word, globbed, started, redirect_pending
+        if started:
+            if redirect_pending:
+                redirect_pending = False
+            else:
+                words.append((word, globbed))
+        word, globbed, started = "", False, False
+
+    for ch in text:
+        if quote:
+            if ch == quote:
+                quote = None
+            else:
+                word += ch
+            continue
+        if ch in "'\"":
+            quote, started = ch, True
+        elif ch in _SEPARATORS:
+            break
+        elif ch in "<>":
+            # a bare fd number before '>' (2>) is part of the redirect, not a path
+            if started and word.isdigit() and not globbed:
+                word, started = "", False
+            flush()
+            redirect_pending = True
+        elif ch.isspace():
+            flush()
+        else:
+            word += ch
+            started = True
+            if ch in _GLOB:
+                globbed = True
+    flush()
+    return words
+
+
+def verdict(command: str) -> str | None:
+    """``None`` to allow; the refusal text to block. The whole judgement in one function, so
+    the proof measures what the hook does."""
+    if not command:
+        return None
+    for m in _INVOKE.finditer(command):
+        positionals: list[tuple[str, bool]] = []
+        skip_value = False
+        for word, globbed in _arguments(command[m.end():]):
+            if skip_value:
+                skip_value = False
+                continue
+            if word.startswith("-"):
+                skip_value = word in _VALUED_OPTIONS
+                continue
+            positionals.append((word, globbed))
+        if len(positionals) >= 2 or any(g for _, g in positionals):
+            return REFUSAL.format(command=command.strip()[:400])
+    return None
+
+
+def _main() -> int:
+    try:
+        payload = json.load(sys.stdin)
+    except (json.JSONDecodeError, ValueError):
+        print("jsontoolgate: could not read the hook payload as JSON — allowing, unguarded",
+              file=sys.stderr)
+        return 0
+    if payload.get("tool_name") != "Bash":
+        return 0
+    refusal = verdict((payload.get("tool_input") or {}).get("command", ""))
+    if refusal is None:
+        return 0
+    print(refusal, file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(_main())

@@ -2,12 +2,12 @@
   {
     "claim": "proof test_orient_probes_report_to_the_watch.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-20T17:22:40",
+    "date": "2026-12-21T04:02:58",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 10.18,
+      "wall_s": 11.856,
       "stdout_tail": "  PASS  test_every_standing_orient_probe_posts_watch\n  PASS  test_every_standing_orient_spec_names_the_receiver\n  PASS  test_orient_probes_report_to_the_watch\ngreen — every standing orient probe reports {ticket, holds, finding} to the watch verb",
       "stderr_tail": "",
       "teeth_green": [
@@ -16,18 +16,28 @@
         "test_orient_probes_report_to_the_watch"
       ],
       "teeth_red": [],
-      "test": "test-e68106105908",
+      "test": "test-598cb78cbcd7",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
-        "dropped": 0,
-        "tables": [],
+        "dropped": 4,
+        "tables": [
+          "bus_proc_1130031_0401597226_delivery",
+          "bus_proc_1130031_0401597226",
+          "bus_proc_1131138_0402240522_delivery",
+          "bus_proc_1131138_0402240522"
+        ],
         "databases": {
           "cairn": {
-            "dropped": 0,
-            "tables": []
+            "dropped": 4,
+            "tables": [
+              "bus_proc_1130031_0401597226_delivery",
+              "bus_proc_1130031_0401597226",
+              "bus_proc_1131138_0402240522_delivery",
+              "bus_proc_1131138_0402240522"
+            ]
           },
           "cairn_testing": {
             "dropped": 0,
@@ -47,7 +57,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e68106105908",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-598cb78cbcd7",
       "source_fingerprint": "ce3ff9f7e68387ad1d1713db223a0e421819de4c7a39c661882b265c0b2e2aa6",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/orient/__init__.py",
@@ -80,7 +90,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-308380-lq0e3q7n/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-308380-i4ra2c_v/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -90,15 +100,15 @@
         "scratch": {
           "measured": true,
           "bytes": 610287719,
-          "disk_bytes": 725803008,
+          "disk_bytes": 725798912,
           "entries": 49106,
           "builds": 1,
-          "reuses": 944
+          "reuses": 2551
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e68106105908/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-598cb78cbcd7/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

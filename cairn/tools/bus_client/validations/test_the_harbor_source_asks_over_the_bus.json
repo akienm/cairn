@@ -2,14 +2,14 @@
   {
     "claim": "proof test_the_harbor_source_asks_over_the_bus.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-20T19:52:20",
+    "date": "2026-12-21T05:37:44",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 16.704,
+      "wall_s": 14.02,
       "stdout_tail": "  PASS  test_the_sieve_names_a_planted_harbor_breach  — found [('cairn/tools/bus_client/planted.py', 1, 'cairn/devices/codemother/machines/harbor_master')]\n  PASS  test_no_breach_from_bus_client_lands_on_harbor_master  — 0 breach(es) in all; these: \n  PASS  test_bus_client_names_no_harbor_master_module\n  PASS  test_the_source_asks_get_traffic_and_raises_a_refusal  — asked [{'sender': 'bus_client', 'to': 'harbor_master', 'verb': 'get', 'why': \"the harbor's traffic image, asked of its owner over the bus\", 'body': {'what': 'traffic'}}]; got {'gates': [], 'at_anchor': [], 'berthed': [], 'counts': {'fleet': 0}}; refusal raised \"harbor_master refused get traffic: no view 'traffic'\"\n  PASS  test_the_live_source_answers_a_traffic_image  — keys ['at_anchor', 'berthed', 'counts', 'gates']\n\nGREEN",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-683020-2i8t1ptp outlived its run under pid 683026 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-683020-2i8t1ptp --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-683020-xyf3z937 outlived its run under pid 683051 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-1184435-rrhdvr5j outlived its run under pid 1184441 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-1184435-rrhdvr5j --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-1184435-1hyn1adn outlived its run under pid 1184466 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
         "test_the_sieve_names_a_planted_harbor_breach",
         "test_no_breach_from_bus_client_lands_on_harbor_master",
@@ -18,7 +18,7 @@
         "test_the_live_source_answers_a_traffic_image"
       ],
       "teeth_red": [],
-      "test": "test-7a710100f389",
+      "test": "test-4011f56fd0e7",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -49,18 +49,18 @@
       },
       "killed": [
         {
-          "pid": 683074,
+          "pid": 1184495,
           "cmdline": "/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /home/akien/.cairn/devices/cairn/machines/bus/0 --scratch",
           "signal": "TERM"
         },
         {
-          "pid": 683099,
+          "pid": 1184513,
           "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
           "signal": "TERM"
         }
       ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-7a710100f389",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-4011f56fd0e7",
       "source_fingerprint": "f9c0d9d6a82fb4099fd4beedcdfcb6b3c119a3dad78b7bacd58eb9720ce566fd",
       "fingerprint_closure": [
         "cairn/tools/bus_client/__init__.py",
@@ -71,8 +71,8 @@
         "cairn/tools/bus_client/tls.py"
       ],
       "reached": {
-        "cairn/devices/cairn": "0e01549ffd2169b14e82dfc2b28f7cdcb94d1195ebc9631d6b5740a0711e9721",
-        "cairn/devices/cairn/machines/bus": "1216a1d704e060ad51b86e9e3c4ebb859a62913b579598c788820ba52f1f2a4b",
+        "cairn/devices/cairn": "06cbb99e55850f40efc5351ad69b992c140c3019f16cec2e545075921e17f249",
+        "cairn/devices/cairn/machines/bus": "e1d11d30cb353488642d8cd5333394b9513e847b162ab43fc03644af03e6cb7d",
         "cairn/devices/cairn/machines/ground_loop": "8358c324256b64ce0585380a1e9769862fd8b118e7ecb7a51e45fcdc36baf786",
         "cairn/devices/cairn/machines/sleep_cycle": "dab8fd3139353148423fc0ff47c2762b3effe9990bbb236c7cb7c55e3ef38a39",
         "cairn/devices/cairn/tools/scratch_bus": "0d7a30d2e078d1f71494d1b505c0a2247ae58c4ebe40a7a13a7d2b58a1c40daa",
@@ -108,7 +108,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-308380-3rzwt2u_/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-308380-2o2p3mym/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 20,
@@ -122,32 +122,32 @@
             "devices/cairn/machines/bus/0/stops.jsonl",
             "devices/harbor_master/0/last_known.json",
             "logs/bus.log",
-            "logs/bus/0/20261221.025211.644483.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261221.025211.913302.BusDevice.post.json",
-            "logs/bus/0/20261221.025213.474341.BusDevice.post.json",
-            "logs/bus/0/20261221.025213.508320.BusDevice.post.json",
-            "logs/bus/0/20261221.025215.115323.BusDevice.post.json",
-            "logs/bus/0/20261221.025215.115601.BusDevice.delivered.json",
-            "logs/bus/0/20261221.025215.120829.BusDevice.delivered.json",
+            "logs/bus/0/20261221.123736.243840.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261221.123736.381502.BusDevice.post.json",
+            "logs/bus/0/20261221.123737.857049.BusDevice.post.json",
+            "logs/bus/0/20261221.123737.890350.BusDevice.post.json",
+            "logs/bus/0/20261221.123739.533196.BusDevice.post.json",
+            "logs/bus/0/20261221.123739.533491.BusDevice.delivered.json",
+            "logs/bus/0/20261221.123739.538180.BusDevice.delivered.json",
             "logs/ground_loop_nohup.log",
-            "logs/harbor_master/0/20261221.025215.075726.HarborMasterDevice.reconciled.json",
-            "logs/harbor_master/0/20261221.025215.118420.HarborMasterShim.clear_trouble.json",
-            "logs/harbor_master/0/20261221.025215.119267.HarborMasterShim.clear_trouble.json"
+            "logs/harbor_master/0/20261221.123739.495149.HarborMasterDevice.reconciled.json",
+            "logs/harbor_master/0/20261221.123739.536285.HarborMasterShim.clear_trouble.json",
+            "logs/harbor_master/0/20261221.123739.537087.HarborMasterShim.clear_trouble.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 610313502,
+          "bytes": 610313520,
           "disk_bytes": 725872640,
           "entries": 49121,
           "builds": 1,
-          "reuses": 1334
+          "reuses": 2853
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-7a710100f389/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-4011f56fd0e7/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

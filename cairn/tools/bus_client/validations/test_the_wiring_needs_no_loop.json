@@ -2,12 +2,12 @@
   {
     "claim": "proof test_the_wiring_needs_no_loop.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-20T19:53:07",
+    "date": "2026-12-21T05:38:30",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 1.0,
+      "wall_s": 0.985,
       "stdout_tail": "the wiring needs no loop\n  ok   the three faces never import the old loop module\n         -> rc=0 stdout=['ABSENT', 'ERRORS []'] stderr=\n  ok   connect_system's roster lists exactly the deviceness members\n         -> missing=[] extra=[]\n  ok   reach of the heartbeat's own shim answers a request\n         -> body keys=['age_s', 'record', 'reports', 'up']\n  ok   the web server's start holds no heartbeat shim of its own\n         -> rc=0 ['HELD []'] stderr=\n  ok   teeth 1, 2, 3 and 5 hold over main, with no stays-gone tooth among them\n         -> teeth run ['1', '2', '3', '5']; failures 0\n\nGREEN — no private loop, the roster is deviceness, reach answers.",
       "stderr_tail": "",
       "teeth_green": [
@@ -18,7 +18,7 @@
         "teeth 1, 2, 3 and 5 hold over main, with no stays-gone tooth among them"
       ],
       "teeth_red": [],
-      "test": "test-761f83ef5fda",
+      "test": "test-eaeed5f16515",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -49,18 +49,18 @@
       },
       "killed": [
         {
-          "pid": 683400,
+          "pid": 1184802,
           "cmdline": "/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /home/akien/.cairn/devices/cairn/machines/bus/0 --scratch",
           "signal": "TERM"
         },
         {
-          "pid": 683428,
+          "pid": 1184830,
           "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
           "signal": "TERM"
         }
       ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-761f83ef5fda",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-eaeed5f16515",
       "source_fingerprint": "af04a731cdb26612d3fe11cab567cb4af28d3c9e5edd11385ff29f7e12fc6ed7",
       "fingerprint_closure": [
         "cairn/tools/bus_client/__init__.py",
@@ -71,8 +71,8 @@
         "cairn/tools/bus_client/tls.py"
       ],
       "reached": {
-        "cairn/devices/cairn": "0e01549ffd2169b14e82dfc2b28f7cdcb94d1195ebc9631d6b5740a0711e9721",
-        "cairn/devices/cairn/machines/bus": "1216a1d704e060ad51b86e9e3c4ebb859a62913b579598c788820ba52f1f2a4b",
+        "cairn/devices/cairn": "06cbb99e55850f40efc5351ad69b992c140c3019f16cec2e545075921e17f249",
+        "cairn/devices/cairn/machines/bus": "e1d11d30cb353488642d8cd5333394b9513e847b162ab43fc03644af03e6cb7d",
         "cairn/devices/cairn/machines/ground_loop": "8358c324256b64ce0585380a1e9769862fd8b118e7ecb7a51e45fcdc36baf786",
         "cairn/devices/cairn/machines/sleep_cycle": "dab8fd3139353148423fc0ff47c2762b3effe9990bbb236c7cb7c55e3ef38a39",
         "cairn/devices/db_domain": "009f2de1ff9d4c5a3e2773d1bf62a3761e32c6bace9533fa4cf44381b16a8b73",
@@ -94,7 +94,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-308380-lztq9d33/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-308380-xps0thi3/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 20,
@@ -108,32 +108,32 @@
             "devices/cairn/machines/bus/0/stops.jsonl",
             "devices/librarian/0/last_known.json",
             "logs/bus.log",
-            "logs/bus/0/20261221.025302.488250.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261221.025302.658586.BusDevice.post.json",
-            "logs/bus/0/20261221.025302.694023.BusDevice.post.json",
-            "logs/bus/0/20261221.025302.695727.BusDevice.post.json",
-            "logs/bus/0/20261221.025302.695901.BusDevice.delivered.json",
-            "logs/bus/0/20261221.025302.699209.BusDevice.delivered.json",
-            "logs/bus/0/20261221.025302.956483.BusDevice.post.json",
-            "logs/cairn/0/20261221.025302.695324.CairnDevice.beat_answered.json",
-            "logs/cairn/0/20261221.025302.698436.CairnShim.clear_trouble.json",
-            "logs/cairn/0/20261221.025302.698920.CairnShim.clear_trouble.json",
+            "logs/bus/0/20261221.123825.909589.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261221.123826.115170.BusDevice.post.json",
+            "logs/bus/0/20261221.123826.153184.BusDevice.post.json",
+            "logs/bus/0/20261221.123826.154919.BusDevice.post.json",
+            "logs/bus/0/20261221.123826.155105.BusDevice.delivered.json",
+            "logs/bus/0/20261221.123826.158333.BusDevice.delivered.json",
+            "logs/bus/0/20261221.123826.433232.BusDevice.post.json",
+            "logs/cairn/0/20261221.123826.154513.CairnDevice.beat_answered.json",
+            "logs/cairn/0/20261221.123826.157594.CairnShim.clear_trouble.json",
+            "logs/cairn/0/20261221.123826.158088.CairnShim.clear_trouble.json",
             "logs/ground_loop_nohup.log"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 610307988,
+          "bytes": 610308003,
           "disk_bytes": 725868544,
           "entries": 49121,
           "builds": 1,
-          "reuses": 1338
+          "reuses": 2857
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-761f83ef5fda/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-eaeed5f16515/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

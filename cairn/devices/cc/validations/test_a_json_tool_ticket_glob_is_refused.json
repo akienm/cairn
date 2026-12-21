@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_a_json_tool_ticket_glob_is_refused.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-21T10:17:01",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-21T10:24:30",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.132,
+      "wall_s": 0.129,
       "stdout_tail": "  ok   test_a_glob_or_multi_path_json_tool_read_is_refused\n  ok   test_a_single_file_read_passes\n  ok   test_the_settings_registration_resolves_to_the_gate\n\nGREEN — 3/3",
       "stderr_tail": "",
       "teeth_green": [
@@ -16,7 +16,7 @@
         "test_the_settings_registration_resolves_to_the_gate"
       ],
       "teeth_red": [],
-      "test": "test-ef458b43ed4c",
+      "test": "test-2564cd7a482c",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -36,21 +36,24 @@
         }
       },
       "conditions": {
-        "proof": "5814800e60a6e753251745a6867e41b48e43186efe6239a8802fca13e3d8aace",
+        "proof": "ba3d3c4ef9ffd1dede0674ddf8c0154cfdac685afeb50ebb66fe6e920d382b62",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-ef458b43ed4c",
-      "source_fingerprint": "7ec1295448c3f5cdff820dec96924e751faa50d1207a03d9eb0fdffea4b2b1b0",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2564cd7a482c",
+      "scans": [
+        ".claude/settings.json"
+      ],
+      "source_fingerprint": "5f7939596d4ede4cce47420f78978d0038b6c47dea6fc4a1b19a80245b72285f",
       "fingerprint_closure": [
+        ".claude/settings.json",
         "cairn/devices/cc/0/bin/jsontoolgate",
         "cairn/devices/cc/proofs/test_a_json_tool_ticket_glob_is_refused.py"
       ],
@@ -60,7 +63,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1431131-l25er_sl/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1442705-0fnily66/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -69,59 +72,22 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 606715285,
-          "disk_bytes": 722288640,
-          "entries": 49143,
+          "bytes": 606790767,
+          "disk_bytes": 722407424,
+          "entries": 49157,
           "builds": 1,
           "reuses": 0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-ef458b43ed4c/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2564cd7a482c/sealed"
       },
-      "reseal_ruling": "c515a40a68da",
-      "reseal_closed": {
-        "proof_sha256": "85a4c20a29063226d09c7cf51a74c5501763afb55125ece80fe87f5566fd11a2",
-        "opened": "2026-12-20T09:29:25",
-        "last_red": "2026-12-20T09:29:25",
-        "passes": 1,
-        "rung": 3,
-        "trouble": "seal-red-cairn-devices-cc-proofs-test-a-json-tool-ticket-glob-is-refused",
-        "ruling": null,
-        "closed_at": "2026-12-21T10:17:01",
-        "closed_by": "cairn test --seal",
-        "closed_proof_sha256": "5814800e60a6e753251745a6867e41b48e43186efe6239a8802fca13e3d8aace"
-      },
-      "conditions_moved": {
-        "notified": "n-ca31fb1b44ec",
-        "changed": [
-          "env",
-          "proof"
-        ]
-      },
-      "hollow": {
+      "hollow_voided": {
         "c515a40a68da": {
-          "cairn/devices/cc/0/bin/jsontoolgate": [
-            "test_a_glob_or_multi_path_json_tool_read_is_refused",
-            "test_a_single_file_read_passes"
-          ],
-          ".claude/settings.json": [
-            "test_the_settings_registration_resolves_to_the_gate"
-          ]
-        }
-      },
-      "hollow_fingerprint": {
-        "c515a40a68da": "7ec1295448c3f5cdff820dec96924e751faa50d1207a03d9eb0fdffea4b2b1b0"
-      },
-      "hollow_anchor": {
-        "c515a40a68da": {
-          "anchor_rule": "journal",
-          "anchor_journal": "62388912b147bb998769bf97e937ea63443fc00a",
-          "anchor_first_build": "1dcd9be3c1d986946e312b6606cbe309c757d36e",
-          "commit": "62388912b147bb998769bf97e937ea63443fc00a",
-          "verdict": "green",
-          "reasons": []
+          "seal_fingerprint": "7ec1295448c3f5cdff820dec96924e751faa50d1207a03d9eb0fdffea4b2b1b0",
+          "reading_fingerprint": "7ec1295448c3f5cdff820dec96924e751faa50d1207a03d9eb0fdffea4b2b1b0",
+          "new_fingerprint": "5f7939596d4ede4cce47420f78978d0038b6c47dea6fc4a1b19a80245b72285f"
         }
       }
     },

@@ -36,6 +36,7 @@ from pathlib import Path
 _REPO_ROOT = Path(__file__).resolve().parents[4]
 _GATE = _REPO_ROOT / "cairn" / "devices" / "cc" / "0" / "bin" / "jsontoolgate"
 _SETTINGS = _REPO_ROOT / ".claude" / "settings.json"
+SCANS = [".claude/settings.json"]
 
 PROVES = {"c515a40a68da": {
     "1": "test_a_glob_or_multi_path_json_tool_read_is_refused",

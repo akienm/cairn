@@ -1,0 +1,103 @@
+[
+  {
+    "claim": "proof test_fleet_scratch_stays_off_akiens_dir.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-22T06:53:04",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.079,
+      "stdout_tail": "  FAIL  test_stray_checkouts_names_each_container_outermost_only: scratch.stray_checkouts does not exist\n  FAIL  test_sweep_strays_moves_only_the_quiet_unheld_unregistered_ones: scratch.sweep_strays does not exist\n  FAIL  test_fleet_scratch_berths_under_the_holders_tool_state: scratch.fleet_scratch does not exist\n  FAIL  test_the_probe_carries_the_strays_and_moves_nothing: the probe /home/akien/dev/src/cairn/cairn/tools/scratch/probes/fleet_scratch_stays_off_akiens_dir.py does not exist\n  FAIL  test_outline_17_21_names_the_fleet_sessions_and_the_quiet_sweep: 17.21 does not name the fleet sessions as users: \"scratch: a proof's throwaway temp dirs and worktrees, cleaned up by the door. WHY: a run must leave nothing behind (4.3.1.7). USERS: the tester.\"",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "test_stray_checkouts_names_each_container_outermost_only",
+        "test_sweep_strays_moves_only_the_quiet_unheld_unregistered_ones",
+        "test_fleet_scratch_berths_under_the_holders_tool_state",
+        "test_the_probe_carries_the_strays_and_moves_nothing",
+        "test_outline_17_21_names_the_fleet_sessions_and_the_quiet_sweep"
+      ],
+      "test": "test-e33483b85b73",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "710b64d8db080e2f06c1d96d93d76734385acfd0be541b0eecf48ab2c4efe7b5",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e33483b85b73",
+      "source_fingerprint": "21cd4d2b7308898b27c58ad4665b0449698aed5af4e71b417632ee5282bbd8e5",
+      "fingerprint_closure": [
+        "cairn/tools/scratch/__init__.py",
+        "cairn/tools/scratch/proofs/test_fleet_scratch_stays_off_akiens_dir.py",
+        "cairn/tools/scratch/scratch.py"
+      ],
+      "reached": {
+        "cairn/devices/tester": "1e233efdcb6f99c65b6aaf072fcdcf05258c79e32c23d1bbfcb004cf2a2f6f3b",
+        "cairn/tools/base": "14fab68737dcb86d9854e2c6b6767c8febf18f268b7560791e7bd71f01db9749",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2321747-x3qoxjcd/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 607534166,
+          "disk_bytes": 723689472,
+          "entries": 49339,
+          "builds": 1,
+          "reuses": 2,
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e33483b85b73/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "710b64d8db080e2f06c1d96d93d76734385acfd0be541b0eecf48ab2c4efe7b5",
+        "opened": "2026-12-22T06:53:04",
+        "last_red": "2026-12-22T06:53:04",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-tools-scratch-proofs-test-fleet-scratch-stays-off-akiens-dir",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

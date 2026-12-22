@@ -1,14 +1,14 @@
 [
   {
     "claim": "proof test_a_flat_proves_is_refused_before_its_first_seal.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-21T18:13:06",
+    "caller": "cairn test",
+    "date": "2026-12-21T18:48:31",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.502,
-      "stdout_tail": ".\n  ok   test_a_flat_proves_is_refused_and_writes_no_seal\n.\n  ok   test_a_keyed_proves_seals_as_before\n.\n  ok   test_declared_answers_as_it_does_today\n                                                                      [100%]\n3 passed in 0.09s",
+      "wall_s": 0.442,
+      "stdout_tail": ".\n  ok   test_a_flat_proves_is_refused_and_writes_no_seal\n.\n  ok   test_a_keyed_proves_seals_as_before\n.\n  ok   test_declared_answers_as_it_does_today\n                                                                      [100%]\n3 passed in 0.08s",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_flat_proves_is_refused_and_writes_no_seal",
@@ -16,7 +16,7 @@
         "test_declared_answers_as_it_does_today"
       ],
       "teeth_red": [],
-      "test": "test-24d48635bd2b",
+      "test": "test-fbcd573f1f5c",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -42,12 +42,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-24d48635bd2b",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-fbcd573f1f5c",
       "source_fingerprint": "01abd8fee0ee4ef1789bb11b3c298263dbdcc5959935d83315d4298a34ed9d69",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
@@ -78,7 +79,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1796978-8f1r98yk/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1831162-3lmu2770/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -87,11 +88,11 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 607164370,
-          "disk_bytes": 723054592,
-          "entries": 49257,
+          "bytes": 607272209,
+          "disk_bytes": 723202048,
+          "entries": 49265,
           "builds": 1,
-          "reuses": 2,
+          "reuses": 0,
           "refreshes": 0,
           "last_refresh_bytes": 0,
           "last_refresh_s": 0.0
@@ -99,19 +100,7 @@
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-24d48635bd2b/sealed"
-      },
-      "reseal_closed": {
-        "proof_sha256": "6f8c6d9d99667829bc248353987685d221c9713fb34d48b708e71b526bca4eb7",
-        "opened": "2026-12-21T18:07:02",
-        "last_red": "2026-12-21T18:07:02",
-        "passes": 1,
-        "rung": 3,
-        "trouble": "seal-red-cairn-devices-tester-proofs-test-a-flat-proves-is-refused-before-its-first-seal",
-        "ruling": null,
-        "closed_at": "2026-12-21T18:13:06",
-        "closed_by": "cairn test --reseal",
-        "closed_proof_sha256": "6f8c6d9d99667829bc248353987685d221c9713fb34d48b708e71b526bca4eb7"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-fbcd573f1f5c/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

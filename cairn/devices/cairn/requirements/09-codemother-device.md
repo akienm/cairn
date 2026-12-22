@@ -278,8 +278,10 @@
           caller (19.8). Akien's answer, open-a7512c680eee, 2026-12-14.
           - akienasus_cc_0
       - 9.4.2.3.8 A proof that cannot go red without its build (its hollow is
-        empty) stands only on Akien's answered approval, recorded as the hollow
-        reading and re-read at clearance; any other empty hollow is red.
+        empty) stands only on a recorded red-first pair (the declared tooth red
+        in the proof's seal before the fix, green after, open-3b931bbc451f) or
+        Akien's answered approval, recorded as the hollow reading and re-read at
+        clearance; any other empty hollow is red.
       - 9.4.2.3.9 A green no one vouched for still completes, and notifies the
         operator with the file, the diff and the rate.
     - 9.4.2.4 TOOLS: base, validation_store, proof_coverage, scratch, question,

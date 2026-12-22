@@ -242,6 +242,11 @@ def _hollow_run(args) -> int:
             readings = (finding.get("subject") or {}).get("readings")
             if readings:
                 anchor["subject"] = readings
+            # THE RED-FIRST PAIR rides the anchor when it was the measurement (ticket
+            # fd515be1da4b): the two commits a reader opens to see the tooth red, then green.
+            pair = (finding.get("subject") or {}).get("red_first_pair")
+            if pair:
+                anchor["red_first_pair"] = pair
             landed = record_hollow(str(REPO_ROOT / rel), finding["ticket"], reading, anchor=anchor)
             persisted += 1 if landed else 0
             if landed:

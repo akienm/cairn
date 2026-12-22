@@ -1,0 +1,95 @@
+[
+  {
+    "claim": "proof test_no_proof_under_the_proxy_runs_its_siblings.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-22T16:51:16",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.128,
+      "stdout_tail": "FAIL test_no_proof_under_the_proxy_runs_its_siblings: AssertionError: proofs under the proxy run their siblings (a gate, not a nest; Q#381): {'proofs/test_the_proxy_keeps_its_answers_in_a_tree_and_its_meter_in_the_log.py': ['line 507: subprocess.run([sys.executable, str(p)], cwd=str(_REPO_ROOT), capture_output=True, text=True, timeout=900)'], 'proofs/test_the_proxy_stands_at_its_outline_address.py': ['line 136: subprocess.run([sys.executable, str(p)], cwd=str(_REPO), capture_output=True, text=True, timeout=1800, env=env, stdin=su']}",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "test_no_proof_under_the_proxy_runs_its_siblings"
+      ],
+      "test": "test-f11b282e534f",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "048bc21e47a69102e6d29cd4e219b315bc26c693aca64a09efa2e76e775ab00d",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-f11b282e534f",
+      "source_fingerprint": "7e951c7d1f381a44fcb295873009c421ba7cfec697a7ba3dacb1af4b5d26eaee",
+      "fingerprint_closure": [
+        "cairn/devices/inferenceproxy/proofs/test_no_proof_under_the_proxy_runs_its_siblings.py"
+      ],
+      "reached": {
+        "cairn/devices/tester": "56b1674f4cd048f33fc3e1633184e6b44e6dd21dd9cb807ee285b81d08f033d4"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3005863-5xuexzp7/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 1937958442,
+          "disk_bytes": 2171441152,
+          "entries": 109374,
+          "builds": 1,
+          "reuses": 0,
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-f11b282e534f/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "048bc21e47a69102e6d29cd4e219b315bc26c693aca64a09efa2e76e775ab00d",
+        "opened": "2026-12-22T16:51:16",
+        "last_red": "2026-12-22T16:51:16",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-inferenceproxy-proofs-test-no-proof-under-the-proxy-runs-its-siblings",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

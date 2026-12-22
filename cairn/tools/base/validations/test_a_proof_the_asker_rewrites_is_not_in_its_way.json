@@ -2,19 +2,19 @@
   {
     "claim": "proof test_a_proof_the_asker_rewrites_is_not_in_its_way.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-22T10:18:23",
+    "date": "2026-12-22T10:30:06",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.133,
-      "stdout_tail": "FAIL test_a_red_proof_the_asker_writes_is_not_in_its_way: AssertionError: X rewrites comp/proofs/test_red_first.py, yet its red stands in X's way: [{'component': '/tmp/testing-ab70f1230215-own-way-scratch.4026531836-2735277-b_5un63i/repo/comp', 'proof': '/tmp/testing-ab70f1230215-own-way-scratch.4026531836-2735277-b_5un63i/repo/comp/proofs/test_red_first.py', 'ticket': '0ab70f123022'}]",
+      "returncode": 0,
+      "wall_s": 0.127,
+      "stdout_tail": "PASS test_a_red_proof_the_asker_writes_is_not_in_its_way",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_a_red_proof_the_asker_writes_is_not_in_its_way"
       ],
-      "test": "test-15a896d7542d",
+      "teeth_red": [],
+      "test": "test-9ed440324f6f",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -45,8 +45,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-15a896d7542d",
-      "source_fingerprint": "d52c8719027411de40ac22ef84fbfd254d52f6dfe2480797451ede702dd8af59",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-9ed440324f6f",
+      "source_fingerprint": "c1d3237290eb1e62357b0cdf14f6445103c512e1342c6327b934a36be37eeb8f",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
         "cairn/tools/base/diagnostic.py",
@@ -70,7 +70,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2735106-2e9wkq_e/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2741071-hwl8fdb3/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -79,28 +79,31 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 1937651609,
-          "disk_bytes": 2170994688,
-          "entries": 109319,
+          "bytes": 1937668570,
+          "disk_bytes": 2171006976,
+          "entries": 109321,
           "builds": 1,
-          "reuses": 0,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "reuses": 11,
+          "refreshes": 5,
+          "last_refresh_bytes": 2401,
+          "last_refresh_s": 2.436
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-15a896d7542d/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-9ed440324f6f/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "51b54bb23495fdaa4db2953fb079168864236e6b1ea8fc741ae8bf38e6b2406e",
         "opened": "2026-12-22T10:18:23",
         "last_red": "2026-12-22T10:18:23",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-tools-base-proofs-test-a-proof-the-asker-rewrites-is-not-in-its-way",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-22T10:30:06",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "51b54bb23495fdaa4db2953fb079168864236e6b1ea8fc741ae8bf38e6b2406e"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

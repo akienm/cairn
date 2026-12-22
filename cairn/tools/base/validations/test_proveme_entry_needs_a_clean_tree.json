@@ -2,14 +2,14 @@
   {
     "claim": "proof test_proveme_entry_needs_a_clean_tree.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-22T04:08:24",
+    "date": "2026-12-22T09:30:22",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 1.738,
-      "stdout_tail": ".\n  ok   test_dirt_in_cairn_outside_the_component_refuses_and_writes_nothing\n.\n  ok   test_dirt_only_in_the_commons_refuses_naming_it\n.\n  ok   test_both_trees_clean_cross_with_a_working_tree_clean_lane\n.\n  ok   test_a_dir_no_repo_holds_crosses_not_checked_with_no_lane\n                                                                     [100%]\n4 passed in 0.74s",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-2169018-ob3uckax outlived its run under pid 2169034 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-2169018-ob3uckax --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2169018-dz321e73 outlived its run under pid 2169060 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "wall_s": 2.013,
+      "stdout_tail": ".\n  ok   test_dirt_in_cairn_outside_the_component_refuses_and_writes_nothing\n.\n  ok   test_dirt_only_in_the_commons_refuses_naming_it\n.\n  ok   test_both_trees_clean_cross_with_a_working_tree_clean_lane\n.\n  ok   test_a_dir_no_repo_holds_crosses_not_checked_with_no_lane\n                                                                     [100%]\n4 passed in 0.88s",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-2671780-r9ke9nyc outlived its run under pid 2671813 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-2671780-r9ke9nyc --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2671780-g9mms1vv outlived its run under pid 2671838 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
         "test_dirt_in_cairn_outside_the_component_refuses_and_writes_nothing",
         "test_dirt_only_in_the_commons_refuses_naming_it",
@@ -17,7 +17,7 @@
         "test_a_dir_no_repo_holds_crosses_not_checked_with_no_lane"
       ],
       "teeth_red": [],
-      "test": "test-92b0552eb69a",
+      "test": "test-ee0cbc8f7d9f",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -43,13 +43,19 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-92b0552eb69a",
-      "source_fingerprint": "ba87e52450f536332e9642cea13b2e86ad00f26714e1901f3321adf706394428",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-ee0cbc8f7d9f",
+      "source_fingerprint": "010f359799961b8944fb9cc76d08fb53caa637cd884fd2443207d8f725164e05",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
         "cairn/tools/base/address.py",
@@ -77,7 +83,7 @@
       ],
       "reached": {
         "cairn/devices/cairn": "f5eaaaa31fb9d48c4380224820f3ed6312e5393d140786f8b9c226d4b65c8554",
-        "cairn/devices/cairn/machines/bus": "1216a1d704e060ad51b86e9e3c4ebb859a62913b579598c788820ba52f1f2a4b",
+        "cairn/devices/cairn/machines/bus": "3c29b376d138ebb36833997f4d75b1251622596b18237c3472166a08eac415ef",
         "cairn/devices/cairn/machines/ground_loop": "05e5693d95d42d9a0a6460d656f12895aae55b3273bffb616e885e8fec5cd2a4",
         "cairn/devices/cairn/machines/sleep_cycle": "dab8fd3139353148423fc0ff47c2762b3effe9990bbb236c7cb7c55e3ef38a39",
         "cairn/devices/cairn/tools/scratch_bus": "0d7a30d2e078d1f71494d1b505c0a2247ae58c4ebe40a7a13a7d2b58a1c40daa",
@@ -92,7 +98,7 @@
         "cairn/devices/recovery/tools/house_root": "025c8f21d811e32a8cc9a01d3b3a1a72ec3c690a94680a48832f99b19460b53f",
         "cairn/devices/system_rackmount": "73f38068b8a2aa4f14c5f37c6601f3dfb3e31ed012818ed87844c980b171fbf7",
         "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
-        "cairn/devices/tester": "b31205b4872c78a25723f3b40dd0e645eef4f35ff1eaa2a0a9ee8be3434e6173",
+        "cairn/devices/tester": "1e233efdcb6f99c65b6aaf072fcdcf05258c79e32c23d1bbfcb004cf2a2f6f3b",
         "cairn/machines/nest": "0ba00ab932837370ac12531c46e0fb7d0e954bf73841446308a9a374573a7de8",
         "cairn/tools/artifact": "dca0036f927ebc1c0bfae7c4d96b269084503a8cabe65a7f8acfc8a682d70f37",
         "cairn/tools/bus_client": "24e3348f0ad27c43f112f9d363658f943143fb8234f7837e48f2a319ce55ec88",
@@ -106,39 +112,39 @@
         "cairn/tools/orient": "8b7a92f967add79515a266724d53fdc572e0f27204f953d3aa26e1b8f5c5cf81",
         "cairn/tools/proof_coverage": "1843d777ded120af0f2ec4534dbf5bfc3edc60cc924c7ac05aa58ab88567f400",
         "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
-        "cairn/tools/scratch": "c12e1003932444963e46b54e87cedfd4183de98d8e24a0828cd42a151b8c5a93",
+        "cairn/tools/scratch": "4050e9cc53a673aba185ecefba157d4dccc4a649e696a4a4e36f5e35ece68189",
         "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1885411-wfklgarp/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2615765-6u9glu6o/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 3,
           "paths": [
             "logs/bus.log",
-            "logs/charter/0/20261222.110820.519184.charter_projector_append_entry.append_entry.json",
-            "logs/charter/0/20261222.110820.552537.charter_projector_append_entry.append_entry.json"
+            "logs/charter/0/20261222.163012.711991.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261222.163012.755416.charter_projector_append_entry.append_entry.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 607346070,
-          "disk_bytes": 723378176,
-          "entries": 49296,
+          "bytes": 1937596205,
+          "disk_bytes": 2170920960,
+          "entries": 109306,
           "builds": 1,
-          "reuses": 698,
-          "refreshes": 192,
+          "reuses": 18,
+          "refreshes": 17,
           "last_refresh_bytes": 2401,
-          "last_refresh_s": 1.013
+          "last_refresh_s": 2.386
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-92b0552eb69a/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-ee0cbc8f7d9f/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

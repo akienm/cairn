@@ -1514,6 +1514,10 @@ def red_first_in_the_way(ticket: str, *, repo=None, tickets_dir=None) -> list[di
     The components are the owner's directory and those holding ``bounds.in``. A proof stands in
     the way when its validation's last verdict is red, its ``PROVES`` names a ticket other than
     ``ticket``, and that ticket is not PROVED. A ticket whose plan cannot be found blocks nothing.
+    A proof ``ticket`` itself writes (named in its ``bounds.in`` or an outcome's ``writes_to``) is
+    never in its way (ticket ab70f1230215): its own build reseals that proof and its PROVED crossing
+    reads it again, so it is no block knowable before BUILDME. Measured 2026-12-22: 607be82223f4
+    parked behind f942a413f26d on proofs only 607b's deleted teeth redded, a one-way deadlock.
     Measured 2026-12-16: b346504188e2 built and sealed whole, then its PROVED crossing was refused
     on 1ca434d1d73e's red-first proof in a component it writes — a block knowable before BUILDME.
     """
@@ -1531,12 +1535,17 @@ def red_first_in_the_way(ticket: str, *, repo=None, tickets_dir=None) -> list[di
     paths = list(bounds.get("in") or []) if isinstance(bounds, dict) else []
     owning = str(doc.get("owning_intention") or "")
     comps = _components_holding(([owning] if owning else []) + paths, repo)
+    writes = list(paths)
+    for o in doc.get("outcomes") if isinstance(doc.get("outcomes"), list) else []:
+        if isinstance(o, dict) and isinstance(o.get("writes_to"), list):
+            writes += [w for w in o["writes_to"] if isinstance(w, str)]
+    own = {(repo / w).resolve() for w in writes if w}
     out: list[dict] = []
     for comp in comps:
         vdir = comp / "validations"
         for v in sorted(vdir.glob("*.json")) if vdir.is_dir() else []:
             proof = comp / "proofs" / (v.stem + ".py")
-            if not proof.is_file():
+            if not proof.is_file() or proof.resolve() in own:
                 continue
             try:
                 entries = _json.loads(v.read_text(encoding="utf-8"))

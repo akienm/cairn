@@ -2,24 +2,23 @@
   {
     "claim": "proof test_a_dropped_scratch_name_cannot_be_reborn.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-21T08:13:06",
+    "date": "2026-12-22T01:37:57",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 1.214,
-      "stdout_tail": "  ok   test_the_scratch_row_is_written_before_the_table\n  ok   test_a_dropped_family_leaves_tombstones_the_live_readers_do_not_see\n  ok   test_a_create_after_the_drop_is_refused_and_leaves_nothing\n  RED  test_a_table_standing_under_a_dead_minters_tombstone_is_swept: AssertionError: \n  ok   test_a_dead_minters_bare_tombstone_is_reaped_and_a_live_ones_survives\nRED - 4/5 teeth",
+      "returncode": 0,
+      "wall_s": 0.924,
+      "stdout_tail": "  ok   test_the_scratch_row_is_written_before_the_table\n  ok   test_a_dropped_family_leaves_tombstones_the_live_readers_do_not_see\n  ok   test_a_create_after_the_drop_is_refused_and_leaves_nothing\n  ok   test_a_table_standing_under_a_dead_minters_tombstone_is_swept\n  ok   test_a_dead_minters_bare_tombstone_is_reaped_and_a_live_ones_survives\nGREEN - 5/5 teeth",
       "stderr_tail": "",
       "teeth_green": [
         "test_the_scratch_row_is_written_before_the_table",
         "test_a_dropped_family_leaves_tombstones_the_live_readers_do_not_see",
         "test_a_create_after_the_drop_is_refused_and_leaves_nothing",
+        "test_a_table_standing_under_a_dead_minters_tombstone_is_swept",
         "test_a_dead_minters_bare_tombstone_is_reaped_and_a_live_ones_survives"
       ],
-      "teeth_red": [
-        "test_a_table_standing_under_a_dead_minters_tombstone_is_swept"
-      ],
-      "test": "test-62893028f4c2",
+      "teeth_red": [],
+      "test": "test-d46bc0a721b0",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -50,7 +49,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-62893028f4c2",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d46bc0a721b0",
       "source_fingerprint": "2c8adf4fc848a91570b759e04819f0d44071aa88559114506890bd9cfcff2a4a",
       "fingerprint_closure": [
         "cairn/devices/db_domain/tools/client/__init__.py",
@@ -59,13 +58,13 @@
       ],
       "reached": {
         "cairn/devices/db_domain": "009f2de1ff9d4c5a3e2773d1bf62a3761e32c6bace9533fa4cf44381b16a8b73",
-        "cairn/devices/tester": "b5a422afa1491972b08eb551c20f81f7cd8452481a8f6ee2509b2de40039e0cf",
+        "cairn/devices/tester": "9aaf380381810d200acbc6869e22b12ecc1340bbf1e28759242fe1f02dd49d35",
         "cairn/tools/base": "cbb770bdcc7b36ad573b0abb7c44878e81f9be4aedfdd7353f06188197afa712"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-308380-zrei7mvn/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1885411-rvg7mp5e/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -74,25 +73,31 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 610287719,
-          "disk_bytes": 725803008,
-          "entries": 49106,
+          "bytes": 607315166,
+          "disk_bytes": 723341312,
+          "entries": 49290,
           "builds": 1,
-          "reuses": 3223
+          "reuses": 327,
+          "refreshes": 88,
+          "last_refresh_bytes": 2400,
+          "last_refresh_s": 1.004
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-62893028f4c2/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d46bc0a721b0/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "c72ed1de39df1cc113dbfd78ad2783a44dbda7a46698dc38f57ff558221a8e94",
         "opened": "2026-12-21T08:18:49",
         "last_red": "2026-12-21T08:18:49",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-db-domain-tools-client-proofs-test-a-dropped-scratch-name-cannot-be-reborn",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-22T01:37:57",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "c72ed1de39df1cc113dbfd78ad2783a44dbda7a46698dc38f57ff558221a8e94"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

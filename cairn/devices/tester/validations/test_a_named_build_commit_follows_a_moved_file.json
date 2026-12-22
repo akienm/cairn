@@ -1,27 +1,25 @@
 [
   {
     "claim": "proof test_a_named_build_commit_follows_a_moved_file.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-21T19:35:36",
+    "caller": "cairn test",
+    "date": "2026-12-21T20:01:02",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 1.925,
-      "stdout_tail": "                                     \"sub_problems\": [{\"what\": \"moved\", \"kind\": \"build\",\n>                                                      \"writes_to\": _fixture_87a7()[:1]}]}))\n                                                                    ^^^^^^^^^^^^^^^\n\ntest_a_named_build_commit_follows_a_moved_file.py:192: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def _fixture_87a7() -> list[str]:\n        from cairn.devices.tester.hollow import COMMONS\n        from cairn.tools.base.ticket_file import plans, read_ticket\n>       t = read_ticket(next(p for p in plans(Path(COMMONS) / \"tickets\")\n                             if p.name.startswith(f\"{_FIXTURE_TICKET}-\")))\nE       StopIteration\n\ntest_a_named_build_commit_follows_a_moved_file.py:144: StopIteration\n=========================== short test summary info ============================\nFAILED test_a_named_build_commit_follows_a_moved_file.py::test_the_live_87a7_build_anchors_at_its_parent\nFAILED test_a_named_build_commit_follows_a_moved_file.py::test_off_the_charting_box_the_fixture_anchors_87a7\nFAILED test_a_named_build_commit_follows_a_moved_file.py::test_a_berth_that_moved_from_the_fixture_reds\n3 failed, 3 passed in 0.87s",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-1899756-mz3uv4p4 outlived its run under pid 1899791 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-1899756-mz3uv4p4 --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-1899756-nevf9tct outlived its run under pid 1899815 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "returncode": 0,
+      "wall_s": 6.259,
+      "stdout_tail": ".\n  ok   test_a_build_on_the_moved_file_anchors_at_its_parent\n.\n  ok   test_a_commit_touching_neither_path_still_refuses_naming_it\n.\n  ok   test_a_commit_on_the_charted_path_is_still_accepted\n.\n  ok   test_the_live_87a7_build_anchors_at_its_parent\n.\n  ok   test_off_the_charting_box_the_fixture_anchors_87a7\n.\n  ok   test_a_berth_that_moved_from_the_fixture_reds\n                                                                   [100%]\n6 passed in 4.11s",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-1921198-e5i2mp16 outlived its run under pid 1921234 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-1921198-e5i2mp16 --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-1921198-8oltv_3g outlived its run under pid 1921257 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
         "test_a_build_on_the_moved_file_anchors_at_its_parent",
         "test_a_commit_touching_neither_path_still_refuses_naming_it",
-        "test_a_commit_on_the_charted_path_is_still_accepted"
-      ],
-      "teeth_red": [
+        "test_a_commit_on_the_charted_path_is_still_accepted",
         "test_the_live_87a7_build_anchors_at_its_parent",
         "test_off_the_charting_box_the_fixture_anchors_87a7",
-        "test_a_berth_that_moved_from_the_fixture_reds",
-        "test_a_named_build_commit_follows_a_moved_file"
+        "test_a_berth_that_moved_from_the_fixture_reds"
       ],
-      "test": "test-07c12bad7b82",
+      "teeth_red": [],
+      "test": "test-edadf626a2ba",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -53,12 +51,13 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "45c7a5473c96",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-07c12bad7b82",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-edadf626a2ba",
       "source_fingerprint": "501f79cd397dbc1b4254a732a297cbcce014d1447879f5b5d2359b7776040018",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
@@ -94,6 +93,7 @@
         "cairn/tools/import_sieve": "24affc98c2661117eee57acc913d97ef89ea948b25788401a1c705e61ffc9f11",
         "cairn/tools/inspect_wire": "26e1fa5239e35e3d4f0248385ffa803c713b52ff83a76880ca2b6d9557d970e6",
         "cairn/tools/orient": "8b7a92f967add79515a266724d53fdc572e0f27204f953d3aa26e1b8f5c5cf81",
+        "cairn/tools/plan_writes": "62c869026082a51ffd379261f675f29c0238c56a53cc0968d480e0858132fab0",
         "cairn/tools/proof_coverage": "1843d777ded120af0f2ec4534dbf5bfc3edc60cc924c7ac05aa58ab88567f400",
         "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
         "cairn/tools/scratch": "c12e1003932444963e46b54e87cedfd4183de98d8e24a0828cd42a151b8c5a93",
@@ -103,7 +103,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1898163-jq1245st/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1921166-gvk433wa/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -114,28 +114,37 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 607315703,
-          "disk_bytes": 723300352,
-          "entries": 49283,
+          "bytes": 607316930,
+          "disk_bytes": 723312640,
+          "entries": 49285,
           "builds": 1,
-          "reuses": 9,
-          "refreshes": 1,
-          "last_refresh_bytes": 2400,
-          "last_refresh_s": 0.981
+          "reuses": 0,
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-07c12bad7b82/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-edadf626a2ba/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "a13feaddb48f0b679c282ba8c5f7c8f277c3b9bb2399f36efa747225885ccf9f",
         "opened": "2026-12-21T19:35:36",
         "last_red": "2026-12-21T19:35:36",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-a-named-build-commit-follows-a-moved-file",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-21T20:01:02",
+        "closed_by": "cairn test --seal",
+        "closed_proof_sha256": "a13feaddb48f0b679c282ba8c5f7c8f277c3b9bb2399f36efa747225885ccf9f"
+      },
+      "conditions_moved": {
+        "notified": "n-e73ccebf4b13",
+        "changed": [
+          "env"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -1,27 +1,25 @@
 [
   {
     "claim": "proof test_the_hollow_skips_only_the_instrument.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-21T19:51:12",
+    "caller": "cairn test",
+    "date": "2026-12-21T20:03:27",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 1.648,
-      "stdout_tail": ".\n  ok   test_a_red_or_stale_seal_reds_the_standing_reader\n.\n  ok   test_the_standing_tooth_runs_no_proof\n                                                                   [100%]\n=================================== FAILURES ===================================\n__________________ test_the_standing_hollow_proofs_stay_green __________________\n\n    def test_the_standing_hollow_proofs_stay_green():\n        \"\"\"The named standing proofs each stand proven RIGHT NOW: read from their seals,\n        fingerprint included, never re-run (ticket 50987e27621c).\"\"\"\n        bad = _unproven(STANDING)\n>       assert not bad, \"a standing proof's seal does not stand: %s\" % bad\nE       AssertionError: a standing proof's seal does not stand: [('cairn/devices/tester/proofs/test_hollow.py', \"the seal on /home/akien/dev/src/wt-fd51/cairn/cairn/devices/tester/proofs/test_hollow.py is 'red', dated 2026-12-21T19:42:26 — the code was measured and it did not pass\"), ('cairn/devices/tester/proofs/test_the_hollow_anchor_ignores_instrument_commits.py', \"the seal on /home/akien/dev/src/wt-fd51/cairn/cairn/devices/tester/proofs/test_the_hollow_anchor_ignores_instrument_commits.py is 'red', dated 2026-12-21T19:48:58 — the code was measured and it did not pass\"), ('cairn/devices/tester/proofs/test_the_hollow_measures_the_repaired_build.py', \"the seal on /home/akien/dev/src/wt-fd51/cairn/cairn/devices/tester/proofs/test_the_hollow_measures_the_repaired_build.py is 'red', dated 2026-12-21T19:48:46 — the code was measured and it did not pass\")]\nE       assert not [('cairn/devices/tester/proofs/test_hollow.py', \"the seal on /home/akien/dev/src/wt-fd51/cairn/cairn/devices/tester/pr...ollow_measures_the_repaired_build.py is 'red', dated 2026-12-21T19:48:46 — the code was measured and it did not pass\")]\n\ntest_the_hollow_skips_only_the_instrument.py:222: AssertionError\n=========================== short test summary info ============================\nFAILED test_the_hollow_skips_only_the_instrument.py::test_the_standing_hollow_proofs_stay_green\n1 failed, 5 passed in 0.60s",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-1908368-pr4_i5f4 outlived its run under pid 1908386 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-1908368-pr4_i5f4 --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-1908368-cqr55huo outlived its run under pid 1908410 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "returncode": 0,
+      "wall_s": 1.861,
+      "stdout_tail": ".\n  ok   test_a_proof_the_build_wrote_that_is_not_the_instrument_is_measured\n.\n  ok   test_the_instrument_and_what_it_imports_are_still_skipped\n.\n  ok   test_a_build_of_only_the_instrument_still_measures_nothing\n.\n  ok   test_the_standing_hollow_proofs_stay_green\n.\n  ok   test_a_red_or_stale_seal_reds_the_standing_reader\n.\n  ok   test_the_standing_tooth_runs_no_proof\n                                                                   [100%]\n6 passed in 0.75s",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-1923495-oeq27rdm outlived its run under pid 1923514 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-1923495-oeq27rdm --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-1923495-c8xq6_lt outlived its run under pid 1923537 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
         "test_a_proof_the_build_wrote_that_is_not_the_instrument_is_measured",
         "test_the_instrument_and_what_it_imports_are_still_skipped",
         "test_a_build_of_only_the_instrument_still_measures_nothing",
+        "test_the_standing_hollow_proofs_stay_green",
         "test_a_red_or_stale_seal_reds_the_standing_reader",
         "test_the_standing_tooth_runs_no_proof"
       ],
-      "teeth_red": [
-        "test_the_standing_hollow_proofs_stay_green",
-        "test_the_hollow_skips_only_the_instrument"
-      ],
-      "test": "test-583c3d158088",
+      "teeth_red": [],
+      "test": "test-2432f545e85c",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -53,12 +51,13 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "45c7a5473c96",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-583c3d158088",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2432f545e85c",
       "source_fingerprint": "03f121ec2f55a1f4f8a48d0551bb7bbad83af465b3dc93081a3c1377616f714a",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
@@ -114,7 +113,7 @@
       ],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1898163-titkpd9e/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1923433-lt1mezc0/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -125,28 +124,37 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 607315698,
-          "disk_bytes": 723300352,
-          "entries": 49283,
+          "bytes": 607319338,
+          "disk_bytes": 723324928,
+          "entries": 49289,
           "builds": 1,
-          "reuses": 37,
-          "refreshes": 13,
-          "last_refresh_bytes": 2400,
-          "last_refresh_s": 0.989
+          "reuses": 0,
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-583c3d158088/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2432f545e85c/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "35d304a48fd878e4f27142f86d49ba3e98ebf0bab74cf0060ba4bab9676b0565",
         "opened": "2026-12-21T19:51:12",
         "last_red": "2026-12-21T19:51:12",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-the-hollow-skips-only-the-instrument",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-21T20:03:27",
+        "closed_by": "cairn test --seal",
+        "closed_proof_sha256": "35d304a48fd878e4f27142f86d49ba3e98ebf0bab74cf0060ba4bab9676b0565"
+      },
+      "conditions_moved": {
+        "notified": "n-38a7426d74e7",
+        "changed": [
+          "env"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

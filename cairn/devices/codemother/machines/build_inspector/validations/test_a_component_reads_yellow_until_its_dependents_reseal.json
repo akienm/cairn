@@ -2,13 +2,13 @@
   {
     "claim": "proof test_a_component_reads_yellow_until_its_dependents_reseal.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-21T07:04:01",
+    "date": "2026-12-21T23:58:48",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 9.406,
-      "stdout_tail": ".\n  ok   test_a_changed_component_waits_on_its_dependent\n.\n  ok   test_the_wait_ends_when_the_dependent_reseals\n.\n  ok   test_red_wins_and_yellow_changes_no_finding\n                                                                      [100%]\n3 passed in 8.98s",
+      "wall_s": 7.249,
+      "stdout_tail": ".\n  ok   test_a_changed_component_waits_on_its_dependent\n.\n  ok   test_the_wait_ends_when_the_dependent_reseals\n.\n  ok   test_red_wins_and_yellow_changes_no_finding\n                                                                      [100%]\n3 passed in 6.89s",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_changed_component_waits_on_its_dependent",
@@ -16,7 +16,7 @@
         "test_red_wins_and_yellow_changes_no_finding"
       ],
       "teeth_red": [],
-      "test": "test-688678716494",
+      "test": "test-55c2fc276813",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -47,7 +47,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-688678716494",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-55c2fc276813",
       "source_fingerprint": "17d5ff81cd322ef60e93635b67440efd1c42a2c244216ff0bbbfe1f873a9f1ef",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/build_inspector/__init__.py",
@@ -58,7 +58,7 @@
         "cairn/devices/codemother": "78381b548f711ed625ccc73a618440587739acca33d106817a7063f5f67864ac",
         "cairn/devices/system_rackmount": "7a352672cb2b6dc33aa8e8ec9637e15960bb343565d4decc89b9a39897c41e12",
         "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
-        "cairn/devices/tester": "b5a422afa1491972b08eb551c20f81f7cd8452481a8f6ee2509b2de40039e0cf",
+        "cairn/devices/tester": "9aaf380381810d200acbc6869e22b12ecc1340bbf1e28759242fe1f02dd49d35",
         "cairn/machines/nest": "0ba00ab932837370ac12531c46e0fb7d0e954bf73841446308a9a374573a7de8",
         "cairn/tools/base": "cbb770bdcc7b36ad573b0abb7c44878e81f9be4aedfdd7353f06188197afa712",
         "cairn/tools/chain": "9e0b7084fcf07baa5392b437a961dd082b29def6d146937ea67f23ef7810ce0b",
@@ -67,7 +67,7 @@
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
         "cairn/tools/import_sieve": "24affc98c2661117eee57acc913d97ef89ea948b25788401a1c705e61ffc9f11",
         "cairn/tools/orient": "8b7a92f967add79515a266724d53fdc572e0f27204f953d3aa26e1b8f5c5cf81",
-        "cairn/tools/proof_coverage": "fac475ab797971ee3a9228aa321204b58e66cf5cd10b8440ff755383023c50d7",
+        "cairn/tools/proof_coverage": "1843d777ded120af0f2ec4534dbf5bfc3edc60cc924c7ac05aa58ab88567f400",
         "cairn/tools/scratch": "c12e1003932444963e46b54e87cedfd4183de98d8e24a0828cd42a151b8c5a93",
         "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
         "cairn/tools/validation_store": "323bcc3e7edbe4317becf19736d9af288fa4e862cb8819b13286c5e3e4a792d2",
@@ -76,7 +76,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-308380-v46s0tqy/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1885411-p_ssrunc/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -85,16 +85,19 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 610287719,
-          "disk_bytes": 725803008,
-          "entries": 49106,
+          "bytes": 607315252,
+          "disk_bytes": 723345408,
+          "entries": 49290,
           "builds": 1,
-          "reuses": 3109
+          "reuses": 180,
+          "refreshes": 46,
+          "last_refresh_bytes": 2400,
+          "last_refresh_s": 0.811
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-688678716494/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-55c2fc276813/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_a_seal_reads_a_live_record_newer_than_the_pristine.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-21T16:25:35",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-22T02:28:41",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 61.126,
+      "wall_s": 61.166,
       "stdout_tail": "  PASS  test_a_swap_made_after_the_age_bound_carries_the_live_record\n  PASS  test_a_rebuild_leaves_the_old_copy_until_its_reader_is_done\ngreen — a late swap carries the live record, and a rebuild waits for its reader",
       "stderr_tail": "",
       "teeth_green": [
@@ -15,7 +15,7 @@
         "test_a_rebuild_leaves_the_old_copy_until_its_reader_is_done"
       ],
       "teeth_red": [],
-      "test": "test-2f1c2235eca1",
+      "test": "test-1b2ffd4aa47a",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -41,13 +41,12 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 300,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2f1c2235eca1",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1b2ffd4aa47a",
       "source_fingerprint": "fe2433f3e2d48b4cbe9c9bbd27044ebafd52800a49c2bdc3d53a7b9f903a77bf",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
@@ -56,7 +55,7 @@
         "cairn/devices/tester/reach/sitecustomize.py"
       ],
       "reached": {
-        "cairn/devices/system_rackmount": "7a352672cb2b6dc33aa8e8ec9637e15960bb343565d4decc89b9a39897c41e12",
+        "cairn/devices/system_rackmount": "73f38068b8a2aa4f14c5f37c6601f3dfb3e31ed012818ed87844c980b171fbf7",
         "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
         "cairn/tools/base": "cbb770bdcc7b36ad573b0abb7c44878e81f9be4aedfdd7353f06188197afa712",
         "cairn/tools/data_recorder": "b19ea32c160d91e158b40899f2d423aef3890952532c84fd309877cbdd203e71",
@@ -68,7 +67,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1709086-3c3ziau_/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1885411-7u50fgd2/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -77,39 +76,19 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 607079617,
-          "disk_bytes": 722911232,
-          "entries": 49231,
+          "bytes": 607315166,
+          "disk_bytes": 723333120,
+          "entries": 49290,
           "builds": 1,
-          "reuses": 0,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "reuses": 453,
+          "refreshes": 125,
+          "last_refresh_bytes": 2400,
+          "last_refresh_s": 1.02
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2f1c2235eca1/sealed"
-      },
-      "reseal_ruling": "240646eb4f0b",
-      "reseal_closed": {
-        "proof_sha256": "bcda83c1e3e4cd25f6df4f141c6541c9160a78fc18c85aa75291ab75329a93ca",
-        "opened": "2026-12-21T15:42:45",
-        "last_red": "2026-12-21T15:42:45",
-        "passes": 1,
-        "rung": 3,
-        "trouble": "seal-red-cairn-devices-tester-proofs-test-a-seal-reads-a-live-record-newer-than-the-pristine",
-        "ruling": null,
-        "closed_at": "2026-12-21T16:25:35",
-        "closed_by": "cairn test --seal",
-        "closed_proof_sha256": "57672270beb933cb78cf72a9e9e1ec43db34644a68c7054e56ea8421e3b1cc5c"
-      },
-      "conditions_moved": {
-        "notified": "n-ef714de5816b",
-        "changed": [
-          "env",
-          "proof"
-        ]
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-1b2ffd4aa47a/sealed"
       },
       "hollow_voided": {
         "3be2b40b8c31": {

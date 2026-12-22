@@ -1427,6 +1427,7 @@ def measure_subject(tid: str, ticket: dict, proofs: list[str], declared_teeth: d
     reasons: list[str] = []
     answered = None
     pair = None
+    pairs: list[dict] = []
     if not readings:
         for rel in proofs:
             pair = red_first_pair(rel, declared_teeth.get(rel), repo_root)
@@ -1439,11 +1440,28 @@ def measure_subject(tid: str, ticket: dict, proofs: list[str], declared_teeth: d
         if pair is None and answered is None:
             reasons.append(UNMEASURED)
     elif teeth - caught:
-        reasons.append(
-            f"hollow subject: declared teeth {sorted(teeth - caught)} redded under none of the "
-            f"{len(readings)} subject reading(s) ({', '.join(sorted(readings))}), so nothing shows "
-            f"they catch the code they guard")
-    return {"readings": readings, "answered": answered, "red_first_pair": pair, "reasons": reasons}
+        # A tooth no revert reached is still measured when its red-first pair is on record
+        # (ticket 305ed2ee6202): the pair is the measurement whether the readings were none or some.
+        unmeasured = []
+        for tooth in sorted(teeth - caught):
+            hit = next((p for rel in proofs if tooth in (declared_teeth.get(rel) or [])
+                        for p in [red_first_pair(rel, [tooth], repo_root)] if p), None)
+            if hit:
+                pairs.append(hit)
+                log(f"  ok     red-first pair {hit['proof']}: {tooth!r} red at {hit['red'][:12]}, "
+                    f"green at {hit['green'][:12]}")
+            else:
+                unmeasured.append(tooth)
+        pair = pairs[0] if pairs else None
+        if unmeasured:
+            reasons.append(
+                f"hollow subject: declared teeth {unmeasured} redded under none of the "
+                f"{len(readings)} subject reading(s) ({', '.join(sorted(readings))}) and carry no "
+                f"recorded red-first pair, so nothing shows they catch the code they guard")
+    if pair and not pairs:
+        pairs.append(pair)
+    return {"readings": readings, "answered": answered, "red_first_pair": pair,
+            "red_first_pairs": pairs, "reasons": reasons}
 
 
 def measure(ticket_id: str, *, repo_root: Path = REPO_ROOT, commons: Path = COMMONS,

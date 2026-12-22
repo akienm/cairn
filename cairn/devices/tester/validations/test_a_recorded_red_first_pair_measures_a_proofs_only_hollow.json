@@ -1,14 +1,14 @@
 [
   {
     "claim": "proof test_a_recorded_red_first_pair_measures_a_proofs_only_hollow.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-22T06:27:01",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-22T11:34:33",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.321,
-      "stdout_tail": "  PASS  test_a_red_then_green_seal_is_the_pair  — got {'proof': 'comp/proofs/test_scratch.py', 'validation': 'comp/validations/test_scratch.json', 'tooth': 'the declared tooth catches the code it guards', 'red': '19e830ebb4cc129b174fe9d37de80adf3fa3cd09', 'green': '148400e75a6300712ff2fbdf7ecf3e3a47e1b346'}, want {'proof': 'comp/proofs/test_scratch.py', 'validation': 'comp/validations/test_scratch.json', 'tooth': 'the declared tooth catches the code it guards', 'red': '19e830ebb4cc129b174fe9d37de80adf3fa3cd09', 'green': '148400e75a6300712ff2fbdf7ecf3e3a47e1b346'}\n  PASS  test_no_pair_without_a_red_on_a_declared_tooth_then_a_green\n  PASS  test_measure_subject_passes_on_a_pair_and_stays_unmeasured_without_one\n\nGREEN",
+      "wall_s": 0.426,
+      "stdout_tail": "  PASS  test_a_red_then_green_seal_is_the_pair  — got {'proof': 'comp/proofs/test_scratch.py', 'validation': 'comp/validations/test_scratch.json', 'tooth': 'the declared tooth catches the code it guards', 'red': 'f9d73fa975b9a0aa2e6c7c898b6260535c7da123', 'green': '18ea35b7c9855cce65eecfaba920172f50f79e00'}, want {'proof': 'comp/proofs/test_scratch.py', 'validation': 'comp/validations/test_scratch.json', 'tooth': 'the declared tooth catches the code it guards', 'red': 'f9d73fa975b9a0aa2e6c7c898b6260535c7da123', 'green': '18ea35b7c9855cce65eecfaba920172f50f79e00'}\n  PASS  test_no_pair_without_a_red_on_a_declared_tooth_then_a_green\n  PASS  test_measure_subject_passes_on_a_pair_and_stays_unmeasured_without_one\n\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_red_then_green_seal_is_the_pair",
@@ -16,7 +16,7 @@
         "test_measure_subject_passes_on_a_pair_and_stays_unmeasured_without_one"
       ],
       "teeth_red": [],
-      "test": "test-433acaa5640e",
+      "test": "test-4cfd64bb6b21",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -42,14 +42,19 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-433acaa5640e",
-      "source_fingerprint": "8e3ba58f2c388e3f415763dd730b5801792374979cae88d3e6bd5cdcaee99b48",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-4cfd64bb6b21",
+      "source_fingerprint": "5608ae6559ca63e44fdfe2d2bb5a4c2f81fa35f19bfabd51e8b66f712595b288",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/hollow.py",
@@ -58,7 +63,7 @@
       ],
       "reached": {
         "cairn/tools/artifact": "dca0036f927ebc1c0bfae7c4d96b269084503a8cabe65a7f8acfc8a682d70f37",
-        "cairn/tools/base": "14fab68737dcb86d9854e2c6b6767c8febf18f268b7560791e7bd71f01db9749",
+        "cairn/tools/base": "eab320df8b306a80e36e0b53239e097c3274cf54184072df47af8a49555315c5",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/chain": "9e0b7084fcf07baa5392b437a961dd082b29def6d146937ea67f23ef7810ce0b",
         "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
@@ -66,14 +71,14 @@
         "cairn/tools/orient": "8b7a92f967add79515a266724d53fdc572e0f27204f953d3aa26e1b8f5c5cf81",
         "cairn/tools/proof_coverage": "1843d777ded120af0f2ec4534dbf5bfc3edc60cc924c7ac05aa58ab88567f400",
         "cairn/tools/question": "a11b5e7c88023cee36b8417f524f32fed8d9a4584f620b8d8ebc6026be024fb4",
-        "cairn/tools/scratch": "c12e1003932444963e46b54e87cedfd4183de98d8e24a0828cd42a151b8c5a93",
+        "cairn/tools/scratch": "4050e9cc53a673aba185ecefba157d4dccc4a649e696a4a4e36f5e35ece68189",
         "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2259829-0wq4vrkb/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2806160-xzzo_ad2/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -82,46 +87,25 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 607463484,
-          "disk_bytes": 723542016,
-          "entries": 49308,
+          "bytes": 1937722909,
+          "disk_bytes": 2171080704,
+          "entries": 109325,
           "builds": 1,
-          "reuses": 0,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "reuses": 6,
+          "refreshes": 3,
+          "last_refresh_bytes": 2401,
+          "last_refresh_s": 2.511
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-433acaa5640e/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-4cfd64bb6b21/sealed"
       },
-      "hollow": {
+      "hollow_voided": {
         "fd515be1da4b": {
-          "cairn/devices/tester/hollow.py": [
-            "test_a_red_then_green_seal_is_the_pair",
-            "test_measure_subject_passes_on_a_pair_and_stays_unmeasured_without_one",
-            "test_no_pair_without_a_red_on_a_declared_tooth_then_a_green"
-          ],
-          "cairn/devices/tester/cli.py": {
-            "notified": "n-1fce6a75e870"
-          },
-          "cairn/devices/cairn/requirements/09-codemother-device.md": {
-            "notified": "n-fada72f8f732"
-          }
-        }
-      },
-      "hollow_fingerprint": {
-        "fd515be1da4b": "8e3ba58f2c388e3f415763dd730b5801792374979cae88d3e6bd5cdcaee99b48"
-      },
-      "hollow_anchor": {
-        "fd515be1da4b": {
-          "anchor_rule": "first-build-commit",
-          "anchor_journal": "5a8a4c14f271d9d3dd7375e15f4a703c298660ea",
-          "anchor_first_build": "5a8a4c14f271d9d3dd7375e15f4a703c298660ea",
-          "commit": "ee2c3e4e370531532459bb62f864ea53c3cc49d6",
-          "verdict": "green",
-          "reasons": []
+          "seal_fingerprint": "8e3ba58f2c388e3f415763dd730b5801792374979cae88d3e6bd5cdcaee99b48",
+          "reading_fingerprint": "8e3ba58f2c388e3f415763dd730b5801792374979cae88d3e6bd5cdcaee99b48",
+          "new_fingerprint": "5608ae6559ca63e44fdfe2d2bb5a4c2f81fa35f19bfabd51e8b66f712595b288"
         }
       }
     },

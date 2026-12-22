@@ -2,19 +2,19 @@
   {
     "claim": "proof test_the_red_first_pair_measures_every_tooth_the_readings_missed.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-22T12:22:57",
+    "date": "2026-12-22T12:56:42",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.16,
-      "stdout_tail": "  FAIL  test_a_pair_measures_the_tooth_the_readings_missed_and_its_absence_still_reds  — with Y's pair recorded: reasons [\"hollow subject: declared teeth ['tooth Y no revert can reach'] redded under none of the 1 subject reading(s) (comp/code.py), so nothing shows they catch the code they guard\"], pairs []\n\nRED — 1 failure(s)",
+      "returncode": 0,
+      "wall_s": 0.153,
+      "stdout_tail": "  PASS  test_a_pair_measures_the_tooth_the_readings_missed_and_its_absence_still_reds\n\nGREEN",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_a_pair_measures_the_tooth_the_readings_missed_and_its_absence_still_reds"
       ],
-      "test": "test-e3b2d68f3334",
+      "teeth_red": [],
+      "test": "test-1261e7210259",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -45,8 +45,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e3b2d68f3334",
-      "source_fingerprint": "52755505e5d8cae6e3ed41d67c469c1dfe21892a0fcc5254285853dffe7f7599",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1261e7210259",
+      "source_fingerprint": "e2223f5f01b49c0db4d4e1197956c13e597e6b2236ab42c07feeb0923b77516a",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/hollow.py",
@@ -67,7 +67,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2825947-9jzvfouu/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2830813-hxe00_n2/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -76,28 +76,31 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 1937735764,
-          "disk_bytes": 2171113472,
-          "entries": 109332,
+          "bytes": 1937755589,
+          "disk_bytes": 2171133952,
+          "entries": 109334,
           "builds": 1,
-          "reuses": 1,
-          "refreshes": 1,
+          "reuses": 19,
+          "refreshes": 19,
           "last_refresh_bytes": 2401,
-          "last_refresh_s": 2.985
+          "last_refresh_s": 2.748
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e3b2d68f3334/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-1261e7210259/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "6fda78e550f32b996988eaf710aa0fe25ab5a46e1547e4e90c5d8e7d139b7ec6",
         "opened": "2026-12-22T12:22:57",
         "last_red": "2026-12-22T12:22:57",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-the-red-first-pair-measures-every-tooth-the-readings-missed",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-22T12:56:42",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "6fda78e550f32b996988eaf710aa0fe25ab5a46e1547e4e90c5d8e7d139b7ec6"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

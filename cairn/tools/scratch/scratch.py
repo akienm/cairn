@@ -998,9 +998,12 @@ def _newest_change(d: Path, since: float) -> float:
 
 
 def _registered_worktrees() -> list[str]:
-    """The linked worktrees the house repos know of, read from git."""
+    """The linked worktrees the house repos know of, read from git. The two repos come from the
+    one resolver (cairn.tools.base.address, ticket c7dc2ccdd9ad), never a spelled home path; from
+    a linked worktree git still lists every worktree of the repo it belongs to."""
+    from cairn.tools.base.address import resolve
     paths: list[str] = []
-    for repo in (account_home() / "dev" / "src" / "cairn", account_home() / "dev" / "src" / "CairnCommons"):
+    for repo in (resolve("repo/"), resolve("commons/")):
         if not repo.is_dir():
             continue
         try:

@@ -28,7 +28,13 @@ One tooth per numbered falsifier clause:
      probe probes/the_home_meter_carries_the_dump.py, on the home instance: inside the tester's
      seal a bus ask reaches the seal's own bus and its partial testing copy, never home.
   8. The median of 100 tree lookups is no more than 3x the median of 100 old-shape table reads.
-  9. Every other proof under cairn/devices/inferenceproxy stays green.
+  9. TOOTH REMOVED (ticket 607be82223f4): every_other_proof_under_the_device_stays_green ran
+     every other proof under the device as a subprocess and red on any of them, so one
+     sibling's red read as this proof's red (2026-12-21: the orient tooth's one red showed here
+     and in test_the_proxy_stands_at_its_outline_address.py). Each sibling's own seal already
+     measures it; a proof that re-runs its siblings is a gate, and Akien's answer to Q#381
+     ("the inference proxy should have nests, i do not believe it needs a gate") rules one out.
+     Keys removed: 98ab0e9db57f "9", c620e551970f "1", a9c0383eaee0 "1".
  10. (ticket e95b5d93cff0) Tooth 7's judgement reds when the home instance's counts or sums
      disagree. The answer tree is one box's, so the probe asks the home instance over the bus
      (verb ``migration``) and reads the same on every box.
@@ -49,7 +55,6 @@ import ast
 import contextlib
 import json
 import statistics
-import subprocess
 import sys
 import time
 import uuid
@@ -73,17 +78,12 @@ PROVES = {
     "6": "the_migration_carries_and_meters_once",
     "7": "live_the_table_is_gone_and_the_meter_carried",
     "8": "a_tree_lookup_is_no_slower_than_three_table_reads",
-    "9": "every_other_proof_under_the_device_stays_green",
 }, "e95b5d93cff0": {
     "1": "live_the_table_is_gone_and_the_meter_carried",
     "2": "the_carried_judgement_reds_on_a_disagreement",
-}, "c620e551970f": {
-    "1": "every_other_proof_under_the_device_stays_green",
 }, "a4c8bf408dc2": {
     "1": "live_the_table_is_gone_and_the_meter_carried",
     "2": "the_home_meter_probe_asks_home_and_posts_to_the_watch",
-}, "a9c0383eaee0": {
-    "1": "every_other_proof_under_the_device_stays_green",
 }}
 
 # The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
@@ -496,21 +496,6 @@ def a_tree_lookup_is_no_slower_than_three_table_reads():
     assert mn <= 3 * mo, f"tree lookup {mn:.3f} ms is more than 3x the table read {mo:.3f} ms"
 
 
-# ── 9 ────────────────────────────────────────────────────────────────────────
-
-def every_other_proof_under_the_device_stays_green():
-    here = Path(__file__).resolve()
-    red = {}
-    for p in sorted(DEVICE.rglob("proofs/test_*.py")):
-        if p.resolve() == here:
-            continue
-        r = subprocess.run([sys.executable, str(p)], cwd=str(_REPO_ROOT), capture_output=True,
-                           text=True, timeout=900)
-        if r.returncode != 0:
-            red[p.relative_to(DEVICE).as_posix()] = (r.stdout + r.stderr).strip().splitlines()[-3:]
-    assert not red, f"{len(red)} red: {red}"
-
-
 def test_it_declares_every_file_it_reads_as_text():
     """Ticket 1017c085f6a3 clause 1: every repo file this proof reads as text is declared, in SCANS or by
     import, so an edit to it stales this proof's seal. Read through the one shared reader,
@@ -534,8 +519,7 @@ TEETH = [test_it_declares_every_file_it_reads_as_text, test_it_reads_only_its_ow
          live_the_table_is_gone_and_the_meter_carried,
          the_carried_judgement_reds_on_a_disagreement,
          the_home_meter_probe_asks_home_and_posts_to_the_watch,
-         a_tree_lookup_is_no_slower_than_three_table_reads,
-         every_other_proof_under_the_device_stays_green]
+         a_tree_lookup_is_no_slower_than_three_table_reads]
 
 
 def _forget() -> None:

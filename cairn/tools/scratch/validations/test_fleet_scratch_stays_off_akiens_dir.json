@@ -2,38 +2,44 @@
   {
     "claim": "proof test_fleet_scratch_stays_off_akiens_dir.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-22T06:53:04",
+    "date": "2026-12-22T06:54:36",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.079,
-      "stdout_tail": "  FAIL  test_stray_checkouts_names_each_container_outermost_only: scratch.stray_checkouts does not exist\n  FAIL  test_sweep_strays_moves_only_the_quiet_unheld_unregistered_ones: scratch.sweep_strays does not exist\n  FAIL  test_fleet_scratch_berths_under_the_holders_tool_state: scratch.fleet_scratch does not exist\n  FAIL  test_the_probe_carries_the_strays_and_moves_nothing: the probe /home/akien/dev/src/cairn/cairn/tools/scratch/probes/fleet_scratch_stays_off_akiens_dir.py does not exist\n  FAIL  test_outline_17_21_names_the_fleet_sessions_and_the_quiet_sweep: 17.21 does not name the fleet sessions as users: \"scratch: a proof's throwaway temp dirs and worktrees, cleaned up by the door. WHY: a run must leave nothing behind (4.3.1.7). USERS: the tester.\"",
+      "returncode": 0,
+      "wall_s": 0.127,
+      "stdout_tail": "  PASS  test_stray_checkouts_names_each_container_outermost_only\n  PASS  test_sweep_strays_moves_only_the_quiet_unheld_unregistered_ones\n  PASS  test_fleet_scratch_berths_under_the_holders_tool_state\n  PASS  test_the_probe_carries_the_strays_and_moves_nothing\n  PASS  test_outline_17_21_names_the_fleet_sessions_and_the_quiet_sweep",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_stray_checkouts_names_each_container_outermost_only",
         "test_sweep_strays_moves_only_the_quiet_unheld_unregistered_ones",
         "test_fleet_scratch_berths_under_the_holders_tool_state",
         "test_the_probe_carries_the_strays_and_moves_nothing",
         "test_outline_17_21_names_the_fleet_sessions_and_the_quiet_sweep"
       ],
-      "test": "test-e33483b85b73",
+      "teeth_red": [],
+      "test": "test-c6d526f54755",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
-        "dropped": 0,
-        "tables": [],
+        "dropped": 2,
+        "tables": [
+          "bus_proc_2322774_0654228846",
+          "bus_proc_2322774_0654228846_delivery"
+        ],
         "databases": {
           "cairn": {
             "dropped": 0,
             "tables": []
           },
           "cairn_testing": {
-            "dropped": 0,
-            "tables": []
+            "dropped": 2,
+            "tables": [
+              "bus_proc_2322774_0654228846",
+              "bus_proc_2322774_0654228846_delivery"
+            ]
           }
         }
       },
@@ -49,10 +55,11 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e33483b85b73",
-      "source_fingerprint": "21cd4d2b7308898b27c58ad4665b0449698aed5af4e71b417632ee5282bbd8e5",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c6d526f54755",
+      "source_fingerprint": "7641b953e6186fabcceaab8ae6d049fa45bb579581ee5f22f744b036911d872b",
       "fingerprint_closure": [
         "cairn/tools/scratch/__init__.py",
+        "cairn/tools/scratch/probes/fleet_scratch_stays_off_akiens_dir.py",
         "cairn/tools/scratch/proofs/test_fleet_scratch_stays_off_akiens_dir.py",
         "cairn/tools/scratch/scratch.py"
       ],
@@ -64,7 +71,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2321747-x3qoxjcd/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2322465-2u1lj1i6/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -73,28 +80,31 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 607534166,
-          "disk_bytes": 723689472,
-          "entries": 49339,
+          "bytes": 607539970,
+          "disk_bytes": 723705856,
+          "entries": 49341,
           "builds": 1,
-          "reuses": 2,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "reuses": 5,
+          "refreshes": 1,
+          "last_refresh_bytes": 2401,
+          "last_refresh_s": 0.841
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e33483b85b73/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c6d526f54755/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "710b64d8db080e2f06c1d96d93d76734385acfd0be541b0eecf48ab2c4efe7b5",
         "opened": "2026-12-22T06:53:04",
         "last_red": "2026-12-22T06:53:04",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-tools-scratch-proofs-test-fleet-scratch-stays-off-akiens-dir",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-22T06:54:36",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "710b64d8db080e2f06c1d96d93d76734385acfd0be541b0eecf48ab2c4efe7b5"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

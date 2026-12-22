@@ -1233,8 +1233,10 @@ def _judged_as_retirement(tid: str, ticket: dict, anchor: dict, record: Path | N
 # ticket says why (the deterministic-red rule: fixed, or a decision, never a paragraph).
 UNMEASURED = ("unmeasured: a proofs-only build, and no subject of its proof could be reverted to "
               "before a ticket its PROVES names was built, so no reading says its teeth catch "
-              "anything. A measurement of nothing is not a pass: name the subject in SCANS, or "
-              "bind an answered question to this ticket saying why it cannot be measured")
+              "anything, and no seal of its proof records a red-first pair (a declared tooth red, "
+              "then green). A measurement of nothing is not a pass: name the subject in SCANS, "
+              "seal the red-first proof before the fix, or bind an answered question to this "
+              "ticket saying why it cannot be measured")
 
 
 def _module_level(tree, name: str):
@@ -1335,6 +1337,48 @@ def answered_question(ticket: dict, tid: str, commons: Path) -> str | None:
     return None
 
 
+def _last_record(repo_root: Path, sha: str, rel: str) -> dict | None:
+    shown = _git_ok(repo_root, "show", f"{sha}:{rel}")
+    if shown.returncode != 0:
+        return None
+    try:
+        records = json.loads(shown.stdout)
+    except ValueError:
+        return None
+    last = records[-1] if isinstance(records, list) and records else None
+    return last if isinstance(last, dict) else None
+
+
+def red_first_pair(rel: str, teeth, repo_root: Path) -> dict | None:
+    """A RECORDED RED-FIRST PAIR IS THE MEASUREMENT (ticket fd515be1da4b; Akien's answer
+    open-3b931bbc451f, 'option A', 2026-12-21). When the fix is the tooth itself, reverting it
+    restores an old tooth that also passes, so no revert can read it. The pair was taken anyway,
+    and git keeps it: a seal of this proof red on a tooth ``teeth`` names, then a later green
+    seal in which that tooth is no longer red, the red commit an ancestor of the green one.
+    Returns ``{proof, validation, tooth, red, green}`` (the two commits), else None."""
+    proof = Path(rel)
+    val = (proof.parent.parent / "validations" / f"{proof.stem}.json").as_posix()
+    wanted = {t for t in teeth or [] if isinstance(t, str)}
+    log_ = _git_ok(repo_root, "log", "--reverse", "--format=%H", "--", val)
+    if not wanted or log_.returncode != 0:
+        return None
+    reds: list[tuple[str, set[str]]] = []
+    for sha in log_.stdout.split():
+        rec = _last_record(repo_root, sha, val)
+        if rec is None:
+            continue
+        ev = rec.get("evidence") if isinstance(rec.get("evidence"), dict) else {}
+        red = {t for t in ev.get("teeth_red") or [] if isinstance(t, str)}
+        if rec.get("verdict") == "red" and red & wanted:
+            reds.append((sha, red & wanted))
+        elif rec.get("verdict") == "green":
+            for rsha, caught in reds:
+                gone = sorted(caught - red)
+                if gone and _git_ok(repo_root, "merge-base", "--is-ancestor", rsha, sha).returncode == 0:
+                    return {"proof": rel, "validation": val, "tooth": gone[0], "red": rsha, "green": sha}
+    return None
+
+
 def measure_subject(tid: str, ticket: dict, proofs: list[str], declared_teeth: dict[str, list[str]],
                     instrument: frozenset[str], wt: Path, repo_root: Path, commons: Path,
                     commit: str, run_all, baseline: dict[str, set[str]],
@@ -1382,16 +1426,24 @@ def measure_subject(tid: str, ticket: dict, proofs: list[str], declared_teeth: d
     caught = {t for r in readings.values() for t in r["redded"]}
     reasons: list[str] = []
     answered = None
+    pair = None
     if not readings:
-        answered = answered_question(ticket, tid, commons)
-        if answered is None:
+        for rel in proofs:
+            pair = red_first_pair(rel, declared_teeth.get(rel), repo_root)
+            if pair:
+                log(f"  ok     red-first pair {rel}: {pair['tooth']!r} red at {pair['red'][:12]}, "
+                    f"green at {pair['green'][:12]}")
+                break
+        if pair is None:
+            answered = answered_question(ticket, tid, commons)
+        if pair is None and answered is None:
             reasons.append(UNMEASURED)
     elif teeth - caught:
         reasons.append(
             f"hollow subject: declared teeth {sorted(teeth - caught)} redded under none of the "
             f"{len(readings)} subject reading(s) ({', '.join(sorted(readings))}), so nothing shows "
             f"they catch the code they guard")
-    return {"readings": readings, "answered": answered, "reasons": reasons}
+    return {"readings": readings, "answered": answered, "red_first_pair": pair, "reasons": reasons}
 
 
 def measure(ticket_id: str, *, repo_root: Path = REPO_ROOT, commons: Path = COMMONS,

@@ -2,12 +2,12 @@
   {
     "claim": "proof test_address_rule.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-21T03:24:12",
+    "date": "2026-12-22T03:46:34",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 4.967,
+      "wall_s": 3.5,
       "stdout_tail": "  PASS  test_a_mention_is_not_a_catch\n  PASS  test_the_rules_own_module_mentions_both_shapes_and_is_not_exempt\n  PASS  test_a_real_spelling_is_a_catch_in_both_shapes\n  PASS  test_a_non_instance_home_path_is_left_alone\n  PASS  test_the_exemption_set_is_a_rule_and_it_is_closed_at_two\n  PASS  test_a_scan_that_read_no_files_raises\n  PASS  test_an_unparseable_file_rides_the_return\n  PASS  test_the_live_corpus_holds_the_invariants_whatever_the_count\ngreen — the address rule is an AST predicate over an expression: a mention is not a catch (proved on a fixture AND on the rule's own module, which is not exempt), both real dialects are caught, a legitimate non-instance home path is left alone, the exemption set is two rules rather than a list of names, an empty tree raises HollowScan, an unparseable file rides the return, and the live corpus is pinned by invariant rather than by today's count",
       "stderr_tail": "",
       "teeth_green": [
@@ -21,7 +21,7 @@
         "test_the_live_corpus_holds_the_invariants_whatever_the_count"
       ],
       "teeth_red": [],
-      "test": "test-d874ca75ba04",
+      "test": "test-cff1f80698fb",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -52,7 +52,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d874ca75ba04",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-cff1f80698fb",
       "source_fingerprint": "9a10960f5a877721c7102e784deb03cdb711ea5ea8b297ddfd50b842799acc4d",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
@@ -63,7 +63,7 @@
         "cairn/tools/base/settled.py"
       ],
       "reached": {
-        "cairn/devices/tester": "b5a422afa1491972b08eb551c20f81f7cd8452481a8f6ee2509b2de40039e0cf",
+        "cairn/devices/tester": "b31205b4872c78a25723f3b40dd0e645eef4f35ff1eaa2a0a9ee8be3434e6173",
         "cairn/tools/import_sieve": "24affc98c2661117eee57acc913d97ef89ea948b25788401a1c705e61ffc9f11",
         "cairn/tools/scratch": "c12e1003932444963e46b54e87cedfd4183de98d8e24a0828cd42a151b8c5a93",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
@@ -71,7 +71,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-308380-5le7jdyg/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1885411-vuyo_6m3/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -80,16 +80,19 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 610287719,
-          "disk_bytes": 725803008,
-          "entries": 49106,
+          "bytes": 607331502,
+          "disk_bytes": 723357696,
+          "entries": 49291,
           "builds": 1,
-          "reuses": 2457
+          "reuses": 659,
+          "refreshes": 183,
+          "last_refresh_bytes": 2401,
+          "last_refresh_s": 0.822
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d874ca75ba04/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-cff1f80698fb/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -2,12 +2,12 @@
   {
     "claim": "proof test_watchme_spec.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-21T04:00:14",
+    "date": "2026-12-22T04:16:53",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 1.066,
+      "wall_s": 0.74,
       "stdout_tail": "  ok   test_a_v1_ticket_is_exempt_by_the_version_rule\n  ok   test_a_pre_workflow_string_ticket_is_exempt_too\n  ok   test_a_v2_ticket_that_carries_no_watch_must_say_none_because\n  ok   test_a_carried_watch_with_a_complete_spec_passes\n  ok   test_a_carried_watch_with_no_spec_is_refused\n  ok   test_a_missing_field_is_named_and_so_is_every_other_one\n  ok   test_a_spec_with_no_berth_cannot_be_gated\n  ok   test_two_watches_need_two_specs_joined_by_object\n  ok   test_a_spec_cannot_drift_onto_a_watch_the_node_does_not_carry\n  ok   test_a_spec_that_names_no_object_describes_nothing\n  ok   test_a_lone_dict_is_read_as_one_spec\n  ok   test_the_real_ticket_corpus_is_not_retro_redded\n  ok   test_the_clean_sweep_is_not_a_vacuous_check\n  ok   test_a_swept_version_claim_is_exempt_but_an_authored_one_is_not\n  ok   test_a_spec_without_a_receiver_is_refused\n  ok   test_a_receiver_outside_a_component_is_refused\n  ok   test_a_receiver_naming_nothing_is_refused\n  ok   test_a_valid_receiver_passes\n\n18/18 green",
       "stderr_tail": "",
       "teeth_green": [
@@ -31,7 +31,7 @@
         "test_a_valid_receiver_passes"
       ],
       "teeth_red": [],
-      "test": "test-e4e244cc33b7",
+      "test": "test-2f639ba8ab22",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -62,7 +62,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e4e244cc33b7",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2f639ba8ab22",
       "source_fingerprint": "fb7d1692d9ce50dc7aef1ae121340ce9fd77edfed07a44e6581d6676530e4e84",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
@@ -73,13 +73,13 @@
         "cairn/tools/base/workflow_grammar.py"
       ],
       "reached": {
-        "cairn/devices/tester": "b5a422afa1491972b08eb551c20f81f7cd8452481a8f6ee2509b2de40039e0cf",
+        "cairn/devices/tester": "b31205b4872c78a25723f3b40dd0e645eef4f35ff1eaa2a0a9ee8be3434e6173",
         "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-308380-e1hpotgc/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1885411-zhm2leoq/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -88,16 +88,19 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 610287719,
-          "disk_bytes": 725803008,
-          "entries": 49106,
+          "bytes": 607331502,
+          "disk_bytes": 723357696,
+          "entries": 49291,
           "builds": 1,
-          "reuses": 2543
+          "reuses": 728,
+          "refreshes": 200,
+          "last_refresh_bytes": 2401,
+          "last_refresh_s": 0.805
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e4e244cc33b7/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2f639ba8ab22/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

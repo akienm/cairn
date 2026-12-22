@@ -13,21 +13,22 @@ snapshots:
   2. A BUS infer NAMING A MODEL RETURNS hex.local's ANSWER INSIDE 10s, not from the cache.
   3. AN UNREACHABLE HOST IS REFUSED BY NAME INSIDE 10s: the resolver raises HostUnreachable
      naming the dead endpoint, so a hang is never the client's timeout.
-  4. THE TREE STRATUM IS AVAILABLE: no orient packet berthed after 2026-09-07 records 'tree
-     stratum unavailable' in its unknowns, where the chart skill files it. Not anywhere in the
-     file: a request that quotes the phrase is not a report of it (measured 2026-10-17,
-     orient-20261017T132655 — the re-chart of this very ticket). The predicate is judged first
-     on two scratch berths (phrase in the request only; phrase in unknowns), so the tooth
-     measures on every box, then over the live late berths, of which a box may hold none
-     (ticket d97eae68962c: orient berths are instance-space on the charting box).
+
+TOOTH REMOVED (ticket 607be82223f4): clause 4,
+test_no_orient_packet_since_the_fix_reports_the_tree_stratum_unavailable, read orient packets
+since a hand-typed cutoff for the phrase 'tree stratum unavailable'; it went red on two packets
+berthed 2026-12-09. A reply that names no answer is now proven where it is made:
+cairn/devices/codemother/proofs/test_embed_names_a_reply_without_answer.py (EmbedRefused,
+ticket 09bd383fd6a6). And Akien's answer to Q#381 ("the inference proxy should have nests, i do
+not believe it needs a gate") states the intent long term, never as a date: a dated scan over
+instance-space history is a gate. It leaves e194f4b4cb3e's key 4 and both of d97eae68962c's
+keys, which named only it.
 
 Run: python3 cairn/devices/inferenceproxy/proofs/test_inferenceproxy_answers_the_bus.py
 """
 from __future__ import annotations
 
-import glob
 import json
-import os
 import subprocess
 import sys
 import time
@@ -42,11 +43,6 @@ PROVES = {
         "1": "test_the_device_is_listed_and_its_face_answers_the_bus",
         "2": "test_a_bus_infer_naming_a_model_returns_the_hosts_answer_inside_10s",
         "3": "test_an_unreachable_host_is_refused_by_name_inside_10s",
-        "4": "test_no_orient_packet_since_the_fix_reports_the_tree_stratum_unavailable",
-    },
-    "d97eae68962c": {
-        "1": "test_no_orient_packet_since_the_fix_reports_the_tree_stratum_unavailable",
-        "2": "test_no_orient_packet_since_the_fix_reports_the_tree_stratum_unavailable",
     },
 }
 
@@ -103,35 +99,6 @@ def test_an_unreachable_host_is_refused_by_name_inside_10s():
     took = time.monotonic() - t0
     assert took < 10, f"the refusal took {took:.2f}s"
     print("ok test_an_unreachable_host_is_refused_by_name_inside_10s")
-
-
-_UNAVAILABLE = "tree stratum unavailable"
-
-
-def _reports_unavailable(paths):
-    """The berths among ``paths`` whose unknowns record the tree stratum unavailable."""
-    return [p for p in paths
-            if _UNAVAILABLE in " ".join(map(str, json.load(open(p)).get("unknowns") or []))]
-
-
-def test_no_orient_packet_since_the_fix_reports_the_tree_stratum_unavailable():
-    from cairn.tools.scratch.scratch import scratch_dir
-    tmp = Path(scratch_dir("cairn-proof-tree-stratum-"))
-    quoted = tmp / "orient-20261017T132655-quoted.json"
-    quoted.write_text(json.dumps({"request": f"why does the chart say {_UNAVAILABLE}?",
-                                  "unknowns": ["nothing unknown"]}))
-    reported = tmp / "orient-20261017T132655-reported.json"
-    reported.write_text(json.dumps({"request": "chart a ticket",
-                                    "unknowns": [f"{_UNAVAILABLE}: nothing answered"]}))
-    named = _reports_unavailable([str(quoted), str(reported)])
-    assert named == [str(reported)], f"the predicate named {named}, not the one reporting berth"
-    packets = os.path.expanduser("~/.cairn/devices/chart/0/packets")
-    late = [p for p in glob.glob(f"{packets}/orient-*.json")
-            if os.path.basename(p)[7:15] > "20260907"]
-    bad = _reports_unavailable(late)
-    assert not bad, f"{len(bad)} packets report the tree stratum unavailable: {bad[:3]}"
-    print(f"ok test_no_orient_packet_since_the_fix_reports_the_tree_stratum_unavailable "
-          f"({len(late)} live late berths)")
 
 
 if __name__ == "__main__":

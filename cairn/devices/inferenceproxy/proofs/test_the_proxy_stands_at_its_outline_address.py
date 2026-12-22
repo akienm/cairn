@@ -14,7 +14,13 @@ One tooth per numbered falsifier clause:
      ``inference``, the shim's device_id is ``inference``, the rack's address book resolves
      ``inference`` to this folder's shim. (That bin/cairn maps the typed name to the folder is
      04e726b51ca9's tooth below, which runs the command and reads none of its text.)
-  2. Every other proof under cairn/devices/inferenceproxy/ is green, each run as its own process.
+  2. TOOTH REMOVED (ticket 607be82223f4): every_other_proof_under_the_device_is_green ran every
+     other proof under the device as a subprocess and red on any of them, so one sibling's red
+     read as this proof's red (2026-12-21: the orient tooth's one red showed here and in
+     test_the_proxy_keeps_its_answers_in_a_tree_and_its_meter_in_the_log.py). Each sibling's
+     own seal already measures it; a proof that re-runs its siblings is a gate, and Akien's
+     answer to Q#381 ("the inference proxy should have nests, i do not believe it needs a
+     gate") rules one out. Keys removed: f942a413f26d "2".
   3. Over a scratch HOME, apply moves the devices and logs dirs (merging into a standing target
      without dropping a byte), a second apply changes nothing, and verify is red before and
      green after.
@@ -23,8 +29,7 @@ One tooth per numbered falsifier clause:
      testing metric table holding rows under the old source is byte-for-byte untouched.
 
 Requires the db_domain provisioning for tooth 4; every table it makes is testing-named and
-dropped in a finally. Tooth 2 runs the siblings with CAIRN_F942_INNER=1 so a sibling that runs
-this file back (98ab0e9db57f's tooth 9 runs every sibling) does not run them all again.
+dropped in a finally.
 
     bin/cairn test cairn/devices/inferenceproxy/proofs/test_the_proxy_stands_at_its_outline_address.py
 """
@@ -45,7 +50,6 @@ PROOF_TIMEOUT_S = 3600
 
 PROVES = {"f942a413f26d": {
     "1": "no_live_code_names_the_old_name_and_it_answers_as_inference",
-    "2": "every_other_proof_under_the_device_is_green",
     "3": "the_recipe_moves_instance_space_once",
     "4": "the_recipe_renames_the_table_and_its_row_and_not_the_metrics",
 }, "04e726b51ca9": {
@@ -63,7 +67,6 @@ _RECORDS = re.compile(r"(history\.json|state\.json|/validations/[^/]*\.json|\.js
                       r"dated_append_judgments\.json)$")
 _ALLOWED = {"cairn/devices/inferenceproxy/rename_instance.py",
             "cairn/devices/inferenceproxy/proofs/test_the_proxy_stands_at_its_outline_address.py"}
-INNER = "CAIRN_F942_INNER"
 
 FAILURES: list[str] = []
 
@@ -117,27 +120,6 @@ def no_live_code_names_the_old_name_and_it_answers_as_inference() -> None:
           getattr(rack.folder_of("inference"), "name", None) == "inferenceproxy",
           str(rack.folder_of("inference")))
     check("no folder stands at the old address", not (_REPO / "cairn" / "devices" / OLD).exists())
-
-
-# ── 2 ────────────────────────────────────────────────────────────────────────
-
-def every_other_proof_under_the_device_is_green() -> None:
-    if os.environ.get(INNER):
-        print("  PASS  inner run — the outer run judges the siblings")
-        return
-    here = Path(__file__).resolve()
-    env = dict(os.environ, **{INNER: "1"})
-    red = {}
-    n = 0
-    for p in sorted(DEVICE.rglob("proofs/test_*.py")):
-        if p.resolve() == here:
-            continue
-        n += 1
-        r = subprocess.run([sys.executable, str(p)], cwd=str(_REPO), capture_output=True, text=True,
-                           timeout=1800, env=env, stdin=subprocess.DEVNULL)
-        if r.returncode != 0:
-            red[p.relative_to(DEVICE).as_posix()] = (r.stdout + r.stderr).strip().splitlines()[-3:]
-    check(f"every other proof under the device is green ({n} run)", not red, f"{len(red)} red: {red}")
 
 
 # ── 3 ────────────────────────────────────────────────────────────────────────
@@ -313,7 +295,6 @@ def the_proof_reads_no_bin_cairn_text() -> None:
 
 
 TEETH = [no_live_code_names_the_old_name_and_it_answers_as_inference,
-         every_other_proof_under_the_device_is_green,
          the_recipe_moves_instance_space_once,
          the_recipe_renames_the_table_and_its_row_and_not_the_metrics,
          bin_cairn_resolves_inference_to_this_folder,

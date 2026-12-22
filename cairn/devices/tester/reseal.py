@@ -124,6 +124,54 @@ class ResealRefused(Exception):
     already stuck."""
 
 
+class ProvesShapeRefused(ResealRefused):
+    """THE PROOF'S PROVES IS NOT {ticket_id: {clause: tooth}} (ticket 395b97633146). Refused
+    before the run and before any write, so the wrong shape never earns a seal and no ladder
+    opens over it: the re-key that follows is a first seal, not a rung-4 ruling."""
+
+    kind = "proves shape"
+
+
+PROVES_SHAPE = "{ticket_id: {clause: tooth}}"
+
+
+def proves_shape_refusal(proof_path) -> str | None:
+    """Why the proof's module-level PROVES is the wrong shape, or None when it is right or absent.
+
+    Read by ast, as ``proof_coverage.declared`` reads it, so nothing is imported. declared()
+    keeps its contract (a flat value reads as declaring nothing); this names that same value
+    while it is still one edit away, at the commit (measured on 71ff46bd8f47: a flat PROVES
+    sealed red-first and cost a rung-4 ruling to re-key)."""
+    import ast
+    path = Path(proof_path)
+    try:
+        tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+    except (OSError, SyntaxError, ValueError):
+        return None
+    for node in tree.body:
+        targets = node.targets if isinstance(node, ast.Assign) else \
+            [node.target] if isinstance(node, ast.AnnAssign) and node.value is not None else []
+        if not any(isinstance(t, ast.Name) and t.id == "PROVES" for t in targets):
+            continue
+        head = f"{_rel(path)}: PROVES must be {PROVES_SHAPE}"
+        try:
+            value = ast.literal_eval(node.value)
+        except (ValueError, TypeError, SyntaxError, MemoryError, RecursionError):
+            return f"{head}; it is not a literal the coverage check can read. No seal was written."
+        if not isinstance(value, dict):
+            return f"{head}; it is a {type(value).__name__}. No seal was written."
+        bad = [k for k, m in value.items()
+               if not isinstance(k, str) or not isinstance(m, dict)
+               or not all(isinstance(c, str) and isinstance(t, str) for c, t in m.items())]
+        if bad:
+            shown = ", ".join(repr(k) for k in bad[:5]) + (" …" if len(bad) > 5 else "")
+            return (f"{head}; these keys do not map a ticket id to {{clause: tooth}}: {shown}. "
+                    f"Key it by the ticket it proves, e.g. {{\"<ticket id>\": {{\"1\": \"test_...\"}}}}. "
+                    f"No seal was written.")
+        return None
+    return None
+
+
 def _now() -> str:
     return datetime.now().isoformat(timespec="seconds")
 
@@ -803,6 +851,11 @@ def reseal(proof_path, *, ruling_id: str | None = None, tester=None, raiser=None
     refusal = rung4_refusal(proof, ruling_id)
     if refusal is not None:
         raise ResealRefused(refusal)
+    # THE SHAPE, BEFORE THE FIRST RUN (ticket 395b97633146): after rung 4, which it never lifts
+    # or narrows, and before anything runs or is written.
+    shape = proves_shape_refusal(proof)
+    if shape is not None:
+        raise ProvesShapeRefused(shape)
 
     before = standing(str(proof))
     if before["proven"] and not rerun_proven:
@@ -1255,7 +1308,8 @@ def reseal_all(proofs, *, ruling_id: str | None = None, tester=None, raiser=None
             if r.get("outcome") in ("resealed", "sealed", "red", "owed"):
                 written.add(str(Path(validations_path_for(str(proof))).resolve()))
         except ResealRefused as refusal:
-            refusals.append({"proof": _rel(proof), "refusal": str(refusal)})
+            refusals.append({"proof": _rel(proof), "refusal": str(refusal),
+                             "kind": getattr(refusal, "kind", "rung 4")})
     counts = {}
     for r in results:
         counts[r["outcome"]] = counts.get(r["outcome"], 0) + 1

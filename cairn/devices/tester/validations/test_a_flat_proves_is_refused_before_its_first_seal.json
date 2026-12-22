@@ -2,23 +2,21 @@
   {
     "claim": "proof test_a_flat_proves_is_refused_before_its_first_seal.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-21T18:07:02",
+    "date": "2026-12-21T18:13:06",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.492,
-      "stdout_tail": "  ok   test_declared_answers_as_it_does_today\n                                                                      [100%]\n=================================== FAILURES ===================================\n_______________ test_a_flat_proves_is_refused_and_writes_no_seal _______________\n\n    def test_a_flat_proves_is_refused_and_writes_no_seal():\n        from cairn.devices.tester.reseal import reseal_all\n        proof = _component(\"flat\", FLAT)\n        tester = _Tester()\n        outcome = reseal_all([proof], tester=tester, raiser=_Raiser())\n        refusals = outcome[\"refusals\"]\n>       assert len(refusals) == 1, f\"a flat PROVES was not refused: {outcome}\"\nE       AssertionError: a flat PROVES was not refused: {'results': [{'proof': '/tmp/testing-395b-flat-scratch.4026531836-1786002-h5kmud82/widget/proofs/test_widget.py', 'outcome': 'sealed', 'rung': 1, 'ran': True, 'ruling': None, 'ladder_closed': False, 'still_unreproduced': [], 'why': \"ran green under isolation 'none'; the seal was replaced\", 'hollow_voided': []}], 'refusals': [], 'counts': {'sealed': 1}, 'red': []}\nE       assert 0 == 1\nE        +  where 0 = len([])\n\ntest_a_flat_proves_is_refused_before_its_first_seal.py:108: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_flat_proves_is_refused_before_its_first_seal.py::test_a_flat_proves_is_refused_and_writes_no_seal\n1 failed, 2 passed in 0.12s",
+      "returncode": 0,
+      "wall_s": 0.502,
+      "stdout_tail": ".\n  ok   test_a_flat_proves_is_refused_and_writes_no_seal\n.\n  ok   test_a_keyed_proves_seals_as_before\n.\n  ok   test_declared_answers_as_it_does_today\n                                                                      [100%]\n3 passed in 0.09s",
       "stderr_tail": "",
       "teeth_green": [
+        "test_a_flat_proves_is_refused_and_writes_no_seal",
         "test_a_keyed_proves_seals_as_before",
         "test_declared_answers_as_it_does_today"
       ],
-      "teeth_red": [
-        "test_a_flat_proves_is_refused_and_writes_no_seal",
-        "test_a_flat_proves_is_refused_before_its_first_seal"
-      ],
-      "test": "test-6f8d7b3d7e62",
+      "teeth_red": [],
+      "test": "test-24d48635bd2b",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -49,8 +47,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-6f8d7b3d7e62",
-      "source_fingerprint": "35379d5c450a5ca63baf20c0047f0dd4fc6f9795fc0547adb4060392a315e2bc",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-24d48635bd2b",
+      "source_fingerprint": "01abd8fee0ee4ef1789bb11b3c298263dbdcc5959935d83315d4298a34ed9d69",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -80,7 +78,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1785886-kdm1wg1b/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1796978-8f1r98yk/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -89,11 +87,11 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 607145704,
-          "disk_bytes": 723030016,
-          "entries": 49255,
+          "bytes": 607164370,
+          "disk_bytes": 723054592,
+          "entries": 49257,
           "builds": 1,
-          "reuses": 0,
+          "reuses": 2,
           "refreshes": 0,
           "last_refresh_bytes": 0,
           "last_refresh_s": 0.0
@@ -101,16 +99,19 @@
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-6f8d7b3d7e62/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-24d48635bd2b/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "6f8c6d9d99667829bc248353987685d221c9713fb34d48b708e71b526bca4eb7",
         "opened": "2026-12-21T18:07:02",
         "last_red": "2026-12-21T18:07:02",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-a-flat-proves-is-refused-before-its-first-seal",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-21T18:13:06",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "6f8c6d9d99667829bc248353987685d221c9713fb34d48b708e71b526bca4eb7"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

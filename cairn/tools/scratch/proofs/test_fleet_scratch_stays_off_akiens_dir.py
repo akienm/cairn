@@ -36,6 +36,8 @@ PROVES = {
     },
 }
 
+SCANS = ["cairn/devices/cairn/requirements/17-tools.md"]
+
 DAY = 24 * 3600
 
 

@@ -2,12 +2,12 @@
   {
     "claim": "proof test_the_unswapped_arm_measures_swap_first.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-20T14:03:33",
+    "date": "2026-12-22T02:02:46",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.103,
+      "wall_s": 0.08,
       "stdout_tail": "  PASS  an_arm_short_of_swap_reds_as_precondition_unmet\n        {\"short\": [\"the same cap WITHOUT MemorySwapMax does not contain (why the swap limit is not optional): precondition unmet: SwapFree 220 MiB < 512 MiB needed \\u2014 this arm cannot tell contained from killed for lack of swap\"], \"balloons_run_when_short\": 0, \"roomy\": []}\n  PASS  every_balloon_scope_is_collected_on_failure\n        [\"systemd-run\", \"--user\", \"--scope\", \"--quiet\", \"-p\", \"CollectMode=inactive-or-failed\", \"-p\", \"MemoryMax=100M\", \"--\", \"/home/akien/.cairn/venv/bin/python3\", \"-c\", \"b=[]\\nfor i in range(400):\\n    p=bytearray(1024*1024)\\n    for j in range(0,1024*1024,4096): p[j]=1\\n    b.append(p)\\nprint('REACHED', \n\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
@@ -15,7 +15,7 @@
         "every_balloon_scope_is_collected_on_failure"
       ],
       "teeth_red": [],
-      "test": "test-c51d87dc4133",
+      "test": "test-5d0991d36a3c",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -46,14 +46,14 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c51d87dc4133",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-5d0991d36a3c",
       "source_fingerprint": "accec130d4193af15960407871fa34f0bc897fde51fa21415ca30509cf670bd9",
       "fingerprint_closure": [
         "cairn/devices/recovery/proofs/test_the_unswapped_arm_measures_swap_first.py"
       ],
       "reached": {
-        "cairn/devices/tester": "b5a422afa1491972b08eb551c20f81f7cd8452481a8f6ee2509b2de40039e0cf",
-        "cairn/tools/base": "2879f51562558a83a9d1f0441c32dffd4080a1708b047293ef7f79ea23e0406a",
+        "cairn/devices/tester": "9aaf380381810d200acbc6869e22b12ecc1340bbf1e28759242fe1f02dd49d35",
+        "cairn/tools/base": "cbb770bdcc7b36ad573b0abb7c44878e81f9be4aedfdd7353f06188197afa712",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/scratch": "c12e1003932444963e46b54e87cedfd4183de98d8e24a0828cd42a151b8c5a93",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
@@ -61,7 +61,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-308380-pqv_qqp2/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1885411-nmssvg6e/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -70,16 +70,19 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 610287719,
-          "disk_bytes": 725803008,
-          "entries": 49106,
+          "bytes": 607315166,
+          "disk_bytes": 723333120,
+          "entries": 49290,
           "builds": 1,
-          "reuses": 556
+          "reuses": 394,
+          "refreshes": 107,
+          "last_refresh_bytes": 2400,
+          "last_refresh_s": 0.848
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c51d87dc4133/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-5d0991d36a3c/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

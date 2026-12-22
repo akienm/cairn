@@ -52,10 +52,32 @@ SETTINGS = HOME / ".claude" / "settings.json"
 SYNC = HERE / "memory_sync.py"
 
 
-def install_hooks(clone: Path) -> bool:
+def _git_path(flag: str) -> Path | None:
+    try:
+        r = subprocess.run(["git", "-C", str(HERE), "rev-parse", "--path-format=absolute", flag],
+                           capture_output=True, text=True, timeout=10,
+                           stdin=subprocess.DEVNULL, **windowless_kwargs())
+    except (OSError, subprocess.SubprocessError):
+        return None
+    out = r.stdout.strip()
+    return Path(out).resolve() if r.returncode == 0 and out else None
+
+
+def hook_target() -> Path | None:
+    """The memory_sync.py the hooks name. A LINKED WORKTREE is removed when its work is done, and a
+    hook naming it breaks every Stop after (measured 2026-12-21, wt-5f01; ticket 964e2f19c770): from
+    one, name the main checkout's copy, or None when it has none. Elsewhere, this tree's own."""
+    git_dir, common = _git_path("--git-dir"), _git_path("--git-common-dir")
+    if git_dir is None or common is None or git_dir == common:
+        return SYNC
+    main_sync = common.parent / HERE.relative_to(CAIRN) / "memory_sync.py"
+    return main_sync if main_sync.is_file() else None
+
+
+def install_hooks(clone: Path, sync: Path = SYNC) -> bool:
     d = json.loads(SETTINGS.read_text()) if SETTINGS.exists() else {}
     hooks = d.setdefault("hooks", {})
-    base = f'"{Path(sys.executable).as_posix()}" "{SYNC.as_posix()}"'
+    base = f'"{Path(sys.executable).as_posix()}" "{sync.as_posix()}"'
     for event, verb in (("SessionStart", "pull"), ("Stop", "push")):
         kept = [h for h in hooks.get(event, [])
                 if not any("memory_sync.py" in x.get("command", "") for x in h.get("hooks", []))]
@@ -161,9 +183,13 @@ def main() -> int:
         mem.parent.mkdir(parents=True, exist_ok=True)
         make_link(mem, clone)
         say(f"linked  {mem} -> {clone}")
+    target = None if a.no_hooks or is_transient(HERE) else hook_target()
     if not a.no_hooks and is_transient(HERE):
         say(f"hooks  skipped: this script sits under the transient root {transient_root()}")
-    elif not a.no_hooks and install_hooks(clone):
+    elif not a.no_hooks and target is None:
+        say(f"hooks  skipped: this script sits in a linked git worktree and its main checkout "
+            f"has no {HERE.relative_to(CAIRN).as_posix()}/memory_sync.py to name")
+    elif not a.no_hooks and install_hooks(clone, target):
         say(f"hooks  {SETTINGS}: SessionStart pull, Stop push")
     return 1 if bad else 0
 

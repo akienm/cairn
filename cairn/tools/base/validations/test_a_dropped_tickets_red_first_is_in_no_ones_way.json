@@ -2,19 +2,19 @@
   {
     "claim": "proof test_a_dropped_tickets_red_first_is_in_no_ones_way.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-22T15:58:54",
+    "date": "2026-12-22T16:08:43",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.099,
-      "stdout_tail": "FAIL test_a_dropped_tickets_red_first_is_in_no_ones_way: AssertionError: Y is DROPPED, yet its red-first stands in X's way: [{'component': '/tmp/testing-ea4f2ecc350b-dropped-way-scratch.4026531836-2955524-naeh2crr/repo/comp', 'proof': '/tmp/testing-ea4f2ecc350b-dropped-way-scratch.4026531836-2955524-naeh2crr/repo/comp/proofs/test_red_first.py', 'ticket': '0ea4f2ecc352'}]",
+      "returncode": 0,
+      "wall_s": 0.118,
+      "stdout_tail": "PASS test_a_dropped_tickets_red_first_is_in_no_ones_way",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_a_dropped_tickets_red_first_is_in_no_ones_way"
       ],
-      "test": "test-ef4d41b594c9",
+      "teeth_red": [],
+      "test": "test-43332632a04c",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -51,8 +51,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-ef4d41b594c9",
-      "source_fingerprint": "05095f8d35444ee45abc006c791936a4e34d46a292f58bf38cdc5bfda56f28f1",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-43332632a04c",
+      "source_fingerprint": "9b3eb715aba52dc7484edffaf57f1367354afd72650c685c5049179116287fef",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
         "cairn/tools/base/diagnostic.py",
@@ -76,7 +76,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2955180-cubowtxn/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2959080-7vh0a322/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -86,27 +86,30 @@
         "scratch": {
           "measured": true,
           "bytes": 1937940656,
-          "disk_bytes": 2171387904,
+          "disk_bytes": 2171396096,
           "entries": 109365,
           "builds": 1,
-          "reuses": 0,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "reuses": 6,
+          "refreshes": 5,
+          "last_refresh_bytes": 2401,
+          "last_refresh_s": 2.96
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-ef4d41b594c9/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-43332632a04c/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "79bafabb044a0841ce0734472030756a37a5b80f36abe98ab2f80f2bd813276f",
         "opened": "2026-12-22T15:58:55",
         "last_red": "2026-12-22T15:58:55",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-tools-base-proofs-test-a-dropped-tickets-red-first-is-in-no-ones-way",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-22T16:08:43",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "79bafabb044a0841ce0734472030756a37a5b80f36abe98ab2f80f2bd813276f"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

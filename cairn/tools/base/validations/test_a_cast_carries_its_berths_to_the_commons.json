@@ -2,21 +2,21 @@
   {
     "claim": "proof test_a_cast_carries_its_berths_to_the_commons.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-22T10:22:58",
+    "date": "2026-12-22T16:03:38",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 1.763,
-      "stdout_tail": ".\n  ok   test_a_cast_copies_its_berths\n.\n  ok   test_read_berth_falls_back_to_the_commons\n.\n  ok   test_a_none_because_intent_berth_copies_nothing\n                                                                      [100%]\n3 passed in 0.58s",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-2741357-d965onc3 outlived its run under pid 2741365 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-2741357-d965onc3 --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2741357-3icu2akx outlived its run under pid 2741389 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "wall_s": 1.089,
+      "stdout_tail": ".\n  ok   test_a_cast_copies_its_berths\n.\n  ok   test_read_berth_falls_back_to_the_commons\n.\n  ok   test_a_none_because_intent_berth_copies_nothing\n                                                                      [100%]\n3 passed in 0.56s",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-2960222-5vml7g7o outlived its run under pid 2960230 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-2960222-5vml7g7o --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2960222-xk5040vu outlived its run under pid 2960255 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
         "test_a_cast_copies_its_berths",
         "test_read_berth_falls_back_to_the_commons",
         "test_a_none_because_intent_berth_copies_nothing"
       ],
       "teeth_red": [],
-      "test": "test-bc411a271564",
+      "test": "test-33cdb32e90ba",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -42,13 +42,19 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-bc411a271564",
-      "source_fingerprint": "d1a50aea9734477ec3d144d9006c5dd0b19b11c6b1a524f1a92ea63440f0f18b",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-33cdb32e90ba",
+      "source_fingerprint": "18b68232c2198c1160446bee9d10246ce8f4da4ef3e159c15a494e949fd47a0a",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
         "cairn/tools/base/address.py",
@@ -62,7 +68,6 @@
         "cairn/tools/base/plan_shape.py",
         "cairn/tools/base/probe.py",
         "cairn/tools/base/proofs/test_a_cast_carries_its_berths_to_the_commons.py",
-        "cairn/tools/base/scheduler.py",
         "cairn/tools/base/script_argv.py",
         "cairn/tools/base/settled.py",
         "cairn/tools/base/shim.py",
@@ -78,7 +83,6 @@
         "cairn/devices/cairn": "f5eaaaa31fb9d48c4380224820f3ed6312e5393d140786f8b9c226d4b65c8554",
         "cairn/devices/cairn/machines/bus": "8fa3a2c03e70fe2ee2957672c5c93fffb0beec45baf3e4da05335ca92e8017c2",
         "cairn/devices/cairn/machines/ground_loop": "05e5693d95d42d9a0a6460d656f12895aae55b3273bffb616e885e8fec5cd2a4",
-        "cairn/devices/cairn/machines/sleep_cycle": "dab8fd3139353148423fc0ff47c2762b3effe9990bbb236c7cb7c55e3ef38a39",
         "cairn/devices/cairn/tools/scratch_bus": "0d7a30d2e078d1f71494d1b505c0a2247ae58c4ebe40a7a13a7d2b58a1c40daa",
         "cairn/devices/codemother": "78381b548f711ed625ccc73a618440587739acca33d106817a7063f5f67864ac",
         "cairn/devices/codemother/machines/build_inspector": "d16ac1b40d0a2a0f7092a031fd9bd3eb01e393bd7fa62aec034c8dc1baffcdd3",
@@ -92,7 +96,7 @@
         "cairn/devices/recovery/tools/house_root": "025c8f21d811e32a8cc9a01d3b3a1a72ec3c690a94680a48832f99b19460b53f",
         "cairn/devices/system_rackmount": "73f38068b8a2aa4f14c5f37c6601f3dfb3e31ed012818ed87844c980b171fbf7",
         "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
-        "cairn/devices/tester": "1e233efdcb6f99c65b6aaf072fcdcf05258c79e32c23d1bbfcb004cf2a2f6f3b",
+        "cairn/devices/tester": "56b1674f4cd048f33fc3e1633184e6b44e6dd21dd9cb807ee285b81d08f033d4",
         "cairn/machines/learning_block": "da9b2d0a776c23b66c95df6fd42a542e05ac4d0a1c2a4cfa2f716e010bf0c00b",
         "cairn/machines/nest": "0ba00ab932837370ac12531c46e0fb7d0e954bf73841446308a9a374573a7de8",
         "cairn/machines/skill_block": "92c31986a43060046d24e02ef916b405edf64dbe2f7aa985246bba96d318fed1",
@@ -115,7 +119,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2741071-ra9rv5s9/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2959080-777rzs74/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -126,19 +130,19 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 1937673874,
-          "disk_bytes": 2171019264,
-          "entries": 109322,
+          "bytes": 1937945975,
+          "disk_bytes": 2171412480,
+          "entries": 109366,
           "builds": 1,
-          "reuses": 2,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "reuses": 1,
+          "refreshes": 1,
+          "last_refresh_bytes": 2401,
+          "last_refresh_s": 2.808
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-bc411a271564/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-33cdb32e90ba/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -2,14 +2,14 @@
   {
     "claim": "proof test_a_crossing_runs_through_one_command.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-22T10:26:20",
+    "date": "2026-12-22T16:07:35",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 1.38,
-      "stdout_tail": "  PASS  test_a_crossing_moves_the_cursor_and_journals_at_the_component  — exc=None new='code-seam@v2: THINKME -> TICKETME -> [BUILDME:waiting] -> PROVEME -> PROVED' cursor='code-seam@v2: THINKME -> TICKETME -> [BUILDME:waiting] -> PROVEME -> PROVED' history=1 main rc=0\n  PASS  test_an_illegal_target_writes_nothing  — exc=IllegalTransition(\"'NOTASTAGE' is not in the code-seam@v2 vocabulary ['THINKME', 'TICKETME', 'BUILDME', 'PROVEME', 'PROVED']\") unchanged=True main rc=1\n  PASS  test_proved_is_refused_naming_clearance  — exc=ValueError('PROVED is a rest: the crossing into it is cleared by cairn.devices.codemother.machines.clearance.clearance.clear, not by this command') unchanged=True main rc=1\n  PASS  test_an_owning_intention_with_no_charter_is_refused  — exc=ValueError(\"owning_intention 'nowhere/intention+why.json' names no charter: tried /tmp/cross-command-fixture-scratch.4026531836-2742365-75riph2_/cairn/nowhere/intention+why.json, /tmp/cross-command-fixture-scratch.4026531836-2742365-75riph2_/CairnCommons/nowhere/intention+why.json; none is an existing intention+why.json or _charter+why.json\") unchanged=True main rc=1\n  PASS  the live journal never moved\n\nGREEN",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-2742365-pn9g9vdd outlived its run under pid 2742372 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-2742365-pn9g9vdd --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2742365-4y8xdtze outlived its run under pid 2742397 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "wall_s": 1.605,
+      "stdout_tail": "  PASS  test_a_crossing_moves_the_cursor_and_journals_at_the_component  — exc=None new='code-seam@v2: THINKME -> TICKETME -> [BUILDME:waiting] -> PROVEME -> PROVED' cursor='code-seam@v2: THINKME -> TICKETME -> [BUILDME:waiting] -> PROVEME -> PROVED' history=1 main rc=0\n  PASS  test_an_illegal_target_writes_nothing  — exc=IllegalTransition(\"'NOTASTAGE' is not in the code-seam@v2 vocabulary ['THINKME', 'TICKETME', 'BUILDME', 'PROVEME', 'PROVED']\") unchanged=True main rc=1\n  PASS  test_proved_is_refused_naming_clearance  — exc=ValueError('PROVED is a rest: the crossing into it is cleared by cairn.devices.codemother.machines.clearance.clearance.clear, not by this command') unchanged=True main rc=1\n  PASS  test_an_owning_intention_with_no_charter_is_refused  — exc=ValueError(\"owning_intention 'nowhere/intention+why.json' names no charter: tried /tmp/cross-command-fixture-scratch.4026531836-2962158-gri5h3i3/cairn/nowhere/intention+why.json, /tmp/cross-command-fixture-scratch.4026531836-2962158-gri5h3i3/CairnCommons/nowhere/intention+why.json; none is an existing intention+why.json or _charter+why.json\") unchanged=True main rc=1\n  PASS  the live journal never moved\n\nGREEN",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-2962158-tjxhr3h0 outlived its run under pid 2962165 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-2962158-tjxhr3h0 --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2962158-vhdv9o2_ outlived its run under pid 2962190 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
         "test_a_crossing_moves_the_cursor_and_journals_at_the_component",
         "test_an_illegal_target_writes_nothing",
@@ -18,7 +18,7 @@
         "the live journal never moved"
       ],
       "teeth_red": [],
-      "test": "test-5d1283658603",
+      "test": "test-c5d250d43a3c",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -44,13 +44,19 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-5d1283658603",
-      "source_fingerprint": "991756cdb60385e7a0d7a8d18809214f4c163738a309a9edbd75803d8b3a7eeb",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c5d250d43a3c",
+      "source_fingerprint": "53a2d7ed7da9add023e1021fbc8c1dbc536fa7d8d5cedc765bc5a046c1c60622",
       "fingerprint_closure": [
         "cairn/tools/base/__init__.py",
         "cairn/tools/base/address.py",
@@ -96,7 +102,7 @@
         "cairn/devices/recovery/tools/house_root": "025c8f21d811e32a8cc9a01d3b3a1a72ec3c690a94680a48832f99b19460b53f",
         "cairn/devices/system_rackmount": "73f38068b8a2aa4f14c5f37c6601f3dfb3e31ed012818ed87844c980b171fbf7",
         "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
-        "cairn/devices/tester": "1e233efdcb6f99c65b6aaf072fcdcf05258c79e32c23d1bbfcb004cf2a2f6f3b",
+        "cairn/devices/tester": "56b1674f4cd048f33fc3e1633184e6b44e6dd21dd9cb807ee285b81d08f033d4",
         "cairn/machines/nest": "0ba00ab932837370ac12531c46e0fb7d0e954bf73841446308a9a374573a7de8",
         "cairn/tools/artifact": "dca0036f927ebc1c0bfae7c4d96b269084503a8cabe65a7f8acfc8a682d70f37",
         "cairn/tools/bus_client": "24e3348f0ad27c43f112f9d363658f943143fb8234f7837e48f2a319ce55ec88",
@@ -116,32 +122,33 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2741071-b99w1uhg/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2959080-b2orp4ed/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
-          "count": 3,
+          "count": 4,
           "paths": [
+            "devices/cairn/0/machines/sail/sail.json",
             "logs/bus.log",
-            "logs/charter/0/20261222.172611.091887.charter_projector_append_entry.append_entry.json",
-            "logs/charter/0/20261222.172611.147667.charter_projector_append_entry.append_entry.json"
+            "logs/charter/0/20261222.230723.910461.charter_projector_append_entry.append_entry.json",
+            "logs/charter/0/20261222.230723.980259.charter_projector_append_entry.append_entry.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 1937682994,
-          "disk_bytes": 2171039744,
-          "entries": 109326,
+          "bytes": 1937955202,
+          "disk_bytes": 2171424768,
+          "entries": 109371,
           "builds": 1,
-          "reuses": 6,
-          "refreshes": 3,
+          "reuses": 5,
+          "refreshes": 4,
           "last_refresh_bytes": 2401,
-          "last_refresh_s": 2.404
+          "last_refresh_s": 2.412
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-5d1283658603/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c5d250d43a3c/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

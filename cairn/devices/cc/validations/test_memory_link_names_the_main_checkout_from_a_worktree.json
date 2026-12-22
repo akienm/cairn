@@ -1,0 +1,102 @@
+[
+  {
+    "claim": "proof test_memory_link_names_the_main_checkout_from_a_worktree.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-22T06:39:55",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.345,
+      "stdout_tail": "  FAIL  test_a_worktree_names_the_main_checkouts_memory_sync  — SessionStart hook does not name /tmp/memlink-wt-ndb9zjme/main/cairn/devices/cc/scripts/memory_sync.py: ['\"/home/akien/.cairn/venv/bin/python3\" \"/tmp/memlink-wt-ndb9zjme/wt-scratch/cairn/devices/cc/scripts/memory_sync.py\" pull \"/tmp/memlink-wt-ndb9zjme/clone\"']; Stop hook does not name /tmp/memlink-wt-ndb9zjme/main/cairn/devices/cc/scripts/memory_sync.py: ['\"/home/akien/.cairn/venv/bin/python3\" \"/tmp/memlink-wt-ndb9zjme/wt-scratch/cairn/devices/cc/scripts/memory_sync.py\" push \"/tmp/memlink-wt-ndb9zjme/clone\"']\n  FAIL  test_a_worktree_whose_main_lacks_memory_sync_writes_no_settings  — settings.json was written: {\n  \"hooks\": {\n    \"SessionStart\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"timeout\": 40,\n            \"command\": \"\\\"/home/akien/.cairn/venv/bin/python3\\\" \\\"/tmp/memlink-wt-qf_x3h9g/wt-scratch/cairn/devices/cc/scripts/memory_sync.py\\\" pull \\\"/tmp/memlink-wt [rc=0 out='linked  /tmp/memlink-wt-qf_x3h9g/home/.claude/projects/-tmp-memlink-wt-qf-x3h9g-launch/memory -> /tmp/memlink-wt-qf_x3h9g/clone\\nhooks  /tmp/memlink-wt-qf_x3h9g/home/.claude/settings.json: SessionStart pull, Stop push' err='']\n  PASS  test_the_main_checkout_names_its_own_memory_sync\n  FAIL  test_the_floor_links_proof_gives_superclaude_a_scratch_home  — HOME='/home/akien' is not under the scratch home /tmp/memlink-floor-5q3y_b_0; USERPROFILE=None is not under the scratch home /tmp/memlink-floor-5q3y_b_0\n\nRED — 3 failure(s)",
+      "stderr_tail": "",
+      "teeth_green": [
+        "test_the_main_checkout_names_its_own_memory_sync"
+      ],
+      "teeth_red": [
+        "test_a_worktree_names_the_main_checkouts_memory_sync",
+        "test_a_worktree_whose_main_lacks_memory_sync_writes_no_settings",
+        "test_the_floor_links_proof_gives_superclaude_a_scratch_home"
+      ],
+      "test": "test-349081dfb8df",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "df4c51dcf19bdd7a32314876cc1c95777485eceb9f6079fdc970964c917f24d1",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-349081dfb8df",
+      "source_fingerprint": "e1a44546d042171ae7c88802d391ec41bc0605612f0d5d42b0a683600155e651",
+      "fingerprint_closure": [
+        "cairn/devices/cc/proofs/test_a_class_verb_the_floor_links_is_executable_in_git.py",
+        "cairn/devices/cc/proofs/test_memory_link_names_the_main_checkout_from_a_worktree.py"
+      ],
+      "reached": {
+        "cairn/devices/tester": "1e233efdcb6f99c65b6aaf072fcdcf05258c79e32c23d1bbfcb004cf2a2f6f3b",
+        "cairn/tools/base": "14fab68737dcb86d9854e2c6b6767c8febf18f268b7560791e7bd71f01db9749",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2284509-0636ex_j/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 607482908,
+          "disk_bytes": 723595264,
+          "entries": 49322,
+          "builds": 1,
+          "reuses": 2,
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-349081dfb8df/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "df4c51dcf19bdd7a32314876cc1c95777485eceb9f6079fdc970964c917f24d1",
+        "opened": "2026-12-22T06:39:56",
+        "last_red": "2026-12-22T06:39:56",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-cc-proofs-test-memory-link-names-the-main-checkout-from-a-worktree",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

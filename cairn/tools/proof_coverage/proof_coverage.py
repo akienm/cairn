@@ -315,6 +315,47 @@ def declared(proof_path) -> dict:
     return {}
 
 
+def malformed(proof_path) -> list[str]:
+    """Each way the proof's module-level ``PROVES`` fails ``{ticket_id: {clause: tooth}}``.
+
+    ``[]`` for a well-formed or absent ``PROVES`` (absence is the caller's lack to name, as it
+    is for declared()). Read by ast exactly where declared() reads, so the two never disagree
+    on which assignment is the declaration. declared() keeps its contract and still drops what
+    this names: ticket f94c3532a16f, measured 2026-12-19, where a flat PROVES read at the
+    coverage check as "declares nothing", a lack naming the wrong cause (Law 7)."""
+    path = Path(proof_path)
+    try:
+        tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+    except (OSError, SyntaxError):
+        return []
+    for node in tree.body:
+        if not isinstance(node, ast.Assign):
+            continue
+        if not any(isinstance(t, ast.Name) and t.id == "PROVES" for t in node.targets):
+            continue
+        try:
+            value = ast.literal_eval(node.value)
+        except ValueError:
+            return ["PROVES is not a literal the coverage check can read; it must be "
+                    "{ticket_id: {clause: tooth}} written out"]
+        if not isinstance(value, dict):
+            return [f"PROVES is a {type(value).__name__}, not a dict {{ticket_id: {{clause: tooth}}}}"]
+        said = []
+        for tid, mapping in value.items():
+            if not isinstance(mapping, dict):
+                said.append(f"PROVES[{tid!r}] is a {type(mapping).__name__}, not a dict "
+                            f"{{clause: tooth}}: key it by the ticket it proves")
+                continue
+            for clause, tooth in mapping.items():
+                if not isinstance(clause, str):
+                    said.append(f"PROVES[{tid!r}] has a clause {clause!r} that is not a string")
+                if not isinstance(tooth, str):
+                    said.append(f"PROVES[{tid!r}][{clause!r}] names a tooth {tooth!r} that is "
+                                f"not a string")
+        return said
+    return []
+
+
 # ── the re-judge cache: an unchanged ticket is answered from its recorded inputs ────────
 # Ticket b64847df255d, 2026-11-22. Measured under the 7bdcd8a801df pin: the PROVED re-judge
 # spends 107.5 s over 1033 lacks() calls on every inspect, and almost none of their inputs
@@ -730,7 +771,16 @@ def lacks(ticket: dict, *, repo_root: Path, seal_reader=None, roots=None,
                                "about anything", proof=one))
             continue
         mine = declared(proof_path).get(tid, {})
-        if not mine:
+        shape = malformed(proof_path)
+        if shape:
+            # A MALFORMED PROVES IS NAMED AS ITSELF (ticket f94c3532a16f): read through
+            # declared() it is "declares nothing", which sends the builder after the wrong cause.
+            found.append(_lack(tid, "proves_is_well_formed",
+                               f"{proof_path.name} declares PROVES as {{ticket_id: {{clause: tooth}}}}",
+                               "the proof's PROVES is malformed, so the coverage check cannot read "
+                               "what it declares: " + "; ".join(shape),
+                               proof=one))
+        elif not mine:
             found.append(_lack(tid, "proof_declares_the_ticket",
                                f"{proof_path.name} carries a PROVES entry for this ticket",
                                "the proof declares nothing for this ticket, so a green seal on "

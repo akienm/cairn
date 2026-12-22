@@ -349,7 +349,7 @@ def _reseal_ladder(args) -> int:
         for line in (red.get("stderr_tail") or "").splitlines():
             print(f"    {line}")
     for refusal in outcome["refusals"]:
-        print(f"\n─── RUNG 4 REFUSED: {refusal['proof']} " + "─" * 20)
+        print(f"\n─── {refusal.get('kind', 'rung 4').upper()} REFUSED: {refusal['proof']} " + "─" * 20)
         for line in refusal["refusal"].splitlines():
             print(f"    {line}")
     if args.stage:
@@ -362,7 +362,9 @@ def _reseal_ladder(args) -> int:
                   f"{' …' if len(h['because']) > 3 else ''})")
     counts = " · ".join(f"{v} {k}" for k, v in sorted(outcome["counts"].items()))
     print(f"\nreseal: {counts or 'nothing measured'}"
-          + (f" · {len(outcome['refusals'])} refused at rung 4" if outcome["refusals"] else ""))
+          + "".join(f" · {n} refused at {k}" for k, n in sorted(
+              {k: sum(1 for r in outcome["refusals"] if r.get("kind", "rung 4") == k)
+               for k in {r.get("kind", "rung 4") for r in outcome["refusals"]}}.items())))
     settled = [r for r in outcome["results"] if r["outcome"] == "settled-red"]
     timeouts = [r for r in outcome["results"] if r["outcome"] == "timeout"]
     if timeouts:

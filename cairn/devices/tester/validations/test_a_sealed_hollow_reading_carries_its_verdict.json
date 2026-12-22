@@ -2,12 +2,12 @@
   {
     "claim": "proof test_a_sealed_hollow_reading_carries_its_verdict.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-21T15:43:28",
+    "date": "2026-12-21T17:45:31",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.59,
+      "wall_s": 0.609,
       "stdout_tail": "  unwritten: a/token.py was changed by the build but no proof reverts it\n  unplanned: a/other.py was changed by build commit 1111111 but no outcome writes it\n\ntestingaf696: 1 file(s) measured · 0 hollow · 0 skipped · reverted to 000000000000 (first-build-commit)\nSEALED — hollow evidence landed on 1 of 1 standing validation(s) through the store's door.\n  green a_red_seal_carries_its_verdict_and_reasons\n\ntestingaf696: 1 file(s) measured · 0 hollow · 0 skipped · reverted to 000000000000 (first-build-commit)\nSEALED — hollow evidence landed on 1 of 1 standing validation(s) through the store's door.\n  green a_green_seal_carries_verdict_green_and_no_reasons\n  unwritten: a/token.py was changed by the build but no proof reverts it\n  unplanned: a/other.py was changed by build commit 1111111 but no outcome writes it\n\ntestingaf696: 1 file(s) measured · 0 hollow · 0 skipped · reverted to 000000000000 (first-build-commit)\nSEALED — hollow evidence landed on 1 of 1 standing validation(s) through the store's door.\n  green the_reading_keeps_its_file_to_teeth_shape\n3 passed, 0 failed out of 3",
       "stderr_tail": "",
       "teeth_green": [
@@ -16,7 +16,7 @@
         "the_reading_keeps_its_file_to_teeth_shape"
       ],
       "teeth_red": [],
-      "test": "test-9878af93ba12",
+      "test": "test-49a6106a29a1",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -42,13 +42,19 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-9878af93ba12",
-      "source_fingerprint": "778a2b1cb109bebcc859cb38235a7a7d840cd776b3259ccd694c838ce5b8432e",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-49a6106a29a1",
+      "source_fingerprint": "95182e965c5215694761306408f81b6d5402d055c81448265107456efd1f8ca9",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/cli.py",
@@ -90,35 +96,35 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1668526-yhkh656f/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1767186-jno1hb_y/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 6,
           "paths": [
-            "logs/bus/0/20261221.224324.894158.BusDevice.post.json",
-            "logs/bus/0/20261221.224324.966816.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261221.224325.026819.BusDevice.post.json",
-            "logs/bus/0/20261221.224325.114021.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261221.224325.160350.BusDevice.post.json",
-            "logs/bus/0/20261221.224325.241577.BusDevice.transit_table_ensured.json"
+            "logs/bus/0/20261222.004527.375877.BusDevice.post.json",
+            "logs/bus/0/20261222.004527.487822.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261222.004527.547503.BusDevice.post.json",
+            "logs/bus/0/20261222.004527.621441.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261222.004527.661500.BusDevice.post.json",
+            "logs/bus/0/20261222.004527.734047.BusDevice.transit_table_ensured.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 607032416,
-          "disk_bytes": 722874368,
-          "entries": 49233,
+          "bytes": 607147908,
+          "disk_bytes": 723030016,
+          "entries": 49256,
           "builds": 1,
-          "reuses": 27,
-          "refreshes": 12,
+          "reuses": 17,
+          "refreshes": 7,
           "last_refresh_bytes": 2400,
-          "last_refresh_s": 0.808
+          "last_refresh_s": 0.787
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-9878af93ba12/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-49a6106a29a1/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

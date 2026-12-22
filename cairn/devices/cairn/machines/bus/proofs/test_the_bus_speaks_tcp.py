@@ -34,6 +34,8 @@ printed, none stopping at the first red:
        any baseline (about two thirds of the plant reaches the p50; see PLANT_FLOOR). Measured 2026-12-03 on akiendelllinux: a fixed 2 ms plant against an
        18-20 ms round trip sat on the bound itself; planted p50 cleared it by 0.7 ms on
        2026-11-29 and missed by 0.4 ms on 2026-12-03 (bound 19471 us, planted 19063 us).
+  (f)  the bound reads the rounds it once flipped on, equal trees both, as within 1.10
+       (ticket 00b9507d055b): the bound is the median of the per-round now/pre ratios.
 
 Run:  python3 cairn/devices/cairn/machines/bus/proofs/test_the_bus_speaks_tcp.py
 """
@@ -412,8 +414,16 @@ def _planted(now: Path, base: Path, seconds: float) -> Path:
 
 
 def latency_ratio(pre: list[float], now: list[float]) -> float:
-    """How much slower the now rounds read than the pre rounds: the bound is ratio <= 1.10."""
-    return statistics.median(now) / statistics.median(pre)
+    """How much slower the now rounds read than the pre rounds: the bound is ratio <= 1.10.
+
+    THE BOUND READS EACH ROUND'S PAIR, NOT EACH TREE'S MEDIAN (ticket 00b9507d055b, ruled TOOTH
+    2026-12-20). Under load the rounds fall in two modes, ~16 ms and ~20 ms, in both trees
+    alike, and a median of three is whichever mode drew two of them, so it flips (tooth (f)'s
+    fixture: 22:41 read +22% over equal trees). Each round benches the pre tree and then the now
+    tree back to back, so the two share that round's load: the bound reads the median of the
+    per-round now/pre ratios. Over the last 38 seals the median-of-medians crossed 1.10 three
+    times and the paired ratio once (2026-12-17 18:41, two of three rounds +45% and +52%)."""
+    return statistics.median(n / p for p, n in zip(pre, now))
 
 
 # THE ROUNDS THE BOUND FLIPPED ON (ticket 00b9507d055b), read off the seals of 2026-12-20, both

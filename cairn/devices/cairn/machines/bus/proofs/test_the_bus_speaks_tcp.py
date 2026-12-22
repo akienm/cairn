@@ -18,7 +18,7 @@ printed, none stopping at the first red:
        certificate may only ask, and its ask is held, not pinned; shutdown is refused.
   (c)  the Unix-socket p50 round trip stays within 10% of the pre-build tree's, both measured
        in this run: ``PRE_BUILD_COMMIT``'s cairn/ and bin/ and the code under test's, side by
-       side in one scratch folder, benched in turn for three rounds; TCP loopback is measured
+       side in one scratch folder, benched in turn for seven rounds, ABBA; TCP loopback is measured
        and printed beside it.
   (d)  the two trees hold the same set of file paths under cairn/ and bin/ (ticket
        1bfbc0832d8c). code_stamp stats every file it walks on every request, so a tree that
@@ -27,15 +27,14 @@ printed, none stopping at the first red:
        so the gap was the walk, not the bus. ``_trees`` copies each path only one tree holds
        into the other, so the trees differ only in bytes at the paths both commits hold.
   (e)  the bound still bites: a third tree, the now tree with a sleep planted at the top of
-       ``_Handler.handle``, reads p50 > pre * 1.10 against pre rounds benched beside it. The
-       sleep is SIZED FROM THIS RUN'S MEASUREMENT (ticket 64630aa04ad6): after (c)'s rounds,
-       plant = max(PLANT_FLOOR * p_pre, 0.10 * p_pre + PLANT_SPREADS * spread), where spread is
-       max - min of the pre rounds, so the planted p50 clears the bound by a few spreads at
-       any baseline (about two thirds of the plant reaches the p50; see PLANT_FLOOR). Measured 2026-12-03 on akiendelllinux: a fixed 2 ms plant against an
-       18-20 ms round trip sat on the bound itself; planted p50 cleared it by 0.7 ms on
-       2026-11-29 and missed by 0.4 ms on 2026-12-03 (bound 19471 us, planted 19063 us).
+       ``_Handler.handle``, reads above 1.10 against pre rounds benched beside it. The sleep is
+       a QUIET-ANCHORED CONSTANT, ``PLANT_S`` (ticket 00b9507d055b): a plant sized from the
+       run's own spread proves nothing under load, where the spread grew it to 47 ms
+       (measured 2026-12-22). History: a fixed 2 ms plant sat on the bound against an 18-20 ms
+       round trip (2026-12-03), so 64630aa04ad6 sized it from the run; 00b9 fixes it again, at
+       the size that spread rule gave on a quiet box.
   (f)  the bound reads the rounds it once flipped on, equal trees both, as within 1.10
-       (ticket 00b9507d055b): the bound is the median of the per-round now/pre ratios.
+       (ticket 00b9507d055b): the bound is min(now rounds) / min(pre rounds).
 
 Run:  python3 cairn/devices/cairn/machines/bus/proofs/test_the_bus_speaks_tcp.py
 """
@@ -56,8 +55,9 @@ if str(_REPO) not in sys.path:
     sys.path.insert(0, str(_REPO))
 
 # Measured 2026-12-03 on akiendelllinux: 159 s wall with the plant benched in its own phase
-# (ticket 64630aa04ad6), past the 120 s default; the declared limit is a bit over twice that.
-PROOF_TIMEOUT_S = 360
+# (ticket 64630aa04ad6), past the 120 s default. Seven rounds per phase (ticket 00b9507d055b)
+# raise it: the limit is the measured wall under load plus half.
+PROOF_TIMEOUT_S = 640   # 2026-12-22: 303 s quiet, 423 s under two busy cores; 423 * 1.5
 
 PROVES = {
     "5183005fa134": {
@@ -93,7 +93,15 @@ PROVES = {
 # and a number carried across that drift measures the drift. The pre-build tree is the
 # commit before the build (8d54f46e's parent's tree, the one the 6893 was read from).
 PRE_BUILD_COMMIT = "9b327b6a"
-_ROUNDS = 3
+# SEVEN ROUNDS, ABBA, READ BY THE MINIMUM (ticket 00b9507d055b, ruled TOOTH 2026-12-20, option 3
+# of the orchestrator's 2026-12-22 ruling). Measured 2026-12-22 on akiendelllinux, 20 rounds per
+# set, resampled 4000 times per cell: quiet, every reading at every k passed (one mode, 11.6-13.0
+# ms). Under two busy cores each bus lifetime sits whole in one of two modes, ~13.5 or ~20.3 ms,
+# drawn afresh per bench, and pinning the bus and client to uncontended cores left both modes
+# standing. Of median-of-medians, paired median, min and p25 at k = 3, 5, 7, AB or ABBA, the
+# one cell reading false-red <= 1/20 over equal trees AND red >= 19/20 over the 4218 us plant
+# was min, ABBA, k=7: 0.020 / 0.954. Data: the orchestrator's 00b9 thread, 2026-12-22.
+_ROUNDS = 7
 
 FAILURES: list[str] = []
 _MODULE = "cairn.devices.cairn.machines.bus"
@@ -381,19 +389,16 @@ def _trees(base: Path) -> tuple[Path, Path]:
 
 _PLANT_AT = "    def handle(self) -> None:\n"
 _PLANT = "        __import__('time').sleep({s:.6f})  # planted by tooth (e), tickets 1bfbc0832d8c, 64630aa04ad6\n"
-# Measured 2026-12-03 on akiendelllinux: about two thirds of a sleep in handle reaches the p50
-# (a 3441 us plant raised it 2296 us; a 2000 us plant, 1362 us). At a 20% floor the planted p50
-# cleared the bound by 517 us against a 546 us spread of the pre rounds beside it; so the floor
-# is 30% and the spread term 5, which after the two-thirds transfer clears by about 3 spreads.
-PLANT_FLOOR = 0.30     # the plant is never under 30% of the pre-build p50
-PLANT_SPREADS = 5      # and adds five spreads of the pre rounds above the 10% bound
+# QUIET-ANCHORED (ticket 00b9507d055b): the size 64630aa04ad6's spread rule gave on a quiet
+# akiendelllinux, 2026-12-22 (pre p50 ~12.5 ms). Quiet it read planted/pre 1.41; under two busy
+# cores, 1.21 per round, and min over 7 ABBA rounds red 0.954 of resamples.
+PLANT_S = 0.004218
 
 
-def plant_seconds(pre_rounds: list[float]) -> float:
-    """The plant, from this run's pre-build rounds (microseconds): never on the bound's edge."""
-    p_pre = statistics.median(pre_rounds)
-    spread = max(pre_rounds) - min(pre_rounds)
-    return max(PLANT_FLOOR * p_pre, 0.10 * p_pre + PLANT_SPREADS * spread) / 1e6
+def _abba(rnd: int, a, b) -> tuple:
+    """Round ``rnd``'s bench order: a then b in rounds 0 and 3 of each four, b then a in 1 and 2,
+    so neither tree is always second in its round."""
+    return (a, b) if rnd % 4 in (0, 3) else (b, a)
 
 
 def _planted(now: Path, base: Path, seconds: float) -> Path:
@@ -416,14 +421,13 @@ def _planted(now: Path, base: Path, seconds: float) -> Path:
 def latency_ratio(pre: list[float], now: list[float]) -> float:
     """How much slower the now rounds read than the pre rounds: the bound is ratio <= 1.10.
 
-    THE BOUND READS EACH ROUND'S PAIR, NOT EACH TREE'S MEDIAN (ticket 00b9507d055b, ruled TOOTH
-    2026-12-20). Under load the rounds fall in two modes, ~16 ms and ~20 ms, in both trees
-    alike, and a median of three is whichever mode drew two of them, so it flips (tooth (f)'s
-    fixture: 22:41 read +22% over equal trees). Each round benches the pre tree and then the now
-    tree back to back, so the two share that round's load: the bound reads the median of the
-    per-round now/pre ratios. Over the last 38 seals the median-of-medians crossed 1.10 three
-    times and the paired ratio once (2026-12-17 18:41, two of three rounds +45% and +52%)."""
-    return statistics.median(n / p for p, n in zip(pre, now))
+    THE BOUND READS EACH TREE'S FASTEST ROUND (ticket 00b9507d055b, ruled TOOTH 2026-12-20).
+    Under load a bus lifetime sits whole in a slow or a fast mode, in both trees alike, so a
+    median of three is whichever mode drew two of them (tooth (f)'s fixture: 22:41 read +22%
+    over equal trees), and the per-round paired median flipped too at landing on 2026-12-22
+    (1.239). Load only adds; a slower bus raises every round, its fastest included. Over seven
+    ABBA rounds the minimum is the one reading that passed both rates (see _ROUNDS)."""
+    return min(now) / min(pre)
 
 
 # THE ROUNDS THE BOUND FLIPPED ON (ticket 00b9507d055b), read off the seals of 2026-12-20, both
@@ -466,16 +470,16 @@ def tooth_c_latency(base: Path) -> None:
        f"now-only {sorted(in_now - in_pre)[:5]} ({len(in_now - in_pre)}); {len(in_now)} paths")
     pre, now, slow, pre_e = [], [], [], []
     for rnd in range(_ROUNDS):
-        for tree, out in ((pre_tree, pre), (now_tree, now)):
+        for tree, out in _abba(rnd, (pre_tree, pre), (now_tree, now)):
             home = base / f"c-{tree.name}-{rnd}"
             try:
                 out.append(_bench(home, False, repo=tree))
             finally:
                 _stop(home)
-    plant = plant_seconds(pre) if all(x == x for x in pre) else 0.002
+    plant = PLANT_S
     slow_tree = _planted(now_tree, base / "c-trees", plant)
     for rnd in range(_ROUNDS):
-        for tree, out in ((pre_tree, pre_e), (slow_tree, slow)):
+        for tree, out in _abba(rnd, (pre_tree, pre_e), (slow_tree, slow)):
             home = base / f"e-{tree.name}-{rnd}"
             try:
                 out.append(_bench(home, False, repo=tree))
@@ -490,7 +494,7 @@ def tooth_c_latency(base: Path) -> None:
     p_pre_e = statistics.median(pre_e)
     print(f"         unix p50 pre-build {p_pre:.0f} us, now {p_now:.0f} us "
           f"(rounds {[round(x) for x in pre]} / {[round(x) for x in now]}, pre spread "
-          f"{max(pre) - min(pre):.0f} us); plant {plant * 1e6:.0f} us; beside it pre-build "
+          f"{max(pre) - min(pre):.0f} us; min/min {latency_ratio(pre, now):.3f}); plant {plant * 1e6:.0f} us; beside it pre-build "
           f"{p_pre_e:.0f} us, planted {p_slow:.0f} us (rounds {[round(x) for x in pre_e]} / "
           f"{[round(x) for x in slow]}); tcp loopback p50 {tcp:.0f} us")
     r_now, r_slow = latency_ratio(pre, now), latency_ratio(pre_e, slow)
@@ -499,7 +503,7 @@ def tooth_c_latency(base: Path) -> None:
        f"pre={p_pre:.0f}us now={p_now:.0f}us tcp={tcp:.0f}us")
     ok(PROVES["1bfbc0832d8c"]["2"], within, f"pre={p_pre:.0f}us now={p_now:.0f}us")
     ok(PROVES["1bfbc0832d8c"]["3"], r_slow == r_slow and r_slow > 1.10,
-       f"pre={p_pre_e:.0f}us planted={p_slow:.0f}us plant={plant * 1e6:.0f}us "
+       f"min pre={min(pre_e):.0f}us min planted={min(slow):.0f}us plant={plant * 1e6:.0f}us "
        f"(planted/pre {r_slow:.3f}, bound 1.10)")
 
 

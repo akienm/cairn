@@ -64,6 +64,11 @@ def _env(home: Path) -> dict:
     (d / "sudo").chmod(0o755)
     env = {k: v for k, v in os.environ.items() if not k.startswith("CAIRN_BUS_")}
     env["CAIRN_BUS_HOME"] = str(home / "bus")
+    # superclaude runs memory_link before its --dry-run check, and memory_link writes the hooks
+    # into $HOME/.claude/settings.json: with the live HOME this tooth rewrote the operator's hooks
+    # to name whichever checkout ran it (ticket 964e2f19c770, measured 2026-12-21 on wt-5f01).
+    (home / "home").mkdir(exist_ok=True)
+    env["HOME"] = env["USERPROFILE"] = str(home / "home")
     env["PATH"] = f"{d}:{env.get('PATH', '')}"
     env["CAIRN_INSTANCE_ROOT"] = str(home / "devices")
     env.setdefault("CAIRN_VENV", str(Path.home() / ".cairn" / "venv"))

@@ -916,3 +916,136 @@ def _sweep_worktree(repo_root: Path, wt: Path, parent: Path) -> None:
         pass
     except OSError as e:
         print(f"scratch: could not remove {parent}: {type(e).__name__}: {e}", file=sys.stderr)
+
+
+# FLEET SCRATCH, AND THE STRAYS UNDER AKIEN'S DIR (ticket d87f262cbb99). MEASURED 2026-12-17 on
+# akiendelllinux: ~/.akien held 453,869 files, 451,587 under ~/.akien/temp, almost all CC-made
+# build and worktree copies (fpx/<id>, wt-*, mktemp tmp.*). Akien's scratch dir had silently become
+# the fleet's, and the census that walks it took 826 s against a 300 s budget. So fleet scratch
+# has a berth of its own under the holder's tool state, and a cairn/CairnCommons copy found under
+# ~/.akien is named (the probe) and, once its work is done, moved through the trash door, never
+# deleted. Outline 17.21 (Akien, open-ed17398a38f8: "the scratch tool ticket stands and 17.21
+# widens"): the users are the tester and the fleet sessions; what the door does not clean is swept
+# after 24 h quiet.
+_CHECKOUT_NAMES = ("cairn", "CairnCommons")
+_STRAY_DEPTH = 4
+_QUIET_S = 24 * 3600
+_TRASH = Path(__file__).resolve().parents[3] / "bin" / "cmd" / "trash"
+
+
+def fleet_scratch_root(home: str | Path | None = None) -> Path:
+    """Where fleet scratch berths: the cc holder's scratch tool state, never ~/.akien."""
+    base = Path(home) if home is not None else account_home()
+    return base / ".cairn" / "devices" / "cc" / "0" / "tools" / "scratch" / "0" / "work"
+
+
+def fleet_scratch(name: str, *, home: str | Path | None = None) -> Path:
+    """A created dir for one piece of fleet work, ``<fleet_scratch_root>/<name>``. It is not removed
+    at exit (fleet work outlives a process); what is left there is the holder's to sweep."""
+    if not name or "/" in name or "\\" in name or name in (".", ".."):
+        raise ValueError(f"fleet_scratch takes one plain name, got {name!r}")
+    d = fleet_scratch_root(home) / name
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def _is_checkout(d: Path) -> bool:
+    return d.name in _CHECKOUT_NAMES and (d / ".git").exists()
+
+
+def stray_checkouts(root: str | Path, *, depth: int = _STRAY_DEPTH) -> list[Path]:
+    """Each container under ``root`` (never root itself) that holds a cairn or CairnCommons git
+    checkout (``.git`` a dir, or a file as a linked worktree has), the checkout at most ``depth``
+    below root; outermost only, so nothing inside a named container is walked. Loose files and dirs
+    without a checkout are never named. Symlinks are not followed."""
+    root = Path(root)
+    found: list[Path] = []
+
+    def subdirs(d: Path) -> list[Path]:
+        try:
+            return sorted(e for e in d.iterdir() if not e.is_symlink() and e.is_dir())
+        except OSError:
+            return []
+
+    def walk(d: Path, level: int) -> None:      # d sits ``level`` below root
+        kids = subdirs(d)
+        if level + 1 <= depth and any(_is_checkout(k) for k in kids):
+            found.append(d)
+            return
+        if level + 1 < depth:
+            for k in kids:
+                if k.name != ".git":
+                    walk(k, level + 1)
+
+    for top in subdirs(root):
+        walk(top, 1)
+    return found
+
+
+def _newest_change(d: Path, since: float) -> float:
+    """The newest mtime under d, stopping as soon as one at or after ``since`` is met."""
+    newest = 0.0
+    for dirpath, dirnames, filenames in os.walk(d):
+        for n in [""] + dirnames + filenames:
+            try:
+                m = os.lstat(os.path.join(dirpath, n) if n else dirpath).st_mtime
+            except OSError:
+                continue
+            newest = max(newest, m)
+            if newest >= since:
+                return newest
+    return newest
+
+
+def _registered_worktrees() -> list[str]:
+    """The linked worktrees the house repos know of, read from git."""
+    paths: list[str] = []
+    for repo in (account_home() / "dev" / "src" / "cairn", account_home() / "dev" / "src" / "CairnCommons"):
+        if not repo.is_dir():
+            continue
+        try:
+            out = subprocess.run(["git", "-C", str(repo), "worktree", "list", "--porcelain"],
+                                 capture_output=True, text=True, env=git_env(), **windowless_kwargs())
+        except OSError:
+            continue
+        paths += [ln[len("worktree "):] for ln in out.stdout.splitlines() if ln.startswith("worktree ")]
+    return paths
+
+
+def _trash(path: Path) -> None:
+    subprocess.run([sys.executable, str(_TRASH), str(path)], check=True, capture_output=True,
+                   text=True, **windowless_kwargs())
+
+
+def sweep_strays(root: str | Path, *, worktrees=None, trash=None, now: float | None = None) -> dict:
+    """Move through the trash door every stray under ``root`` whose work is done, and name the rest.
+
+    A stray (``stray_checkouts``) is LEFT, with its reason, when a process holds it (an open file or
+    its cwd under it), when it holds a registered worktree, when anything in it changed within 24 h,
+    or when it holds anything besides cairn/CairnCommons checkouts (a container that is someone's
+    folder is never moved whole). Every other is moved by ``trash`` (default: bin/cmd/trash, the
+    recoverable delete). Nothing is deleted here. Returns ``{moved: [...], left: [[path, why], ...]}``."""
+    now = time.time() if now is None else now
+    wts = [Path(w).resolve() for w in (_registered_worktrees() if worktrees is None else worktrees)]
+    trash = _trash if trash is None else trash
+    moved: list[str] = []
+    left: list[list[str]] = []
+    for d in stray_checkouts(root):
+        r = d.resolve()
+        others = sorted(e.name for e in d.iterdir() if e.name not in _CHECKOUT_NAMES)
+        if os.name == "nt":
+            why = "who holds it is not read on Windows"
+        elif _posix_holders(d):
+            why = "a process holds it"
+        elif any(w == r or r in w.parents for w in wts):
+            why = "it holds a registered worktree"
+        elif others:
+            why = f"it holds more than a checkout: {', '.join(others[:5])}"
+        elif _newest_change(d, now - _QUIET_S) >= now - _QUIET_S:
+            why = "it changed within 24h"
+        else:
+            trash(d)
+            moved.append(str(d))
+            continue
+        left.append([str(d), why])
+    return {"moved": moved, "left": left}

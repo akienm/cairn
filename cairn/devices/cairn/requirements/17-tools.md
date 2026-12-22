@@ -201,8 +201,10 @@
   (7.4.2).
 - 17.20 rack: reads the declared instances, the device folders (5.7.3.4). USERS:
   the rack machine, pulse.py, the scheduler.
-- 17.21 scratch: a proof's throwaway temp dirs and worktrees, cleaned up by the
-  door. WHY: a run must leave nothing behind (4.3.1.7). USERS: the tester.
+- 17.21 scratch: a proof's throwaway temp dirs and worktrees, and the fleet sessions'
+  scratch, cleaned up by the door; what the door does not clean is swept once quiet for 24h.
+  Fleet scratch never lands in Akien's dir (~/.akien). WHY: a run must leave nothing behind
+  (4.3.1.7). USERS: the tester and the fleet sessions.
 - 17.22 system_word: case-folding for system words (device names, verbs, statuses).
   WHY: anything you type is case-insensitive. USERS: everyone that parses a
   command.

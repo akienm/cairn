@@ -77,6 +77,10 @@ PROVES = {
     "0ef1c37afd86": {
         "1": "the latency trees copy whole when the repo's files belong to a group the sandbox cannot set",
     },
+    # Ruled TOOTH 2026-12-20 (00b9507d055b): the bound reads each round's now/pre pair.
+    "00b9507d055b": {
+        "1": "the latency bound reads the rounds measured on 2026-12-20 at 16:14 and 22:41, equal trees both, as within 1.10",
+    },
 }
 
 # The baseline is MEASURED IN THE RUN, never recorded (ticket 5183005fa134, D8). A recorded
@@ -407,6 +411,26 @@ def _planted(now: Path, base: Path, seconds: float) -> Path:
     return slow
 
 
+def latency_ratio(pre: list[float], now: list[float]) -> float:
+    """How much slower the now rounds read than the pre rounds: the bound is ratio <= 1.10."""
+    return statistics.median(now) / statistics.median(pre)
+
+
+# THE ROUNDS THE BOUND FLIPPED ON (ticket 00b9507d055b), read off the seals of 2026-12-20, both
+# over equal trees: (pre rounds, now rounds) in microseconds. 16:14 read green at -15% and 22:41
+# read red at +22%, from the same two trees.
+_EQUAL_TREE_ROUNDS = {
+    "2026-12-20 16:14": ([16637, 19839, 19775], [16742, 20387, 16640]),
+    "2026-12-20 22:41": ([16220, 16066, 20597], [16125, 20710, 19756]),
+}
+
+
+def tooth_f_the_bound_reads_measured_equal_trees_as_within() -> None:
+    reads = {when: latency_ratio(pre, now) for when, (pre, now) in _EQUAL_TREE_ROUNDS.items()}
+    ok(PROVES["00b9507d055b"]["1"], all(r <= 1.10 for r in reads.values()),
+       ", ".join(f"{w} reads {r:.3f}" for w, r in reads.items()) + " (bound 1.10)")
+
+
 def tooth_c_latency(base: Path) -> None:
     if not hasattr(socket, "AF_UNIX"):
         # Clause (c) reads "on Linux": the Unix-socket half has no socket to regress where
@@ -459,13 +483,14 @@ def tooth_c_latency(base: Path) -> None:
           f"{max(pre) - min(pre):.0f} us); plant {plant * 1e6:.0f} us; beside it pre-build "
           f"{p_pre_e:.0f} us, planted {p_slow:.0f} us (rounds {[round(x) for x in pre_e]} / "
           f"{[round(x) for x in slow]}); tcp loopback p50 {tcp:.0f} us")
-    within = p_pre == p_pre and p_now == p_now and p_now <= p_pre * 1.10
+    r_now, r_slow = latency_ratio(pre, now), latency_ratio(pre_e, slow)
+    within = r_now == r_now and r_now <= 1.10
     ok(PROVES["5183005fa134"]["c"], within and tcp == tcp,
        f"pre={p_pre:.0f}us now={p_now:.0f}us tcp={tcp:.0f}us")
     ok(PROVES["1bfbc0832d8c"]["2"], within, f"pre={p_pre:.0f}us now={p_now:.0f}us")
-    ok(PROVES["1bfbc0832d8c"]["3"], p_pre_e == p_pre_e and p_slow == p_slow and p_slow > p_pre_e * 1.10,
+    ok(PROVES["1bfbc0832d8c"]["3"], r_slow == r_slow and r_slow > 1.10,
        f"pre={p_pre_e:.0f}us planted={p_slow:.0f}us plant={plant * 1e6:.0f}us "
-       f"(bound {p_pre_e * 1.10:.0f}us)")
+       f"(planted/pre {r_slow:.3f}, bound 1.10)")
 
 
 def main() -> int:
@@ -478,6 +503,10 @@ def main() -> int:
         ok("tooth_a1_no_af_unix_lazy_starts_over_tcp", False, f"raised {type(exc).__name__}: {exc}")
     finally:
         _stop(a_home, no_unix=True)
+    try:
+        tooth_f_the_bound_reads_measured_equal_trees_as_within()
+    except Exception as exc:  # noqa: BLE001
+        ok("tooth_f_the_bound_reads_measured_equal_trees_as_within", False, f"raised {type(exc).__name__}: {exc}")
     for tooth, arg in ((tooth_a2_server_claims_without_fcntl, base),
                        (tooth_a3_windows_spawn_flags, base / "a3"),
                        (tooth_b_the_lan_door, base),

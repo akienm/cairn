@@ -28,6 +28,11 @@ from cairn.devices.tester.hollow import HollowUnmeasurable, measure  # noqa: E40
 from cairn.tools.scratch.scratch import git_env, scratch_dir  # noqa: E402
 from cairn.tools.proof_coverage.proof_coverage import print_teeth_main  # noqa: E402
 
+# Sized from measured walls (ticket f95d805d8b14): 66, 72 and 152 s solo, 210 s at the hand
+# reseal 6a7230441; max x 1.5. Undeclared, it timed out at the 120 s default in both tester/
+# reseals of 305ed2ee6202.
+PROOF_TIMEOUT_S = 315
+
 PROVES = {
     "ce92eb562cf9": {
         "1": "test_a_checked_build_hunk_reads_ok_in_hunk_mode_not_unran",

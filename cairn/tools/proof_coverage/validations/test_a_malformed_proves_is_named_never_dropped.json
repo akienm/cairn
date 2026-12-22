@@ -2,23 +2,21 @@
   {
     "claim": "proof test_a_malformed_proves_is_named_never_dropped.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-21T19:08:17",
+    "date": "2026-12-21T19:09:08",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 1.099,
-      "stdout_tail": "        f = _files()\n>       said = {name: pc.malformed(path) for name, path in f.items()}\n                      ^^^^^^^^^^^^\nE       AttributeError: module 'cairn.tools.proof_coverage.proof_coverage' has no attribute 'malformed'\n\ntest_a_malformed_proves_is_named_never_dropped.py:63: AttributeError\n_______ test_the_coverage_check_names_a_flat_proves_not_declares_nothing _______\n\n    def test_the_coverage_check_names_a_flat_proves_not_declares_nothing():\n        found = _world('PROVES = {\"1\": \"test_one\"}\\nprint(\"  ok   test_one\")\\n')\n        kinds = [x[\"kind\"] for x in found]\n>       assert \"proves_is_well_formed\" in kinds, f\"a flat PROVES was not named malformed: {found}\"\nE       AssertionError: a flat PROVES was not named malformed: [{'ticket': 'fixture01', 'kind': 'proof_declares_the_ticket', 'about': 'test_widget.py carries a PROVES entry for this ticket', 'why': 'the proof declares nothing for this ticket, so a green seal on it says nothing about whether THIS ticket is proven — the exact shape measured on four of twelve tickets, 2026-09-07', 'values': {'proof': 'widget/proofs/test_widget.py'}}, {'ticket': 'fixture01', 'kind': 'clause_declared', 'about': 'clause (1) has a declared tooth in test_widget.py', 'why': 'clause (1) is undeclared — no tooth in the named proof claims to cover it', 'values': {'clause': '1', 'proof': 'widget/proofs/test_widget.py', 'proofs': ['widget/proofs/test_widget.py']}}]\nE       assert 'proves_is_well_formed' in ['proof_declares_the_ticket', 'clause_declared']\n\ntest_a_malformed_proves_is_named_never_dropped.py:109: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_malformed_proves_is_named_never_dropped.py::test_malformed_names_each_shape_and_passes_the_well_formed\nFAILED test_a_malformed_proves_is_named_never_dropped.py::test_the_coverage_check_names_a_flat_proves_not_declares_nothing\n2 failed, 1 passed in 0.74s",
+      "returncode": 0,
+      "wall_s": 1.056,
+      "stdout_tail": ".\n  ok   test_malformed_names_each_shape_and_passes_the_well_formed\n.\n  ok   test_the_coverage_check_names_a_flat_proves_not_declares_nothing\n.\n  ok   test_declared_answers_as_it_does_today\n                                                                      [100%]\n3 passed in 0.72s",
       "stderr_tail": "",
       "teeth_green": [
-        "test_declared_answers_as_it_does_today"
-      ],
-      "teeth_red": [
         "test_malformed_names_each_shape_and_passes_the_well_formed",
         "test_the_coverage_check_names_a_flat_proves_not_declares_nothing",
-        "test_a_malformed_proves_is_named_never_dropped"
+        "test_declared_answers_as_it_does_today"
       ],
-      "test": "test-b6183c6ef997",
+      "teeth_red": [],
+      "test": "test-d6c4e08747e3",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -49,8 +47,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b6183c6ef997",
-      "source_fingerprint": "185ebc6f1fbc1fc70e7894840738851916c796b4606e7c53e3a98e25ebe94233",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d6c4e08747e3",
+      "source_fingerprint": "a8f3f3211d7a7b6eebe19da28d214124bbc1a24c272f798e98c7f4aa0a720eda",
       "fingerprint_closure": [
         "cairn/tools/proof_coverage/__init__.py",
         "cairn/tools/proof_coverage/proof_coverage.py",
@@ -74,7 +72,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1868918-y_klgwvr/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1869342-s90ly1fo/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -83,11 +81,11 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 607291449,
-          "disk_bytes": 723251200,
-          "entries": 49276,
+          "bytes": 607296455,
+          "disk_bytes": 723263488,
+          "entries": 49278,
           "builds": 1,
-          "reuses": 0,
+          "reuses": 3,
           "refreshes": 0,
           "last_refresh_bytes": 0,
           "last_refresh_s": 0.0
@@ -95,16 +93,19 @@
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b6183c6ef997/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d6c4e08747e3/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "dab1526110c4668cb603b47a3bb41f2e6124e4b77e34a754371ec5184b1dee03",
         "opened": "2026-12-21T19:08:17",
         "last_red": "2026-12-21T19:08:17",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-tools-proof-coverage-proofs-test-a-malformed-proves-is-named-never-dropped",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-21T19:09:08",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "dab1526110c4668cb603b47a3bb41f2e6124e4b77e34a754371ec5184b1dee03"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

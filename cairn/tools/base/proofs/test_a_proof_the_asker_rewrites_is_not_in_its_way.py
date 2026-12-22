@@ -10,6 +10,10 @@ not a block knowable before BUILDME (ticket 6e39b0ae47eb's why).
      named by red_first_in_the_way(X) when X's bounds.in names that proof's path;
   2. the same red proof is still named [Y] when X writes the component but not that proof.
 
+One tooth carries both outcomes. Outcome 2 alone is a guard: it passes before the build too, so a
+hollow revert could never red it. Once named test_a_red_proof_the_asker_does_not_write_still_blocks,
+it now runs inside the tooth the revert does red, so the build is measured through both claims.
+
 Every tooth runs in a scratch world: a repo whose component ``comp`` is X's owner and holds Y's
 red-first proof sealed red, and a commons holding X and Y. Only transitions.red_first_in_the_way
 is called (RULE 1: this proof measures cairn/tools/base).
@@ -31,7 +35,7 @@ if str(_REPO) not in sys.path:
 PROVES = {
     "ab70f1230215": {
         "1": "test_a_red_proof_the_asker_writes_is_not_in_its_way",
-        "2": "test_a_red_proof_the_asker_does_not_write_still_blocks",
+        "2": "test_a_red_proof_the_asker_writes_is_not_in_its_way",
     },
 }
 
@@ -80,18 +84,13 @@ def test_a_red_proof_the_asker_writes_is_not_in_its_way():
     with _world(["comp/code.py", _RED]) as w:
         got = transitions.red_first_in_the_way(_X, repo=w["repo"], tickets_dir=w["tickets"])
         assert got == [], f"X rewrites {_RED}, yet its red stands in X's way: {got}"
-
-
-def test_a_red_proof_the_asker_does_not_write_still_blocks():
-    from cairn.tools.base import transitions
     with _world(["comp/code.py"]) as w:
         got = transitions.red_first_in_the_way(_X, repo=w["repo"], tickets_dir=w["tickets"])
         assert [(Path(g["proof"]).name, g["ticket"]) for g in got] == [("test_red_first.py", _Y)], \
             f"X does not write {_RED}, so Y's red must still stand in its way: {got}"
 
 
-_TEETH = [test_a_red_proof_the_asker_writes_is_not_in_its_way,
-          test_a_red_proof_the_asker_does_not_write_still_blocks]
+_TEETH = [test_a_red_proof_the_asker_writes_is_not_in_its_way]
 
 if __name__ == "__main__":
     failed = 0

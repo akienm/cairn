@@ -228,32 +228,28 @@
         operator.
       - 9.4.2.3.6 Test runs are transient (30 days, 4.3.2); seals are records of
         truth (git).
-      - 9.4.2.3.7 Test tiers: commit, daily and weekly. Each tier runs
-        only what it must, so a commit needs only its own proofs and
-        the long runs wait for the long tiers; nothing runs just in
-        case.
+      - 9.4.2.3.7 Test tiers: a change runs its own component's proofs and its
+        intention's proofs, and nothing else; no proof runs on a clock. "When we
+        change code, we run that code's tests. and it's intention's tests. but
+        not everything else" - Akien, 2026-12-21. The one measured daily
+        (2026-12-21 23:00 to 2026-12-22 05:24: 1163 proofs over 108 components
+        in 6.4 h) held zero real misses, and it cost the Dell its night. A
+        scheduled tier returns only when a missed break shows the need, n>=3.
+        - akiendelllinux_cc_0 (ticket 363e0c8415aa)
         - 9.4.2.3.7.1 Commit: the proofs of the component the ticket changed,
           since RULE 1 bounds a change to its component. Passing them
           puts the component in service, yellow: proven where it
           changed, not yet measured against what depends on it.
           In service needs only the best we can do now: 80% trust.
-        - 9.4.2.3.7.2 Daily at 23:00: an entry of its own on Cairn's
-          scheduled list (5.9) asks the tester for every proof. "the
-          point behind daily runs is not to produce seals, it's to do an
-          integration test. to make sure the tests of changed files and
-          implemented intentions hadn't missed anything." - Akien, Q#336,
-          2026-12-21. There is no hourly: it never finished inside its
-          hour (12-13..12-15, 1.75 h to 5.62 h, back to back), so it held
-          the tier lock through every gap. "we should perhaps do dailies
-          not hourlies", "we can start those at 11pm" - Akien,
-          2026-12-15 (ticket 5f010cd07eae). Q#342 (how far the hourly
-          reaches) went with the hourly: "huh? if we don't have hourlies
-          why is any of this relevnt?" - Akien, 2026-12-21.
-        - 9.4.2.3.7.3 Retired into 9.4.2.3.7.2: the daily no longer rides
-          sleep (5.3.3); it has its own clock (ticket 5f010cd07eae).
-        - 9.4.2.3.7.4 Weekly: what is too long or too host-bound to run daily,
-          such as hollow re-runs of every proof and each box's own
-          run of the proofs it can run.
+        - 9.4.2.3.7.2 Retired: the daily at 23:00 left Cairn's list (ticket
+          363e0c8415aa; 9.4.2.3.7). It was meant as an integration test that
+          the tests of changed files and implemented intentions missed nothing
+          (Akien, Q#336); its one measured night found no miss.
+          - akiendelllinux_cc_0
+        - 9.4.2.3.7.3 Retired: the daily no longer rides sleep, nor any clock
+          (ticket 363e0c8415aa).
+        - 9.4.2.3.7.4 Retired: the weekly re-run left Cairn's list with the daily
+          (ticket 363e0c8415aa).
         - 9.4.2.3.7.5 Reds don't get lost. Each run writes a ticket for every new
           red it finds and every orphaned file it sees, unless one is
           already open for it. A red seen in passing gets the same
@@ -267,16 +263,16 @@
           the tooth changes, and a tooth change carries that decision in
           the same act (corrosion, 17.11.6). A tooth a hollow build
           could pass is worthless at every tier (Law 8).
-        - 9.4.2.3.7.7 A tier ask that finds a run in progress is queued, never
-          refused: the tester receipts it, answers that it is queued, and
-          runs it when the lock frees, so a queued daily runs as soon as the
-          run before it ends. Once a run starts it is automated to the
-          end; the only judgement is the eval of its reds at the end
-          (9.4.2.3.7.6). WHY: the tester exists to manage the testing, so a
-          caller says "please take care of this" and is done; a refusal
-          because another run is in progress puts that work back on the
-          caller (19.8). Akien's answer, open-a7512c680eee, 2026-12-14.
-          - akienasus_cc_0
+        - 9.4.2.3.7.7 A gate asked while busy queues the ask, never refuses it,
+          for every gate and not only the tester: it receipts the ask, answers
+          that it is queued, and runs it when it frees. Once a run starts it
+          is automated to the end; the only judgement is the eval of its reds
+          at the end (9.4.2.3.7.6). WHY: a gate exists to take care of the
+          work, so a caller says "please take care of this" and is done; a
+          refusal because the gate is busy puts that work back on the caller
+          (19.8). Akien's answer, open-a7512c680eee, 2026-12-14. It stands
+          outside the tiers: it held before them and holds without them.
+          - akienasus_cc_0; reworded for every gate, akiendelllinux_cc_0 (ticket 363e0c8415aa)
       - 9.4.2.3.8 A proof that cannot go red without its build (its hollow is
         empty) stands only on a recorded red-first pair (the declared tooth red
         in the proof's seal before the fix, green after, open-3b931bbc451f) or

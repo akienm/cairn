@@ -3,18 +3,6 @@
     "name": "sleep",
     "cadence": "hourly",
     "verb": "sleep-check",
-    "why": "Outline 5.3.3.1 and 5.9.3.2: sleep is one entry on Cairn's list. Hourly is how often the sleep decision is asked; the decision itself keeps the 23:00 clock and its quiet and away overrides (5.3.3.4). It asks the tester nothing: the daily run is its own entry, test-tier-daily (9.4.2.3.7.2; ticket 5f010cd07eae)."
-  },
-  {
-    "name": "test-tier-daily",
-    "cadence": "daily@23:00",
-    "verb": "ask-tester-run-every-proof",
-    "why": "Outline 9.4.2.3.7.2: daily at 23:00, the tester runs every proof, an integration test that the tests of changed files and implemented intentions missed nothing (Akien, Q#336). It replaced the hourly, which never finished inside its hour (ticket 5f010cd07eae). Cairn asks; the tester runs."
-  },
-  {
-    "name": "test-tier-weekly",
-    "cadence": "weekly@Sun 02:00",
-    "verb": "ask-tester-weekly-run",
-    "why": "Outline 9.4.2.3.7.4: weekly, the tester re-takes every standing hollow and runs every proof this box can run. Cairn asks; the tester runs (ticket c811a8b1b8c7)."
+    "why": "Outline 5.3.3.1 and 5.9.3.2: sleep is one entry on Cairn's list. Hourly is how often the sleep decision is asked; the decision itself keeps the 23:00 clock and its quiet and away overrides (5.3.3.4). It asks the tester nothing, and no entry on this list does (outline 9.4.2.3.7; ticket 363e0c8415aa)."
   }
 ]

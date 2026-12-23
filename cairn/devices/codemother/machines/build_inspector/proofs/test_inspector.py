@@ -58,7 +58,10 @@ PROVES = {
 # Measured 2026-11-19 at 4813bb073 (ticket 8ad61432697f): one whole-tree inspect() is 278s, and the
 # proof shook the tree twice (tooth 11 and THE GRADATION) plus a 69s ABSENCE pass: 729s idle, 1140s
 # loaded, a timeout at 908s under --reseal. It now shakes the live tree ONCE.
-PROOF_TIMEOUT_S = 900
+# Measured 2026-12-23 at 7b3559071 (ticket 98800db32c9c): `cairn test --seal` on this proof alone,
+# quiet Dell, wall 702s (the 12-22 daily's max wall for it was 630s). The bound is 1.5x the larger
+# measured wall: 1.5 x 702 = 1053, so 1060.
+PROOF_TIMEOUT_S = 1060
 
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent.parent.parent.parent

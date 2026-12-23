@@ -2,20 +2,20 @@
   {
     "claim": "proof test_the_failure_corpus_moves_to_codemother.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-21T23:57:18",
+    "date": "2026-12-23T00:56:47",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 1.279,
-      "stdout_tail": "  PASS  test_the_migration_moves_a_build_inspector_corpus\n        moved=True idempotent=True refused=True defaults=True; first={'ok': True, 'lines': ['testing_b477_move_2006661_2357130782: build_inspector_testing_b477_move_2006661_2357130782_nodes -> codemother_testing_b477_move_2006661_2357130782_nodes: 3 rows, copied 3, 3 in codemother_testing_b477_move_2006661_2357130782_nodes; dropped build_inspector_testing_b477_move_2006661_2357130782_nodes']} | second={'ok': True, 'lines': ['testing_b477_move_2006661_2357130782: build_inspector_testing_b477_move_2006661_2357130782_nodes absent — nothing to move']} | clash={'ok': False, 'lines': ['testing_b477_clash_2006661_2357136688: MISMATCH — 1 of 1 node ids from build_inspector_testing_b477_clash_2006661_2357136688_nodes are not in codemother_testing_b477_clash_2006661_2357136688_nodes; copied 0, dropped nothing']}\n  PASS  test_the_live_corpus_is_codemothers\n        build_inspector_failures_nodes owner=None; codemother_failures_nodes owner='codemother' rows=6/6\n\nGREEN",
+      "wall_s": 1.057,
+      "stdout_tail": "  PASS  test_the_migration_moves_a_build_inspector_corpus\n        moved=True idempotent=True refused=True defaults=True; first={'ok': True, 'lines': ['testing_b477_move_3358787_0056374944: build_inspector_testing_b477_move_3358787_0056374944_nodes -> codemother_testing_b477_move_3358787_0056374944_nodes: 3 rows, copied 3, 3 in codemother_testing_b477_move_3358787_0056374944_nodes; dropped build_inspector_testing_b477_move_3358787_0056374944_nodes']} | second={'ok': True, 'lines': ['testing_b477_move_3358787_0056374944: build_inspector_testing_b477_move_3358787_0056374944_nodes absent — nothing to move']} | clash={'ok': False, 'lines': ['testing_b477_clash_3358787_0056379979: MISMATCH — 1 of 1 node ids from build_inspector_testing_b477_clash_3358787_0056379979_nodes are not in codemother_testing_b477_clash_3358787_0056379979_nodes; copied 0, dropped nothing']}\n  PASS  test_the_live_corpus_is_codemothers\n        build_inspector_failures_nodes owner=None; codemother_failures_nodes owner='codemother' rows=6/6\n\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
         "test_the_migration_moves_a_build_inspector_corpus",
         "test_the_live_corpus_is_codemothers"
       ],
       "teeth_red": [],
-      "test": "test-2d59bc721e80",
+      "test": "test-b7a690f5fd8f",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -46,7 +46,7 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2d59bc721e80",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b7a690f5fd8f",
       "source_fingerprint": "8f28926ad95c5385306d63fc0c4db59ba84e028c0119d27b98d769b820693d8e",
       "fingerprint_closure": [
         "cairn/devices/codemother/__init__.py",
@@ -55,19 +55,19 @@
       ],
       "reached": {
         "cairn/devices/db_domain": "009f2de1ff9d4c5a3e2773d1bf62a3761e32c6bace9533fa4cf44381b16a8b73",
-        "cairn/devices/db_domain/tools/client": "e8b4bd0c6533c971bf13f0c672120d5a25d0b538e0f77ae5249fe9f67350e524",
+        "cairn/devices/db_domain/tools/client": "bf924e8dd9a5934655155a4f3f41a83f3b3fe47d6e3df2d29a292f996a6ba4bb",
         "cairn/devices/librarian": "564cbf3076f6008472bbd5bbf86d89b72947d7ea4d857cfe83e2a67363ef690a",
         "cairn/devices/librarian/tools/trees": "5fa109a6729d9f48817dcef8c2c73144db4a2cc62e24a81f8b1c8621b662ee88",
-        "cairn/devices/tester": "9aaf380381810d200acbc6869e22b12ecc1340bbf1e28759242fe1f02dd49d35",
-        "cairn/tools/base": "cbb770bdcc7b36ad573b0abb7c44878e81f9be4aedfdd7353f06188197afa712",
-        "cairn/tools/scratch": "c12e1003932444963e46b54e87cedfd4183de98d8e24a0828cd42a151b8c5a93",
+        "cairn/devices/tester": "56b1674f4cd048f33fc3e1633184e6b44e6dd21dd9cb807ee285b81d08f033d4",
+        "cairn/tools/base": "d00de083d91dea93c84d77f5643e4c17f1b66ff29358b735c4801f06423fd126",
+        "cairn/tools/scratch": "4050e9cc53a673aba185ecefba157d4dccc4a649e696a4a4e36f5e35ece68189",
         "cairn/tools/tree": "d4c69b8e963288052eab09b3840aeb54bc873e5fb9aed18eed53f04cac71df7f",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1885411-fgcip7rv/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3136326-bc81moe4/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -76,19 +76,19 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 607315252,
-          "disk_bytes": 723345408,
-          "entries": 49290,
+          "bytes": 1938190820,
+          "disk_bytes": 2171781120,
+          "entries": 109416,
           "builds": 1,
-          "reuses": 174,
-          "refreshes": 45,
-          "last_refresh_bytes": 2400,
-          "last_refresh_s": 0.815
+          "reuses": 139,
+          "refreshes": 81,
+          "last_refresh_bytes": 2401,
+          "last_refresh_s": 2.196
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2d59bc721e80/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b7a690f5fd8f/sealed"
       },
       "hollow": {
         "b47708649ef3": {

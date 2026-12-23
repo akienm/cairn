@@ -6618,7 +6618,8 @@ def _text_read_sealed_closure(proof: Path) -> set:
     list of records covers nothing: the shape is a_validation_has_one_writer_and_one_record's
     finding to make, never a crash here (measured 2026-12-08: a dict-shaped fixture seal raised
     KeyError: -1 through component_color's run)."""
-    from cairn.tools.validation_store.validation_store import closure_of, read_validations
+    from cairn.tools.validation_store.validation_store import (
+        closure_of, read_validations, sealed_fingerprint_now)
     seal_file = proof.parent.parent / "validations" / f"{proof.stem}.json"
     if not seal_file.is_file():
         return set()
@@ -6628,7 +6629,17 @@ def _text_read_sealed_closure(proof: Path) -> set:
         return set()
     if not isinstance(trail, list) or not trail or not isinstance(trail[-1], dict):
         return set()
-    return set(closure_of(trail[-1]) or [])
+    seal = trail[-1]
+    # CREDIT ONLY WHILE THE SEAL HOLDS (ticket 98800db32c9c). A closure recorded over the
+    # proof's OLD bytes says nothing about what the proof reads now: measured 2026-12-22, a
+    # commit dropped the charter from a proof's SCANS, the sieve still credited the old seal and
+    # read green, and the reseal withdrew it at 607be82223f4's PROVED close. "Holds" is
+    # validation_store's one answer (sealed_fingerprint_now equals the recorded fingerprint);
+    # a seal with no fingerprint cannot show it holds, so it credits nothing.
+    recorded = (seal.get("evidence") or {}).get("source_fingerprint")
+    if not recorded or sealed_fingerprint_now(str(proof), seal) != recorded:
+        return set()
+    return set(closure_of(seal) or [])
 
 
 def a_proof_declares_what_it_reads_as_text(row: dict, comp_dir: Path) -> list[dict]:

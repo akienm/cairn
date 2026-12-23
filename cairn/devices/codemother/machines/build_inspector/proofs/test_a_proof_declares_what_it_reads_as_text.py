@@ -124,9 +124,14 @@ def test_reads():
     closed = _world(READS)
     import json
     v = closed / "cairn" / COMP / "validations" / "test_testing_reads.json"
-    v.write_text(json.dumps([{"evidence": {"fingerprint_closure": [
+    from cairn.tools.validation_store.validation_store import sealed_fingerprint_now
+    rec = {"evidence": {"fingerprint_closure": [
         f"cairn/{COMP}/proofs/test_testing_reads.py", f"cairn/{COMP}/data.json",
-        f"cairn/{COMP}/notes/a.md", f"cairn/{COMP}/notes/b.md"]}}]))
+        f"cairn/{COMP}/notes/a.md", f"cairn/{COMP}/notes/b.md"]}}
+    # The seal must HOLD over the proof's current bytes to credit its closure (98800db32c9c).
+    proof = closed / "cairn" / COMP / "proofs" / "test_testing_reads.py"
+    rec["evidence"]["source_fingerprint"] = sealed_fingerprint_now(str(proof), rec)
+    v.write_text(json.dumps([rec]))
     assert _red(closed) == [], _red(closed)
     print("an imported file, a temp read, a seal read, a write, and a read the seal's closure "
           "already holds all read green")

@@ -40,6 +40,10 @@ if str(_REPO) not in sys.path:
 
 DEVICE = _REPO / "cairn" / "devices" / "inferenceproxy"
 
+# The scan reads every proof under the device as text, by the same rglob it walks
+# (a_proof_declares_what_it_reads_as_text), so a sibling that grows a runner stales this seal.
+SCANS = ["cairn/devices/inferenceproxy/**/proofs/test_*.py"]
+
 PROVES = {
     "607be82223f4": {
         "1": "test_no_proof_under_the_proxy_runs_its_siblings",

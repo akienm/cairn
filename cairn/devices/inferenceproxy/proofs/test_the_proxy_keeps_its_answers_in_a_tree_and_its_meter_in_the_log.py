@@ -67,6 +67,11 @@ if str(_REPO_ROOT) not in sys.path:
 
 PROOF_TIMEOUT_S = 3600
 
+# What tooth 1 reads as text (a_proof_declares_what_it_reads_as_text): the same rglob it walks, so
+# a module in a new subdir is tracked the day it lands. SCANS globs cannot exclude, so proofs/ ride
+# along too; that costs only extra reseals.
+SCANS = ["cairn/devices/inferenceproxy/**/*.py"]
+
 PROVES = {
     "1017c085f6a3": {"1": "test_it_declares_every_file_it_reads_as_text", "2": "test_it_reads_only_its_own_component"},
     "98ab0e9db57f": {

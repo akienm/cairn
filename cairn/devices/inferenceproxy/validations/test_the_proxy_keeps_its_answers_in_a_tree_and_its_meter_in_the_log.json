@@ -1,14 +1,14 @@
 [
   {
     "claim": "proof test_the_proxy_keeps_its_answers_in_a_tree_and_its_meter_in_the_log.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-22T16:55:33",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-22T18:22:12",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 22.55,
-      "stdout_tail": "  green test_it_declares_every_file_it_reads_as_text\n  green test_it_reads_only_its_own_component\n  green no_module_names_the_old_table\n  green a_repeat_is_served_from_the_tree\n  green an_expired_answer_is_not_served\n  green the_yield_report_sums_the_metrics_reply\n  green the_calls_verb_reads_the_logs_tree\n  green the_migration_carries_and_meters_once\n    dump spent 5.0 avoided 2.0; metrics spent 5.0 saved 2.0; leaves 11366\n  green live_the_table_is_gone_and_the_meter_carried\n  green the_carried_judgement_reds_on_a_disagreement\n    3 asks; agreeing holds; 2 disagreements post holds False to codemother\n  green the_home_meter_probe_asks_home_and_posts_to_the_watch\n    median table read 0.192 ms, median tree lookup 0.273 ms over 1000 rows\n  green a_tree_lookup_is_no_slower_than_three_table_reads\n12 passed, 0 failed out of 12",
+      "wall_s": 22.148,
+      "stdout_tail": "  green test_it_declares_every_file_it_reads_as_text\n  green test_it_reads_only_its_own_component\n  green no_module_names_the_old_table\n  green a_repeat_is_served_from_the_tree\n  green an_expired_answer_is_not_served\n  green the_yield_report_sums_the_metrics_reply\n  green the_calls_verb_reads_the_logs_tree\n  green the_migration_carries_and_meters_once\n    dump spent 5.0 avoided 2.0; metrics spent 5.0 saved 2.0; leaves 11366\n  green live_the_table_is_gone_and_the_meter_carried\n  green the_carried_judgement_reds_on_a_disagreement\n    3 asks; agreeing holds; 2 disagreements post holds False to codemother\n  green the_home_meter_probe_asks_home_and_posts_to_the_watch\n    median table read 0.193 ms, median tree lookup 0.297 ms over 1000 rows\n  green a_tree_lookup_is_no_slower_than_three_table_reads\n12 passed, 0 failed out of 12",
       "stderr_tail": "",
       "teeth_green": [
         "test_it_declares_every_file_it_reads_as_text",
@@ -25,7 +25,7 @@
         "a_tree_lookup_is_no_slower_than_three_table_reads"
       ],
       "teeth_red": [],
-      "test": "test-638af391ffd1",
+      "test": "test-2699ba683130",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -45,29 +45,27 @@
         }
       },
       "conditions": {
-        "proof": "557a43c0978fad4710dd782f9553fe25f063fc492fa308f2926d21e76337c039",
+        "proof": "3bbfbf1e385c12c297313f5e24a21a84a8f5e5c31388ca3c7ae00bfb46ca072e",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 3600,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-638af391ffd1",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2699ba683130",
       "scans": [
-        "cairn/devices/inferenceproxy/**/proofs/test_*.py",
-        "cairn/devices/inferenceproxy/machines/route/__init__.py",
-        "cairn/devices/inferenceproxy/machines/route/route.py"
+        "cairn/devices/inferenceproxy/**/*.py"
       ],
-      "source_fingerprint": "6ed21af31fd828246ea4f83ef36864f84f59ca007c6b4fcb3cf1798e2b12e59d",
+      "source_fingerprint": "040cef344a534c78ba8fd1cd853ab4b9e06f4fc3cb073881436f96e963f2f3b7",
       "fingerprint_closure": [
         "cairn/devices/inferenceproxy/__init__.py",
         "cairn/devices/inferenceproxy/device.py",
         "cairn/devices/inferenceproxy/domain.py",
+        "cairn/devices/inferenceproxy/host.py",
         "cairn/devices/inferenceproxy/machines/__init__.py",
         "cairn/devices/inferenceproxy/machines/route/__init__.py",
         "cairn/devices/inferenceproxy/machines/route/proofs/test_every_route_class_reaches_the_diagnostic_mixin.py",
@@ -76,7 +74,16 @@
         "cairn/devices/inferenceproxy/machines/route/route.py",
         "cairn/devices/inferenceproxy/migrate_answers_to_their_tree.py",
         "cairn/devices/inferenceproxy/probes/__init__.py",
+        "cairn/devices/inferenceproxy/probes/a_non_final_answer_is_refused_by_name.py",
+        "cairn/devices/inferenceproxy/probes/a_refused_ask_leaves_a_row.py",
+        "cairn/devices/inferenceproxy/probes/an_agent_retry_gets_a_fresh_sample.py",
+        "cairn/devices/inferenceproxy/probes/an_inference_call_logs_that_it_started.py",
+        "cairn/devices/inferenceproxy/probes/are_inference_task_tickets_complete.py",
+        "cairn/devices/inferenceproxy/probes/does_a_domain_ride_the_request.py",
+        "cairn/devices/inferenceproxy/probes/does_the_route_leave_loopback.py",
         "cairn/devices/inferenceproxy/probes/the_home_meter_carries_the_dump.py",
+        "cairn/devices/inferenceproxy/probes/the_meter_accounts_for_every_verdict.py",
+        "cairn/devices/inferenceproxy/probes/the_ticket_comes_back_whole.py",
         "cairn/devices/inferenceproxy/proofs/test_a_request_naming_no_model_gets_its_kind_default.py",
         "cairn/devices/inferenceproxy/proofs/test_an_inference_call_logs_that_it_started.py",
         "cairn/devices/inferenceproxy/proofs/test_an_unknown_domain_is_a_counted_trouble_at_the_receiver.py",
@@ -105,7 +112,8 @@
         "cairn/devices/inferenceproxy/proofs/test_watch_domain_probe.py",
         "cairn/devices/inferenceproxy/proofs/test_watch_probe.py",
         "cairn/devices/inferenceproxy/proofs/test_watch_refused_probe.py",
-        "cairn/devices/inferenceproxy/rename_instance.py"
+        "cairn/devices/inferenceproxy/rename_instance.py",
+        "cairn/devices/inferenceproxy/shim.py"
       ],
       "reached": {
         "cairn/devices/db_domain": "009f2de1ff9d4c5a3e2773d1bf62a3761e32c6bace9533fa4cf44381b16a8b73",
@@ -117,7 +125,7 @@
         "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
         "cairn/devices/tester": "56b1674f4cd048f33fc3e1633184e6b44e6dd21dd9cb807ee285b81d08f033d4",
         "cairn/machines/nest": "0ba00ab932837370ac12531c46e0fb7d0e954bf73841446308a9a374573a7de8",
-        "cairn/tools/base": "eab320df8b306a80e36e0b53239e097c3274cf54184072df47af8a49555315c5",
+        "cairn/tools/base": "d00de083d91dea93c84d77f5643e4c17f1b66ff29358b735c4801f06423fd126",
         "cairn/tools/chain": "9e0b7084fcf07baa5392b437a961dd082b29def6d146937ea67f23ef7810ce0b",
         "cairn/tools/data_recorder": "b19ea32c160d91e158b40899f2d423aef3890952532c84fd309877cbdd203e71",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
@@ -133,7 +141,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3010509-0r7za4zb/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3094732-e7f7ibu4/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -142,11 +150,11 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 1937978599,
-          "disk_bytes": 2171482112,
-          "entries": 109377,
+          "bytes": 1938066820,
+          "disk_bytes": 2171609088,
+          "entries": 109396,
           "builds": 1,
-          "reuses": 0,
+          "reuses": 1,
           "refreshes": 0,
           "last_refresh_bytes": 0,
           "last_refresh_s": 0.0
@@ -154,27 +162,7 @@
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-638af391ffd1/sealed"
-      },
-      "reseal_ruling": "open-a261af314b5e",
-      "reseal_closed": {
-        "proof_sha256": "fc4d4ec19b95df7a7b3bb3aef9582bcc6cd4b7548fbe70369656001c8bebd143",
-        "opened": "2026-12-13T11:10:15",
-        "last_red": "2026-12-17T14:33:52",
-        "passes": 10,
-        "rung": 3,
-        "trouble": "seal-red-cairn-devices-inferenceproxy-proofs-test-the-proxy-keeps-its-answers-in-a-tree-and-its-meter-in-the-log",
-        "ruling": null,
-        "closed_at": "2026-12-22T16:55:33",
-        "closed_by": "cairn test --seal",
-        "closed_proof_sha256": "557a43c0978fad4710dd782f9553fe25f063fc492fa308f2926d21e76337c039"
-      },
-      "conditions_moved": {
-        "notified": "n-ea637c5acff6",
-        "changed": [
-          "env",
-          "proof"
-        ]
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2699ba683130/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

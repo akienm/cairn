@@ -48,6 +48,9 @@ if str(_REPO) not in sys.path:
 
 PROOF_TIMEOUT_S = 3600
 
+# Read as text, not imported (a_proof_declares_what_it_reads_as_text): the shim's device_id.
+SCANS = ["cairn/devices/inferenceproxy/shim.py"]
+
 PROVES = {"f942a413f26d": {
     "1": "no_live_code_names_the_old_name_and_it_answers_as_inference",
     "3": "the_recipe_moves_instance_space_once",

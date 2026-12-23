@@ -20,7 +20,9 @@ One tooth per numbered falsifier clause:
      test_the_proxy_keeps_its_answers_in_a_tree_and_its_meter_in_the_log.py). Each sibling's
      own seal already measures it; a proof that re-runs its siblings is a gate, and Akien's
      answer to Q#381 ("the inference proxy should have nests, i do not believe it needs a
-     gate") rules one out. Keys removed: f942a413f26d "2".
+     gate") rules one out. Keys removed: f942a413f26d "2". f942's outcome 2 was then discharged
+     (2026-12-22, proved by 607be82223f4) and its outcomes renumbered: teeth 3 and 4 below now
+     carry f942 keys "2" and "3".
   3. Over a scratch HOME, apply moves the devices and logs dirs (merging into a standing target
      without dropping a byte), a second apply changes nothing, and verify is red before and
      green after.
@@ -54,8 +56,8 @@ SCANS = ["cairn/devices/inferenceproxy/shim.py", "cairn/devices/inferenceproxy/i
 
 PROVES = {"f942a413f26d": {
     "1": "no_live_code_names_the_old_name_and_it_answers_as_inference",
-    "3": "the_recipe_moves_instance_space_once",
-    "4": "the_recipe_renames_the_table_and_its_row_and_not_the_metrics",
+    "2": "the_recipe_moves_instance_space_once",
+    "3": "the_recipe_renames_the_table_and_its_row_and_not_the_metrics",
 }, "04e726b51ca9": {
     "1": "bin_cairn_resolves_inference_to_this_folder",
     "2": "bin_cairn_resolves_inference_to_this_folder",

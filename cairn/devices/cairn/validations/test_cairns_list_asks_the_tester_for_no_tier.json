@@ -1,0 +1,126 @@
+[
+  {
+    "claim": "proof test_cairns_list_asks_the_tester_for_no_tier.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-23T10:55:53",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 2.162,
+      "stdout_tail": "E         \nE         Left contains 3 more items, first extra item: 'ask-tester-reseal-yellow'\nE         Use -v to get more diff\n\ntest_cairns_list_asks_the_tester_for_no_tier.py:70: AssertionError\n_______________ test_the_outline_states_no_proof_runs_on_a_clock _______________\n\n    def test_the_outline_states_no_proof_runs_on_a_clock():\n        text = OUTLINE.read_text(encoding=\"utf-8\")\n        head = _line(text, \"9.4.2.3.7\")\n>       assert \"no proof runs on a clock\" in head, head\nE       AssertionError: Test tiers: commit, daily and weekly. Each tier runs only what it must, so a commit needs only its own proofs and the long runs wait for the long tiers; nothing runs just in case.\nE       assert 'no proof runs on a clock' in 'Test tiers: commit, daily and weekly. Each tier runs only what it must, so a commit needs only its own proofs and the long runs wait for the long tiers; nothing runs just in case.'\n\ntest_cairns_list_asks_the_tester_for_no_tier.py:88: AssertionError\n=========================== short test summary info ============================\nFAILED test_cairns_list_asks_the_tester_for_no_tier.py::test_the_list_holds_no_entry_that_asks_the_tester\nFAILED test_cairns_list_asks_the_tester_for_no_tier.py::test_the_device_answers_no_ask_tester_verb\nFAILED test_cairns_list_asks_the_tester_for_no_tier.py::test_the_outline_states_no_proof_runs_on_a_clock\n3 failed, 1 passed in 1.84s",
+      "stderr_tail": "",
+      "teeth_green": [
+        "test_sleep_on_the_list_mints_cairns_own_sleep_once"
+      ],
+      "teeth_red": [
+        "test_the_list_holds_no_entry_that_asks_the_tester",
+        "test_the_device_answers_no_ask_tester_verb",
+        "test_the_outline_states_no_proof_runs_on_a_clock",
+        "test_cairns_list_asks_the_tester_for_no_tier"
+      ],
+      "test": "test-ee16837c09bb",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "23e2a086f6e40d5c15d903dff4b7f8c1e8cc25f8c4366fd9f5cd1081d215c100",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-ee16837c09bb",
+      "scans": [
+        "cairn/devices/cairn/requirements/09-codemother-device.md"
+      ],
+      "source_fingerprint": "c38536083896a68e7a634ff9029951ea7e2fd33627880e9059a6c73ff3bd3346",
+      "fingerprint_closure": [
+        "cairn/devices/cairn/__init__.py",
+        "cairn/devices/cairn/device.py",
+        "cairn/devices/cairn/logs_sweep.py",
+        "cairn/devices/cairn/machines/__init__.py",
+        "cairn/devices/cairn/proofs/test_cairns_list_asks_the_tester_for_no_tier.py",
+        "cairn/devices/cairn/requirements/09-codemother-device.md"
+      ],
+      "reached": {
+        "cairn/devices/cairn/machines/bus": "8fa3a2c03e70fe2ee2957672c5c93fffb0beec45baf3e4da05335ca92e8017c2",
+        "cairn/devices/cairn/machines/sleep_cycle": "dab8fd3139353148423fc0ff47c2762b3effe9990bbb236c7cb7c55e3ef38a39",
+        "cairn/devices/cairn/tools/scratch_bus": "0d7a30d2e078d1f71494d1b505c0a2247ae58c4ebe40a7a13a7d2b58a1c40daa",
+        "cairn/devices/db_domain": "009f2de1ff9d4c5a3e2773d1bf62a3761e32c6bace9533fa4cf44381b16a8b73",
+        "cairn/devices/db_domain/tools/client": "bf924e8dd9a5934655155a4f3f41a83f3b3fe47d6e3df2d29a292f996a6ba4bb",
+        "cairn/devices/tester": "880200f7cb75b6ac69256d6d09cd2beacb5db91a6fd96249ca2518dfcef62863",
+        "cairn/tools/base": "f1b10ae9a3f5d5ae4eb2994234f78643a9c94413a17cc8070ccd7c46813bb281",
+        "cairn/tools/proof_coverage": "1843d777ded120af0f2ec4534dbf5bfc3edc60cc924c7ac05aa58ab88567f400",
+        "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
+        "cairn/tools/system_word": "22f91fca08f330e15520f21701ababeba95793cefcdf199477cb25f2e9d450f0",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3608355-jwykznjg/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 1,
+          "paths": [
+            "logs/bus/0/20261223.175544.307002.BusDevice.post.json"
+          ],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 1938219174,
+          "disk_bytes": 2171801600,
+          "entries": 109420,
+          "builds": 1,
+          "reuses": 0,
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-ee16837c09bb/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "23e2a086f6e40d5c15d903dff4b7f8c1e8cc25f8c4366fd9f5cd1081d215c100",
+        "opened": "2026-12-23T10:55:53",
+        "last_red": "2026-12-23T10:55:53",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-cairn-proofs-test-cairns-list-asks-the-tester-for-no-tier",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

@@ -2,12 +2,12 @@
   {
     "claim": "proof test_turnscan.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-21T23:14:00",
+    "date": "2026-12-22T23:28:19",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 20.606,
+      "wall_s": 71.506,
       "stdout_tail": "7. against the real transcript corpus: invariants only\n  ok   corpus mode exits 0\n  ok   reports transcripts and turns scanned\n  ok   reports a red RATE\n  ok   the red rate is under the 10% ceiling\n\n8. tool_positions classify a concern as mid-build or retrospective\n  ok   mid-build concern emits a receipt\n  ok   retrospective caveat suppresses the receipt\n  ok   retrospective caveat still exits 0\n  ok   no tool_use blocks in transcript still receipts\n  ok   absent transcript_path still receipts (backward compat)\n\n9. a bad transcript_path never wedges a turn\n  ok   nonexistent transcript: exit 0\n  ok   nonexistent transcript: still receipts (falls back to unclassified)\n  ok   empty transcript: exit 0\n  ok   empty transcript: still receipts\n\n32/32 green",
       "stderr_tail": "",
       "teeth_green": [
@@ -45,7 +45,7 @@
         "empty transcript: still receipts"
       ],
       "teeth_red": [],
-      "test": "test-e45beacab7b6",
+      "test": "test-021faca594eb",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -76,19 +76,19 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e45beacab7b6",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-021faca594eb",
       "source_fingerprint": "322f422c7fc9bf8b8e818cde82b172b0c595275746f226ab1105e9d7f2463d0e",
       "fingerprint_closure": [
         "bin/cmd/turnscan",
         "bin/proofs/test_turnscan.py"
       ],
       "reached": {
-        "cairn/devices/tester": "9aaf380381810d200acbc6869e22b12ecc1340bbf1e28759242fe1f02dd49d35"
+        "cairn/devices/tester": "56b1674f4cd048f33fc3e1633184e6b44e6dd21dd9cb807ee285b81d08f033d4"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1885411-q89a3x2e/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3136326-b_z2aoi5/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -97,19 +97,19 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 607315252,
-          "disk_bytes": 723324928,
-          "entries": 49290,
+          "bytes": 1938190860,
+          "disk_bytes": 2171772928,
+          "entries": 109416,
           "builds": 1,
-          "reuses": 37,
-          "refreshes": 11,
-          "last_refresh_bytes": 2400,
-          "last_refresh_s": 0.809
+          "reuses": 30,
+          "refreshes": 18,
+          "last_refresh_bytes": 2401,
+          "last_refresh_s": 2.74
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e45beacab7b6/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-021faca594eb/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

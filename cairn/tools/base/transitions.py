@@ -1507,13 +1507,29 @@ def ticket_proved(tid: str, *, tickets_dir=None) -> bool | None:
     return wf.path[wf.cursor] == "PROVED"
 
 
+def _ticket_dropped(tid: str, *, tickets_dir=None) -> bool:
+    """True when ``tid``'s merged cursor (plan plus .state.json) stands at DROPPED (ticket
+    ea4f2ecc350b). A drop settles that the work is not coming, so its red-first is no one's wait."""
+    found = _tf.find_ticket(tid, tickets_dir)
+    if found is None:
+        return False
+    try:
+        wf = parse_workflow(_tf.read_ticket(found).get("workflow_and_state") or "")
+    except (OSError, ValueError):
+        return False
+    return wf.path[wf.cursor] == "DROPPED"
+
+
 def red_first_in_the_way(ticket: str, *, repo=None, tickets_dir=None) -> list[dict]:
     """Every red-first proof of ANOTHER ticket standing where ``ticket`` writes (ticket
     6e39b0ae47eb): ``[{component, proof, ticket}]``, one per (proof, ticket) pair.
 
     The components are the owner's directory and those holding ``bounds.in``. A proof stands in
     the way when its validation's last verdict is red, its ``PROVES`` names a ticket other than
-    ``ticket``, and that ticket is not PROVED. A ticket whose plan cannot be found blocks nothing.
+    ``ticket``, and that ticket is neither PROVED nor DROPPED (ticket ea4f2ecc350b: measured
+    2026-12-22, d97eae68962c and a9c0383eaee0 stood DROPPED yet named red inferenceproxy proofs, and
+    would park any ticket writing there behind work no one will build; the seal itself stays red).
+    A ticket whose plan cannot be found blocks nothing.
     A proof ``ticket`` itself writes (named in its ``bounds.in`` or an outcome's ``writes_to``) is
     never in its way (ticket ab70f1230215): its own build reseals that proof and its PROVED crossing
     reads it again, so it is no block knowable before BUILDME. Measured 2026-12-22: 607be82223f4
@@ -1556,6 +1572,8 @@ def red_first_in_the_way(ticket: str, *, repo=None, tickets_dir=None) -> list[di
                 continue
             for other in sorted(declared(proof)):
                 if other == ticket or ticket_proved(other, tickets_dir=tickets_dir) is not False:
+                    continue
+                if _ticket_dropped(other, tickets_dir=tickets_dir):
                     continue
                 out.append({"component": str(comp), "proof": str(proof), "ticket": other})
     return out

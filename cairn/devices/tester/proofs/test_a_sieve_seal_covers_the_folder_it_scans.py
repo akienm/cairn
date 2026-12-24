@@ -27,7 +27,8 @@ mirror and point the store's repo root at the mirror for the re-check.
      text: derived from its source, never a hand list (ticket facc427a5070 moved the instance:
      the hollow pair was read only by the at-rest tooth facc retired, and a list naming them
      went stale the way the hollow pair's closure once did; the why stands, the tooth changed,
-     not the code it measures).
+     not the code it measures). It replaces the removed tooth
+     test_the_time_limit_proof_declares_the_hollow_proofs_it_reads, which named that pair.
 
     python3 cairn/devices/tester/proofs/test_a_sieve_seal_covers_the_folder_it_scans.py
 """

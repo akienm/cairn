@@ -1,14 +1,14 @@
 [
   {
     "claim": "proof test_a_sieve_seal_covers_the_folder_it_scans.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-24T10:40:41",
+    "caller": "cairn test",
+    "date": "2026-12-24T12:22:43",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 33.392,
-      "stdout_tail": "  FAIL test_the_time_limit_proof_declares_the_hollow_proofs_it_reads\n                                                                [100%]\n=================================== FAILURES ===================================\n________ test_the_time_limit_proof_declares_the_hollow_proofs_it_reads _________\n\n    def test_the_time_limit_proof_declares_the_hollow_proofs_it_reads():\n        from cairn.devices.tester.device import read_scans\n        from cairn.tools.validation_store.validation_store import scan_matches\n        kept, refused = read_scans(_SELF.parent / \"test_a_proof_declares_its_own_time_limit.py\")\n        assert not refused, refused\n        matches = scan_matches(kept or [])[0]\n        for rel in (_HOLLOW, \"cairn/devices/tester/proofs/test_the_hollow_measures_the_repaired_build.py\"):\n>           assert rel in matches, f\"{rel} is read as text and not declared: {kept}\"\nE           AssertionError: cairn/devices/tester/proofs/test_hollow.py is read as text and not declared: ['cairn/devices/tester/proofs/test_a_green_over_a_red_under_other_conditions_notifies.py']\nE           assert 'cairn/devices/tester/proofs/test_hollow.py' in ['cairn/devices/tester/proofs/test_a_green_over_a_red_under_other_conditions_notifies.py']\n\ntest_a_sieve_seal_covers_the_folder_it_scans.py:252: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_sieve_seal_covers_the_folder_it_scans.py::test_the_time_limit_proof_declares_the_hollow_proofs_it_reads\n1 failed, 8 passed in 32.92s",
+      "returncode": 0,
+      "wall_s": 26.242,
+      "stdout_tail": ".\n  ok   test_the_seal_records_its_scans_and_their_matches\n.\n  ok   test_an_edit_to_a_scanned_file_stales_the_seal\n.\n  ok   test_a_new_matching_file_stales_the_seal\n.\n  ok   test_reseal_reruns_a_red_whose_scanned_file_moved\n.\n  ok   test_closure_of_unions_the_scans\n.\n  ok   test_a_scan_that_reads_nothing_is_named_not_recorded\n.\n  ok   test_the_tester_sieves_declare_what_they_scan\n.\n  ok   test_the_path_load_proof_still_holds\n.\n  ok   test_the_time_limit_proof_declares_the_tester_proofs_it_reads\n                                                                [100%]\n9 passed in 25.84s",
       "stderr_tail": "",
       "teeth_green": [
         "test_the_seal_records_its_scans_and_their_matches",
@@ -18,13 +18,11 @@
         "test_closure_of_unions_the_scans",
         "test_a_scan_that_reads_nothing_is_named_not_recorded",
         "test_the_tester_sieves_declare_what_they_scan",
-        "test_the_path_load_proof_still_holds"
+        "test_the_path_load_proof_still_holds",
+        "test_the_time_limit_proof_declares_the_tester_proofs_it_reads"
       ],
-      "teeth_red": [
-        "test_the_time_limit_proof_declares_the_hollow_proofs_it_reads",
-        "test_a_sieve_seal_covers_the_folder_it_scans"
-      ],
-      "test": "test-48dae342e05f",
+      "teeth_red": [],
+      "test": "test-6ec395334e5d",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -44,7 +42,7 @@
         }
       },
       "conditions": {
-        "proof": "f7b23ed201220ce04f96a4773cb6c7fb864cc239f32dcba8362e42829021c02a",
+        "proof": "76ce929a017e9a469945e3d5c4ad0718aa36e0f9be2f362e7d987352c19f77f2",
         "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
@@ -56,16 +54,17 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "eb681ae72900",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-48dae342e05f",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-6ec395334e5d",
       "scans": [
         "cairn/devices/tester/proofs/test_hollow*.py"
       ],
-      "source_fingerprint": "094068f40b9f3706b494f5d3c0a25bec07969fb412c2f3664e72747c1c242cd2",
+      "source_fingerprint": "be5d3e9ff82c1456fc18ea84dc28fd34c81c1e4edbd4faf8b4bee01f16fe4a61",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -101,44 +100,55 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-4025739-07w54x3a/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-4071557-bor0rzyn/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 6,
           "paths": [
-            "logs/tester/0/20261224.174017.816006.TesterDevice.run_proof.json",
-            "logs/tester/0/20261224.174032.393693.TesterDevice.run_proof.json",
-            "logs/tester/0/runs/test-0778e7a87ddc/stderr.txt",
-            "logs/tester/0/runs/test-0778e7a87ddc/stdout.txt",
-            "logs/tester/0/runs/test-4b68ce01cba1/stderr.txt",
-            "logs/tester/0/runs/test-4b68ce01cba1/stdout.txt"
+            "logs/tester/0/20261224.192222.382666.TesterDevice.run_proof.json",
+            "logs/tester/0/20261224.192235.304512.TesterDevice.run_proof.json",
+            "logs/tester/0/runs/test-0b5676c99bff/stderr.txt",
+            "logs/tester/0/runs/test-0b5676c99bff/stdout.txt",
+            "logs/tester/0/runs/test-da84327cba9b/stderr.txt",
+            "logs/tester/0/runs/test-da84327cba9b/stdout.txt"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 1939212175,
-          "disk_bytes": 2173050880,
-          "entries": 109535,
+          "bytes": 7436479232,
+          "disk_bytes": 7670321152,
+          "entries": 109539,
           "builds": 1,
-          "reuses": 21,
-          "refreshes": 22,
-          "last_refresh_bytes": 2401,
-          "last_refresh_s": 2.339
+          "reuses": 0,
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-48dae342e05f/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-6ec395334e5d/sealed"
       },
-      "reseal_ladder": {
+      "reseal_ruling": "facc427a5070",
+      "reseal_closed": {
         "proof_sha256": "f7b23ed201220ce04f96a4773cb6c7fb864cc239f32dcba8362e42829021c02a",
         "opened": "2026-12-24T10:40:41",
         "last_red": "2026-12-24T10:40:41",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-a-sieve-seal-covers-the-folder-it-scans",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-24T12:22:43",
+        "closed_by": "cairn test --seal",
+        "closed_proof_sha256": "76ce929a017e9a469945e3d5c4ad0718aa36e0f9be2f362e7d987352c19f77f2"
+      },
+      "conditions_moved": {
+        "notified": "n-48674524effc",
+        "changed": [
+          "env",
+          "proof"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

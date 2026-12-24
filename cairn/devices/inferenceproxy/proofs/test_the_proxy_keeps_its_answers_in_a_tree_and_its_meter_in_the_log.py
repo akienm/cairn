@@ -91,9 +91,6 @@ PROVES = {
     "2": "the_home_meter_probe_asks_home_and_posts_to_the_watch",
 }}
 
-# The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
-# ticket 1017c085f6a3 adds what the shared reader (cairn/tools/proof_reads) found undeclared.
-SCANS = ["cairn/devices/inferenceproxy/**/proofs/test_*.py", "cairn/devices/inferenceproxy/machines/route/__init__.py", "cairn/devices/inferenceproxy/machines/route/route.py"]
 
 DEVICE = _REPO_ROOT / "cairn" / "devices" / "inferenceproxy"
 OLD = "inference" + "_calls"          # spelled split: tooth 1 greps this file's siblings

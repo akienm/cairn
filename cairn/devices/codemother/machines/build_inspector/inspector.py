@@ -6545,6 +6545,22 @@ def _text_read_imports(source: str, proof: str, repo: str) -> set:
     return out
 
 
+def _scans_binding_lines(source: str) -> list[int]:
+    """The line of every module-level ``SCANS`` binding in a proof's source (ticket b1a374460d47).
+
+    More than one is a declaration silently shadowed: Python keeps the last, and the readers
+    once kept the first (measured 2026-12-22, two inferenceproxy proofs, from bddd50a3d). The
+    count is what lets the sieve name it rather than pick one."""
+    import ast as _ast
+    lines = []
+    for n in _ast.parse(source).body:
+        targets = n.targets if isinstance(n, _ast.Assign) else (
+            [n.target] if isinstance(n, _ast.AnnAssign) and n.value is not None else [])
+        if any(isinstance(t, _ast.Name) and t.id == "SCANS" for t in targets):
+            lines.append(n.lineno)
+    return lines
+
+
 def _text_read_scans(source: str, repo: str) -> tuple[list[str], set]:
     """The proof's SCANS globs, read by ``ast.literal_eval`` (never by import, and never through
     the tester: RULE 1), and the repo files they match under the tester's own matching rule
@@ -6555,6 +6571,8 @@ def _text_read_scans(source: str, repo: str) -> tuple[list[str], set]:
     import glob as _glob
     import os as _os
     globs = []
+    if len(_scans_binding_lines(source)) > 1:
+        return [], set()   # bound twice credits nothing; the sieve names it (b1a374460d47)
     for n in _ast.parse(source).body:
         targets = n.targets if isinstance(n, _ast.Assign) else (
             [n.target] if isinstance(n, _ast.AnnAssign) and n.value is not None else [])
@@ -6680,6 +6698,13 @@ def a_proof_declares_what_it_reads_as_text(row: dict, comp_dir: Path) -> list[di
                 f"{proof.name} cannot be read as Python, so what it reads as text is unknown",
                 expected="parsed", actual=f"{type(e).__name__}: {e}", proof=proof.name))
             continue
+        bound = _scans_binding_lines(source)
+        if len(bound) > 1:
+            findings.append(_finding(
+                "a_proof_declares_what_it_reads_as_text", row["component"],
+                f"{proof.name} binds SCANS {len(bound)} times (lines "
+                f"{', '.join(map(str, bound))}); one binding only, so none of its globs counts",
+                expected=1, actual=len(bound), proof=proof.name, scans_lines=bound))
         own = _os.path.relpath(_os.path.realpath(proof), repo).replace(_os.sep, "/")
         sealed = _text_read_sealed_closure(proof)
         uncovered = {}

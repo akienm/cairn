@@ -272,11 +272,21 @@ def read_scans(proof_path) -> tuple[list[str] | None, list[dict]]:
         tree = ast.parse(Path(proof_path).read_text(encoding="utf-8"))
     except (OSError, SyntaxError, ValueError):
         return None, []
+    bindings = []
     for node in tree.body:
         targets = node.targets if isinstance(node, ast.Assign) else (
             [node.target] if isinstance(node, ast.AnnAssign) and node.value is not None else [])
-        if not any(isinstance(t, ast.Name) and t.id == "SCANS" for t in targets):
-            continue
+        if any(isinstance(t, ast.Name) and t.id == "SCANS" for t in targets):
+            bindings.append(node)
+    # ONE BINDING ONLY (ticket b1a374460d47). Python keeps the last binding, and this reader
+    # once kept the first: measured 2026-12-22, a second SCANS line in two inferenceproxy proofs
+    # shadowed the first with no word said, and a declaration went dead. Neither first nor last
+    # is chosen here; the whole SCANS is refused by name, so the run says it.
+    if len(bindings) > 1:
+        lines = ", ".join(str(n.lineno) for n in bindings)
+        return None, [{"glob": "SCANS",
+                       "why": f"SCANS bound {len(bindings)} times (lines {lines}); one binding only"}]
+    for node in bindings:
         try:
             value = ast.literal_eval(node.value)
         except (ValueError, SyntaxError, TypeError):

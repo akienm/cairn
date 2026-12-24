@@ -2,20 +2,19 @@
   {
     "claim": "proof test_a_scans_bound_twice_is_refused.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-23T17:47:34",
+    "date": "2026-12-23T19:35:50",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.414,
-      "stdout_tail": "F\n  FAIL test_a_scans_bound_twice_reads_as_one_refusal\n                                                                        [100%]\n=================================== FAILURES ===================================\n________________ test_a_scans_bound_twice_reads_as_one_refusal _________________\n\n    def test_a_scans_bound_twice_reads_as_one_refusal():\n        from cairn.devices.tester.device import read_scans\n        from cairn.tools.scratch.scratch import scratch_dir\n        p = scratch_dir(\"testing-scans-bound-twice-\") / \"test_testing_fixture.py\"\n        p.write_text(f'X = 1\\nSCANS = [\"{_GLOB}\"]\\nY = 2\\nSCANS = [\"{_GLOB}\"]\\n')\n        kept, refused = read_scans(p)\n>       assert kept is None, (kept, refused)\nE       AssertionError: (['cairn/devices/tester/device.py'], [])\nE       assert ['cairn/devices/tester/device.py'] is None\n\ntest_a_scans_bound_twice_is_refused.py:38: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_scans_bound_twice_is_refused.py::test_a_scans_bound_twice_reads_as_one_refusal\n1 failed in 0.07s",
+      "returncode": 0,
+      "wall_s": 0.429,
+      "stdout_tail": ".\n  ok   test_a_scans_bound_twice_reads_as_one_refusal\n                                                                        [100%]\n1 passed in 0.05s",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
-        "test_a_scans_bound_twice_reads_as_one_refusal",
-        "test_a_scans_bound_twice_is_refused"
+      "teeth_green": [
+        "test_a_scans_bound_twice_reads_as_one_refusal"
       ],
-      "test": "test-d771b200d9cd",
+      "teeth_red": [],
+      "test": "test-399e216df3a1",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -52,8 +51,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d771b200d9cd",
-      "source_fingerprint": "a6ef7961c0c31e335432f256f9441f2468df737cacae7b46b54f0d109e787344",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-399e216df3a1",
+      "source_fingerprint": "c4ffebe19d56de268e0689d36fb8d83b2305e32aaa0df5e43b4a87e874ebd879",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -76,7 +75,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3828394-10101w3k/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3834691-vzyj3zw7/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -85,28 +84,31 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 1939089566,
-          "disk_bytes": 2172866560,
+          "bytes": 1939091581,
+          "disk_bytes": 2172870656,
           "entries": 109504,
           "builds": 1,
-          "reuses": 2,
-          "refreshes": 1,
+          "reuses": 52,
+          "refreshes": 51,
           "last_refresh_bytes": 2401,
-          "last_refresh_s": 2.265
+          "last_refresh_s": 2.198
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d771b200d9cd/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-399e216df3a1/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "5f7bcaed8004867b2111f9fdb1587ab7b5905a0649c5985c531fe701e5223b4d",
         "opened": "2026-12-23T17:47:36",
         "last_red": "2026-12-23T17:47:36",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-a-scans-bound-twice-is-refused",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-23T19:35:50",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "5f7bcaed8004867b2111f9fdb1587ab7b5905a0649c5985c531fe701e5223b4d"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

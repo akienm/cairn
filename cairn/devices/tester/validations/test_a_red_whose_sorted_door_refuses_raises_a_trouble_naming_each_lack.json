@@ -2,21 +2,20 @@
   {
     "claim": "proof test_a_red_whose_sorted_door_refuses_raises_a_trouble_naming_each_lack.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-24T13:05:38",
+    "date": "2026-12-24T13:42:58",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 26.478,
-      "stdout_tail": "_______ test_the_sorted_refusal_raises_red_ticket_refused_not_type_error _______\n\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fafa22529e0>\n\n    def test_the_sorted_refusal_raises_red_ticket_refused_not_type_error(monkeypatch):\n        from cairn.devices.tester import red_tickets\n        w = _world(\"loud\", monkeypatch)\n        try:\n            record, exc = _run(w)\n            assert record is None, \"run_proof returned instead of raising the refusal\"\n>           assert not isinstance(exc, TypeError), repr(exc)\nE           AssertionError: TypeError('sequence item 0: expected str instance, dict found')\nE           assert not True\nE            +  where True = isinstance(TypeError('sequence item 0: expected str instance, dict found'), TypeError)\n\ntest_a_red_whose_sorted_door_refuses_raises_a_trouble_naming_each_lack.py:162: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_red_whose_sorted_door_refuses_raises_a_trouble_naming_each_lack.py::test_a_refused_sorted_ticket_raises_a_trouble_naming_each_lack_as_text\nFAILED test_a_red_whose_sorted_door_refuses_raises_a_trouble_naming_each_lack.py::test_the_sorted_refusal_raises_red_ticket_refused_not_type_error\n2 failed in 26.01s",
+      "returncode": 0,
+      "wall_s": 28.8,
+      "stdout_tail": ".\n  ok   test_a_refused_sorted_ticket_raises_a_trouble_naming_each_lack_as_text\n.\n  ok   test_the_sorted_refusal_raises_red_ticket_refused_not_type_error\n                                                                       [100%]\n2 passed in 28.14s",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_a_refused_sorted_ticket_raises_a_trouble_naming_each_lack_as_text",
-        "test_the_sorted_refusal_raises_red_ticket_refused_not_type_error",
-        "test_a_red_whose_sorted_door_refuses_raises_a_trouble_naming_each_lack"
+        "test_the_sorted_refusal_raises_red_ticket_refused_not_type_error"
       ],
-      "test": "test-8d0b231bfc47",
+      "teeth_red": [],
+      "test": "test-93ccee36dfcd",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -53,8 +52,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8d0b231bfc47",
-      "source_fingerprint": "281ce3dc0dc84beb51d6f9b8bbc2df8b180b81677cb87ce16e36d842a85d23c7",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-93ccee36dfcd",
+      "source_fingerprint": "5b59bfa3f59a04eb46b2fbe8894df807ae542a26e219c938e5fa35d72573feb8",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -89,42 +88,45 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-4098657-19t8mj1q/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-4105807-20neek9e/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 4,
           "paths": [
-            "logs/tester/0/runs/test-5e076a789ec9/stderr.txt",
-            "logs/tester/0/runs/test-5e076a789ec9/stdout.txt",
-            "logs/tester/0/runs/test-a129c3e4ef1d/stderr.txt",
-            "logs/tester/0/runs/test-a129c3e4ef1d/stdout.txt"
+            "logs/tester/0/runs/test-5ad632b78fac/stderr.txt",
+            "logs/tester/0/runs/test-5ad632b78fac/stdout.txt",
+            "logs/tester/0/runs/test-b5062af74eb6/stderr.txt",
+            "logs/tester/0/runs/test-b5062af74eb6/stdout.txt"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 7436639068,
-          "disk_bytes": 7670489088,
+          "bytes": 7436662191,
+          "disk_bytes": 7670505472,
           "entries": 109556,
           "builds": 1,
-          "reuses": 0,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "reuses": 4,
+          "refreshes": 8,
+          "last_refresh_bytes": 2401,
+          "last_refresh_s": 2.603
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8d0b231bfc47/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-93ccee36dfcd/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "487eaab0b141a180196b5afa9f6034381b50f963cd750f962fd0a622bdfedde2",
         "opened": "2026-12-24T13:05:40",
         "last_red": "2026-12-24T13:05:40",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-a-red-whose-sorted-door-refuses-raises-a-trouble-naming-each-lack",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-24T13:42:58",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "487eaab0b141a180196b5afa9f6034381b50f963cd750f962fd0a622bdfedde2"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

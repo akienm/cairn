@@ -86,11 +86,24 @@ ROOTS: dict = {"repo": None, "tickets": None, "berths": None, "trace": None, "co
                "claude": None}   # "claude": the outline check's reader binary (None: its own default)
 
 
+def _lack_text(lack) -> str:
+    """One lack as text: 'field: why' for a {field, why} dict, the string itself, else str()."""
+    if isinstance(lack, str):
+        return lack
+    if isinstance(lack, dict) and "field" in lack and "why" in lack:
+        return f"{lack['field']}: {lack['why']}"
+    return str(lack)
+
+
 class RedTicketRefused(DiagnosticBase, RuntimeError):
     """A door refused the ticket for ``key``; ``lacks`` is what it named."""
 
     def __init__(self, key: str, door: str, lacks):
-        self.key, self.door, self.lacks = key, door, list(lacks or [])
+        # EACH LACK IS TEXT (ticket 03fccf65a952): the sorted door's DoorRefused names its lacks
+        # as {field, why} dicts and the cast door's CastRefused as strings. Every reader joins them
+        # as text, so they are rendered once here, the way DoorRefused renders them itself.
+        self.key, self.door = key, door
+        self.lacks = [_lack_text(lack) for lack in (lacks or [])]
         super().__init__(f"red_tickets: the {door} door refused the ticket for {key}: {self.lacks}")
 
 

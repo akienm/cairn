@@ -13,6 +13,10 @@ measured from the first notice, from day one (Law 3).
 
 A second kind rides the same store and the same rate (ticket f0aad0cd0f56): a sealed green that
 replaced a red measured under other conditions — post_conditions names what changed.
+
+A third (ticket facc427a5070): a green sealed with a wall past its budget. The verdict stands
+and a budget bump is CC's, so it is a notice, never a trouble (orchestrator, 2026-12-24); if
+nobody bumps it, the next run past it times out and the reseal door raises the trouble.
 """
 from __future__ import annotations
 
@@ -100,3 +104,22 @@ def rate(*, now: datetime | None = None) -> dict:
     days = max(1, math.ceil(span))
     return {"total": len(every), "first": first, "days": days,
             "per_day": round(len(every) / days, 2)}
+
+
+def post_over_budget(record: dict, proof_path) -> str | None:
+    """A green whose evidence carries ``over_budget``: post one notice naming the proof, the wall,
+    the budget and the suggested budget, so the reader acts without measuring again. Mutates
+    record['evidence'] only (never a ninth field). None when the record carries no mark."""
+    mark = (record.get("evidence") or {}).get("over_budget")
+    if record.get("verdict") != "green" or not mark:
+        return None
+    from cairn.tools.proof_coverage.proof_coverage import declared
+    ticket = ",".join(sorted(declared(proof_path))) or "none"
+    diff = (f"wall {mark['wall_s']}s > budget {mark['budget']}s ({mark['source']}); "
+            f"suggested PROOF_TIMEOUT_S = {mark['suggested_budget']}")
+    nid = _write(ticket, str(proof_path),
+                 f"{ticket}: {proof_path} ran green in {mark['wall_s']}s, past its "
+                 f"{mark['budget']}s budget ({mark['source']}) — declare PROOF_TIMEOUT_S = "
+                 f"{mark['suggested_budget']} before the next run times out", diff, None)
+    record["evidence"]["over_budget"] = {**mark, "notified": nid}
+    return nid

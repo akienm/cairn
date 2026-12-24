@@ -2,21 +2,21 @@
   {
     "claim": "proof test_hollow_measures_a_deletion.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-23T20:03:51",
+    "date": "2026-12-24T11:08:17",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 2.289,
-      "stdout_tail": ".\n  ok   test_a_deleted_file_is_restored_measured_and_taken_away_again\n.\n  ok   test_a_path_that_never_existed_is_still_skipped_for_its_absence\n.\n  ok   test_a_deleted_directory_is_measured_file_by_file\n                                                                      [100%]\n3 passed in 1.23s",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-3879987-o57jyzev outlived its run under pid 3880005 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-3879987-o57jyzev --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-3879987-mxb52px0 outlived its run under pid 3880030 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "wall_s": 2.719,
+      "stdout_tail": ".\n  ok   test_a_deleted_file_is_restored_measured_and_taken_away_again\n.\n  ok   test_a_path_that_never_existed_is_still_skipped_for_its_absence\n.\n  ok   test_a_deleted_directory_is_measured_file_by_file\n                                                                      [100%]\n3 passed in 1.55s",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-4047655-5zk64lk5 outlived its run under pid 4047673 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-4047655-5zk64lk5 --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-4047655-dsnt5far outlived its run under pid 4047698 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
         "test_a_deleted_file_is_restored_measured_and_taken_away_again",
         "test_a_path_that_never_existed_is_still_skipped_for_its_absence",
         "test_a_deleted_directory_is_measured_file_by_file"
       ],
       "teeth_red": [],
-      "test": "test-35f5606efcd3",
+      "test": "test-81e7cecda851",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -53,14 +53,15 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-35f5606efcd3",
-      "source_fingerprint": "6b6074a3c5e42be766a22c6eeb3435e960c9f50a1dbf3d21113adf2cd0440851",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-81e7cecda851",
+      "source_fingerprint": "53e6dfa78351de6afb06f16328fed923804e79800c1e25ddb49dae68fe79ef48",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
         "cairn/devices/tester/device.py",
         "cairn/devices/tester/hollow.py",
         "cairn/devices/tester/isolation.py",
+        "cairn/devices/tester/notices.py",
         "cairn/devices/tester/proofs/test_hollow_measures_a_deletion.py",
         "cairn/devices/tester/reach/sitecustomize.py",
         "cairn/devices/tester/runs.py",
@@ -104,7 +105,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3834691-7fzz3o5m/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-4025739-nrvyx3jl/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -115,19 +116,19 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 1939097621,
-          "disk_bytes": 2172882944,
-          "entries": 109506,
+          "bytes": 7436462554,
+          "disk_bytes": 7670296576,
+          "entries": 109528,
           "builds": 1,
-          "reuses": 64,
-          "refreshes": 65,
+          "reuses": 27,
+          "refreshes": 34,
           "last_refresh_bytes": 2401,
-          "last_refresh_s": 2.879
+          "last_refresh_s": 2.36
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-35f5606efcd3/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-81e7cecda851/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -2,21 +2,21 @@
   {
     "claim": "proof test_the_hollow_reds_a_build_file_outside_writes_to.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-23T20:36:00",
+    "date": "2026-12-24T11:46:42",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 1.773,
-      "stdout_tail": ".\n  ok   test_a_build_file_outside_writes_to_reds_naming_it\n.\n  ok   test_records_the_journal_and_writes_to_files_do_not_red\n.\n  ok   test_a_commit_that_is_not_a_build_commit_is_not_read\n                                                                      [100%]\n3 passed in 0.76s",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-3888960-_6h2b8yg outlived its run under pid 3888978 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-3888960-_6h2b8yg --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-3888960-869m7to4 outlived its run under pid 3889002 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "wall_s": 2.0,
+      "stdout_tail": ".\n  ok   test_a_build_file_outside_writes_to_reds_naming_it\n.\n  ok   test_records_the_journal_and_writes_to_files_do_not_red\n.\n  ok   test_a_commit_that_is_not_a_build_commit_is_not_read\n                                                                      [100%]\n3 passed in 0.70s",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-4057591-pdrddwgv outlived its run under pid 4057609 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-4057591-pdrddwgv --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-4057591-x6iy_50o outlived its run under pid 4057634 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
         "test_a_build_file_outside_writes_to_reds_naming_it",
         "test_records_the_journal_and_writes_to_files_do_not_red",
         "test_a_commit_that_is_not_a_build_commit_is_not_read"
       ],
       "teeth_red": [],
-      "test": "test-ae07ab7525a6",
+      "test": "test-eca5f4be43df",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -53,14 +53,15 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-ae07ab7525a6",
-      "source_fingerprint": "4d6049c617fae91b0a48029ecd6ee0d4092d540a0d82a34e1323e90e6f1eb24f",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-eca5f4be43df",
+      "source_fingerprint": "79c10a895fd15b20bd606c8b089fb2d9ccef7dd0d52a87a45f12f82beb118f85",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
         "cairn/devices/tester/device.py",
         "cairn/devices/tester/hollow.py",
         "cairn/devices/tester/isolation.py",
+        "cairn/devices/tester/notices.py",
         "cairn/devices/tester/proofs/test_the_hollow_reds_a_build_file_outside_writes_to.py",
         "cairn/devices/tester/reach/sitecustomize.py",
         "cairn/devices/tester/runs.py",
@@ -104,7 +105,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3834691-7csusvz0/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-4025739-m13kkc7t/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -115,19 +116,19 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 1939097595,
-          "disk_bytes": 2172887040,
-          "entries": 109506,
+          "bytes": 7436462577,
+          "disk_bytes": 7670296576,
+          "entries": 109528,
           "builds": 1,
-          "reuses": 77,
-          "refreshes": 84,
+          "reuses": 39,
+          "refreshes": 54,
           "last_refresh_bytes": 2401,
-          "last_refresh_s": 2.837
+          "last_refresh_s": 2.254
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-ae07ab7525a6/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-eca5f4be43df/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -36,6 +36,18 @@ PROVES = {"facc427a5070": {
     "1": "test_a_timeout_returns_and_files_its_wall_and_budget",
     "2": "test_a_green_past_its_budget_posts_one_notice_and_under_posts_none",
     "3": "test_the_at_rest_tooth_is_retired",
+}, "8383a32d20c5": {
+    "5": "test_a_green_past_its_budget_posts_one_notice_and_under_posts_none",
+}, "9d6a99d336bd": {
+    "1": "test_a_green_past_its_budget_posts_one_notice_and_under_posts_none",
+}, "b22470333a14": {
+    "1": "test_a_green_past_its_budget_posts_one_notice_and_under_posts_none",
+}, "f95d805d8b14": {
+    "1": "test_a_green_past_its_budget_posts_one_notice_and_under_posts_none",
+}, "96bbadca3c0b": {
+    "1": "test_a_green_past_its_budget_posts_one_notice_and_under_posts_none",
+}, "df5bc66e8afa": {
+    "3": "test_a_green_past_its_budget_posts_one_notice_and_under_posts_none",
 }}
 
 # Tooth 3 reads the time-limit proof's source as text (0236's lesson: a proof declares what it

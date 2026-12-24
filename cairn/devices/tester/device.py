@@ -61,6 +61,7 @@ from pathlib import Path
 from cairn.tools.base.device import BaseDevice
 from cairn.tools.scratch.scratch import git_env  # 25ee4866642e: the subject's env drops git's repo-location vars
 from cairn.devices.tester.conditions import compare, measure  # f0aad0cd0f56
+from cairn.devices.tester.notices import post_over_budget  # facc427a5070
 from cairn.devices.tester.runs import (  # bf3c16162827: what a run owns, keyed by its test id
     ENV as TEST_ID_ENV, keep_output, kill_what_it_started, mint_test_id, returns_of, run_dir, run_owned,
 )
@@ -669,6 +670,37 @@ def declared_timeout(proof_path) -> int | None:
                      f"the proof; got {ast.unparse(value)!r}")
 
 
+# THE BUDGET A COMPLETED RUN IS HELD TO (ticket facc427a5070): its declared PROOF_TIMEOUT_S,
+# else this, the reseal door's and the cli's default. A module attribute so a proof can stand it
+# down to make a 2 s fixture run past it.
+DEFAULT_BUDGET_S = 120
+
+
+def suggested_budget(wall_s: float) -> int:
+    """1.5x the wall, rounded up to 10 s: the rule 96bbadca3c0b sized the four tester budgets by."""
+    return int(-(-wall_s * 1.5 // 10)) * 10
+
+
+def over_budget(wall_s, ran_under: int, declared: int | None, verdict: str) -> dict | None:
+    """The mark a run past its budget carries in ``evidence.over_budget``, or None (facc427a5070).
+
+    A TIMEOUT always carries it: the budget is the one it ran under (declared, else the caller's).
+    A completed run carries it only when its wall passed its declared PROOF_TIMEOUT_S, else
+    ``DEFAULT_BUDGET_S``, which a caller's bigger --timeout does not raise: a proof that needs
+    more than the default declares it. Marked at the measurement, so every caller of run_proof
+    (the hand seal, the hollow, the reseal door) reads it off the record, never off a list.
+    """
+    if not isinstance(wall_s, (int, float)) or isinstance(wall_s, bool):
+        return None
+    if verdict == TIMEOUT:
+        budget, source = ran_under, ("declared" if declared else "caller")
+    else:
+        budget, source = (declared, "declared") if declared else (DEFAULT_BUDGET_S, "default")
+        if wall_s <= budget:
+            return None
+    return {"wall_s": wall_s, "budget": budget, "source": source,
+            "suggested_budget": suggested_budget(wall_s)}
+
 
 def _carry_run_log(made: str | None, test: str) -> dict:
     """Carry this run's own log directory out of the swap it made, before the swap is removed.
@@ -1254,6 +1286,11 @@ class TesterDevice(BaseDevice):
                     "teeth_red": [],
                     **base_evidence,
                 }
+            # A RUN PAST ITS BUDGET IS NAMED AT ITS OWN MEASUREMENT (ticket facc427a5070): the
+            # at-rest tooth that read seals for this went stale, because a timeout writes no seal.
+            _over = over_budget(evidence.get("wall_s"), timeout, declared, verdict)
+            if _over:
+                evidence["over_budget"] = _over
             # WHAT THE RUN STARTED, KILLED; WHAT CAME BACK, REPORTED (bf3c16162827). After the
             # subject has exited or been timed out, anything still carrying its test id is a
             # leftover of this run — a setsid'd child, or the subject itself orphaned by a
@@ -1405,6 +1442,7 @@ class TesterDevice(BaseDevice):
             # replaces the standing red, which is why it sits here and nowhere later.
             if verdict == GREEN:
                 compare(record, proof_path)
+                post_over_budget(record, proof_path)  # facc427a5070: a notice, never a trouble
             from cairn.tools.validation_store.validation_store import persist_validation
             persist_validation(record, proof_path=str(proof_path))
         # EACH RUN TICKETS ITS NEW RED (ticket 207c4074b3d5, outline 9.4.2.3.7.5: "reds don't

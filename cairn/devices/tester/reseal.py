@@ -82,6 +82,7 @@ from datetime import datetime
 from pathlib import Path
 
 from cairn.devices.tester.conditions import compare
+from cairn.devices.tester.notices import post_over_budget  # facc427a5070
 from cairn.devices.tester.device import GREEN, OWED, RED, TIMEOUT, TesterDevice
 from cairn.devices.tester.scratch_sweep import sweep as sweep_scratch
 from cairn.tools.base.address import component_of
@@ -770,6 +771,7 @@ def carry_ladder(record: dict, proof_path, ladder: dict, *, ruling_id: str | Non
                                      "closed_proof_sha256": now_hash}
         sealed = {**record, "evidence": evidence}
         compare(sealed, proof)
+        post_over_budget(sealed, proof)  # facc427a5070: a notice, never a trouble
     else:
         carried = {**ladder, "proof_sha256": now_hash}
         if ruling_id:
@@ -1009,11 +1011,14 @@ def reseal(proof_path, *, ruling_id: str | None = None, tester=None, raiser=None
                 f"actually says."),
                 detail={"proof": rel, "component": _rel(component_root_for(str(proof))),
                         "isolation": iso, "timeout": budget, "rung": 3,
+                        "wall_s": evidence.get("wall_s"),
+                        "over_budget": evidence.get("over_budget"),  # facc427a5070
                         "stderr_tail": evidence.get("stderr_tail")})
         except Exception:  # noqa: BLE001 — see the raise/clear lanes below
             pass
         return {"proof": rel, "outcome": "timeout", "rung": 3, "ran": True,
                 "trouble": identity, "stderr_tail": evidence.get("stderr_tail"),
+                "wall_s": evidence.get("wall_s"), "over_budget": evidence.get("over_budget"),
                 "why": f"timed out after {budget}s under isolation {iso!r}; nothing was written"}
 
     # A RUN THAT COULD NOT RUN A TOOTH WRITES NO RED (ticket 64ae0df3f1f3; outline 9.4.8.1): every
@@ -1058,6 +1063,7 @@ def reseal(proof_path, *, ruling_id: str | None = None, tester=None, raiser=None
         # notifies here exactly as it does through run_proof (ticket f0aad0cd0f56, D9)
         sealed = {**record, "evidence": evidence}
         compare(sealed, proof)
+        post_over_budget(sealed, proof)  # facc427a5070: a notice, never a trouble
         persist_validation(sealed, proof_path=str(proof))
         # ONE KEY PER PROOF, CLEARED ONLY WHERE IT STANDS (ticket 87f0fc7b3514). Siblings
         # carry their own keys now, so 86b6bf19ed2a's sibling gate has nothing to hold; the
@@ -1074,7 +1080,7 @@ def reseal(proof_path, *, ruling_id: str | None = None, tester=None, raiser=None
         return {"proof": rel, "outcome": "resealed" if ladder or before["seal"] else "sealed",
                 "rung": 4 if ruling_id else (2 if ladder else 1), "ran": True,
                 "ruling": ruling_id, "ladder_closed": bool(ladder),
-                "still_unreproduced": still,
+                "still_unreproduced": still, "over_budget": evidence.get("over_budget"),
                 "why": f"ran green under isolation {iso!r}; the seal was replaced"
                        + (f" — unreproduced siblings: {', '.join(still)}"
                           if still else "")}

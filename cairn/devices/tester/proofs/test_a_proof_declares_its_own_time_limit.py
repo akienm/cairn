@@ -9,6 +9,13 @@ budget is now the proof's own byte, a change of timeout alone is no longer a cha
 condition: the record keeps it, ``conditions.changed`` stops comparing it, so a green over a red
 that only the timeout explains posts no notice (measured: n-daf1b756e369, 'timeout: 900 -> 120').
 
+THE AT-REST TOOTH IS RETIRED (ticket facc427a5070, orchestrator 2026-12-23). It read every tester
+seal's wall_s against the reseal default, and it went stale-green: a timed-out run writes no seal,
+so the proofs that outgrew the default left nothing for it to read. The check now happens where
+the wall is measured: run_proof marks evidence.over_budget, the reseal door echoes it, and a
+green past its budget posts a notice (test_the_reseal_door_names_a_wall_past_its_budget.py).
+_short_of_their_walls stays, proved on fixtures by df5bc66e8afa #2.
+
 Every tooth imports the tester INSIDE its body, so a reverted device.py or conditions.py reds
 teeth instead of breaking this file's import.
 """
@@ -29,21 +36,16 @@ PROVES = {"8383a32d20c5": {
     "2": "test_an_undeclared_proof_takes_the_callers_budget",
     "3": "test_a_bad_declaration_reds_the_run",
     "4": "test_a_timeout_alone_is_not_a_changed_condition",
-    "5": "test_the_slow_tester_proofs_declare_a_limit",
     "6": "test_the_conditions_notice_proof_stays_green_on_fixtures",
-}, "9d6a99d336bd": {
-    "1": "test_the_slow_tester_proofs_declare_a_limit",
-}, "b22470333a14": {
-    "1": "test_the_slow_tester_proofs_declare_a_limit",
-}, "f95d805d8b14": {
-    "1": "test_the_slow_tester_proofs_declare_a_limit",
-}, "96bbadca3c0b": {
-    "1": "test_the_slow_tester_proofs_declare_a_limit",
 }, "df5bc66e8afa": {
     "1": "test_a_seal_carries_its_wall_on_both_branches",
     "2": "test_a_slow_undeclared_seal_reds_and_a_declaration_greens",
-    "3": "test_the_slow_tester_proofs_declare_a_limit",
 }}
+# 8383a32d20c5 #5, df5bc66e8afa #3, and 9d6a99d336bd/b22470333a14/f95d805d8b14/96bbadca3c0b #1
+# named the at-rest tooth test_the_slow_tester_proofs_declare_a_limit; it is retired (ticket
+# facc427a5070, the orchestrator's split of 2026-12-23) and those keys now stand in
+# test_the_reseal_door_names_a_wall_past_its_budget.py, on the door tooth that names a wall
+# past its budget at the moment it is measured.
 
 _BODY = '''import time
 PROVES = {"aaaaaaaaaaaa": {"1": "test_fixture_tooth"}}
@@ -52,12 +54,10 @@ print("ok   test_fixture_tooth")
 '''
 # Sized from a measured run: 235 s whole on 2026-12-02 (b22470333a14), about 4x headroom.
 PROOF_TIMEOUT_S = 900
-# NO SCANS OF THE SEALS (df5bc66e8afa). The seal-reading tooth reads every tester seal, this
-# proof's own among them, and a glob over validations/ would put each seal this proof writes into
-# its own closure: stale the moment it lands. The tooth reads the seals as they stand at its run.
-# It does read every tester proof's source as text (declared_timeout on each slow seal's proof),
-# so those are declared: a changed PROOF_TIMEOUT_S anywhere reruns it (03b4391f809b, 2026-12-03).
-SCANS = ["cairn/devices/tester/proofs/*.py"]
+# WHAT IT READS AS TEXT: the conditions-notice neighbour, whose source tooth 6 checks before it
+# runs it. The glob over every tester proof went with the retired at-rest tooth (facc427a5070),
+# which read each slow seal's proof for its PROOF_TIMEOUT_S.
+SCANS = ["cairn/devices/tester/proofs/test_a_green_over_a_red_under_other_conditions_notifies.py"]
 
 def _proof(prefix: str, header: str = "") -> Path:
     root = scratch_dir(prefix) / "fixture_component"
@@ -205,15 +205,6 @@ def test_a_slow_undeclared_seal_reds_and_a_declaration_greens():
     assert short == {}, f"a declared limit over the wall still red: {short}"
     short, unmeasured = _short_of_their_walls(_component("cairn-ppt-11-", None), default)
     assert short == {} and unmeasured == ["test_fixture"], (short, unmeasured)
-
-
-def test_the_slow_tester_proofs_declare_a_limit():
-    default = _reseal_default()
-    tester = _REPO_ROOT / "cairn" / "devices" / "tester"
-    short, unmeasured = _short_of_their_walls(tester, default)
-    assert not short, f"tester proofs whose sealed wall is over the {default} s reseal default " \
-                      f"with no limit covering it: {short}"
-    print(f"       ({len(unmeasured)} tester seal(s) carry no wall_s yet: unmeasured)")
 
 
 def test_the_conditions_notice_proof_stays_green_on_fixtures():

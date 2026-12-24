@@ -1,0 +1,130 @@
+[
+  {
+    "claim": "proof test_the_reseal_door_names_a_wall_past_its_budget.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-24T09:35:44",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 16.559,
+      "stdout_tail": ">       saved = device.DEFAULT_BUDGET_S\n                ^^^^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: module 'cairn.devices.tester.device' has no attribute 'DEFAULT_BUDGET_S'\n\ntest_the_reseal_door_names_a_wall_past_its_budget.py:82: AttributeError\n______________________ test_the_at_rest_tooth_is_retired _______________________\n\n    def test_the_at_rest_tooth_is_retired():\n        tree = ast.parse(_TIME_LIMIT_PROOF.read_text(encoding=\"utf-8\"))\n        defined = {n.name for n in tree.body if isinstance(n, ast.FunctionDef)}\n>       assert _RETIRED not in defined, f\"{_RETIRED} is still defined in {_TIME_LIMIT_PROOF.name}\"\nE       AssertionError: test_the_slow_tester_proofs_declare_a_limit is still defined in test_a_proof_declares_its_own_time_limit.py\nE       assert 'test_the_slow_tester_proofs_declare_a_limit' not in {'_component', '_proof', '_reseal_default', '_run', '_short_of_their_walls', '_store', ...}\n\ntest_the_reseal_door_names_a_wall_past_its_budget.py:178: AssertionError\n=========================== short test summary info ============================\nFAILED test_the_reseal_door_names_a_wall_past_its_budget.py::test_a_timeout_returns_and_files_its_wall_and_budget\nFAILED test_the_reseal_door_names_a_wall_past_its_budget.py::test_a_green_past_its_budget_posts_one_notice_and_under_posts_none\nFAILED test_the_reseal_door_names_a_wall_past_its_budget.py::test_the_at_rest_tooth_is_retired\n3 failed in 16.05s",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "test_a_timeout_returns_and_files_its_wall_and_budget",
+        "test_a_green_past_its_budget_posts_one_notice_and_under_posts_none",
+        "test_the_at_rest_tooth_is_retired",
+        "test_the_reseal_door_names_a_wall_past_its_budget"
+      ],
+      "test": "test-cf2492bba0d0",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "c4ec20b8cf49ce7dd147bae4c0058ee71fa3281b9fd0aa2379c691462218f71f",
+        "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-cf2492bba0d0",
+      "scans": [
+        "cairn/devices/tester/proofs/test_a_proof_declares_its_own_time_limit.py"
+      ],
+      "source_fingerprint": "b963af15f07a1cd6b83302cacf7b0d16248dee44b4ebc7e14d248648a7e40a16",
+      "fingerprint_closure": [
+        "cairn/devices/tester/__init__.py",
+        "cairn/devices/tester/conditions.py",
+        "cairn/devices/tester/device.py",
+        "cairn/devices/tester/isolation.py",
+        "cairn/devices/tester/notices.py",
+        "cairn/devices/tester/proofs/test_a_proof_declares_its_own_time_limit.py",
+        "cairn/devices/tester/proofs/test_the_reseal_door_names_a_wall_past_its_budget.py",
+        "cairn/devices/tester/reach/sitecustomize.py",
+        "cairn/devices/tester/reseal.py",
+        "cairn/devices/tester/runs.py",
+        "cairn/devices/tester/scratch_sweep.py"
+      ],
+      "reached": {
+        "cairn/devices/db_domain": "009f2de1ff9d4c5a3e2773d1bf62a3761e32c6bace9533fa4cf44381b16a8b73",
+        "cairn/devices/db_domain/tools/client": "bf924e8dd9a5934655155a4f3f41a83f3b3fe47d6e3df2d29a292f996a6ba4bb",
+        "cairn/devices/system_rackmount": "64b742298d962f78e9099358125f16413c8d9053958d9388daaffb7db650214d",
+        "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
+        "cairn/tools/base": "419b1614c7ff5585af8283d3d4edf662c61b8da3c53ff9a1c61b2829a39b4a54",
+        "cairn/tools/proof_coverage": "1843d777ded120af0f2ec4534dbf5bfc3edc60cc924c7ac05aa58ab88567f400",
+        "cairn/tools/scratch": "4050e9cc53a673aba185ecefba157d4dccc4a649e696a4a4e36f5e35ece68189",
+        "cairn/tools/system_word": "22f91fca08f330e15520f21701ababeba95793cefcdf199477cb25f2e9d450f0",
+        "cairn/tools/validation_store": "323bcc3e7edbe4317becf19736d9af288fa4e862cb8819b13286c5e3e4a792d2",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-4018688-2vk8tzkm/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 3,
+          "paths": [
+            "logs/tester/0/20261224.163535.566047.TesterDevice.run_proof.json",
+            "logs/tester/0/runs/test-4eb7a7830608/stderr.txt",
+            "logs/tester/0/runs/test-4eb7a7830608/stdout.txt"
+          ],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 1939205604,
+          "disk_bytes": 2173022208,
+          "entries": 109531,
+          "builds": 1,
+          "reuses": 1,
+          "refreshes": 1,
+          "last_refresh_bytes": 2401,
+          "last_refresh_s": 2.186
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-cf2492bba0d0/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "c4ec20b8cf49ce7dd147bae4c0058ee71fa3281b9fd0aa2379c691462218f71f",
+        "opened": "2026-12-24T09:35:46",
+        "last_red": "2026-12-24T09:35:46",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-tester-proofs-test-the-reseal-door-names-a-wall-past-its-budget",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

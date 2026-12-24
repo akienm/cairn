@@ -37,6 +37,8 @@ PROVES = {"8383a32d20c5": {
     "1": "test_the_slow_tester_proofs_declare_a_limit",
 }, "f95d805d8b14": {
     "1": "test_the_slow_tester_proofs_declare_a_limit",
+}, "96bbadca3c0b": {
+    "1": "test_the_slow_tester_proofs_declare_a_limit",
 }, "df5bc66e8afa": {
     "1": "test_a_seal_carries_its_wall_on_both_branches",
     "2": "test_a_slow_undeclared_seal_reds_and_a_declaration_greens",

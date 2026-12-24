@@ -1,0 +1,110 @@
+[
+  {
+    "claim": "proof test_a_crossed_close_never_reports_failure.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-24T15:21:54",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.135,
+      "stdout_tail": "FAIL test_a_late_crossing_is_named_crossed_and_exits_zero: AssertionError: (['clearance unanswered'], 'SUBJECT:clearance unanswered|crossing records: a30ba9281f28 passed into PROVED|0\\n--- CLEARANCE UNANSWERED: the gate may still cross it; read the cursor with: cairn codemother show artifact a30ba9281f28\\n')\nFAIL test_a_cursor_short_of_proved_through_the_bound_stays_unanswered: AssertionError: ([], 'SUBJECT:clearance unanswered|crossing records: a30ba9281f28 passed into PROVED|0\\n--- CLEARANCE UNANSWERED: the gate may still cross it; read the cursor with: cairn codemother show artifact a30ba9281f28\\n')\nFAIL test_a_late_close_waits_for_the_gates_house_commit_and_a_clean_index: AssertionError: close.sh does not record the house HEAD before its cross",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "test_a_late_crossing_is_named_crossed_and_exits_zero",
+        "test_a_cursor_short_of_proved_through_the_bound_stays_unanswered",
+        "test_a_late_close_waits_for_the_gates_house_commit_and_a_clean_index"
+      ],
+      "test": "test-8a9429f4c252",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "conditions": {
+        "proof": "9a175dc466e9a3aaf87aefc6451b64c85b03ddf4a4a4ff10f39e6ee7d7e55d9b",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8a9429f4c252",
+      "scans": [
+        "cairn/devices/cc/scripts/close.sh"
+      ],
+      "source_fingerprint": "73886bbea7439fa49f2eef6bfb93b9a77c2741342217aab9d5eb458334290214",
+      "fingerprint_closure": [
+        "cairn/devices/cc/proofs/test_a_crossed_close_never_reports_failure.py",
+        "cairn/devices/cc/scripts/close.sh"
+      ],
+      "reached": {
+        "cairn/devices/tester": "399c4cb4ca14b348f3d981e532b74e9a68c40b5535203864f56d6bee8cb2a8ff",
+        "cairn/tools/base": "419b1614c7ff5585af8283d3d4edf662c61b8da3c53ff9a1c61b2829a39b4a54",
+        "cairn/tools/scratch": "4050e9cc53a673aba185ecefba157d4dccc4a649e696a4a4e36f5e35ece68189",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-4158821-wquv4ygl/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 7436677722,
+          "disk_bytes": 7670550528,
+          "entries": 109554,
+          "builds": 1,
+          "reuses": 0,
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8a9429f4c252/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "9a175dc466e9a3aaf87aefc6451b64c85b03ddf4a4a4ff10f39e6ee7d7e55d9b",
+        "opened": "2026-12-24T15:21:56",
+        "last_red": "2026-12-24T15:21:56",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-cc-proofs-test-a-crossed-close-never-reports-failure",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

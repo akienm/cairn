@@ -2,21 +2,20 @@
   {
     "claim": "proof test_a_timed_out_runs_suggested_budget_is_a_floor.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-24T15:56:43",
+    "date": "2026-12-24T17:01:57",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 14.373,
-      "stdout_tail": "        from cairn.devices.tester import reseal as door\n        h = _facc()\n        proof = h._fixture(\"cairn-4d1f-2-\", \"PROOF_TIMEOUT_S = 1\\n\" + h._SLEEPS_30)\n        raiser = h._Raiser()\n        with h._store(proof.parents[2] / \"notices\"):\n            out = door.reseal(proof, raiser=raiser, timeout=120)\n        assert out.get(\"outcome\") == \"timeout\", out\n        mark = out.get(\"over_budget\")\n>       assert isinstance(mark, dict) and mark.get(\"floor\") is True, mark\nE       AssertionError: {'wall_s': 1.005, 'budget': 1, 'source': 'declared', 'suggested_budget': 10}\nE       assert (True and None is True)\nE        +  where True = isinstance({'wall_s': 1.005, 'budget': 1, 'source': 'declared', 'suggested_budget': 10}, dict)\nE        +  and   None = <built-in method get of dict object at 0x7a23435407c0>('floor')\nE        +    where <built-in method get of dict object at 0x7a23435407c0> = {'wall_s': 1.005, 'budget': 1, 'source': 'declared', 'suggested_budget': 10}.get\n\ntest_a_timed_out_runs_suggested_budget_is_a_floor.py:69: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_timed_out_runs_suggested_budget_is_a_floor.py::test_a_timeout_mark_is_a_floor_and_a_completed_one_is_not\nFAILED test_a_timed_out_runs_suggested_budget_is_a_floor.py::test_the_timeout_trouble_says_at_least_the_suggested_budget\n2 failed in 13.90s",
+      "returncode": 0,
+      "wall_s": 18.716,
+      "stdout_tail": ".\n  ok   test_a_timeout_mark_is_a_floor_and_a_completed_one_is_not\n.\n  ok   test_the_timeout_trouble_says_at_least_the_suggested_budget\n                                                                       [100%]\n2 passed in 18.20s",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_a_timeout_mark_is_a_floor_and_a_completed_one_is_not",
-        "test_the_timeout_trouble_says_at_least_the_suggested_budget",
-        "test_a_timed_out_runs_suggested_budget_is_a_floor"
+        "test_the_timeout_trouble_says_at_least_the_suggested_budget"
       ],
-      "test": "test-f33e2fc24951",
+      "teeth_red": [],
+      "test": "test-b9f571f80094",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -53,8 +52,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-f33e2fc24951",
-      "source_fingerprint": "49f35bccd794ae8fa8b279f5ae2a2bda12c125de30f6c37bbb618d5315cd8c48",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b9f571f80094",
+      "source_fingerprint": "e1f444d0091a38b8920bcee873b0f5db286e63de3ee700c6ad98bddd18c869e9",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -83,41 +82,44 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-4188946-1bk3cpwf/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-4193276-l4dysw8m/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 3,
           "paths": [
-            "logs/tester/0/20261224.225635.179114.TesterDevice.run_proof.json",
-            "logs/tester/0/runs/test-f70e0fd779cb/stderr.txt",
-            "logs/tester/0/runs/test-f70e0fd779cb/stdout.txt"
+            "logs/tester/0/20261225.000150.077626.TesterDevice.run_proof.json",
+            "logs/tester/0/runs/test-2b72b34dc9e7/stderr.txt",
+            "logs/tester/0/runs/test-2b72b34dc9e7/stdout.txt"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 7436719490,
-          "disk_bytes": 7670611968,
+          "bytes": 7436721495,
+          "disk_bytes": 7670616064,
           "entries": 109568,
           "builds": 1,
-          "reuses": 0,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "reuses": 20,
+          "refreshes": 28,
+          "last_refresh_bytes": 3684,
+          "last_refresh_s": 3.851
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-f33e2fc24951/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b9f571f80094/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "dbd14eceb842562535bc6cdccbce575c01c6c4a5850b40272e9d83ab9cc3ba36",
         "opened": "2026-12-24T15:56:44",
         "last_red": "2026-12-24T15:56:44",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-a-timed-out-runs-suggested-budget-is-a-floor",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-24T17:01:57",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "dbd14eceb842562535bc6cdccbce575c01c6c4a5850b40272e9d83ab9cc3ba36"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

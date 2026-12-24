@@ -698,8 +698,10 @@ def over_budget(wall_s, ran_under: int, declared: int | None, verdict: str) -> d
         budget, source = (declared, "declared") if declared else (DEFAULT_BUDGET_S, "default")
         if wall_s <= budget:
             return None
+    # A TIMEOUT's wall is the kill time, not the proof's length, so its suggestion is a floor
+    # (ticket 4d1f9c9f5b55): the mark says so, and a completed run's says it is not.
     return {"wall_s": wall_s, "budget": budget, "source": source,
-            "suggested_budget": suggested_budget(wall_s)}
+            "suggested_budget": suggested_budget(wall_s), "floor": verdict == TIMEOUT}
 
 
 def _carry_run_log(made: str | None, test: str) -> dict:

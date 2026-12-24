@@ -1,14 +1,14 @@
 [
   {
     "claim": "proof test_a_sieve_seal_covers_the_folder_it_scans.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-24T12:22:43",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-24T16:56:29",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 26.242,
-      "stdout_tail": ".\n  ok   test_the_seal_records_its_scans_and_their_matches\n.\n  ok   test_an_edit_to_a_scanned_file_stales_the_seal\n.\n  ok   test_a_new_matching_file_stales_the_seal\n.\n  ok   test_reseal_reruns_a_red_whose_scanned_file_moved\n.\n  ok   test_closure_of_unions_the_scans\n.\n  ok   test_a_scan_that_reads_nothing_is_named_not_recorded\n.\n  ok   test_the_tester_sieves_declare_what_they_scan\n.\n  ok   test_the_path_load_proof_still_holds\n.\n  ok   test_the_time_limit_proof_declares_the_tester_proofs_it_reads\n                                                                [100%]\n9 passed in 25.84s",
+      "wall_s": 31.185,
+      "stdout_tail": ".\n  ok   test_the_seal_records_its_scans_and_their_matches\n.\n  ok   test_an_edit_to_a_scanned_file_stales_the_seal\n.\n  ok   test_a_new_matching_file_stales_the_seal\n.\n  ok   test_reseal_reruns_a_red_whose_scanned_file_moved\n.\n  ok   test_closure_of_unions_the_scans\n.\n  ok   test_a_scan_that_reads_nothing_is_named_not_recorded\n.\n  ok   test_the_tester_sieves_declare_what_they_scan\n.\n  ok   test_the_path_load_proof_still_holds\n.\n  ok   test_the_time_limit_proof_declares_the_tester_proofs_it_reads\n                                                                [100%]\n9 passed in 30.68s",
       "stderr_tail": "",
       "teeth_green": [
         "test_the_seal_records_its_scans_and_their_matches",
@@ -22,7 +22,7 @@
         "test_the_time_limit_proof_declares_the_tester_proofs_it_reads"
       ],
       "teeth_red": [],
-      "test": "test-6ec395334e5d",
+      "test": "test-e82321e6aa21",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -54,17 +54,16 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_TESTER_CALLER_CWD": "eb681ae72900",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-6ec395334e5d",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e82321e6aa21",
       "scans": [
         "cairn/devices/tester/proofs/test_hollow*.py"
       ],
-      "source_fingerprint": "be5d3e9ff82c1456fc18ea84dc28fd34c81c1e4edbd4faf8b4bee01f16fe4a61",
+      "source_fingerprint": "6561834206002e3500d752de1dd0c14bc4ebe73b49cc3d51a863d9617705aa6c",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -100,55 +99,35 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-4071557-bor0rzyn/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-4193276-y0jfvu2h/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 6,
           "paths": [
-            "logs/tester/0/20261224.192222.382666.TesterDevice.run_proof.json",
-            "logs/tester/0/20261224.192235.304512.TesterDevice.run_proof.json",
-            "logs/tester/0/runs/test-0b5676c99bff/stderr.txt",
-            "logs/tester/0/runs/test-0b5676c99bff/stdout.txt",
-            "logs/tester/0/runs/test-da84327cba9b/stderr.txt",
-            "logs/tester/0/runs/test-da84327cba9b/stdout.txt"
+            "logs/tester/0/20261224.235607.728652.TesterDevice.run_proof.json",
+            "logs/tester/0/20261224.235621.398807.TesterDevice.run_proof.json",
+            "logs/tester/0/runs/test-6c949c98920a/stderr.txt",
+            "logs/tester/0/runs/test-6c949c98920a/stdout.txt",
+            "logs/tester/0/runs/test-ff645febdecc/stderr.txt",
+            "logs/tester/0/runs/test-ff645febdecc/stdout.txt"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 7436479232,
-          "disk_bytes": 7670321152,
-          "entries": 109539,
+          "bytes": 7436726020,
+          "disk_bytes": 7670620160,
+          "entries": 109572,
           "builds": 1,
-          "reuses": 0,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "reuses": 18,
+          "refreshes": 26,
+          "last_refresh_bytes": 2395,
+          "last_refresh_s": 2.864
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-6ec395334e5d/sealed"
-      },
-      "reseal_ruling": "facc427a5070",
-      "reseal_closed": {
-        "proof_sha256": "f7b23ed201220ce04f96a4773cb6c7fb864cc239f32dcba8362e42829021c02a",
-        "opened": "2026-12-24T10:40:41",
-        "last_red": "2026-12-24T10:40:41",
-        "passes": 1,
-        "rung": 3,
-        "trouble": "seal-red-cairn-devices-tester-proofs-test-a-sieve-seal-covers-the-folder-it-scans",
-        "ruling": null,
-        "closed_at": "2026-12-24T12:22:43",
-        "closed_by": "cairn test --seal",
-        "closed_proof_sha256": "76ce929a017e9a469945e3d5c4ad0718aa36e0f9be2f362e7d987352c19f77f2"
-      },
-      "conditions_moved": {
-        "notified": "n-48674524effc",
-        "changed": [
-          "env",
-          "proof"
-        ]
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e82321e6aa21/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

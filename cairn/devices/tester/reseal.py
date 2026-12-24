@@ -1000,13 +1000,17 @@ def reseal(proof_path, *, ruling_id: str | None = None, tester=None, raiser=None
     if timed_out:
         # the budget the run actually used: a proof's own PROOF_TIMEOUT_S beats --timeout
         budget = (evidence.get("conditions") or {}).get("timeout", timeout)
+        # the size to declare is a floor: the wall is the kill time (ticket 4d1f9c9f5b55)
+        mark = evidence.get("over_budget") or {}
+        size = (f" of at least {mark['suggested_budget']}s"
+                if isinstance(mark, dict) and mark.get("suggested_budget") else "")
         try:
             _raise(raiser, identity, why=(
                 f"the reseal door could not REPROVE {rel} inside its {budget}s budget — it "
                 f"timed out. This is the door's impatience, not the proof's verdict, so no "
                 f"seal was written and no repair was bounded: the standing record is "
                 f"untouched and the component stays red at rung 1 because its fingerprint "
-                f"moved. Declare PROOF_TIMEOUT_S in the proof (ticket 8383a32d20c5), or "
+                f"moved. Declare PROOF_TIMEOUT_S{size} in the proof (ticket 8383a32d20c5), or "
                 f"re-run an undeclared proof with a bigger --timeout, to learn what the proof "
                 f"actually says."),
                 detail={"proof": rel, "component": _rel(component_root_for(str(proof))),

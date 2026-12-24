@@ -2,14 +2,14 @@
   {
     "claim": "proof test_seal_is_never_silently_dropped.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-24T14:12:47",
+    "date": "2026-12-24T17:45:29",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 41.935,
+      "wall_s": 47.964,
       "stdout_tail": "  PASS  test_a_measured_seal_cannot_be_replaced_by_the_absence_of_one\n  PASS  test_the_unsealing_escape_is_gone\n  PASS  test_the_runner_never_quietly_unseals_a_sealed_record\n  PASS  test_the_guard_does_not_block_a_NEW_measurement\n  PASS  test_the_standing_seal_is_readable_and_its_isolation_reproducible\n  PASS  test_the_seal_summary_counts_what_LANDED_not_what_passed\n  PASS  test_a_recorded_choice_not_to_measure_is_not_silently_converted\n  PASS  test_the_conversion_escape_is_recorded_permanently_not_ambient\n  PASS  test_both_guards_are_narrow_and_neither_walls_the_ordinary_door\n  PASS  test_the_guard_covers_every_persisting_caller_not_only_the_flag\n  PASS  test_the_watchme_probe_is_armed_and_can_be_made_to_fire\n  PASS  test_the_run_verb_ask_ignores_a_far_session_bus\n  PASS  test_the_scratch_bus_goes_with_its_home\n  PASS  test_it_declares_every_file_it_reads_as_text\n  PASS  test_it_reads_only_its_own_component\ngreen — a measured seal is never replaced by an unrequested one, the escape is on the record, and the summary counts what landed",
-      "stderr_tail": "scratch: /tmp/testing-42dd-scratch.4026531836-4118973-of2oit95 outlived its run under pid 4119265 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/testing-42dd-scratch.4026531836-4118973-of2oit95/.cairn/devices/cairn/); ended it\nscratch: /tmp/testing-42dd-scratch.4026531836-4118973-of2oit95 outlived its run under pid 4119288 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it\nscratch: /tmp/testing-42ddfe3b7256-scratch.4026531836-4118973-qb8luhz_ outlived its run under pid 4119232 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it\nscratch: /tmp/testing-42ddfe3b7256-scratch.4026531836-4118973-8oez12k7 outlived its run under pid 4119173 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "stderr_tail": "scratch: /tmp/testing-42dd-scratch.4026531836-17814-yekebi58 outlived its run under pid 18109 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/testing-42dd-scratch.4026531836-17814-yekebi58/.cairn/devices/cairn/ma); ended it\nscratch: /tmp/testing-42dd-scratch.4026531836-17814-yekebi58 outlived its run under pid 18130 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it\nscratch: /tmp/testing-42ddfe3b7256-scratch.4026531836-17814-6hk794nr outlived its run under pid 18076 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it\nscratch: /tmp/testing-42ddfe3b7256-scratch.4026531836-17814-3bp3d741 outlived its run under pid 18020 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
         "test_a_measured_seal_cannot_be_replaced_by_the_absence_of_one",
         "test_the_unsealing_escape_is_gone",
@@ -28,7 +28,7 @@
         "test_it_reads_only_its_own_component"
       ],
       "teeth_red": [],
-      "test": "test-109e5f72f0f8",
+      "test": "test-413acc3ce187",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -65,23 +65,23 @@
       },
       "killed": [
         {
-          "pid": 4119063,
+          "pid": 17894,
           "cmdline": "/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /home/akien/.cairn/devices/cairn/machines/bus/0 --scratch",
           "signal": "TERM"
         },
         {
-          "pid": 4119085,
+          "pid": 17919,
           "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
           "signal": "TERM"
         }
       ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-109e5f72f0f8",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-413acc3ce187",
       "scans": [
         "cairn/devices/tester/proofs/fixtures/green_proof.py",
         "cairn/devices/tester/proofs/fixtures/red_proof.py"
       ],
-      "source_fingerprint": "7a430329f9b3da476e2fff249b508fbd979eb2193ef8884ba356e089e9f53e88",
+      "source_fingerprint": "af5b590f4f2ce51ca1ac94fd456ab5cdaf7892aaad515a86da0947f65bf6a527",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/cli.py",
@@ -140,7 +140,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-4105807-537sx0n_/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-4193276-7k4r9q77/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 118,
@@ -156,53 +156,53 @@
             "devices/harbor_master/0/last_known.json",
             "devices/tester/0/last_known.json",
             "logs/bus.log",
-            "logs/bus/0/20261224.211226.646752.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261224.211226.658681.BusDevice.post.json",
-            "logs/bus/0/20261224.211226.805291.BusDevice.post.json",
-            "logs/bus/0/20261224.211229.370507.BusDevice.post.json",
-            "logs/bus/0/20261224.211229.381411.BusDevice.post.json",
-            "logs/bus/0/20261224.211229.399165.BusDevice.post.json",
-            "logs/bus/0/20261224.211231.100602.BusDevice.post.json",
-            "logs/bus/0/20261224.211231.101016.BusDevice.delivered.json",
-            "logs/bus/0/20261224.211231.105817.BusDevice.delivered.json",
-            "logs/codemother/0/20261224.211231.100136.CodeMotherDevice.sealed_heard.json",
-            "logs/codemother/0/20261224.211231.107397.CodeMotherShim.clear_trouble.json",
-            "logs/codemother/0/20261224.211231.109282.CodeMotherShim.clear_trouble.json",
+            "logs/bus/0/20261225.004508.155751.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261225.004508.207092.BusDevice.post.json",
+            "logs/bus/0/20261225.004508.345305.BusDevice.post.json",
+            "logs/bus/0/20261225.004510.882625.BusDevice.post.json",
+            "logs/bus/0/20261225.004510.892027.BusDevice.post.json",
+            "logs/bus/0/20261225.004510.909497.BusDevice.post.json",
+            "logs/bus/0/20261225.004512.714175.BusDevice.post.json",
+            "logs/bus/0/20261225.004512.714496.BusDevice.delivered.json",
+            "logs/bus/0/20261225.004512.717679.BusDevice.delivered.json",
+            "logs/codemother/0/20261225.004512.713803.CodeMotherDevice.sealed_heard.json",
+            "logs/codemother/0/20261225.004512.718993.CodeMotherShim.clear_trouble.json",
+            "logs/codemother/0/20261225.004512.720342.CodeMotherShim.clear_trouble.json",
             "logs/ground_loop_nohup.log",
-            "logs/tester/0/20261224.211156.897474.TesterDevice.run_proof.json",
-            "logs/tester/0/20261224.211157.231699.TesterDevice.run_proof.json",
-            "logs/tester/0/20261224.211157.566211.TesterDevice.run_proof.json",
-            "logs/tester/0/20261224.211157.876486.TesterDevice.run_proof.json",
-            "logs/tester/0/20261224.211158.190891.TesterDevice.run_proof.json",
-            "logs/tester/0/20261224.211158.799498.TesterDevice.run_proof.json",
-            "logs/tester/0/20261224.211159.157823.TesterDevice.run_proof.json",
-            "logs/tester/0/20261224.211159.472139.TesterDevice.run_proof.json",
-            "logs/tester/0/20261224.211159.747792.TesterDevice.run_proof.json",
-            "logs/tester/0/20261224.211200.048829.TesterDevice.run_proof.json",
-            "logs/tester/0/20261224.211200.370183.TesterDevice.run_proof.json",
-            "logs/tester/0/20261224.211200.635254.TesterDevice.run_proof.json",
-            "logs/tester/0/20261224.211200.951678.TesterDevice.run_proof.json",
-            "logs/tester/0/20261224.211213.634129.TesterDevice.run_proof.json",
-            "logs/tester/0/20261224.211226.360886.TesterDevice.run_proof.json",
-            "logs/tester/0/20261224.211231.100812.TesterShim.reply_disposed.json"
+            "logs/tester/0/20261225.004432.529180.TesterDevice.run_proof.json",
+            "logs/tester/0/20261225.004432.914669.TesterDevice.run_proof.json",
+            "logs/tester/0/20261225.004433.296530.TesterDevice.run_proof.json",
+            "logs/tester/0/20261225.004433.682877.TesterDevice.run_proof.json",
+            "logs/tester/0/20261225.004434.051819.TesterDevice.run_proof.json",
+            "logs/tester/0/20261225.004434.785057.TesterDevice.run_proof.json",
+            "logs/tester/0/20261225.004435.175209.TesterDevice.run_proof.json",
+            "logs/tester/0/20261225.004435.576693.TesterDevice.run_proof.json",
+            "logs/tester/0/20261225.004435.952748.TesterDevice.run_proof.json",
+            "logs/tester/0/20261225.004436.334810.TesterDevice.run_proof.json",
+            "logs/tester/0/20261225.004436.712845.TesterDevice.run_proof.json",
+            "logs/tester/0/20261225.004437.054306.TesterDevice.run_proof.json",
+            "logs/tester/0/20261225.004437.372424.TesterDevice.run_proof.json",
+            "logs/tester/0/20261225.004451.224554.TesterDevice.run_proof.json",
+            "logs/tester/0/20261225.004507.744955.TesterDevice.run_proof.json",
+            "logs/tester/0/20261225.004512.714338.TesterShim.reply_disposed.json"
           ],
           "elided": 78
         },
         "scratch": {
           "measured": true,
-          "bytes": 7436813480,
-          "disk_bytes": 7670951936,
-          "entries": 109692,
+          "bytes": 7436876588,
+          "disk_bytes": 7671050240,
+          "entries": 109706,
           "builds": 1,
-          "reuses": 7,
-          "refreshes": 21,
-          "last_refresh_bytes": 2401,
-          "last_refresh_s": 2.24
+          "reuses": 32,
+          "refreshes": 50,
+          "last_refresh_bytes": 2397,
+          "last_refresh_s": 2.294
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-109e5f72f0f8/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-413acc3ce187/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

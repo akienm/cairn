@@ -23,7 +23,11 @@ mirror and point the store's repo root at the mirror for the re-check.
      is no literal, and records none of them.
   6. The two tester sieves declare the folders they scan.
   (constraint) The path-load proof (ticket 6e50ed204abc) still holds.
-  7. test_a_proof_declares_its_own_time_limit declares both hollow proofs it reads as text.
+  7. test_a_proof_declares_its_own_time_limit declares exactly the tester proofs it reads as
+     text: derived from its source, never a hand list (ticket facc427a5070 moved the instance:
+     the hollow pair was read only by the at-rest tooth facc retired, and a list naming them
+     went stale the way the hollow pair's closure once did; the why stands, the tooth changed,
+     not the code it measures).
 
     python3 cairn/devices/tester/proofs/test_a_sieve_seal_covers_the_folder_it_scans.py
 """
@@ -65,10 +69,10 @@ PROVES = {
         "4": "test_reseal_reruns_a_red_whose_scanned_file_moved",
         "5": "test_a_scan_that_reads_nothing_is_named_not_recorded",
         "6": "test_the_tester_sieves_declare_what_they_scan",
-        "7": "test_the_time_limit_proof_declares_the_hollow_proofs_it_reads",
+        "7": "test_the_time_limit_proof_declares_the_tester_proofs_it_reads",
     },
     "03b4391f809b": {
-        "1": "test_the_time_limit_proof_declares_the_hollow_proofs_it_reads",
+        "1": "test_the_time_limit_proof_declares_the_tester_proofs_it_reads",
     },
 }
 # The plan's two constraints have teeth too, unkeyed: test_closure_of_unions_the_scans (closure_of
@@ -242,14 +246,43 @@ def test_the_path_load_proof_still_holds():
     assert out.returncode == 0, out.stdout[-1500:] + out.stderr[-1500:]
 
 
-def test_the_time_limit_proof_declares_the_hollow_proofs_it_reads():
+def _proof_names_read_as_text(path: Path, proof_names: set) -> set:
+    """The tester proof file names the source at ``path`` spells in code: string constants
+    outside docstrings and outside its own SCANS assignment, matched against ``proof_names``.
+    A docstring that only mentions a sibling is not a read, and SCANS naming a file is the
+    declaration under test, not a read of it."""
+    import ast
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    skip: set = set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            body = getattr(node, "body", [])
+            if body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant):
+                skip.add(id(body[0].value))
+        if isinstance(node, ast.Assign) and any(
+                isinstance(t, ast.Name) and t.id == "SCANS" for t in node.targets):
+            skip.update(id(n) for n in ast.walk(node.value))
+    found: set = set()
+    for node in ast.walk(tree):
+        if (isinstance(node, ast.Constant) and isinstance(node.value, str)
+                and id(node) not in skip):
+            found.update(n for n in proof_names if n in node.value)
+    return found
+
+
+def test_the_time_limit_proof_declares_the_tester_proofs_it_reads():
     from cairn.devices.tester.device import read_scans
     from cairn.tools.validation_store.validation_store import scan_matches
-    kept, refused = read_scans(_SELF.parent / "test_a_proof_declares_its_own_time_limit.py")
+    target = _SELF.parent / "test_a_proof_declares_its_own_time_limit.py"
+    kept, refused = read_scans(target)
     assert not refused, refused
-    matches = scan_matches(kept or [])[0]
-    for rel in (_HOLLOW, "cairn/devices/tester/proofs/test_the_hollow_measures_the_repaired_build.py"):
-        assert rel in matches, f"{rel} is read as text and not declared: {kept}"
+    matches = {Path(m).name for m in scan_matches(kept or [])[0]
+               if Path(m).parent.as_posix() == "cairn/devices/tester/proofs"}
+    names = {p.name for p in _SELF.parent.glob("test_*.py")} - {target.name}
+    read = _proof_names_read_as_text(target, names)
+    assert read, f"{target.name} reads no tester proof as text: the derivation found nothing to check"
+    assert read <= matches, f"read as text and not declared: {sorted(read - matches)} (SCANS {kept})"
+    assert matches <= read, f"declared and never read: {sorted(matches - read)} (SCANS {kept})"
 
 
 if __name__ == "__main__":

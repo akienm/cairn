@@ -26,6 +26,12 @@ _REPO_ROOT = Path(__file__).resolve().parents[4]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
+# Measured 2026-12-23 at 7632e2418 (ticket 96bbadca3c0b): `cairn test --seal --timeout 900`
+# on this proof alone, quiet Dell, wall 129.15s; the 12-22 seal's wall was 55.588s, and in
+# b1a374460d47's 238-proof hook reseal it timed out at the 120s default. The bound is 1.5x the
+# larger measured wall, rounded up to 10s: 1.5 x 129.15 = 193.7, so 200.
+PROOF_TIMEOUT_S = 200
+
 PROVES = {"64ae0df3f1f3": {
     "1": "test_an_all_unran_run_writes_no_red_seal",
     "2": "test_a_real_fail_still_writes_red",

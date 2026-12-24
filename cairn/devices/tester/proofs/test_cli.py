@@ -29,6 +29,12 @@ import sys
 import tempfile
 from pathlib import Path
 
+# Measured 2026-12-23 at 7632e2418 (ticket 96bbadca3c0b): `cairn test --seal --timeout 900`
+# on this proof alone, quiet Dell, wall 144.33s; the 12-22 seal's wall was 59.644s, and in
+# b1a374460d47's 238-proof hook reseal it timed out at the 120s default. The bound is 1.5x the
+# larger measured wall, rounded up to 10s: 1.5 x 144.33 = 216.5, so 220.
+PROOF_TIMEOUT_S = 220
+
 # WHICH TOOTH ANSWERS WHICH CLAUSE — read by proof_coverage and by `cairn test --hollow`.
 # Ticket 299d4f72ae40's clause (1) is about what the SURFACE says out loud about --netns. Its
 # clause 4 (the refused-seal line that does not stop the batch) is retired with the network seal

@@ -37,6 +37,12 @@ from cairn.tools.base.device import BaseDevice
 from cairn.tools.validation_store import validation_store as vs
 from cairn.devices.tester.device import GREEN, RED, VALIDATION_FIELDS, TesterDevice
 
+# Measured 2026-12-23 at 7632e2418 (ticket 96bbadca3c0b): `cairn test --seal --timeout 900`
+# on this proof alone, quiet Dell, wall 159.244s; the 12-22 seal's wall was 68.019s, and in
+# b1a374460d47's 238-proof hook reseal it timed out at the 120s default. The bound is 1.5x the
+# larger measured wall, rounded up to 10s: 1.5 x 159.244 = 238.9, so 240.
+PROOF_TIMEOUT_S = 240
+
 # The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
 SCANS = ["cairn/devices/tester/proofs/fixtures/green_proof.py"]
 

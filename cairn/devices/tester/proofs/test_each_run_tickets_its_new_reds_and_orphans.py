@@ -47,6 +47,12 @@ if str(_REPO_ROOT) not in sys.path:
 
 from cairn.tools.scratch.scratch import scratch_dir  # noqa: E402
 
+# Measured 2026-12-23 at 7632e2418 (ticket 96bbadca3c0b): `cairn test --seal --timeout 900`
+# on this proof alone, quiet Dell, wall 197.869s; the 12-22 seal's wall was 91.803s, and in
+# b1a374460d47's 238-proof hook reseal it timed out at the 120s default. The bound is 1.5x the
+# larger measured wall, rounded up to 10s: 1.5 x 197.869 = 296.8, so 300.
+PROOF_TIMEOUT_S = 300
+
 PROVES = {"207c4074b3d5": {
     "1": "test_a_run_casts_one_ticket_per_red_and_orphan",
     "2": "test_the_same_run_repeated_casts_nothing",

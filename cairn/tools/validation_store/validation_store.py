@@ -86,6 +86,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import platform as _platform
 import re
 import tempfile
 
@@ -1062,6 +1063,40 @@ def persist_validation(
         if _voided:
             _new_ev["hollow_voided"] = _voided
         record["evidence"] = _new_ev
+
+    # AND EACH PLATFORM KEEPS ITS OWN VERDICT IN THE ONE RECORD (ticket 9319e731c0b7). Because
+    # this door REPLACES, the box that sealed last decided the color. Measured 2026-12-24: three
+    # ground_loop proofs had been red on Windows the whole time their Linux greens of 12-23
+    # stood, and the fingerprints met (Windows seals on 78804e3a2 equal the Linux recompute
+    # over git's LF blobs). So a proof's seal stamps the OS family it ran on
+    # (``evidence.platform``, the record's own if it names one), and ``evidence.platforms``
+    # keeps one ``{verdict, source_fingerprint, date}`` per OS. Another platform's entry rides
+    # only while its fingerprint equals this seal's, the same rule the hollow carry follows: a
+    # verdict about code that has since moved expires with it (Law 3). A green over a kept red
+    # lands RED and names the platform in ``evidence.platform_red``: one OS's green may never
+    # hide another's red (Law 7). This is still ONE record per proof (outline 9.4.2.3.3), and
+    # this door stays its only writer; who calls it is the sealer's business (outline
+    # 9.4.2.3.3.1; ticket ece0d8bbaf3a carries a non-home box's verdict to it).
+    if proof_path is not None and isinstance(record.get("evidence"), dict):
+        _ev = dict(record["evidence"])
+        _here = str(_ev.get("platform") or _platform.system()).lower()
+        _fp_now = _ev.get("source_fingerprint")
+        _prior_plats = _prior_ev.get("platforms") if isinstance(_prior_ev, dict) else None
+        _plats = {os_: e for os_, e in (_prior_plats or {}).items()
+                  if os_ != _here and isinstance(e, dict) and _fp_now
+                  and e.get("source_fingerprint") == _fp_now}
+        _plats[_here] = {"verdict": record.get("verdict"), "source_fingerprint": _fp_now,
+                         "date": record.get("date")}
+        _red_elsewhere = sorted(os_ for os_, e in _plats.items()
+                                if os_ != _here and e.get("verdict") == "red")
+        _ev = {k: v for k, v in _ev.items() if k != "platform_red"}
+        _ev["platform"] = _here
+        _ev["platforms"] = _plats
+        if _red_elsewhere:
+            _ev["platform_red"] = _red_elsewhere
+            if record.get("verdict") == "green":
+                record["verdict"] = "red"
+        record["evidence"] = _ev
 
     change = verdict_change(standing_trail, record)
     # A FIXTURE'S VERDICT CHANGE IS THE FIXTURE DOING ITS JOB, not a defect in the world.

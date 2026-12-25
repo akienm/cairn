@@ -1,23 +1,22 @@
 [
   {
     "claim": "proof test_the_pulse_starts_the_listener_windowless_on_windows.py passes under python3.exe",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-24T21:02:58",
+    "caller": "cairn test",
+    "date": "2026-12-25T08:27:42",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 30.696,
-      "stdout_tail": "  FAIL test_on_windows_the_listener_owns_no_python_exe_no_conhost_and_no_visible_console: AssertionError: the listener never listened on 48636 within 30 s: {'port': 48636, 'up': False, 'spawned': 'setsid', 'pid': 15144, 'note': 'detached'}; pulse.log: s\n    _refuse_a_foreign_spawn(home)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"C:\\automation\\local\\wt-4c9a\\cairn\\cairn\\tools\\bus_client\\remote.py\", line 574, in _refuse_a_foreign_spawn\n    raise BusStale(f\"{why}. Run it against its own bus: CAIRN_BUS_HOME=<scratch home>\")\ncairn.tools.bus_client.remote.BusStale: the live bus at C:\\Users\\akien\\.cairn\\devices\\cairn\\machines\\bus\\0 belongs to the house checkout C:\\automation\\local\\cairn; this client runs from C:\\automation\\local\\wt-4c9a\\cairn, a different checkout, so it starts no bus there. Run it against its own bus: CAIRN_BUS_HOME=<scratch home>\n\n  green  test_off_windows_the_listener_argv_is_unchanged\n  green  test_an_explicit_python_is_used_as_given_and_a_held_port_spawns_nothing",
+      "returncode": 0,
+      "wall_s": 6.792,
+      "stdout_tail": "  green  test_on_windows_the_listener_owns_no_python_exe_no_conhost_and_no_visible_console\n  green  test_off_windows_the_listener_argv_is_unchanged\n  green  test_an_explicit_python_is_used_as_given_and_a_held_port_spawns_nothing",
       "stderr_tail": "",
       "teeth_green": [
+        "test_on_windows_the_listener_owns_no_python_exe_no_conhost_and_no_visible_console",
         "test_off_windows_the_listener_argv_is_unchanged",
         "test_an_explicit_python_is_used_as_given_and_a_held_port_spawns_nothing"
       ],
-      "teeth_red": [
-        "test_on_windows_the_listener_owns_no_python_exe_no_conhost_and_no_visible_console"
-      ],
-      "test": "test-ddbb7daefea0",
+      "teeth_red": [],
+      "test": "test-f92c5536e90f",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -27,14 +26,16 @@
         "tables": [],
         "databases": {
           "cairn": {
-            "error": "cairn: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — and waking the database proxy failed: the live bus at C:\\Users\\akien\\.cairn\\devices\\cairn\\machines\\bus\\0 belongs to the house checkout C:\\automation\\local\\cairn; this client runs from C:\\automation\\local\\wt-4c9a\\cairn, a different checkout, so it starts no bus there. Run it against its own bus: CAIRN_BUS_HOME=<scratch home>"
+            "dropped": 0,
+            "tables": []
           },
           "cairn_testing": {
-            "error": "cairn_testing: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
+            "dropped": 0,
+            "tables": []
           }
-        },
-        "error": "cairn: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — and waking the database proxy failed: the live bus at C:\\Users\\akien\\.cairn\\devices\\cairn\\machines\\bus\\0 belongs to the house checkout C:\\automation\\local\\cairn; this client runs from C:\\automation\\local\\wt-4c9a\\cairn, a different checkout, so it starts no bus there. Run it against its own bus: CAIRN_BUS_HOME=<scratch home>; cairn_testing: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
+        }
       },
+      "snapshot_s": 0.0,
       "conditions": {
         "proof": "59d076944f8a249f9e9e94272fbe4369bd0402481f594015181585f9de9c179e",
         "fixtures": null,
@@ -43,6 +44,7 @@
         "timeout": 120,
         "env": {
           "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_TESTER_CALLER_CWD": "ad0b4de978ff",
           "CAIRN_USER": "836de6cab5e5",
           "CAIRN_VENV": "401de015ec34"
         }
@@ -54,7 +56,7 @@
         }
       ],
       "returns": [],
-      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-ddbb7daefea0",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-f92c5536e90f",
       "source_fingerprint": "77d3cf792c24266c43e6906f2939312af56ddfa8c6cda5149ddd670c9010cf3d",
       "fingerprint_closure": [
         "cairn/devices/web_server/__init__.py",
@@ -62,7 +64,7 @@
         "cairn/devices/web_server/proofs/test_the_pulse_starts_the_listener_windowless_on_windows.py"
       ],
       "reached": {
-        "cairn/devices/tester": "6b6a616c1ad6ad2a10238fb5923efd377375118be795ac50e0e52d3cbc3f9fe7",
+        "cairn/devices/tester": "ecc97c9d61a98ecba710b184f396f372b7f18cee0e23d2cc9ea32caf12194f79",
         "cairn/tools/base": "419b1614c7ff5585af8283d3d4edf662c61b8da3c53ff9a1c61b2829a39b4a54",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
@@ -83,14 +85,31 @@
         "carried": [],
         "skipped": "this run made no swap"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "59d076944f8a249f9e9e94272fbe4369bd0402481f594015181585f9de9c179e",
         "opened": "2026-12-24T21:02:58",
         "last_red": "2026-12-24T21:02:58",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-web-server-proofs-test-the-pulse-starts-the-listener-windowless-on-windows",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-25T08:27:42",
+        "closed_by": "cairn test --seal",
+        "closed_proof_sha256": "59d076944f8a249f9e9e94272fbe4369bd0402481f594015181585f9de9c179e"
+      },
+      "conditions_moved": {
+        "notified": "n-f568c7ce94d8",
+        "changed": [
+          "env"
+        ]
+      },
+      "platform": "windows",
+      "platforms": {
+        "windows": {
+          "verdict": "green",
+          "source_fingerprint": "77d3cf792c24266c43e6906f2939312af56ddfa8c6cda5149ddd670c9010cf3d",
+          "date": "2026-12-25T08:27:42"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

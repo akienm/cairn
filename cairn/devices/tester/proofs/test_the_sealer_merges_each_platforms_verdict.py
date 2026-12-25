@@ -26,14 +26,22 @@ _REPO_ROOT = Path(__file__).resolve().parents[4]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-from cairn.devices.tester.device import GREEN, RED, TesterDevice  # noqa: E402
-from cairn.devices.tester.reseal import (  # noqa: E402
-    carry_ladder, proof_sha256, reseal, trouble_identity,
-)
-from cairn.tools.scratch.scratch import scratch_dir  # noqa: E402
-from cairn.tools.validation_store.validation_store import (  # noqa: E402
-    persist_validation, read_validations, source_fingerprint,
-)
+GREEN, RED = "green", "red"
+
+
+def _bind() -> None:
+    """Bind the subject's names at call time, never at import (ticket 9319e731c0b7, FIXME 2).
+    reseal.py imports ``with_platform_verdicts``, a name this build added, at module level, so
+    an import here crashed the proof under a hollow revert before any tooth ran. Bound inside
+    the tooth, a reverted subject reds the tooth instead."""
+    global GREEN, RED, TesterDevice, carry_ladder, proof_sha256, reseal, trouble_identity
+    global scratch_dir, persist_validation, read_validations, source_fingerprint
+    from cairn.devices.tester.device import GREEN, RED, TesterDevice
+    from cairn.devices.tester.reseal import carry_ladder, proof_sha256, reseal, trouble_identity
+    from cairn.tools.scratch.scratch import scratch_dir
+    from cairn.tools.validation_store.validation_store import (
+        persist_validation, read_validations, source_fingerprint,
+    )
 
 PROVES = {"9319e731c0b7": {"5": "every_seal_site_merges_each_platforms_verdict"}}
 
@@ -141,6 +149,7 @@ def _reseal_close_site() -> None:
 
 
 def every_seal_site_merges_each_platforms_verdict() -> None:
+    _bind()
     reds = []
     for site in (_run_proof_site, _carry_ladder_site, _reseal_close_site):
         try:

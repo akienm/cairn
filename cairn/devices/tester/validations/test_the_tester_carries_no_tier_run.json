@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_the_tester_carries_no_tier_run.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-25T13:57:54",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-25T16:46:29",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.408,
+      "wall_s": 0.363,
       "stdout_tail": ".\n  ok   test_the_verb_table_carries_no_tier_verb_and_no_tier_handler\n.\n  ok   test_tiers_and_its_only_proofs_and_branches_are_gone\n                                                                       [100%]\n2 passed in 0.06s",
       "stderr_tail": "",
       "teeth_green": [
@@ -15,7 +15,7 @@
         "test_tiers_and_its_only_proofs_and_branches_are_gone"
       ],
       "teeth_red": [],
-      "test": "test-07d47297b627",
+      "test": "test-026e17f1b247",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -34,7 +34,7 @@
           }
         }
       },
-      "snapshot_s": 149.591,
+      "snapshot_s": 16.982,
       "conditions": {
         "proof": "ffc801e735b7d1a17ba3e5e55751efbeaecd4a528c7f36063c1f12453eec9ecd",
         "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
@@ -48,17 +48,16 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_TESTER_CALLER_CWD": "7409c262ed6d",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-07d47297b627",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-026e17f1b247",
       "scans": [
         "cairn/devices/tester/proofs/*.py"
       ],
-      "source_fingerprint": "d8013a918733bbfbd7ad05bd08bb511b94172c4f2e8171bb74d20f1e12f009d8",
+      "source_fingerprint": "94bc5b4c6ce69ee00c05d0537670f278d52be8e01d1d260e374caf0fcf690d57",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -211,7 +210,7 @@
         "cairn/devices/tester/runs.py"
       ],
       "reached": {
-        "cairn/devices/system_rackmount": "fc5c6cd9330a7a9ad0074bf385771449d5b9a92f34e96aa568e2d679259d25f8",
+        "cairn/devices/system_rackmount": "c918b353fe33d4019b3c90b41f839450d535282bd70ef61be3b6c67520876f3d",
         "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
         "cairn/tools/base": "419b1614c7ff5585af8283d3d4edf662c61b8da3c53ff9a1c61b2829a39b4a54",
         "cairn/tools/proof_coverage": "1843d777ded120af0f2ec4534dbf5bfc3edc60cc924c7ac05aa58ab88567f400",
@@ -223,7 +222,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-421418-mf1f7tt7/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-530576-xlltqfcn/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -232,97 +231,33 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 6215051169,
-          "disk_bytes": 6339747840,
-          "entries": 53634,
+          "bytes": 6215419157,
+          "disk_bytes": 6340190208,
+          "entries": 53670,
           "builds": 1,
-          "reuses": 0,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "reuses": 1,
+          "refreshes": 1,
+          "last_refresh_bytes": 2399,
+          "last_refresh_s": 0.937
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-07d47297b627/sealed"
-      },
-      "reseal_ruling": "93d96791abf7",
-      "reseal_closed": {
-        "proof_sha256": "1181592184d773e3c508f6bed12af67067f3bbfdba4e94a60161bdfeda6955ec",
-        "opened": "2026-12-25T12:12:11",
-        "last_red": "2026-12-25T12:12:11",
-        "passes": 1,
-        "rung": 3,
-        "trouble": "seal-red-cairn-devices-tester-proofs-test-the-tester-carries-no-tier-run",
-        "ruling": null,
-        "closed_at": "2026-12-25T13:57:54",
-        "closed_by": "cairn test --seal",
-        "closed_proof_sha256": "ffc801e735b7d1a17ba3e5e55751efbeaecd4a528c7f36063c1f12453eec9ecd"
-      },
-      "conditions_moved": {
-        "notified": "n-638ab2f1e602",
-        "changed": [
-          "env",
-          "proof"
-        ]
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-026e17f1b247/sealed"
       },
       "platform": "linux",
       "platforms": {
         "linux": {
           "verdict": "green",
-          "source_fingerprint": "d8013a918733bbfbd7ad05bd08bb511b94172c4f2e8171bb74d20f1e12f009d8",
-          "date": "2026-12-25T13:57:54"
+          "source_fingerprint": "94bc5b4c6ce69ee00c05d0537670f278d52be8e01d1d260e374caf0fcf690d57",
+          "date": "2026-12-25T16:46:29"
         }
       },
-      "hollow": {
+      "hollow_voided": {
         "93d96791abf7": {
-          "cairn/devices/tester/device.py": [
-            "test_the_verb_table_carries_no_tier_verb_and_no_tier_handler"
-          ],
-          "cairn/devices/tester/tiers.py": [
-            "test_tiers_and_its_only_proofs_and_branches_are_gone"
-          ],
-          "cairn/devices/tester/red_tickets.py": [
-            "test_tiers_and_its_only_proofs_and_branches_are_gone"
-          ],
-          "cairn/devices/tester/proofs/test_run_every_proof_seals_each_and_tickets_reds.py": [
-            "test_tiers_and_its_only_proofs_and_branches_are_gone"
-          ],
-          "cairn/devices/tester/proofs/test_the_weekly_run_rehollows_and_runs_this_boxs_proofs.py": [
-            "test_tiers_and_its_only_proofs_and_branches_are_gone"
-          ],
-          "cairn/devices/tester/proofs/test_one_reseal_yellow_pass_seals_dependencies_before_dependents.py": [
-            "test_tiers_and_its_only_proofs_and_branches_are_gone"
-          ],
-          "cairn/devices/tester/proofs/test_reseal_yellow_reseals_yellow_and_its_dependents.py": [
-            "test_tiers_and_its_only_proofs_and_branches_are_gone"
-          ],
-          "cairn/devices/tester/proofs/test_reseal_yellow_names_an_orphan_and_never_aborts_on_one_component.py": [
-            "test_tiers_and_its_only_proofs_and_branches_are_gone"
-          ],
-          "cairn/devices/tester/proofs/test_a_tier_run_that_raises_after_its_last_component_still_records.py": [
-            "test_tiers_and_its_only_proofs_and_branches_are_gone"
-          ],
-          "cairn/devices/tester/proofs/test_a_run_whose_teeth_are_all_unmeasured_writes_no_red_seal.py": [
-            "test_tiers_and_its_only_proofs_and_branches_are_gone",
-            "cairn/devices/tester/proofs/test_a_run_whose_teeth_are_all_unmeasured_writes_no_red_seal.py::test_the_tallies_count_owed_apart_from_green_and_red"
-          ],
-          "cairn/devices/tester/proofs/test_an_unmeasured_hollow_is_ticketed_once.py": [
-            "test_tiers_and_its_only_proofs_and_branches_are_gone"
-          ]
-        }
-      },
-      "hollow_fingerprint": {
-        "93d96791abf7": "d8013a918733bbfbd7ad05bd08bb511b94172c4f2e8171bb74d20f1e12f009d8"
-      },
-      "hollow_anchor": {
-        "93d96791abf7": {
-          "anchor_rule": "journal",
-          "anchor_journal": "720e5212f7a3f30de217c9a5cb611db60882935c",
-          "anchor_first_build": "b23db3f56270462656a0ebc91cb5939388de68e0",
-          "commit": "720e5212f7a3f30de217c9a5cb611db60882935c",
-          "verdict": "green",
-          "reasons": []
+          "seal_fingerprint": "d8013a918733bbfbd7ad05bd08bb511b94172c4f2e8171bb74d20f1e12f009d8",
+          "reading_fingerprint": "d8013a918733bbfbd7ad05bd08bb511b94172c4f2e8171bb74d20f1e12f009d8",
+          "new_fingerprint": "94bc5b4c6ce69ee00c05d0537670f278d52be8e01d1d260e374caf0fcf690d57"
         }
       }
     },

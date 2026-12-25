@@ -1,25 +1,24 @@
 [
   {
     "claim": "proof test_the_beat_calls_nothing.py passes under python3.exe",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-24T21:36:14",
+    "caller": "cairn test",
+    "date": "2026-12-24T22:04:06",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 2.452,
-      "stdout_tail": "            cwd = os.fsdecode(cwd)\n    \n        sys.audit(\"subprocess.Popen\", executable, args, cwd, env)\n    \n        # Start the process\n        try:\n>           hp, ht, pid, tid = _winapi.CreateProcess(executable, args,\n                                     # no special security\n                                     None, None,\n                                     int(not close_fds),\n                                     creationflags,\n                                     env,\n                                     cwd,\n                                     startupinfo)\nE                                    FileNotFoundError: [WinError 2] The system cannot find the file specified\n\nC:\\Program Files\\Python314\\Lib\\subprocess.py:1553: FileNotFoundError\n=========================== short test summary info ===========================\nFAILED cairn/devices/cairn/machines/ground_loop/proofs/test_the_beat_calls_nothing.py::test_the_live_heartbeat_beats_without_triggers\n1 failed, 4 passed in 1.62s",
+      "returncode": 0,
+      "wall_s": 2.524,
+      "stdout_tail": ".\n  ok   test_no_pulse_file_and_no_beat_probes_are_tracked\n.\n  ok   test_the_beat_calls_no_pulse_and_records_no_triggers\n.\n  ok   test_the_build_deleted_no_probe\n.\n  ok   test_nothing_tracked_reaches_the_pulse_machinery\n.\n  ok   test_the_live_heartbeat_beats_without_triggers\n                                                                    [100%]\n5 passed in 1.57s",
       "stderr_tail": "",
       "teeth_green": [
         "test_no_pulse_file_and_no_beat_probes_are_tracked",
         "test_the_beat_calls_no_pulse_and_records_no_triggers",
         "test_the_build_deleted_no_probe",
-        "test_nothing_tracked_reaches_the_pulse_machinery"
-      ],
-      "teeth_red": [
+        "test_nothing_tracked_reaches_the_pulse_machinery",
         "test_the_live_heartbeat_beats_without_triggers"
       ],
-      "test": "test-b67a14db22ee",
+      "teeth_red": [],
+      "test": "test-a1fdec54a0f9",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -29,22 +28,23 @@
         "tables": [],
         "databases": {
           "cairn": {
-            "error": "cairn: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
+            "error": "cairn: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — and waking the database proxy failed: the live bus at C:\\Users\\akien\\.cairn\\devices\\cairn\\machines\\bus\\0 belongs to the house checkout C:\\automation\\local\\cairn; this client runs from C:\\automation\\local\\wt-f6ec\\cairn, a different checkout, so it starts no bus there. Run it against its own bus: CAIRN_BUS_HOME=<scratch home>"
           },
           "cairn_testing": {
             "error": "cairn_testing: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
           }
         },
-        "error": "cairn: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim); cairn_testing: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
+        "error": "cairn: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — and waking the database proxy failed: the live bus at C:\\Users\\akien\\.cairn\\devices\\cairn\\machines\\bus\\0 belongs to the house checkout C:\\automation\\local\\cairn; this client runs from C:\\automation\\local\\wt-f6ec\\cairn, a different checkout, so it starts no bus there. Run it against its own bus: CAIRN_BUS_HOME=<scratch home>; cairn_testing: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
       },
       "conditions": {
-        "proof": "bab29326344dba03310c8c3e7dac095b1510f93bcf302e7b98112b67e2528e3b",
+        "proof": "90dce538c339290fd17f9b097f7af8d88055d51b5e521e369f31e5fe9b009597",
         "fixtures": null,
         "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
         "isolation": "none seal=open instance-seal=indeterminate",
         "timeout": 120,
         "env": {
           "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_TESTER_CALLER_CWD": "75be12cbe1a6",
           "CAIRN_USER": "836de6cab5e5",
           "CAIRN_VENV": "401de015ec34"
         }
@@ -56,8 +56,8 @@
         }
       ],
       "returns": [],
-      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-b67a14db22ee",
-      "source_fingerprint": "90db0c8264506a864e65ad38c560f9b6ad0927f5be0f49640687f9f94c539330",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-a1fdec54a0f9",
+      "source_fingerprint": "f39b1a6d0214745a34ca1469557fdfb93940a6c8170653c3697b089617f624b6",
       "fingerprint_closure": [
         "cairn/devices/cairn/machines/ground_loop/__init__.py",
         "cairn/devices/cairn/machines/ground_loop/__main__.py",
@@ -93,14 +93,25 @@
         "carried": [],
         "skipped": "this run made no swap"
       },
-      "reseal_ladder": {
+      "reseal_ruling": "f6ec4176bad3",
+      "reseal_closed": {
         "proof_sha256": "bab29326344dba03310c8c3e7dac095b1510f93bcf302e7b98112b67e2528e3b",
         "opened": "2026-12-24T21:36:14",
         "last_red": "2026-12-24T21:36:14",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-cairn-machines-ground-loop-proofs-test-the-beat-calls-nothing",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-24T22:04:06",
+        "closed_by": "cairn test --seal",
+        "closed_proof_sha256": "90dce538c339290fd17f9b097f7af8d88055d51b5e521e369f31e5fe9b009597"
+      },
+      "conditions_moved": {
+        "notified": "n-26d2a4184ebc",
+        "changed": [
+          "env",
+          "proof"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

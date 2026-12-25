@@ -33,6 +33,8 @@ PROVES = {
         "3": "test_fleet_scratch_berths_under_the_holders_tool_state",
         "4": "test_the_probe_carries_the_strays_and_moves_nothing",
         "5": "test_outline_17_21_names_the_fleet_sessions_and_the_quiet_sweep",
+        "6": "test_the_fleet_berth_sweeps_every_quiet_unheld_dir_git_or_not",
+        "7": "test_making_fleet_scratch_sweeps_its_berth_and_keeps_the_new_dir",
     },
 }
 
@@ -164,6 +166,85 @@ def test_outline_17_21_names_the_fleet_sessions_and_the_quiet_sweep():
     line = " ".join(m.group(1).split())
     assert "fleet sessions" in line, f"17.21 does not name the fleet sessions as users: {line!r}"
     assert re.search(r"24 ?h", line), f"17.21 does not say what the door leaves is swept after 24h quiet: {line!r}"
+
+
+def _berth_fixture() -> tuple[Path, Path, dict]:
+    """A scratch home whose fleet berth holds, aged three days: a bench tree with no .git (as the
+    m00b9* trees of 12-22 were), a cairn checkout, a dir changed an hour ago, a dir a process holds,
+    a dir holding a registered worktree, and a loose file."""
+    home = scratch_dir("fixture-d87f-berth-")
+    berth = home / ".cairn" / "devices" / "cc" / "0" / "tools" / "scratch" / "0" / "work"
+    named = {k: berth / k for k in ("bench", "checkout", "busy", "held", "registered")}
+    (named["bench"] / "c-trees" / "equal-now-1").mkdir(parents=True)
+    (named["bench"] / "c-trees" / "equal-now-1" / "out.json").write_text("{}\n")
+    _checkout(named["checkout"], "cairn")
+    (named["busy"] / "planted-now-2").mkdir(parents=True)
+    (named["held"] / "x").mkdir(parents=True)
+    _checkout(named["registered"], "cairn", git_file=True)
+    (berth / "loose.txt").write_text("a loose file\n")
+    now = time.time()
+    _age(berth, now - 3 * DAY)
+    os.utime(named["busy"] / "planted-now-2", (now - 3600, now - 3600))
+    return home, berth, named
+
+
+def test_the_fleet_berth_sweeps_every_quiet_unheld_dir_git_or_not():
+    fn = getattr(scratch, "sweep_fleet_scratch", None)
+    assert fn is not None, "scratch.sweep_fleet_scratch does not exist"
+    home, berth, named = _berth_fixture()
+    holder = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(120)"],
+                              cwd=str(named["held"] / "x"))
+    moved: list[str] = []
+    try:
+        out = fn(home, worktrees=[str(named["registered"] / "cairn")],
+                 trash=lambda p: moved.append(str(Path(p).resolve())), now=time.time())
+    finally:
+        holder.kill()
+        holder.wait(timeout=30)
+    want = sorted(str(named[k].resolve()) for k in ("bench", "checkout"))
+    assert sorted(moved) == want, f"the fleet sweep moved {moved}, want exactly {want} (a bench tree with no .git is swept too)"
+    assert sorted(str(Path(p).resolve()) for p in out["moved"]) == want
+    left = {str(Path(p).resolve()): why for p, why in out["left"]}
+    for key, why in (("busy", "24h"), ("held", "process holds"), ("registered", "registered worktree")):
+        assert str(named[key].resolve()) in left, f"{key} is not named among those left: {left}"
+        assert why in left[str(named[key].resolve())], f"{key} is left for the wrong reason: {left}"
+    assert (berth / "loose.txt").is_file(), "a loose file in the berth was touched"
+    assert all(named[k].is_dir() for k in named), "the sweep removed a dir itself: only the trash door may move one"
+
+
+def test_making_fleet_scratch_sweeps_its_berth_and_keeps_the_new_dir():
+    assert getattr(scratch, "sweep_fleet_scratch", None) is not None, "scratch.sweep_fleet_scratch does not exist"
+    home, berth, named = _berth_fixture()
+    old_dir = berth / "job-old"
+    old_dir.mkdir()
+    _age(old_dir, time.time() - 3 * DAY)
+    moved: list[str] = []
+    saved = scratch._trash, scratch._registered_worktrees
+    scratch._trash = lambda p: moved.append(str(Path(p).resolve()))
+    scratch._registered_worktrees = lambda: [str(named["registered"] / "cairn")]
+    try:
+        got = scratch.fleet_scratch("job-old", home=home)
+    finally:
+        scratch._trash, scratch._registered_worktrees = saved
+    assert Path(got) == old_dir and Path(got).is_dir(), f"fleet_scratch gave {got}, want {old_dir} standing"
+    assert str(old_dir.resolve()) not in moved, "fleet_scratch swept the very dir it returns"
+    assert str(named["bench"].resolve()) in moved, f"making fleet scratch did not sweep the quiet bench tree: moved {moved}"
+
+    import contextlib
+    import io
+
+    def refuse(p):
+        raise OSError("fixture trash refuses")
+    err = io.StringIO()
+    scratch._trash = refuse
+    scratch._registered_worktrees = lambda: []
+    try:
+        with contextlib.redirect_stderr(err):
+            got = scratch.fleet_scratch("job-new", home=home)
+    finally:
+        scratch._trash, scratch._registered_worktrees = saved
+    assert Path(got) == berth / "job-new" and Path(got).is_dir(), "a failed sweep cost the caller its dir"
+    assert "fixture trash refuses" in err.getvalue(), f"a failed sweep was silent on stderr: {err.getvalue()!r}"
 
 
 if __name__ == "__main__":

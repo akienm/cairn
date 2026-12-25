@@ -1,14 +1,14 @@
 [
   {
     "claim": "proof test_fleet_scratch_stays_off_akiens_dir.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-23T10:08:25",
+    "caller": "cairn test",
+    "date": "2026-12-24T22:59:15",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "wall_s": 0.167,
-      "stdout_tail": "  PASS  test_stray_checkouts_names_each_container_outermost_only\n  PASS  test_sweep_strays_moves_only_the_quiet_unheld_unregistered_ones\n  PASS  test_fleet_scratch_berths_under_the_holders_tool_state\n  PASS  test_the_probe_carries_the_strays_and_moves_nothing\n  PASS  test_outline_17_21_names_the_fleet_sessions_and_the_quiet_sweep",
+      "returncode": 1,
+      "wall_s": 0.157,
+      "stdout_tail": "  PASS  test_stray_checkouts_names_each_container_outermost_only\n  PASS  test_sweep_strays_moves_only_the_quiet_unheld_unregistered_ones\n  PASS  test_fleet_scratch_berths_under_the_holders_tool_state\n  PASS  test_the_probe_carries_the_strays_and_moves_nothing\n  PASS  test_outline_17_21_names_the_fleet_sessions_and_the_quiet_sweep\n  FAIL  test_the_fleet_berth_sweeps_every_quiet_unheld_dir_git_or_not: scratch.sweep_fleet_scratch does not exist\n  FAIL  test_making_fleet_scratch_sweeps_its_berth_and_keeps_the_new_dir: scratch.sweep_fleet_scratch does not exist",
       "stderr_tail": "",
       "teeth_green": [
         "test_stray_checkouts_names_each_container_outermost_only",
@@ -17,8 +17,11 @@
         "test_the_probe_carries_the_strays_and_moves_nothing",
         "test_outline_17_21_names_the_fleet_sessions_and_the_quiet_sweep"
       ],
-      "teeth_red": [],
-      "test": "test-5dd8c1faa94b",
+      "teeth_red": [
+        "test_the_fleet_berth_sweeps_every_quiet_unheld_dir_git_or_not",
+        "test_making_fleet_scratch_sweeps_its_berth_and_keeps_the_new_dir"
+      ],
+      "test": "test-3ea1acfbdc24",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -37,39 +40,35 @@
           }
         }
       },
+      "snapshot_s": 414.942,
       "conditions": {
-        "proof": "4dd093afdfbd1e9fd1f2f00c886544c79d18065f246eafde3bcd599d71b02e25",
+        "proof": "a234a39f7721f530733be3e2a9d1dfcc2591575aa0b01dc414eb5c324ea15a29",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-5dd8c1faa94b",
-      "scans": [
-        "cairn/devices/cairn/requirements/17-tools.md"
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-3ea1acfbdc24",
+      "reach_unread": [
+        161817
       ],
-      "source_fingerprint": "ce12bb26c85336e44280d407ade7450734bcb193bc3295e2b852c91282a59b66",
-      "fingerprint_closure": [
-        "cairn/devices/cairn/requirements/17-tools.md",
-        "cairn/tools/scratch/__init__.py",
-        "cairn/tools/scratch/probes/fleet_scratch_stays_off_akiens_dir.py",
-        "cairn/tools/scratch/proofs/test_fleet_scratch_stays_off_akiens_dir.py",
-        "cairn/tools/scratch/scratch.py"
-      ],
-      "reached": {
-        "cairn/devices/tester": "880200f7cb75b6ac69256d6d09cd2beacb5db91a6fd96249ca2518dfcef62863",
-        "cairn/tools/base": "f1b10ae9a3f5d5ae4eb2994234f78643a9c94413a17cc8070ccd7c46813bb281",
-        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
-      },
-      "seals_read": [],
+      "source_fingerprint": "f4ad722ff12c3f972789e22072313d6083290c19e338b16395a3cc261a5c0c08",
+      "fingerprint_closure_absent": "1 process(es) the run started wrote no reach line (killed, or ended in os._exit), so what they loaded is unknown — sealed against the component directory, never a smaller closure",
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3136326-effli6c5/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-161007-ek5s_c53/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -78,49 +77,34 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 1938206484,
-          "disk_bytes": 2171789312,
-          "entries": 109417,
+          "bytes": 6106998965,
+          "disk_bytes": 6223941632,
+          "entries": 49670,
           "builds": 1,
-          "reuses": 668,
-          "refreshes": 410,
-          "last_refresh_bytes": 2401,
-          "last_refresh_s": 2.814
+          "reuses": 0,
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-5dd8c1faa94b/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-3ea1acfbdc24/sealed"
       },
-      "hollow": {
+      "hollow_voided": {
         "d87f262cbb99": {
-          "cairn/tools/scratch/scratch.py": [
-            "test_fleet_scratch_berths_under_the_holders_tool_state",
-            "test_outline_17_21_names_the_fleet_sessions_and_the_quiet_sweep",
-            "test_stray_checkouts_names_each_container_outermost_only",
-            "test_sweep_strays_moves_only_the_quiet_unheld_unregistered_ones",
-            "test_the_probe_carries_the_strays_and_moves_nothing"
-          ],
-          "cairn/tools/scratch/probes/fleet_scratch_stays_off_akiens_dir.py": [
-            "test_the_probe_carries_the_strays_and_moves_nothing"
-          ],
-          "cairn/devices/cairn/requirements/17-tools.md": [
-            "test_outline_17_21_names_the_fleet_sessions_and_the_quiet_sweep"
-          ]
+          "seal_fingerprint": "ce12bb26c85336e44280d407ade7450734bcb193bc3295e2b852c91282a59b66",
+          "reading_fingerprint": "ce12bb26c85336e44280d407ade7450734bcb193bc3295e2b852c91282a59b66",
+          "new_fingerprint": "f4ad722ff12c3f972789e22072313d6083290c19e338b16395a3cc261a5c0c08"
         }
       },
-      "hollow_anchor": {
-        "d87f262cbb99": {
-          "anchor_rule": "first-build-commit",
-          "anchor_journal": "91c5b4d94275f9b8345d180c6d7cb9db64e13288",
-          "anchor_first_build": "373ee710e49a35cad0c3c92f34840ce454a5cd07",
-          "commit": "ac52bfb4f71c041afd6a032106793ad85bb1d352",
-          "verdict": "green",
-          "reasons": []
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "red",
+          "source_fingerprint": "f4ad722ff12c3f972789e22072313d6083290c19e338b16395a3cc261a5c0c08",
+          "date": "2026-12-24T22:59:15"
         }
-      },
-      "hollow_fingerprint": {
-        "d87f262cbb99": "ce12bb26c85336e44280d407ade7450734bcb193bc3295e2b852c91282a59b66"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

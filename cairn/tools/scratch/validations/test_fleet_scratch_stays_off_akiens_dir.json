@@ -1,27 +1,26 @@
 [
   {
     "claim": "proof test_fleet_scratch_stays_off_akiens_dir.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-24T22:59:15",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-24T23:24:33",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.157,
-      "stdout_tail": "  PASS  test_stray_checkouts_names_each_container_outermost_only\n  PASS  test_sweep_strays_moves_only_the_quiet_unheld_unregistered_ones\n  PASS  test_fleet_scratch_berths_under_the_holders_tool_state\n  PASS  test_the_probe_carries_the_strays_and_moves_nothing\n  PASS  test_outline_17_21_names_the_fleet_sessions_and_the_quiet_sweep\n  FAIL  test_the_fleet_berth_sweeps_every_quiet_unheld_dir_git_or_not: scratch.sweep_fleet_scratch does not exist\n  FAIL  test_making_fleet_scratch_sweeps_its_berth_and_keeps_the_new_dir: scratch.sweep_fleet_scratch does not exist",
+      "returncode": 0,
+      "wall_s": 0.244,
+      "stdout_tail": "  PASS  test_stray_checkouts_names_each_container_outermost_only\n  PASS  test_sweep_strays_moves_only_the_quiet_unheld_unregistered_ones\n  PASS  test_fleet_scratch_berths_under_the_holders_tool_state\n  PASS  test_the_probe_carries_the_strays_and_moves_nothing\n  PASS  test_outline_17_21_names_the_fleet_sessions_and_the_quiet_sweep\n  PASS  test_the_fleet_berth_sweeps_every_quiet_unheld_dir_git_or_not\n  PASS  test_making_fleet_scratch_sweeps_its_berth_and_keeps_the_new_dir",
       "stderr_tail": "",
       "teeth_green": [
         "test_stray_checkouts_names_each_container_outermost_only",
         "test_sweep_strays_moves_only_the_quiet_unheld_unregistered_ones",
         "test_fleet_scratch_berths_under_the_holders_tool_state",
         "test_the_probe_carries_the_strays_and_moves_nothing",
-        "test_outline_17_21_names_the_fleet_sessions_and_the_quiet_sweep"
-      ],
-      "teeth_red": [
+        "test_outline_17_21_names_the_fleet_sessions_and_the_quiet_sweep",
         "test_the_fleet_berth_sweeps_every_quiet_unheld_dir_git_or_not",
         "test_making_fleet_scratch_sweeps_its_berth_and_keeps_the_new_dir"
       ],
-      "test": "test-3ea1acfbdc24",
+      "teeth_red": [],
+      "test": "test-16241903bf31",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -40,7 +39,7 @@
           }
         }
       },
-      "snapshot_s": 414.942,
+      "snapshot_s": 12.309,
       "conditions": {
         "proof": "a234a39f7721f530733be3e2a9d1dfcc2591575aa0b01dc414eb5c324ea15a29",
         "fixtures": null,
@@ -54,21 +53,21 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-3ea1acfbdc24",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-16241903bf31",
       "reach_unread": [
-        161817
+        169718,
+        169719
       ],
-      "source_fingerprint": "f4ad722ff12c3f972789e22072313d6083290c19e338b16395a3cc261a5c0c08",
-      "fingerprint_closure_absent": "1 process(es) the run started wrote no reach line (killed, or ended in os._exit), so what they loaded is unknown — sealed against the component directory, never a smaller closure",
+      "source_fingerprint": "7edc0efec55d190f0d7a22dad3abfd1a872f8d6e5487e0215c3c7637f40d3fa2",
+      "fingerprint_closure_absent": "2 process(es) the run started wrote no reach line (killed, or ended in os._exit), so what they loaded is unknown — sealed against the component directory, never a smaller closure",
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-161007-ek5s_c53/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-169167-na_to6_w/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -77,19 +76,25 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 6106998965,
-          "disk_bytes": 6223941632,
+          "bytes": 6107000602,
+          "disk_bytes": 6223937536,
           "entries": 49670,
           "builds": 1,
-          "reuses": 0,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "reuses": 4,
+          "refreshes": 2,
+          "last_refresh_bytes": 2399,
+          "last_refresh_s": 0.968
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-3ea1acfbdc24/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-16241903bf31/sealed"
+      },
+      "conditions_moved": {
+        "notified": "n-e9c5088de17e",
+        "changed": [
+          "env"
+        ]
       },
       "hollow_voided": {
         "d87f262cbb99": {
@@ -101,9 +106,9 @@
       "platform": "linux",
       "platforms": {
         "linux": {
-          "verdict": "red",
-          "source_fingerprint": "f4ad722ff12c3f972789e22072313d6083290c19e338b16395a3cc261a5c0c08",
-          "date": "2026-12-24T22:59:15"
+          "verdict": "green",
+          "source_fingerprint": "7edc0efec55d190f0d7a22dad3abfd1a872f8d6e5487e0215c3c7637f40d3fa2",
+          "date": "2026-12-24T23:24:33"
         }
       }
     },

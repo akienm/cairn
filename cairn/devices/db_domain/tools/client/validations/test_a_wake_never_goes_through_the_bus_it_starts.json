@@ -1,0 +1,111 @@
+[
+  {
+    "claim": "proof test_a_wake_never_goes_through_the_bus_it_starts.py passes under python3",
+    "caller": "cairn test",
+    "date": "2026-12-25T07:24:19",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 60.395,
+      "stdout_tail": "FAIL test_the_wake_asks_the_boxs_own_bus_and_marks_only_the_child: AssertionError: ensure_bus was asked for None, want the box's own bus home '/home/akien/.cairn/devices/cairn/machines/bus/0' (scratch /tmp/testing-446698ddf0ee-scratch.4026531836-239111-jmyleu8i)\nFAIL test_a_dial_inside_the_wake_chain_raises_naming_the_loop: AssertionError: the refusal does not name the loop (marker CAIRN_DB_WAKE_FROM, pid 4242): 'connection to server at \"127.0.0.1\", port 5432 failed: Connection refused\\n\\tIs the server running on that host and accepting TCP/IP connections? — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)'",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "test_the_wake_asks_the_boxs_own_bus_and_marks_only_the_child",
+        "test_a_dial_inside_the_wake_chain_raises_naming_the_loop"
+      ],
+      "test": "test-2a8b0d076903",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "snapshot_s": 116.045,
+      "conditions": {
+        "proof": "d287d123eb38577355a17d24de2685fabaa41909f1068e34e7088a575e628590",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2a8b0d076903",
+      "source_fingerprint": "e4ed4ee21312820c2a04fc75c8ba4b1012eec6bc982507fb3acff92b2dd53fd7",
+      "fingerprint_closure": [
+        "cairn/devices/db_domain/tools/client/__init__.py",
+        "cairn/devices/db_domain/tools/client/proofs/test_a_wake_never_goes_through_the_bus_it_starts.py",
+        "cairn/devices/db_domain/tools/client/store.py"
+      ],
+      "reached": {
+        "cairn/devices/db_domain": "009f2de1ff9d4c5a3e2773d1bf62a3761e32c6bace9533fa4cf44381b16a8b73",
+        "cairn/devices/recovery/tools/house_root": "025c8f21d811e32a8cc9a01d3b3a1a72ec3c690a94680a48832f99b19460b53f",
+        "cairn/devices/tester": "ecc97c9d61a98ecba710b184f396f372b7f18cee0e23d2cc9ea32caf12194f79",
+        "cairn/tools/base": "419b1614c7ff5585af8283d3d4edf662c61b8da3c53ff9a1c61b2829a39b4a54",
+        "cairn/tools/bus_client": "d37afa733e675f5bbcc51a8d6bcd7db1edc29b6615f1f3ab060bf15437b2f043",
+        "cairn/tools/scratch": "0b9688e9dcb939c267b8a3af50673ddc3e5ac1af0956598b08e70b49b915c195",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-238038-7h1ww3px/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 6107037767,
+          "disk_bytes": 6224007168,
+          "entries": 49685,
+          "builds": 1,
+          "reuses": 0,
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2a8b0d076903/sealed"
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "red",
+          "source_fingerprint": "e4ed4ee21312820c2a04fc75c8ba4b1012eec6bc982507fb3acff92b2dd53fd7",
+          "date": "2026-12-25T07:24:19"
+        }
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

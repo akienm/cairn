@@ -37,8 +37,9 @@ PROVES = {"52c245af0adc": {
     "5": "test_the_token_is_answered_with_every_step_even_when_one_raises",
 }}
 
-# Measured wall on akienyoga9i 2026-12-25: well under 2 s for all five; x1.5 floored at 30 s.
-PROOF_TIMEOUT_S = 30
+# Measured wall on akienyoga9i 2026-12-25, unsealed (no bwrap on Windows): 3.9 s for all
+# five, interpreter start included; x1.5.
+PROOF_TIMEOUT_S = 6
 
 HOST = "fixturebox"
 NOW = datetime(2026, 12, 25, 23, 30, 0)

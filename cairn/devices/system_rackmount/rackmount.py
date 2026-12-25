@@ -55,6 +55,12 @@ FILED EDGES (children of this stone, not faked):
 from __future__ import annotations
 
 import os
+import re
+import subprocess
+import sys
+import traceback
+from datetime import datetime, timedelta
+from pathlib import Path
 
 from cairn.tools.base.probe import Probe
 from cairn.tools.base.device import BaseDevice
@@ -112,6 +118,60 @@ def _default_sampler() -> dict:
             "presence": presence.sample()}
 
 
+# ── the sleep: the host health check (ticket 52c245af0adc) ─────────────────────
+# The cairn device's sleep rotation hands its token to every rack device whose announced verb
+# menu carries "sleep" (cairn/devices/cairn/machines/sleep_cycle/token.py). The hand arrives
+# VERB-LESS on personal and is answered to cairn under verb "sleep-token", body
+# {sleep_token, device, answer}. Those three names are that contract's wire words, restated
+# here because this device may not import the cairn device (RULE 1).
+SLEEP_VERB = "sleep"
+TOKEN_KEY = "sleep_token"
+ANSWER_VERB = "sleep-token"
+ROTATION = "cairn"
+
+UPDATE_MAX_AGE = timedelta(hours=26)      # the daily 06:00 run, plus slack for a late start
+REBOOT_FLAG = "/var/run/reboot-required"  # what apt leaves when a package wants a reboot
+IDLE_THRESHOLD_S = 900                    # no input for 15 min and no full-screen app = idle
+_FINISHED = re.compile(r"^Finished (\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})\b.*?overall:\s*(\w+)",
+                       re.MULTILINE)
+
+
+class _Host:
+    """The real host reader: the one place the sleep touches this box's files. Injected in
+    proofs (no proof reads, updates or reboots the real host)."""
+
+    def hostname(self) -> str:
+        from cairn.devices.system_rackmount.tools.host.host import host_name
+        return host_name()
+
+    def update_log(self) -> str | None:
+        """The daily update run's log, ``~/<hostname>/logs/updates.log``; None when this box
+        keeps none (Windows has no update timer), which the step reads as unmeasured."""
+        path = Path.home() / self.hostname() / "logs" / "updates.log"
+        try:
+            return path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            return None
+
+    def reboot_required(self) -> bool:
+        return os.path.exists(REBOOT_FLAG)
+
+
+def _tester_cli_runner(argv: list[str]) -> int:
+    """Run the tester's CLI (``cairn test --host-seam <path> --seal``) and return its code:
+    0 green, 1 red, 2 not a host-seam. Reached as a command, never imported (RULE 1)."""
+    from cairn.tools.windowless_spawn.windowless_spawn import windowless_kwargs
+    done = subprocess.run(argv, capture_output=True, text=True, timeout=120,
+                          **windowless_kwargs())
+    return done.returncode
+
+
+def _cairn_cli() -> str:
+    from cairn.tools.base.address import ROOTS
+    name = "cairn.cmd" if sys.platform == "win32" else "cairn"
+    return str(Path(ROOTS["repo"]) / "bin" / name)
+
+
 class SystemRackmountDevice(BaseDevice):
     """The system device (carries CP1-CP6; reports intention/state/settings). It owns the
     host-resource data and serves threshold probes on it: ``advertises`` the menu,
@@ -150,12 +210,24 @@ class SystemRackmountDevice(BaseDevice):
         },
     }
 
-    def __init__(self, sampler=None, device_id: str = "system_rackmount") -> None:
+    def __init__(self, sampler=None, device_id: str = "system_rackmount", *, bus=None,
+                 host=None, runner=None, rebooter=None, clock=None, commons=None) -> None:
+        """``sampler`` is the resource reading; the rest are the sleep's seams (ticket
+        52c245af0adc): ``bus`` answers the token (the shim hands over its own when wired),
+        ``host`` reads the update log and the reboot flag, ``runner`` calls the tester's CLI,
+        ``rebooter`` is the reboot door (None: there is none, sudo_relay publishes no
+        interface), ``clock`` is local now, ``commons`` holds intentions-not-beside-code."""
         super().__init__()
         self._sampler = sampler or _default_sampler
         self._device_id = device_id
         self._subs: dict[str, dict] = {}   # sub_id -> {name, address, value, why, probe}
         self._counter = 0
+        self._bus = bus
+        self._host = host or _Host()
+        self._runner = runner or _tester_cli_runner
+        self._rebooter = rebooter
+        self._clock = clock or datetime.now
+        self._commons = commons
 
     @property
     def device_id(self) -> str:
@@ -288,6 +360,122 @@ class SystemRackmountDevice(BaseDevice):
         """The live subscriptions as probes — what this device's shim fires on each pulse."""
         return [sub["probe"] for sub in self._subs.values()]
 
+    # --- the sleep: the host health check (ticket 52c245af0adc) -------------
+
+    def declared_verbs(self) -> dict:
+        """The base verbs plus ``sleep``: declaring it is what puts this device on the
+        sleep rotation (the roster reads the announced menu)."""
+        return {**super().declared_verbs(), SLEEP_VERB: self._handle_sleep}
+
+    def _handle_sleep(self, envelope: dict) -> dict:
+        """The verb door: run the check, answer the token if the envelope carries one, and
+        return the steps. The result never carries the token key (the shim posts it back to
+        the sender as a reply, which the rotation must not read as an answer)."""
+        return self._sleep_and_answer(envelope.get("body") or {})
+
+    def receive(self, envelope: dict) -> dict:
+        """The rotation's hand is verb-less, so it lands here: a body carrying the token runs
+        the sleep and answers it; any other mail takes the base path."""
+        reply = super().receive(envelope)
+        body = envelope.get("body")
+        if isinstance(body, dict) and TOKEN_KEY in body:
+            return {**reply, "sleep": self._sleep_and_answer(body)}
+        return reply
+
+    def _sleep_and_answer(self, body: dict) -> dict:
+        result = self.sleep()
+        token = body.get(TOKEN_KEY)
+        if token is not None and self._bus is not None:
+            self._bus.post(sender=self.device_id, to=ROTATION, channel="personal",
+                           verb=ANSWER_VERB, why="sleep token answered",
+                           body={TOKEN_KEY: token, "device": self.device_id, "answer": result})
+        return result
+
+    def sleep(self) -> dict:
+        """The host health check, in order: cleanup, update, reboot, host-seam. Each step
+        returns its result; a step that is red, or that raises, raises ONE trouble named
+        ``sleep-health:<step>:<host>`` (Law 7) and the next step still runs, so the token
+        is answered whatever happened."""
+        host = self._safe_hostname()
+        steps = []
+        for name, run in (("cleanup", self._step_cleanup), ("update", self._step_update),
+                          ("reboot", self._step_reboot), ("host-seam", self._step_host_seam)):
+            identity = f"sleep-health:{name}:{host}"
+            try:
+                step = run(identity)
+            except Exception as exc:  # noqa: BLE001 — a raising step is a result, never a stall
+                error = f"{type(exc).__name__}: {exc}"
+                self.raise_trouble(identity, why=f"the sleep's {name} step raised: {error}",
+                                   detail={"traceback": traceback.format_exc()[-2000:]})
+                step = {"result": "raised", "error": error}
+            steps.append({"step": name, **step})
+        return {"host": host, "at": self._clock().isoformat(), "steps": steps}
+
+    def _safe_hostname(self) -> str:
+        try:
+            return self._host.hostname()
+        except Exception:  # noqa: BLE001
+            return "unknown-host"
+
+    def _step_cleanup(self, identity: str) -> dict:
+        return {"result": "stub", "why": "cleanup waits on ticket d87f262cbb99's sweep door"}
+
+    def _step_update(self, identity: str) -> dict:
+        """The daily update run's record: the last Finished line is within 26 h and reads
+        SUCCESS, else red. No record at all is unmeasured, never a fault (Windows keeps none)."""
+        text = self._host.update_log()
+        if text is None:
+            return {"result": "unmeasured", "why": "this box keeps no update log"}
+        found = _FINISHED.findall(text)
+        if not found:
+            why = "the update log has no Finished line: the run never completed"
+        else:
+            stamp, overall = found[-1]
+            age = self._clock() - datetime.strptime(stamp, "%Y-%m-%d %H:%M:%S")
+            if overall.upper() == "SUCCESS" and age <= UPDATE_MAX_AGE:
+                return {"result": "green", "finished": stamp}
+            why = (f"the last update run finished {stamp} ({age} ago) with overall "
+                   f"{overall}: needs SUCCESS within {UPDATE_MAX_AGE}")
+        self.raise_trouble(identity, why=why, detail={"tail": text[-1000:]})
+        return {"result": "red", "why": why}
+
+    def _step_reboot(self, identity: str) -> dict:
+        """Reboot only when the host asks for one AND nobody is at the box. No reboot door
+        (sudo_relay publishes no interface) is a trouble, never a silent skip."""
+        if not self._host.reboot_required():
+            return {"result": "not required"}
+        if self._rebooter is None:
+            why = "reboot required, no door: sudo_relay publishes no reboot interface"
+            self.raise_trouble(identity, why=why, detail={"flag": REBOOT_FLAG})
+            return {"result": "red", "why": why}
+        if self._presence(IDLE_THRESHOLD_S):
+            return {"result": "deferred: someone is at the box"}
+        self._rebooter()
+        return {"result": "rebooting"}
+
+    def _step_host_seam(self, identity: str) -> dict:
+        """Every host-seam intention's verify, re-measured and sealed through the tester's
+        CLI; each red raises a trouble naming its intention."""
+        from cairn.tools.base.address import ROOTS
+        import json
+        folder = Path(self._commons or ROOTS["commons"]) / "intentions-not-beside-code"
+        seams = []
+        for path in sorted(folder.glob("*.json")):
+            try:
+                doc = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if doc.get("node_class") == "host-seam" and (doc.get("verify") or {}).get("command"):
+                seams.append(path)
+        red = []
+        for path in seams:
+            rc = self._runner([_cairn_cli(), "test", "--host-seam", str(path), "--seal"])
+            if rc != 0:
+                red.append(str(path))
+                self.raise_trouble(identity, why=f"host-seam verify red: {path.name} (rc {rc})",
+                                   detail={"intention": str(path), "rc": rc})
+        return {"result": "red" if red else "green", "ran": len(seams), "red": red}
+
     # --- Form v0 #2 surface -------------------------------------------------
 
     def intention(self) -> dict:
@@ -341,6 +529,8 @@ class SystemRackmountShim(BaseShim):
     def __init__(self, device: SystemRackmountDevice, bus) -> None:
         super().__init__(bus=bus)
         self._sysdev = device
+        if device._bus is None:   # the sleep answers its token over the shim's own bus
+            device._bus = bus
 
     @property
     def device_id(self) -> str:
@@ -348,3 +538,10 @@ class SystemRackmountShim(BaseShim):
 
     def probes(self) -> list[Probe]:
         return self._sysdev.subscription_probes()
+
+    def _start_device(self):
+        """The device is held in-process from construction, so starting it hands it over.
+        Without this, BaseShim's loud default refused, which silently dropped the verb menu
+        at wiring (``_announce_menu`` swallows it) and kept this device off the sleep roster
+        (ticket 52c245af0adc, measured)."""
+        return self._sysdev

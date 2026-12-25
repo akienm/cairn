@@ -42,6 +42,10 @@ _LEDGER = _INSTANCE_ROOT / "mail_ledger.jsonl"
 # It is Claude Code's internal record, so it is read defensively and never written.
 _SESSIONS_DIR = Path.home() / ".claude" / "sessions"
 _CLAUDE_CMD = ["claude"]
+# THE PENDING-REBOOT FLAG (ticket 67edff8efd4d): the system device's 'reboot_pending' notice
+# raises it, each session's `cairn cc reboot-ready <name>` marks it, its 'reboot_done' drops it.
+# bin/cmd/mailcheck reads the same name beside the mailbox.
+_REBOOT_FLAG = _INSTANCE_ROOT / "reboot_pending.json"
 _CAIRN_ROOT = Path(__file__).resolve().parents[3]
 
 
@@ -97,6 +101,9 @@ class CCShim(BaseShim):
         2026-12-16. So a reply is ledgered as ``answered`` and not berthed. A bounce still berths:
         a returned letter must reach its sender."""
         now = datetime.now(timezone.utc)
+        reboot = _REBOOT_VERBS.get(envelope.get("verb") or "")
+        if reboot is not None and not _is_answer(envelope):
+            return reboot(self, envelope)
         if _is_answer(envelope):
             _ledger({"event": "answered", "envelope": envelope.get("id"), "reply_to": envelope.get("reply_to"),
                      "at": now.isoformat(), "from": envelope.get("from", envelope.get("sender", "unknown"))})
@@ -119,6 +126,40 @@ class CCShim(BaseShim):
         if _MAIL_DIR == _INSTANCE_ROOT / "mail":
             self.poke_if_idle()
         return {"persisted": True, "path": str(path)}
+
+    # ── the pending reboot (ticket 67edff8efd4d) ─────────────────────────
+    # The cc device decides nothing about the reboot: the notice and the done both arrive from
+    # the system device, which also waits and raises the trouble (31c2f45d714d, outline
+    # 6.6.3.8). Here a notice becomes a flag every session sees, and readiness is answered.
+
+    def _reboot_pending(self, envelope: dict) -> dict:
+        body = envelope.get("body") if isinstance(envelope.get("body"), dict) else {}
+        flag = _read_flag()
+        if flag is None:
+            flag = {"at": datetime.now(timezone.utc).isoformat(), "host": body.get("host"),
+                    "reason": body.get("reason"), "ready": {}}
+            _write_flag(flag)
+        # Only the instance's own flag belongs to its sessions, as with mail.
+        if _REBOOT_FLAG == _INSTANCE_ROOT / "reboot_pending.json":
+            self.poke_if_idle()
+        return {"reboot_pending": True, "since": flag["at"]}
+
+    def _reboot_done(self, envelope: dict) -> dict:
+        flag = _read_flag()
+        if flag is None:
+            return {"reboot_done": False, "reason": "no reboot pending"}
+        _ledger({"event": "reboot_done", "flag": flag, "envelope": envelope.get("id"),
+                 "at": datetime.now(timezone.utc).isoformat()})
+        Path(_REBOOT_FLAG).unlink(missing_ok=True)
+        return {"reboot_done": True}
+
+    def _reboot_readiness(self, envelope: dict) -> dict:
+        reading = reboot_readiness()
+        asker = envelope.get("sender") or envelope.get("from")
+        if self._bus is not None and asker:
+            self._bus.post(sender=self.device_id, to=asker, channel="personal",
+                           why="reboot_readiness reply", body=reading, reply_to=envelope.get("id"))
+        return reading
 
     # ── the idle poke ────────────────────────────────────────────────────
 
@@ -341,6 +382,84 @@ class CCShim(BaseShim):
             return {"injected": True, "command": command, "session": session_name}
         except (subprocess.TimeoutExpired, FileNotFoundError, OSError) as exc:
             return {"injected": False, "reason": str(exc)}
+
+
+# ── the pending reboot, read from disk (ticket 67edff8efd4d) ─────────────
+
+_REBOOT_VERBS = {"reboot_pending": CCShim._reboot_pending, "reboot_done": CCShim._reboot_done,
+                 "reboot_readiness": CCShim._reboot_readiness}
+
+
+def _read_flag() -> dict | None:
+    """The standing flag, or None. A torn flag reads as none rather than raising: the next
+    notice rewrites it whole."""
+    try:
+        got = json.loads(Path(_REBOOT_FLAG).read_text())
+    except (OSError, json.JSONDecodeError):
+        return None
+    return got if isinstance(got, dict) else None
+
+
+def _write_flag(flag: dict) -> None:
+    p = Path(_REBOOT_FLAG)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_suffix(".tmp")
+    tmp.write_text(json.dumps(flag, indent=2, ensure_ascii=False) + "\n")
+    os.replace(tmp, p)
+
+
+def _session_records() -> dict[str, str]:
+    """name -> 'idle'|'busy' for every Claude Code session record (read, never written)."""
+    out = {}
+    try:
+        paths = sorted(Path(_SESSIONS_DIR).glob("*.json"))
+    except OSError:
+        return out
+    for p in paths:
+        try:
+            rec = json.loads(p.read_text())
+        except (json.JSONDecodeError, OSError):
+            continue
+        if isinstance(rec, dict) and isinstance(rec.get("name"), str) and rec["name"]:
+            out[rec["name"]] = "idle" if rec.get("status") == "idle" else "busy"
+    return out
+
+
+def reboot_ready(name: str) -> dict:
+    """Mark session ``name`` ready in the standing flag; raises ValueError naming the refusal."""
+    flag = _read_flag()
+    if flag is None:
+        raise ValueError("no reboot pending")
+    if name not in _session_records():
+        raise ValueError(f"no session record carries the name {name!r}")
+    flag.setdefault("ready", {})[name] = datetime.now(timezone.utc).isoformat()
+    _write_flag(flag)
+    return {"ready": name, "since": flag.get("at")}
+
+
+def reboot_readiness() -> dict:
+    """{pending, since, sessions: {name: ready|idle|busy}, clear}: clear only while a flag
+    stands and every session is idle or marked ready."""
+    flag = _read_flag()
+    ready = (flag or {}).get("ready") or {}
+    sessions = {n: ("ready" if n in ready else st) for n, st in _session_records().items()}
+    pending = flag is not None
+    return {"pending": pending, "since": (flag or {}).get("at"), "sessions": sessions,
+            "clear": pending and all(st in ("ready", "idle") for st in sessions.values())}
+
+
+def reboot_ready_main(argv: list[str]) -> int:
+    """``cairn cc reboot-ready <your session name>`` — after saving state."""
+    if len(argv) != 1:
+        print("usage: reboot-ready <your session name>")
+        return 2
+    try:
+        got = reboot_ready(argv[0])
+    except ValueError as exc:
+        print(f"refused: {exc}")
+        return 1
+    print(json.dumps(got))
+    return 0
 
 
 # ── the briefing (ticket b88d4a8a0952) ───────────────────────────────────
@@ -810,7 +929,8 @@ def brief_main(argv: list[str]) -> int:
 
 if __name__ == "__main__":
     import sys
-    _verbs = {"brief": brief_main, "fixit": fixit_main, "reviewed": reviewed_main}
+    _verbs = {"brief": brief_main, "fixit": fixit_main, "reviewed": reviewed_main,
+              "reboot-ready": reboot_ready_main}
     if len(sys.argv) < 2 or sys.argv[1] not in _verbs:
         print(f"usage: python3 -m cairn.devices.cc.shim {'|'.join(_verbs)} ...")
         sys.exit(2)

@@ -1,1 +1,11 @@
-/home/akien/dev/src/wt-67edff8efd4d/cairn/cairn/devices/cc//0/bin/reboot-ready
+#!/usr/bin/env bash
+# cairn cc reboot-ready <your session name> — after saving state, mark this session ready for the
+# pending reboot (ticket 67edff8efd4d). Runs in this process, never through the bus, like
+# cairn cc reviewed.
+set -euo pipefail
+REPO_ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"/../../../../.. && pwd)"
+exec python3 -c "
+import sys; sys.path.insert(0, '$REPO_ROOT')
+from cairn.devices.cc.shim import reboot_ready_main
+sys.exit(reboot_ready_main(sys.argv[1:]))
+" "$@"

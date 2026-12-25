@@ -24,6 +24,7 @@ from pathlib import Path
 
 _MAIL_DIR = Path.home() / ".cairn" / "devices" / "cc" / "0" / "mail"
 _SEEN_NAME = "mailcheck_seen.json"
+_REBOOT_FLAG_NAME = "reboot_pending.json"  # the cc shim's flag (67edff8efd4d)
 
 
 def _sender(p: Path) -> str | None:
@@ -51,7 +52,27 @@ def _remember(seen_path: Path, senders: dict) -> None:
         pass  # a cache that cannot be written costs only speed on the next run
 
 
+def _reboot_line() -> str | None:
+    """One line while the pending-reboot flag stands (ticket 67edff8efd4d), mail or no mail."""
+    try:
+        flag = json.loads((_MAIL_DIR.parent / _REBOOT_FLAG_NAME).read_text())
+    except (json.JSONDecodeError, OSError):
+        return None
+    if not isinstance(flag, dict):
+        return None
+    return (f"A reboot is pending on {flag.get('host') or 'this box'} since {flag.get('at')}: "
+            f"reach a good stopping point, save state, then run "
+            f"`cairn cc reboot-ready <your session name>`.")
+
+
 def main() -> int:
+    reboot = _reboot_line()
+    if reboot:
+        print(reboot)
+    return _mail()
+
+
+def _mail() -> int:
     if not _MAIL_DIR.is_dir():
         return 0
     names = sorted(e.name for e in os.scandir(_MAIL_DIR)

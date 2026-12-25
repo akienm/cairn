@@ -1,0 +1,181 @@
+{
+  "cursor": {
+    "from": "TICKETME",
+    "to": "SUPERSEDED",
+    "standing": "SUPERSEDED",
+    "workflow": "code-seam@v2: THINKME -> TICKETME -> BUILDME -> PROVEME -> PROVED -> [SUPERSEDED]",
+    "direction": "disposition",
+    "entry_gate": "not_applicable",
+    "proved": [
+      {
+        "identity": "the_target_is_in_the_vocabulary",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_rules",
+        "expected": "'SUPERSEDED' in the code-seam@v2 vocabulary",
+        "actual": "'SUPERSEDED' in the code-seam@v2 vocabulary",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_rules",
+        "values": {
+          "target": "SUPERSEDED",
+          "vocabulary": [
+            "THINKME",
+            "TICKETME",
+            "BUILDME",
+            "PROVEME",
+            "PROVED"
+          ],
+          "dispositions": [
+            "DROPPED",
+            "RETIRED",
+            "SUPERSEDED"
+          ]
+        }
+      },
+      {
+        "identity": "the_crossing_moves_the_cursor",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_rules",
+        "expected": "TICKETME -> SUPERSEDED moves the cursor off position 1",
+        "actual": "TICKETME -> SUPERSEDED moves the cursor off position 1",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_rules",
+        "values": {
+          "target": "SUPERSEDED",
+          "cursor": 1,
+          "resolved": 5
+        }
+      },
+      {
+        "identity": "the_crossing_is_a_legal_edge",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_rules",
+        "expected": "TICKETME -> SUPERSEDED",
+        "actual": "TICKETME -> SUPERSEDED",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_rules",
+        "values": {
+          "target": "SUPERSEDED",
+          "legal_from_here": [
+            "BUILDME",
+            "DROPPED",
+            "RETIRED",
+            "SUPERSEDED",
+            "THINKME"
+          ],
+          "direction": "forward"
+        }
+      },
+      {
+        "identity": "crossing_lands_on_main",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::_on_main_gate",
+        "expected": "the repo holding 'windowless_bash' stands on main",
+        "actual": "the repo holding 'windowless_bash' stands on main",
+        "fatality": "none",
+        "source": "transitions._on_main_gate",
+        "values": {
+          "component": "windowless_bash",
+          "repo": "/home/akien/dev/src/cairn"
+        }
+      }
+    ],
+    "checks_proved": 4,
+    "ticket": "02363c1f0914",
+    "actor": "CC",
+    "why": "discharged by 016e15f25c8b: its 50874f4f5 bound SCANS naming the windowless_bash charter, the measured red this ticket was cast for. Measured 2026-12-25: proof_reads.uncovered_reads on test_the_windowless_bash_opens_no_console.py returns {} on da3cc216a, so a_proof_declares_what_it_reads_as_text finds nothing over the component. The planned platform-free tooth is green with no fix, so it cannot be red-first and a hollow build passes it (Law 8); not built (orchestrator for Akien, 2026-12-25)",
+    "fingerprint": "e66cbfadd595cbcbcb9c577d14258cee58d2114936bf66103e255593de7f33ef",
+    "at": "2026-12-25T08:18:38",
+    "seq": 0
+  },
+  "window": [
+    {
+      "from": "TICKETME",
+      "to": "SUPERSEDED",
+      "standing": "SUPERSEDED",
+      "workflow": "code-seam@v2: THINKME -> TICKETME -> BUILDME -> PROVEME -> PROVED -> [SUPERSEDED]",
+      "direction": "disposition",
+      "entry_gate": "not_applicable",
+      "proved": [
+        {
+          "identity": "the_target_is_in_the_vocabulary",
+          "location": "cairn/tools/base/transitions.py",
+          "code": "transitions.py::inspect_rules",
+          "expected": "'SUPERSEDED' in the code-seam@v2 vocabulary",
+          "actual": "'SUPERSEDED' in the code-seam@v2 vocabulary",
+          "fatality": "none",
+          "source": "build_inspector.inspector.crossing_rules",
+          "values": {
+            "target": "SUPERSEDED",
+            "vocabulary": [
+              "THINKME",
+              "TICKETME",
+              "BUILDME",
+              "PROVEME",
+              "PROVED"
+            ],
+            "dispositions": [
+              "DROPPED",
+              "RETIRED",
+              "SUPERSEDED"
+            ]
+          }
+        },
+        {
+          "identity": "the_crossing_moves_the_cursor",
+          "location": "cairn/tools/base/transitions.py",
+          "code": "transitions.py::inspect_rules",
+          "expected": "TICKETME -> SUPERSEDED moves the cursor off position 1",
+          "actual": "TICKETME -> SUPERSEDED moves the cursor off position 1",
+          "fatality": "none",
+          "source": "build_inspector.inspector.crossing_rules",
+          "values": {
+            "target": "SUPERSEDED",
+            "cursor": 1,
+            "resolved": 5
+          }
+        },
+        {
+          "identity": "the_crossing_is_a_legal_edge",
+          "location": "cairn/tools/base/transitions.py",
+          "code": "transitions.py::inspect_rules",
+          "expected": "TICKETME -> SUPERSEDED",
+          "actual": "TICKETME -> SUPERSEDED",
+          "fatality": "none",
+          "source": "build_inspector.inspector.crossing_rules",
+          "values": {
+            "target": "SUPERSEDED",
+            "legal_from_here": [
+              "BUILDME",
+              "DROPPED",
+              "RETIRED",
+              "SUPERSEDED",
+              "THINKME"
+            ],
+            "direction": "forward"
+          }
+        },
+        {
+          "identity": "crossing_lands_on_main",
+          "location": "cairn/tools/base/transitions.py",
+          "code": "transitions.py::_on_main_gate",
+          "expected": "the repo holding 'windowless_bash' stands on main",
+          "actual": "the repo holding 'windowless_bash' stands on main",
+          "fatality": "none",
+          "source": "transitions._on_main_gate",
+          "values": {
+            "component": "windowless_bash",
+            "repo": "/home/akien/dev/src/cairn"
+          }
+        }
+      ],
+      "checks_proved": 4,
+      "ticket": "02363c1f0914",
+      "actor": "CC",
+      "why": "discharged by 016e15f25c8b: its 50874f4f5 bound SCANS naming the windowless_bash charter, the measured red this ticket was cast for. Measured 2026-12-25: proof_reads.uncovered_reads on test_the_windowless_bash_opens_no_console.py returns {} on da3cc216a, so a_proof_declares_what_it_reads_as_text finds nothing over the component. The planned platform-free tooth is green with no fix, so it cannot be red-first and a hollow build passes it (Law 8); not built (orchestrator for Akien, 2026-12-25)",
+      "fingerprint": "e66cbfadd595cbcbcb9c577d14258cee58d2114936bf66103e255593de7f33ef",
+      "at": "2026-12-25T08:18:38",
+      "seq": 0
+    }
+  ],
+  "count": 1
+}

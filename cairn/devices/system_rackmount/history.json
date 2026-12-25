@@ -8815,5 +8815,104 @@
     "fingerprint": "de92bff5d9fb072247135a3477a7b28200d1b0b7e3ba0f756fa5e22f72035bc0",
     "at": "2026-12-12T18:09:22",
     "seq": 29
+  },
+  {
+    "from": "PROVEME",
+    "to": "FIXME",
+    "standing": "FIXME",
+    "workflow": "code-seam@v2: THINKME -> TICKETME -> [FIXME:waiting] -> BUILDME -> PROVEME -> PROVED",
+    "direction": "back",
+    "severity": 2,
+    "entry_gate": "not_applicable",
+    "proved": [
+      {
+        "identity": "the_target_is_in_the_vocabulary",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_rules",
+        "expected": "'FIXME' in the code-seam@v2 vocabulary",
+        "actual": "'FIXME' in the code-seam@v2 vocabulary",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_rules",
+        "values": {
+          "target": "FIXME",
+          "vocabulary": [
+            "THINKME",
+            "TICKETME",
+            "FIXME",
+            "BUILDME",
+            "PROVEME",
+            "PROVED"
+          ],
+          "dispositions": [
+            "DROPPED",
+            "RETIRED",
+            "SUPERSEDED"
+          ]
+        }
+      },
+      {
+        "identity": "the_crossing_moves_the_cursor",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_rules",
+        "expected": "PROVEME -> FIXME moves the cursor off position 4",
+        "actual": "PROVEME -> FIXME moves the cursor off position 4",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_rules",
+        "values": {
+          "target": "FIXME",
+          "cursor": 4,
+          "resolved": 2
+        }
+      },
+      {
+        "identity": "the_crossing_is_a_legal_edge",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_rules",
+        "expected": "PROVEME -> FIXME",
+        "actual": "PROVEME -> FIXME",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_rules",
+        "values": {
+          "target": "FIXME",
+          "legal_from_here": [
+            "BUILDME",
+            "DROPPED",
+            "FIXME",
+            "PROVED",
+            "RETIRED",
+            "SUPERSEDED",
+            "THINKME",
+            "TICKETME"
+          ],
+          "direction": "back"
+        }
+      },
+      {
+        "identity": "crossing_lands_on_main",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::_on_main_gate",
+        "expected": "the repo holding 'system_rackmount' stands on main",
+        "actual": "the repo holding 'system_rackmount' stands on main",
+        "fatality": "none",
+        "source": "transitions._on_main_gate",
+        "values": {
+          "component": "system_rackmount",
+          "repo": "/home/akien/dev/src/cairn"
+        }
+      }
+    ],
+    "checks_proved": 4,
+    "ticket": "016e15f25c8b",
+    "actor": "CC",
+    "why": "outcome 6 was added after PROVEME; rung 4 ACCEPTED by the orchestrator directly 12-24 21:2x; retreat to land 0589a009a and re-cross",
+    "proven_by": [
+      "cairn/devices/system_rackmount/tools/windowless_bash/proofs/test_the_windowless_bash_opens_no_console.py"
+    ],
+    "missing": [
+      "outcome 6 (added 12-24): the proof reaches the system temp directory only through the scratch door; its tooth and the 5 mkdtemp-to-scratch_dir changes are on branch 016e-o6 (0589a009a), not on main"
+    ],
+    "fingerprint": "efb42f079661f13a4ac44878369363986a28cfe9b48e3ce785ae53bf94be38c4",
+    "at": "2026-12-25T07:37:33",
+    "seq": 30
   }
 ]

@@ -20,7 +20,6 @@ import json
 import os
 import subprocess
 import sys
-import tempfile
 import threading
 import time
 from pathlib import Path
@@ -40,12 +39,20 @@ PROVES = {
         "3": "the_bare_bash_shows_a_console_and_the_shim_none",
         "4": "killing_the_shim_kills_its_tree",
         "5": "each_command_logs_one_json_line",
+        "6": "the_proof_reaches_temp_only_through_the_scratch_door",
     },
 }
 
 
 class Unmeasured(Exception):
     """The tooth cannot run here; that is a state, never a green."""
+
+
+def _scratch(prefix: str) -> str:
+    """Every temp directory this proof uses comes from the scratch door (outcome 6), which
+    removes it when the run exits; the proof writes no cleanup of its own."""
+    from cairn.tools.scratch.scratch import scratch_dir
+    return str(scratch_dir(prefix))
 
 
 def _wb():
@@ -66,7 +73,7 @@ _BUILT: dict = {}
 def _shim() -> Path:
     """Build once per run into a scratch dir (the ticket: the proof builds into a scratch dir)."""
     if "exe" not in _BUILT:
-        d = tempfile.mkdtemp(prefix="windowless_bash_proof_")
+        d = _scratch("windowless_bash_proof_")
         _BUILT["dir"] = d
         _BUILT["exe"] = _wb().build(d)
     return Path(_BUILT["exe"])
@@ -123,8 +130,8 @@ def _battery() -> dict:
     if "rows" in _BATTERY:
         return _BATTERY
     exe = str(_shim())
-    work = tempfile.mkdtemp(prefix="windowless_bash_cwd_")
-    log = os.path.join(tempfile.mkdtemp(prefix="windowless_bash_log_"), "commands.log")
+    work = _scratch("windowless_bash_cwd_")
+    log = os.path.join(_scratch("windowless_bash_log_"), "commands.log")
     env = dict(os.environ, X="x-value with space", CAIRN_WINDOWLESS_BASH_LOG=log)
     rows = []
     for cmd in _commands(work):
@@ -252,7 +259,7 @@ def _count_windows(bash: str, n: int) -> tuple[int, list]:
             time.sleep(0.01)
         u32.UnhookWinEvent(h)
 
-    d = tempfile.mkdtemp(prefix="windowless_bash_count_")
+    d = _scratch("windowless_bash_count_")
     drv, out = os.path.join(d, "drv.py"), os.path.join(d, "out.json")
     Path(drv).write_text(_DRIVER, encoding="utf-8")
     pyw = background_pythonw()
@@ -303,7 +310,7 @@ def killing_the_shim_kills_its_tree():
     _windows_only()
     from cairn.tools.windowless_spawn.windowless_spawn import windowless_kwargs
     exe = str(_shim())
-    env = dict(os.environ, CAIRN_WINDOWLESS_BASH_LOG=os.path.join(tempfile.mkdtemp(), "c.log"))
+    env = dict(os.environ, CAIRN_WINDOWLESS_BASH_LOG=os.path.join(_scratch("windowless_bash_kill_"), "c.log"))
     p = subprocess.Popen([exe, "-c", "sleep 120 & cat /proc/$!/winpid; wait"], stdout=subprocess.PIPE,
                          stdin=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=env,
                          **windowless_kwargs(given=("stdin", "stdout", "stderr")))
@@ -327,7 +334,17 @@ def killing_the_shim_kills_its_tree():
                            **windowless_kwargs(given=("stdin", "stdout", "stderr")))
 
 
-TEETH = [build_makes_a_gui_subsystem_bash_exe,
+def the_proof_reaches_temp_only_through_the_scratch_door():
+    """Outcome 6: no line in this tool's proofs reaches the system temp directory bare. It reads
+    the scratch tool's public scan, the same one no_proof_reaches_temp_bare runs, over this tool's
+    own directory. Runs on any OS."""
+    from cairn.tools.scratch.scratch import bare_temp_reach
+    named = bare_temp_reach(HERE)
+    assert named == [], f"{len(named)} bare temp reach(es) in windowless_bash proofs: {named}"
+
+
+TEETH = [the_proof_reaches_temp_only_through_the_scratch_door,
+         build_makes_a_gui_subsystem_bash_exe,
          the_shim_hands_bytes_and_exit_codes_through,
          each_command_logs_one_json_line,
          killing_the_shim_kills_its_tree,

@@ -1,25 +1,20 @@
 [
   {
-    "claim": "proof test_the_windowless_bash_opens_no_console.py passes under python3.exe",
+    "claim": "proof test_the_windowless_bash_opens_no_console.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-24T20:41:36",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
+    "date": "2026-12-25T07:51:42",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 5.264,
-      "stdout_tail": "  green  the_proof_reaches_temp_only_through_the_scratch_door\n  green  build_makes_a_gui_subsystem_bash_exe\n  green  the_shim_hands_bytes_and_exit_codes_through\n  green  each_command_logs_one_json_line\n  green  killing_the_shim_kills_its_tree\n    windows shown: bare 3, shim 0\n  green  the_bare_bash_shows_a_console_and_the_shim_none\n\n6/6 teeth green, 0 unmeasured",
+      "wall_s": 0.159,
+      "stdout_tail": "  green  the_proof_reaches_temp_only_through_the_scratch_door\n  UNMEASURED  build_makes_a_gui_subsystem_bash_exe: not a Windows box: the shim is a Windows executable\n  UNMEASURED  the_shim_hands_bytes_and_exit_codes_through: not a Windows box: the shim is a Windows executable\n  UNMEASURED  each_command_logs_one_json_line: not a Windows box: the shim is a Windows executable\n  UNMEASURED  killing_the_shim_kills_its_tree: not a Windows box: the shim is a Windows executable\n  UNMEASURED  the_bare_bash_shows_a_console_and_the_shim_none: not a Windows box: the shim is a Windows executable\n\n1/6 teeth green, 5 unmeasured",
       "stderr_tail": "",
       "teeth_green": [
-        "the_proof_reaches_temp_only_through_the_scratch_door",
-        "build_makes_a_gui_subsystem_bash_exe",
-        "the_shim_hands_bytes_and_exit_codes_through",
-        "each_command_logs_one_json_line",
-        "killing_the_shim_kills_its_tree",
-        "the_bare_bash_shows_a_console_and_the_shim_none"
+        "the_proof_reaches_temp_only_through_the_scratch_door"
       ],
       "teeth_red": [],
-      "test": "test-9eb2d4deb1cf",
+      "test": "test-d83e61e413e5",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -29,110 +24,82 @@
         "tables": [],
         "databases": {
           "cairn": {
-            "error": "cairn: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — and waking the database proxy failed: the live bus at C:\\Users\\akien\\.cairn\\devices\\cairn\\machines\\bus\\0 belongs to the house checkout C:\\automation\\local\\cairn; this client runs from C:\\automation\\local\\wt-016e\\cairn, a different checkout, so it starts no bus there. Run it against its own bus: CAIRN_BUS_HOME=<scratch home>"
+            "dropped": 0,
+            "tables": []
           },
           "cairn_testing": {
-            "error": "cairn_testing: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
+            "dropped": 0,
+            "tables": []
           }
-        },
-        "error": "cairn: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — and waking the database proxy failed: the live bus at C:\\Users\\akien\\.cairn\\devices\\cairn\\machines\\bus\\0 belongs to the house checkout C:\\automation\\local\\cairn; this client runs from C:\\automation\\local\\wt-016e\\cairn, a different checkout, so it starts no bus there. Run it against its own bus: CAIRN_BUS_HOME=<scratch home>; cairn_testing: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
+        }
       },
+      "snapshot_s": 53.082,
       "conditions": {
-        "proof": "6eae749c6769eb2c102f17838d4fa2aab5a42c4a9bc37e06abf9fb874e712a34",
+        "proof": "cbfa319ea039dc1c077433851508df0052708072985ba1bbabb8afeda07a9691",
         "fixtures": null,
-        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
-        "isolation": "none seal=open instance-seal=indeterminate",
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_USER": "836de6cab5e5",
-          "CAIRN_VENV": "401de015ec34"
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
-      "killed": [
-        {
-          "unit": null,
-          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
-        }
-      ],
+      "killed": [],
       "returns": [],
-      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-9eb2d4deb1cf",
-      "source_fingerprint": "b59c99b135515f5ed616f03c65cbe3f2c0128db4918344cc0da468f0c119732a",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d83e61e413e5",
+      "scans": [
+        "cairn/devices/system_rackmount/tools/windowless_bash/intention+why.json"
+      ],
+      "source_fingerprint": "f0fe5724424487d6f5907312f20737e6523c3361101a1a110f6ec967e834ac40",
       "fingerprint_closure": [
-        "cairn/devices/system_rackmount/tools/windowless_bash/__init__.py",
-        "cairn/devices/system_rackmount/tools/windowless_bash/proofs/test_the_windowless_bash_opens_no_console.py",
-        "cairn/devices/system_rackmount/tools/windowless_bash/windowless_bash.py"
+        "cairn/devices/system_rackmount/tools/windowless_bash/intention+why.json",
+        "cairn/devices/system_rackmount/tools/windowless_bash/proofs/test_the_windowless_bash_opens_no_console.py"
       ],
       "reached": {
-        "cairn/devices/system_rackmount": "64b742298d962f78e9099358125f16413c8d9053958d9388daaffb7db650214d",
-        "cairn/devices/tester": "6b6a616c1ad6ad2a10238fb5923efd377375118be795ac50e0e52d3cbc3f9fe7",
+        "cairn/devices/tester": "ecc97c9d61a98ecba710b184f396f372b7f18cee0e23d2cc9ea32caf12194f79",
         "cairn/tools/base": "419b1614c7ff5585af8283d3d4edf662c61b8da3c53ff9a1c61b2829a39b4a54",
-        "cairn/tools/scratch": "4050e9cc53a673aba185ecefba157d4dccc4a649e696a4a4e36f5e35ece68189",
+        "cairn/tools/scratch": "0b9688e9dcb939c267b8a3af50673ddc3e5ac1af0956598b08e70b49b915c195",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
-        "verdict": "indeterminate",
-        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-264016-noo6dnts/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
-          "measured": false,
-          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
         },
         "scratch": {
-          "measured": false,
-          "why": "no instance swap was built for this run"
+          "measured": true,
+          "bytes": 6214839686,
+          "disk_bytes": 6339452928,
+          "entries": 53601,
+          "builds": 1,
+          "reuses": 0,
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "skipped": "this run made no swap"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d83e61e413e5/sealed"
       },
-      "hollow": {
+      "hollow_voided": {
         "016e15f25c8b": {
-          "cairn/devices/system_rackmount/tools/windowless_bash/windowless_bash.cs": [
-            "build_makes_a_gui_subsystem_bash_exe",
-            "each_command_logs_one_json_line",
-            "killing_the_shim_kills_its_tree",
-            "the_bare_bash_shows_a_console_and_the_shim_none",
-            "the_shim_hands_bytes_and_exit_codes_through"
-          ],
-          "cairn/devices/system_rackmount/tools/windowless_bash/__init__.py": {
-            "notified": "n-43d83bf8041a"
-          },
-          "cairn/devices/system_rackmount/tools/windowless_bash/proofs/__init__.py": {
-            "notified": "n-331e3f867b28"
-          },
-          "cairn/devices/system_rackmount/tools/windowless_bash/intention+why.json": [
-            "build_makes_a_gui_subsystem_bash_exe"
-          ],
-          "cairn/devices/system_rackmount/tools/windowless_bash/windowless_bash.py": [
-            "build_makes_a_gui_subsystem_bash_exe",
-            "each_command_logs_one_json_line",
-            "killing_the_shim_kills_its_tree",
-            "the_bare_bash_shows_a_console_and_the_shim_none",
-            "the_shim_hands_bytes_and_exit_codes_through"
-          ]
+          "seal_fingerprint": "b59c99b135515f5ed616f03c65cbe3f2c0128db4918344cc0da468f0c119732a",
+          "reading_fingerprint": "b59c99b135515f5ed616f03c65cbe3f2c0128db4918344cc0da468f0c119732a",
+          "new_fingerprint": "f0fe5724424487d6f5907312f20737e6523c3361101a1a110f6ec967e834ac40"
         }
       },
-      "hollow_fingerprint": {
-        "016e15f25c8b": "b59c99b135515f5ed616f03c65cbe3f2c0128db4918344cc0da468f0c119732a"
-      },
-      "hollow_anchor": {
-        "016e15f25c8b": {
-          "anchor_rule": "first-build-commit",
-          "anchor_journal": "cb4aa443fc05b49d345dc4d76feaf138d9b6a9a1",
-          "anchor_first_build": "7cd0965942d412acd2be3a360d39aa1076d1c6d4",
-          "commit": "cc7288745f0e1134e41f41c377c4fa0a3298fcac",
-          "verdict": "green",
-          "reasons": []
-        }
-      },
-      "platform": "windows",
+      "platform": "linux",
       "platforms": {
-        "windows": {
+        "linux": {
           "verdict": "green",
-          "source_fingerprint": "b59c99b135515f5ed616f03c65cbe3f2c0128db4918344cc0da468f0c119732a",
-          "date": "2026-12-24T20:41:36"
+          "source_fingerprint": "f0fe5724424487d6f5907312f20737e6523c3361101a1a110f6ec967e834ac40",
+          "date": "2026-12-25T07:51:42"
         }
       }
     },

@@ -43,6 +43,9 @@ PROVES = {
     },
 }
 
+# the build tooth reads the charter as text; an edit to it must void this seal
+SCANS = ["cairn/devices/system_rackmount/tools/windowless_bash/intention+why.json"]
+
 
 class Unmeasured(Exception):
     """The tooth cannot run here; that is a state, never a green."""

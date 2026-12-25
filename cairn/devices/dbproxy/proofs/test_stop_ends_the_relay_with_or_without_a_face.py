@@ -38,6 +38,12 @@ PROVES = {"68d8d3add713": {
 }}
 
 
+def _me_created():
+    """This process's creation time: a live record names its relay by (pid, created) (c1a9a91cf7a5)."""
+    from cairn.devices.dbproxy.device import process_created
+    return process_created(os.getpid())
+
+
 def _dead_pid() -> int:
     p = subprocess.Popen([sys.executable, "-c", "pass"])
     p.wait()
@@ -74,7 +80,7 @@ def _world(record: dict):
 
 def test_stop_ends_an_orphaned_relay():
     me = os.getpid()
-    with _world({"state": "listening", "pid": me}) as (shim, kills, rec):
+    with _world({"state": "listening", "pid": me, "created": _me_created()}) as (shim, kills, rec):
         assert shim._device is None
         out = shim.resolve(["stop"])
         assert out["text"] == "stopped database", out
@@ -83,7 +89,7 @@ def test_stop_ends_an_orphaned_relay():
 
 def test_stop_ends_the_relay_under_a_live_face():
     me = os.getpid()
-    with _world({"state": "listening", "pid": me}) as (shim, kills, rec):
+    with _world({"state": "listening", "pid": me, "created": _me_created()}) as (shim, kills, rec):
         shim.resolve(["start"])
         assert shim._device is not None
         out = shim.resolve(["stop"])

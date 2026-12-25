@@ -18,7 +18,8 @@ MODULE = "cairn.devices.dbproxy"
 REPO = Path(__file__).resolve().parents[3]
 
 
-def pid_alive(pid, os_name: str | None = None) -> bool:
+def _running(pid, os_name: str | None = None) -> bool:
+    """Is some process alive at ``pid``? Existence only: who it is, is process_created's."""
     if not isinstance(pid, int) or pid <= 0:
         return False
     if (os_name or os.name) == "nt":
@@ -38,6 +39,48 @@ def pid_alive(pid, os_name: str | None = None) -> bool:
     except PermissionError:
         return True
     return True
+
+
+def process_created(pid, os_name: str | None = None) -> int | None:
+    """The creation time of the process at ``pid``, as an opaque integer that differs between two
+    processes that held the same pid; None when it cannot be read (no such process, no access).
+
+    Windows: GetProcessTimes' creation FILETIME (100 ns ticks) through the same
+    PROCESS_QUERY_LIMITED_INFORMATION handle _running opens. Elsewhere: /proc/<pid>/stat field 22,
+    starttime in clock ticks since boot (the comm field may hold spaces and parentheses, so the
+    fields are counted from its last ')')."""
+    if not isinstance(pid, int) or pid <= 0:
+        return None
+    if (os_name or os.name) == "nt":
+        import ctypes
+        from ctypes import wintypes
+        k = ctypes.windll.kernel32
+        h = k.OpenProcess(0x1000, False, pid)
+        if not h:
+            return None
+        try:
+            times = [wintypes.FILETIME() for _ in range(4)]
+            if not k.GetProcessTimes(h, *(ctypes.byref(t) for t in times)):
+                return None
+            created = times[0]
+            return (created.dwHighDateTime << 32) | created.dwLowDateTime
+        finally:
+            k.CloseHandle(h)
+    try:
+        stat = Path(f"/proc/{pid}/stat").read_text()
+        return int(stat[stat.rindex(")") + 2:].split()[19])
+    except (OSError, ValueError, IndexError):
+        return None
+
+
+def pid_alive(pid, created, os_name: str | None = None) -> bool:
+    """Is the relay the record names alive? Only when a process lives at ``pid`` AND it is the one
+    created at ``created`` (ticket c1a9a91cf7a5). A pid alone is not an identity: measured
+    2026-12-25 on akienyoga9i, the relay's recorded pid 848 was svchost after a reboot, and the
+    proxy read it as its relay. A record with no ``created`` (written before this) is not alive."""
+    if created is None or not _running(pid, os_name):
+        return False
+    return process_created(pid, os_name) == created
 
 
 def spawn_argv_and_kwargs(os_name: str | None = None) -> tuple[list, dict]:
@@ -69,7 +112,7 @@ class DatabaseProxyDevice(BaseDevice):
 
     def wake(self):
         rec = self._record()
-        if rec.get("state") == "listening" and pid_alive(rec.get("pid"), self._os_name):
+        if rec.get("state") == "listening" and pid_alive(rec.get("pid"), rec.get("created"), self._os_name):
             return None
         from cairn.devices.dbproxy.__main__ import record_path
         log = record_path().with_name("relay.log")
@@ -91,7 +134,7 @@ class DatabaseProxyDevice(BaseDevice):
 
     def state(self) -> dict:
         rec = self._record()
-        if rec.get("state") == "listening" and not pid_alive(rec.get("pid"), self._os_name):
+        if rec.get("state") == "listening" and not pid_alive(rec.get("pid"), rec.get("created"), self._os_name):
             rec = {**rec, "state": "stopped"}
         return rec
 

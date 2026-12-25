@@ -32,7 +32,7 @@ class DatabaseProxyShim(BaseShim):
             rec = json.loads(record_path().read_text())
         except (OSError, ValueError):
             return {}
-        if rec.get("state") == "listening" and not pid_alive(rec.get("pid")):
+        if rec.get("state") == "listening" and not pid_alive(rec.get("pid"), rec.get("created")):
             rec = {**rec, "state": "stopped"}
         return rec
 
@@ -55,8 +55,11 @@ class DatabaseProxyShim(BaseShim):
         os.kill(pid, signal.SIGTERM)        # TerminateProcess on Windows
 
     def _stop_device(self) -> None:
-        pid = self._relay().get("pid")
-        if self._relay().get("state") == "listening" and isinstance(pid, int):
+        # _relay() reads "stopped" unless (pid, created) is the relay itself (ticket c1a9a91cf7a5),
+        # so a stranger that reused the relay's pid is never signalled.
+        rec = self._relay()
+        pid = rec.get("pid")
+        if rec.get("state") == "listening" and isinstance(pid, int):
             self._kill(pid)
         super()._stop_device()
 

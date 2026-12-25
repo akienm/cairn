@@ -33,6 +33,12 @@ PROVES = {"cad4a0d27e0a": {
 }}
 
 
+def _me_created():
+    """This process's creation time: a live record names its relay by (pid, created) (c1a9a91cf7a5)."""
+    from cairn.devices.dbproxy.device import process_created
+    return process_created(os.getpid())
+
+
 def _dead_pid() -> int:
     p = subprocess.Popen([sys.executable, "-c", "pass"])
     p.wait()
@@ -51,7 +57,7 @@ def _world(record: dict):
 
         def wake(self):
             wakes.append(dict(record))
-            record.update(state="listening", pid=os.getpid())
+            record.update(state="listening", pid=os.getpid(), created=_me_created())
             return None
 
     shim = DatabaseProxyShim(bus=None)
@@ -68,7 +74,7 @@ def _up(shim, wakes):
 
 
 def test_a_dead_relay_under_a_live_face_is_rewoken():
-    record = {"state": "listening", "pid": os.getpid()}
+    record = {"state": "listening", "pid": os.getpid(), "created": _me_created()}
     shim, wakes = _world(record)
     _up(shim, wakes)
     record.update(state="listening", pid=_dead_pid())          # the relay crashed; the face lives
@@ -80,7 +86,7 @@ def test_a_dead_relay_under_a_live_face_is_rewoken():
 
 
 def test_a_live_relay_is_already_running():
-    record = {"state": "listening", "pid": os.getpid()}
+    record = {"state": "listening", "pid": os.getpid(), "created": _me_created()}
     shim, wakes = _world(record)
     _up(shim, wakes)
     out = shim.resolve(["start"])

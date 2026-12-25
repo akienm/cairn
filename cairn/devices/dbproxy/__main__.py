@@ -36,7 +36,10 @@ def write_record(rec: dict) -> None:
 def main() -> int:
     from cairn.devices.dbproxy.forward import Relay
     listen, upstream = ports()
-    base = {"pid": os.getpid(), "listen_port": listen, "upstream_port": upstream,
+    from cairn.devices.dbproxy.device import process_created
+    # created beside pid: the proxy's identity for its relay (ticket c1a9a91cf7a5)
+    base = {"pid": os.getpid(), "created": process_created(os.getpid()),
+            "listen_port": listen, "upstream_port": upstream,
             "since": time.strftime("%Y-%m-%dT%H:%M:%S")}
     try:
         relay = Relay(listen, upstream)

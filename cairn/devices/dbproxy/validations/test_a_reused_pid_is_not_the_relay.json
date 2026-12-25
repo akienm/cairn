@@ -2,23 +2,22 @@
   {
     "claim": "proof test_a_reused_pid_is_not_the_relay.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-25T16:23:48",
+    "date": "2026-12-25T16:25:34",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.508,
-      "stdout_tail": "E            +  where True = <function pid_alive at 0x7e08568743b0>(513818, None)\nE            +    where None = <built-in method get of dict object at 0x7e08568be740>('created')\nE            +      where <built-in method get of dict object at 0x7e08568be740> = {'state': 'listening', 'pid': 513818}.get\n\ntest_a_reused_pid_is_not_the_relay.py:108: AssertionError\n___________ test_the_relay_records_its_creation_time_when_it_listens ___________\n\n    def test_the_relay_records_its_creation_time_when_it_listens():\n        from cairn.devices.dbproxy import __main__ as relay_main\n        from cairn.devices.dbproxy import forward\n>       from cairn.devices.dbproxy.device import process_created\nE       ImportError: cannot import name 'process_created' from 'cairn.devices.dbproxy.device' (/home/akien/dev/src/cairn/cairn/devices/dbproxy/device.py)\n\ntest_a_reused_pid_is_not_the_relay.py:114: ImportError\n=========================== short test summary info ============================\nFAILED test_a_reused_pid_is_not_the_relay.py::test_a_stranger_on_the_pid_is_not_the_relay\nFAILED test_a_reused_pid_is_not_the_relay.py::test_the_relay_itself_reads_alive\nFAILED test_a_reused_pid_is_not_the_relay.py::test_a_record_without_created_reads_not_alive\nFAILED test_a_reused_pid_is_not_the_relay.py::test_the_relay_records_its_creation_time_when_it_listens\n4 failed in 0.06s",
+      "returncode": 0,
+      "wall_s": 0.505,
+      "stdout_tail": ".\n  ok   test_a_stranger_on_the_pid_is_not_the_relay\n.\n  ok   test_the_relay_itself_reads_alive\n.\n  ok   test_a_record_without_created_reads_not_alive\n.\n  ok   test_the_relay_records_its_creation_time_when_it_listens\n                                                                     [100%]\n4 passed in 0.07s",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_a_stranger_on_the_pid_is_not_the_relay",
         "test_the_relay_itself_reads_alive",
         "test_a_record_without_created_reads_not_alive",
-        "test_the_relay_records_its_creation_time_when_it_listens",
-        "test_a_reused_pid_is_not_the_relay"
+        "test_the_relay_records_its_creation_time_when_it_listens"
       ],
-      "test": "test-e2a34340bb05",
+      "teeth_red": [],
+      "test": "test-c75d151c9ce7",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -37,7 +36,7 @@
           }
         }
       },
-      "snapshot_s": 39.435,
+      "snapshot_s": 39.562,
       "conditions": {
         "proof": "663660888094879aa0d59860d3620828ad07549b8494fc98b4e3085488a48412",
         "fixtures": null,
@@ -48,39 +47,40 @@
           "CAIRN_USER": "836de6cab5e5"
         }
       },
-      "killed": [],
-      "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e2a34340bb05",
-      "source_fingerprint": "a1367bb53ce29f848f104cb6a6632399102695ffde1cf6c43d845f780cd95f2b",
-      "fingerprint_closure": [
-        "cairn/devices/dbproxy/__main__.py",
-        "cairn/devices/dbproxy/device.py",
-        "cairn/devices/dbproxy/forward.py",
-        "cairn/devices/dbproxy/proofs/test_a_reused_pid_is_not_the_relay.py"
+      "killed": [
+        {
+          "pid": 518786,
+          "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
+          "signal": "TERM"
+        }
       ],
-      "reached": {
-        "cairn/devices/tester": "36e1ec80e77ee9e11a3545a6ac7f9a3c02ebbb8d64b67cf82b5e6c10b4f7809e",
-        "cairn/tools/base": "419b1614c7ff5585af8283d3d4edf662c61b8da3c53ff9a1c61b2829a39b4a54",
-        "cairn/tools/proof_coverage": "1843d777ded120af0f2ec4534dbf5bfc3edc60cc924c7ac05aa58ab88567f400",
-        "cairn/tools/scratch": "0b9688e9dcb939c267b8a3af50673ddc3e5ac1af0956598b08e70b49b915c195",
-        "cairn/tools/system_word": "22f91fca08f330e15520f21701ababeba95793cefcdf199477cb25f2e9d450f0",
-        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
-      },
-      "seals_read": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c75d151c9ce7",
+      "reach_unread": [
+        518779
+      ],
+      "source_fingerprint": "593fa692efa6ed6fa6264efc983d1881213c0e6b7a55faa1c628b5cc404fa798",
+      "fingerprint_closure_absent": "1 process(es) the run started wrote no reach line (killed, or ended in os._exit), so what they loaded is unknown — sealed against the component directory, never a smaller closure",
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-513071-idp0v_sc/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-517810-oyf644rx/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
-          "count": 0,
-          "paths": [],
+          "count": 5,
+          "paths": [
+            "devices/cairn/0/machines/ground_loop/beat.json",
+            "devices/cairn/0/machines/ground_loop/flags/COMMAND_DO_NOT_RESTART.flag",
+            "devices/cairn/0/machines/ground_loop/flags/COMMAND_EXIT.flag",
+            "logs/dbproxy/0/20261225.232530.514378.DatabaseProxyDevice.relay_spawned.json",
+            "logs/ground_loop_nohup.log"
+          ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 6215344737,
-          "disk_bytes": 6340108288,
-          "entries": 53664,
+          "bytes": 6215383432,
+          "disk_bytes": 6340149248,
+          "entries": 53669,
           "builds": 1,
           "reuses": 0,
           "refreshes": 0,
@@ -90,16 +90,27 @@
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e2a34340bb05/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c75d151c9ce7/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "663660888094879aa0d59860d3620828ad07549b8494fc98b4e3085488a48412",
         "opened": "2026-12-25T16:23:48",
         "last_red": "2026-12-25T16:23:48",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-dbproxy-proofs-test-a-reused-pid-is-not-the-relay",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-25T16:25:34",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "663660888094879aa0d59860d3620828ad07549b8494fc98b4e3085488a48412"
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "593fa692efa6ed6fa6264efc983d1881213c0e6b7a55faa1c628b5cc404fa798",
+          "date": "2026-12-25T16:25:34"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

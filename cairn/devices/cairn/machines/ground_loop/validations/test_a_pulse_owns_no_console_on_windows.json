@@ -1,12 +1,13 @@
 [
   {
     "claim": "proof test_a_pulse_owns_no_console_on_windows.py passes under python3.exe",
-    "caller": "cairn test",
-    "date": "2026-11-28T12:35:32",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-24T21:25:31",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
+      "wall_s": 7.458,
       "stdout_tail": "  green  test_on_windows_a_pulse_owns_no_python_exe_no_conhost_and_no_visible_console\n  green  test_off_windows_the_pulse_argv_is_unchanged\n  green  test_the_pulse_still_runs_and_the_beat_records_it",
       "stderr_tail": "",
       "teeth_green": [
@@ -15,24 +16,32 @@
         "test_the_pulse_still_runs_and_the_beat_records_it"
       ],
       "teeth_red": [],
-      "test": "test-2b3d5cce61c7",
+      "test": "test-db33b15c3c0a",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
         "dropped": 0,
-        "tables": []
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "error": "cairn: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
+          },
+          "cairn_testing": {
+            "error": "cairn_testing: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
+          }
+        },
+        "error": "cairn: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim); cairn_testing: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
       },
       "conditions": {
         "proof": "ff50cbf00df6034a0583897600dcc3f0ff178119a08575356353cc37489a2341",
         "fixtures": null,
-        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.4",
+        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
         "isolation": "none seal=open instance-seal=indeterminate",
         "timeout": 120,
         "env": {
           "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_TESTER_CALLER_CWD": "ad0b4de978ff",
           "CAIRN_USER": "836de6cab5e5",
           "CAIRN_VENV": "401de015ec34"
         }
@@ -44,20 +53,21 @@
         }
       ],
       "returns": [],
-      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-2b3d5cce61c7",
-      "source_fingerprint": "17502da976b338d0e012b634043817e88d429b28065487813b85631eab79c4e0",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-db33b15c3c0a",
+      "source_fingerprint": "6b163addd1a38067148c30e84401c2287622b4f8b0b782f20cc4e1ed82f3ba39",
       "fingerprint_closure": [
         "cairn/devices/cairn/machines/ground_loop/__init__.py",
         "cairn/devices/cairn/machines/ground_loop/heartbeat.py",
         "cairn/devices/cairn/machines/ground_loop/proofs/test_a_pulse_owns_no_console_on_windows.py"
       ],
       "reached": {
-        "cairn/devices/cairn": "42b98c2ca5ea58f9566ab27a6eaf155ddeb275b1875bd9897b33422540018a63",
-        "cairn/devices/tester": "c08bfe9f5078ae8a2592db7539762f2dafe3a9d996162369ea9efac3def45984",
-        "cairn/tools/base": "94ed5a9a9eaa49afff66adb838e9804bd9fb01c7aa0dd21295cff5b082b8f46e",
+        "cairn/devices/cairn": "03f41cf5faa2e12e0ede9b1c5ca1ee47c1b5880fb7b5213f6b5671d6c8a955ce",
+        "cairn/devices/tester": "6b6a616c1ad6ad2a10238fb5923efd377375118be795ac50e0e52d3cbc3f9fe7",
+        "cairn/tools/base": "419b1614c7ff5585af8283d3d4edf662c61b8da3c53ff9a1c61b2829a39b4a54",
         "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
-        "cairn/tools/windowless_spawn": "f52730d4d4c4ff9cf96e8ca5db9d0b9c8030fb332ec68d3ff5da9a6eeb716de8"
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
+      "seals_read": [],
       "instance_seal": {
         "verdict": "indeterminate",
         "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
@@ -74,27 +84,11 @@
         "carried": [],
         "skipped": "this run made no swap"
       },
-      "hollow": {
+      "hollow_voided": {
         "8c829d9b38b8": {
-          "cairn/devices/cairn/machines/ground_loop/heartbeat.py": {
-            "notified": "n-1ee7aa77ed4c"
-          }
-        }
-      },
-      "hollow_fingerprint": {
-        "8c829d9b38b8": "17502da976b338d0e012b634043817e88d429b28065487813b85631eab79c4e0"
-      },
-      "hollow_anchor": {
-        "8c829d9b38b8": {
-          "anchor_rule": "first-build-commit",
-          "anchor_journal": "d82bb5db09e50c1b6e9cb1677e351e3ff6900baa",
-          "anchor_first_build": "ad0f0e295c5bdc69ab049a675d29fa225e360f1d",
-          "commit": "e2a5f85b7a4cecd5e425344b78ba8442f63472a0",
-          "not_run": {
-            "cairn/devices/cairn/machines/ground_loop/proofs/test_a_pulse_owns_no_console_on_windows.py": [
-              "test_on_windows_a_pulse_owns_no_python_exe_no_conhost_and_no_visible_console"
-            ]
-          }
+          "seal_fingerprint": "17502da976b338d0e012b634043817e88d429b28065487813b85631eab79c4e0",
+          "reading_fingerprint": "17502da976b338d0e012b634043817e88d429b28065487813b85631eab79c4e0",
+          "new_fingerprint": "6b163addd1a38067148c30e84401c2287622b4f8b0b782f20cc4e1ed82f3ba39"
         }
       }
     },

@@ -1,14 +1,14 @@
 [
   {
-    "claim": "proof test_heartbeat.py passes under python3",
+    "claim": "proof test_heartbeat.py passes under python3.exe",
     "caller": "cairn test --reseal",
-    "date": "2026-12-23T00:15:28",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "date": "2026-12-24T21:31:57",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "wall_s": 2.635,
-      "stdout_tail": "  ok   the first loop is untouched by the second\n  ok   with COMMAND_DO_NOT_RESTART a change is recorded and the loop stays\n         -> seen=True started_same=True\n  ok   a changed own file re-execs the loop in place (same pid, new start)\n         -> restarted=True pid=3338921 vs 3338921\n  ok   the new image records the new mtime as its baseline\n         -> []\n  ok   COMMAND_EXIT stops the loop cleanly\n         -> rc=0\n  ok   the flag menu is laid out in flags/\n  ok   the runner reaches no bus, no probe discovery, no bytecode staleness\n         -> []\n  ok   the loop carries no probes of its own\n         -> []\n  ok   the charter describes only the heartbeat\n         -> stale=[]\n\nGREEN — mtimes, flags, one record, one loop. Nothing else.\n  PASS   test_it_declares_every_file_it_reads_as_text\n  PASS   test_it_reads_only_its_own_component",
+      "returncode": 1,
+      "wall_s": 3.242,
+      "stdout_tail": "  ok   with COMMAND_DO_NOT_RESTART a change is recorded and the loop stays\n         -> seen=True started_same=True\n  ok   a changed own file re-execs the loop in place (same pid, new start)\n         -> restarted=True pid=16604 old=15192\n  ok   the new image records the new mtime as its baseline\n         -> []\n  ok   COMMAND_EXIT stops the loop cleanly\n         -> rc=0\n  ok   the flag menu is laid out in flags/\n  ok   the runner reaches no bus, no probe discovery, no bytecode staleness\n         -> []\n  ok   the loop carries no probes of its own\n         -> []\n  ok   the charter describes only the heartbeat\n         -> stale=[]\n\nRED — 1 failure(s):\n  - the record carries pid, last_run, and the heartbeat state: missing=[]\n  PASS   test_it_declares_every_file_it_reads_as_text\n  PASS   test_it_reads_only_its_own_component",
       "stderr_tail": "",
       "teeth_green": [
         "the loop's own files are its folder's .py files",
@@ -17,7 +17,6 @@
         "a touched file is named as changed",
         "an added and a removed file are named too",
         "the runner beats and writes its record",
-        "the record carries pid, last_run, and the heartbeat state",
         "the beat record's device list is the rack",
         "recorded and current mtimes name the watched file, unchanged",
         "a second loop exits 0 and silently while one runs and is LIVE",
@@ -33,8 +32,10 @@
         "test_it_declares_every_file_it_reads_as_text",
         "test_it_reads_only_its_own_component"
       ],
-      "teeth_red": [],
-      "test": "test-c915c1e991ac",
+      "teeth_red": [
+        "the record carries pid, last_run, and the heartbeat state"
+      ],
+      "test": "test-baae72f5f29d",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -44,33 +45,39 @@
         "tables": [],
         "databases": {
           "cairn": {
-            "dropped": 0,
-            "tables": []
+            "error": "cairn: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
           },
           "cairn_testing": {
-            "dropped": 0,
-            "tables": []
+            "error": "cairn_testing: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
           }
-        }
+        },
+        "error": "cairn: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim); cairn_testing: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
       },
       "conditions": {
         "proof": "5248e617c706a60ff1a6d2031c9cd3b642e386c3978797b5786858117b77218a",
         "fixtures": null,
-        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
-        "isolation": "none seal=open instance-seal=sealed",
+        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
+        "isolation": "none seal=open instance-seal=indeterminate",
         "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_USER": "836de6cab5e5",
+          "CAIRN_VENV": "401de015ec34"
         }
       },
-      "killed": [],
+      "killed": [
+        {
+          "unit": null,
+          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
+        }
+      ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c915c1e991ac",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-baae72f5f29d",
       "scans": [
         "cairn/devices/cairn/machines/ground_loop/__main__.py",
         "cairn/devices/cairn/machines/ground_loop/intention+why.json"
       ],
-      "source_fingerprint": "fcf4a4e4cf331e8a55456eacde00ff5eb2692c84d672b9712d60624751d9ad7f",
+      "source_fingerprint": "537fff4779be5d5365a0449435b942d1fedbe3aa8994a00b0f0adb0a7b702275",
       "fingerprint_closure": [
         "cairn/devices/cairn/machines/ground_loop/__init__.py",
         "cairn/devices/cairn/machines/ground_loop/__main__.py",
@@ -79,11 +86,11 @@
         "cairn/devices/cairn/machines/ground_loop/proofs/test_heartbeat.py"
       ],
       "reached": {
-        "cairn/devices/cairn": "ff9993107ca085d16430daddb848771fc029947ce23c16b17b3a1d0f8ca41b1e",
-        "cairn/devices/system_rackmount": "73f38068b8a2aa4f14c5f37c6601f3dfb3e31ed012818ed87844c980b171fbf7",
+        "cairn/devices/cairn": "03f41cf5faa2e12e0ede9b1c5ca1ee47c1b5880fb7b5213f6b5671d6c8a955ce",
+        "cairn/devices/system_rackmount": "64b742298d962f78e9099358125f16413c8d9053958d9388daaffb7db650214d",
         "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
-        "cairn/devices/tester": "56b1674f4cd048f33fc3e1633184e6b44e6dd21dd9cb807ee285b81d08f033d4",
-        "cairn/tools/base": "d00de083d91dea93c84d77f5643e4c17f1b66ff29358b735c4801f06423fd126",
+        "cairn/devices/tester": "6b6a616c1ad6ad2a10238fb5923efd377375118be795ac50e0e52d3cbc3f9fe7",
+        "cairn/tools/base": "419b1614c7ff5585af8283d3d4edf662c61b8da3c53ff9a1c61b2829a39b4a54",
         "cairn/tools/proof_reads": "d3e95068737eff1322592788e451ab7a110f95a655dba80dbfb1d2116ee0c47b",
         "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
         "cairn/tools/validation_store": "323bcc3e7edbe4317becf19736d9af288fa4e862cb8819b13286c5e3e4a792d2",
@@ -91,47 +98,36 @@
       },
       "seals_read": [],
       "instance_seal": {
-        "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3136326-hlqydgc6/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "verdict": "indeterminate",
+        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
         "wrote_to_instance": {
-          "measured": true,
-          "count": 0,
-          "paths": [],
-          "elided": 0
+          "measured": false,
+          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
         },
         "scratch": {
-          "measured": true,
-          "bytes": 1938190774,
-          "disk_bytes": 2171785216,
-          "entries": 109416,
-          "builds": 1,
-          "reuses": 87,
-          "refreshes": 50,
-          "last_refresh_bytes": 2401,
-          "last_refresh_s": 2.774
+          "measured": false,
+          "why": "no instance swap was built for this run"
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c915c1e991ac/sealed"
+        "skipped": "this run made no swap"
       },
-      "hollow": {
+      "reseal_ladder": {
+        "proof_sha256": "5248e617c706a60ff1a6d2031c9cd3b642e386c3978797b5786858117b77218a",
+        "opened": "2026-12-24T21:31:57",
+        "last_red": "2026-12-24T21:31:57",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-cairn-machines-ground-loop-proofs-test-heartbeat",
+        "ruling": null
+      },
+      "hollow_voided": {
         "b845985caddb": {
-          "cairn/devices/cairn/machines/ground_loop/proofs/test_heartbeat.py": {
-            "approved": "plan"
-          }
+          "seal_fingerprint": "fcf4a4e4cf331e8a55456eacde00ff5eb2692c84d672b9712d60624751d9ad7f",
+          "reading_fingerprint": "fcf4a4e4cf331e8a55456eacde00ff5eb2692c84d672b9712d60624751d9ad7f",
+          "new_fingerprint": "537fff4779be5d5365a0449435b942d1fedbe3aa8994a00b0f0adb0a7b702275"
         }
-      },
-      "hollow_anchor": {
-        "b845985caddb": {
-          "anchor_rule": "journal",
-          "anchor_journal": "386e74e8148b8514d314e388c734c99a2f3e536f",
-          "anchor_first_build": null,
-          "commit": "386e74e8148b8514d314e388c734c99a2f3e536f"
-        }
-      },
-      "hollow_fingerprint": {
-        "b845985caddb": "fcf4a4e4cf331e8a55456eacde00ff5eb2692c84d672b9712d60624751d9ad7f"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

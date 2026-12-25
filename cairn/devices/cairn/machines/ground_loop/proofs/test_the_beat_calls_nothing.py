@@ -45,6 +45,9 @@ PROVES = {
     # there now); no tooth removed — the live tooth reads beat.json and drops the lock probe,
     # which the tester's seal cannot reach (its ~/.cairn is a copy).
     "6208d0a27d6e": {"4": "test_the_live_heartbeat_beats_without_triggers"},
+    # Windows face of the live tooth: no systemctl there, so the record's pid is read as a
+    # running Python interpreter instead of the unit's MainPID. No tooth removed; Linux unchanged.
+    "f6ec4176bad3": {"1": "test_the_live_heartbeat_beats_without_triggers"},
 }
 
 _TICKET = "164da559823d"
@@ -152,10 +155,41 @@ def test_nothing_tracked_reaches_the_pulse_machinery():
     assert hits == [], f"code still reaches the pulse machinery: {hits}"
 
 
+def _windows_image(pid: int) -> str | None:
+    """The executable image of a live ``pid`` on Windows, or None when no such process runs.
+    QueryFullProcessImageNameW on a PROCESS_QUERY_LIMITED_INFORMATION handle, with the exit
+    code checked against STILL_ACTIVE (259): a handle to a process that has exited still opens."""
+    import ctypes
+    from ctypes import wintypes
+    k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    k32.OpenProcess.restype = wintypes.HANDLE
+    h = k32.OpenProcess(0x1000, False, int(pid))
+    if not h:
+        return None
+    try:
+        code = wintypes.DWORD()
+        if not k32.GetExitCodeProcess(h, ctypes.byref(code)) or code.value != 259:
+            return None
+        buf = ctypes.create_unicode_buffer(32768)
+        size = wintypes.DWORD(len(buf))
+        if not k32.QueryFullProcessImageNameW(h, 0, buf, ctypes.byref(size)):
+            return None
+        return buf.value
+    finally:
+        k32.CloseHandle(h)
+
+
 def test_the_live_heartbeat_beats_without_triggers():
-    active = subprocess.run(["systemctl", "--user", "is-active", "cairn-ground-loop.service"],
-                            capture_output=True, text=True, timeout=30).stdout.strip()
-    assert active == "active", f"cairn-ground-loop.service is {active!r}"
+    # ticket f6ec4176bad3: Windows has no systemd, so neither the unit nor its MainPID exists
+    # there (measured 2026-12-24 on akienlivingroom: FileNotFoundError [WinError 2], the missing
+    # executable being systemctl). The record and state-key assertions run on every box; the
+    # last assertion, "the record's pid is the supervised loop", reads its Windows face below.
+    # Linux is unchanged: the unit must be active and the record's pid its MainPID.
+    if sys.platform != "win32":
+        active = subprocess.run(["systemctl", "--user", "is-active",
+                                 "cairn-ground-loop.service"],
+                                capture_output=True, text=True, timeout=30).stdout.strip()
+        assert active == "active", f"cairn-ground-loop.service is {active!r}"
     from cairn.tools.base.address import instance_path
     from cairn.devices.cairn.machines.ground_loop import heartbeat
     live = instance_path("cairn", 0) / "machines" / "ground_loop"
@@ -169,6 +203,17 @@ def test_the_live_heartbeat_beats_without_triggers():
     assert set(state) == _STATE_KEYS, f"the live record's state keys are {sorted(state)} — " \
                                       f"the running loop still lists triggers"
     pid = (found.get("record") or {}).get("pid")
+    if sys.platform == "win32":
+        # The Windows face of "the record's pid is the unit's MainPID": the pid names a process
+        # still running, and that process is a Python interpreter (python.exe under the venv
+        # launcher, pythonw.exe when started windowless). Not guard.held(live): under the
+        # tester's seal ~/.cairn is a copy, so the live lock cannot be probed from here.
+        assert isinstance(pid, int), f"the live record carries no pid: {pid!r}"
+        image = _windows_image(pid)
+        assert image is not None, f"the record's pid {pid} is not a running process"
+        assert Path(image).name.lower() in ("python.exe", "pythonw.exe"), \
+            f"the record's pid {pid} runs {image!r}, not a Python interpreter"
+        return
     main_pid = subprocess.run(["systemctl", "--user", "show", "-p", "MainPID", "--value",
                                "cairn-ground-loop.service"],
                               capture_output=True, text=True, timeout=30).stdout.strip()

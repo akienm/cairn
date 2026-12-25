@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_a_subscriber_is_poked_when_presence_changes.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-25T07:49:56",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-25T15:25:30",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.65,
+      "wall_s": 11.11,
       "stdout_tail": "  ok   test_a_subscriber_is_poked_once_per_change_and_ask_answers_a_bool\n  ok   test_no_presence_verb_and_only_the_two_users_import_the_tool\n\nGREEN — 2/2",
       "stderr_tail": "",
       "teeth_green": [
@@ -15,7 +15,7 @@
         "test_no_presence_verb_and_only_the_two_users_import_the_tool"
       ],
       "teeth_red": [],
-      "test": "test-4dba7fb8c24a",
+      "test": "test-b5dd3aacf320",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -34,7 +34,7 @@
           }
         }
       },
-      "snapshot_s": 36.961,
+      "snapshot_s": 173.713,
       "conditions": {
         "proof": "5d71e6663b4c656b84825904258341c2cdb7b731bf4c2c63c521d2c97a38304c",
         "fixtures": null,
@@ -42,24 +42,23 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [
         {
-          "pid": 263554,
+          "pid": 477832,
           "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
           "signal": "TERM"
         }
       ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-4dba7fb8c24a",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b5dd3aacf320",
       "scans": [
         "cairn/**/*.py",
         "cairn/devices/system_rackmount/tools/presence/intention+why.json"
       ],
-      "source_fingerprint": "6020b7389762de14cb76433fec27e40812a8ff9d5b6630c6252736072d2bd53b",
+      "source_fingerprint": "5e89ed37ae6135393d79e54d703d07533829958e8d962eec41ca8403dea3bc7c",
       "fingerprint_closure": [
         "cairn/__init__.py",
         "cairn/devices/__init__.py",
@@ -756,6 +755,7 @@
         "cairn/devices/system_rackmount/proofs/test_diagnostic_emit.py",
         "cairn/devices/system_rackmount/proofs/test_system_rackmount.py",
         "cairn/devices/system_rackmount/proofs/test_system_rackmount_rides_the_live_bus.py",
+        "cairn/devices/system_rackmount/proofs/test_the_system_devices_sleep_is_the_host_health_check.py",
         "cairn/devices/system_rackmount/rackmount.py",
         "cairn/devices/system_rackmount/tools/host/host.py",
         "cairn/devices/system_rackmount/tools/host/proofs/test_only_the_host_tool_asks_the_os_which_box.py",
@@ -853,7 +853,6 @@
         "cairn/devices/tester/proofs/test_a_subprocess_script_that_ends_normally_is_in_the_seals_closure.py",
         "cairn/devices/tester/proofs/test_a_tester_cast_red_ticket_carries_its_outline_check.py",
         "cairn/devices/tester/proofs/test_a_ticket_names_its_build_commits.py",
-        "cairn/devices/tester/proofs/test_a_tier_run_that_raises_after_its_last_component_still_records.py",
         "cairn/devices/tester/proofs/test_a_timed_out_runs_suggested_budget_is_a_floor.py",
         "cairn/devices/tester/proofs/test_a_timeout_is_not_a_red.py",
         "cairn/devices/tester/proofs/test_a_windows_run_ends_what_it_started.py",
@@ -861,7 +860,6 @@
         "cairn/devices/tester/proofs/test_an_extensionless_module_loaded_by_path_is_in_the_seals_closure.py",
         "cairn/devices/tester/proofs/test_an_instance_seal_swaps_on_a_disk.py",
         "cairn/devices/tester/proofs/test_an_ownerless_proof_reseals_at_its_home.py",
-        "cairn/devices/tester/proofs/test_an_unmeasured_hollow_is_ticketed_once.py",
         "cairn/devices/tester/proofs/test_an_unseen_revert_notifies_the_operator.py",
         "cairn/devices/tester/proofs/test_cleanup_clears_an_outline_check_a_later_check_read.py",
         "cairn/devices/tester/proofs/test_cleanup_reaches_the_recheck_through_the_cli.py",
@@ -882,16 +880,12 @@
         "cairn/devices/tester/proofs/test_instance_seal.py",
         "cairn/devices/tester/proofs/test_isolation.py",
         "cairn/devices/tester/proofs/test_named_by_still_picks_the_red_that_bore_it.py",
-        "cairn/devices/tester/proofs/test_one_reseal_yellow_pass_seals_dependencies_before_dependents.py",
         "cairn/devices/tester/proofs/test_quorum.py",
         "cairn/devices/tester/proofs/test_reach_mapping_walks_each_file_once.py",
         "cairn/devices/tester/proofs/test_red_tickets_asks_the_commons_git_not_the_hooks.py",
         "cairn/devices/tester/proofs/test_red_tickets_land_through_the_commons_machine.py",
         "cairn/devices/tester/proofs/test_reseal_door.py",
         "cairn/devices/tester/proofs/test_reseal_stages_clean_seals.py",
-        "cairn/devices/tester/proofs/test_reseal_yellow_names_an_orphan_and_never_aborts_on_one_component.py",
-        "cairn/devices/tester/proofs/test_reseal_yellow_reseals_yellow_and_its_dependents.py",
-        "cairn/devices/tester/proofs/test_run_every_proof_seals_each_and_tickets_reds.py",
         "cairn/devices/tester/proofs/test_rung_4_admits_the_union_of_declaring_code_seams.py",
         "cairn/devices/tester/proofs/test_rung_4_credits_every_lead_id_and_refuses_an_untagged_mover.py",
         "cairn/devices/tester/proofs/test_rung_4_follows_a_renamed_proof.py",
@@ -927,15 +921,16 @@
         "cairn/devices/tester/proofs/test_the_reseal_door_names_a_wall_past_its_budget.py",
         "cairn/devices/tester/proofs/test_the_seal_announces_itself.py",
         "cairn/devices/tester/proofs/test_the_seal_proof_declares_a_budget_above_sweep_load.py",
+        "cairn/devices/tester/proofs/test_the_sealer_merges_each_platforms_verdict.py",
         "cairn/devices/tester/proofs/test_the_stand_in_runner_reds_a_tooth_whose_file_is_reverted.py",
         "cairn/devices/tester/proofs/test_the_teeth_that_measure_the_tester.py",
         "cairn/devices/tester/proofs/test_the_tester_answers_an_exec_ask.py",
+        "cairn/devices/tester/proofs/test_the_tester_carries_no_tier_run.py",
         "cairn/devices/tester/proofs/test_the_tester_is_reached_only_through_its_interface.py",
         "cairn/devices/tester/proofs/test_the_tester_records_an_approved_proofs_only_build.py",
         "cairn/devices/tester/proofs/test_the_tester_takes_its_reply.py",
         "cairn/devices/tester/proofs/test_the_tester_takes_its_spawn_flags_from_the_helper.py",
         "cairn/devices/tester/proofs/test_the_testers_proofs_reach_temp_only_through_the_scratch_door.py",
-        "cairn/devices/tester/proofs/test_the_weekly_run_rehollows_and_runs_this_boxs_proofs.py",
         "cairn/devices/tester/proofs/test_validation_store.py",
         "cairn/devices/tester/quorum.py",
         "cairn/devices/tester/reach/sitecustomize.py",
@@ -946,7 +941,6 @@
         "cairn/devices/tester/scratch_sweep.py",
         "cairn/devices/tester/shim.py",
         "cairn/devices/tester/stand_in.py",
-        "cairn/devices/tester/tiers.py",
         "cairn/devices/tester/working_bytes.py",
         "cairn/devices/trouble/__init__.py",
         "cairn/devices/trouble/probes/an_amendment_reaches_a_reader.py",
@@ -1629,7 +1623,7 @@
         "cairn/devices/recovery/tools/house_root": "025c8f21d811e32a8cc9a01d3b3a1a72ec3c690a94680a48832f99b19460b53f",
         "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
         "cairn/devices/system_rackmount/tools/presence": "a70a0dfa5fc76f29356f30f368b347ab1b9f7f000496ba4c17e33e5c2eca4683",
-        "cairn/devices/tester": "ecc97c9d61a98ecba710b184f396f372b7f18cee0e23d2cc9ea32caf12194f79",
+        "cairn/devices/tester": "36e1ec80e77ee9e11a3545a6ac7f9a3c02ebbb8d64b67cf82b5e6c10b4f7809e",
         "cairn/tools/base": "419b1614c7ff5585af8283d3d4edf662c61b8da3c53ff9a1c61b2829a39b4a54",
         "cairn/tools/bus_client": "d37afa733e675f5bbcc51a8d6bcd7db1edc29b6615f1f3ab060bf15437b2f043",
         "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
@@ -1639,7 +1633,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-263459-0hqh5okt/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-477423-uwdu3c22/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 5,
@@ -1648,15 +1642,15 @@
             "devices/cairn/0/machines/ground_loop/flags/COMMAND_DO_NOT_RESTART.flag",
             "devices/cairn/0/machines/ground_loop/flags/COMMAND_EXIT.flag",
             "logs/ground_loop_nohup.log",
-            "logs/system_rackmount/0/20261225.144951.818313.SystemRackmountDevice.subscribe.json"
+            "logs/system_rackmount/0/20261225.222513.604948.SystemRackmountDevice.subscribe.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 6214848300,
-          "disk_bytes": 6339469312,
-          "entries": 53605,
+          "bytes": 6215153151,
+          "disk_bytes": 6339866624,
+          "entries": 53645,
           "builds": 1,
           "reuses": 0,
           "refreshes": 0,
@@ -1666,14 +1660,14 @@
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-4dba7fb8c24a/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b5dd3aacf320/sealed"
       },
       "platform": "linux",
       "platforms": {
         "linux": {
           "verdict": "green",
-          "source_fingerprint": "6020b7389762de14cb76433fec27e40812a8ff9d5b6630c6252736072d2bd53b",
-          "date": "2026-12-25T07:49:56"
+          "source_fingerprint": "5e89ed37ae6135393d79e54d703d07533829958e8d962eec41ca8403dea3bc7c",
+          "date": "2026-12-25T15:25:30"
         }
       }
     },

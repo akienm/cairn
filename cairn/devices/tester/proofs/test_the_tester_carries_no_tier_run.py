@@ -35,6 +35,9 @@ PROVES = {"93d96791abf7": {
     "2": "test_tiers_and_its_only_proofs_and_branches_are_gone",
 }}
 
+# tooth 2 reads every tester proof as text for a tier import (a_proof_declares_what_it_reads_as_text)
+SCANS = ["cairn/devices/tester/proofs/*.py"]
+
 TESTER = _REPO_ROOT / "cairn" / "devices" / "tester"
 TIER_VERBS = ("reseal-yellow", "run-every-proof", "weekly-run")
 TIER_HANDLERS = ("_handle_reseal_yellow", "_handle_run_every_proof", "_handle_weekly_run")

@@ -14,8 +14,9 @@ any host.
 
   1. exit 0, no green tooth, every named tooth UNMEASURED: both doors seal verdict 'owed', naming this host
      and each tooth with its reason; reseal returns outcome 'owed'.
-  2. the cairn test tally counts an owed proof in its own column, in neither green nor red; the nightly
-     tier's reply and its run-every-proof record carry the owed count, and red stays empty.
+  2. the cairn test tally counts an owed proof in its own column, in neither green nor red. (Its half
+     over the nightly tier's reply and run-every-proof record was cut by 93d96791abf7, which retired
+     the tier runs, outline 9.4.2.3.7.3; the tally half stands.)
   3. exit 0 and no tooth printed at all: red is still written (77f15efd5a96 stands).
   4. exit non-zero with UNMEASURED lines and no FAIL line: red is still written.
 
@@ -120,19 +121,6 @@ def test_the_tallies_count_owed_apart_from_green_and_red():
     from cairn.devices.tester.cli import tally_line
     line = tally_line(3, 1, 0, 0, 1)
     assert "1 green · 1 red · 1 owed" in line, f"the cairn test tally read {line!r}"
-    from cairn.devices.tester import tiers
-    from cairn.devices.tester.device import TesterDevice
-    proof, val = _fixture(_UNMEASURED)
-    repo, home = proof.parents[2], proof.parents[2] / "home"
-    home.mkdir()
-    reply = tiers._run([proof], repo, tester=TesterDevice(), raiser=_Raiser(),
-                       ticketer=lambda *a, **k: None, home=home, commit=False, timeout=120,
-                       trouble_root=None, rerun_proven=False, scan_orphans=False,
-                       label="testing-4df5829e57b8", record="run-every-proof.jsonl")
-    assert reply.get("owed") == ["widget/proofs/test_hostbound.py"], f"the nightly reply's owed: {reply.get('owed')!r}"
-    assert reply.get("red") == [], f"the owed proof counted red in the nightly reply: {reply.get('red')!r}"
-    rec = json.loads((home / "run-every-proof.jsonl").read_text(encoding="utf-8").splitlines()[-1])
-    assert rec.get("owed") == 1 and rec.get("red") == 0, f"the nightly record read {rec!r}"
 
 
 def test_a_run_naming_no_tooth_still_writes_red():

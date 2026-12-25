@@ -470,32 +470,32 @@ def _venv_exe(venv: Path, name: str) -> Path:
     return venv / "bin" / name
 
 
-def _dev_extra_modules(repo: Path) -> list[str]:
-    """Import names of pyproject's [project.optional-dependencies].dev, specifiers stripped."""
+def _extra_modules(repo: Path, extra: str) -> list[str]:
+    """Import names of pyproject's [project.optional-dependencies].<extra>, specifiers stripped."""
     import re
     import tomllib
     doc = tomllib.loads((repo / "pyproject.toml").read_text(encoding="utf-8"))
-    reqs = doc.get("project", {}).get("optional-dependencies", {}).get("dev", [])
+    reqs = doc.get("project", {}).get("optional-dependencies", {}).get(extra, [])
     names = [m.group(0).replace("-", "_") for r in reqs if (m := re.match(r"[A-Za-z0-9_.-]+", r.strip()))]
     return names
 
 
-def ensure_dev_extra(*, dry_run: bool = False, venv: Path | None = None, repo: Path | None = None,
-                     run=subprocess.run) -> dict:
-    """Ticket b3ecebdf9695: every box's ~/.cairn/venv carries pyproject's dev extra.
+def _dev_extra_modules(repo: Path) -> list[str]:
+    """Import names of pyproject's [project.optional-dependencies].dev, specifiers stripped."""
+    return _extra_modules(repo, "dev")
 
-    A venv that cannot import pytest cannot run `cairn test`, so it proves nothing (measured
-    2026-11-12 on akienasus). Each dev-extra name is asked of the venv's own python; a missing one
-    is offered on a dry run, and otherwise the editable checkout is installed with [dev] through
-    the venv's own pip and measured again. `run` is the one seam to the OS, so a proof can hand
-    it a recording stub."""
+
+def _ensure_extra(extra: str, sid: str, *, dry_run: bool, venv: Path | None, repo: Path | None,
+                  run) -> dict:
+    """The venv imports every name in pyproject's `extra`, or the editable checkout is installed with
+    [extra] through the venv's own pip and measured again. Offered, never installed, on a dry run."""
     venv = Path(venv) if venv else ROOTS["instance"] / "venv"
     repo = Path(repo) if repo else _REPO
-    sid = "dev_extra"
     try:
-        wanted = _dev_extra_modules(repo)
+        wanted = _extra_modules(repo, extra)
     except (OSError, ValueError) as exc:
-        return {"id": sid, "status": "failed", "detail": f"RED: cannot read the dev extra from {repo / 'pyproject.toml'}: {exc}"}
+        return {"id": sid, "status": "failed",
+                "detail": f"RED: cannot read the {extra} extra from {repo / 'pyproject.toml'}: {exc}"}
     py = _venv_exe(venv, "python")
 
     def missing() -> list[str]:
@@ -507,14 +507,43 @@ def ensure_dev_extra(*, dry_run: bool = False, venv: Path | None = None, repo: P
     if dry_run:
         return {"id": sid, "status": "offered", "detail": f"{venv} cannot import: {', '.join(lacking)}"}
     pip = _venv_exe(venv, "pip")
-    r = run([str(pip), "install", "--editable", f"{repo}[dev]"], capture_output=True, text=True)
+    r = run([str(pip), "install", "--editable", f"{repo}[{extra}]"], capture_output=True, text=True)
     after = missing()
     if r.returncode or after:
         return {"id": sid, "status": "failed",
                 "detail": f"RED: {venv} could not import {', '.join(lacking)}; pip install --editable "
-                          f"'{repo}[dev]' exited {r.returncode}: {(r.stderr or r.stdout or '').strip()[-300:]}; "
+                          f"'{repo}[{extra}]' exited {r.returncode}: {(r.stderr or r.stdout or '').strip()[-300:]}; "
                           f"still missing: {', '.join(after) or 'none'}"}
-    return {"id": sid, "status": "applied", "detail": f"installed {repo}[dev]; was missing {', '.join(lacking)}"}
+    return {"id": sid, "status": "applied", "detail": f"installed {repo}[{extra}]; was missing {', '.join(lacking)}"}
+
+
+def ensure_dev_extra(*, dry_run: bool = False, venv: Path | None = None, repo: Path | None = None,
+                     run=subprocess.run) -> dict:
+    """Ticket b3ecebdf9695: every box's ~/.cairn/venv carries pyproject's dev extra.
+
+    A venv that cannot import pytest cannot run `cairn test`, so it proves nothing (measured
+    2026-11-12 on akienasus). Each dev-extra name is asked of the venv's own python; a missing one
+    is offered on a dry run, and otherwise the editable checkout is installed with [dev] through
+    the venv's own pip and measured again. `run` is the one seam to the OS, so a proof can hand
+    it a recording stub."""
+    return _ensure_extra("dev", "dev_extra", dry_run=dry_run, venv=venv, repo=repo, run=run)
+
+
+def ensure_web_extra(*, dry_run: bool = False, venv: Path | None = None, repo: Path | None = None,
+                     run=subprocess.run) -> dict:
+    """Ticket f3b7c7a87980: a venv whose rack declares the web server carries pyproject's web extra.
+
+    Measured 2026-12-24 on akienlivingroom: no install path installed [web], so uvicorn was absent
+    and web_server's listener died on import while the pulse respawned it. The rack is read
+    through the rack tool's public rack_ids (RULE 1): with no cairn/devices/web_server/ there is
+    nothing to carry and the venv is asked nothing. The floor stays bare (337eeca6a); this
+    step rides `cairn install`."""
+    from cairn.tools.rack.rack import rack_ids
+    root = Path(repo) if repo else _REPO
+    if "web_server" not in rack_ids(root):
+        return {"id": "web_extra", "status": "not_applicable",
+                "detail": f"no cairn/devices/web_server/ in {root}"}
+    return _ensure_extra("web", "web_extra", dry_run=dry_run, venv=venv, repo=repo, run=run)
 
 
 def check_spawn_interpreter(*, dry_run: bool = False, run=subprocess.run, python: str | None = None,

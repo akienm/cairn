@@ -1,22 +1,22 @@
 [
   {
     "claim": "proof test_install_carries_the_web_extra.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-24T21:47:00",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-24T21:56:38",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.102,
-      "stdout_tail": "  FAIL  test_a_declared_web_server_without_uvicorn_is_offered_then_installed_with_web: ImportError: cannot import name 'ensure_web_extra' from 'cairn.devices.recovery.machines.installer.installer' (/home/akien/dev/src/cairn/cairn/devices/recovery/machines/installer/installer.py)\n  FAIL  test_a_full_venv_reads_applied_and_a_rack_without_web_server_reads_not_applicable: ImportError: cannot import name 'ensure_web_extra' from 'cairn.devices.recovery.machines.installer.installer' (/home/akien/dev/src/cairn/cairn/devices/recovery/machines/installer/installer.py)\n  FAIL  test_the_install_inspector_runs_the_web_extra_check: AssertionError: CHECKS lacks cairn.devices.recovery.machines.installer.installer:ensure_web_extra: ['cairn.devices.recovery.machines.installer.installer:install', 'cairn.devices.recovery.machines.installer.installer:ensure_journal_merge_driver', 'cairn.devices.recovery.machines.installer.installer:ensure_skill_links', 'cairn.devices.recovery.machines.installer.installer:ensure_dev_extra', 'cairn.devices.recovery.machines.installer.installer:check_spawn_interpreter']\n\nRED — 3 failed",
+      "returncode": 0,
+      "wall_s": 0.119,
+      "stdout_tail": "  PASS  test_a_declared_web_server_without_uvicorn_is_offered_then_installed_with_web\n  PASS  test_a_full_venv_reads_applied_and_a_rack_without_web_server_reads_not_applicable\n  PASS  test_the_install_inspector_runs_the_web_extra_check\n\nGREEN — all 3 teeth pass",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_a_declared_web_server_without_uvicorn_is_offered_then_installed_with_web",
         "test_a_full_venv_reads_applied_and_a_rack_without_web_server_reads_not_applicable",
         "test_the_install_inspector_runs_the_web_extra_check"
       ],
-      "test": "test-53f334c94d59",
+      "teeth_red": [],
+      "test": "test-1824488a8993",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -35,7 +35,7 @@
           }
         }
       },
-      "snapshot_s": 61.274,
+      "snapshot_s": 24.781,
       "conditions": {
         "proof": "30af0f5ca4a78297c47e8f3dec5e7d16289b6bb821b4df16c2fb63fd8c8abc3b",
         "fixtures": null,
@@ -49,30 +49,30 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-53f334c94d59",
-      "source_fingerprint": "fb730c57f78313d1fcffa13c34a9c166048c20e84456a72f1a7955850e217c23",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1824488a8993",
+      "source_fingerprint": "b9faf15370fb9597c4f5c92169fef52930fc80537be008a3ac83884dde3ef95d",
       "fingerprint_closure": [
         "cairn/devices/recovery/machines/installer/__init__.py",
         "cairn/devices/recovery/machines/installer/installer.py",
         "cairn/devices/recovery/machines/installer/proofs/test_install_carries_the_web_extra.py"
       ],
       "reached": {
-        "cairn/devices/recovery/machines/install_inspector": "8f1980b934f82574776f75f9cf44daeca48fce5e423a4f89810f9e94a9b3a906",
+        "cairn/devices/recovery/machines/install_inspector": "6cb0518d9238934ce9d4a5381774ea3dc8d8b4dc88b98e6663f79e1294121b0b",
         "cairn/devices/tester": "ecc97c9d61a98ecba710b184f396f372b7f18cee0e23d2cc9ea32caf12194f79",
         "cairn/tools/base": "419b1614c7ff5585af8283d3d4edf662c61b8da3c53ff9a1c61b2829a39b4a54",
+        "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
         "cairn/tools/scratch": "4050e9cc53a673aba185ecefba157d4dccc4a649e696a4a4e36f5e35ece68189",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-110277-norv55e5/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-115408-yh3crz9m/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -81,19 +81,25 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 7436809851,
-          "disk_bytes": 7670697984,
-          "entries": 109571,
+          "bytes": 7436836504,
+          "disk_bytes": 7670730752,
+          "entries": 109573,
           "builds": 1,
-          "reuses": 0,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "reuses": 2,
+          "refreshes": 1,
+          "last_refresh_bytes": 30541772,
+          "last_refresh_s": 3.019
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-53f334c94d59/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-1824488a8993/sealed"
+      },
+      "conditions_moved": {
+        "notified": "n-fff35e97e845",
+        "changed": [
+          "env"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -1,25 +1,24 @@
 [
   {
     "claim": "proof test_installer_lives_in_recovery.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-24T22:01:53",
+    "caller": "cairn test",
+    "date": "2026-12-24T22:08:47",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 6.068,
-      "stdout_tail": "  path: /home/akien/.cairn/devices/cc/0/tools/scratch/0/work/m00b9twob/c-trees/tree-now/cairn/machines/installer/validations\n  path: /home/akien/.cairn/devices/cc/0/tools/scratch/0/work/m00b9twob/c-trees/tree-now/cairn/machines/installer/state.json\n  path: /home/akien/.cairn/devices/cc/0/tools/scratch/0/work/m00b9twob/c-trees/tree-now/cairn/machines/installer/ask_user.sh\n  path: /home/akien/.cairn/devices/cc/0/tools/scratch/0/work/m00b9twob/c-trees/tree-now/cairn/machines/installer/installer.py\n  path: /home/akien/.cairn/devices/cc/0/tools/scratch/0/work/m00b9twob/c-trees/tree-now/cairn/machines/installer/history.json\n  path: /home/akien/.cairn/devices/cc/0/tools/scratch/0/work/m00b9twob/c-trees/tree-now/cairn/machines/installer/intention+why.json\n  path: /home/akien/.cairn/devices/cc/0/tools/scratch/0/work/m00b9twob/c-trees/tree-now/cairn/machines/installer/__init__.py\n  path: /home/akien/.cairn/devices/cc/0/tools/scratch/0/work/m00b9twob/c-trees/tree-now/cairn/machines/installer/proofs/test_installer.py\n  path: /home/akien/.cairn/devices/cc/0/tools/scratch/0/work/m00b9twob/c-trees/tree-now/cairn/machines/installer/validations/test_installer.json\n  path: /home/akien/.cairn/devices/cc/0/tools/scratch/0/work/m00b9twob/c-trees/tree-pre/cairn/machines/installer\n  path: /home/akien/.cairn/devices/cc/0/tools/scratch/0/work/m00b9twob/c-trees/tree-pre/cairn/machines/installer/proofs\n  path: /home/akien/.cairn/devices/cc/0/tools/scratch/0/work/m00b9twob/c-trees/tree-pre/cairn/machines/installer/validations\n  path: /home/akien/.cairn/devices/cc/0/tools/scratch/0/work/m00b9twob/c-trees/tree-pre/cairn/machines/installer/state.json\n  path: /home/akien/.cairn/devices/cc/0/tools/scratch/0/work/m00b9twob/c-trees/tree-pre/cairn/machines/installer/ask_user.sh\n  path: /home/akien/.cairn/devices/cc/0/tools/scratch/0/work/m00b9twob/c-trees/tree-pre/cairn/machines/installer/installer.py\n  path: /home/akien/.cairn/devices/cc/0/tools/scratch/0/work/m00b9twob/c-trees/tree-pre/cairn/machines/installer/history.json\n  path: /home/akien/.cairn/devices/cc/0/tools/scratch/0/work/m00b9twob/c-trees/tree-pre/cairn/machines/installer/intention+why.json\n  path: /home/akien/.cairn/devices/cc/0/tools/scratch/0/work/m00b9twob/c-trees/tree-pre/cairn/machines/installer/__init__.py\n  GREEN  tooth_census_loads_the_installer\nred teeth: ['tooth_instance_space_carries_no_old_path']",
+      "returncode": 0,
+      "wall_s": 3.957,
+      "stdout_tail": "  GREEN  tooth_files_are_home\n  GREEN  tooth_no_live_reference\n  GREEN  tooth_install_runs_from_the_new_home\n  GREEN  tooth_instance_space_carries_no_old_path\n  GREEN  tooth_census_loads_the_installer",
       "stderr_tail": "",
       "teeth_green": [
         "tooth_files_are_home",
         "tooth_no_live_reference",
         "tooth_install_runs_from_the_new_home",
+        "tooth_instance_space_carries_no_old_path",
         "tooth_census_loads_the_installer"
       ],
-      "teeth_red": [
-        "tooth_instance_space_carries_no_old_path"
-      ],
-      "test": "test-03c803b08770",
+      "teeth_red": [],
+      "test": "test-49574218e9cc",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -38,7 +37,7 @@
           }
         }
       },
-      "snapshot_s": 28.774,
+      "snapshot_s": 50.739,
       "conditions": {
         "proof": "19c773c3c314129961fd2929f5c386539958f4fdd34632cd8b5a3f08262e615d",
         "fixtures": null,
@@ -52,12 +51,13 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "dbfe1287dea2",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-03c803b08770",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-49574218e9cc",
       "source_fingerprint": "00a61c98e4c3f6aef4e712586cd8d6c6089ae24ba5286c1bbdc90d3fed94e868",
       "fingerprint_closure": [
         "cairn/devices/recovery/machines/installer/__init__.py",
@@ -82,7 +82,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-115408-1hgmss86/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-124350-zivzm_d_/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -91,28 +91,37 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 7436837068,
-          "disk_bytes": 7670734848,
-          "entries": 109574,
+          "bytes": 6106962571,
+          "disk_bytes": 6223884288,
+          "entries": 49664,
           "builds": 1,
-          "reuses": 3,
-          "refreshes": 5,
-          "last_refresh_bytes": 3216,
-          "last_refresh_s": 2.586
+          "reuses": 0,
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-03c803b08770/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-49574218e9cc/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "19c773c3c314129961fd2929f5c386539958f4fdd34632cd8b5a3f08262e615d",
         "opened": "2026-12-23T04:21:17",
         "last_red": "2026-12-24T22:01:53",
         "passes": 2,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-recovery-machines-installer-proofs-test-installer-lives-in-recovery",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-24T22:08:47",
+        "closed_by": "cairn test --seal",
+        "closed_proof_sha256": "19c773c3c314129961fd2929f5c386539958f4fdd34632cd8b5a3f08262e615d"
+      },
+      "conditions_moved": {
+        "notified": "n-8d207c029a43",
+        "changed": [
+          "env"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

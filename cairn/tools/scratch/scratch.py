@@ -946,6 +946,12 @@ def fleet_scratch(name: str, *, home: str | Path | None = None) -> Path:
         raise ValueError(f"fleet_scratch takes one plain name, got {name!r}")
     d = fleet_scratch_root(home) / name
     d.mkdir(parents=True, exist_ok=True)
+    try:                                   # the creation event is the sweep's clock (outline 17.21)
+        out = sweep_fleet_scratch(home, keep=(d,))
+        for p, why in out["failed"]:
+            print(f"scratch: could not sweep {p}: {why}", file=sys.stderr)
+    except Exception as e:                 # a failed sweep never costs the caller its dir
+        print(f"scratch: the fleet berth sweep failed: {type(e).__name__}: {e}", file=sys.stderr)
     return d
 
 
@@ -1034,21 +1040,63 @@ def sweep_strays(root: str | Path, *, worktrees=None, trash=None, now: float | N
     moved: list[str] = []
     left: list[list[str]] = []
     for d in stray_checkouts(root):
-        r = d.resolve()
         others = sorted(e.name for e in d.iterdir() if e.name not in _CHECKOUT_NAMES)
-        if os.name == "nt":
-            why = "who holds it is not read on Windows"
-        elif _posix_holders(d):
-            why = "a process holds it"
-        elif any(w == r or r in w.parents for w in wts):
-            why = "it holds a registered worktree"
-        elif others:
-            why = f"it holds more than a checkout: {', '.join(others[:5])}"
-        elif _newest_change(d, now - _QUIET_S) >= now - _QUIET_S:
-            why = "it changed within 24h"
-        else:
+        why = (f"it holds more than a checkout: {', '.join(others[:5])}" if others
+               else _why_left(d, wts, now))
+        if why is None:
             trash(d)
             moved.append(str(d))
             continue
         left.append([str(d), why])
     return {"moved": moved, "left": left}
+
+
+def _why_left(d: Path, wts: list[Path], now: float) -> str | None:
+    """Why a quiet-sweep candidate stays, or None when its work is done and it may be moved."""
+    r = d.resolve()
+    if os.name == "nt":
+        return "who holds it is not read on Windows"
+    if _posix_holders(d):
+        return "a process holds it"
+    if any(w == r or r in w.parents for w in wts):
+        return "it holds a registered worktree"
+    if _newest_change(d, now - _QUIET_S) >= now - _QUIET_S:
+        return "it changed within 24h"
+    return None
+
+
+def sweep_fleet_scratch(home: str | Path | None = None, *, keep=(), worktrees=None, trash=None,
+                        now: float | None = None) -> dict:
+    """Move through the trash door every top-level dir in the fleet berth whose work is done.
+
+    The berth is the fleet's own (``fleet_scratch_root``), so every dir there is a candidate, a git
+    checkout or not: MEASURED 2026-12-24, six bench trees with no ``.git`` stood there unswept for
+    over 24 h. A dir is LEFT, with its reason, when a process holds it, when it holds a registered
+    worktree, or when anything in it changed within 24 h; a dir in ``keep`` and a loose file are
+    never touched. One dir's failed move is named in ``failed`` and the sweep goes on. Nothing is
+    deleted here. Returns ``{moved: [...], left: [[path, why], ...], failed: [[path, why], ...]}``."""
+    now = time.time() if now is None else now
+    root = fleet_scratch_root(home)
+    out: dict = {"moved": [], "left": [], "failed": []}
+    try:
+        dirs = sorted(e for e in root.iterdir() if not e.is_symlink() and e.is_dir())
+    except OSError:
+        return out
+    kept = {Path(k).resolve() for k in keep}
+    dirs = [d for d in dirs if d.resolve() not in kept]
+    if not dirs:
+        return out
+    wts = [Path(w).resolve() for w in (_registered_worktrees() if worktrees is None else worktrees)]
+    trash = _trash if trash is None else trash
+    for d in dirs:
+        why = _why_left(d, wts, now)
+        if why is not None:
+            out["left"].append([str(d), why])
+            continue
+        try:
+            trash(d)
+        except (OSError, subprocess.CalledProcessError) as e:
+            out["failed"].append([str(d), f"{type(e).__name__}: {e}"])
+            continue
+        out["moved"].append(str(d))
+    return out

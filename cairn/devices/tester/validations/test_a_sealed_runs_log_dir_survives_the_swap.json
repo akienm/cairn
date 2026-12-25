@@ -2,20 +2,20 @@
   {
     "claim": "proof test_a_sealed_runs_log_dir_survives_the_swap.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-24T16:54:40",
+    "date": "2026-12-24T19:43:57",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 2.146,
-      "stdout_tail": ".\n  ok   test_a_sealed_runs_log_line_reads_live_after_the_swap_is_gone\n.\n  ok   test_the_swap_the_run_made_is_still_removed\n                                                                       [100%]\n2 passed in 1.65s",
+      "wall_s": 2.515,
+      "stdout_tail": ".\n  ok   test_a_sealed_runs_log_line_reads_live_after_the_swap_is_gone\n.\n  ok   test_the_swap_the_run_made_is_still_removed\n                                                                       [100%]\n2 passed in 1.86s",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_sealed_runs_log_line_reads_live_after_the_swap_is_gone",
         "test_the_swap_the_run_made_is_still_removed"
       ],
       "teeth_red": [],
-      "test": "test-0c64d76a1267",
+      "test": "test-dc23f49120af",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -34,6 +34,7 @@
           }
         }
       },
+      "snapshot_s": 16.726,
       "conditions": {
         "proof": "d27bf568edb593be946dafbbc35aea424eb2221894fdc29e202603365438f82d",
         "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
@@ -52,8 +53,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-0c64d76a1267",
-      "source_fingerprint": "a941bda4579c946ab7607b672aee4d7105188525efc3e1b33fffeea4aa81e526",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-dc23f49120af",
+      "source_fingerprint": "43194627ca4ea191aa2f12981599449fed93420d4f500a3dc0c60c07361c8444",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -79,31 +80,31 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-4193276-fujuit02/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-53491-c9om8qd5/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 2,
           "paths": [
-            "logs/tester/0/20261224.235429.823669.TesterDevice.run_proof.json",
-            "logs/tester/0/20261224.235430.639826.TesterDevice.run_proof.json"
+            "logs/tester/0/20261225.024346.290033.TesterDevice.run_proof.json",
+            "logs/tester/0/20261225.024347.198171.TesterDevice.run_proof.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 7436717681,
-          "disk_bytes": 7670603776,
-          "entries": 109566,
+          "bytes": 7436726645,
+          "disk_bytes": 7670624256,
+          "entries": 109570,
           "builds": 1,
-          "reuses": 17,
-          "refreshes": 25,
-          "last_refresh_bytes": 2395,
-          "last_refresh_s": 2.261
+          "reuses": 19,
+          "refreshes": 27,
+          "last_refresh_bytes": 2397,
+          "last_refresh_s": 2.296
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-0c64d76a1267/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-dc23f49120af/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

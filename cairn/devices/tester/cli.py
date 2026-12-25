@@ -140,7 +140,10 @@ def _hollow_run(args) -> int:
         return 2
     try:
         finding = measure(args.hollow, repo_root=REPO_ROOT, timeout=args.timeout,
-                          log=(lambda m: None) if args.quiet else print,
+                          # EACH LINE FLUSHED AS IT IS WRITTEN (ticket 3b1b9f8272eb): under nohup
+                          # stdout is a file and block-buffered, so a long hollow's log read empty
+                          # until it returned.
+                          log=(lambda m: None) if args.quiet else (lambda m: print(m, flush=True)),
                           proofs=[str(Path(p).resolve()) for p in proofs] or None,
                           patches=[str(Path(p).resolve())
                                    for p in getattr(args, "revert_patch", None) or []] or None)

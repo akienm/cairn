@@ -2,13 +2,13 @@
   {
     "claim": "proof test_reseal_stages_clean_seals.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-24T17:37:41",
+    "date": "2026-12-24T20:25:12",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.703,
-      "stdout_tail": ".\n  ok   test_a_seal_over_a_clean_closure_is_staged_with_the_journal\n.\n  ok   test_a_seal_over_an_unstaged_change_is_held_out_of_the_commit\n.\n  ok   test_an_untracked_file_in_the_closure_holds_the_seal\n.\n  ok   test_a_red_seal_over_a_clean_closure_is_staged_too\n.\n  ok   test_only_an_outcome_that_wrote_a_seal_is_staged\n.\n  ok   test_the_hook_passes_stage_and_rechecks_the_artifact_door\n.\n  ok   test_the_reseal_stage_flag_hands_its_results_to_the_stager\n.\n  ok   test_a_commit_that_reseals_stages_what_it_rewrote\n                                                                 [100%]\n8 passed in 0.24s",
+      "wall_s": 0.804,
+      "stdout_tail": ".\n  ok   test_a_seal_over_a_clean_closure_is_staged_with_the_journal\n.\n  ok   test_a_seal_over_an_unstaged_change_is_held_out_of_the_commit\n.\n  ok   test_an_untracked_file_in_the_closure_holds_the_seal\n.\n  ok   test_a_red_seal_over_a_clean_closure_is_staged_too\n.\n  ok   test_only_an_outcome_that_wrote_a_seal_is_staged\n.\n  ok   test_the_hook_passes_stage_and_rechecks_the_artifact_door\n.\n  ok   test_the_reseal_stage_flag_hands_its_results_to_the_stager\n.\n  ok   test_a_commit_that_reseals_stages_what_it_rewrote\n                                                                 [100%]\n8 passed in 0.27s",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_seal_over_a_clean_closure_is_staged_with_the_journal",
@@ -21,7 +21,7 @@
         "test_a_commit_that_reseals_stages_what_it_rewrote"
       ],
       "teeth_red": [],
-      "test": "test-5d05134ff686",
+      "test": "test-06404fb44ea9",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -40,6 +40,7 @@
           }
         }
       },
+      "snapshot_s": 16.982,
       "conditions": {
         "proof": "884d5527733d5e7cbb3b097375a362efbd06a020f3497f5705f66935543ae5bd",
         "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
@@ -58,11 +59,11 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-5d05134ff686",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-06404fb44ea9",
       "scans": [
         "cairn/devices/tester/hooks/pre-commit"
       ],
-      "source_fingerprint": "5eee20c9857678b128a28a7f050fd0f5156b2ba1017136f302359db59d8bd0a4",
+      "source_fingerprint": "92909ef5a84dc3898b7d82c614f63ebaca66f2921ff75996701b01e0abdc1249",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/cli.py",
@@ -96,7 +97,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-4193276-armq31mm/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-53491-ww0hd2z1/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -105,19 +106,19 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 7436704835,
-          "disk_bytes": 7670591488,
-          "entries": 109561,
+          "bytes": 7436713772,
+          "disk_bytes": 7670624256,
+          "entries": 109565,
           "builds": 1,
-          "reuses": 27,
+          "reuses": 33,
           "refreshes": 45,
           "last_refresh_bytes": 2397,
-          "last_refresh_s": 2.286
+          "last_refresh_s": 2.361
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-5d05134ff686/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-06404fb44ea9/sealed"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

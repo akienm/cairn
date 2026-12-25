@@ -1150,6 +1150,10 @@ class TesterDevice(BaseDevice):
         # no-contamination guarantee for one unlink (see isolation.check_instance_seal).
         made = swap = None
         before = None
+        # WHAT THE INSTANCE-SPACE COPY COST (ticket 3b1b9f8272eb): cp -a is a true copy on an
+        # ext4/tmpfs host (isolation.py, no reflink), never timed per run until now. 0.0 when
+        # nothing was copied: an inherited outer swap, or no bwrap.
+        snapshot_s = 0.0
         try:
             available, why = bwrap_available()
             if not available:
@@ -1166,7 +1170,9 @@ class TesterDevice(BaseDevice):
                     swap = _INSTANCE_ROOT
                     before = _manifest(swap)
             else:
+                copy_started = time.monotonic()
                 made = snapshot_instance_space()
+                snapshot_s = round(time.monotonic() - copy_started, 3)
                 instance_seal = check_instance_seal(iso, made, str(proof_path.parent))
                 if instance_seal.sealed:
                     swap = made
@@ -1194,6 +1200,7 @@ class TesterDevice(BaseDevice):
                 "test": test,
                 "seal": {"verdict": seal.verdict, "detail": seal.detail},
                 "scratch_sweep": scratch_sweep,
+                "snapshot_s": snapshot_s,
                 # WHAT THIS RUN WAS MEASURED UNDER (ticket f0aad0cd0f56). Rides both the normal
                 # and the timeout branch, so a red at a short timeout says so — the motivating
                 # case. Env values are digests; the eight ratified fields are untouched.

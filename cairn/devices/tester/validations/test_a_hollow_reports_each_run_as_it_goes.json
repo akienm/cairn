@@ -2,22 +2,21 @@
   {
     "claim": "proof test_a_hollow_reports_each_run_as_it_goes.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-24T18:44:16",
+    "date": "2026-12-24T19:01:59",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 3.759,
-      "stdout_tail": "        with open(out, \"w\", encoding=\"utf-8\") as f:\n            proc = subprocess.run([sys.executable, \"-c\", _CHILD, str(_REPO_ROOT), str(out)],\n                                  stdout=f, stderr=subprocess.PIPE, text=True, timeout=120,\n                                  env={k: v for k, v in os.environ.items() if k != \"PYTHONUNBUFFERED\"})\n        assert proc.returncode == 2, (proc.returncode, proc.stderr[-800:])\n        m = re.search(r\"SEEN=(.*)\", proc.stderr)\n        assert m, proc.stderr[-800:]\n        # the line was in the file while measure still ran, not only after it returned\n>       assert \"first line of the hollow\" in m.group(1), m.group(1)\nE       AssertionError: ''\nE       assert 'first line of the hollow' in \"''\"\nE        +  where \"''\" = <built-in method group of re.Match object at 0x7feb4aaafd90>(1)\nE        +    where <built-in method group of re.Match object at 0x7feb4aaafd90> = <re.Match object; span=(21, 28), match=\"SEEN=''\">.group\n\ntest_a_hollow_reports_each_run_as_it_goes.py:162: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_hollow_reports_each_run_as_it_goes.py::test_a_run_record_carries_what_its_instance_copy_cost\nFAILED test_a_hollow_reports_each_run_as_it_goes.py::test_a_hollow_logs_its_plan_then_one_line_per_proof_run\nFAILED test_a_hollow_reports_each_run_as_it_goes.py::test_the_hollow_verbs_lines_reach_a_redirected_file_as_written\n3 failed in 2.00s",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-49220-xx24lw_9 outlived its run under pid 49244 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-49220-xx24lw_9 --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-49220-s5hsxxg0 outlived its run under pid 49269 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
-      "teeth_green": [],
-      "teeth_red": [
+      "returncode": 0,
+      "wall_s": 3.143,
+      "stdout_tail": "cairn/devices/tester/proofs/test_a_hollow_reports_each_run_as_it_goes.py::test_a_run_record_carries_what_its_instance_copy_cost\n  /home/akien/.cairn/venv/lib/python3.14/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but cairn/devices/tester/proofs/test_a_hollow_reports_each_run_as_it_goes.py::test_a_run_record_carries_what_its_instance_copy_cost returned <class 'bool'>.\n  Did you mean to use `assert` instead of `return`?\n  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.\n    warnings.warn(\n\ncairn/devices/tester/proofs/test_a_hollow_reports_each_run_as_it_goes.py::test_a_hollow_logs_its_plan_then_one_line_per_proof_run\n  /home/akien/.cairn/venv/lib/python3.14/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but cairn/devices/tester/proofs/test_a_hollow_reports_each_run_as_it_goes.py::test_a_hollow_logs_its_plan_then_one_line_per_proof_run returned <class 'bool'>.\n  Did you mean to use `assert` instead of `return`?\n  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.\n    warnings.warn(\n\ncairn/devices/tester/proofs/test_a_hollow_reports_each_run_as_it_goes.py::test_the_hollow_verbs_lines_reach_a_redirected_file_as_written\n  /home/akien/.cairn/venv/lib/python3.14/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but cairn/devices/tester/proofs/test_a_hollow_reports_each_run_as_it_goes.py::test_the_hollow_verbs_lines_reach_a_redirected_file_as_written returned <class 'bool'>.\n  Did you mean to use `assert` instead of `return`?\n  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n3 passed, 3 warnings in 1.97s",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-55793-ypn9g5lg outlived its run under pid 55817 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-55793-ypn9g5lg --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-55793-u4bkzfns outlived its run under pid 55843 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "teeth_green": [
         "test_a_run_record_carries_what_its_instance_copy_cost",
         "test_a_hollow_logs_its_plan_then_one_line_per_proof_run",
-        "test_the_hollow_verbs_lines_reach_a_redirected_file_as_written",
-        "test_a_hollow_reports_each_run_as_it_goes"
+        "test_the_hollow_verbs_lines_reach_a_redirected_file_as_written"
       ],
-      "test": "test-b30c8530fdad",
+      "teeth_red": [],
+      "test": "test-aab16d4c652c",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -36,6 +35,7 @@
           }
         }
       },
+      "snapshot_s": 20.907,
       "conditions": {
         "proof": "06f2382bd035bcad7bc4599e293e45bca0c85f8270a5e2da1492a1310dab2ce2",
         "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
@@ -54,8 +54,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b30c8530fdad",
-      "source_fingerprint": "2bbba59350e58902e4a38b7558a0929a2150d0c03369633d9b5468d2e310cafd",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-aab16d4c652c",
+      "source_fingerprint": "3f0df0549ed8ccf30db47a65356d0205f7d537464bc20c256893a5cb377aa6c4",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/cli.py",
@@ -113,45 +113,48 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-49102-mhp_adun/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-53491-sbtlnlix/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 7,
           "paths": [
             "logs/bus.log",
-            "logs/tester/0/20261225.014405.640081.TesterDevice.run_proof.json",
-            "logs/tester/0/20261225.014406.049769.TesterDevice.run_proof.json",
-            "logs/tester/0/runs/test-743128f1af26/stderr.txt",
-            "logs/tester/0/runs/test-743128f1af26/stdout.txt",
-            "logs/tester/0/runs/test-a6bb81c52a70/stderr.txt",
-            "logs/tester/0/runs/test-a6bb81c52a70/stdout.txt"
+            "logs/tester/0/20261225.020149.904024.TesterDevice.run_proof.json",
+            "logs/tester/0/20261225.020150.302917.TesterDevice.run_proof.json",
+            "logs/tester/0/runs/test-3352980f7e06/stderr.txt",
+            "logs/tester/0/runs/test-3352980f7e06/stdout.txt",
+            "logs/tester/0/runs/test-53ef5ff064f9/stderr.txt",
+            "logs/tester/0/runs/test-53ef5ff064f9/stdout.txt"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 7436738044,
+          "bytes": 7436740141,
           "disk_bytes": 7670669312,
           "entries": 109577,
           "builds": 1,
-          "reuses": 0,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "reuses": 4,
+          "refreshes": 7,
+          "last_refresh_bytes": 3230,
+          "last_refresh_s": 2.344
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b30c8530fdad/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-aab16d4c652c/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "06f2382bd035bcad7bc4599e293e45bca0c85f8270a5e2da1492a1310dab2ce2",
         "opened": "2026-12-24T18:44:17",
         "last_red": "2026-12-24T18:44:17",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-a-hollow-reports-each-run-as-it-goes",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-24T19:02:00",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "06f2382bd035bcad7bc4599e293e45bca0c85f8270a5e2da1492a1310dab2ce2"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

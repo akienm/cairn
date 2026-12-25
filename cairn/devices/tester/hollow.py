@@ -1612,6 +1612,35 @@ def measure(ticket_id: str, *, repo_root: Path = REPO_ROOT, commons: Path = COMM
     else:
         _link_dir(beside, commons.resolve())
     depth = {rel: seal_isolation(repo_root / rel) for rel in proofs}
+    # A LONG HOLLOW IS WATCHABLE (ticket 3b1b9f8272eb). Measured 2026-12-23: f942a413f26d's
+    # hollow ran 11:29-16:13 with its log empty until it returned, and the lander checkpointed by
+    # guess. Every proof run below goes through _run, which logs one line as it finishes, and the
+    # bound is logged before the first: each reading reruns every proof (the baseline, a patch or
+    # each written file twice -- whole-file and the hunk retry -- and the subject readings), and a
+    # proof file this build edits is also run on its own, before and after its revert.
+    readings = (len(patches) if patches else 2 * (len(files) + len(cfiles))) \
+        + len(subject_files(proofs, instrument, Path(repo_root))) + len(proofs)
+    own_runs = 0 if patches else 2 * (len(files) + len(cfiles))
+    planned = len(proofs) * (1 + readings) + own_runs
+    runs = [0]
+    log(f"planned: at most {planned} runs ({len(proofs)} proofs x (1 + {readings} readings) "
+        f"+ {own_runs} own-proof runs)")
+
+    def _run(path: Path, isolation: str) -> dict:
+        """One proof run, logged as it finishes with what it cost: its wall and its copy seconds."""
+        record = tester.run_proof(path, sink="none", caller="cairn test --hollow",
+                                  timeout=timeout, isolation=isolation)
+        runs[0] += 1
+        ev = record.get("evidence") or {}
+        try:
+            rel = path.relative_to(wt).as_posix()
+        except ValueError:
+            rel = str(path)
+        log(f"run {runs[0]}/<={planned} {rel}: {len(ev.get('teeth_green') or [])} green "
+            f"{len(ev.get('teeth_red') or [])} red rc={ev.get('returncode')} "
+            f"wall {ev.get('wall_s')}s copy {ev.get('snapshot_s')}s")
+        return record
+
     log(f"worktree {wt} at HEAD {head[:12]}; reverting to pre-build {commit[:12]} ({anchor['anchor_rule']}; BUILDME at {at})")
 
     def run_all() -> tuple[dict[str, set[str]], dict[str, int], dict[str, str]]:
@@ -1642,8 +1671,7 @@ def measure(ticket_id: str, *, repo_root: Path = REPO_ROOT, commons: Path = COMM
                 why_none[rel] = "the proof file does not exist at this commit"
                 continue
             _purge_bytecode(wt)
-            record = tester.run_proof(path, sink="none", caller="cairn test --hollow",
-                                      timeout=timeout, isolation=depth[rel])
+            record = _run(path, depth[rel])
             ev = record["evidence"]
             green[rel] = set(ev.get("teeth_green") or [])
             ran[rel] = len(green[rel]) + len(ev.get("teeth_red") or [])
@@ -1681,8 +1709,7 @@ def measure(ticket_id: str, *, repo_root: Path = REPO_ROOT, commons: Path = COMM
         """The green teeth of one proof file outside the instrument, run in the worktree as it
         stands, at the depth its own seal was taken."""
         _purge_bytecode(wt)
-        record = tester.run_proof(wt / rel, sink="none", caller="cairn test --hollow",
-                                  timeout=timeout, isolation=seal_isolation(repo_root / rel))
+        record = _run(wt / rel, seal_isolation(repo_root / rel))
         return set(record["evidence"].get("teeth_green") or [])
 
     not_run_seen: dict[str, set[str]] = {}

@@ -1,0 +1,129 @@
+[
+  {
+    "claim": "proof test_a_pending_reboot_waits_for_every_session.py passes under python3",
+    "caller": "cairn test",
+    "date": "2026-12-25T14:50:30",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.631,
+      "stdout_tail": "                                   \"verb\": \"reboot_done\", \"body\": {\"host\": \"proofbox\"}})\n>           assert not Path(shim._REBOOT_FLAG).exists() and _ledger(shim) == [], _ledger(shim)\nE           AssertionError: [{'event': 'delivered', 'id': 'msg-20261225T215025-f304d2a4', 'at': '2026-12-25T21:50:25.925432+00:00', 'from': 'syste...ked', 'reason': 'no session named proofbox_cc_0', 'target': 'proofbox_cc_0', 'at': '2026-12-25T21:50:25.925690+00:00'}]\nE           assert (not False and [{'event': 'd...25690+00:00'}] == []\nE            +  where False = exists()\nE            +    where exists = PosixPath('/tmp/cc-reboot-proof-ky03bjii/.cairn/devices/cc/0/reboot_pending.json').exists\nE            +      where PosixPath('/tmp/cc-reboot-proof-ky03bjii/.cairn/devices/cc/0/reboot_pending.json') = Path(PosixPath('/tmp/cc-reboot-proof-ky03bjii/.cairn/devices/cc/0/reboot_pending.json'))\nE            +        where PosixPath('/tmp/cc-reboot-proof-ky03bjii/.cairn/devices/cc/0/reboot_pending.json') = <module 'cairn.devices.cc.shim' from '/home/akien/dev/src/wt-67edff8efd4d/cairn/cairn/devices/cc/shim.py'>._REBOOT_FLAG\nE             \nE             Left contains 2 more items, first extra item: {'event': 'delivered', 'id': 'msg-20261225T215025-f304d2a4', 'at': '2026-12-25T21:50:25.925432+00:00', 'from': 'system_rackmount'}\nE             Use -v to get more diff)\n\ntest_a_pending_reboot_waits_for_every_session.py:214: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_pending_reboot_waits_for_every_session.py::test_a_reboot_notice_raises_the_flag_and_pokes\nFAILED test_a_pending_reboot_waits_for_every_session.py::test_mailcheck_names_the_pending_reboot\nFAILED test_a_pending_reboot_waits_for_every_session.py::test_reboot_ready_marks_a_known_session\nFAILED test_a_pending_reboot_waits_for_every_session.py::test_readiness_is_answered_over_the_bus\nFAILED test_a_pending_reboot_waits_for_every_session.py::test_reboot_done_drops_the_flag\n5 failed in 0.21s",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "test_a_reboot_notice_raises_the_flag_and_pokes",
+        "test_mailcheck_names_the_pending_reboot",
+        "test_reboot_ready_marks_a_known_session",
+        "test_readiness_is_answered_over_the_bus",
+        "test_reboot_done_drops_the_flag",
+        "test_a_pending_reboot_waits_for_every_session"
+      ],
+      "test": "test-bbe7751516f6",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "snapshot_s": 347.34,
+      "conditions": {
+        "proof": "f4938fae4d50632413dff75fb06e6f36178267fc1695569dea57ce41787b0ea3",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "9c727036f786",
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [
+        {
+          "pid": 460632,
+          "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
+          "signal": "TERM"
+        }
+      ],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-bbe7751516f6",
+      "source_fingerprint": "e5f257593cc981834141cd5731bee7a7e97862625e56d30b779629b5cb88f8ac",
+      "fingerprint_closure": [
+        "cairn/devices/cc/__init__.py",
+        "cairn/devices/cc/proofs/test_a_pending_reboot_waits_for_every_session.py",
+        "cairn/devices/cc/shim.py"
+      ],
+      "reached": {
+        "cairn/devices/cairn": "03f41cf5faa2e12e0ede9b1c5ca1ee47c1b5880fb7b5213f6b5671d6c8a955ce",
+        "cairn/devices/cairn/machines/ground_loop": "05e5693d95d42d9a0a6460d656f12895aae55b3273bffb616e885e8fec5cd2a4",
+        "cairn/devices/recovery/tools/house_root": "025c8f21d811e32a8cc9a01d3b3a1a72ec3c690a94680a48832f99b19460b53f",
+        "cairn/devices/tester": "36e1ec80e77ee9e11a3545a6ac7f9a3c02ebbb8d64b67cf82b5e6c10b4f7809e",
+        "cairn/tools/base": "419b1614c7ff5585af8283d3d4edf662c61b8da3c53ff9a1c61b2829a39b4a54",
+        "cairn/tools/bus_client": "d37afa733e675f5bbcc51a8d6bcd7db1edc29b6615f1f3ab060bf15437b2f043",
+        "cairn/tools/proof_coverage": "1843d777ded120af0f2ec4534dbf5bfc3edc60cc924c7ac05aa58ab88567f400",
+        "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
+        "cairn/tools/system_word": "22f91fca08f330e15520f21701ababeba95793cefcdf199477cb25f2e9d450f0",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-454030-msk05tya/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 4,
+          "paths": [
+            "devices/cairn/0/machines/ground_loop/beat.json",
+            "devices/cairn/0/machines/ground_loop/flags/COMMAND_DO_NOT_RESTART.flag",
+            "devices/cairn/0/machines/ground_loop/flags/COMMAND_EXIT.flag",
+            "logs/ground_loop_nohup.log"
+          ],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 6215132340,
+          "disk_bytes": 6339842048,
+          "entries": 53642,
+          "builds": 1,
+          "reuses": 0,
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-bbe7751516f6/sealed"
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "red",
+          "source_fingerprint": "e5f257593cc981834141cd5731bee7a7e97862625e56d30b779629b5cb88f8ac",
+          "date": "2026-12-25T14:50:30"
+        }
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

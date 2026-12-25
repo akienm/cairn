@@ -103,6 +103,14 @@ def tls_dir() -> Path:
     return Path(env).expanduser() if env else _live_home() / "tls"
 
 
+def live_home() -> Path:
+    """The box's own bus home, whatever ``HOME`` or ``CAIRN_BUS_HOME`` say: the public name for
+    ``_live_home``'s reading (ticket 483c8f723d8b). A scratch bus that must wake a part through
+    the box's own bus (db_domain waking the database proxy) asks here, never at ``bus_home()``,
+    which answers the scratch home the caller set."""
+    return _live_home()
+
+
 def _live_home() -> Path:
     """The instance's own bus home, read from the account's home directory in the password
     database — never from ``HOME``, which a proof points at a scratch folder. Windows has no

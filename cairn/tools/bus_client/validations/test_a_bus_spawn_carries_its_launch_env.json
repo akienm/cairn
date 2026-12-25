@@ -2,13 +2,13 @@
   {
     "claim": "proof test_a_bus_spawn_carries_its_launch_env.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-23T08:47:25",
+    "date": "2026-12-24T22:16:36",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.414,
-      "stdout_tail": ".\n  ok   test_the_popen_spawns_hand_the_launch_env\n.\n  ok   test_the_unit_spawn_sets_every_launch_key\n.\n  ok   test_a_remote_bus_hands_its_env_to_the_lazy_start\n                                                                      [100%]\n3 passed in 0.05s",
+      "wall_s": 0.45,
+      "stdout_tail": ".\n  ok   test_the_popen_spawns_hand_the_launch_env\n.\n  ok   test_the_unit_spawn_sets_every_launch_key\n.\n  ok   test_a_remote_bus_hands_its_env_to_the_lazy_start\n                                                                      [100%]\n3 passed in 0.04s",
       "stderr_tail": "",
       "teeth_green": [
         "test_the_popen_spawns_hand_the_launch_env",
@@ -16,7 +16,7 @@
         "test_a_remote_bus_hands_its_env_to_the_lazy_start"
       ],
       "teeth_red": [],
-      "test": "test-90a1158e74dd",
+      "test": "test-fad6208cea9b",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -35,6 +35,7 @@
           }
         }
       },
+      "snapshot_s": 15.611,
       "conditions": {
         "proof": "148c51b12dc43012920fd93c01c4da0a12ab3e27d653584816815ef09e7b5b85",
         "fixtures": null,
@@ -42,13 +43,19 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-90a1158e74dd",
-      "source_fingerprint": "9192842cd2cae60d6b7ac6b55099e1238f00c59d1fc76b26a9d8aa64541328be",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-fad6208cea9b",
+      "source_fingerprint": "c83a20a24231f94940627d2d67e07870a086f5fc89a3e472701fba2f2390c19d",
       "fingerprint_closure": [
         "cairn/tools/bus_client/__init__.py",
         "cairn/tools/bus_client/bus_client.py",
@@ -57,17 +64,17 @@
       ],
       "reached": {
         "cairn/devices/recovery/tools/house_root": "025c8f21d811e32a8cc9a01d3b3a1a72ec3c690a94680a48832f99b19460b53f",
-        "cairn/devices/tester": "880200f7cb75b6ac69256d6d09cd2beacb5db91a6fd96249ca2518dfcef62863",
-        "cairn/tools/base": "f1b10ae9a3f5d5ae4eb2994234f78643a9c94413a17cc8070ccd7c46813bb281",
+        "cairn/devices/tester": "ecc97c9d61a98ecba710b184f396f372b7f18cee0e23d2cc9ea32caf12194f79",
+        "cairn/tools/base": "419b1614c7ff5585af8283d3d4edf662c61b8da3c53ff9a1c61b2829a39b4a54",
         "cairn/tools/proof_coverage": "1843d777ded120af0f2ec4534dbf5bfc3edc60cc924c7ac05aa58ab88567f400",
         "cairn/tools/scratch": "4050e9cc53a673aba185ecefba157d4dccc4a649e696a4a4e36f5e35ece68189",
-        "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
+        "cairn/tools/system_word": "22f91fca08f330e15520f21701ababeba95793cefcdf199477cb25f2e9d450f0",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3136326-fwu01t_u/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-131135-y5biulk_/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -78,87 +85,26 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 1938206869,
-          "disk_bytes": 2171789312,
-          "entries": 109418,
+          "bytes": 6106990414,
+          "disk_bytes": 6223921152,
+          "entries": 49668,
           "builds": 1,
-          "reuses": 585,
-          "refreshes": 357,
-          "last_refresh_bytes": 2401,
-          "last_refresh_s": 2.724
+          "reuses": 1,
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-90a1158e74dd/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-fad6208cea9b/sealed"
       },
-      "hollow": {
+      "hollow_voided": {
         "0c2c3f53c2be": {
-          "cairn/tools/inspect_wire/inspect_wire.py": [
-            "test_ask_answers_from_another_process_and_never_imports_her_shim",
-            "test_every_allow_listed_judge_answers_as_the_direct_call",
-            "test_inspect_wire_is_a_plain_tool_and_the_old_address_is_gone",
-            "test_launch_names_every_root_by_environment_and_fixture_is_gone"
-          ],
-          "cairn/tools/inspect_wire/intention+why.json": {
-            "notified": "n-e0b04b1cc887"
-          },
-          "cairn/devices/codemother/machines/build_inspector/inspector.py": [
-            "test_ask_answers_from_another_process_and_never_imports_her_shim",
-            "test_every_allow_listed_judge_answers_as_the_direct_call",
-            "test_inspect_wire_is_a_plain_tool_and_the_old_address_is_gone",
-            "test_launch_names_every_root_by_environment_and_fixture_is_gone"
-          ],
-          "cairn/devices/cairn/tools/scratch_bus/intention+why.json": {
-            "notified": "n-6563e945d7bd"
-          },
-          "cairn/devices/cairn/tools/scratch_bus/scratch_bus.py": [
-            "test_a_launched_device_is_held_by_a_bus_process_with_its_env",
-            "test_ask_answers_from_another_process_and_never_imports_her_shim"
-          ],
-          "cairn/devices/codemother/shim.py": [
-            "test_ask_answers_from_another_process_and_never_imports_her_shim",
-            "test_every_allow_listed_judge_answers_as_the_direct_call",
-            "test_inspect_wire_is_a_plain_tool_and_the_old_address_is_gone"
-          ],
-          "cairn/tools/base/proofs/test_the_crossing_asks_the_inspector_over_the_bus.py": [
-            "test_inspect_wire_is_a_plain_tool_and_the_old_address_is_gone",
-            "cairn/tools/base/proofs/test_the_crossing_asks_the_inspector_over_the_bus.py::test_a_crossing_over_the_bus_reaches_the_verdict_it_reached_before",
-            "cairn/tools/base/proofs/test_the_crossing_asks_the_inspector_over_the_bus.py::test_no_code_site_imports_the_inspector",
-            "cairn/tools/base/proofs/test_the_crossing_asks_the_inspector_over_the_bus.py::test_with_codemother_absent_the_crossing_refuses_and_moves_nothing"
-          ],
-          "cairn/tools/base/transitions.py": [
-            "test_inspect_wire_is_a_plain_tool_and_the_old_address_is_gone"
-          ],
-          "cairn/tools/bus_client/remote.py": [
-            "test_a_launched_device_is_held_by_a_bus_process_with_its_env",
-            "test_a_remote_bus_hands_its_env_to_the_lazy_start",
-            "test_ask_answers_from_another_process_and_never_imports_her_shim",
-            "test_the_popen_spawns_hand_the_launch_env",
-            "test_the_unit_spawn_sets_every_launch_key"
-          ],
-          "cairn/tools/inspect_wire/__init__.py": {
-            "notified": "n-715a5a6a5a97"
-          },
-          "cairn/tools/scratch/scratch.py": [
-            "test_a_child_on_the_account_home_is_not_scratch",
-            "test_a_launched_device_is_held_by_a_bus_process_with_its_env",
-            "test_a_scratch_home_child_knows_it_and_still_finds_the_account_home"
-          ]
+          "seal_fingerprint": "9192842cd2cae60d6b7ac6b55099e1238f00c59d1fc76b26a9d8aa64541328be",
+          "reading_fingerprint": "9192842cd2cae60d6b7ac6b55099e1238f00c59d1fc76b26a9d8aa64541328be",
+          "new_fingerprint": "c83a20a24231f94940627d2d67e07870a086f5fc89a3e472701fba2f2390c19d"
         }
-      },
-      "hollow_anchor": {
-        "0c2c3f53c2be": {
-          "anchor_rule": "first-build-commit",
-          "anchor_journal": "090640e99b1de5b59354ba11cab2240d82d0c3ef",
-          "anchor_first_build": "d839314f7325833e4c34c5d79c3242dafda71692",
-          "commit": "86d474925f4d32d73e9bf16f03145bdf89465aa8",
-          "verdict": "green",
-          "reasons": []
-        }
-      },
-      "hollow_fingerprint": {
-        "0c2c3f53c2be": "9192842cd2cae60d6b7ac6b55099e1238f00c59d1fc76b26a9d8aa64541328be"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

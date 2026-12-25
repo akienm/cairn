@@ -14914,5 +14914,99 @@
     "fingerprint": "84143c29a6ec748ff73e099d7bd33760e088d302dc51611d5813f2e1919608db",
     "at": "2026-12-25T08:18:54",
     "seq": 38
+  },
+  {
+    "from": "PROVED",
+    "to": "FIXME",
+    "standing": "FIXME",
+    "workflow": "code-seam@v2: THINKME -> TICKETME -> [FIXME:waiting] -> BUILDME -> PROVEME -> PROVED",
+    "direction": "back",
+    "severity": 3,
+    "entry_gate": "not_applicable",
+    "proved": [
+      {
+        "identity": "the_target_is_in_the_vocabulary",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_rules",
+        "expected": "'FIXME' in the code-seam@v2 vocabulary",
+        "actual": "'FIXME' in the code-seam@v2 vocabulary",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_rules",
+        "values": {
+          "target": "FIXME",
+          "vocabulary": [
+            "THINKME",
+            "TICKETME",
+            "FIXME",
+            "BUILDME",
+            "PROVEME",
+            "PROVED"
+          ],
+          "dispositions": [
+            "DROPPED",
+            "RETIRED",
+            "SUPERSEDED"
+          ]
+        }
+      },
+      {
+        "identity": "the_crossing_moves_the_cursor",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_rules",
+        "expected": "PROVED -> FIXME moves the cursor off position 5",
+        "actual": "PROVED -> FIXME moves the cursor off position 5",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_rules",
+        "values": {
+          "target": "FIXME",
+          "cursor": 5,
+          "resolved": 2
+        }
+      },
+      {
+        "identity": "the_crossing_is_a_legal_edge",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_rules",
+        "expected": "PROVED -> FIXME",
+        "actual": "PROVED -> FIXME",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_rules",
+        "values": {
+          "target": "FIXME",
+          "legal_from_here": [
+            "BUILDME",
+            "FIXME",
+            "PROVEME",
+            "SUPERSEDED",
+            "THINKME",
+            "TICKETME"
+          ],
+          "direction": "back"
+        }
+      },
+      {
+        "identity": "crossing_lands_on_main",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::_on_main_gate",
+        "expected": "the repo holding 'validation_store' stands on main",
+        "actual": "the repo holding 'validation_store' stands on main",
+        "fatality": "none",
+        "source": "transitions._on_main_gate",
+        "values": {
+          "component": "validation_store",
+          "repo": "/home/akien/dev/src/cairn"
+        }
+      }
+    ],
+    "checks_proved": 4,
+    "ticket": "9319e731c0b7",
+    "actor": "CC",
+    "why": "reopened (orchestrator for Akien, 2026-12-25): e78aa984b merged platform/platforms into the caller's evidence inside persist_validation, breaking the door's round-trip contract; test_tester.py and test_validation_store.py are red on main 27014d9ec (measured during 93d9's reseal). The merge moves to the sealer: the store exposes with_platform_verdicts, the tester calls it before the door, the door persists verbatim",
+    "missing": [
+      "the per-platform merge ran inside persist_validation and decorated the caller's evidence; it belongs to the sealer (outline 9.4.2.3.3.1), and the door must persist the caller's evidence unchanged"
+    ],
+    "fingerprint": "6a3839f0e16ae6477e484605e2e3cb49a069697263c950e625c916cb7b33f7e8",
+    "at": "2026-12-25T10:28:58",
+    "seq": 39
   }
 ]

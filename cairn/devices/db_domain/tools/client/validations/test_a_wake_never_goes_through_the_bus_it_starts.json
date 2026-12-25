@@ -1,21 +1,21 @@
 [
   {
     "claim": "proof test_a_wake_never_goes_through_the_bus_it_starts.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-25T07:24:19",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-25T07:34:05",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 60.395,
-      "stdout_tail": "FAIL test_the_wake_asks_the_boxs_own_bus_and_marks_only_the_child: AssertionError: ensure_bus was asked for None, want the box's own bus home '/home/akien/.cairn/devices/cairn/machines/bus/0' (scratch /tmp/testing-446698ddf0ee-scratch.4026531836-239111-jmyleu8i)\nFAIL test_a_dial_inside_the_wake_chain_raises_naming_the_loop: AssertionError: the refusal does not name the loop (marker CAIRN_DB_WAKE_FROM, pid 4242): 'connection to server at \"127.0.0.1\", port 5432 failed: Connection refused\\n\\tIs the server running on that host and accepting TCP/IP connections? — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)'",
+      "returncode": 0,
+      "wall_s": 0.185,
+      "stdout_tail": "the wake asked the box's own bus and marked only the bus it would start\nPASS test_the_wake_asks_the_boxs_own_bus_and_marks_only_the_child\na dial inside the wake chain raised naming the loop and started no bus\nPASS test_a_dial_inside_the_wake_chain_raises_naming_the_loop",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_the_wake_asks_the_boxs_own_bus_and_marks_only_the_child",
         "test_a_dial_inside_the_wake_chain_raises_naming_the_loop"
       ],
-      "test": "test-2a8b0d076903",
+      "teeth_red": [],
+      "test": "test-8d64424e8238",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -34,7 +34,7 @@
           }
         }
       },
-      "snapshot_s": 116.045,
+      "snapshot_s": 14.552,
       "conditions": {
         "proof": "d287d123eb38577355a17d24de2685fabaa41909f1068e34e7088a575e628590",
         "fixtures": null,
@@ -48,14 +48,13 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2a8b0d076903",
-      "source_fingerprint": "e4ed4ee21312820c2a04fc75c8ba4b1012eec6bc982507fb3acff92b2dd53fd7",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8d64424e8238",
+      "source_fingerprint": "70dd822ffbd174b90d7c9df6a0834261e21abe95691b46515f6d0d525dceac81",
       "fingerprint_closure": [
         "cairn/devices/db_domain/tools/client/__init__.py",
         "cairn/devices/db_domain/tools/client/proofs/test_a_wake_never_goes_through_the_bus_it_starts.py",
@@ -73,7 +72,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-238038-7h1ww3px/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-243099-lp91kndj/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -82,26 +81,32 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 6107037767,
-          "disk_bytes": 6224007168,
-          "entries": 49685,
+          "bytes": 6214825007,
+          "disk_bytes": 6339436544,
+          "entries": 53597,
           "builds": 1,
-          "reuses": 0,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "reuses": 5,
+          "refreshes": 2,
+          "last_refresh_bytes": 2399,
+          "last_refresh_s": 1.033
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2a8b0d076903/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8d64424e8238/sealed"
+      },
+      "conditions_moved": {
+        "notified": "n-6d350bc0636c",
+        "changed": [
+          "env"
+        ]
       },
       "platform": "linux",
       "platforms": {
         "linux": {
-          "verdict": "red",
-          "source_fingerprint": "e4ed4ee21312820c2a04fc75c8ba4b1012eec6bc982507fb3acff92b2dd53fd7",
-          "date": "2026-12-25T07:24:19"
+          "verdict": "green",
+          "source_fingerprint": "70dd822ffbd174b90d7c9df6a0834261e21abe95691b46515f6d0d525dceac81",
+          "date": "2026-12-25T07:34:05"
         }
       }
     },

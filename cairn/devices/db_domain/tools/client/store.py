@@ -160,11 +160,27 @@ def _refused(exc: Exception) -> bool:
     return "connection refused" in str(exc).lower()
 
 
+# A wake goes through the box's own bus, and marks the bus it may start (ticket 446698ddf0ee).
+# Measured 2026-12-24 on akienlivingroom: a scratch bus's own startup dialed, was refused, and
+# woke through ensure_bus at the SAME scratch home; it was a bus starting itself, and 7 buses
+# spawned in 14 s. The marker rides only the started bus's env, never this process's: a dial
+# that inherits it is inside the chain it would start, so the wake raises at once naming the loop.
+_WAKE_MARK = "CAIRN_DB_WAKE_FROM"
+
+
 def _wake_proxy() -> None:
-    """Ask the bus to start the database proxy. Raises naming why when the wake fails."""
+    """Ask the box's own bus to start the database proxy. Raises naming why when the wake fails,
+    and at once when this process is a bus some wake started (the wake would wake itself)."""
+    started_by = os.environ.get(_WAKE_MARK)
+    if started_by:
+        raise RuntimeError(
+            f"this process runs inside a bus that pid {started_by} started to wake the database "
+            f"proxy ({_WAKE_MARK}={started_by}), and the proxy at {_TCP_HOST}:{_TCP_PORT} is down; "
+            "waking again from here would start a bus to wake itself (a loop)")
     from cairn.tools.bus_client import remote   # at call time: the bus is optional to a socket box
-    remote.ensure_bus()
-    reply = remote.RemoteBus().verbs(_PROXY_SHIM, ["start"])
+    home = remote.live_home()
+    remote.ensure_bus(home, env={**os.environ, _WAKE_MARK: str(os.getpid())})
+    reply = remote.RemoteBus(home).verbs(_PROXY_SHIM, ["start"])
     if not isinstance(reply, dict) or reply.get("exit") != 0:
         said = reply.get("text") if isinstance(reply, dict) else reply
         raise RuntimeError(f"the bus answered start on {_PROXY_SHIM} with {said!r}")

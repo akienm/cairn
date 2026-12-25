@@ -64,6 +64,7 @@ from pathlib import Path
 
 from cairn.tools.base.probe import Probe
 from cairn.tools.base.device import BaseDevice
+from cairn.tools.base.diagnostic import DiagnosticBase
 from cairn.tools.base.shim import BaseShim
 
 
@@ -136,7 +137,7 @@ _FINISHED = re.compile(r"^Finished (\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})\b.*?ove
                        re.MULTILINE)
 
 
-class _Host:
+class _Host(DiagnosticBase):
     """The real host reader: the one place the sleep touches this box's files. Injected in
     proofs (no proof reads, updates or reboots the real host)."""
 

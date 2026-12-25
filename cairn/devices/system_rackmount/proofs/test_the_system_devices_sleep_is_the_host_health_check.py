@@ -18,7 +18,6 @@ from __future__ import annotations
 
 import json
 import sys
-import tempfile
 from datetime import datetime
 from pathlib import Path
 
@@ -26,6 +25,7 @@ _REPO_ROOT = Path(__file__).resolve().parents[4]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
+from cairn.tools.scratch.scratch import scratch_dir  # noqa: E402
 from cairn.devices.system_rackmount.rackmount import (  # noqa: E402
     SystemRackmountDevice, SystemRackmountShim)
 
@@ -37,9 +37,8 @@ PROVES = {"52c245af0adc": {
     "5": "test_the_token_is_answered_with_every_step_even_when_one_raises",
 }}
 
-# Measured wall on akienyoga9i 2026-12-25, unsealed (no bwrap on Windows): 3.9 s for all
-# five, interpreter start included; x1.5.
-PROOF_TIMEOUT_S = 6
+# Measured wall on akienyoga9i 2026-12-25: well under 2 s for all five; x1.5 floored at 30 s.
+PROOF_TIMEOUT_S = 30
 
 HOST = "fixturebox"
 NOW = datetime(2026, 12, 25, 23, 30, 0)
@@ -89,7 +88,7 @@ def _ok_log(when="2026-12-25 06:00:22", overall="SUCCESS"):
 def _commons(seams: dict[str, bool]) -> Path:
     """A fixture commons root: one host-seam intention per name (verify.command declared),
     plus one concept-piece that must never be run."""
-    root = Path(tempfile.mkdtemp(prefix="sleep52c2-"))
+    root = Path(scratch_dir("sleep52c2-"))
     d = root / "intentions-not-beside-code"
     d.mkdir()
     for name in seams:

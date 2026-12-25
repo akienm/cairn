@@ -28628,5 +28628,100 @@
     "fingerprint": "75cafe79c05d496f255a950adc1c49c8a6edbe4bcaa3fd9b5fcf6f21d7834cb9",
     "at": "2026-12-22T07:08:45",
     "seq": 59
+  },
+  {
+    "from": "PROVED",
+    "to": "FIXME",
+    "standing": "FIXME",
+    "workflow": "code-seam@v2: THINKME -> TICKETME -> [FIXME:waiting] -> BUILDME -> PROVEME -> PROVED",
+    "direction": "back",
+    "severity": 3,
+    "entry_gate": "not_applicable",
+    "proved": [
+      {
+        "identity": "the_target_is_in_the_vocabulary",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_rules",
+        "expected": "'FIXME' in the code-seam@v2 vocabulary",
+        "actual": "'FIXME' in the code-seam@v2 vocabulary",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_rules",
+        "values": {
+          "target": "FIXME",
+          "vocabulary": [
+            "THINKME",
+            "TICKETME",
+            "FIXME",
+            "BUILDME",
+            "PROVEME",
+            "PROVED"
+          ],
+          "dispositions": [
+            "DROPPED",
+            "RETIRED",
+            "SUPERSEDED"
+          ]
+        }
+      },
+      {
+        "identity": "the_crossing_moves_the_cursor",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_rules",
+        "expected": "PROVED -> FIXME moves the cursor off position 5",
+        "actual": "PROVED -> FIXME moves the cursor off position 5",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_rules",
+        "values": {
+          "target": "FIXME",
+          "cursor": 5,
+          "resolved": 2
+        }
+      },
+      {
+        "identity": "the_crossing_is_a_legal_edge",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::inspect_rules",
+        "expected": "PROVED -> FIXME",
+        "actual": "PROVED -> FIXME",
+        "fatality": "none",
+        "source": "build_inspector.inspector.crossing_rules",
+        "values": {
+          "target": "FIXME",
+          "legal_from_here": [
+            "BUILDME",
+            "FIXME",
+            "PROVEME",
+            "SUPERSEDED",
+            "THINKME",
+            "TICKETME"
+          ],
+          "direction": "back"
+        }
+      },
+      {
+        "identity": "crossing_lands_on_main",
+        "location": "cairn/tools/base/transitions.py",
+        "code": "transitions.py::_on_main_gate",
+        "expected": "the repo holding 'scratch' stands on main",
+        "actual": "the repo holding 'scratch' stands on main",
+        "fatality": "none",
+        "source": "transitions._on_main_gate",
+        "values": {
+          "component": "scratch",
+          "repo": "/home/akien/dev/src/cairn"
+        }
+      }
+    ],
+    "checks_proved": 4,
+    "ticket": "d87f262cbb99",
+    "actor": "CC",
+    "why": "Measured 2026-12-24 on akiendelllinux: six bench trees from 12-22 07:47-08:29 (~/.cairn/devices/cc/0/tools/scratch/0/work/m00b9, m00b9L, m00b9P, m00b9same, m00b9sameb, m00b9twob) stood unswept for over 24h in the fleet berth. They reded test_installer_lives_in_recovery's tooth_instance_space_carries_no_old_path on f3b7c7a87980 until moved by hand to ~/.fleet-scratch-held/2026-12-24/. Outline 17.21, named by outcome 5, says scratch the door does not clean is swept once quiet for 24h. The fix extends sweep_strays and its caller within cairn/tools/scratch; no new mechanism (orchestrator 12-24).",
+    "missing": [
+      "stray_checkouts/sweep_strays see only containers holding a cairn or CairnCommons .git; a non-git bench copy in the fleet berth is never named",
+      "no caller runs sweep_strays over the fleet berth ~/.cairn/devices/cc/0/tools/scratch/0/work; outline 17.21 says scratch quiet 24h is swept"
+    ],
+    "fingerprint": "9e8730c95f2a6aa105ec65a946a1dd21162a6b714f255ed1bd4cd35e29a5ef01",
+    "at": "2026-12-24T22:38:20",
+    "seq": 60
   }
 ]

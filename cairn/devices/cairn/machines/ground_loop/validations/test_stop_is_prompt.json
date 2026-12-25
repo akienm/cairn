@@ -1,25 +1,24 @@
 [
   {
     "claim": "proof test_stop_is_prompt.py passes under python3.exe",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-24T21:34:05",
+    "caller": "cairn test",
+    "date": "2026-12-24T22:19:40",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 1.8,
-      "stdout_tail": "the loop's stop costs the beat in flight, not the cadence\n  ok   the fixture loop completed a beat and is now in its cadence sleep  — beats=1 exited=None\n  ok   it is still alive to be signalled (not a runner that exited early)\n  ok   SIGTERM in the sleep exits under 30s (cadence is 60s)  — 0.01s\n  ok   the bound is derived from the runner's cadence, not written here  — BOUND_S=30.0 CADENCE_S=60.0\n  RED  the stop was clean, not a crash  — rc=1\n\nRED — 1 failure(s):\n  - the stop was clean, not a crash: rc=1",
+      "returncode": 0,
+      "wall_s": 3.702,
+      "stdout_tail": "the loop's stop costs the beat in flight, not the cadence\n  ok   the fixture loop completed a beat and is now in its cadence sleep  — beats=1 exited=None\n  ok   it is still alive to be signalled (not a runner that exited early)\n  ok   COMMAND_EXIT in the sleep stops the loop inside one cadence, one beat and a margin  — took 1.87s, bound 6.5s (fixture cadence 3s + first beat 0.5s + margin)\n  ok   the bound is derived from the fixture's cadence and its measured beat, not written here  — bound=6.55 FIXTURE_CADENCE_S=3.0 CADENCE_S=60.0\n  ok   the flag stop was clean, exit code 0 (outline 5.6.4.2)  — rc=0\n\nGREEN — the flag stops the loop clean inside one cadence and a beat.",
       "stderr_tail": "",
       "teeth_green": [
         "the fixture loop completed a beat and is now in its cadence sleep  — beats=1 exited=None",
         "it is still alive to be signalled (not a runner that exited early)",
-        "SIGTERM in the sleep exits under 30s (cadence is 60s)  — 0.01s",
-        "the bound is derived from the runner's cadence, not written here  — BOUND_S=30.0 CADENCE_S=60.0"
+        "COMMAND_EXIT in the sleep stops the loop inside one cadence, one beat and a margin  — took 1.87s, bound 6.5s (fixture cadence 3s + first beat 0.5s + margin)",
+        "the bound is derived from the fixture's cadence and its measured beat, not written here  — bound=6.55 FIXTURE_CADENCE_S=3.0 CADENCE_S=60.0",
+        "the flag stop was clean, exit code 0 (outline 5.6.4.2)  — rc=0"
       ],
-      "teeth_red": [
-        "the stop was clean, not a crash  — rc=1"
-      ],
-      "test": "test-cd197829567f",
+      "teeth_red": [],
+      "test": "test-4b981553f3d5",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -29,22 +28,23 @@
         "tables": [],
         "databases": {
           "cairn": {
-            "error": "cairn: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
+            "error": "cairn: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — and waking the database proxy failed: the live bus at C:\\Users\\akien\\.cairn\\devices\\cairn\\machines\\bus\\0 belongs to the house checkout C:\\automation\\local\\cairn; this client runs from C:\\automation\\local\\wt-68e1\\cairn, a different checkout, so it starts no bus there. Run it against its own bus: CAIRN_BUS_HOME=<scratch home>"
           },
           "cairn_testing": {
             "error": "cairn_testing: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
           }
         },
-        "error": "cairn: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim); cairn_testing: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
+        "error": "cairn: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — and waking the database proxy failed: the live bus at C:\\Users\\akien\\.cairn\\devices\\cairn\\machines\\bus\\0 belongs to the house checkout C:\\automation\\local\\cairn; this client runs from C:\\automation\\local\\wt-68e1\\cairn, a different checkout, so it starts no bus there. Run it against its own bus: CAIRN_BUS_HOME=<scratch home>; cairn_testing: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
       },
       "conditions": {
-        "proof": "d7ad4c971118fbd1522ee1ad46b080951b90b9ee8371e2cda34bbd4689f6d628",
+        "proof": "6d18abaa39c1dbf9c1b0f8c6ab9ee02da29a59875390233c6f443f1bd5bba46b",
         "fixtures": null,
         "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
         "isolation": "none seal=open instance-seal=indeterminate",
         "timeout": 120,
         "env": {
           "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_TESTER_CALLER_CWD": "de9a82669110",
           "CAIRN_USER": "836de6cab5e5",
           "CAIRN_VENV": "401de015ec34"
         }
@@ -56,8 +56,8 @@
         }
       ],
       "returns": [],
-      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-cd197829567f",
-      "source_fingerprint": "75d86b1b5cf53659859fe8cabe726ef3a097ebd5f432716401275a2fc9a6e86b",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-4b981553f3d5",
+      "source_fingerprint": "812fb1f4ea84ed018e26030c70744efee7e3684413fbf75ba3d9d0ea4e4d4d59",
       "fingerprint_closure": [
         "cairn/devices/cairn/machines/ground_loop/__init__.py",
         "cairn/devices/cairn/machines/ground_loop/__main__.py",
@@ -89,14 +89,25 @@
         "carried": [],
         "skipped": "this run made no swap"
       },
-      "reseal_ladder": {
+      "reseal_ruling": "68e133b509f8",
+      "reseal_closed": {
         "proof_sha256": "d7ad4c971118fbd1522ee1ad46b080951b90b9ee8371e2cda34bbd4689f6d628",
         "opened": "2026-12-24T21:34:05",
         "last_red": "2026-12-24T21:34:05",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-cairn-machines-ground-loop-proofs-test-stop-is-prompt",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-24T22:19:40",
+        "closed_by": "cairn test --seal",
+        "closed_proof_sha256": "6d18abaa39c1dbf9c1b0f8c6ab9ee02da29a59875390233c6f443f1bd5bba46b"
+      },
+      "conditions_moved": {
+        "notified": "n-08ef7fb131e0",
+        "changed": [
+          "env",
+          "proof"
+        ]
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

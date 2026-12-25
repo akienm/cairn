@@ -101,18 +101,34 @@ def test_on_windows_the_listener_owns_no_python_exe_no_conhost_and_no_visible_co
         needle = f"--port {port}"
         seen_visible: set[int] = set()
         tree: list[dict] = []
+        up = False
+        log_path = Path(d) / "pulse.log"
         try:
-            end = time.monotonic() + 8
-            while time.monotonic() < end:
+            # Poll until the listener is LISTENING, not merely present: a listener that starts and
+            # dies on import can be caught in one tree poll and read green over a dead server
+            # (measured 2026-12-24 on akienlivingroom: venv without uvicorn, red 4 of 5, one green).
+            # Time to listen measured the same night from the house checkout: 7.9 s, 6.5 s, 0.8 s
+            # (n=3), so the old fixed 8 s window sat on the edge; the cap is 30 s, well over 1.5x.
+            # Tree and visible consoles are sampled across the whole span and ~2 s after it is up.
+            deadline = time.monotonic() + 30
+            settle_until = None
+            while time.monotonic() < deadline:
                 time.sleep(0.15)
                 tree = _tree(needle) or tree
                 seen_visible |= _visible_console_pids() & {p["pid"] for p in tree}
+                if settle_until is None and pulse.listening(port):
+                    up = True
+                    settle_until = time.monotonic() + 2
+                if settle_until is not None and time.monotonic() >= settle_until:
+                    break
+            log_tail = log_path.read_text(errors="replace")[-600:] if log_path.exists() else "(no pulse.log)"
         finally:
             for p in tree:
                 subprocess.run(["taskkill", "/F", "/PID", str(p["pid"])], capture_output=True,
                                creationflags=0x08000000)
     names = sorted({p["name"] for p in tree})
-    assert tree, f"no listener process was seen: {res}"
+    assert up, f"the listener never listened on {port} within 30 s: {res}; pulse.log: {log_tail}"
+    assert tree, f"no listener process was seen: {res}; pulse.log: {log_tail}"
     assert "python.exe" not in names and "python3.exe" not in names, f"the listener tree holds a console python: {names}"
     assert "conhost.exe" not in names, f"the listener tree holds a console host: {names}"
     assert not seen_visible, f"a visible console window is owned by the listener tree: {sorted(seen_visible)}"

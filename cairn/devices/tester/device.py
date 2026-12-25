@@ -1452,7 +1452,11 @@ class TesterDevice(BaseDevice):
             if verdict == GREEN:
                 compare(record, proof_path)
                 post_over_budget(record, proof_path)  # facc427a5070: a notice, never a trouble
-            from cairn.tools.validation_store.validation_store import persist_validation
+            from cairn.tools.validation_store.validation_store import (
+                persist_validation, with_platform_verdicts)
+            # THE SEALER MERGES EACH PLATFORM'S VERDICT, the door persists it verbatim (ticket
+            # 9319e731c0b7): a green over another OS's red at the same code comes back red.
+            record = with_platform_verdicts(record, str(proof_path))
             persist_validation(record, proof_path=str(proof_path))
         # EACH RUN TICKETS ITS NEW RED (ticket 207c4074b3d5, outline 9.4.2.3.7.5: "reds don't
         # get lost"). Every sink and caller: a red measured is a red to fix, whoever ran it. A

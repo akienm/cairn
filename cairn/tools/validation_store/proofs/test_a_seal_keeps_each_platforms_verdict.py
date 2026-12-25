@@ -21,6 +21,9 @@ platform in ``evidence.platform``, so the proof can seal as any OS from any box.
      entries stay; a windows green at that fingerprint then lands green.
   3. A LINUX GREEN OVER A WINDOWS RED WHOSE FINGERPRINT MOVED LANDS GREEN and drops the windows
      entry.
+  4. THE DOOR PERSISTS THE CALLER'S EVIDENCE VERBATIM (reopened 2026-12-25): the merge is
+     ``with_platform_verdicts``, the sealer's call; ``persist_validation`` stamps nothing, and
+     the merge never mutates the record it is handed.
 
     bin/cairn test cairn/tools/validation_store/proofs/test_a_seal_keeps_each_platforms_verdict.py
 """
@@ -34,7 +37,8 @@ if str(_REPO_ROOT) not in sys.path:
 
 PROVES = {"9319e731c0b7": {"1": "a_seal_stamps_its_platform",
                            "2": "a_green_cannot_clear_another_platforms_red_at_the_same_code",
-                           "3": "an_entry_over_moved_code_is_dropped"}}
+                           "3": "an_entry_over_moved_code_is_dropped",
+                           "4": "the_door_persists_the_callers_evidence_verbatim"}}
 
 COMP = "cairn/tools/fixture_platform_seal"
 CODE = f"{COMP}/code.py"
@@ -93,7 +97,7 @@ class _World:
     def edit(self, text: str) -> None:
         (self.base / CODE).write_text(text)
 
-    def seal(self, verdict: str, platform: str | None) -> None:
+    def seal(self, verdict: str, platform: str | None, *, merge: bool = True) -> dict:
         evidence = {"returncode": 0 if verdict == "green" else 1,
                     "seal": {"verdict": "open", "detail": "fixture"},
                     "source_fingerprint": self.vs.source_fingerprint(self.proof, closure=[CODE, PROOF]),
@@ -110,7 +114,12 @@ class _World:
             "falsifier": "the fixture proof exits non-zero",
             "horizon": "valid until the proof file or the code it proves changes",
         }
+        # THE SEALER MERGES, THE DOOR PERSISTS VERBATIM (reopened 2026-12-25): the proof makes the
+        # sealer's call, with_platform_verdicts, then hands the merged record to the door.
+        if merge:
+            record = self.vs.with_platform_verdicts(record, self.proof)
         self.vs.persist_validation(record, proof_path=self.proof, trouble_device=_NoTrouble())
+        return record
 
     def standing(self) -> dict:
         return self.vs.read_validations(self.proof)[-1]
@@ -162,6 +171,21 @@ def an_entry_over_moved_code_is_dropped():
         assert rec.get("verdict") == "green", f"a red over code that moved still reds: {rec.get('verdict')!r}"
         assert "windows" not in plats, f"an entry over moved code was carried: platforms={plats}"
         assert plats.get("linux", {}).get("verdict") == "green", f"platforms={plats}"
+
+
+def the_door_persists_the_callers_evidence_verbatim():
+    import copy
+    with _World() as w:
+        w.seal("red", "windows")
+        handed = w.seal("green", None, merge=False)
+        landed = w.standing()
+        assert landed == handed, (
+            f"the door changed the record: evidence keys handed {sorted(handed['evidence'])}, "
+            f"landed {sorted((landed.get('evidence') or {}))}")
+        before = copy.deepcopy(handed)
+        merged = w.vs.with_platform_verdicts(handed, w.proof)
+        assert handed == before, "with_platform_verdicts mutated the record it was handed"
+        assert "platforms" in merged["evidence"], "with_platform_verdicts returned no platforms"
 
 
 def main() -> int:

@@ -859,6 +859,51 @@ def _atomic_write(path: str, data, *, why: str) -> None:
                mode=0o444)
 
 
+def with_platform_verdicts(record: dict, proof_path: str) -> dict:
+    """``record`` with ``evidence.platforms`` merged over the standing seal of ``proof_path``.
+
+    EACH PLATFORM KEEPS ITS OWN VERDICT IN THE ONE RECORD (ticket 9319e731c0b7). Because the door
+    REPLACES, the box that sealed last decided the color. Measured 2026-12-24: three ground_loop
+    proofs had been red on Windows the whole time their Linux greens of 12-23 stood, and the
+    fingerprints met. So a seal stamps the OS family it ran on (``evidence.platform``, the
+    record's own if it names one), and ``evidence.platforms`` keeps one ``{verdict,
+    source_fingerprint, date}`` per OS. Another platform's entry rides only while its
+    fingerprint equals this seal's, the rule the hollow carry follows (Law 3). A green over a
+    kept red comes back RED and names the platform in ``evidence.platform_red`` (Law 7).
+
+    THE SEALER CALLS THIS, THE DOOR DOES NOT (reopened 2026-12-25, orchestrator for Akien). Run
+    inside ``persist_validation`` it decorated the caller's evidence, which broke the door's
+    contract that what lands is what was handed in (test_validation_store, test_tester). The
+    merge is a sealer act (outline 9.4.2.3.3.1, one sealer): the sealer hands the door the
+    merged record and the door persists it verbatim. Pure apart from reading the standing seal;
+    ``record`` itself is never mutated."""
+    ev = record.get("evidence")
+    if not isinstance(ev, dict):
+        return record
+    trail = read_validations(proof_path)
+    prior_ev = (trail[-1].get("evidence") or {}) if trail else {}
+    here = str(ev.get("platform") or _platform.system()).lower()
+    fp_now = ev.get("source_fingerprint")
+    prior_plats = prior_ev.get("platforms") if isinstance(prior_ev, dict) else None
+    plats = {os_: e for os_, e in (prior_plats or {}).items()
+             if os_ != here and isinstance(e, dict) and fp_now
+             and e.get("source_fingerprint") == fp_now}
+    plats[here] = {"verdict": record.get("verdict"), "source_fingerprint": fp_now,
+                   "date": record.get("date")}
+    red_elsewhere = sorted(os_ for os_, e in plats.items()
+                           if os_ != here and e.get("verdict") == "red")
+    new_ev = {k: v for k, v in ev.items() if k != "platform_red"}
+    new_ev["platform"] = here
+    new_ev["platforms"] = plats
+    out = dict(record)
+    if red_elsewhere:
+        new_ev["platform_red"] = red_elsewhere
+        if out.get("verdict") == "green":
+            out["verdict"] = "red"
+    out["evidence"] = new_ev
+    return out
+
+
 def persist_validation(
     validation: dict, *, proof_path: str | None = None, artifact_path: str | None = None,
     trouble_device=None,
@@ -1064,39 +1109,9 @@ def persist_validation(
             _new_ev["hollow_voided"] = _voided
         record["evidence"] = _new_ev
 
-    # AND EACH PLATFORM KEEPS ITS OWN VERDICT IN THE ONE RECORD (ticket 9319e731c0b7). Because
-    # this door REPLACES, the box that sealed last decided the color. Measured 2026-12-24: three
-    # ground_loop proofs had been red on Windows the whole time their Linux greens of 12-23
-    # stood, and the fingerprints met (Windows seals on 78804e3a2 equal the Linux recompute
-    # over git's LF blobs). So a proof's seal stamps the OS family it ran on
-    # (``evidence.platform``, the record's own if it names one), and ``evidence.platforms``
-    # keeps one ``{verdict, source_fingerprint, date}`` per OS. Another platform's entry rides
-    # only while its fingerprint equals this seal's, the same rule the hollow carry follows: a
-    # verdict about code that has since moved expires with it (Law 3). A green over a kept red
-    # lands RED and names the platform in ``evidence.platform_red``: one OS's green may never
-    # hide another's red (Law 7). This is still ONE record per proof (outline 9.4.2.3.3), and
-    # this door stays its only writer; who calls it is the sealer's business (outline
-    # 9.4.2.3.3.1; ticket ece0d8bbaf3a carries a non-home box's verdict to it).
-    if proof_path is not None and isinstance(record.get("evidence"), dict):
-        _ev = dict(record["evidence"])
-        _here = str(_ev.get("platform") or _platform.system()).lower()
-        _fp_now = _ev.get("source_fingerprint")
-        _prior_plats = _prior_ev.get("platforms") if isinstance(_prior_ev, dict) else None
-        _plats = {os_: e for os_, e in (_prior_plats or {}).items()
-                  if os_ != _here and isinstance(e, dict) and _fp_now
-                  and e.get("source_fingerprint") == _fp_now}
-        _plats[_here] = {"verdict": record.get("verdict"), "source_fingerprint": _fp_now,
-                         "date": record.get("date")}
-        _red_elsewhere = sorted(os_ for os_, e in _plats.items()
-                                if os_ != _here and e.get("verdict") == "red")
-        _ev = {k: v for k, v in _ev.items() if k != "platform_red"}
-        _ev["platform"] = _here
-        _ev["platforms"] = _plats
-        if _red_elsewhere:
-            _ev["platform_red"] = _red_elsewhere
-            if record.get("verdict") == "green":
-                record["verdict"] = "red"
-        record["evidence"] = _ev
+    # EACH PLATFORM'S VERDICT IS MERGED BY THE SEALER, NOT HERE (ticket 9319e731c0b7,
+    # reopened 2026-12-25). This door persists the caller's evidence as handed in; the sealer
+    # builds the per-platform entries with ``with_platform_verdicts`` before it calls the door.
 
     change = verdict_change(standing_trail, record)
     # A FIXTURE'S VERDICT CHANGE IS THE FIXTURE DOING ITS JOB, not a defect in the world.

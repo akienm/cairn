@@ -95,6 +95,7 @@ from cairn.tools.validation_store.validation_store import (
     sealed_fingerprint_now,
     standing,
     validations_path_for,
+    with_platform_verdicts,
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -778,6 +779,7 @@ def carry_ladder(record: dict, proof_path, ladder: dict, *, ruling_id: str | Non
             carried["ruling"] = ruling_id
         evidence["reseal_ladder"] = carried
         sealed = {**record, "evidence": evidence}
+    sealed = with_platform_verdicts(sealed, str(proof))  # ticket 9319e731c0b7: the sealer merges
     persist_validation(sealed, proof_path=str(proof))
     return sealed
 
@@ -1068,6 +1070,7 @@ def reseal(proof_path, *, ruling_id: str | None = None, tester=None, raiser=None
         sealed = {**record, "evidence": evidence}
         compare(sealed, proof)
         post_over_budget(sealed, proof)  # facc427a5070: a notice, never a trouble
+        sealed = with_platform_verdicts(sealed, str(proof))  # ticket 9319e731c0b7: the sealer merges
         persist_validation(sealed, proof_path=str(proof))
         # ONE KEY PER PROOF, CLEARED ONLY WHERE IT STANDS (ticket 87f0fc7b3514). Siblings
         # carry their own keys now, so 86b6bf19ed2a's sibling gate has nothing to hold; the

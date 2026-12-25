@@ -1,25 +1,24 @@
 [
   {
     "claim": "proof test_the_system_devices_sleep_is_the_host_health_check.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-25T15:29:43",
+    "caller": "cairn test",
+    "date": "2026-12-25T15:45:45",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.541,
-      "stdout_tail": "        seams = seams or {}\n    \n        def default_runner(argv):\n            name = Path(argv[argv.index(\"--host-seam\") + 1]).stem\n            return 0 if seams.get(name, True) else 1\n    \n>       dev = SystemRackmountDevice(\n            sampler=lambda: {\"cpu\": 1.0, \"memory_available_mb\": 4096.0, \"presence\": presence},\n            bus=bus, host=host or _Host(update_log=_ok_log()), runner=runner or default_runner,\n            rebooter=rebooter, clock=lambda: NOW, commons=_commons(seams))\nE       TypeError: SystemRackmountDevice.__init__() got an unexpected keyword argument 'bus'\n\ntest_the_system_devices_sleep_is_the_host_health_check.py:109: TypeError\n=========================== short test summary info ============================\nFAILED test_the_system_devices_sleep_is_the_host_health_check.py::test_the_verb_menu_carries_sleep_so_the_roster_lists_it\nFAILED test_the_system_devices_sleep_is_the_host_health_check.py::test_a_stale_or_failed_update_record_raises_and_an_absent_one_is_unmeasured\nFAILED test_the_system_devices_sleep_is_the_host_health_check.py::test_a_required_reboot_happens_only_when_idle_and_no_door_raises\nFAILED test_the_system_devices_sleep_is_the_host_health_check.py::test_each_red_host_seam_verify_raises_naming_its_intention\nFAILED test_the_system_devices_sleep_is_the_host_health_check.py::test_the_token_is_answered_with_every_step_even_when_one_raises\n5 failed in 0.09s",
+      "returncode": 0,
+      "wall_s": 0.604,
+      "stdout_tail": ".\n  ok   test_the_verb_menu_carries_sleep_so_the_roster_lists_it\n.\n  ok   test_a_stale_or_failed_update_record_raises_and_an_absent_one_is_unmeasured\n.\n  ok   test_a_required_reboot_happens_only_when_idle_and_no_door_raises\n.\n  ok   test_each_red_host_seam_verify_raises_naming_its_intention\n.\n  ok   test_the_token_is_answered_with_every_step_even_when_one_raises\n                                                                    [100%]\n5 passed in 0.12s",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_the_verb_menu_carries_sleep_so_the_roster_lists_it",
         "test_a_stale_or_failed_update_record_raises_and_an_absent_one_is_unmeasured",
         "test_a_required_reboot_happens_only_when_idle_and_no_door_raises",
         "test_each_red_host_seam_verify_raises_naming_its_intention",
-        "test_the_token_is_answered_with_every_step_even_when_one_raises",
-        "test_the_system_devices_sleep_is_the_host_health_check"
+        "test_the_token_is_answered_with_every_step_even_when_one_raises"
       ],
-      "test": "test-a51c13e549c3",
+      "teeth_red": [],
+      "test": "test-978b26aab3bb",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -38,21 +37,28 @@
           }
         }
       },
-      "snapshot_s": 11.702,
+      "snapshot_s": 38.875,
       "conditions": {
-        "proof": "925ccb881c69ee5d84528ec325d7af8b449d4e11efab1239b0a915dd863f4bbc",
+        "proof": "e995c4bdeb2e0bd67acd32dc40be8ba1ef86d9b0a1bcf8217296ee42977bd9d2",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 30,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
-      "killed": [],
+      "killed": [
+        {
+          "pid": 492920,
+          "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
+          "signal": "TERM"
+        }
+      ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a51c13e549c3",
-      "source_fingerprint": "3d08f9c4bde8b6a2a19e5d196596c88e8bee05aa0003360f2e49d644e04c24df",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-978b26aab3bb",
+      "source_fingerprint": "55187098c06ac4324c3a17579e3db11a86083a1476e81a2d77ab5a64f72c85d9",
       "fingerprint_closure": [
         "cairn/devices/system_rackmount/__init__.py",
         "cairn/devices/system_rackmount/proofs/__init__.py",
@@ -60,46 +66,80 @@
         "cairn/devices/system_rackmount/rackmount.py"
       ],
       "reached": {
+        "cairn/devices/cairn": "03f41cf5faa2e12e0ede9b1c5ca1ee47c1b5880fb7b5213f6b5671d6c8a955ce",
+        "cairn/devices/cairn/machines/ground_loop": "05e5693d95d42d9a0a6460d656f12895aae55b3273bffb616e885e8fec5cd2a4",
+        "cairn/devices/recovery/tools/house_root": "025c8f21d811e32a8cc9a01d3b3a1a72ec3c690a94680a48832f99b19460b53f",
+        "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
+        "cairn/devices/system_rackmount/tools/presence": "a70a0dfa5fc76f29356f30f368b347ab1b9f7f000496ba4c17e33e5c2eca4683",
         "cairn/devices/tester": "36e1ec80e77ee9e11a3545a6ac7f9a3c02ebbb8d64b67cf82b5e6c10b4f7809e",
         "cairn/tools/base": "419b1614c7ff5585af8283d3d4edf662c61b8da3c53ff9a1c61b2829a39b4a54",
+        "cairn/tools/bus_client": "d37afa733e675f5bbcc51a8d6bcd7db1edc29b6615f1f3ab060bf15437b2f043",
         "cairn/tools/proof_coverage": "1843d777ded120af0f2ec4534dbf5bfc3edc60cc924c7ac05aa58ab88567f400",
+        "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
+        "cairn/tools/scratch": "0b9688e9dcb939c267b8a3af50673ddc3e5ac1af0956598b08e70b49b915c195",
         "cairn/tools/system_word": "22f91fca08f330e15520f21701ababeba95793cefcdf199477cb25f2e9d450f0",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-477423-zyisvwwv/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-492846-l8sc9tli/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
-          "count": 0,
-          "paths": [],
+          "count": 6,
+          "paths": [
+            "devices/cairn/0/machines/ground_loop/beat.json",
+            "devices/cairn/0/machines/ground_loop/flags/COMMAND_DO_NOT_RESTART.flag",
+            "devices/cairn/0/machines/ground_loop/flags/COMMAND_EXIT.flag",
+            "devices/system_rackmount/0/last_known.json",
+            "logs/ground_loop_nohup.log",
+            "logs/system_rackmount/0/20261225.224541.690294.SystemRackmountDevice.received.json"
+          ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 6215144345,
-          "disk_bytes": 6339850240,
-          "entries": 53641,
-          "builds": 2,
+          "bytes": 6215257120,
+          "disk_bytes": 6339993600,
+          "entries": 53656,
+          "builds": 1,
           "reuses": 0,
-          "refreshes": 1,
-          "last_refresh_bytes": 2399,
-          "last_refresh_s": 0.944
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a51c13e549c3/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-978b26aab3bb/sealed"
       },
-      "reseal_ladder": {
+      "reseal_ruling": "52c245af0adc",
+      "reseal_closed": {
         "proof_sha256": "925ccb881c69ee5d84528ec325d7af8b449d4e11efab1239b0a915dd863f4bbc",
         "opened": "2026-12-25T15:29:45",
         "last_red": "2026-12-25T15:29:45",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-system-rackmount-proofs-test-the-system-devices-sleep-is-the-host-health-check",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-25T15:45:45",
+        "closed_by": "cairn test --seal",
+        "closed_proof_sha256": "e995c4bdeb2e0bd67acd32dc40be8ba1ef86d9b0a1bcf8217296ee42977bd9d2"
+      },
+      "conditions_moved": {
+        "notified": "n-e7b0733e52b1",
+        "changed": [
+          "env",
+          "proof"
+        ]
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "55187098c06ac4324c3a17579e3db11a86083a1476e81a2d77ab5a64f72c85d9",
+          "date": "2026-12-25T15:45:45"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -123,6 +123,39 @@
           "source_fingerprint": "32921c8a773f780c89b5cf2c123cdb6e174015b76c8258a9ea0f1e41063bf022",
           "date": "2026-12-25T13:47:31"
         }
+      },
+      "hollow": {
+        "9319e731c0b7": {
+          "cairn/tools/validation_store/validation_store.py": {
+            "unreadable": [
+              "cairn/devices/tester/proofs/test_the_sealer_merges_each_platforms_verdict.py"
+            ]
+          },
+          "cairn/devices/tester/device.py": [
+            "every_seal_site_merges_each_platforms_verdict"
+          ],
+          "cairn/devices/tester/reseal.py": [
+            "every_seal_site_merges_each_platforms_verdict"
+          ]
+        }
+      },
+      "hollow_fingerprint": {
+        "9319e731c0b7": "32921c8a773f780c89b5cf2c123cdb6e174015b76c8258a9ea0f1e41063bf022"
+      },
+      "hollow_anchor": {
+        "9319e731c0b7": {
+          "anchor_rule": "first-build-commit",
+          "anchor_journal": "2030c0b8af1b3d4ae4761ad30fb7634125f201c7",
+          "anchor_first_build": "e78aa984b647a1075efe090ab2c0c4993181c927",
+          "commit": "fd40ae5ae4dfdfd36a51b6153808aa8bffb54297",
+          "revert_mode": {
+            "cairn/tools/validation_store/validation_store.py": "hunks"
+          },
+          "verdict": "red",
+          "reasons": [
+            "unreadable: cairn/tools/validation_store/validation_store.py reverted and cairn/devices/tester/proofs/test_the_sealer_merges_each_platforms_verdict.py printed no teeth at all — the proof never reached a check (a broken import, a timeout, or a crash) rather than failing a tooth, so nothing here says whether a tooth checks this file. THE FIX BELONGS TO THE PROOF: it must survive its subject being taken away — resolve the names this build ADDED at call time rather than binding them at import, and keep the reverted world reachable enough to run"
+          ]
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

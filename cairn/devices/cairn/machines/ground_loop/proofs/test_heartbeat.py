@@ -58,6 +58,8 @@ PROVES = {
     "6": "the beat record's device list is the rack",
 }, "f9c7ac6a69ba": {
     "1": "a second loop exits 0 and silently while one runs and is LIVE",
+}, "67b9318e2710": {
+    "1": "the record carries pid, last_run, and the heartbeat state",
 }}
 
 # The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
@@ -121,14 +123,28 @@ def teeth_pure() -> None:
 
 
 def _runner_src(td: Path, class_root: Path, watch: Path) -> str:
+    # The runner writes its own os.getpid() to runner.pid before the loop starts (ticket
+    # 67b9318e2710): under a Windows venv, sys.executable is a launcher whose child is the real
+    # interpreter, so Popen.pid is not the pid the loop records (measured 2026-12-24 on
+    # akienlivingroom: Popen pid 11292, child os.getpid() 12932).
     return (
-        "import sys; sys.path.insert(0, %r)\n"
+        "import sys, os; sys.path.insert(0, %r)\n"
         "from pathlib import Path\n"
+        "Path(%r).write_text(str(os.getpid()))\n"
         "from cairn.tools.base.address import ROOTS\n"
         "from cairn.devices.cairn.machines.ground_loop.__main__ import main\n"
         "roots = dict(ROOTS); roots['instance'] = Path(%r)\n"
         "raise SystemExit(main(roots=roots, cadence=%r, watch=Path(%r), class_root=Path(%r)))\n"
-        % (str(_REPO), str(td / "inst"), CADENCE, str(watch), str(class_root)))
+        % (str(_REPO), str(td / "runner.pid"), str(td / "inst"), CADENCE, str(watch),
+           str(class_root)))
+
+
+def _reported_pid(td: Path) -> int | None:
+    """The pid the runner wrote for itself (the interpreter, never the venv launcher)."""
+    try:
+        return int((td / "runner.pid").read_text().strip())
+    except (OSError, ValueError):
+        return None
 
 
 def _home(td: Path) -> Path:
@@ -179,9 +195,14 @@ def teeth_runner() -> None:
                 ok("runner alive for the remaining teeth", False, err[-400:])
                 return
             want = {"beats", "started", "recorded_mtimes", "current_mtimes", "changed"}
+            # The record's pid is the runner's own (what it reported for itself); on POSIX that
+            # is also proc.pid, as before. On nt the launcher sits between them (67b9318e2710).
+            own = _reported_pid(td)
+            pid_ok = own is not None and rec.get("pid") == own and (os.name == "nt" or own == proc.pid)
             ok("the record carries pid, last_run, and the heartbeat state",
-               rec.get("pid") == proc.pid and "last_run" in rec and want <= set(st),
-               f"missing={sorted(want - set(st))}")
+               pid_ok and "last_run" in rec and want <= set(st),
+               f"missing={sorted(want - set(st))} pid={rec.get('pid')} own={own} popen={proc.pid} "
+               f"last_run={'last_run' in rec}")
             from cairn.tools.rack.rack import rack_ids
             want_rack = rack_ids(class_root)
             ok("the beat record's device list is the rack",

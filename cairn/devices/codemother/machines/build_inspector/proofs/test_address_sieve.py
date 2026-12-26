@@ -209,12 +209,17 @@ def main() -> None:
 
     def sweep() -> None:
         try:
-            live = inspect()
-            for comp, scores in live["gradation"].items():
-                assert _SIEVE in scores, \
-                    f"the sieve did not run against {comp} — absent means not-shaken, and a " \
+            rows = device_census(root=live_root)["measured"]["components"]
+            assert rows, "the live census measured no component — a sweep over nothing passes everything"
+            found = []
+            for row in rows:
+                comp_dir = live_root / row["dir"]
+                assert comp_dir.is_dir(), f"the census row names no directory: {row['dir']}"
+                caught = SIEVES[_SIEVE](row, comp_dir)
+                assert isinstance(caught, list), \
+                    f"the sieve did not run against {row['dir']} — absent means not-shaken, and a " \
                     "component silently exempt from a gate is the vacuous green"
-            found = live["findings"]
+                found += caught
             swept["findings"] = found
         except BaseException as e:  # carried to the tooth, so its own words are the red
             swept["error"] = e

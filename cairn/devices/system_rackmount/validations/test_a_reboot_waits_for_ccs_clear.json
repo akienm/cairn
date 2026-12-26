@@ -1,14 +1,14 @@
 [
   {
     "claim": "proof test_a_reboot_waits_for_ccs_clear.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-25T18:55:25",
+    "caller": "cairn test",
+    "date": "2026-12-25T19:00:48",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.85,
-      "stdout_tail": ".\n  ok   test_a_required_reboot_posts_one_notice_and_writes_the_notice_file\n.\n  ok   test_the_box_reboots_only_when_cc_answers_clear\n.\n  ok   test_an_unanswered_readiness_never_reboots_and_raises\n.\n  ok   test_the_first_pulse_after_the_boot_posts_done_and_drops_the_notice\n.\n  ok   test_a_notice_still_blocked_at_a_later_sleep_raises_once\n.\n  ok   test_the_rebooter_is_the_devices_own_host_call_and_never_sudo\n                                                                   [100%]\n6 passed in 0.18s",
+      "wall_s": 0.7,
+      "stdout_tail": ".\n  ok   test_a_required_reboot_posts_one_notice_and_writes_the_notice_file\n.\n  ok   test_the_box_reboots_only_when_cc_answers_clear\n.\n  ok   test_an_unanswered_readiness_never_reboots_and_raises\n.\n  ok   test_the_first_pulse_after_the_boot_posts_done_and_drops_the_notice\n.\n  ok   test_a_notice_still_blocked_at_a_later_sleep_raises_once\n.\n  ok   test_the_rebooter_is_the_devices_own_host_call_and_never_sudo\n                                                                   [100%]\n6 passed in 0.13s",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_required_reboot_posts_one_notice_and_writes_the_notice_file",
@@ -19,7 +19,7 @@
         "test_the_rebooter_is_the_devices_own_host_call_and_never_sudo"
       ],
       "teeth_red": [],
-      "test": "test-e7b72e5e92bd",
+      "test": "test-84f1db00f8d2",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -38,7 +38,7 @@
           }
         }
       },
-      "snapshot_s": 92.257,
+      "snapshot_s": 130.971,
       "conditions": {
         "proof": "7de3bc4781c442f18c475fd3eb6536e4b28afc14023902575deb9b0c388e1783",
         "fixtures": null,
@@ -46,18 +46,19 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 30,
         "env": {
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [
         {
-          "pid": 633866,
+          "pid": 636307,
           "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
           "signal": "TERM"
         }
       ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e7b72e5e92bd",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-84f1db00f8d2",
       "source_fingerprint": "75c314ca661992f3ce75ea02ebe8bdeae0d31cbf44dcd8b7c21efeb26fdd4777",
       "fingerprint_closure": [
         "cairn/devices/system_rackmount/__init__.py",
@@ -83,7 +84,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-633449-wfezftqu/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-635934-ahr_r9nk/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 5,
@@ -98,9 +99,9 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 6216673043,
-          "disk_bytes": 6342160384,
-          "entries": 53992,
+          "bytes": 6216676389,
+          "disk_bytes": 6342156288,
+          "entries": 53991,
           "builds": 1,
           "reuses": 0,
           "refreshes": 0,
@@ -110,26 +111,14 @@
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e7b72e5e92bd/sealed"
-      },
-      "reseal_closed": {
-        "proof_sha256": "7de3bc4781c442f18c475fd3eb6536e4b28afc14023902575deb9b0c388e1783",
-        "opened": "2026-12-25T18:51:09",
-        "last_red": "2026-12-25T18:51:09",
-        "passes": 1,
-        "rung": 3,
-        "trouble": "seal-red-cairn-devices-system-rackmount-proofs-test-a-reboot-waits-for-ccs-clear",
-        "ruling": null,
-        "closed_at": "2026-12-25T18:55:25",
-        "closed_by": "cairn test --reseal",
-        "closed_proof_sha256": "7de3bc4781c442f18c475fd3eb6536e4b28afc14023902575deb9b0c388e1783"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-84f1db00f8d2/sealed"
       },
       "platform": "linux",
       "platforms": {
         "linux": {
           "verdict": "green",
           "source_fingerprint": "75c314ca661992f3ce75ea02ebe8bdeae0d31cbf44dcd8b7c21efeb26fdd4777",
-          "date": "2026-12-25T18:55:25"
+          "date": "2026-12-25T19:00:48"
         }
       }
     },

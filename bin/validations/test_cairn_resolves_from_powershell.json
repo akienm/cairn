@@ -2,12 +2,12 @@
   {
     "claim": "proof test_cairn_resolves_from_powershell.py passes under python3.exe",
     "caller": "cairn test",
-    "date": "2026-12-12T22:04:13",
+    "date": "2026-12-25T22:03:44",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.638,
+      "wall_s": 0.93,
       "stdout_tail": "  GREEN  tooth_1_cairn_resolves_to_the_cmd\n  GREEN  tooth_2_a_read_only_verb_matches_git_bash",
       "stderr_tail": "",
       "teeth_green": [
@@ -15,25 +15,53 @@
         "tooth_2_a_read_only_verb_matches_git_bash"
       ],
       "teeth_red": [],
-      "test": "test-f724224c10ec",
+      "test": "test-eaecc5e14bf6",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
-        "dropped": 0,
-        "tables": [],
+        "dropped": 12,
+        "tables": [
+          "bus_proc_16840_0836196948_delivery",
+          "bus_proc_16840_0836196948",
+          "bus_proc_17540_0842506709_delivery",
+          "bus_proc_17540_0842506709",
+          "bus_proc_7628_0835014881_delivery",
+          "bus_proc_7628_0835014881",
+          "bus_proc_10704_0835106750_delivery",
+          "bus_proc_10704_0835106750",
+          "bus_proc_17512_0836030321_delivery",
+          "bus_proc_17512_0836030321",
+          "bus_proc_14768_0836114219_delivery",
+          "bus_proc_14768_0836114219"
+        ],
         "databases": {
           "cairn": {
-            "dropped": 0,
-            "tables": []
+            "dropped": 4,
+            "tables": [
+              "bus_proc_16840_0836196948_delivery",
+              "bus_proc_16840_0836196948",
+              "bus_proc_17540_0842506709_delivery",
+              "bus_proc_17540_0842506709"
+            ]
           },
           "cairn_testing": {
-            "dropped": 0,
-            "tables": []
+            "dropped": 8,
+            "tables": [
+              "bus_proc_7628_0835014881_delivery",
+              "bus_proc_7628_0835014881",
+              "bus_proc_10704_0835106750_delivery",
+              "bus_proc_10704_0835106750",
+              "bus_proc_17512_0836030321_delivery",
+              "bus_proc_17512_0836030321",
+              "bus_proc_14768_0836114219_delivery",
+              "bus_proc_14768_0836114219"
+            ]
           }
         }
       },
+      "snapshot_s": 0.0,
       "conditions": {
         "proof": "032c18066c8f6ee43f74caff3620267c874e59f3878dc8d760c8ceaf31ec22dd",
         "fixtures": null,
@@ -54,16 +82,16 @@
         }
       ],
       "returns": [],
-      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-f724224c10ec",
-      "source_fingerprint": "6fbe804b2233a42e0d1a795a162ee885af07212897a119e064bb7af67e3194ec",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-eaecc5e14bf6",
+      "source_fingerprint": "82b2dc45a162f6b7c889eda4e5078bb149001d76359d6be5c37bc0c111f3503a",
       "fingerprint_closure": [
         "bin/cairn.py",
         "bin/proofs/test_cairn_resolves_from_powershell.py"
       ],
       "reached": {
-        "cairn/devices/tester": "32892886982fa068e8daf30e435f29281c576954adb805a42cfabf4482ef3470",
-        "cairn/tools/base": "150b93968056a6adf89f98dce2991773055b709a62a5e86fef4b0daa7ff96d9a",
-        "cairn/tools/system_word": "2df2df380738b7bcf1abb7ba35fc425cae2f795278d280db4d98088a6ca282e7",
+        "cairn/devices/tester": "c591b37e4ee18d4b424f001a6407b745078c94ba90f2f5d198bc1869de5df7fd",
+        "cairn/tools/base": "419b1614c7ff5585af8283d3d4edf662c61b8da3c53ff9a1c61b2829a39b4a54",
+        "cairn/tools/system_word": "22f91fca08f330e15520f21701ababeba95793cefcdf199477cb25f2e9d450f0",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
@@ -82,6 +110,14 @@
       "run_log_carried": {
         "carried": [],
         "skipped": "this run made no swap"
+      },
+      "platform": "windows",
+      "platforms": {
+        "windows": {
+          "verdict": "green",
+          "source_fingerprint": "82b2dc45a162f6b7c889eda4e5078bb149001d76359d6be5c37bc0c111f3503a",
+          "date": "2026-12-25T22:03:44"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -12,7 +12,6 @@ USERPROFILE name an empty scratch dir, so the fallback has nothing to reach. It 
 """
 from __future__ import annotations
 
-import os
 import subprocess
 import sys
 from pathlib import Path
@@ -33,7 +32,8 @@ _CHILD = (
 
 
 def _env(home) -> dict:
-    return dict(os.environ, HOME=str(home), USERPROFILE=str(home), PYTHONUTF8="1")
+    from cairn.tools.scratch.scratch import home_env  # HOME + USERPROFILE, CAIRN_BUS_* scrubbed (ticket 8e0cfb77827c)
+    return home_env(home, PYTHONUTF8="1")
 
 
 def test_the_live_ticket_tooth_passes_with_no_home_checkout():

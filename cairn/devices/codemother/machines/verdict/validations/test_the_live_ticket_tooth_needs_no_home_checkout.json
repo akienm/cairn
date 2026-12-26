@@ -2,21 +2,23 @@
   {
     "claim": "proof test_the_live_ticket_tooth_needs_no_home_checkout.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-23T03:15:36",
+    "date": "2026-12-26T09:37:40",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "wall_s": 0.584,
-      "stdout_tail": ".\n  ok   test_the_live_ticket_tooth_passes_with_no_home_checkout\n.\n  ok   test_every_scratch_home_child_here_gets_its_env_from_home_env\n.\n  ok   test_the_child_env_holds_its_home_in_the_scratch_on_every_platform\n                                                                      [100%]\n3 passed in 0.25s",
+      "returncode": 1,
+      "wall_s": 0.772,
+      "stdout_tail": "            envs = {\"_env\": _env(home)}\n        finally:\n            if before is None:\n                os.environ.pop(planted, None)\n            else:\n                os.environ[planted] = before\n        bad = {name: dict(HOME=e.get(\"HOME\"), USERPROFILE=e.get(\"USERPROFILE\"),\n                           leaked=sorted(k for k in e if k.startswith(\"CAIRN_BUS_\")))\n               for name, e in envs.items()\n               if e.get(\"HOME\") != str(home) or e.get(\"USERPROFILE\") != str(home)\n               or any(k.startswith(\"CAIRN_BUS_\") for k in e)}\n>       assert not bad, dict(scratch=str(home), bad=bad)\nE       AssertionError: {'scratch': '/tmp/cairn-verdict-clause2-home-scratch.4026531836-923370-s93z7wx3', 'bad': {'_env': {'HOME': '/tmp/cairn...', 'USERPROFILE': '/tmp/cairn-verdict-clause2-home-scratch.4026531836-923370-s93z7wx3', 'leaked': ['CAIRN_BUS_HOME']}}}\nE       assert not {'_env': {'HOME': '/tmp/cairn-verdict-clause2-home-scratch.4026531836-923370-s93z7wx3', 'USERPROFILE': '/tmp/cairn-verdict-clause2-home-scratch.4026531836-923370-s93z7wx3', 'leaked': ['CAIRN_BUS_HOME']}}\n\ntest_the_live_ticket_tooth_needs_no_home_checkout.py:81: AssertionError\n=========================== short test summary info ============================\nFAILED test_the_live_ticket_tooth_needs_no_home_checkout.py::test_every_scratch_home_child_here_gets_its_env_from_home_env\nFAILED test_the_live_ticket_tooth_needs_no_home_checkout.py::test_the_child_env_holds_its_home_in_the_scratch_on_every_platform\n2 failed, 1 passed in 0.32s",
       "stderr_tail": "",
       "teeth_green": [
-        "test_the_live_ticket_tooth_passes_with_no_home_checkout",
-        "test_every_scratch_home_child_here_gets_its_env_from_home_env",
-        "test_the_child_env_holds_its_home_in_the_scratch_on_every_platform"
+        "test_the_live_ticket_tooth_passes_with_no_home_checkout"
       ],
-      "teeth_red": [],
-      "test": "test-2888da61503b",
+      "teeth_red": [
+        "test_every_scratch_home_child_here_gets_its_env_from_home_env",
+        "test_the_child_env_holds_its_home_in_the_scratch_on_every_platform",
+        "test_the_live_ticket_tooth_needs_no_home_checkout"
+      ],
+      "test": "test-90bbe6c2582a",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -35,20 +37,27 @@
           }
         }
       },
+      "snapshot_s": 81.234,
       "conditions": {
-        "proof": "83096a1d18997ce80c9008ff9703f7a7a648abe21b7dced7a2fba6a0ba51a54d",
+        "proof": "08dc56d94880651ad7a99335f2b323ee4611ba927a8d7c1e6c40605375c65ef3",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2888da61503b",
-      "source_fingerprint": "d4470624af707af38494b6ab7bfaeb27ba208c7d08dfeb02b30e0707ae009c73",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-90bbe6c2582a",
+      "source_fingerprint": "6da64851e41f41e6f9396e1ead781f1d36642ed4103d0b7607ffb6db86e87b92",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/verdict/__init__.py",
         "cairn/devices/codemother/machines/verdict/proofs/test_falsifier_verdict.py",
@@ -57,20 +66,20 @@
       ],
       "reached": {
         "cairn/devices/codemother": "7e0d97361da259fb8e5c93b5a0ec8946e309290e27411a3260084dfb2049f3c2",
-        "cairn/devices/tester": "56b1674f4cd048f33fc3e1633184e6b44e6dd21dd9cb807ee285b81d08f033d4",
-        "cairn/tools/base": "d00de083d91dea93c84d77f5643e4c17f1b66ff29358b735c4801f06423fd126",
+        "cairn/devices/tester": "c591b37e4ee18d4b424f001a6407b745078c94ba90f2f5d198bc1869de5df7fd",
+        "cairn/tools/base": "12e2385aa6e022451662326911f215a44b2af3ea2df088c732a73d22ce99a920",
         "cairn/tools/chain": "9e0b7084fcf07baa5392b437a961dd082b29def6d146937ea67f23ef7810ce0b",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
         "cairn/tools/orient": "8b7a92f967add79515a266724d53fdc572e0f27204f953d3aa26e1b8f5c5cf81",
         "cairn/tools/proof_coverage": "1843d777ded120af0f2ec4534dbf5bfc3edc60cc924c7ac05aa58ab88567f400",
-        "cairn/tools/scratch": "4050e9cc53a673aba185ecefba157d4dccc4a649e696a4a4e36f5e35ece68189",
-        "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
+        "cairn/tools/scratch": "0b9688e9dcb939c267b8a3af50673ddc3e5ac1af0956598b08e70b49b915c195",
+        "cairn/tools/system_word": "22f91fca08f330e15520f21701ababeba95793cefcdf199477cb25f2e9d450f0",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3136326-ulcosh9u/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-923117-xsx_frtk/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -79,53 +88,40 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 1938190820,
-          "disk_bytes": 2171797504,
-          "entries": 109416,
+          "bytes": 6216988578,
+          "disk_bytes": 6342594560,
+          "entries": 54038,
           "builds": 1,
-          "reuses": 247,
-          "refreshes": 148,
-          "last_refresh_bytes": 2401,
-          "last_refresh_s": 2.773
+          "reuses": 0,
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2888da61503b/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-90bbe6c2582a/sealed"
       },
-      "hollow": {
+      "reseal_ladder": {
+        "proof_sha256": "08dc56d94880651ad7a99335f2b323ee4611ba927a8d7c1e6c40605375c65ef3",
+        "opened": "2026-12-26T09:37:41",
+        "last_red": "2026-12-26T09:37:41",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-codemother-machines-verdict-proofs-test-the-live-ticket-tooth-needs-no-home-checkout",
+        "ruling": null
+      },
+      "hollow_voided": {
         "b2454092e6e2": {
-          "cairn/devices/codemother/machines/verdict/proofs/test_falsifier_verdict.py": [
-            "test_the_live_ticket_tooth_passes_with_no_home_checkout"
-          ]
+          "seal_fingerprint": "d4470624af707af38494b6ab7bfaeb27ba208c7d08dfeb02b30e0707ae009c73",
+          "reading_fingerprint": "d4470624af707af38494b6ab7bfaeb27ba208c7d08dfeb02b30e0707ae009c73",
+          "new_fingerprint": "e12cf432747b9d9b6efaf113574d1399653a0b77390ac4a133f5ff0fc496e079"
         },
         "8e0cfb77827c": {
-          "cairn/devices/codemother/machines/verdict/proofs/test_the_live_ticket_tooth_needs_no_home_checkout.py": {
-            "approved": "plan"
-          }
+          "seal_fingerprint": "d4470624af707af38494b6ab7bfaeb27ba208c7d08dfeb02b30e0707ae009c73",
+          "reading_fingerprint": "d4470624af707af38494b6ab7bfaeb27ba208c7d08dfeb02b30e0707ae009c73",
+          "new_fingerprint": "e12cf432747b9d9b6efaf113574d1399653a0b77390ac4a133f5ff0fc496e079"
         }
-      },
-      "hollow_anchor": {
-        "b2454092e6e2": {
-          "anchor_rule": "first-build-commit",
-          "anchor_journal": "e0c8e777de6f1ebacdc72f948741d0359d30eb96",
-          "anchor_first_build": "b62dbef40ab31334fb50e9ff023242d46cc62ba9",
-          "commit": "ab1a7c8109a6734c43322311bf568413f26a2230"
-        },
-        "8e0cfb77827c": {
-          "anchor_rule": "journal",
-          "anchor_journal": "2e7f6e4c30127d0c5fa5592f3bee108c086e9872",
-          "anchor_first_build": null,
-          "commit": "2e7f6e4c30127d0c5fa5592f3bee108c086e9872",
-          "verdict": "red",
-          "reasons": [
-            "unmeasured: a proofs-only build, and no subject of its proof could be reverted to before a ticket its PROVES names was built, so no reading says its teeth catch anything, and no seal of its proof records a red-first pair (a declared tooth red, then green). A measurement of nothing is not a pass: name the subject in SCANS, seal the red-first proof before the fix, or bind an answered question to this ticket saying why it cannot be measured"
-          ]
-        }
-      },
-      "hollow_fingerprint": {
-        "b2454092e6e2": "d4470624af707af38494b6ab7bfaeb27ba208c7d08dfeb02b30e0707ae009c73",
-        "8e0cfb77827c": "d4470624af707af38494b6ab7bfaeb27ba208c7d08dfeb02b30e0707ae009c73"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -7,8 +7,9 @@ records what the shim posts; the real SystemRackmountShim fires the subscription
      poked once when presence changes (present to absent and back, on consecutive pulses too)
      and not on pulses where it holds; ask answers the current state as a bool; the poke carries
      the verdict, never the raw reading (Law 6).
-  3. no bin/cmd/presence verb exists, and no code outside the system device and Recovery imports
-     the presence tool.
+  3. no bin/cmd/presence verb exists, the system device's sampler imports the presence tool, and
+     the tool's charter names its users [system_rackmount, recovery]; that nobody else imports
+     it is build_inspector's only_named_users_import_a_tool (ticket 29a2776fbffb).
 
     bin/cairn test cairn/devices/system_rackmount/proofs/test_a_subscriber_is_poked_when_presence_changes.py
 """
@@ -24,8 +25,10 @@ ROOT = Path(__file__).resolve().parents[4]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-# Tooth 3 reads every module under cairn/ as text to find the tool's importers, and the charter.
-SCANS = ["cairn/**/*.py", "cairn/devices/system_rackmount/tools/presence/intention+why.json"]
+# Tooth 3 reads the sampler that must import the tool, the tool's charter, and bin/cmd/presence*.
+SCANS = ["cairn/devices/system_rackmount/rackmount.py",
+         "cairn/devices/system_rackmount/tools/presence/intention+why.json",
+         "bin/cmd/presence*"]
 
 PROVES = {"16315a377835": {
     "2": "test_a_subscriber_is_poked_once_per_change_and_ask_answers_a_bool",
@@ -124,23 +127,12 @@ def test_a_subscriber_is_poked_once_per_change_and_ask_answers_a_bool():
 def test_no_presence_verb_and_only_the_two_users_import_the_tool():
     assert not (ROOT / "bin" / "cmd" / "presence").exists(), "a bare presence verb exists"
     assert not list((ROOT / "bin" / "cmd").glob("presence*"))
+    # Who else imports the tool is only_named_users_import_a_tool's, over the charter's users
+    # (ticket 71375fdabc76); this tooth reads the one file that must import it (ticket 29a2776fbffb).
     pat = re.compile(r"(from|import)\s+cairn\.devices\.system_rackmount\.tools\.presence\b"
                      r"|system_rackmount\.tools\s+import\s+presence")
-    allowed = ("cairn/devices/system_rackmount/", "cairn/devices/recovery/")
-    users = []
-    for f in (ROOT / "cairn").rglob("*.py"):
-        rel = f.relative_to(ROOT).as_posix()
-        try:
-            text = f.read_text(errors="replace")
-        except OSError:
-            continue
-        if pat.search(text):
-            users.append(rel)
-    code_users = [u for u in users if "/proofs/" not in u]
-    assert "cairn/devices/system_rackmount/rackmount.py" in code_users, (
-        f"the system device's sampler does not import the tool (proofs aside): {code_users}")
-    outside = [u for u in users if not u.startswith(allowed)]
-    assert outside == [], f"imported outside the system device and Recovery: {outside}"
+    sampler = (ROOT / "cairn/devices/system_rackmount/rackmount.py").read_text()
+    assert pat.search(sampler), "the system device's sampler does not import the tool"
     charter = json.loads((ROOT / "cairn/devices/system_rackmount/tools/presence/intention+why.json").read_text())
     assert charter.get("users") == ["system_rackmount", "recovery"], charter.get("users")
 

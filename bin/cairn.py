@@ -245,6 +245,23 @@ def _is_house(repo: Path | None = None) -> bool:
     return not ((repo or REPO) / ".git").is_file()
 
 
+def _inside_another_checkout(inst_bin: Path) -> Path | None:
+    """The top of the git checkout `inst_bin` resolves into, when that is not this one (ticket
+    810d4aabdfe5). MEASURED 2026-12-25: ~/.cairn/devices/cc/0/bin is a link into the house's class
+    bin, so a run from a worktree that carried a new class verb laid its link INSIDE the house
+    checkout, and a later house commit swept it in (26cba557b). An instance bin is instance-space;
+    one that resolves into a checkout is that checkout's to wire, never another's."""
+    try:
+        real = inst_bin.resolve()
+        mine = REPO.resolve()
+    except OSError:
+        return None
+    for top in (real, *real.parents):
+        if (top / ".git").exists():
+            return None if top == mine else top
+    return None
+
+
 def _wire_link(script: Path, inst_bin: Path, verb: str | None = None, replaces: Path | None = None) -> None:
     """One class verb into one instance bin: bootstrap.sh's per-file rule (ticket 80a220a86873).
     Absent: link it (copy where Windows will not link). A stale link: repoint it. A real file
@@ -252,6 +269,12 @@ def _wire_link(script: Path, inst_bin: Path, verb: str | None = None, replaces: 
     verb used to be (ticket 0b7a3f1d53f0). A live link is repointed only from the house, unless it
     dangles or names `replaces` (ticket e36513d126cf). Nothing is ever pruned."""
     at = inst_bin / (verb or script.name)
+    other = _inside_another_checkout(inst_bin)
+    if other is not None:
+        if not (at.exists() or at.is_symlink()):
+            _say(f"cairn wire: skipped {at.name}: instance bin {inst_bin} resolves inside the checkout "
+                 f"{other}, not this one ({REPO}); that checkout wires it")
+        return
     try:
         if at.is_symlink():
             if at.resolve() != script.resolve() and (
@@ -306,7 +329,7 @@ def _wiring_gap() -> bool:
         for script in bindir.iterdir():
             if _is_script(script):
                 at = INSTANCE_ROOT / bindir.parent.parent.name / "0" / "bin" / script.name
-                if not (at.exists() or at.is_symlink()):
+                if not (at.exists() or at.is_symlink()) and _inside_another_checkout(at.parent) is None:
                     return True
     return False
 

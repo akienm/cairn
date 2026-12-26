@@ -2,20 +2,20 @@
   {
     "claim": "proof test_the_cross_mouth_asks_with_its_callers_hand.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-26T13:54:56",
+    "date": "2026-12-26T14:30:26",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.066,
-      "stdout_tail": "FAIL test_asker_returns_the_measured_hand_or_the_mouths_name ModuleNotFoundError: No module named 'cairn.devices.codemother.asker'\nFAIL test_the_mouth_sends_with_asker AssertionError: the mouth does not build its Voice with sender=asker(); the mouth does not import asker from cairn.devices.codemother.asker; the mouth still names a literal sender: [\"sender='cairn-codemother-cli'\"]\nRED — 2 failure(s)",
+      "returncode": 0,
+      "wall_s": 0.068,
+      "stdout_tail": "PASS test_asker_returns_the_measured_hand_or_the_mouths_name\nPASS test_the_mouth_sends_with_asker\nGREEN",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_asker_returns_the_measured_hand_or_the_mouths_name",
         "test_the_mouth_sends_with_asker"
       ],
-      "test": "test-72477bb57ff6",
+      "teeth_red": [],
+      "test": "test-9a915117225d",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -34,7 +34,7 @@
           }
         }
       },
-      "snapshot_s": 15.651,
+      "snapshot_s": 11.66,
       "conditions": {
         "proof": "542e0e4223d6ed6c48d5fb4dd86d63fea18b77bb7c456be5ebe060ab5307f8f6",
         "fixtures": "b1a86a57a9f6eb282dadd684ac52ac29b70590fd7ead3fd6ec183d02a3049688",
@@ -53,14 +53,15 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-72477bb57ff6",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-9a915117225d",
       "scans": [
         "cairn/devices/codemother/0/bin/cross"
       ],
-      "source_fingerprint": "e279cc0285de0df8baf1b3e16e3a1ca7972b1e8caa9822d9ca9e32d30b268c06",
+      "source_fingerprint": "119fd575da80f398965f1cd0eac94ba1c994a45c851f2a162ec58c888c282c9a",
       "fingerprint_closure": [
         "cairn/devices/codemother/0/bin/cross",
         "cairn/devices/codemother/__init__.py",
+        "cairn/devices/codemother/asker.py",
         "cairn/devices/codemother/proofs/test_the_cross_mouth_asks_with_its_callers_hand.py"
       ],
       "reached": {
@@ -72,7 +73,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1125985-c8t9goyj/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1138821-216q1bly/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -81,11 +82,11 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 6218018445,
-          "disk_bytes": 6343819264,
-          "entries": 54132,
+          "bytes": 6218044720,
+          "disk_bytes": 6343852032,
+          "entries": 54135,
           "builds": 1,
-          "reuses": 2,
+          "reuses": 1,
           "refreshes": 0,
           "last_refresh_bytes": 0,
           "last_refresh_s": 0.0
@@ -93,16 +94,27 @@
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-72477bb57ff6/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-9a915117225d/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "542e0e4223d6ed6c48d5fb4dd86d63fea18b77bb7c456be5ebe060ab5307f8f6",
         "opened": "2026-12-26T13:54:56",
         "last_red": "2026-12-26T13:54:56",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-codemother-proofs-test-the-cross-mouth-asks-with-its-callers-hand",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-26T14:30:26",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "542e0e4223d6ed6c48d5fb4dd86d63fea18b77bb7c456be5ebe060ab5307f8f6"
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "119fd575da80f398965f1cd0eac94ba1c994a45c851f2a162ec58c888c282c9a",
+          "date": "2026-12-26T14:30:26"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

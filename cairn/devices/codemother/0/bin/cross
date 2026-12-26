@@ -20,9 +20,10 @@ if len(args) != 1 or args[0].startswith('-'):
 from cairn.tools.bus_client import reach
 from cairn.machines.ticket.ticket import Ticket
 from cairn.devices.codemother.machines.watchme.gate import Voice
+from cairn.devices.codemother.asker import asker
 bus = reach('codemother')
 ticket = Ticket.at(args[0])
-out = ticket.queueme('clearance', participant=Voice(bus, sender='cairn-codemother-cli'), timeout=timeout)
+out = ticket.queueme('clearance', participant=Voice(bus, sender=asker()), timeout=timeout)
 print(json.dumps(out, indent=2, default=str))
 sys.exit(0 if out.get('queued') else 1)
 " "$@"

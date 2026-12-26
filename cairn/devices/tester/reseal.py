@@ -397,6 +397,36 @@ def _closure_names(proof, wanted: set[str]) -> bool:
     return bool(closure) and any(Path(f).as_posix() in wanted for f in closure)
 
 
+def proofs_left_stale(staged: list[str], ran, *, root: Path | None = None,
+                      rows: list[dict] | None = None) -> list[dict]:
+    """The standing GREEN seals a staged change leaves stale without re-running them (ticket
+    420b962c6080): ``[{proof, names}]`` for every censused proof outside ``ran`` whose latest
+    seal is green and whose sealed closure names a staged file, ``names`` being those files.
+
+    NAMED, NEVER RUN. ``proofs_touching`` re-runs only the owner's proofs, Akien's answer of
+    2026-10-05 (above), and that stands. But a user's seal whose closure holds the changed file
+    went on reading green until a later ticket tripped on it: measured 2026-12-26, a738aabc7bf7's
+    gate.py land left test_codemother.py stale, and it surfaced as a red two tickets later
+    (04545be8e035), with a park round-trip between. Naming it on the land that caused it puts
+    the red where the cause is; the builder reports each STALE line before PROVEME, as it does
+    RED and TIMEOUT. Measured cost on 1,189 census rows: 0.29 s beyond the census."""
+    from cairn.tools.validation_store.validation_store import closure_of
+    base = Path(root or REPO_ROOT)
+    rows = rows if rows is not None else census(base)
+    wanted = {Path(s).as_posix() for s in staged}
+    done = {Path(p).resolve() for p in ran}
+    out = []
+    for row in rows:
+        proof = Path(row["proof"])
+        seal = row.get("seal") or {}
+        if proof.resolve() in done or seal.get("verdict") != "green":
+            continue
+        names = sorted(wanted.intersection(Path(f).as_posix() for f in closure_of(seal) or ()))
+        if names:
+            out.append({"proof": proof, "names": names})
+    return out
+
+
 def proofs_touching(staged: list[str], *, root: Path | None = None,
                     rows: list[dict] | None = None) -> list[Path]:
     """Which censused proofs a staged change re-runs: the proofs of the component that OWNS

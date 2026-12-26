@@ -2,22 +2,21 @@
   {
     "claim": "proof test_a_land_names_the_seals_it_leaves_stale.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-26T15:50:52",
+    "date": "2026-12-26T16:03:24",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 2.015,
-      "stdout_tail": "                ^^^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: module 'cairn.devices.tester.reseal' has no attribute 'proofs_left_stale'\n\ntest_a_land_names_the_seals_it_leaves_stale.py:72: AttributeError\n______________ test_the_reseal_prints_a_stale_line_per_named_seal ______________\n\n    def test_the_reseal_prints_a_stale_line_per_named_seal():\n        from cairn.devices.tester import cli\n        out = io.StringIO()\n        with contextlib.redirect_stdout(out):\n>           cli._print_stale([{\"proof\": CODEMOTHER, \"names\": [GATE]}])\n            ^^^^^^^^^^^^^^^^\nE           AttributeError: module 'cairn.devices.tester.cli' has no attribute '_print_stale'\n\ntest_a_land_names_the_seals_it_leaves_stale.py:80: AttributeError\n=========================== short test summary info ============================\nFAILED test_a_land_names_the_seals_it_leaves_stale.py::test_todays_case_names_test_codemother_stale_when_gate_py_lands\nFAILED test_a_land_names_the_seals_it_leaves_stale.py::test_a_seal_that_does_not_reach_the_change_is_not_named\nFAILED test_a_land_names_the_seals_it_leaves_stale.py::test_the_reseal_prints_a_stale_line_per_named_seal\n3 failed in 1.54s",
+      "returncode": 0,
+      "wall_s": 4.172,
+      "stdout_tail": ".\n  ok   test_todays_case_names_test_codemother_stale_when_gate_py_lands\n.\n  ok   test_a_seal_that_does_not_reach_the_change_is_not_named\n.\n  ok   test_the_reseal_prints_a_stale_line_per_named_seal\n                                                                      [100%]\n3 passed in 3.68s",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_todays_case_names_test_codemother_stale_when_gate_py_lands",
         "test_a_seal_that_does_not_reach_the_change_is_not_named",
-        "test_the_reseal_prints_a_stale_line_per_named_seal",
-        "test_a_land_names_the_seals_it_leaves_stale"
+        "test_the_reseal_prints_a_stale_line_per_named_seal"
       ],
-      "test": "test-2702ce37c87f",
+      "teeth_red": [],
+      "test": "test-a2d519c20f7f",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -36,7 +35,7 @@
           }
         }
       },
-      "snapshot_s": 165.943,
+      "snapshot_s": 9.182,
       "conditions": {
         "proof": "56a842877af2642e9d91c9875a13fb7cd8c6c52ad92477aad2754819f5e98778",
         "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
@@ -55,8 +54,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-2702ce37c87f",
-      "source_fingerprint": "dc85bd67f5d8f94eba3ce209a59c26cadf8940da55eb971892c001db197fd10f",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a2d519c20f7f",
+      "source_fingerprint": "8baee4dcf2d3b8ae635de931169a14e9ae31b8ab76c35f3a01aa52de4b937e1c",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/cli.py",
@@ -85,7 +84,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1204248-_fb9pxo6/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1209163-kfpwspor/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -94,28 +93,39 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 6218139309,
+          "bytes": 6218140313,
           "disk_bytes": 6343974912,
           "entries": 54153,
           "builds": 1,
-          "reuses": 0,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "reuses": 7,
+          "refreshes": 4,
+          "last_refresh_bytes": 2401,
+          "last_refresh_s": 1.01
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-2702ce37c87f/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a2d519c20f7f/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "56a842877af2642e9d91c9875a13fb7cd8c6c52ad92477aad2754819f5e98778",
         "opened": "2026-12-26T15:50:52",
         "last_red": "2026-12-26T15:50:52",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-a-land-names-the-seals-it-leaves-stale",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-26T16:03:24",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "56a842877af2642e9d91c9875a13fb7cd8c6c52ad92477aad2754819f5e98778"
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "8baee4dcf2d3b8ae635de931169a14e9ae31b8ab76c35f3a01aa52de4b937e1c",
+          "date": "2026-12-26T16:03:24"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

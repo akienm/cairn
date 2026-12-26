@@ -287,6 +287,7 @@ def _reseal_ladder(args) -> int:
     """
     from cairn.devices.tester import reseal as door
 
+    stale: list[dict] = []
     named_by = getattr(args, "named_by", None)
     if named_by:
         # A TICKET NAMES ITS REDS (a52f0742edda): the reds whose tail carries an identifier the
@@ -315,10 +316,15 @@ def _reseal_ladder(args) -> int:
         scope = f"{len(proofs)} named proof(s)"
     else:
         staged = door.staged_files()
-        proofs = door.proofs_touching(staged)
+        rows = door.census()
+        proofs = door.proofs_touching(staged, rows=rows)
         scope = f"{len(proofs)} proof(s) sealed over {len(staged)} staged file(s)"
+        # NAMED, NEVER RUN (ticket 420b962c6080): another component's green seal whose closure
+        # holds a staged file is stale from this commit on; say so on the land that caused it.
+        stale = door.proofs_left_stale(staged, proofs, rows=rows)
     if not proofs:
-        print(f"reseal: nothing to reprove ({scope}).")
+        _print_stale(stale)
+        print(f"reseal: nothing to reprove ({scope})" + (f" · {len(stale)} stale" if stale else "") + ".")
         return 0
 
     print(f"reseal: {scope} — running each and disposing of what it measures.")
@@ -369,10 +375,12 @@ def _reseal_ladder(args) -> int:
             print(f"  HELD    {h['validation']}  (unstaged: {', '.join(h['because'][:3])}"
                   f"{' …' if len(h['because']) > 3 else ''})")
     counts = " · ".join(f"{v} {k}" for k, v in sorted(outcome["counts"].items()))
+    _print_stale(stale)
     print(f"\nreseal: {counts or 'nothing measured'}"
           + "".join(f" · {n} refused at {k}" for k, n in sorted(
               {k: sum(1 for r in outcome["refusals"] if r.get("kind", "rung 4") == k)
-               for k in {r.get("kind", "rung 4") for r in outcome["refusals"]}}.items())))
+               for k in {r.get("kind", "rung 4") for r in outcome["refusals"]}}.items()))
+          + (f" · {len(stale)} stale" if stale else ""))
     settled = [r for r in outcome["results"] if r["outcome"] == "settled-red"]
     timeouts = [r for r in outcome["results"] if r["outcome"] == "timeout"]
     if timeouts:
@@ -387,6 +395,16 @@ def _reseal_ladder(args) -> int:
     # make it green, and an exit code that said otherwise would be the cheapest possible
     # place to lose a standing red.
     return 1 if (outcome["red"] or outcome["refusals"] or timeouts or settled) else 0
+
+
+def _print_stale(stale: list[dict]) -> None:
+    """One STALE line per seal this commit leaves stale without re-running it (ticket
+    420b962c6080). NOT a verdict and printed as none: the proof was not run, so it is neither
+    green nor red; it is a green that no longer covers what it sealed (Law 7)."""
+    for s in stale:
+        names = s["names"]
+        print(f"  STALE   {_rel(s['proof'])}  (not re-run; its seal's closure names "
+              f"{', '.join(names[:3])}{' …' if len(names) > 3 else ''})")
 
 
 def _reseal_hook_admin(args) -> int:

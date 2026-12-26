@@ -1,13 +1,13 @@
 [
   {
-    "claim": "proof test_a_green_over_a_red_under_other_conditions_notifies.py passes under python3",
+    "claim": "proof test_a_green_over_a_red_under_other_conditions_notifies.py passes under python3.exe",
     "caller": "cairn test --reseal",
-    "date": "2026-12-25T12:33:45",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "date": "2026-12-25T20:42:22",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 101.429,
+      "wall_s": 11.495,
       "stdout_tail": "  ok   test_a_sealed_run_records_its_conditions_with_env_as_digests\n  ok   test_a_green_over_a_red_under_other_fixtures_posts_one_notice\n  ok   test_a_green_over_a_red_under_the_same_conditions_posts_nothing\n  ok   test_a_red_that_predates_the_instrument_compares_nothing\n  ok   test_a_red_never_posts\n  ok   test_an_unsealed_run_never_posts\n  ok   test_a_reseal_green_over_a_red_under_other_conditions_notifies\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
@@ -20,7 +20,7 @@
         "test_a_reseal_green_over_a_red_under_other_conditions_notifies"
       ],
       "teeth_red": [],
-      "test": "test-45fce121f0f2",
+      "test": "test-62310b0466a5",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -30,36 +30,35 @@
         "tables": [],
         "databases": {
           "cairn": {
-            "dropped": 0,
-            "tables": []
+            "error": "cairn: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
           },
           "cairn_testing": {
-            "dropped": 0,
-            "tables": []
+            "error": "cairn_testing: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
           }
-        }
+        },
+        "error": "cairn: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim); cairn_testing: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
       },
-      "snapshot_s": 17.079,
+      "snapshot_s": 0.0,
       "conditions": {
         "proof": "e811bff59cc56ccecf1b4dabcf4bc97f0c3c54b6a166982ec67ddfb60d216d02",
-        "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
-        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
-        "isolation": "none seal=open instance-seal=sealed",
+        "fixtures": "a68de675ff912ba89f527227e8477fa18f910711703566c78d204a0b9d09c8fb",
+        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
+        "isolation": "none seal=open instance-seal=indeterminate",
         "timeout": 600,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_USER": "836de6cab5e5",
+          "CAIRN_VENV": "401de015ec34"
         }
       },
-      "killed": [],
+      "killed": [
+        {
+          "unit": null,
+          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
+        }
+      ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-45fce121f0f2",
-      "source_fingerprint": "65561210accf9adf455fe6276b303c3ac3132424ee28f1b63081932a61693a00",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-62310b0466a5",
+      "source_fingerprint": "82ef8e19aaf9e32c03f9c1e7ffd2ccef99b2db732cd63c232368070c542705f4",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -74,7 +73,7 @@
         "cairn/devices/tester/scratch_sweep.py"
       ],
       "reached": {
-        "cairn/devices/system_rackmount": "fc5c6cd9330a7a9ad0074bf385771449d5b9a92f34e96aa568e2d679259d25f8",
+        "cairn/devices/system_rackmount": "c918b353fe33d4019b3c90b41f839450d535282bd70ef61be3b6c67520876f3d",
         "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
         "cairn/devices/trouble": "cfb4ffd8343b38f518c49ca686e8646df0bd14ccb5339401a58316ab17cde11f",
         "cairn/devices/trouble/tools/store": "9d40f05cf900466122f50118dc7c57848139c4ee35262525d398382ede3c55b0",
@@ -87,77 +86,27 @@
       },
       "seals_read": [],
       "instance_seal": {
-        "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-377837-qdb1gls2/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "verdict": "indeterminate",
+        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
         "wrote_to_instance": {
-          "measured": true,
-          "count": 42,
-          "paths": [
-            "logs/tester/0/20261225.193206.196195.TesterDevice.run_proof.json",
-            "logs/tester/0/20261225.193212.757714.TesterDevice.run_proof.json",
-            "logs/tester/0/20261225.193219.100959.TesterDevice.run_proof.json",
-            "logs/tester/0/20261225.193226.341688.TesterDevice.run_proof.json",
-            "logs/tester/0/20261225.193234.671803.TesterDevice.run_proof.json",
-            "logs/tester/0/20261225.193242.314575.TesterDevice.run_proof.json",
-            "logs/tester/0/20261225.193248.764849.TesterDevice.run_proof.json",
-            "logs/tester/0/20261225.193256.929168.TesterDevice.run_proof.json",
-            "logs/tester/0/20261225.193305.102214.TesterDevice.run_proof.json",
-            "logs/tester/0/20261225.193313.391464.TesterDevice.run_proof.json",
-            "logs/tester/0/20261225.193320.293779.TesterDevice.run_proof.json",
-            "logs/tester/0/20261225.193326.291226.TesterDevice.run_proof.json",
-            "logs/tester/0/20261225.193332.467522.TesterDevice.run_proof.json",
-            "logs/tester/0/20261225.193340.781799.TesterDevice.run_proof.json",
-            "logs/tester/0/runs/test-0890d077fe84/stderr.txt",
-            "logs/tester/0/runs/test-0890d077fe84/stdout.txt",
-            "logs/tester/0/runs/test-18c94554eecd/stderr.txt",
-            "logs/tester/0/runs/test-18c94554eecd/stdout.txt",
-            "logs/tester/0/runs/test-1b05929b6203/stderr.txt",
-            "logs/tester/0/runs/test-1b05929b6203/stdout.txt",
-            "logs/tester/0/runs/test-20e93756956f/stderr.txt",
-            "logs/tester/0/runs/test-20e93756956f/stdout.txt",
-            "logs/tester/0/runs/test-3218e9bbe0fb/stderr.txt",
-            "logs/tester/0/runs/test-3218e9bbe0fb/stdout.txt",
-            "logs/tester/0/runs/test-4adce17109cb/stderr.txt",
-            "logs/tester/0/runs/test-4adce17109cb/stdout.txt",
-            "logs/tester/0/runs/test-4c74cc5854c4/stderr.txt",
-            "logs/tester/0/runs/test-4c74cc5854c4/stdout.txt",
-            "logs/tester/0/runs/test-55d30fca1506/stderr.txt",
-            "logs/tester/0/runs/test-55d30fca1506/stdout.txt",
-            "logs/tester/0/runs/test-79ceff83f0d4/stderr.txt",
-            "logs/tester/0/runs/test-79ceff83f0d4/stdout.txt",
-            "logs/tester/0/runs/test-a260bf9e33a3/stderr.txt",
-            "logs/tester/0/runs/test-a260bf9e33a3/stdout.txt",
-            "logs/tester/0/runs/test-a3008197f888/stderr.txt",
-            "logs/tester/0/runs/test-a3008197f888/stdout.txt",
-            "logs/tester/0/runs/test-a75834d51d40/stderr.txt",
-            "logs/tester/0/runs/test-a75834d51d40/stdout.txt",
-            "logs/tester/0/runs/test-de4f426f67be/stderr.txt",
-            "logs/tester/0/runs/test-de4f426f67be/stdout.txt"
-          ],
-          "elided": 2
+          "measured": false,
+          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
         },
         "scratch": {
-          "measured": true,
-          "bytes": 6215000887,
-          "disk_bytes": 6339788800,
-          "entries": 53681,
-          "builds": 1,
-          "reuses": 7,
-          "refreshes": 3,
-          "last_refresh_bytes": 2399,
-          "last_refresh_s": 0.982
+          "measured": false,
+          "why": "no instance swap was built for this run"
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-45fce121f0f2/sealed"
+        "skipped": "this run made no swap"
       },
-      "platform": "linux",
+      "platform": "windows",
       "platforms": {
-        "linux": {
+        "windows": {
           "verdict": "green",
-          "source_fingerprint": "65561210accf9adf455fe6276b303c3ac3132424ee28f1b63081932a61693a00",
-          "date": "2026-12-25T12:33:45"
+          "source_fingerprint": "82ef8e19aaf9e32c03f9c1e7ffd2ccef99b2db732cd63c232368070c542705f4",
+          "date": "2026-12-25T20:42:22"
         }
       }
     },

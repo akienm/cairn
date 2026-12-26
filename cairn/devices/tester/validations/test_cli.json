@@ -1,14 +1,14 @@
 [
   {
-    "claim": "proof test_cli.py passes under python3",
+    "claim": "proof test_cli.py passes under python3.exe",
     "caller": "cairn test --reseal",
-    "date": "2026-12-25T13:10:36",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "date": "2026-12-25T22:10:56",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 68.675,
-      "stdout_tail": "proof: the `cairn test` verb — repo=/home/akien/dev/src/wt-93d96791abf7/cairn\n  PASS  test_a_green_proof_reports_green_and_exits_zero\n  PASS  test_a_red_proof_reports_red_and_exits_nonzero\n  PASS  test_a_red_carries_its_evidence_in_the_first_run\n  PASS  test_the_run_seals_nothing\n  PASS  test_a_directory_expands_to_the_proofs_beneath_it\n  PASS  test_a_typod_path_is_loud_and_never_a_green_over_nothing\n  PASS  test_the_verb_is_registered_with_the_dispatcher\n  PASS  test_it_runs_from_a_cwd_that_is_not_the_repo\n  PASS  test_an_explicit_netns_refuses_and_leaves_the_standing_records_as_written\n\nall green",
+      "wall_s": 11.201,
+      "stdout_tail": "proof: the `cairn test` verb — repo=C:\\automation\\local\\cairn-890f\n  PASS  test_a_green_proof_reports_green_and_exits_zero\n  PASS  test_a_red_proof_reports_red_and_exits_nonzero\n  PASS  test_a_red_carries_its_evidence_in_the_first_run\n  PASS  test_the_run_seals_nothing\n  PASS  test_a_directory_expands_to_the_proofs_beneath_it\n  PASS  test_a_typod_path_is_loud_and_never_a_green_over_nothing\n  PASS  test_the_verb_is_registered_with_the_dispatcher\n  PASS  test_it_runs_from_a_cwd_that_is_not_the_repo\n  PASS  test_an_explicit_netns_refuses_and_leaves_the_standing_records_as_written\n\nall green",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_green_proof_reports_green_and_exits_zero",
@@ -22,7 +22,7 @@
         "test_an_explicit_netns_refuses_and_leaves_the_standing_records_as_written"
       ],
       "teeth_red": [],
-      "test": "test-48770a6d2e68",
+      "test": "test-c2fd8c756a44",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -32,36 +32,35 @@
         "tables": [],
         "databases": {
           "cairn": {
-            "dropped": 0,
-            "tables": []
+            "error": "cairn: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
           },
           "cairn_testing": {
-            "dropped": 0,
-            "tables": []
+            "error": "cairn_testing: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
           }
-        }
+        },
+        "error": "cairn: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim); cairn_testing: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
       },
-      "snapshot_s": 17.613,
+      "snapshot_s": 0.0,
       "conditions": {
         "proof": "0d7bdd9807a5bba29dd1f5b9c7e804f1bc997e483ac710b01984720ee776ce70",
-        "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
-        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
-        "isolation": "none seal=open instance-seal=sealed",
+        "fixtures": "a68de675ff912ba89f527227e8477fa18f910711703566c78d204a0b9d09c8fb",
+        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
+        "isolation": "none seal=open instance-seal=indeterminate",
         "timeout": 220,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_USER": "836de6cab5e5",
+          "CAIRN_VENV": "401de015ec34"
         }
       },
-      "killed": [],
+      "killed": [
+        {
+          "unit": null,
+          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
+        }
+      ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-48770a6d2e68",
-      "source_fingerprint": "3d1bb4748ecae74356a6744ede84fbc44c738aafe944ac576b937fc879fcefcd",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-c2fd8c756a44",
+      "source_fingerprint": "cfcf390b533f67450507ca1ecc6c7976b952d659025e4d5bdebfc01e0fe04dca",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/cli.py",
@@ -77,7 +76,7 @@
         "cairn/devices/tester/working_bytes.py"
       ],
       "reached": {
-        "cairn/devices/system_rackmount": "fc5c6cd9330a7a9ad0074bf385771449d5b9a92f34e96aa568e2d679259d25f8",
+        "cairn/devices/system_rackmount": "c918b353fe33d4019b3c90b41f839450d535282bd70ef61be3b6c67520876f3d",
         "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
         "cairn/devices/trouble": "cfb4ffd8343b38f518c49ca686e8646df0bd14ccb5339401a58316ab17cde11f",
         "cairn/devices/trouble/tools/store": "9d40f05cf900466122f50118dc7c57848139c4ee35262525d398382ede3c55b0",
@@ -93,64 +92,27 @@
       },
       "seals_read": [],
       "instance_seal": {
-        "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-377837-ma9b3__o/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "verdict": "indeterminate",
+        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
         "wrote_to_instance": {
-          "measured": true,
-          "count": 27,
-          "paths": [
-            "logs/tester/0/20261225.200930.595670.TesterDevice.run_proof.json",
-            "logs/tester/0/20261225.200938.920006.TesterDevice.run_proof.json",
-            "logs/tester/0/20261225.200947.618626.TesterDevice.run_proof.json",
-            "logs/tester/0/20261225.200953.999252.TesterDevice.run_proof.json",
-            "logs/tester/0/20261225.201001.618012.TesterDevice.run_proof.json",
-            "logs/tester/0/20261225.201009.739891.TesterDevice.run_proof.json",
-            "logs/tester/0/20261225.201018.607953.TesterDevice.run_proof.json",
-            "logs/tester/0/20261225.201026.087560.TesterDevice.run_proof.json",
-            "logs/tester/0/20261225.201032.774433.TesterDevice.run_proof.json",
-            "logs/tester/0/runs/test-3ee00776686c/stderr.txt",
-            "logs/tester/0/runs/test-3ee00776686c/stdout.txt",
-            "logs/tester/0/runs/test-4d84909ec95a/stderr.txt",
-            "logs/tester/0/runs/test-4d84909ec95a/stdout.txt",
-            "logs/tester/0/runs/test-5103b9093a60/stderr.txt",
-            "logs/tester/0/runs/test-5103b9093a60/stdout.txt",
-            "logs/tester/0/runs/test-7482d7db5bad/stderr.txt",
-            "logs/tester/0/runs/test-7482d7db5bad/stdout.txt",
-            "logs/tester/0/runs/test-8e69b440ff0e/stderr.txt",
-            "logs/tester/0/runs/test-8e69b440ff0e/stdout.txt",
-            "logs/tester/0/runs/test-9f05b4012691/stderr.txt",
-            "logs/tester/0/runs/test-9f05b4012691/stdout.txt",
-            "logs/tester/0/runs/test-e07ee46c7c50/stderr.txt",
-            "logs/tester/0/runs/test-e07ee46c7c50/stdout.txt",
-            "logs/tester/0/runs/test-f222990bdab7/stderr.txt",
-            "logs/tester/0/runs/test-f222990bdab7/stdout.txt",
-            "logs/tester/0/runs/test-f6274c0805bf/stderr.txt",
-            "logs/tester/0/runs/test-f6274c0805bf/stdout.txt"
-          ],
-          "elided": 0
+          "measured": false,
+          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
         },
         "scratch": {
-          "measured": true,
-          "bytes": 6214978530,
-          "disk_bytes": 6339735552,
-          "entries": 53661,
-          "builds": 1,
-          "reuses": 36,
-          "refreshes": 27,
-          "last_refresh_bytes": 2399,
-          "last_refresh_s": 1.048
+          "measured": false,
+          "why": "no instance swap was built for this run"
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-48770a6d2e68/sealed"
+        "skipped": "this run made no swap"
       },
-      "platform": "linux",
+      "platform": "windows",
       "platforms": {
-        "linux": {
+        "windows": {
           "verdict": "green",
-          "source_fingerprint": "3d1bb4748ecae74356a6744ede84fbc44c738aafe944ac576b937fc879fcefcd",
-          "date": "2026-12-25T13:10:36"
+          "source_fingerprint": "cfcf390b533f67450507ca1ecc6c7976b952d659025e4d5bdebfc01e0fe04dca",
+          "date": "2026-12-25T22:10:56"
         }
       }
     },

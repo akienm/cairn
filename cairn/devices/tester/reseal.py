@@ -1340,11 +1340,19 @@ def dirty_against_index(proof_rel: str, closure: list[str] | None, base: Path) -
     files = list(closure) if closure is not None else [
         os.path.relpath(component_root_for(str(base / proof_rel)), base)]
     files.append(proof_rel)
-    dirty = subprocess.run(["git", "-C", str(base), "diff", "--name-only", "--", *files],
-                           capture_output=True, text=True, **windowless_kwargs()).stdout.split()
+    # NO ARGV GROWS WITH THE CLOSURE (ticket 890f9a0e4738): git is asked about one pathspec,
+    # the closure's common directory, and the answer is cut back to the closure here. The
+    # 1560-file closure spelled as pathspecs was a 107,038-char command line (WinError 206).
+    from cairn.devices.tester.working_bytes import closure_scope
+    scope, within = closure_scope(files)
+    dirty = subprocess.run(["git", "-C", str(base), "diff", "--name-only", "--relative", "-z",
+                            "--", scope],
+                           capture_output=True, text=True, **windowless_kwargs()).stdout.split("\0")
     untracked = subprocess.run(["git", "-C", str(base), "ls-files", "--others",
-                                "--exclude-standard", "--", *files],
-                               capture_output=True, text=True, **windowless_kwargs()).stdout.split()
+                                "--exclude-standard", "-z", "--", scope],
+                               capture_output=True, text=True, **windowless_kwargs()).stdout.split("\0")
+    dirty = [p for p in dirty if p and within(p)]
+    untracked = [p for p in untracked if p and within(p)]
     # AND THE BYTES GIT CALLS UNCHANGED BUT NO CHECKOUT WRITES (ticket 8cc2a5752b6a): git diff
     # cleans before it compares, so a working copy left CRLF by a checkout taken before an eol
     # pin reads clean here, and its seal would fingerprint bytes no commit carries.

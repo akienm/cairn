@@ -2,23 +2,22 @@
   {
     "claim": "proof test_a_closure_of_any_size_asks_git_without_a_long_command_line.py passes under python3.exe",
     "caller": "cairn test --reseal",
-    "date": "2026-12-25T20:00:53",
+    "date": "2026-12-25T20:26:42",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 239.299,
-      "stdout_tail": "    dirty = subprocess.run([\"git\", \"-C\", str(base), \"diff\", \"--name-only\", \"--\", *files],\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nargs = ['git', '-C', 'C:\\\\Users\\\\akien\\\\AppData\\\\Local\\\\Temp\\\\testing-890f9a0e4738-scratch.0-12356-n0bbvkqw\\\\repo', 'diff', '--name-only', '--', ...]\na = (), kw = {'capture_output': True, 'text': True, 'creationflags': 134217728}\n\n    def spy(args, *a, **kw):\n        if isinstance(args, (list, tuple)):\n            n = len(subprocess.list2cmdline([str(x) for x in args]))\n            seen.append(n)\n            if n > LIMIT:\n>               raise FileNotFoundError(206, \"The filename or extension is too long \"\n                                             f\"({n} chars, the spy's CreateProcess)\")\nE               FileNotFoundError: [Errno 206] The filename or extension is too long (108757 chars, the spy's CreateProcess)\n\ncairn\\devices\\tester\\proofs\\test_a_closure_of_any_size_asks_git_without_a_long_command_line.py:121: FileNotFoundError\n=========================== short test summary info ===========================\nFAILED cairn/devices/tester/proofs/test_a_closure_of_any_size_asks_git_without_a_long_command_line.py::test_a_closure_past_the_limit_is_answered_without_a_long_command_line\nFAILED cairn/devices/tester/proofs/test_a_closure_of_any_size_asks_git_without_a_long_command_line.py::test_the_three_dirty_kinds_are_found_among_sixteen_hundred\n2 failed, 2 passed in 236.65s (0:03:56)",
+      "returncode": 0,
+      "wall_s": 227.182,
+      "stdout_tail": ".\n  ok   test_a_closure_past_the_limit_is_answered_without_a_long_command_line\n.\n  ok   test_the_three_dirty_kinds_are_found_among_sixteen_hundred\n.\n  ok   test_no_seal_holds_a_dirty_file_under_the_component_root\n.\n  ok   test_the_callers_proofs_stay_green\n                                                                     [100%]\n4 passed in 225.92s (0:03:45)",
       "stderr_tail": "",
       "teeth_green": [
+        "test_a_closure_past_the_limit_is_answered_without_a_long_command_line",
+        "test_the_three_dirty_kinds_are_found_among_sixteen_hundred",
         "test_no_seal_holds_a_dirty_file_under_the_component_root",
         "test_the_callers_proofs_stay_green"
       ],
-      "teeth_red": [
-        "test_a_closure_past_the_limit_is_answered_without_a_long_command_line",
-        "test_the_three_dirty_kinds_are_found_among_sixteen_hundred"
-      ],
-      "test": "test-6c134dda8b31",
+      "teeth_red": [],
+      "test": "test-f8e4d66abd62",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -28,13 +27,13 @@
         "tables": [],
         "databases": {
           "cairn": {
-            "error": "cairn: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — and waking the database proxy failed: the live bus at C:\\Users\\akien\\.cairn\\devices\\cairn\\machines\\bus\\0 answered stale: it serves C:\\automation\\local\\cairn (house root C:\\automation\\local\\cairn); this client runs from C:\\automation\\local\\cairn-890f. No client shuts the live bus down: stale by its code it serves on and ends itself once drained, and the next client starts the new code. Run against your own bus: CAIRN_BUS_HOME=<scratch home>"
+            "error": "cairn: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
           },
           "cairn_testing": {
             "error": "cairn_testing: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
           }
         },
-        "error": "cairn: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — and waking the database proxy failed: the live bus at C:\\Users\\akien\\.cairn\\devices\\cairn\\machines\\bus\\0 answered stale: it serves C:\\automation\\local\\cairn (house root C:\\automation\\local\\cairn); this client runs from C:\\automation\\local\\cairn-890f. No client shuts the live bus down: stale by its code it serves on and ends itself once drained, and the next client starts the new code. Run against your own bus: CAIRN_BUS_HOME=<scratch home>; cairn_testing: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
+        "error": "cairn: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim); cairn_testing: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
       },
       "snapshot_s": 0.0,
       "conditions": {
@@ -55,8 +54,8 @@
         }
       ],
       "returns": [],
-      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-6c134dda8b31",
-      "source_fingerprint": "c3eb8f6aa3a88e17ee6443f55bab7c4524d0ca1efa76f2bcd01c37960ae9f9a0",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-f8e4d66abd62",
+      "source_fingerprint": "7ef26c314da7df4b62605674f7b0659502286eecb951640adac34935437b493f",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/cli.py",
@@ -110,14 +109,25 @@
         "carried": [],
         "skipped": "this run made no swap"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "fee77727bd51bfba41373168516fd303e0e65203d354bc8e821d318489060f5f",
         "opened": "2026-12-25T20:00:57",
         "last_red": "2026-12-25T20:00:57",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-a-closure-of-any-size-asks-git-without-a-long-command-line",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-25T20:26:42",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "fee77727bd51bfba41373168516fd303e0e65203d354bc8e821d318489060f5f"
+      },
+      "platform": "windows",
+      "platforms": {
+        "windows": {
+          "verdict": "green",
+          "source_fingerprint": "7ef26c314da7df4b62605674f7b0659502286eecb951640adac34935437b493f",
+          "date": "2026-12-25T20:26:42"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

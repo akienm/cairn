@@ -18,13 +18,14 @@ smudges to CRLF and is never named.
 """
 from __future__ import annotations
 
+import posixpath
 import subprocess
 from cairn.tools.windowless_spawn.windowless_spawn import windowless_kwargs
 from pathlib import Path
 
 from cairn.tools.base.diagnostic import DiagnosticBase
 
-__all__ = ["UnnormalizedClosure", "refusal_text", "unnormalized"]
+__all__ = ["UnnormalizedClosure", "closure_scope", "refusal_text", "unnormalized"]
 
 _REGULAR = ("100644", "100755")
 
@@ -35,6 +36,29 @@ class UnnormalizedClosure(DiagnosticBase, Exception):
     def __init__(self, files: list[str]):
         self.files = list(files)
         super().__init__(refusal_text(self.files))
+
+
+def closure_scope(files) -> tuple[str, "callable"]:
+    """ONE pathspec of fixed length for a closure of any size, and the exact filter that puts
+    the closure back (ticket 890f9a0e4738).
+
+    MEASURED 2026-12-25: a 1560-file seal closure spelled as git pathspecs is a 107,038-char
+    command line, and CreateProcess refuses past 32,767 (WinError 206); git 2.46/2.53 refuse
+    ``--pathspec-from-file`` for diff and ls-files. So git is asked about the closure's common
+    directory (``.`` when there is none), and its answer is intersected here: a path is in the
+    closure when it IS an entry or lies under one (a directory entry, as the component root
+    is, still covers everything beneath it, as its pathspec did). Spellings are POSIX."""
+    wanted = {str(f).replace("\\", "/").rstrip("/") for f in files}
+    wanted.discard("")
+    try:
+        scope = posixpath.commonpath(sorted(wanted)) if wanted else "."
+    except ValueError:                     # absolute beside relative: ask the whole tree
+        scope = "."
+    dirs = tuple(w + "/" for w in wanted)
+
+    def within(path: str) -> bool:
+        return path in wanted or path.startswith(dirs)
+    return scope or ".", within
 
 
 def refusal_text(files: list[str]) -> str:
@@ -58,7 +82,8 @@ def unnormalized(files, base) -> list[str]:
     wanted = sorted({str(f).replace("\\", "/") for f in files})
     if not wanted:
         return []
-    listed = subprocess.run(["git", "-C", str(base), "ls-files", "-s", "-z", "--", *wanted],
+    scope, within = closure_scope(wanted)          # one pathspec, whatever the size (890f9a0e4738)
+    listed = subprocess.run(["git", "-C", str(base), "ls-files", "-s", "-z", "--", scope],
                             capture_output=True, **windowless_kwargs())
     if listed.returncode != 0:
         return []
@@ -67,6 +92,8 @@ def unnormalized(files, base) -> list[str]:
         if not entry:
             continue
         meta, _, path = entry.partition("\t")
+        if not within(path):
+            continue
         mode, sha, stage = meta.split()
         if mode in _REGULAR and stage == "0" and (base / path).is_file():
             index[path] = sha

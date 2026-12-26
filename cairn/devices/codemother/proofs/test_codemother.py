@@ -171,6 +171,10 @@ PROVES = {
         "1": "test_the_seal_ignores_a_far_session_bus",
         "3": "test_the_scratch_bus_goes_with_its_home",
     },
+    "04545be8e035": {
+        "1": "test_a_crossing_codemother_admits_names_her_in_the_record",
+        "2": "test_the_body_cannot_name_the_hand",
+    },
     "8754ae677af6": {
         "1": "test_a_crossing_codemother_admits_names_her_in_the_record",
         "2": "test_the_door_still_refuses_an_unproven_boat_through_her",

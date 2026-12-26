@@ -2,22 +2,21 @@
   {
     "claim": "proof test_the_hollow_reverts_a_symlink_base.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-25T17:00:32",
+    "date": "2026-12-25T17:47:46",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 1.891,
-      "stdout_tail": "          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../hollow.py:813: in _revert\n    _set_mode(worktree, rel, was_mode)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nworktree = PosixPath('/tmp/cairn-hollow-scratch.4026531836-549269-55ek5dt6/worktree')\nrel = 'bin/v', mode = '120000', index_only = False\n\n    def _set_mode(worktree: Path, rel: str, mode: str, *, index_only: bool = False) -> None:\n        \"\"\"Put ``rel``'s exec bit at ``mode`` in the worktree's index AND its working file.\"\"\"\n        if mode not in (\"100644\", \"100755\"):\n>           raise HollowUnmeasurable(f\"hollow: {rel} has mode {mode}; only 100644/100755 are reverted\")\nE           cairn.devices.tester.hollow.HollowUnmeasurable: hollow: bin/v has mode 120000; only 100644/100755 are reverted\n\n../hollow.py:843: HollowUnmeasurable\n=========================== short test summary info ============================\nFAILED test_the_hollow_reverts_a_symlink_base.py::test_a_symlink_base_is_reverted_to_the_link\nFAILED test_the_hollow_reverts_a_symlink_base.py::test_the_restore_puts_heads_file_back\nFAILED test_the_hollow_reverts_a_symlink_base.py::test_measure_reads_the_link_subject_and_restores_it_before_the_next\n3 failed in 0.78s",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-549269-c_7yd849 outlived its run under pid 549331 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-549269-c_7yd849 --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-549269-zre43k_9 outlived its run under pid 549354 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
-      "teeth_green": [],
-      "teeth_red": [
+      "returncode": 0,
+      "wall_s": 1.955,
+      "stdout_tail": ".\n  ok   test_a_symlink_base_is_reverted_to_the_link\n.\n  ok   test_the_restore_puts_heads_file_back\n.\n  ok   test_measure_reads_the_link_subject_and_restores_it_before_the_next\n                                                                      [100%]\n3 passed in 0.82s",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-578397-y9lb5gt5 outlived its run under pid 578471 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-578397-y9lb5gt5 --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-578397-eevs_4nh outlived its run under pid 578497 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "teeth_green": [
         "test_a_symlink_base_is_reverted_to_the_link",
         "test_the_restore_puts_heads_file_back",
-        "test_measure_reads_the_link_subject_and_restores_it_before_the_next",
-        "test_the_hollow_reverts_a_symlink_base"
+        "test_measure_reads_the_link_subject_and_restores_it_before_the_next"
       ],
-      "test": "test-678a62bfc886",
+      "teeth_red": [],
+      "test": "test-b1a7a91731dc",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -36,7 +35,7 @@
           }
         }
       },
-      "snapshot_s": 17.499,
+      "snapshot_s": 15.079,
       "conditions": {
         "proof": "8994df03ff1e23294abd4ad53e258a479943b9868f1a15180e50749a1fb9a7e5",
         "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
@@ -55,8 +54,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-678a62bfc886",
-      "source_fingerprint": "071b2a53793e8ab1f334737721635ff0d9bebe1ebe09a7a8f5e57295eaa212ae",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b1a7a91731dc",
+      "source_fingerprint": "f1316bc5b352941e0c2b1c4347500ed10210a269cc506edfbf2b690e5c86cb03",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -107,7 +106,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-549080-nqr8u4xn/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-555283-zytyuszf/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -118,28 +117,39 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 6215426377,
-          "disk_bytes": 6340210688,
-          "entries": 53672,
+          "bytes": 6216506463,
+          "disk_bytes": 6341943296,
+          "entries": 53967,
           "builds": 1,
-          "reuses": 1,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "reuses": 21,
+          "refreshes": 14,
+          "last_refresh_bytes": 2399,
+          "last_refresh_s": 1.001
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-678a62bfc886/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b1a7a91731dc/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "8994df03ff1e23294abd4ad53e258a479943b9868f1a15180e50749a1fb9a7e5",
         "opened": "2026-12-25T17:00:33",
         "last_red": "2026-12-25T17:00:33",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-the-hollow-reverts-a-symlink-base",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-25T17:47:46",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "8994df03ff1e23294abd4ad53e258a479943b9868f1a15180e50749a1fb9a7e5"
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "f1316bc5b352941e0c2b1c4347500ed10210a269cc506edfbf2b690e5c86cb03",
+          "date": "2026-12-25T17:47:46"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

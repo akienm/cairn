@@ -798,6 +798,12 @@ def _revert(worktree: Path, commit: str, rel: str, *, repo_root: Path) -> str:
     # a file the worktree's index does not hold (a deletion being restored) has no mode to revert:
     # it is written as bytes, as before, and its mode is whatever the checkout of HEAD left
     now_mode = _index_mode(worktree, rel) or was_mode
+    if was_mode == _LINK_MODE:
+        return _revert_to_link(worktree, commit, rel, blob.stdout, now_mode, repo_root=repo_root)
+    # NEVER WRITE THROUGH A LINK (ticket 2c94bb60a6ab): write_bytes follows a symlink, so a build
+    # that made a file into a link would have its revert land in whatever the link names
+    if target.is_symlink():
+        target.unlink()
     same_bytes = target.is_file() and target.read_bytes() == blob.stdout
     if same_bytes and was_mode == now_mode:
         # A NO-OP REVERSION IS NOT A HOLLOW READING, and telling them apart is not optional.
@@ -814,6 +820,46 @@ def _revert(worktree: Path, commit: str, rel: str, *, repo_root: Path) -> str:
         return f"reverted (mode {now_mode} -> {was_mode})" if same_bytes \
             else f"reverted (and mode {now_mode} -> {was_mode})"
     return "reverted"
+
+
+_LINK_MODE = "120000"
+
+
+def _revert_to_link(worktree: Path, commit: str, rel: str, link_text: bytes, now_mode: str, *,
+                    repo_root: Path) -> str:
+    """Put back a symlink the build replaced (ticket 2c94bb60a6ab, follow-on to bfcb0d1cab45).
+
+    MEASURED 2026-12-25 at 67edff8efd4d's close: its build turned a tracked symlink into a 100755
+    file, and the hollow refused the whole close ("mode 120000; only 100644/100755 are
+    reverted"). The counterfactual "this build never happened" is the link itself, so the base
+    blob is written as the link's text, in the worktree and in its index (the worktree shares
+    the repo's object store, so the base blob's sha is valid there). A link that dangles or names
+    something outside the worktree is still the honest counterfactual.
+    """
+    target = worktree / rel
+    text = os.fsdecode(link_text)
+    if target.is_symlink() and os.readlink(target) == text and now_mode == _LINK_MODE:
+        return "unchanged"
+    sha = subprocess.run(["git", "-C", str(repo_root), "rev-parse", f"{commit}:{rel}"],
+                         capture_output=True, text=True, env=git_env(), **windowless_kwargs())
+    if sha.returncode != 0 or not sha.stdout.strip():
+        raise HollowUnmeasurable(f"hollow: could not read the link blob of {rel} at {commit} "
+                                 f"({sha.stderr.strip()!r})")
+    if target.is_symlink() or target.exists():
+        target.unlink()
+    target.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        os.symlink(text, target)
+    except OSError as exc:
+        raise HollowUnmeasurable(f"hollow: could not lay the link {rel} -> {text} in {worktree} "
+                                 f"({exc})") from exc
+    proc = subprocess.run(["git", "-C", str(worktree), "update-index", "--add", "--cacheinfo",
+                           f"{_LINK_MODE},{sha.stdout.strip()},{rel}"],
+                          capture_output=True, text=True, env=git_env(), **windowless_kwargs())
+    if proc.returncode != 0:
+        raise HollowUnmeasurable(f"hollow: could not set {rel} to a link in {worktree}'s index "
+                                 f"({proc.stderr.strip()!r})")
+    return f"reverted (mode {now_mode} -> {_LINK_MODE})"
 
 
 def _tree_mode(repo_root: Path, commit: str, rel: str) -> str:
@@ -963,7 +1009,20 @@ def _restore(worktree: Path, rel: str) -> None:
     head = subprocess.run(["git", "-C", str(worktree), "ls-tree", "HEAD", "--", rel],
                           capture_output=True, text=True, env=git_env(), **windowless_kwargs())
     head_mode = head.stdout.split(None, 1)[0] if head.returncode == 0 and head.stdout.strip() else ""
-    if head_mode and _index_mode(worktree, rel) not in ("", head_mode):
+    index_mode = _index_mode(worktree, rel)
+    if head_mode and index_mode not in ("", head_mode) and _LINK_MODE in (head_mode, index_mode):
+        # A LINK IS NOT AN EXEC BIT (ticket 2c94bb60a6ab): the index entry goes back to HEAD's
+        # (mode, blob) whole, and the link is taken away so the checkout below writes HEAD's file
+        parts = head.stdout.split(None, 3)
+        proc = subprocess.run(["git", "-C", str(worktree), "update-index", "--cacheinfo",
+                               f"{head_mode},{parts[2]},{rel}"],
+                              capture_output=True, text=True, env=git_env(), **windowless_kwargs())
+        if proc.returncode != 0:
+            raise HollowUnmeasurable(f"hollow: could not put {rel}'s index entry back in {worktree} "
+                                     f"({proc.stderr.strip()!r})")
+        if (worktree / rel).is_symlink():
+            (worktree / rel).unlink()
+    elif head_mode and index_mode not in ("", head_mode):
         _set_mode(worktree, rel, head_mode, index_only=True)  # the checkout below writes the file
     proc = subprocess.run(["git", "-C", str(worktree), "checkout", "--", rel],
                           capture_output=True, text=True, env=git_env(), **windowless_kwargs())

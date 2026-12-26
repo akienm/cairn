@@ -22,10 +22,13 @@ which the next hand-spelled path is supposed to change.
 from __future__ import annotations
 
 import sys
+import threading
+import time
 from pathlib import Path
 
 PROOF_TIMEOUT_S = 300  # tooth 9 walks the live corpus by ONE sieve: 40 s whole proof on 2026-12-17 (ticket 68327f31404b);
 #   it was 900 while tooth 9 ran a whole-repo inspect(): 153 s on 2026-10-13 (ticket 8383a32d20c5), 854 s on 2026-12-17
+_SWEEP_BOUND_S = 60  # tooth 9's own bound: green sweep ~7 s on 2026-12-26; the whole-repo sweep it replaced took 153-854 s
 
 PROVES = {"68327f31404b": {"1": "9 — THE LIVE CORPUS, BY INVARIANT AND NEVER BY COUNT. Today it is zero; the point of",
                           "2": "9 — THE LIVE CORPUS, BY INVARIANT AND NEVER BY COUNT. Today it is zero; the point of"}}
@@ -196,19 +199,41 @@ def main() -> None:
     #     is shaken over every live census row exactly as _inspect's fire() calls it,
     #     SIEVES[name](row, root / row["dir"]), and costs ~6 s; tooth 8 keeps proving the seat
     #     is in the nest the whole-repo sweep runs.
+    #     THE COST IS ASSERTED, NOT LEFT TO THE TESTER'S CLOCK (ticket 68327f31404b): a
+    #     sweep past PROOF_TIMEOUT_S is a tester TIMEOUT, which writes nothing, red or green.
+    #     So the sweep runs under its own bound, _SWEEP_BOUND_S, and overrunning it is this
+    #     tooth's assertion: measured 2026-12-26, census 1.7 s + sieve ~5 s (n=3) against 60 s.
     tooth('9 — THE LIVE CORPUS, BY INVARIANT AND NEVER BY COUNT. Today it is zero; the point of')
     live_root = _REPO_ROOT / "cairn"
-    rows = device_census(root=live_root)["measured"]["components"]
-    assert rows, "the live census measured no component — a sweep over nothing passes everything"
-    live_findings = []
-    for row in rows:
-        comp_dir = live_root / row["dir"]
-        assert comp_dir.is_dir(), f"the census row names no directory: {row['dir']}"
-        caught = SIEVES[_SIEVE](row, comp_dir)
-        assert isinstance(caught, list), \
-            f"the sieve did not run against {row['dir']} — absent means not-shaken, and a " \
-            "component silently exempt from a gate is the vacuous green"
-        live_findings += caught
+    swept: dict = {}
+
+    def sweep() -> None:
+        try:
+            rows = device_census(root=live_root)["measured"]["components"]
+            assert rows, "the live census measured no component — a sweep over nothing passes everything"
+            found = []
+            for row in rows:
+                comp_dir = live_root / row["dir"]
+                assert comp_dir.is_dir(), f"the census row names no directory: {row['dir']}"
+                caught = SIEVES[_SIEVE](row, comp_dir)
+                assert isinstance(caught, list), \
+                    f"the sieve did not run against {row['dir']} — absent means not-shaken, and a " \
+                    "component silently exempt from a gate is the vacuous green"
+                found += caught
+            swept["findings"] = found
+        except BaseException as e:  # carried to the tooth, so its own words are the red
+            swept["error"] = e
+
+    started = time.monotonic()
+    worker = threading.Thread(target=sweep, daemon=True)
+    worker.start()
+    worker.join(_SWEEP_BOUND_S)
+    assert not worker.is_alive(), \
+        f"the live sweep ran past its {_SWEEP_BOUND_S} s bound " \
+        f"({time.monotonic() - started:.0f} s and still running) — the cost the tooth exists to hold"
+    if "error" in swept:
+        raise swept["error"]
+    live_findings = swept["findings"]
     for f in live_findings:
         if f["method"] != _SIEVE:
             continue

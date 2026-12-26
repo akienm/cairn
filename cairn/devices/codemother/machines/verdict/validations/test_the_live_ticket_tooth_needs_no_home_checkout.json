@@ -1,24 +1,22 @@
 [
   {
     "claim": "proof test_the_live_ticket_tooth_needs_no_home_checkout.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-26T09:37:40",
+    "caller": "cairn test",
+    "date": "2026-12-26T09:39:21",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.772,
-      "stdout_tail": "            envs = {\"_env\": _env(home)}\n        finally:\n            if before is None:\n                os.environ.pop(planted, None)\n            else:\n                os.environ[planted] = before\n        bad = {name: dict(HOME=e.get(\"HOME\"), USERPROFILE=e.get(\"USERPROFILE\"),\n                           leaked=sorted(k for k in e if k.startswith(\"CAIRN_BUS_\")))\n               for name, e in envs.items()\n               if e.get(\"HOME\") != str(home) or e.get(\"USERPROFILE\") != str(home)\n               or any(k.startswith(\"CAIRN_BUS_\") for k in e)}\n>       assert not bad, dict(scratch=str(home), bad=bad)\nE       AssertionError: {'scratch': '/tmp/cairn-verdict-clause2-home-scratch.4026531836-923370-s93z7wx3', 'bad': {'_env': {'HOME': '/tmp/cairn...', 'USERPROFILE': '/tmp/cairn-verdict-clause2-home-scratch.4026531836-923370-s93z7wx3', 'leaked': ['CAIRN_BUS_HOME']}}}\nE       assert not {'_env': {'HOME': '/tmp/cairn-verdict-clause2-home-scratch.4026531836-923370-s93z7wx3', 'USERPROFILE': '/tmp/cairn-verdict-clause2-home-scratch.4026531836-923370-s93z7wx3', 'leaked': ['CAIRN_BUS_HOME']}}\n\ntest_the_live_ticket_tooth_needs_no_home_checkout.py:81: AssertionError\n=========================== short test summary info ============================\nFAILED test_the_live_ticket_tooth_needs_no_home_checkout.py::test_every_scratch_home_child_here_gets_its_env_from_home_env\nFAILED test_the_live_ticket_tooth_needs_no_home_checkout.py::test_the_child_env_holds_its_home_in_the_scratch_on_every_platform\n2 failed, 1 passed in 0.32s",
+      "returncode": 0,
+      "wall_s": 0.665,
+      "stdout_tail": ".\n  ok   test_the_live_ticket_tooth_passes_with_no_home_checkout\n.\n  ok   test_every_scratch_home_child_here_gets_its_env_from_home_env\n.\n  ok   test_the_child_env_holds_its_home_in_the_scratch_on_every_platform\n                                                                      [100%]\n3 passed in 0.25s",
       "stderr_tail": "",
       "teeth_green": [
-        "test_the_live_ticket_tooth_passes_with_no_home_checkout"
-      ],
-      "teeth_red": [
+        "test_the_live_ticket_tooth_passes_with_no_home_checkout",
         "test_every_scratch_home_child_here_gets_its_env_from_home_env",
-        "test_the_child_env_holds_its_home_in_the_scratch_on_every_platform",
-        "test_the_live_ticket_tooth_needs_no_home_checkout"
+        "test_the_child_env_holds_its_home_in_the_scratch_on_every_platform"
       ],
-      "test": "test-90bbe6c2582a",
+      "teeth_red": [],
+      "test": "test-b2b41b3d5048",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -37,9 +35,9 @@
           }
         }
       },
-      "snapshot_s": 81.234,
+      "snapshot_s": 58.893,
       "conditions": {
-        "proof": "08dc56d94880651ad7a99335f2b323ee4611ba927a8d7c1e6c40605375c65ef3",
+        "proof": "83096a1d18997ce80c9008ff9703f7a7a648abe21b7dced7a2fba6a0ba51a54d",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
@@ -51,13 +49,14 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "c2d88eca6fcc",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-90bbe6c2582a",
-      "source_fingerprint": "6da64851e41f41e6f9396e1ead781f1d36642ed4103d0b7607ffb6db86e87b92",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b2b41b3d5048",
+      "source_fingerprint": "d4470624af707af38494b6ab7bfaeb27ba208c7d08dfeb02b30e0707ae009c73",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/verdict/__init__.py",
         "cairn/devices/codemother/machines/verdict/proofs/test_falsifier_verdict.py",
@@ -79,7 +78,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-923117-xsx_frtk/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-924634-jkdiiwgn/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -89,7 +88,7 @@
         "scratch": {
           "measured": true,
           "bytes": 6216988578,
-          "disk_bytes": 6342594560,
+          "disk_bytes": 6342578176,
           "entries": 54038,
           "builds": 1,
           "reuses": 0,
@@ -100,16 +99,35 @@
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-90bbe6c2582a/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b2b41b3d5048/sealed"
       },
-      "reseal_ladder": {
+      "reseal_ruling": "8e0cfb77827c",
+      "reseal_closed": {
         "proof_sha256": "08dc56d94880651ad7a99335f2b323ee4611ba927a8d7c1e6c40605375c65ef3",
         "opened": "2026-12-26T09:37:41",
         "last_red": "2026-12-26T09:37:41",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-codemother-machines-verdict-proofs-test-the-live-ticket-tooth-needs-no-home-checkout",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-26T09:39:21",
+        "closed_by": "cairn test --seal",
+        "closed_proof_sha256": "83096a1d18997ce80c9008ff9703f7a7a648abe21b7dced7a2fba6a0ba51a54d"
+      },
+      "conditions_moved": {
+        "notified": "n-8c089db27538",
+        "changed": [
+          "env",
+          "proof"
+        ]
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "d4470624af707af38494b6ab7bfaeb27ba208c7d08dfeb02b30e0707ae009c73",
+          "date": "2026-12-26T09:39:21"
+        }
       },
       "hollow_voided": {
         "b2454092e6e2": {

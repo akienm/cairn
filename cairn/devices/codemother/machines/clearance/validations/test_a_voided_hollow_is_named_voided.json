@@ -2,23 +2,22 @@
   {
     "claim": "proof test_a_voided_hollow_is_named_voided.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-26T11:43:33",
+    "date": "2026-12-26T11:50:13",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.147,
-      "stdout_tail": "  FAIL  test_a_voided_reading_is_named_voided_with_its_fingerprints AssertionError('{\\'ticket\\': \\'aaaaaaaaaaaa\\', \\'kind\\': \\'hollow_evidence_absent\\', \\'about\\': \"test_x.py\\'s standing seal carries evidence.hollow[aaaaaaaaaaaa]\", \\'why\\': \\'no hollow reading — the green on this proof has never been distinguished from the green a build with the work reverted would also print. FIX, one command: `cairn test --hollow aaaaaaaaaaaa --seal`\\', \\'values\\': {\\'proof\\': \\'cairn/x/proofs/test_x.py\\'}}')\n  FAIL  test_a_seal_with_no_reading_and_no_voiding_never_says_never AssertionError('{\\'ticket\\': \\'aaaaaaaaaaaa\\', \\'kind\\': \\'hollow_evidence_absent\\', \\'about\\': \"test_x.py\\'s standing seal carries evidence.hollow[aaaaaaaaaaaa]\", \\'why\\': \\'no hollow reading — the green on this proof has never been distinguished from the green a build with the work reverted would also print. FIX, one command: `cairn test --hollow aaaaaaaaaaaa --seal`\\', \\'values\\': {\\'proof\\': \\'cairn/x/proofs/test_x.py\\'}}')\n  PASS  test_the_cause_is_read_off_the_seal_without_git\n  PASS  test_every_detail_carries_the_fix_command",
+      "returncode": 0,
+      "wall_s": 0.142,
+      "stdout_tail": "  PASS  test_a_voided_reading_is_named_voided_with_its_fingerprints\n  PASS  test_a_seal_with_no_reading_and_no_voiding_never_says_never\n  PASS  test_the_cause_is_read_off_the_seal_without_git\n  PASS  test_every_detail_carries_the_fix_command",
       "stderr_tail": "",
       "teeth_green": [
+        "test_a_voided_reading_is_named_voided_with_its_fingerprints",
+        "test_a_seal_with_no_reading_and_no_voiding_never_says_never",
         "test_the_cause_is_read_off_the_seal_without_git",
         "test_every_detail_carries_the_fix_command"
       ],
-      "teeth_red": [
-        "test_a_voided_reading_is_named_voided_with_its_fingerprints",
-        "test_a_seal_with_no_reading_and_no_voiding_never_says_never"
-      ],
-      "test": "test-f0480eddc48b",
+      "teeth_red": [],
+      "test": "test-7dbc88664b1d",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -37,7 +36,7 @@
           }
         }
       },
-      "snapshot_s": 128.698,
+      "snapshot_s": 8.507,
       "conditions": {
         "proof": "9bc71873aae6afb7ce850cbefeec1d7d79b4131e9dbd876981dd20fae5900031",
         "fixtures": null,
@@ -56,8 +55,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-f0480eddc48b",
-      "source_fingerprint": "027eefcb619909151e3f1b8826db569c663b0b745cece9bb60c8a9109feaf78d",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-7dbc88664b1d",
+      "source_fingerprint": "20c5ee980ac7ce7fbcc75fc43363ea66b2457000ffe59cd8f85c5421a5eaf06e",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/clearance/__init__.py",
         "cairn/devices/codemother/machines/clearance/clearance.py",
@@ -77,7 +76,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1056560-40pgryvc/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1060364-vi72vuu6/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -86,28 +85,39 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 6217689575,
-          "disk_bytes": 6343446528,
+          "bytes": 6217690379,
+          "disk_bytes": 6343442432,
           "entries": 54110,
           "builds": 1,
-          "reuses": 0,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "reuses": 5,
+          "refreshes": 2,
+          "last_refresh_bytes": 2401,
+          "last_refresh_s": 0.973
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-f0480eddc48b/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-7dbc88664b1d/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "9bc71873aae6afb7ce850cbefeec1d7d79b4131e9dbd876981dd20fae5900031",
         "opened": "2026-12-26T11:43:33",
         "last_red": "2026-12-26T11:43:33",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-codemother-machines-clearance-proofs-test-a-voided-hollow-is-named-voided",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-26T11:50:13",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "9bc71873aae6afb7ce850cbefeec1d7d79b4131e9dbd876981dd20fae5900031"
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "20c5ee980ac7ce7fbcc75fc43363ea66b2457000ffe59cd8f85c5421a5eaf06e",
+          "date": "2026-12-26T11:50:13"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -690,6 +690,28 @@ def _approval_holds(tid: str, qid, root) -> bool:
             and str(q.get("answered_by") or "").startswith("Akien"))
 
 
+def _hollow_absent_cause(tid: str, seal: dict) -> str:
+    """WHY a standing seal has no hollow reading for ``tid``, read off the seal alone (ticket
+    069d417e052d). Measured 2026-12-08: 9157e6a83ff9 and cda2dec497f1 were told their green had
+    "never been distinguished" although each reading had been sealed and then voided by a reseal
+    over moved code: a correct expiry (Law 3) given a false cause (Law 7).
+
+    Since c1f4737ead44 the validation store's carry writes ``evidence.hollow_voided[tid]`` at the
+    moment a reseal drops a reading, so the cause is on the record and nothing is re-derived from
+    git here. With no voiding on the seal the honest sentence is "none recorded", never "never":
+    a voiding before 2026-12-17 left no trace."""
+    voided = ((seal.get("evidence") or {}).get("hollow_voided") or {}).get(tid)
+    if isinstance(voided, dict):
+        was, now = voided.get("reading_fingerprint") or voided.get("seal_fingerprint"), \
+            voided.get("new_fingerprint")
+        return (f"the hollow reading taken over fingerprint {was} was voided by a later seal over "
+                f"moved code (fingerprint {now}): the reading expires with the code it was taken "
+                f"on (Law 3), so it must be taken again.")
+    return (f"this proof's standing seal records no hollow reading for {tid} and no voiding of "
+            f"one, so its green has not been distinguished from the green a build with the work "
+            f"reverted would also print.")
+
+
 def hollow_lacks(ticket: dict, named, *, repo_root=None, seal_reader=None,
                  question_root=None, commons_root=None) -> list[dict]:
     """The third PROVED rule, on its own so a proof can fire it without a whole crossing.
@@ -765,8 +787,7 @@ def hollow_lacks(ticket: dict, named, *, repo_root=None, seal_reader=None,
             out.append(_lack(
                 tid, "hollow_evidence_absent",
                 f"{path.name}'s standing seal carries evidence.hollow[{tid}]",
-                "no hollow reading — the green on this proof has never been distinguished "
-                "from the green a build with the work reverted would also print. FIX, one "
+                f"{_hollow_absent_cause(tid, seal)} FIX, one "
                 f"command: `cairn test --hollow {tid} --seal`",
                 proof=str(one)))
             continue

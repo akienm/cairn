@@ -2,13 +2,13 @@
   {
     "claim": "proof test_a_crlf_checkout_stages_its_journal_lf_without_a_spawn_per_line.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-23T07:20:34",
+    "date": "2026-12-26T12:41:49",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 1.369,
-      "stdout_tail": ".\n  ok   test_a_crlf_checkout_spawns_no_cat_file_per_unchanged_line\n.\n  ok   test_the_journal_for_the_commit_is_lf_and_equals_the_lf_reading\n.\n  ok   test_a_commit_after_a_crlf_pull_lands_fast_and_carries_no_cr\n                                                                      [100%]\n3 passed in 1.03s",
+      "wall_s": 1.489,
+      "stdout_tail": ".\n  ok   test_a_crlf_checkout_spawns_no_cat_file_per_unchanged_line\n.\n  ok   test_the_journal_for_the_commit_is_lf_and_equals_the_lf_reading\n.\n  ok   test_a_commit_after_a_crlf_pull_lands_fast_and_carries_no_cr\n                                                                      [100%]\n3 passed in 1.07s",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_crlf_checkout_spawns_no_cat_file_per_unchanged_line",
@@ -16,7 +16,7 @@
         "test_a_commit_after_a_crlf_pull_lands_fast_and_carries_no_cr"
       ],
       "teeth_red": [],
-      "test": "test-a10814dbcbaf",
+      "test": "test-d92a75b81c6a",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -35,6 +35,7 @@
           }
         }
       },
+      "snapshot_s": 112.698,
       "conditions": {
         "proof": "b35ce4eec6e280a3cd53250633d21c255aebf38c097eeabb1889470a582a7eef",
         "fixtures": null,
@@ -42,31 +43,37 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a10814dbcbaf",
-      "source_fingerprint": "49818da8adc0c11189bcab9e4f8083d127b00e4f0431bb6f9dcaab7a2c845afa",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d92a75b81c6a",
+      "source_fingerprint": "0c8dd381cd892e2e8161ed607cc506ca2ba02b0e874e9c373eaecd37509c7d7f",
       "fingerprint_closure": [
         "cairn/tools/artifact/__init__.py",
         "cairn/tools/artifact/artifact.py",
         "cairn/tools/artifact/proofs/test_a_crlf_checkout_stages_its_journal_lf_without_a_spawn_per_line.py"
       ],
       "reached": {
-        "cairn/devices/tester": "880200f7cb75b6ac69256d6d09cd2beacb5db91a6fd96249ca2518dfcef62863",
-        "cairn/tools/base": "d00de083d91dea93c84d77f5643e4c17f1b66ff29358b735c4801f06423fd126",
+        "cairn/devices/tester": "c591b37e4ee18d4b424f001a6407b745078c94ba90f2f5d198bc1869de5df7fd",
+        "cairn/tools/base": "12e2385aa6e022451662326911f215a44b2af3ea2df088c732a73d22ce99a920",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/proof_coverage": "1843d777ded120af0f2ec4534dbf5bfc3edc60cc924c7ac05aa58ab88567f400",
-        "cairn/tools/scratch": "4050e9cc53a673aba185ecefba157d4dccc4a649e696a4a4e36f5e35ece68189",
-        "cairn/tools/system_word": "7eafaf722da49a9737a063e33d756435d1cb46f20728f0feaca69ee7eb5a130c",
+        "cairn/tools/scratch": "0b9688e9dcb939c267b8a3af50673ddc3e5ac1af0956598b08e70b49b915c195",
+        "cairn/tools/system_word": "22f91fca08f330e15520f21701ababeba95793cefcdf199477cb25f2e9d450f0",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3136326-y80zoq6s/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1086034-ymgegcth/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -75,39 +82,34 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 1938206484,
-          "disk_bytes": 2171785216,
-          "entries": 109417,
+          "bytes": 6217946186,
+          "disk_bytes": 6343720960,
+          "entries": 54118,
           "builds": 1,
-          "reuses": 478,
-          "refreshes": 299,
+          "reuses": 1,
+          "refreshes": 1,
           "last_refresh_bytes": 2401,
-          "last_refresh_s": 2.742
+          "last_refresh_s": 0.984
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a10814dbcbaf/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d92a75b81c6a/sealed"
       },
-      "hollow": {
-        "386108baad6e": {
-          "cairn/tools/artifact/artifact.py": [
-            "test_a_commit_after_a_crlf_pull_lands_fast_and_carries_no_cr",
-            "test_a_crlf_checkout_spawns_no_cat_file_per_unchanged_line",
-            "test_the_journal_for_the_commit_is_lf_and_equals_the_lf_reading"
-          ]
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "0c8dd381cd892e2e8161ed607cc506ca2ba02b0e874e9c373eaecd37509c7d7f",
+          "date": "2026-12-26T12:41:49"
         }
       },
-      "hollow_anchor": {
+      "hollow_voided": {
         "386108baad6e": {
-          "anchor_rule": "first-build-commit",
-          "anchor_journal": "0f78960e3fad5f70e23560722f0dde2b797c1752",
-          "anchor_first_build": "c4b2bf8554dddd1af410e7e4bfc8332f79fb9091",
-          "commit": "c58dbb8760edc9650f84afe0c458d684c2da4362"
+          "seal_fingerprint": "49818da8adc0c11189bcab9e4f8083d127b00e4f0431bb6f9dcaab7a2c845afa",
+          "reading_fingerprint": "49818da8adc0c11189bcab9e4f8083d127b00e4f0431bb6f9dcaab7a2c845afa",
+          "new_fingerprint": "0c8dd381cd892e2e8161ed607cc506ca2ba02b0e874e9c373eaecd37509c7d7f"
         }
-      },
-      "hollow_fingerprint": {
-        "386108baad6e": "49818da8adc0c11189bcab9e4f8083d127b00e4f0431bb6f9dcaab7a2c845afa"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

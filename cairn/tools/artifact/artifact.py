@@ -1148,10 +1148,24 @@ def remove(path: str | os.PathLike, *, why: str) -> dict:
         before = p.read_bytes() if p.exists() else None
         if before is None:
             raise Refused(f"{p} does not exist — nothing to remove")
-        entry = _entry(rel, "remove", why, before, None)
-        _clear_read_only(p)
-        p.unlink()
-        entry = _append(root, entry)
+        # JOURNAL FIRST, THEN UNLINK (ticket 10e514a6990b). Measured 2026-12-09 on akienlivingroom:
+        # the unlink ran first, the append's os.replace raised PermissionError (WinError 5, the journal
+        # held open), and a ticket log was gone with no journal row. Now a failed append raises with
+        # the record still standing at its journaled sha and the journal untouched.
+        entry = _append(root, _entry(rel, "remove", why, before, None))
+        try:
+            _clear_read_only(p)
+            p.unlink()
+        except OSError as exc:
+            # The remove row landed and the file stands. The journal is append-only, so the row is
+            # answered by a second one carrying the standing bytes; both facts are raised (Law 7).
+            undo = f"the remove of {rel.as_posix()} journaled but its unlink failed ({exc}); the record stands"
+            try:
+                _append(root, _entry(rel, "write", undo, None, before))
+            except Exception as again:  # noqa: BLE001 — both failures are said, never one
+                raise Refused(f"{undo}, and the journal row answering it failed too ({again}): the "
+                              f"journal says removed while {p} stands") from exc
+            raise Refused(f"{undo}; the journal's last entry for it is its standing bytes again") from exc
     return {"path": str(p), "journaled": True, "root": name, "entry": entry}
 
 

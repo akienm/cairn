@@ -2,13 +2,13 @@
   {
     "claim": "proof test_a_json_record_lands_in_one_canonical_form.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-23T07:22:31",
+    "date": "2026-12-26T12:43:22",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 12.507,
-      "stdout_tail": "  PASS  test_an_indent_1_record_is_refused_and_nothing_lands  — refused: /tmp/cairn-canonical-json-proof-81ckd5gf/CairnCommons/tickets/abc123def456-a-proof-world.json is a JSON record and the body is not canonical (found '{\\n \"id\": \"\n  PASS  test_an_unparseable_record_is_refused_and_nothing_lands  — refused: /tmp/cairn-canonical-json-proof-81ckd5gf/CairnCommons/tickets/abc123def456-a-proof-world.json is a JSON record and the body does not parse (Illegal trailing com\n  PASS  test_the_canonical_record_lands_and_journals\n  PASS  test_a_non_json_or_unjournaled_write_is_as_before\n  PASS  test_every_live_json_record_is_canonical  — 14604 records\n\nGREEN",
+      "wall_s": 13.375,
+      "stdout_tail": "  PASS  test_an_indent_1_record_is_refused_and_nothing_lands  — refused: /tmp/cairn-canonical-json-proof-6assqyhg/CairnCommons/tickets/abc123def456-a-proof-world.json is a JSON record and the body is not canonical (found '{\\n \"id\": \"\n  PASS  test_an_unparseable_record_is_refused_and_nothing_lands  — refused: /tmp/cairn-canonical-json-proof-6assqyhg/CairnCommons/tickets/abc123def456-a-proof-world.json is a JSON record and the body does not parse (Illegal trailing com\n  PASS  test_the_canonical_record_lands_and_journals\n  PASS  test_a_non_json_or_unjournaled_write_is_as_before\n  PASS  test_every_live_json_record_is_canonical  — 14830 records\n\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
         "test_an_indent_1_record_is_refused_and_nothing_lands",
@@ -18,7 +18,7 @@
         "test_every_live_json_record_is_canonical"
       ],
       "teeth_red": [],
-      "test": "test-69c4c67b075e",
+      "test": "test-49e33d952a43",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -37,6 +37,7 @@
           }
         }
       },
+      "snapshot_s": 10.941,
       "conditions": {
         "proof": "f056303c81bf10803288f598cdd794e288b32bf4ad7f903ff106e48716349620",
         "fixtures": null,
@@ -44,27 +45,33 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-69c4c67b075e",
-      "source_fingerprint": "5cea86ed9c7af38180af122f4c289dde4cb0c7840c7cb7ef742d511d94289434",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-49e33d952a43",
+      "source_fingerprint": "a6122b0f4a6af82f3b14a3ed7d4a2224d315be789877f60133f47db12e81703c",
       "fingerprint_closure": [
         "cairn/tools/artifact/__init__.py",
         "cairn/tools/artifact/artifact.py",
         "cairn/tools/artifact/proofs/test_a_json_record_lands_in_one_canonical_form.py"
       ],
       "reached": {
-        "cairn/devices/tester": "880200f7cb75b6ac69256d6d09cd2beacb5db91a6fd96249ca2518dfcef62863",
+        "cairn/devices/tester": "c591b37e4ee18d4b424f001a6407b745078c94ba90f2f5d198bc1869de5df7fd",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3136326-tw3ivwx7/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1086034-z0rxf23w/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -73,38 +80,34 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 1938206484,
-          "disk_bytes": 2171781120,
-          "entries": 109417,
+          "bytes": 6217946186,
+          "disk_bytes": 6343720960,
+          "entries": 54118,
           "builds": 1,
-          "reuses": 480,
-          "refreshes": 301,
+          "reuses": 4,
+          "refreshes": 2,
           "last_refresh_bytes": 2401,
-          "last_refresh_s": 2.923
+          "last_refresh_s": 0.967
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-69c4c67b075e/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-49e33d952a43/sealed"
       },
-      "hollow": {
-        "328cdd9dd9c7": {
-          "cairn/tools/artifact/artifact.py": [
-            "test_ancestry_records_each_comm",
-            "test_the_commit_park_and_genesis_read_the_newest_entry"
-          ]
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "a6122b0f4a6af82f3b14a3ed7d4a2224d315be789877f60133f47db12e81703c",
+          "date": "2026-12-26T12:43:22"
         }
       },
-      "hollow_anchor": {
+      "hollow_voided": {
         "328cdd9dd9c7": {
-          "anchor_rule": "journal",
-          "anchor_journal": "654f3d7a8f1dc84e0cb1e12cb2cff0d71a5acf58",
-          "anchor_first_build": "a62399031b05b24f615174d38774abd801109bdb",
-          "commit": "654f3d7a8f1dc84e0cb1e12cb2cff0d71a5acf58"
+          "seal_fingerprint": "5cea86ed9c7af38180af122f4c289dde4cb0c7840c7cb7ef742d511d94289434",
+          "reading_fingerprint": "5cea86ed9c7af38180af122f4c289dde4cb0c7840c7cb7ef742d511d94289434",
+          "new_fingerprint": "a6122b0f4a6af82f3b14a3ed7d4a2224d315be789877f60133f47db12e81703c"
         }
-      },
-      "hollow_fingerprint": {
-        "328cdd9dd9c7": "5cea86ed9c7af38180af122f4c289dde4cb0c7840c7cb7ef742d511d94289434"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

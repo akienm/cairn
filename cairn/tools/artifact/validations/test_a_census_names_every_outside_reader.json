@@ -2,13 +2,13 @@
   {
     "claim": "proof test_a_census_names_every_outside_reader.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-23T07:19:18",
+    "date": "2026-12-26T12:39:24",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 177.028,
-      "stdout_tail": "  PASS  a_planted_code_reader_is_listed_with_path_and_line\n        readers=[('/tmp/cairn-outside-readers-proof-92ihjhc6/outside/tools/reader.py', 3)]\n  PASS  a_prose_mention_and_an_inside_link_are_not_readers\n        readers=['/tmp/cairn-outside-readers-proof-92ihjhc6/outside/tools/reader.py'] mentions=['/tmp/cairn-outside-readers-proof-92ihjhc6/outside/notes.md'] leaked=[]\n  PASS  every_declared_root_reads_scanned_or_absent\n        roots=[{'root': '/tmp/cairn-outside-readers-proof-92ihjhc6/outside', 'status': 'scanned'}, {'root': '/tmp/cairn-outside-readers-proof-92ihjhc6/no_such_root', 'status': 'absent'}]\n  PASS  the_live_census_completes_over_every_root\n        roots=54 all scanned or absent\n\n0 failure(s)",
+      "wall_s": 131.463,
+      "stdout_tail": "  PASS  a_planted_code_reader_is_listed_with_path_and_line\n        readers=[('/tmp/cairn-outside-readers-proof-x1k8_ad5/outside/tools/reader.py', 3)]\n  PASS  a_prose_mention_and_an_inside_link_are_not_readers\n        readers=['/tmp/cairn-outside-readers-proof-x1k8_ad5/outside/tools/reader.py'] mentions=['/tmp/cairn-outside-readers-proof-x1k8_ad5/outside/notes.md'] leaked=[]\n  PASS  every_declared_root_reads_scanned_or_absent\n        roots=[{'root': '/tmp/cairn-outside-readers-proof-x1k8_ad5/outside', 'status': 'scanned'}, {'root': '/tmp/cairn-outside-readers-proof-x1k8_ad5/no_such_root', 'status': 'absent'}]\n  PASS  the_live_census_completes_over_every_root\n        roots=36 all scanned or absent\n\n0 failure(s)",
       "stderr_tail": "",
       "teeth_green": [
         "a_planted_code_reader_is_listed_with_path_and_line",
@@ -17,7 +17,7 @@
         "the_live_census_completes_over_every_root"
       ],
       "teeth_red": [],
-      "test": "test-79fecb395ba5",
+      "test": "test-34fc646ce2f0",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -36,6 +36,7 @@
           }
         }
       },
+      "snapshot_s": 284.195,
       "conditions": {
         "proof": "05eeb214e77e82c75e672275521e4b9a54fb3c2f923efc36d45bb9a6209d8773",
         "fixtures": null,
@@ -43,13 +44,19 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 300,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-79fecb395ba5",
-      "source_fingerprint": "095d0062338e7350df931f5e0753e4c53f5818a890b6c0ad5e4c4d67ccf6eff4",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-34fc646ce2f0",
+      "source_fingerprint": "b26f1fd86c8f2728a0b1f9e2e2c15d69fe3d301773876a4f530c06edda3edae6",
       "fingerprint_closure": [
         "cairn/tools/artifact/__init__.py",
         "cairn/tools/artifact/artifact.py",
@@ -57,15 +64,15 @@
         "cairn/tools/artifact/proofs/test_a_census_names_every_outside_reader.py"
       ],
       "reached": {
-        "cairn/devices/tester": "880200f7cb75b6ac69256d6d09cd2beacb5db91a6fd96249ca2518dfcef62863",
-        "cairn/tools/base": "d00de083d91dea93c84d77f5643e4c17f1b66ff29358b735c4801f06423fd126",
+        "cairn/devices/tester": "c591b37e4ee18d4b424f001a6407b745078c94ba90f2f5d198bc1869de5df7fd",
+        "cairn/tools/base": "12e2385aa6e022451662326911f215a44b2af3ea2df088c732a73d22ce99a920",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3136326-5l1vzxtj/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1086034-a7j6ig6l/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -74,19 +81,27 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 1938206484,
-          "disk_bytes": 2171785216,
-          "entries": 109417,
+          "bytes": 6217946186,
+          "disk_bytes": 6343720960,
+          "entries": 54118,
           "builds": 1,
-          "reuses": 476,
-          "refreshes": 298,
-          "last_refresh_bytes": 2401,
-          "last_refresh_s": 2.804
+          "reuses": 0,
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-79fecb395ba5/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-34fc646ce2f0/sealed"
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "b26f1fd86c8f2728a0b1f9e2e2c15d69fe3d301773876a4f530c06edda3edae6",
+          "date": "2026-12-26T12:39:24"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

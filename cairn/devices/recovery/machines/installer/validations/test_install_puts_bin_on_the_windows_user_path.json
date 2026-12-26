@@ -1,0 +1,106 @@
+[
+  {
+    "claim": "proof test_install_puts_bin_on_the_windows_user_path.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-25T18:27:25",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.504,
+      "stdout_tail": "\n    def test_dry_run_and_off_windows_write_nothing():\n        store = _Store(r\"C:\\Windows\")\n>       r = _step()(bin_dir=BIN, user_path=store, os_name=\"nt\", dry_run=True)\n            ^^^^^^^\n\ntest_install_puts_bin_on_the_windows_user_path.py:103: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def _step():\n>       from cairn.devices.recovery.machines.installer.installer import ensure_bin_on_path\nE       ImportError: cannot import name 'ensure_bin_on_path' from 'cairn.devices.recovery.machines.installer.installer' (/home/akien/dev/src/cairn/cairn/devices/recovery/machines/installer/installer.py)\n\ntest_install_puts_bin_on_the_windows_user_path.py:63: ImportError\n=========================== short test summary info ============================\nFAILED test_install_puts_bin_on_the_windows_user_path.py::test_a_path_lacking_bin_gets_it_appended_once\nFAILED test_install_puts_bin_on_the_windows_user_path.py::test_a_path_already_carrying_bin_is_left_byte_identical\nFAILED test_install_puts_bin_on_the_windows_user_path.py::test_a_path_past_1024_characters_is_kept_whole\nFAILED test_install_puts_bin_on_the_windows_user_path.py::test_dry_run_and_off_windows_write_nothing\n4 failed in 0.06s",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "test_a_path_lacking_bin_gets_it_appended_once",
+        "test_a_path_already_carrying_bin_is_left_byte_identical",
+        "test_a_path_past_1024_characters_is_kept_whole",
+        "test_dry_run_and_off_windows_write_nothing",
+        "test_install_puts_bin_on_the_windows_user_path"
+      ],
+      "test": "test-9b31ffad6160",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "snapshot_s": 45.377,
+      "conditions": {
+        "proof": "c1490220c8c3f81033d36436850c14f114c73da026b731dfd244189eb9d1ea90",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 30,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-9b31ffad6160",
+      "source_fingerprint": "1c3bc76157ea8d2dd9793d7916942743fc388460c903b8f6d6cca2f4673481b9",
+      "fingerprint_closure": [
+        "cairn/devices/recovery/machines/installer/__init__.py",
+        "cairn/devices/recovery/machines/installer/installer.py",
+        "cairn/devices/recovery/machines/installer/proofs/test_install_puts_bin_on_the_windows_user_path.py"
+      ],
+      "reached": {
+        "cairn/devices/tester": "01002f51f34c5c70d652e2aaa68d7fe74bb40579347932a837b687029eccfe2b",
+        "cairn/tools/base": "419b1614c7ff5585af8283d3d4edf662c61b8da3c53ff9a1c61b2829a39b4a54",
+        "cairn/tools/proof_coverage": "1843d777ded120af0f2ec4534dbf5bfc3edc60cc924c7ac05aa58ab88567f400",
+        "cairn/tools/system_word": "22f91fca08f330e15520f21701ababeba95793cefcdf199477cb25f2e9d450f0",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-609292-6jde3468/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 6216576917,
+          "disk_bytes": 6342033408,
+          "entries": 53981,
+          "builds": 1,
+          "reuses": 0,
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-9b31ffad6160/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "c1490220c8c3f81033d36436850c14f114c73da026b731dfd244189eb9d1ea90",
+        "opened": "2026-12-25T18:27:26",
+        "last_red": "2026-12-25T18:27:26",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-recovery-machines-installer-proofs-test-install-puts-bin-on-the-windows-user-path",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

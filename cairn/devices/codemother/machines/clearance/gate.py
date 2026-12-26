@@ -225,7 +225,14 @@ class ClearanceGate(DiagnosticBase):
                                             commons_root=str(commons))
         except clearance.OwnerUnresolvable:
             return HOLDER
-        return asked_by if asked_by and asked_by in owner.hands else HOLDER
+        # CASE FOLDED AT THE COMPARISON (ticket a738aabc7bf7): the hand a mouth measures is
+        # lowercase (artifact.caller() reads 'cc', 'akien') and the charters spell 'CC', 'Akien'.
+        # The hand returned is the owner's own spelling, so ``clear`` judges a hand gated_by holds
+        # verbatim; two hands differing only by case leave the fold no choice, and the holder's.
+        if not asked_by:
+            return HOLDER
+        matched = [h for h in owner.hands if isinstance(h, str) and h.casefold() == asked_by.casefold()]
+        return matched[0] if len(matched) == 1 else HOLDER
 
     # --- the verb -----------------------------------------------------------
 

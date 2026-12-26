@@ -2,21 +2,20 @@
   {
     "claim": "proof test_the_gate_folds_the_askers_case.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-26T13:35:16",
+    "date": "2026-12-26T13:43:59",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.128,
-      "stdout_tail": "FAIL test_a_lowercase_asker_crosses_with_the_owners_spelling: AssertionError: asker 'cc' on a boat whose owner admits ['CC', 'Akien'] crossed as 'codemother', not the owner's spelling 'CC': {'accepted': True, 'verb': 'queueme', 'device': 'codemother', 'door': 'clearance', 'ticket': '0a738aabc7bf', 'fileref': '/tmp/clearance-fold-k3a3f4lz/commons/tickets/0a738aabc7bf-the-fixture.json', 'target': 'BUILDME', 'proven_by': ['comp/proofs/test_the_fixture.py'], 'asked_by': 'cc', 'workflow': 'code-seam@v2: THINKME -> TICKETME -> [BUILDME:waiting] -> PROVEME -> PROVED'}\nPASS test_an_exact_asker_still_crosses_and_a_stranger_still_does_not",
+      "returncode": 0,
+      "wall_s": 0.144,
+      "stdout_tail": "PASS test_a_lowercase_asker_crosses_with_the_owners_spelling\nPASS test_an_exact_asker_still_crosses_and_a_stranger_still_does_not",
       "stderr_tail": "",
       "teeth_green": [
+        "test_a_lowercase_asker_crosses_with_the_owners_spelling",
         "test_an_exact_asker_still_crosses_and_a_stranger_still_does_not"
       ],
-      "teeth_red": [
-        "test_a_lowercase_asker_crosses_with_the_owners_spelling"
-      ],
-      "test": "test-0eccf3dca081",
+      "teeth_red": [],
+      "test": "test-369dd4ede5b6",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -35,7 +34,7 @@
           }
         }
       },
-      "snapshot_s": 200.32,
+      "snapshot_s": 9.932,
       "conditions": {
         "proof": "e94dbc277c18b065fff965909e5751b3929acc6902d800e0ffa3cc2a36af14aa",
         "fixtures": null,
@@ -54,8 +53,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-0eccf3dca081",
-      "source_fingerprint": "35c5d9d9a6ed3e3e34b50750de35701692286fad237521e83d1aa152062f2540",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-369dd4ede5b6",
+      "source_fingerprint": "204be490978dec0d95a492b59d124a8fb9abb5e68d7af1af55477ff2844d1f7f",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/clearance/__init__.py",
         "cairn/devices/codemother/machines/clearance/clearance.py",
@@ -81,7 +80,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1104857-dhjllqua/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1108268-soe36rl6/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -90,28 +89,39 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 6218007035,
+          "bytes": 6218009103,
           "disk_bytes": 6343794688,
           "entries": 54127,
           "builds": 1,
-          "reuses": 0,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "reuses": 9,
+          "refreshes": 4,
+          "last_refresh_bytes": 2401,
+          "last_refresh_s": 0.951
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-0eccf3dca081/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-369dd4ede5b6/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "e94dbc277c18b065fff965909e5751b3929acc6902d800e0ffa3cc2a36af14aa",
         "opened": "2026-12-26T13:35:16",
         "last_red": "2026-12-26T13:35:16",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-codemother-machines-clearance-proofs-test-the-gate-folds-the-askers-case",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-26T13:43:59",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "e94dbc277c18b065fff965909e5751b3929acc6902d800e0ffa3cc2a36af14aa"
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "204be490978dec0d95a492b59d124a8fb9abb5e68d7af1af55477ff2844d1f7f",
+          "date": "2026-12-26T13:43:59"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

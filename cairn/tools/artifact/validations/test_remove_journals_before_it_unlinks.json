@@ -1,0 +1,108 @@
+[
+  {
+    "claim": "proof test_remove_journals_before_it_unlinks.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-26T12:26:36",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.11,
+      "stdout_tail": "  FAIL  test_a_failed_journal_append_leaves_the_record_standing  — replace refused 1x, raised=PermissionError, record standing at its sha=False, journal's last sha=6b23451570c8 (want 6b23451570c8), journal byte-identical=True, remove rows=0\n  ok  test_a_remove_that_succeeds_journals_absent_and_leaves_no_file  — gone=True last row=remove/absent\nRED — 1 failure(s)",
+      "stderr_tail": "",
+      "teeth_green": [
+        "test_a_remove_that_succeeds_journals_absent_and_leaves_no_file"
+      ],
+      "teeth_red": [
+        "test_a_failed_journal_append_leaves_the_record_standing"
+      ],
+      "test": "test-22bf89be9aa8",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "snapshot_s": 38.232,
+      "conditions": {
+        "proof": "8e3edf597a224a771ca6be7374b819e4814222ea2aeb6614f8d90b02038d8ab5",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-22bf89be9aa8",
+      "source_fingerprint": "35363371ce2d7ca1d7257c56c887df62f307886abb2efa2968566b11c7fab6e6",
+      "fingerprint_closure": [
+        "cairn/tools/artifact/__init__.py",
+        "cairn/tools/artifact/artifact.py",
+        "cairn/tools/artifact/proofs/test_remove_journals_before_it_unlinks.py"
+      ],
+      "reached": {
+        "cairn/devices/tester": "c591b37e4ee18d4b424f001a6407b745078c94ba90f2f5d198bc1869de5df7fd",
+        "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1080523-aa71ag7e/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 6217944119,
+          "disk_bytes": 6343720960,
+          "entries": 54118,
+          "builds": 1,
+          "reuses": 0,
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-22bf89be9aa8/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "8e3edf597a224a771ca6be7374b819e4814222ea2aeb6614f8d90b02038d8ab5",
+        "opened": "2026-12-26T12:26:37",
+        "last_red": "2026-12-26T12:26:37",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-tools-artifact-proofs-test-remove-journals-before-it-unlinks",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

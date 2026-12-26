@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_a_subscriber_is_poked_when_presence_changes.py passes under python3",
-    "caller": "cairn test",
-    "date": "2026-12-25T15:52:14",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-25T18:51:48",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.556,
+      "wall_s": 1.237,
       "stdout_tail": "  ok   test_a_subscriber_is_poked_once_per_change_and_ask_answers_a_bool\n  ok   test_no_presence_verb_and_only_the_two_users_import_the_tool\n\nGREEN — 2/2",
       "stderr_tail": "",
       "teeth_green": [
@@ -15,7 +15,7 @@
         "test_no_presence_verb_and_only_the_two_users_import_the_tool"
       ],
       "teeth_red": [],
-      "test": "test-31a124930d74",
+      "test": "test-ee10517044fe",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -34,7 +34,7 @@
           }
         }
       },
-      "snapshot_s": 51.272,
+      "snapshot_s": 19.543,
       "conditions": {
         "proof": "5d71e6663b4c656b84825904258341c2cdb7b731bf4c2c63c521d2c97a38304c",
         "fixtures": null,
@@ -42,24 +42,23 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [
         {
-          "pid": 495015,
+          "pid": 629172,
           "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
           "signal": "TERM"
         }
       ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-31a124930d74",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-ee10517044fe",
       "scans": [
         "cairn/**/*.py",
         "cairn/devices/system_rackmount/tools/presence/intention+why.json"
       ],
-      "source_fingerprint": "a5aa67a7fe8a71afac65c03ad0ceffb31a5a317d991d06e9637b7d5d3b93c778",
+      "source_fingerprint": "11a0a22ba649c648f79a4541369c9432ee89a04ea16e168a97abee16b0b906a3",
       "fingerprint_closure": [
         "cairn/__init__.py",
         "cairn/devices/__init__.py",
@@ -596,6 +595,7 @@
         "cairn/devices/dbproxy/__main__.py",
         "cairn/devices/dbproxy/device.py",
         "cairn/devices/dbproxy/forward.py",
+        "cairn/devices/dbproxy/proofs/test_a_reused_pid_is_not_the_relay.py",
         "cairn/devices/dbproxy/proofs/test_start_rewakes_a_dead_relay_under_a_live_face.py",
         "cairn/devices/dbproxy/proofs/test_stop_ends_the_relay_with_or_without_a_face.py",
         "cairn/devices/dbproxy/proofs/test_the_database_proxy_forwards_to_postgres.py",
@@ -719,6 +719,7 @@
         "cairn/devices/recovery/machines/installer/proofs/test_install_checks_the_spawn_interpreter.py",
         "cairn/devices/recovery/machines/installer/proofs/test_install_lays_the_journal_merge_driver.py",
         "cairn/devices/recovery/machines/installer/proofs/test_install_lays_the_skills.py",
+        "cairn/devices/recovery/machines/installer/proofs/test_install_puts_bin_on_the_windows_user_path.py",
         "cairn/devices/recovery/machines/installer/proofs/test_installer.py",
         "cairn/devices/recovery/machines/installer/proofs/test_installer_lives_in_recovery.py",
         "cairn/devices/recovery/machines/installer/proofs/test_installer_takes_its_spawn_flags_from_the_helper.py",
@@ -753,6 +754,7 @@
         "cairn/devices/sudo_relay/relay.py",
         "cairn/devices/system_rackmount/__init__.py",
         "cairn/devices/system_rackmount/proofs/__init__.py",
+        "cairn/devices/system_rackmount/proofs/test_a_reboot_waits_for_ccs_clear.py",
         "cairn/devices/system_rackmount/proofs/test_a_subscriber_is_poked_when_presence_changes.py",
         "cairn/devices/system_rackmount/proofs/test_diagnostic_emit.py",
         "cairn/devices/system_rackmount/proofs/test_system_rackmount.py",
@@ -912,6 +914,7 @@
         "cairn/devices/tester/proofs/test_the_hollow_reds_a_build_file_outside_writes_to.py",
         "cairn/devices/tester/proofs/test_the_hollow_reverts_a_commons_file.py",
         "cairn/devices/tester/proofs/test_the_hollow_reverts_a_mode_only_build.py",
+        "cairn/devices/tester/proofs/test_the_hollow_reverts_a_symlink_base.py",
         "cairn/devices/tester/proofs/test_the_hollow_skips_only_the_instrument.py",
         "cairn/devices/tester/proofs/test_the_hollow_worktree_always_has_its_commons_beside.py",
         "cairn/devices/tester/proofs/test_the_installed_hook_is_lf_on_every_box.py",
@@ -1625,7 +1628,7 @@
         "cairn/devices/recovery/tools/house_root": "025c8f21d811e32a8cc9a01d3b3a1a72ec3c690a94680a48832f99b19460b53f",
         "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
         "cairn/devices/system_rackmount/tools/presence": "a70a0dfa5fc76f29356f30f368b347ab1b9f7f000496ba4c17e33e5c2eca4683",
-        "cairn/devices/tester": "36e1ec80e77ee9e11a3545a6ac7f9a3c02ebbb8d64b67cf82b5e6c10b4f7809e",
+        "cairn/devices/tester": "01002f51f34c5c70d652e2aaa68d7fe74bb40579347932a837b687029eccfe2b",
         "cairn/tools/base": "419b1614c7ff5585af8283d3d4edf662c61b8da3c53ff9a1c61b2829a39b4a54",
         "cairn/tools/bus_client": "d37afa733e675f5bbcc51a8d6bcd7db1edc29b6615f1f3ab060bf15437b2f043",
         "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
@@ -1635,7 +1638,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-494890-xu6ohf2d/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-626555-rm0zagki/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 6,
@@ -1645,32 +1648,32 @@
             "devices/cairn/0/machines/ground_loop/flags/COMMAND_EXIT.flag",
             "devices/system_rackmount/0/last_known.json",
             "logs/ground_loop_nohup.log",
-            "logs/system_rackmount/0/20261225.225209.559636.SystemRackmountDevice.subscribe.json"
+            "logs/system_rackmount/0/20261226.015143.132769.SystemRackmountDevice.subscribe.json"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 6215259311,
-          "disk_bytes": 6340001792,
-          "entries": 53657,
+          "bytes": 6216675550,
+          "disk_bytes": 6342168576,
+          "entries": 53995,
           "builds": 1,
           "reuses": 0,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "refreshes": 1,
+          "last_refresh_bytes": 36494739,
+          "last_refresh_s": 1.011
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-31a124930d74/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-ee10517044fe/sealed"
       },
       "platform": "linux",
       "platforms": {
         "linux": {
           "verdict": "green",
-          "source_fingerprint": "a5aa67a7fe8a71afac65c03ad0ceffb31a5a317d991d06e9637b7d5d3b93c778",
-          "date": "2026-12-25T15:52:14"
+          "source_fingerprint": "11a0a22ba649c648f79a4541369c9432ee89a04ea16e168a97abee16b0b906a3",
+          "date": "2026-12-25T18:51:48"
         }
       }
     },

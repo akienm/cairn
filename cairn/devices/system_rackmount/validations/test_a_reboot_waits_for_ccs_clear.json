@@ -1,0 +1,110 @@
+[
+  {
+    "claim": "proof test_a_reboot_waits_for_ccs_clear.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-25T18:51:08",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.566,
+      "stdout_tail": "            rebooter=rebooter or (lambda: None), clock=lambda: NOW,\n            commons=_empty_commons(), notice_dir=notice_dir or Path(scratch_dir(\"reboot31c2-\")))\nE       TypeError: SystemRackmountDevice.__init__() got an unexpected keyword argument 'notice_dir'\n\ntest_a_reboot_waits_for_ccs_clear.py:113: TypeError\n________ test_the_rebooter_is_the_devices_own_host_call_and_never_sudo _________\n\n    def test_the_rebooter_is_the_devices_own_host_call_and_never_sudo():\n>       from cairn.devices.system_rackmount.rackmount import HostRebooter, SystemRackmountDevice\nE       ImportError: cannot import name 'HostRebooter' from 'cairn.devices.system_rackmount.rackmount' (/home/akien/dev/src/cairn/cairn/devices/system_rackmount/rackmount.py)\n\ntest_a_reboot_waits_for_ccs_clear.py:246: ImportError\n=========================== short test summary info ============================\nFAILED test_a_reboot_waits_for_ccs_clear.py::test_a_required_reboot_posts_one_notice_and_writes_the_notice_file\nFAILED test_a_reboot_waits_for_ccs_clear.py::test_the_box_reboots_only_when_cc_answers_clear\nFAILED test_a_reboot_waits_for_ccs_clear.py::test_an_unanswered_readiness_never_reboots_and_raises\nFAILED test_a_reboot_waits_for_ccs_clear.py::test_the_first_pulse_after_the_boot_posts_done_and_drops_the_notice\nFAILED test_a_reboot_waits_for_ccs_clear.py::test_a_notice_still_blocked_at_a_later_sleep_raises_once\nFAILED test_a_reboot_waits_for_ccs_clear.py::test_the_rebooter_is_the_devices_own_host_call_and_never_sudo\n6 failed in 0.11s",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "test_a_required_reboot_posts_one_notice_and_writes_the_notice_file",
+        "test_the_box_reboots_only_when_cc_answers_clear",
+        "test_an_unanswered_readiness_never_reboots_and_raises",
+        "test_the_first_pulse_after_the_boot_posts_done_and_drops_the_notice",
+        "test_a_notice_still_blocked_at_a_later_sleep_raises_once",
+        "test_the_rebooter_is_the_devices_own_host_call_and_never_sudo",
+        "test_a_reboot_waits_for_ccs_clear"
+      ],
+      "test": "test-e629e15a4a56",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "snapshot_s": 155.729,
+      "conditions": {
+        "proof": "7de3bc4781c442f18c475fd3eb6536e4b28afc14023902575deb9b0c388e1783",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 30,
+        "env": {
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e629e15a4a56",
+      "source_fingerprint": "5dd927e1f9091e298f97caf86a61eb9db147feed8dd5fe0163e3c8edc59b4467",
+      "fingerprint_closure": [
+        "cairn/devices/system_rackmount/__init__.py",
+        "cairn/devices/system_rackmount/proofs/__init__.py",
+        "cairn/devices/system_rackmount/proofs/test_a_reboot_waits_for_ccs_clear.py",
+        "cairn/devices/system_rackmount/rackmount.py"
+      ],
+      "reached": {
+        "cairn/devices/tester": "01002f51f34c5c70d652e2aaa68d7fe74bb40579347932a837b687029eccfe2b",
+        "cairn/tools/base": "419b1614c7ff5585af8283d3d4edf662c61b8da3c53ff9a1c61b2829a39b4a54",
+        "cairn/tools/proof_coverage": "1843d777ded120af0f2ec4534dbf5bfc3edc60cc924c7ac05aa58ab88567f400",
+        "cairn/tools/scratch": "0b9688e9dcb939c267b8a3af50673ddc3e5ac1af0956598b08e70b49b915c195",
+        "cairn/tools/system_word": "22f91fca08f330e15520f21701ababeba95793cefcdf199477cb25f2e9d450f0",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-626555-9k55bw02/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 6216648715,
+          "disk_bytes": 6342131712,
+          "entries": 53991,
+          "builds": 1,
+          "reuses": 0,
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e629e15a4a56/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "7de3bc4781c442f18c475fd3eb6536e4b28afc14023902575deb9b0c388e1783",
+        "opened": "2026-12-25T18:51:09",
+        "last_red": "2026-12-25T18:51:09",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-system-rackmount-proofs-test-a-reboot-waits-for-ccs-clear",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

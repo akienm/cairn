@@ -1,0 +1,109 @@
+[
+  {
+    "claim": "proof test_a_namespace_package_import_is_a_site.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-26T07:32:06",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.105,
+      "stdout_tail": "  RED   test_a_namespace_package_import_lands_on_its_directory: AssertionError: ('a.py', [])\n  PASS  test_file_targets_and_the_stdlib_are_unchanged\nred — namespace import sites: 1 of 2 teeth",
+      "stderr_tail": "",
+      "teeth_green": [
+        "test_file_targets_and_the_stdlib_are_unchanged"
+      ],
+      "teeth_red": [
+        "test_a_namespace_package_import_lands_on_its_directory"
+      ],
+      "test": "test-84cc61ec7317",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "snapshot_s": 125.859,
+      "conditions": {
+        "proof": "97694f175a72a1dd6c30ce257e2702b99e1db74ea948be5f951638438e21ebf1",
+        "fixtures": "f6c0d3a567832b11e720bb345b559493fc1452966667693b9633bbbd25752130",
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-84cc61ec7317",
+      "source_fingerprint": "08fffac909226d90a2618c6c8fe6c87473a75cef0f988f75e28a0ae9e6ee95a6",
+      "fingerprint_closure": [
+        "cairn/tools/import_sieve/__init__.py",
+        "cairn/tools/import_sieve/proofs/test_a_namespace_package_import_is_a_site.py",
+        "cairn/tools/import_sieve/sieve.py"
+      ],
+      "reached": {
+        "cairn/devices/tester": "c591b37e4ee18d4b424f001a6407b745078c94ba90f2f5d198bc1869de5df7fd",
+        "cairn/tools/base": "419b1614c7ff5585af8283d3d4edf662c61b8da3c53ff9a1c61b2829a39b4a54",
+        "cairn/tools/scratch": "0b9688e9dcb939c267b8a3af50673ddc3e5ac1af0956598b08e70b49b915c195",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-829941-ljbh_e4s/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 6216904645,
+          "disk_bytes": 6342434816,
+          "entries": 54012,
+          "builds": 1,
+          "reuses": 0,
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-84cc61ec7317/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "97694f175a72a1dd6c30ce257e2702b99e1db74ea948be5f951638438e21ebf1",
+        "opened": "2026-12-26T07:32:07",
+        "last_red": "2026-12-26T07:32:07",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-tools-import-sieve-proofs-test-a-namespace-package-import-is-a-site",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

@@ -189,7 +189,8 @@ def import_graph(repo_root: str) -> dict[str, set[str]]:
 
 
 def _resolve(root: str, dotted: str) -> str | None:
-    """The repo-relative file `dotted` executes: a/b.py, else a/b/__init__.py, else None.
+    """The repo-relative path `dotted` executes: a/b.py, else a/b/__init__.py, else the
+    directory a/b (a namespace package), else None.
 
     Exact, never a prefix walk — `cairn.tools.base.probe.thing` names no file, and guessing
     the nearest ancestor is how an import lands on a component it never reaches."""
@@ -198,6 +199,12 @@ def _resolve(root: str, dotted: str) -> str | None:
                  os.path.join(root, *parts, "__init__.py")):
         if os.path.isfile(cand):
             return os.path.relpath(cand, root)
+    # A namespace package: an in-tree directory with no __init__.py still runs on import, so
+    # it is a site whose target is the directory (ticket df63e87ecca8). Exact, not a guess:
+    # the directory the dotted name spells exists.
+    cand = os.path.join(root, *parts)
+    if parts and all(parts) and os.path.isdir(cand):
+        return os.path.relpath(cand, root)
     return None
 
 

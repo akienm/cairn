@@ -2,21 +2,20 @@
   {
     "claim": "proof test_a_namespace_package_import_is_a_site.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-26T07:32:06",
+    "date": "2026-12-26T07:35:40",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.105,
-      "stdout_tail": "  RED   test_a_namespace_package_import_lands_on_its_directory: AssertionError: ('a.py', [])\n  PASS  test_file_targets_and_the_stdlib_are_unchanged\nred — namespace import sites: 1 of 2 teeth",
+      "returncode": 0,
+      "wall_s": 0.094,
+      "stdout_tail": "  PASS  test_a_namespace_package_import_lands_on_its_directory\n  PASS  test_file_targets_and_the_stdlib_are_unchanged\ngreen — namespace import sites: 2 teeth; an import of an in-tree directory is a site, and file targets are unchanged",
       "stderr_tail": "",
       "teeth_green": [
+        "test_a_namespace_package_import_lands_on_its_directory",
         "test_file_targets_and_the_stdlib_are_unchanged"
       ],
-      "teeth_red": [
-        "test_a_namespace_package_import_lands_on_its_directory"
-      ],
-      "test": "test-84cc61ec7317",
+      "teeth_red": [],
+      "test": "test-9f8bd6cfe7f7",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -35,7 +34,7 @@
           }
         }
       },
-      "snapshot_s": 125.859,
+      "snapshot_s": 41.553,
       "conditions": {
         "proof": "97694f175a72a1dd6c30ce257e2702b99e1db74ea948be5f951638438e21ebf1",
         "fixtures": "f6c0d3a567832b11e720bb345b559493fc1452966667693b9633bbbd25752130",
@@ -54,8 +53,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-84cc61ec7317",
-      "source_fingerprint": "08fffac909226d90a2618c6c8fe6c87473a75cef0f988f75e28a0ae9e6ee95a6",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-9f8bd6cfe7f7",
+      "source_fingerprint": "6b2973ff8a99cd10e97f4de1f2237bb9e5adee9587677b70f3b6e4d3cb0be761",
       "fingerprint_closure": [
         "cairn/tools/import_sieve/__init__.py",
         "cairn/tools/import_sieve/proofs/test_a_namespace_package_import_is_a_site.py",
@@ -70,7 +69,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-829941-ljbh_e4s/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-833444-twnmlby6/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -79,7 +78,7 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 6216904645,
+          "bytes": 6216906665,
           "disk_bytes": 6342434816,
           "entries": 54012,
           "builds": 1,
@@ -91,16 +90,27 @@
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-84cc61ec7317/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-9f8bd6cfe7f7/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "97694f175a72a1dd6c30ce257e2702b99e1db74ea948be5f951638438e21ebf1",
         "opened": "2026-12-26T07:32:07",
         "last_red": "2026-12-26T07:32:07",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-tools-import-sieve-proofs-test-a-namespace-package-import-is-a-site",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-26T07:35:41",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "97694f175a72a1dd6c30ce257e2702b99e1db74ea948be5f951638438e21ebf1"
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "6b2973ff8a99cd10e97f4de1f2237bb9e5adee9587677b70f3b6e4d3cb0be761",
+          "date": "2026-12-26T07:35:40"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

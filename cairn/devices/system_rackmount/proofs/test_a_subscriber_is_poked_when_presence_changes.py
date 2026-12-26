@@ -29,7 +29,15 @@ SCANS = ["cairn/**/*.py", "cairn/devices/system_rackmount/tools/presence/intenti
 
 PROVES = {"16315a377835": {
     "2": "test_a_subscriber_is_poked_once_per_change_and_ask_answers_a_bool",
-    "3": "test_no_presence_verb_and_only_the_two_users_import_the_tool"}}
+    "3": "test_no_presence_verb_and_only_the_two_users_import_the_tool"},
+          "29a2776fbffb": {
+    "1": "test_every_scan_stays_inside_the_system_device",
+    "2": "test_no_presence_verb_and_only_the_two_users_import_the_tool"}}
+
+# What this proof may read: the system device, and bin/cmd/presence* for the no-verb check.
+# Who else imports the presence tool is build_inspector's only_named_users_import_a_tool,
+# over the charter's users (ticket 71375fdabc76), not a repo scan here (ticket 29a2776fbffb).
+_SCAN_HOMES = ("cairn/devices/system_rackmount/", "bin/cmd/presence")
 
 
 class _Bus:
@@ -135,6 +143,11 @@ def test_no_presence_verb_and_only_the_two_users_import_the_tool():
     assert outside == [], f"imported outside the system device and Recovery: {outside}"
     charter = json.loads((ROOT / "cairn/devices/system_rackmount/tools/presence/intention+why.json").read_text())
     assert charter.get("users") == ["system_rackmount", "recovery"], charter.get("users")
+
+
+def test_every_scan_stays_inside_the_system_device():
+    outside = [g for g in SCANS if not g.startswith(_SCAN_HOMES)]
+    assert outside == [], f"SCANS reaches outside the system device: {outside}"
 
 
 def main() -> int:

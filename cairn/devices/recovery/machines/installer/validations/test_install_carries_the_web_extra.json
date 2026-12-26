@@ -2,12 +2,12 @@
   {
     "claim": "proof test_install_carries_the_web_extra.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-24T21:56:38",
+    "date": "2026-12-25T18:31:57",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.119,
+      "wall_s": 0.115,
       "stdout_tail": "  PASS  test_a_declared_web_server_without_uvicorn_is_offered_then_installed_with_web\n  PASS  test_a_full_venv_reads_applied_and_a_rack_without_web_server_reads_not_applicable\n  PASS  test_the_install_inspector_runs_the_web_extra_check\n\nGREEN — all 3 teeth pass",
       "stderr_tail": "",
       "teeth_green": [
@@ -16,7 +16,7 @@
         "test_the_install_inspector_runs_the_web_extra_check"
       ],
       "teeth_red": [],
-      "test": "test-1824488a8993",
+      "test": "test-ac065fc0fe3d",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -35,7 +35,7 @@
           }
         }
       },
-      "snapshot_s": 24.781,
+      "snapshot_s": 16.759,
       "conditions": {
         "proof": "30af0f5ca4a78297c47e8f3dec5e7d16289b6bb821b4df16c2fb63fd8c8abc3b",
         "fixtures": null,
@@ -43,19 +43,13 @@
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-1824488a8993",
-      "source_fingerprint": "b9faf15370fb9597c4f5c92169fef52930fc80537be008a3ac83884dde3ef95d",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-ac065fc0fe3d",
+      "source_fingerprint": "d08373cb77ca151146f558ec0812e3a5f8e176e04ae315a280d8ecfcf7ce5458",
       "fingerprint_closure": [
         "cairn/devices/recovery/machines/installer/__init__.py",
         "cairn/devices/recovery/machines/installer/installer.py",
@@ -63,16 +57,16 @@
       ],
       "reached": {
         "cairn/devices/recovery/machines/install_inspector": "6cb0518d9238934ce9d4a5381774ea3dc8d8b4dc88b98e6663f79e1294121b0b",
-        "cairn/devices/tester": "ecc97c9d61a98ecba710b184f396f372b7f18cee0e23d2cc9ea32caf12194f79",
+        "cairn/devices/tester": "01002f51f34c5c70d652e2aaa68d7fe74bb40579347932a837b687029eccfe2b",
         "cairn/tools/base": "419b1614c7ff5585af8283d3d4edf662c61b8da3c53ff9a1c61b2829a39b4a54",
         "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
-        "cairn/tools/scratch": "4050e9cc53a673aba185ecefba157d4dccc4a649e696a4a4e36f5e35ece68189",
+        "cairn/tools/scratch": "0b9688e9dcb939c267b8a3af50673ddc3e5ac1af0956598b08e70b49b915c195",
         "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-115408-yh3crz9m/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-614149-t3ixrr0o/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -81,56 +75,33 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 7436836504,
-          "disk_bytes": 7670730752,
-          "entries": 109573,
+          "bytes": 6216581830,
+          "disk_bytes": 6342037504,
+          "entries": 53981,
           "builds": 1,
-          "reuses": 2,
+          "reuses": 1,
           "refreshes": 1,
-          "last_refresh_bytes": 30541772,
-          "last_refresh_s": 3.019
+          "last_refresh_bytes": 11737,
+          "last_refresh_s": 0.995
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-1824488a8993/sealed"
-      },
-      "conditions_moved": {
-        "notified": "n-fff35e97e845",
-        "changed": [
-          "env"
-        ]
-      },
-      "hollow": {
-        "f3b7c7a87980": {
-          "cairn/devices/recovery/machines/installer/installer.py": [
-            "test_a_declared_web_server_without_uvicorn_is_offered_then_installed_with_web",
-            "test_a_full_venv_reads_applied_and_a_rack_without_web_server_reads_not_applicable"
-          ],
-          "cairn/devices/recovery/machines/install_inspector/inspector.py": [
-            "test_the_install_inspector_runs_the_web_extra_check"
-          ]
-        }
-      },
-      "hollow_fingerprint": {
-        "f3b7c7a87980": "b9faf15370fb9597c4f5c92169fef52930fc80537be008a3ac83884dde3ef95d"
-      },
-      "hollow_anchor": {
-        "f3b7c7a87980": {
-          "anchor_rule": "journal",
-          "anchor_journal": "503df82cc449f08a43bf42e8d21d31451e3d235c",
-          "anchor_first_build": "acef68b4d36b894930ae347b0d33e922bf50c2e9",
-          "commit": "503df82cc449f08a43bf42e8d21d31451e3d235c",
-          "verdict": "green",
-          "reasons": []
-        }
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-ac065fc0fe3d/sealed"
       },
       "platform": "linux",
       "platforms": {
         "linux": {
           "verdict": "green",
-          "source_fingerprint": "b9faf15370fb9597c4f5c92169fef52930fc80537be008a3ac83884dde3ef95d",
-          "date": "2026-12-24T21:56:38"
+          "source_fingerprint": "d08373cb77ca151146f558ec0812e3a5f8e176e04ae315a280d8ecfcf7ce5458",
+          "date": "2026-12-25T18:31:57"
+        }
+      },
+      "hollow_voided": {
+        "f3b7c7a87980": {
+          "seal_fingerprint": "b9faf15370fb9597c4f5c92169fef52930fc80537be008a3ac83884dde3ef95d",
+          "reading_fingerprint": "b9faf15370fb9597c4f5c92169fef52930fc80537be008a3ac83884dde3ef95d",
+          "new_fingerprint": "d08373cb77ca151146f558ec0812e3a5f8e176e04ae315a280d8ecfcf7ce5458"
         }
       }
     },

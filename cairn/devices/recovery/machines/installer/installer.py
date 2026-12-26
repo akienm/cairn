@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 from cairn.tools.base.address import ROOTS
+from cairn.tools.base.diagnostic import DiagnosticBase
 from cairn.tools.windowless_spawn.windowless_spawn import windowless_kwargs
 
 DEFAULT_INTENTIONS_DIR = ROOTS["commons"] / "intentions-not-beside-code"
@@ -463,6 +464,60 @@ def ensure_skill_links(*, skills_src: Path | None = None, skills_root: Path | No
             "detail": "; ".join(reds + [f"{d} {', '.join(ns)}" for d, _, ns in acts]) + f" (in {root})"}
 
 
+class _WindowsUserPath(DiagnosticBase):
+    """The user Path as the registry holds it: HKCU\\Environment, unexpanded (REG_EXPAND_SZ keeps
+    %VARS% as written). Writing broadcasts WM_SETTINGCHANGE so new shells read it without a logoff.
+    Never setx: it truncates the value at 1024 characters (ticket ad8e5ed24426)."""
+
+    def read(self) -> str | None:
+        import winreg
+        try:
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as k:
+                return winreg.QueryValueEx(k, "Path")[0]
+        except FileNotFoundError:
+            return None
+
+    def write(self, value: str) -> None:
+        import ctypes
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment", 0, winreg.KEY_SET_VALUE) as k:
+            winreg.SetValueEx(k, "Path", 0, winreg.REG_EXPAND_SZ, value)
+        result = ctypes.c_size_t()
+        # HWND_BROADCAST, WM_SETTINGCHANGE, SMTO_ABORTIFHUNG, 5 s: a hung window cannot hold install.
+        ctypes.windll.user32.SendMessageTimeoutW(0xFFFF, 0x001A, 0, "Environment", 0x0002, 5000,
+                                                 ctypes.byref(result))
+
+
+def _path_key(entry: str) -> str:
+    return entry.strip().rstrip("\\").casefold()
+
+
+def ensure_bin_on_path(*, dry_run: bool = False, bin_dir: str | Path | None = None,
+                       user_path: object = None, os_name: str | None = None) -> dict:
+    """Ticket ad8e5ed24426: on Windows the checkout's bin is on the user Path once, so typing
+    `cairn` in any new shell resolves to bin\\cairn.cmd (outline 5.4.3.8.1).
+
+    Measured 2026-12-25 on akienyoga9i: bin was on no Path, and bare `cairn` did not resolve.
+    The user Path is read and written through `user_path` (read() -> str | None, write(str));
+    the default is the registry. An entry that already names bin, in any case and with or without
+    a trailing backslash, leaves the value untouched; otherwise bin is appended and nothing else
+    changes, however long the value is. Off Windows this step does not apply (Linux PATH is
+    outside the ticket)."""
+    sid = "bin-on-path"
+    if (os_name or os.name) != "nt":
+        return {"id": sid, "status": "not_applicable", "detail": "the user Path step is Windows only"}
+    bin_dir = str(bin_dir or _REPO / "bin")
+    store = user_path if user_path is not None else _WindowsUserPath()
+    have = store.read() or ""
+    if any(_path_key(e) == _path_key(bin_dir) for e in have.split(";") if e.strip()):
+        return {"id": sid, "status": "already_applied", "detail": f"{bin_dir} is on the user Path"}
+    if dry_run:
+        return {"id": sid, "status": "offered", "detail": f"append {bin_dir} to the user Path"}
+    store.write(have + bin_dir if not have or have.endswith(";") else have + ";" + bin_dir)
+    return {"id": sid, "status": "applied",
+            "detail": f"{bin_dir} appended to the user Path ({len(have)} characters kept); new shells see it"}
+
+
 def _venv_exe(venv: Path, name: str) -> Path:
     """The venv's own `name` on this OS: Scripts/<name>.exe on Windows, bin/<name> elsewhere."""
     if (venv / "Scripts").is_dir():
@@ -676,6 +731,9 @@ def _checks(intentions_dir: Path | None = None) -> list:
     # CHECKS row is outside that ticket's bounds, so it is added only where the list lacks it.
     if not any(str(c).endswith(":ensure_hooks") or c is ensure_hooks for c in checks):
         checks.append(ensure_hooks)
+    # Ticket ad8e5ed24426: the user-Path step rides `cairn install` the same way.
+    if not any(c is ensure_bin_on_path for c in checks):
+        checks.append(ensure_bin_on_path)
     return checks
 
 

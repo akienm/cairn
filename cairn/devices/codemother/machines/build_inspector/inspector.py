@@ -5289,10 +5289,10 @@ def _device_of(path: str) -> str | None:
 
 
 def _published_tool(target: str, repo_root: str) -> bool:
-    """Does the target sit under cairn/devices/<y>/tools/<t>/ whose charter says
+    """Does the target sit under, or name, cairn/devices/<y>/tools/<t> whose charter says
     published_by_device true? Only that one key of that one charter is read."""
     parts = target.split("/")
-    if len(parts) < 6 or parts[3] != "tools":
+    if len(parts) < 5 or parts[3] != "tools":
         return False
     charter = Path(repo_root, *parts[:5], "intention+why.json")
     try:

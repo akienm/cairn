@@ -2,21 +2,20 @@
   {
     "claim": "proof test_a_published_tools_directory_is_published.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-25T22:08:07",
+    "date": "2026-12-25T22:14:16",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.188,
-      "stdout_tail": "  RED   a_published_tools_directory_reads_published: AssertionError: a published tool's directory target reads unpublished\n  green an_unpublished_directory_and_the_tools_folder_read_unpublished\n1 passed, 1 failed out of 2",
+      "returncode": 0,
+      "wall_s": 0.106,
+      "stdout_tail": "  green a_published_tools_directory_reads_published\n  green an_unpublished_directory_and_the_tools_folder_read_unpublished\n2 passed, 0 failed out of 2",
       "stderr_tail": "",
       "teeth_green": [
+        "a_published_tools_directory_reads_published",
         "an_unpublished_directory_and_the_tools_folder_read_unpublished"
       ],
-      "teeth_red": [
-        "a_published_tools_directory_reads_published: AssertionError: a published tool's directory target reads unpublished"
-      ],
-      "test": "test-946630577167",
+      "teeth_red": [],
+      "test": "test-d0cdec2b60ac",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -35,7 +34,7 @@
           }
         }
       },
-      "snapshot_s": 134.182,
+      "snapshot_s": 10.187,
       "conditions": {
         "proof": "aa13c4d72fe5c19aab84c664978e13ce3f44b9c3bbe71a334edfd3336ec90ba2",
         "fixtures": null,
@@ -54,8 +53,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-946630577167",
-      "source_fingerprint": "7987623adf0cae093b7e8b3778a70bc4415f0331069fef582a44a6262b03d7d6",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d0cdec2b60ac",
+      "source_fingerprint": "f908924158eef529f77f4604791cef43d8cb9bb1eb602ced0179604f15f7da0c",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/build_inspector/__init__.py",
         "cairn/devices/codemother/machines/build_inspector/inspector.py",
@@ -78,7 +77,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-730330-z4s9qzv0/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-733951-lbooflk5/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -87,28 +86,39 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 6216876950,
+          "bytes": 6216877743,
           "disk_bytes": 6342385664,
           "entries": 54001,
           "builds": 1,
-          "reuses": 0,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "reuses": 7,
+          "refreshes": 3,
+          "last_refresh_bytes": 2399,
+          "last_refresh_s": 1.242
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-946630577167/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d0cdec2b60ac/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "aa13c4d72fe5c19aab84c664978e13ce3f44b9c3bbe71a334edfd3336ec90ba2",
         "opened": "2026-12-25T22:08:07",
         "last_red": "2026-12-25T22:08:07",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-codemother-machines-build-inspector-proofs-test-a-published-tools-directory-is-published",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-25T22:14:16",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "aa13c4d72fe5c19aab84c664978e13ce3f44b9c3bbe71a334edfd3336ec90ba2"
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "f908924158eef529f77f4604791cef43d8cb9bb1eb602ced0179604f15f7da0c",
+          "date": "2026-12-25T22:14:16"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

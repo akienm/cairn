@@ -1,21 +1,21 @@
 [
   {
-    "claim": "proof test_the_tester_carries_no_tier_run.py passes under python3",
+    "claim": "proof test_the_tester_carries_no_tier_run.py passes under python3.exe",
     "caller": "cairn test --reseal",
-    "date": "2026-12-25T17:02:45",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "date": "2026-12-25T20:05:57",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.454,
-      "stdout_tail": ".\n  ok   test_the_verb_table_carries_no_tier_verb_and_no_tier_handler\n.\n  ok   test_tiers_and_its_only_proofs_and_branches_are_gone\n                                                                       [100%]\n2 passed in 0.06s",
+      "wall_s": 2.652,
+      "stdout_tail": ".\n  ok   test_the_verb_table_carries_no_tier_verb_and_no_tier_handler\n.\n  ok   test_tiers_and_its_only_proofs_and_branches_are_gone\n                                                                       [100%]\n2 passed in 0.40s",
       "stderr_tail": "",
       "teeth_green": [
         "test_the_verb_table_carries_no_tier_verb_and_no_tier_handler",
         "test_tiers_and_its_only_proofs_and_branches_are_gone"
       ],
       "teeth_red": [],
-      "test": "test-3ef25fa02b29",
+      "test": "test-b148652d2be2",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -25,39 +25,38 @@
         "tables": [],
         "databases": {
           "cairn": {
-            "dropped": 0,
-            "tables": []
+            "error": "cairn: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
           },
           "cairn_testing": {
-            "dropped": 0,
-            "tables": []
+            "error": "cairn_testing: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
           }
-        }
+        },
+        "error": "cairn: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim); cairn_testing: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
       },
-      "snapshot_s": 123.183,
+      "snapshot_s": 0.0,
       "conditions": {
         "proof": "ffc801e735b7d1a17ba3e5e55751efbeaecd4a528c7f36063c1f12453eec9ecd",
-        "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
-        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
-        "isolation": "none seal=open instance-seal=sealed",
+        "fixtures": "a68de675ff912ba89f527227e8477fa18f910711703566c78d204a0b9d09c8fb",
+        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
+        "isolation": "none seal=open instance-seal=indeterminate",
         "timeout": 120,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_USER": "836de6cab5e5",
+          "CAIRN_VENV": "401de015ec34"
         }
       },
-      "killed": [],
+      "killed": [
+        {
+          "unit": null,
+          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
+        }
+      ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-3ef25fa02b29",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-b148652d2be2",
       "scans": [
         "cairn/devices/tester/proofs/*.py"
       ],
-      "source_fingerprint": "f3484b0dbc8b404c931872c424780ab371d010df52793e3541cb8f5aa443634e",
+      "source_fingerprint": "c684606555361d5664ab561c94c72d478998f35fba6de093617815e08f3e32db",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -68,6 +67,7 @@
         "cairn/devices/tester/proofs/test_a_cast_red_commits_past_the_armed_path_check.py",
         "cairn/devices/tester/proofs/test_a_cast_that_fails_any_way_is_held_as_a_trouble.py",
         "cairn/devices/tester/proofs/test_a_change_reseals_only_its_own_components_proofs.py",
+        "cairn/devices/tester/proofs/test_a_closure_of_any_size_asks_git_without_a_long_command_line.py",
         "cairn/devices/tester/proofs/test_a_command_runs_under_the_seal_by_exec.py",
         "cairn/devices/tester/proofs/test_a_commit_reseal_seals_new_proofs_and_readers_last.py",
         "cairn/devices/tester/proofs/test_a_deletion_only_build_is_judged_on_its_retire_record.py",
@@ -222,36 +222,27 @@
       },
       "seals_read": [],
       "instance_seal": {
-        "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-549080-ymj4ja_l/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "verdict": "indeterminate",
+        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
         "wrote_to_instance": {
-          "measured": true,
-          "count": 0,
-          "paths": [],
-          "elided": 0
+          "measured": false,
+          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
         },
         "scratch": {
-          "measured": true,
-          "bytes": 6215421048,
-          "disk_bytes": 6340202496,
-          "entries": 53671,
-          "builds": 1,
-          "reuses": 1,
-          "refreshes": 1,
-          "last_refresh_bytes": 2399,
-          "last_refresh_s": 0.963
+          "measured": false,
+          "why": "no instance swap was built for this run"
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-3ef25fa02b29/sealed"
+        "skipped": "this run made no swap"
       },
-      "platform": "linux",
+      "platform": "windows",
       "platforms": {
-        "linux": {
+        "windows": {
           "verdict": "green",
-          "source_fingerprint": "f3484b0dbc8b404c931872c424780ab371d010df52793e3541cb8f5aa443634e",
-          "date": "2026-12-25T17:02:45"
+          "source_fingerprint": "c684606555361d5664ab561c94c72d478998f35fba6de093617815e08f3e32db",
+          "date": "2026-12-25T20:05:57"
         }
       },
       "hollow_voided": {

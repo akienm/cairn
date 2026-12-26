@@ -2,21 +2,20 @@
   {
     "claim": "proof test_the_hollow_never_follows_a_link_out_of_its_tree.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-25T19:59:25",
+    "date": "2026-12-25T20:39:56",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 1.819,
-      "stdout_tail": "        from cairn.devices.tester.hollow import HollowUnmeasurable, measure\n        from cairn.devices.tester.stand_in import StandIn\n        tmp = scratch_dir(\"cairn-hollowout-\")\n        repo, commons, berths, _base, outside = _fixture(tmp)\n        stand_in = StandIn(repo, {\"proofs/test_fixture.py\": {\"test_v_is_new\": [\"bin/v\"]}})\n        try:\n            f = measure(FIXTURE, repo_root=repo, commons=commons, berths_root=berths, timeout=60,\n                        tester=stand_in)\n        except HollowUnmeasurable as exc:\n            assert \"bin/v\" in str(exc), f\"the refusal does not name the subject: {exc}\"\n        else:\n>           raise AssertionError(f\"measure read bin/v through a link out of its tree: \"\n                                 f\"measured={f.get('measured')} hollow={f.get('hollow')}\")\nE           AssertionError: measure read bin/v through a link out of its tree: measured={'bin/v': ['test_v_is_new'], 'zz_other.py': []} hollow=['zz_other.py']\n\ntest_the_hollow_never_follows_a_link_out_of_its_tree.py:156: AssertionError\n=========================== short test summary info ============================\nFAILED test_the_hollow_never_follows_a_link_out_of_its_tree.py::test_a_link_out_of_the_tree_is_refused_and_not_left_behind\nFAILED test_the_hollow_never_follows_a_link_out_of_its_tree.py::test_measure_refuses_the_link_subject_loudly\n2 failed in 0.74s",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-685439-cv61peuf outlived its run under pid 685484 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-685439-cv61peuf --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-685439-gh8ghiec outlived its run under pid 685509 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
-      "teeth_green": [],
-      "teeth_red": [
+      "returncode": 0,
+      "wall_s": 3.324,
+      "stdout_tail": ".\n  ok   test_a_link_out_of_the_tree_is_refused_and_not_left_behind\n.\n  ok   test_measure_refuses_the_link_subject_loudly\n                                                                       [100%]\n2 passed in 2.22s",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-701336-wctmpbcn outlived its run under pid 701380 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-701336-wctmpbcn --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-701336-l7j1l065 outlived its run under pid 701397 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "teeth_green": [
         "test_a_link_out_of_the_tree_is_refused_and_not_left_behind",
-        "test_measure_refuses_the_link_subject_loudly",
-        "test_the_hollow_never_follows_a_link_out_of_its_tree"
+        "test_measure_refuses_the_link_subject_loudly"
       ],
-      "test": "test-94b62a19bb1e",
+      "teeth_red": [],
+      "test": "test-5528eef2e3d8",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -35,7 +34,7 @@
           }
         }
       },
-      "snapshot_s": 30.715,
+      "snapshot_s": 25.496,
       "conditions": {
         "proof": "d48a2d6a5449e203122877170be4ee9ff87a85abcc38df992c01a4c3d9373dd8",
         "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
@@ -54,8 +53,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-94b62a19bb1e",
-      "source_fingerprint": "6200ed500ade84a08ca5ae8ce0d907b3a76c93041cf2c78a8277477a4e3b5653",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-5528eef2e3d8",
+      "source_fingerprint": "80ddbf00111a773bb560ee4d70a69e8a5aca94efe860ecd7f3c0679b15bd896f",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -106,7 +105,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-685103-jjzbtz2h/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-691506-qxf7g669/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -117,28 +116,39 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 6216763912,
+          "bytes": 6216764704,
           "disk_bytes": 6342262784,
           "entries": 53996,
           "builds": 1,
-          "reuses": 0,
-          "refreshes": 1,
+          "reuses": 20,
+          "refreshes": 11,
           "last_refresh_bytes": 2399,
-          "last_refresh_s": 0.99
+          "last_refresh_s": 1.247
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-94b62a19bb1e/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-5528eef2e3d8/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "d48a2d6a5449e203122877170be4ee9ff87a85abcc38df992c01a4c3d9373dd8",
         "opened": "2026-12-25T19:59:26",
         "last_red": "2026-12-25T19:59:26",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-the-hollow-never-follows-a-link-out-of-its-tree",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-25T20:39:56",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "d48a2d6a5449e203122877170be4ee9ff87a85abcc38df992c01a4c3d9373dd8"
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "80ddbf00111a773bb560ee4d70a69e8a5aca94efe860ecd7f3c0679b15bd896f",
+          "date": "2026-12-25T20:39:56"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

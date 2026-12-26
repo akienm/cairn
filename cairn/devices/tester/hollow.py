@@ -833,8 +833,15 @@ def _revert_to_link(worktree: Path, commit: str, rel: str, link_text: bytes, now
     file, and the hollow refused the whole close ("mode 120000; only 100644/100755 are
     reverted"). The counterfactual "this build never happened" is the link itself, so the base
     blob is written as the link's text, in the worktree and in its index (the worktree shares
-    the repo's object store, so the base blob's sha is valid there). A link that dangles or names
-    something outside the worktree is still the honest counterfactual.
+    the repo's object store, so the base blob's sha is valid there). A link that dangles INSIDE
+    the worktree is still the honest counterfactual.
+
+    NEVER FOLLOWED OUT OF THE TREE (ticket 17bc1106e33f). MEASURED 2026-12-25: 67edff8efd4d's
+    first hollow reading called reboot-ready hollow because the base link was absolute, into
+    wt-67edff8efd4d, which still existed; the laid link led the tooth to the build's own bytes.
+    With that worktree gone the tooth redded (7386bd81b). So a laid link whose target resolves
+    outside the hollow worktree is taken away and the subject is unmeasurable, named. Location
+    decides, not existence: a target that dangles today may be live tomorrow.
     """
     target = worktree / rel
     text = os.fsdecode(link_text)
@@ -853,6 +860,13 @@ def _revert_to_link(worktree: Path, commit: str, rel: str, link_text: bytes, now
     except OSError as exc:
         raise HollowUnmeasurable(f"hollow: could not lay the link {rel} -> {text} in {worktree} "
                                  f"({exc})") from exc
+    lands = Path(os.path.realpath(target))
+    root = Path(os.path.realpath(worktree))
+    if lands != root and root not in lands.parents:
+        target.unlink()
+        raise HollowUnmeasurable(f"hollow: {rel} at {commit[:12]} is a link to {text}, which resolves "
+                                 f"outside the hollow worktree ({lands}); a tooth would read a live "
+                                 f"tree, so {rel} is not measured (ticket 17bc1106e33f)")
     proc = subprocess.run(["git", "-C", str(worktree), "update-index", "--add", "--cacheinfo",
                            f"{_LINK_MODE},{sha.stdout.strip()},{rel}"],
                           capture_output=True, text=True, env=git_env(), **windowless_kwargs())

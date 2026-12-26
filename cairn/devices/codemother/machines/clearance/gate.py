@@ -306,7 +306,7 @@ class ClearanceGate(DiagnosticBase):
         if not d.is_dir():
             return
         from cairn.tools.base import transitions
-        tickets, _, _ = self._where()
+        tickets, repo, _ = self._where()
         for f in sorted(d.glob("*.json")):
             key = str(f)
             with _START:
@@ -316,8 +316,13 @@ class ClearanceGate(DiagnosticBase):
                 park = json.loads(f.read_text(encoding="utf-8"))
             except (OSError, ValueError):
                 continue
-            waiting = {t for t in park.get("behind") or []
-                       if transitions.ticket_proved(t, tickets_dir=tickets) is False}
+            # The gate's own predicate, not a proxy for it (ticket bf56adba7e32): a park waits on
+            # whatever red_first_in_the_way names NOW. A blocker's red-first sealing green, the
+            # blocker DROPPED, or the blocker PROVED all empty it; waiting on PROVED alone held
+            # 04545be8e035 behind 22ed27bf2fa8 after its block had cleared (measured 2026-12-26).
+            tid = str(park.get("ticket") or "")
+            waiting = {b["ticket"] for b in
+                       transitions.red_first_in_the_way(tid, repo=repo, tickets_dir=tickets)}
             if waiting - set(self._cycle_peers(str(park.get("ticket") or ""), waiting)):
                 continue
             with _START:

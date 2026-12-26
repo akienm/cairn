@@ -850,6 +850,11 @@ def _in_process(*names):
         yield bus
 
 
+# A sender the fixture's gated_by (["codemother", "CC"]) does not admit, in any case.
+# Not "cc": since a738aabc7bf7 the gate folds case, so "cc" IS the CC hand (04545be8e035).
+_UNADMITTED = "cairn-codemother-cli"
+
+
 class _Spy:
     """The participant a pass posts through. A pass asks nothing; it tells the harbor once."""
 
@@ -863,7 +868,7 @@ class _Spy:
         self.posts.append({"to": to, "verb": verb, "body": body})
 
 
-def _ask_the_clearance_gate_to_queue(boat, *, sender="cc", **extra):
+def _ask_the_clearance_gate_to_queue(boat, *, sender=_UNADMITTED, **extra):
     """Ask CodeMother's clearance gate to queue ``boat`` and return its answer.
 
     The ticket sends its fileref and nothing else (outline 3.3.4.3); the gate derives the
@@ -897,9 +902,12 @@ def test_codemother_declares_no_cross_verb_and_holds_the_clearance_gate():
 def test_a_crossing_codemother_admits_names_her_in_the_record():
     """FALSIFIER CLAUSE (1): the record says the hand was codemother's, not CC's.
 
-    The ticket asks the gate with sender ``cc`` ON PURPOSE. The record reads 'codemother'
-    because the gate is hers and she asks the door as herself; the asker rides into the
-    journal as ``asked_by``. The boat is covered, not exempt (``_the_boat_is_covered``)."""
+    The ticket asks the gate with a sender the fixture's ``gated_by`` does not admit, ON
+    PURPOSE. The record reads 'codemother' because the gate is hers and, with no admitted
+    hand asking, she asks the door as herself; the asker rides into the journal as
+    ``asked_by``. (It asked as ``cc`` until a738aabc7bf7 folded case: ``cc`` is now the CC
+    hand, which the fixture admits, so it no longer stands for an unadmitted sender —
+    ruling recorded on ticket 04545be8e035.) The boat is covered, not exempt (``_the_boat_is_covered``)."""
     comp, proof = _fixture_component("cm_admit_", boat=_FIXTURE_BOAT)
     with _the_boat_is_covered(comp, proof) as boat:
         answer, spy = _ask_the_clearance_gate_to_queue(boat)
@@ -915,7 +923,8 @@ def test_a_crossing_codemother_admits_names_her_in_the_record():
         f"the record's actor is {record.get('actor')!r}, expected 'codemother'"
     assert record.get("cleared_by") == "codemother", \
         f"cleared_by is {record.get('cleared_by')!r}, expected 'codemother'"
-    assert record.get("asked_by") == "cc", f"asked_by is {record.get('asked_by')!r}, expected 'cc'"
+    assert record.get("asked_by") == _UNADMITTED, \
+        f"asked_by is {record.get('asked_by')!r}, expected {_UNADMITTED!r}"
     gate = record.get("clearance_gate") or ""
     assert "cleared by 'codemother'" in gate, \
         f"the clearance_gate line does not say who cleared it: {gate!r}"
@@ -993,11 +1002,11 @@ def test_the_body_cannot_name_the_hand():
     envelope's sender. Measured on the record, not on the answer."""
     comp, proof = _fixture_component("cm_actor_", boat=_FIXTURE_BOAT)
     with _the_boat_is_covered(comp, proof) as boat:
-        answer, _ = _ask_the_clearance_gate_to_queue(boat, sender="cc", actor="Akien")
+        answer, _ = _ask_the_clearance_gate_to_queue(boat, sender=_UNADMITTED, actor="Akien")
     assert answer.get("accepted") is True, f"the crossing was refused: {answer}"
     history = json.loads((comp / "history.json").read_text(encoding="utf-8"))
     hands = {(h.get("actor"), h.get("asked_by")) for h in history}
-    assert hands == {("codemother", "cc")}, \
+    assert hands == {("codemother", _UNADMITTED)}, \
         f"the record's hands are {hands}; a body naming 'Akien' moved them"
     print("PASS: test_the_body_cannot_name_the_hand")
 

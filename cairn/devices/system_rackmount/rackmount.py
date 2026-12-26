@@ -133,6 +133,17 @@ ROTATION = "cairn"
 UPDATE_MAX_AGE = timedelta(hours=26)      # the daily 06:00 run, plus slack for a late start
 REBOOT_FLAG = "/var/run/reboot-required"  # what apt leaves when a package wants a reboot
 IDLE_THRESHOLD_S = 900                    # no input for 15 min and no full-screen app = idle
+# The reboot handshake with cc (ticket 31c2f45d714d). The verbs are cc's wire words, restated
+# here because this device reaches cc only as a bus address (RULE 1). cc answers readiness as
+# {pending, since, sessions: {name: ready|idle|busy}, clear}.
+CC = "cc"
+PENDING_VERB = "reboot_pending"
+READINESS_VERB = "reboot_readiness"
+DONE_VERB = "reboot_done"
+READINESS_TIMEOUT_S = 30
+NOTICE_FILE = "reboot_notice.json"
+_CLEAR_STATES = ("ready", "idle")
+_OWN = object()   # "rebooter" left out: the device's own HostRebooter; None means no door
 _FINISHED = re.compile(r"^Finished (\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})\b.*?overall:\s*(\w+)",
                        re.MULTILINE)
 
@@ -156,6 +167,69 @@ class _Host(DiagnosticBase):
 
     def reboot_required(self) -> bool:
         return os.path.exists(REBOOT_FLAG)
+
+    def boot_time(self) -> datetime | None:
+        """When this host last booted, as local naive time (the clock's shape); None unread.
+        Linux: /proc/stat btime. Windows: now less GetTickCount64's uptime."""
+        try:
+            if os.name == "nt":
+                import ctypes
+                tick = ctypes.windll.kernel32.GetTickCount64
+                tick.restype = ctypes.c_ulonglong
+                return datetime.now() - timedelta(milliseconds=tick())
+            with open("/proc/stat") as fh:
+                for line in fh:
+                    if line.startswith("btime "):
+                        return datetime.fromtimestamp(int(line.split()[1]))
+        except (OSError, ValueError, AttributeError):
+            return None
+        return None
+
+
+class NoLocalSession(Exception):
+    """The Linux reboot is refused: no Active, local logind session for this user."""
+
+
+class HostRebooter(DiagnosticBase):
+    """The reboot door, filled inside the system device (ticket 31c2f45d714d, outcome 6): a
+    host call as the device's own user, never through sudo_relay or any root door. Linux runs
+    ``systemctl reboot`` only while logind says this user's session is Active and not Remote
+    (polkit lets an active local session reboot without root); Windows runs
+    ``shutdown /r /t 60``. ``run`` is the subprocess seam, injected in every proof."""
+
+    def __init__(self, run=None, os_name: str | None = None) -> None:
+        super().__init__()
+        self._run = run or self._subprocess
+        self._os = os_name or os.name
+
+    @staticmethod
+    def _subprocess(argv, **kw):
+        from cairn.tools.windowless_spawn.windowless_spawn import windowless_kwargs
+        return subprocess.run(argv, capture_output=True, text=True, timeout=30,
+                              **windowless_kwargs())
+
+    def session(self) -> dict:
+        """logind's word on this user's session. ``auto`` is the caller's session, or when the
+        caller has none (a service), the user's graphical or display session."""
+        done = self._run(["loginctl", "show-session", "auto", "-p", "Active", "-p", "Remote"])
+        pairs = dict(line.split("=", 1) for line in (done.stdout or "").splitlines()
+                     if "=" in line)
+        return {"active": pairs.get("Active") == "yes", "remote": pairs.get("Remote") != "no",
+                "raw": (done.stdout or "").strip()}
+
+    def __call__(self):
+        if self._os == "nt":
+            argv = ["shutdown", "/r", "/t", "60"]
+        else:
+            seen = self.session()
+            if not seen["active"] or seen["remote"]:
+                raise NoLocalSession(f"logind session not Active and local: {seen['raw']!r}")
+            argv = ["systemctl", "reboot"]
+        done = self._run(argv)
+        if getattr(done, "returncode", 0) != 0:
+            raise RuntimeError(f"{' '.join(argv)} returned {done.returncode}: "
+                               f"{(getattr(done, 'stderr', '') or '').strip()[:300]}")
+        return True
 
 
 def _tester_cli_runner(argv: list[str]) -> int:
@@ -212,12 +286,15 @@ class SystemRackmountDevice(BaseDevice):
     }
 
     def __init__(self, sampler=None, device_id: str = "system_rackmount", *, bus=None,
-                 host=None, runner=None, rebooter=None, clock=None, commons=None) -> None:
+                 host=None, runner=None, rebooter=_OWN, clock=None, commons=None,
+                 notice_dir=None) -> None:
         """``sampler`` is the resource reading; the rest are the sleep's seams (ticket
         52c245af0adc): ``bus`` answers the token (the shim hands over its own when wired),
         ``host`` reads the update log and the reboot flag, ``runner`` calls the tester's CLI,
-        ``rebooter`` is the reboot door (None: there is none, sudo_relay publishes no
-        interface), ``clock`` is local now, ``commons`` holds intentions-not-beside-code."""
+        ``rebooter`` is the reboot door (left out: the device's own HostRebooter, ticket
+        31c2f45d714d; None: there is none), ``clock`` is local now, ``commons`` holds
+        intentions-not-beside-code, ``notice_dir`` holds the reboot notice (default: this
+        device's instance space)."""
         super().__init__()
         self._sampler = sampler or _default_sampler
         self._device_id = device_id
@@ -226,7 +303,8 @@ class SystemRackmountDevice(BaseDevice):
         self._bus = bus
         self._host = host or _Host()
         self._runner = runner or _tester_cli_runner
-        self._rebooter = rebooter
+        self._rebooter = HostRebooter() if rebooter is _OWN else rebooter
+        self._notice_dir = notice_dir
         self._clock = clock or datetime.now
         self._commons = commons
 
@@ -441,18 +519,120 @@ class SystemRackmountDevice(BaseDevice):
         return {"result": "red", "why": why}
 
     def _step_reboot(self, identity: str) -> dict:
-        """Reboot only when the host asks for one AND nobody is at the box. No reboot door
-        (sudo_relay publishes no interface) is a trouble, never a silent skip."""
+        """Reboot only when the host asks for one AND nobody is at the box AND, when wired to a
+        bus, cc answers clear (ticket 31c2f45d714d): the first such sleep posts reboot_pending
+        and writes the notice, every such sleep asks cc reboot_readiness, and only clear=true
+        reboots. No reboot door is a trouble, never a silent skip."""
         if not self._host.reboot_required():
             return {"result": "not required"}
         if self._rebooter is None:
             why = "reboot required, no door: sudo_relay publishes no reboot interface"
             self.raise_trouble(identity, why=why, detail={"flag": REBOOT_FLAG})
             return {"result": "red", "why": why}
+        if self._bus is None:
+            if self._presence(IDLE_THRESHOLD_S):
+                return {"result": "deferred: someone is at the box"}
+            return self._reboot(identity)
+        host = self._safe_hostname()
+        notice = self._read_notice()
+        standing = notice is not None
+        if not standing:
+            notice = self._announce(host)
         if self._presence(IDLE_THRESHOLD_S):
             return {"result": "deferred: someone is at the box"}
-        self._rebooter()
+        answer = self._readiness()
+        if answer is None:
+            why = "cc did not answer reboot_readiness: not rebooting"
+            self.raise_trouble(f"sleep-health:reboot-unanswered:{host}", why=why,
+                               detail={"timeout_s": READINESS_TIMEOUT_S})
+            return {"result": "unanswered", "why": why}
+        if answer.get("clear") is True:
+            return self._reboot(identity)
+        sessions = answer.get("sessions") or {}
+        waiting = sorted(n for n, st in sessions.items() if st not in _CLEAR_STATES)
+        if standing and not notice.get("blocked_raised"):
+            self.raise_trouble(f"sleep-health:reboot-blocked:{host}",
+                               why=f"reboot pending since {notice.get('at')}, cc still not "
+                                   f"clear; sessions neither ready nor idle: "
+                                   f"{', '.join(waiting) or 'none named'}",
+                               detail={"sessions": sessions, "notice": notice})
+            self._write_notice({**notice, "blocked_raised": True})
+        return {"result": f"waiting on cc: {', '.join(waiting) or 'not clear'}",
+                "sessions": sessions}
+
+    def _reboot(self, identity: str) -> dict:
+        host = self._safe_hostname()
+        try:
+            self._rebooter()
+        except NoLocalSession as exc:
+            self.raise_trouble(f"sleep-health:reboot-no-session:{host}", why=str(exc))
+            return {"result": "no session", "why": str(exc)}
         return {"result": "rebooting"}
+
+    def _notice_path(self) -> Path:
+        if self._notice_dir is not None:
+            return Path(self._notice_dir) / NOTICE_FILE
+        from cairn.tools.base.address import instance_path
+        return instance_path(self._device_id, 0) / NOTICE_FILE
+
+    def _read_notice(self) -> dict | None:
+        import json
+        try:
+            doc = json.loads(self._notice_path().read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            return None
+        return doc if isinstance(doc, dict) else None
+
+    def _write_notice(self, doc: dict) -> None:
+        import json
+        path = self._notice_path()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(doc), encoding="utf-8")
+
+    def _announce(self, host: str) -> dict:
+        """One reboot_pending to cc per notice; the notice file is what marks it out."""
+        reason = f"the host reports a reboot is required ({REBOOT_FLAG})"
+        self._bus.post(sender=self.device_id, to=CC, channel="personal", verb=PENDING_VERB,
+                       why="this host needs a reboot", body={"host": host, "reason": reason})
+        notice = {"at": self._clock().isoformat(), "host": host}
+        self._write_notice(notice)
+        return notice
+
+    def _readiness(self) -> dict | None:
+        """cc's reboot_readiness body, or None when nothing answered (timeout, no bus
+        listening, no receiver, or a body without a clear verdict)."""
+        try:
+            reply = self._bus.request(sender=self.device_id, to=CC, verb=READINESS_VERB,
+                                      why="may this host reboot now?", body={},
+                                      timeout=READINESS_TIMEOUT_S)
+        except OSError:   # TimeoutError, FileNotFoundError, ConnectionRefusedError
+            return None
+        body = reply.get("body") if isinstance(reply, dict) else None
+        if not isinstance(body, dict) or not isinstance(body.get("clear"), bool):
+            return None
+        return body
+
+    def after_boot(self) -> dict | None:
+        """The first pulse after a boot later than the notice: post reboot_done to cc and drop
+        the notice (ticket 31c2f45d714d, outcome 4). No notice, no bus or no boot reading:
+        nothing."""
+        if self._bus is None:
+            return None
+        notice = self._read_notice()
+        if notice is None:
+            return None
+        booted = self._host.boot_time()
+        try:
+            at = datetime.fromisoformat(notice.get("at") or "")
+        except ValueError:
+            at = None
+        if booted is None or at is None or booted <= at:
+            return None
+        host = self._safe_hostname()
+        self._bus.post(sender=self.device_id, to=CC, channel="personal", verb=DONE_VERB,
+                       why="this host rebooted", body={"host": host})
+        self._notice_path().unlink(missing_ok=True)
+        return {"host": host, "booted": booted.isoformat()}
 
     def _step_host_seam(self, identity: str) -> dict:
         """Every host-seam intention's verify, re-measured and sealed through the tester's
@@ -539,6 +719,18 @@ class SystemRackmountShim(BaseShim):
 
     def probes(self) -> list[Probe]:
         return self._sysdev.subscription_probes()
+
+    def on_pulse(self, now, context: dict | None = None) -> dict:
+        """Each pulse first closes a reboot that happened (reboot_done, ticket 31c2f45d714d),
+        then fires the probes. A failure there is a trouble, never a lost pulse."""
+        try:
+            self._sysdev.after_boot()
+        except Exception as exc:  # noqa: BLE001 — the probes still fire
+            self._sysdev.raise_trouble(
+                f"sleep-health:reboot:{self._sysdev._safe_hostname()}",
+                why=f"closing the reboot notice raised: {type(exc).__name__}: {exc}",
+                detail={"traceback": traceback.format_exc()[-2000:]})
+        return super().on_pulse(now, context)
 
     def _start_device(self):
         """The device is held in-process from construction, so starting it hands it over.

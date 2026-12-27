@@ -439,7 +439,7 @@ def check(ticket: str, *, reader: Callable = claude_reader, root: Path | str | N
 
     A FRESH standing record is REUSED, not re-run (ticket a3ac9282bdfa): the reader is not called, no record
     is written, and ``qids`` are the ids the record itself names (``questions_opened`` then
-    ``questions_already_open``; the record keeps no order, so a reuse's ids are not matched to conflicts
+    ``questions_already_open`` then ``questions_already_answered``, ticket 745fa1bc55db; the record keeps no order, so a reuse's ids are not matched to conflicts
     by position). _open_what_stands is NOT called on a reuse: it knows only questions still open, so it would
     open a new one for a conflict that was answered since, which is the very re-run this avoids. ``force``
     re-runs regardless; a stale record is re-run (see ``fresh``)."""
@@ -448,7 +448,8 @@ def check(ticket: str, *, reader: Callable = claude_reader, root: Path | str | N
         if got is not None:
             rec = got["record"]
             return {"path": got["path"], "record": rec, "reused": True,
-                    "qids": list(rec.get("questions_opened", [])) + list(rec.get("questions_already_open", []))}
+                    "qids": list(rec.get("questions_opened", [])) + list(rec.get("questions_already_open", []))
+                    + list(rec.get("questions_already_answered", []))}
     base = commons(root)
     outline_path = outline_dir()
     tk = ticket_file(ticket, root)
@@ -721,9 +722,17 @@ def run(argv: list[str], *, reader: Callable = claude_reader, root: Path | str |
     if not rec["ran"]:
         print("the read failed the schema twice: " + "; ".join(rec["lacks"]))
         return 2
-    qids = iter(out["qids"])
-    for c in rec["conflicts"]:
-        print(f'conflict {c["number"]}: {next(qids)}')
-    for o in rec["open_questions"]:
-        print(f'Q#{o["n"]} open in {o["section"]}: {next(qids)}')
+    if out.get("reused"):
+        # a reuse's ids are the record's, in no order (check's docstring): never paired by position
+        for c in rec["conflicts"]:
+            print(f'conflict {c["number"]}')
+        for o in rec["open_questions"]:
+            print(f'Q#{o["n"]} open in {o["section"]}')
+        print("question ids on record: " + (", ".join(out["qids"]) or "none"))
+    else:
+        qids = iter(out["qids"])
+        for c in rec["conflicts"]:
+            print(f'conflict {c["number"]}: {next(qids, "(no id)")}')
+        for o in rec["open_questions"]:
+            print(f'Q#{o["n"]} open in {o["section"]}: {next(qids, "(no id)")}')
     return 1 if rec["questions_opened"] or rec["questions_already_open"] else 0

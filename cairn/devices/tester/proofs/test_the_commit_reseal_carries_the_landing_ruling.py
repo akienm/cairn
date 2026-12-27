@@ -45,7 +45,11 @@ FAILURES: list[str] = []
 
 
 def check(name: str, ok: bool, detail: str = "") -> None:
-    print(f"  {'PASS' if ok else 'FAIL'}  [{sys.platform}] {name}" + (f"  — {detail}" if detail else ""))
+    # the name follows the marker and the platform tag follows the name: the tooth reader
+    # (proof_coverage._MARKER_FIRST) takes the test_ name right after PASS/FAIL, and a tag
+    # between them made every recorded tooth "[linux] <name> — <detail>", which no hollow
+    # could attribute (asus's PROVED refusal, 2026-12-27, close rc 6).
+    print(f"  {'PASS' if ok else 'FAIL'}  {name}  [{sys.platform}]" + (f"  — {detail}" if detail else ""))
     if not ok:
         FAILURES.append(name)
 

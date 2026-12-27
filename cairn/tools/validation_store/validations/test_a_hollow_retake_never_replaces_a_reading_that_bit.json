@@ -2,21 +2,21 @@
   {
     "claim": "proof test_a_hollow_retake_never_replaces_a_reading_that_bit.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-27T07:35:28",
+    "date": "2026-12-27T07:44:44",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.091,
-      "stdout_tail": "6899f6e0681e: a hollow re-take on the same bytes never replaces a reading that bit\n  RED   a_bite_on_the_same_bytes_stands: AttributeError: module 'cairn.tools.validation_store.validation_store' has no attribute 'os_id'\n  RED   a_reading_over_moved_code_replaces: AttributeError: module 'cairn.tools.validation_store.validation_store' has no attribute 'os_id'\n  RED   a_bite_replaces_and_every_anchor_names_its_platform: AttributeError: module 'cairn.tools.validation_store.validation_store' has no attribute 'os_id'\n\n0 green, 3 red",
+      "returncode": 0,
+      "wall_s": 0.107,
+      "stdout_tail": "6899f6e0681e: a hollow re-take on the same bytes never replaces a reading that bit\n  green a_bite_on_the_same_bytes_stands\n  green a_reading_over_moved_code_replaces\n  green a_bite_replaces_and_every_anchor_names_its_platform\n\n3 green, 0 red",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
-        "a_bite_on_the_same_bytes_stands: AttributeError: module 'cairn.tools.validation_store.validation_store' has no attribute 'os_id'",
-        "a_reading_over_moved_code_replaces: AttributeError: module 'cairn.tools.validation_store.validation_store' has no attribute 'os_id'",
-        "a_bite_replaces_and_every_anchor_names_its_platform: AttributeError: module 'cairn.tools.validation_store.validation_store' has no attribute 'os_id'"
+      "teeth_green": [
+        "a_bite_on_the_same_bytes_stands",
+        "a_reading_over_moved_code_replaces",
+        "a_bite_replaces_and_every_anchor_names_its_platform"
       ],
-      "test": "test-8baf74a6d96d",
+      "teeth_red": [],
+      "test": "test-20e91f1d8b6b",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -35,9 +35,9 @@
           }
         }
       },
-      "snapshot_s": 207.575,
+      "snapshot_s": 45.377,
       "conditions": {
-        "proof": "5dd3acbc752f0d1546b3e719995d47250199e213b0da6065b260ecb112f660c9",
+        "proof": "8c77ef1ddf4b70207e82f2611b02904d0024b0ff053b4df7604f6f51f834dffb",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
@@ -49,13 +49,14 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8baf74a6d96d",
-      "source_fingerprint": "fc7730f474f9473ca498fb12687008edccc63c037b0ba57b7c87edc02ce9e0c7",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-20e91f1d8b6b",
+      "source_fingerprint": "47eb3799f123f123a3ef2c0bab2eefa67698efbc9172ca6f9b80ca1c9102c4ee",
       "fingerprint_closure": [
         "cairn/tools/validation_store/__init__.py",
         "cairn/tools/validation_store/proofs/test_a_hollow_retake_never_replaces_a_reading_that_bit.py",
@@ -65,14 +66,16 @@
         "cairn/devices/system_rackmount": "71fcb70ce178ddf53492302a0892172cb961c1b87ce3b338daa67cfaefb1ed0b",
         "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
         "cairn/devices/tester": "26c353251a19e912625e16d672f7f6d6ff101981aa8e2b544a09d561b761f8c2",
+        "cairn/tools/artifact": "077f94451f715d6e9517f016a7c76e5cecbc380ad853384de73a841bc654ae55",
         "cairn/tools/base": "12e2385aa6e022451662326911f215a44b2af3ea2df088c732a73d22ce99a920",
+        "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/scratch": "0b9688e9dcb939c267b8a3af50673ddc3e5ac1af0956598b08e70b49b915c195",
         "cairn/tools/windowless_spawn": "2ba2d3db8d1a49ac5134c4aa28765dde5eadac889d6d043425a955d4ccd8057a"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1455346-rhylcva6/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1460598-mddu3u4n/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -81,8 +84,8 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 6218344171,
-          "disk_bytes": 6344273920,
+          "bytes": 6218345147,
+          "disk_bytes": 6344278016,
           "entries": 54189,
           "builds": 1,
           "reuses": 0,
@@ -93,16 +96,35 @@
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8baf74a6d96d/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-20e91f1d8b6b/sealed"
       },
-      "reseal_ladder": {
+      "reseal_ruling": "6899f6e0681e",
+      "reseal_closed": {
         "proof_sha256": "5dd3acbc752f0d1546b3e719995d47250199e213b0da6065b260ecb112f660c9",
         "opened": "2026-12-27T07:35:31",
         "last_red": "2026-12-27T07:35:31",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-tools-validation-store-proofs-test-a-hollow-retake-never-replaces-a-reading-that-bit",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-27T07:44:44",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "8c77ef1ddf4b70207e82f2611b02904d0024b0ff053b4df7604f6f51f834dffb"
+      },
+      "conditions_moved": {
+        "notified": "n-05627e82f610",
+        "changed": [
+          "env",
+          "proof"
+        ]
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "47eb3799f123f123a3ef2c0bab2eefa67698efbc9172ca6f9b80ca1c9102c4ee",
+          "date": "2026-12-27T07:44:44"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

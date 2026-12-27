@@ -233,6 +233,9 @@ def test_a_green_reseal_retires_its_healed_ticket():
     from cairn.devices.tester import red_tickets, reseal
     from cairn.tools.validation_store.validation_store import standing
     assert standing(str(_REPO_ROOT / _REL))["proven"], "fixture: 05912's proof must read proven"
+    # the hook hands no store: the default must resolve to the live one (a read, nothing written)
+    ix = red_tickets.open_index()
+    assert Path(ix["tickets"]).is_dir() and Path(ix["commons"]).is_dir(), ix["tickets"]
     seen, had = [], getattr(red_tickets, "retire_healed", None)
 
     def rec(rel, **kw):

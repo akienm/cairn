@@ -645,7 +645,10 @@ def open_index(tickets_dir=None, repo=None) -> dict:
     7.53 s over the 145 tester proofs)."""
     from cairn.tools.base import ticket_file as tf
     repo = _repo(repo)
-    tickets_dir = Path(tickets_dir if tickets_dir is not None else ROOTS["tickets"])
+    # None is the live store: ticket_file's own default (measured 2026-12-26: Path(None) raised
+    # on every reseal-hook call of the first land, which hands no store)
+    tickets_dir = Path(tickets_dir if tickets_dir is not None
+                       else ROOTS["tickets"] if ROOTS["tickets"] is not None else tf._TICKETS)
     counts: dict[str, int] = {}
     for plan in tf.plans(tickets_dir):
         if "-the-red-proof-" in plan.name:

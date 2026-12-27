@@ -2,22 +2,20 @@
   {
     "claim": "proof test_a_ruling_is_stamped_only_where_it_lifted_rung_4.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-27T11:50:41",
+    "date": "2026-12-27T12:06:13",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.863,
-      "stdout_tail": "=================================== FAILURES ===================================\n__________ test_a_ruling_over_a_ladder_it_did_not_lift_is_not_stamped __________\n\n    def test_a_ruling_over_a_ladder_it_did_not_lift_is_not_stamped():\n        # (a) no ladder: a stale green seal, the code moved, a ruling rides along\n        root, proof = _component()\n        persist_validation(_record(proof, GREEN), proof_path=str(proof))\n        (root / \"code.py\").write_text(\"VALUE = 3\\n\", encoding=\"utf-8\")\n        out = reseal(proof, ruling_id=_RULING, tester=_FakeTester(GREEN), raiser=_FakeRaiser())\n        seal = read_validations(str(proof))[-1]\n>       assert out[\"outcome\"] == \"resealed\" and out[\"rung\"] == 1, out\nE       AssertionError: {'proof': '/tmp/cairn-rulingstamp-scratch.4026531836-1624278-5hcaztzv/widget/proofs/test_widget.py', 'outcome': 'resealed', 'retired': [], 'rung': 4, ...}\nE       assert ('resealed' == 'resealed'\nE         \nE           resealed and 4 == 1)\n\ntest_a_ruling_is_stamped_only_where_it_lifted_rung_4.py:105: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_ruling_is_stamped_only_where_it_lifted_rung_4.py::test_a_ruling_over_a_ladder_it_did_not_lift_is_not_stamped\n1 failed, 1 passed in 0.40s",
+      "returncode": 0,
+      "wall_s": 0.977,
+      "stdout_tail": ".\n  ok   test_a_ruling_over_a_ladder_it_did_not_lift_is_not_stamped\n.\n  ok   test_a_ruling_that_lifted_rung_4_is_stamped_at_rung_4\n                                                                       [100%]\n2 passed in 0.52s",
       "stderr_tail": "",
       "teeth_green": [
+        "test_a_ruling_over_a_ladder_it_did_not_lift_is_not_stamped",
         "test_a_ruling_that_lifted_rung_4_is_stamped_at_rung_4"
       ],
-      "teeth_red": [
-        "test_a_ruling_over_a_ladder_it_did_not_lift_is_not_stamped",
-        "test_a_ruling_is_stamped_only_where_it_lifted_rung_4"
-      ],
-      "test": "test-8030eafb20fe",
+      "teeth_red": [],
+      "test": "test-36dd140edee1",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -36,7 +34,7 @@
           }
         }
       },
-      "snapshot_s": 144.046,
+      "snapshot_s": 17.144,
       "conditions": {
         "proof": "2a584a4fec8258b53a99d739ac39ff91526df71e83be83b40e44441362259280",
         "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
@@ -55,8 +53,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8030eafb20fe",
-      "source_fingerprint": "208fdac387a759be0d1130e2b3c8d660e271225120be501c9b6932680658e37c",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-36dd140edee1",
+      "source_fingerprint": "54fb6629b61549f708903949c44ebc9c1593534d765c8c5069163e32d7063b00",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -89,7 +87,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1623890-wciu128k/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1628468-wbdbgwl2/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -98,28 +96,39 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 6218629894,
+          "bytes": 6218630865,
           "disk_bytes": 6344658944,
           "entries": 54233,
           "builds": 1,
-          "reuses": 0,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "reuses": 10,
+          "refreshes": 6,
+          "last_refresh_bytes": 2401,
+          "last_refresh_s": 1.126
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8030eafb20fe/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-36dd140edee1/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "2a584a4fec8258b53a99d739ac39ff91526df71e83be83b40e44441362259280",
         "opened": "2026-12-27T11:50:41",
         "last_red": "2026-12-27T11:50:41",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-a-ruling-is-stamped-only-where-it-lifted-rung-4",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-27T12:06:13",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "2a584a4fec8258b53a99d739ac39ff91526df71e83be83b40e44441362259280"
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "54fb6629b61549f708903949c44ebc9c1593534d765c8c5069163e32d7063b00",
+          "date": "2026-12-27T12:06:13"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

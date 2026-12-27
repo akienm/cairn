@@ -782,6 +782,13 @@ def landing_ruling(value: str | None, *, tickets_dir=None) -> tuple[str | None, 
     return tid, None
 
 
+def ladder_moved(ladder: dict | None, now_hash: str) -> bool:
+    """True when the proof's bytes have moved past an open ladder's bound: the one case rung 4
+    gates, so the one case a ruling lifts anything. rung4_refusal asks it before it reads a
+    ruling, and the green paths ask it before they stamp one (ticket 26f844105380)."""
+    return bool(ladder and ladder.get("proof_sha256") and ladder["proof_sha256"] != now_hash)
+
+
 def rung4_refusal(proof_path, ruling_id: str | None, *, tickets_dir=None) -> str | None:
     """``None`` when rung 4 lets a seal land on this proof; else the refusal, naming the proof.
 
@@ -792,7 +799,7 @@ def rung4_refusal(proof_path, ruling_id: str | None, *, tickets_dir=None) -> str
     proof = Path(proof_path).resolve()
     ladder = read_ladder(proof)
     now_hash = proof_sha256(proof)
-    if not (ladder and ladder.get("proof_sha256") and ladder["proof_sha256"] != now_hash):
+    if not ladder_moved(ladder, now_hash):
         return None
     ids = [i.strip() for i in (ruling_id or "").split(",")]
     if len(ids) > 1 and not all(_TICKET_ID.fullmatch(i) for i in ids):
@@ -831,7 +838,7 @@ def carry_ladder(record: dict, proof_path, ladder: dict, *, ruling_id: str | Non
         if stale:
             raise UnnormalizedClosure(stale)
     if record.get("verdict") == GREEN:
-        if ruling_id:
+        if ruling_id and ladder_moved(ladder, now_hash):  # stamped only where it lifted (26f844105380)
             evidence["reseal_ruling"] = ruling_id
         evidence["reseal_closed"] = {**ladder, "closed_at": _now(), "closed_by": "cairn test --seal",
                                      "closed_proof_sha256": now_hash}
@@ -1141,8 +1148,12 @@ def reseal(proof_path, *, ruling_id: str | None = None, tester=None, raiser=None
                         + "); sealed owed — its run is owed by a host that can measure it")}
 
     if record["verdict"] == GREEN:
-        # ── RUNG 2 CLOSES (or rung 4 does, when a ruling rode along) ──────────────────
-        if ruling_id:
+        # ── RUNG 2 CLOSES (or rung 4 does, when a ruling lifted it) ───────────────────
+        # A RULING IS STAMPED ONLY WHERE IT LIFTED RUNG 4 (ticket 26f844105380). Measured
+        # 2026-12-27 on 6ef51a7d1: one admitted ruling stamped four validations and reported
+        # rung 4 on all of them, though no ladder was open on any, so it gated nothing.
+        lifted = bool(ruling_id) and ladder_moved(ladder, now_hash)
+        if lifted:
             evidence["reseal_ruling"] = ruling_id
         if ladder:
             evidence["reseal_closed"] = {**ladder, "closed_at": _now(), "closed_by": CALLER,
@@ -1169,8 +1180,8 @@ def reseal(proof_path, *, ruling_id: str | None = None, tester=None, raiser=None
         retired = _retire_a_heal(rel)
         return {"proof": rel, "outcome": "resealed" if ladder or before["seal"] else "sealed",
                 "retired": retired,
-                "rung": 4 if ruling_id else (2 if ladder else 1), "ran": True,
-                "ruling": ruling_id, "ladder_closed": bool(ladder),
+                "rung": 4 if lifted else (2 if ladder else 1), "ran": True,
+                "ruling": ruling_id if lifted else None, "ladder_closed": bool(ladder),
                 "still_unreproduced": still, "over_budget": evidence.get("over_budget"),
                 "why": f"ran green under isolation {iso!r}; the seal was replaced"
                        + (f" — unreproduced siblings: {', '.join(still)}"

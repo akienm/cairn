@@ -2,12 +2,12 @@
   {
     "claim": "proof test_the_commit_reseal_carries_the_landing_ruling.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-27T09:27:54",
+    "date": "2026-12-27T12:20:34",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.166,
+      "wall_s": 0.162,
       "stdout_tail": "  PASS  test_the_hook_carries_a_set_landing_ticket  [linux]  — calls=['-m cairn.devices.tester.cli --reseal --stage --landing-ticket 1515f3b2ee29']\n  PASS  test_the_hook_unset_or_empty_carries_nothing  [linux]  — unset=['-m cairn.devices.tester.cli --reseal --stage'] empty=['-m cairn.devices.tester.cli --reseal --stage']\n  PASS  test_landing_ruling_admits_only_a_ticket_a_land_stands_at  [linux]  — admitted={'BUILDME': ('a1a1a1a1a1a1', None), 'FIXME': ('b2b2b2b2b2b2', None)} refused={'question': (None, \"'open-438fab92bb78' is not one ticket id; a question, a ruling or a union is given by hand with --ruling\"), 'comma list': (None, \"'a1a1a1a1a1a1,b2b2b2b2b2b2' is not one ticket id; a question, a ruling or a union is given by hand with --ruling\"), 'unresolvable': (None, 'no ticket f0f0f0f0f0f0 resolves'), 'TICKETME': (None, 'ticket c3c3c3c3c3c3 stands at TICKETME, and a land happens at BUILDME or FIXME'), 'PROVEME': (None, 'ticket d4d4d4d4d4d4 stands at PROVEME, and a land happens at BUILDME or FIXME'), 'PROVED': (None, 'ticket e5e5e5e5e5e5 stands at PROVED, and a land happens at BUILDME or FIXME')}\n  PASS  test_the_cli_hands_the_admitted_id_to_reseal_all  [linux]  — ruling_ids=['a1a1a1a1a1a1', None, 'open-438fab92bb78'] not-carried line=True\n\nGREEN",
       "stderr_tail": "",
       "teeth_green": [
@@ -17,7 +17,7 @@
         "test_the_cli_hands_the_admitted_id_to_reseal_all"
       ],
       "teeth_red": [],
-      "test": "test-17fd04ba190d",
+      "test": "test-37498fb75fc7",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -36,7 +36,7 @@
           }
         }
       },
-      "snapshot_s": 9.472,
+      "snapshot_s": 9.891,
       "conditions": {
         "proof": "5ff7c4f87d38ad2c4974b73202474cb5dbbb37058babff5cbaab89d4f4b7ec16",
         "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
@@ -48,7 +48,6 @@
           "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
           "CAIRN_HOME_HOST": "9ee211e3c1c4",
           "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_RESEAL_RULING": "822eccd8498e",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
           "CAIRN_USER": "836de6cab5e5"
@@ -56,8 +55,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-17fd04ba190d",
-      "source_fingerprint": "48aed7f65bc2f1a51e96816c8b319b920598bf5085b6e3658db5d342f045aba8",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-37498fb75fc7",
+      "source_fingerprint": "cae49733dd839d6a70e4150532ecce6509d9b142ba22fe93270f5ed12a389312",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/cli.py",
@@ -85,7 +84,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1516518-02u6zn9i/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1628468-xa40wd1e/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -94,57 +93,33 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 6218397870,
-          "disk_bytes": 6344376320,
-          "entries": 54207,
+          "bytes": 6218630865,
+          "disk_bytes": 6344658944,
+          "entries": 54233,
           "builds": 1,
-          "reuses": 1,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "reuses": 24,
+          "refreshes": 16,
+          "last_refresh_bytes": 2401,
+          "last_refresh_s": 0.969
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-17fd04ba190d/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-37498fb75fc7/sealed"
       },
-      "reseal_ruling": "1515f3b2ee29",
       "platform": "linux",
       "platforms": {
         "linux": {
           "verdict": "green",
-          "source_fingerprint": "48aed7f65bc2f1a51e96816c8b319b920598bf5085b6e3658db5d342f045aba8",
-          "date": "2026-12-27T09:27:54"
+          "source_fingerprint": "cae49733dd839d6a70e4150532ecce6509d9b142ba22fe93270f5ed12a389312",
+          "date": "2026-12-27T12:20:34"
         }
       },
-      "hollow": {
+      "hollow_voided": {
         "1515f3b2ee29": {
-          "cairn/devices/tester/hooks/pre-commit": [
-            "test_the_hook_carries_a_set_landing_ticket"
-          ],
-          "cairn/devices/tester/reseal.py": [
-            "test_landing_ruling_admits_only_a_ticket_a_land_stands_at",
-            "test_the_cli_hands_the_admitted_id_to_reseal_all"
-          ],
-          "cairn/devices/tester/cli.py": [
-            "test_the_cli_hands_the_admitted_id_to_reseal_all"
-          ]
-        }
-      },
-      "hollow_fingerprint": {
-        "1515f3b2ee29": "48aed7f65bc2f1a51e96816c8b319b920598bf5085b6e3658db5d342f045aba8"
-      },
-      "hollow_platform": {
-        "1515f3b2ee29": "linux"
-      },
-      "hollow_anchor": {
-        "1515f3b2ee29": {
-          "anchor_rule": "first-build-commit",
-          "anchor_journal": "cb82f4f77c866289edfa27a4faee362a64199afa",
-          "anchor_first_build": "4d2d153a8c5352a736909618db2964e0662487d6",
-          "commit": "c745a44cd84aca2e738221c9b1ef4a3b144f5ebe",
-          "verdict": "green",
-          "reasons": []
+          "seal_fingerprint": "48aed7f65bc2f1a51e96816c8b319b920598bf5085b6e3658db5d342f045aba8",
+          "reading_fingerprint": "48aed7f65bc2f1a51e96816c8b319b920598bf5085b6e3658db5d342f045aba8",
+          "new_fingerprint": "cae49733dd839d6a70e4150532ecce6509d9b142ba22fe93270f5ed12a389312"
         }
       }
     },

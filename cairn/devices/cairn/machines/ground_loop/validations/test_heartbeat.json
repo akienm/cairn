@@ -2,13 +2,13 @@
   {
     "claim": "proof test_heartbeat.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-27T13:36:55",
+    "date": "2026-12-27T15:29:13",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 2.697,
-      "stdout_tail": "  ok   the first loop is untouched by the second\n  ok   with COMMAND_DO_NOT_RESTART a change is recorded and the loop stays\n         -> seen=True started_same=True\n  ok   a changed own file re-execs the loop in place (same pid, new start)\n         -> restarted=True pid=1674632 vs 1674632\n  ok   the new image records the new mtime as its baseline\n         -> []\n  ok   COMMAND_EXIT stops the loop cleanly\n         -> rc=0\n  ok   the flag menu is laid out in flags/\n  ok   the runner reaches no bus, no probe discovery, no bytecode staleness\n         -> []\n  ok   the loop carries no probes of its own\n         -> []\n  ok   the charter describes only the heartbeat\n         -> stale=[]\n\nGREEN — mtimes, flags, one record, one loop. Nothing else.\n  PASS   test_it_declares_every_file_it_reads_as_text\n  PASS   test_it_reads_only_its_own_component",
+      "wall_s": 2.715,
+      "stdout_tail": "  ok   the first loop is untouched by the second\n  ok   with COMMAND_DO_NOT_RESTART a change is recorded and the loop stays\n         -> seen=True started_same=True\n  ok   a changed own file re-execs the loop in place (same pid, new start)\n         -> restarted=True pid=1742140 vs 1742140\n  ok   the new image records the new mtime as its baseline\n         -> []\n  ok   COMMAND_EXIT stops the loop cleanly\n         -> rc=0\n  ok   the flag menu is laid out in flags/\n  ok   the runner reaches no bus, no probe discovery, no bytecode staleness\n         -> []\n  ok   the loop carries no probes of its own\n         -> []\n  ok   the charter describes only the heartbeat\n         -> stale=[]\n\nGREEN — mtimes, flags, one record, one loop. Nothing else.\n  PASS   test_it_declares_every_file_it_reads_as_text\n  PASS   test_it_reads_only_its_own_component",
       "stderr_tail": "",
       "teeth_green": [
         "the loop's own files are its folder's .py files",
@@ -34,7 +34,7 @@
         "test_it_reads_only_its_own_component"
       ],
       "teeth_red": [],
-      "test": "test-f5840e8527a1",
+      "test": "test-8609674b0300",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -53,9 +53,9 @@
           }
         }
       },
-      "snapshot_s": 18.034,
+      "snapshot_s": 10.396,
       "conditions": {
-        "proof": "5248e617c706a60ff1a6d2031c9cd3b642e386c3978797b5786858117b77218a",
+        "proof": "43fab8f4b7ba4d8afdefd46343e64d0a8a9859d42cc20c2263bf73e8a096295e",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
@@ -65,7 +65,7 @@
           "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
           "CAIRN_HOME_HOST": "9ee211e3c1c4",
           "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_RESEAL_RULING": "a8e4b9d9081e",
+          "CAIRN_RESEAL_RULING": "32d0d84987f5",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
           "CAIRN_USER": "836de6cab5e5"
@@ -73,12 +73,12 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-f5840e8527a1",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8609674b0300",
       "scans": [
         "cairn/devices/cairn/machines/ground_loop/__main__.py",
         "cairn/devices/cairn/machines/ground_loop/intention+why.json"
       ],
-      "source_fingerprint": "537fff4779be5d5365a0449435b942d1fedbe3aa8994a00b0f0adb0a7b702275",
+      "source_fingerprint": "5a7228abef19b5cefd1cb88ba3f907fb7dc0d4c7d8a708903f4130fdeb0b2587",
       "fingerprint_closure": [
         "cairn/devices/cairn/machines/ground_loop/__init__.py",
         "cairn/devices/cairn/machines/ground_loop/__main__.py",
@@ -87,11 +87,11 @@
         "cairn/devices/cairn/machines/ground_loop/proofs/test_heartbeat.py"
       ],
       "reached": {
-        "cairn/devices/cairn": "03f41cf5faa2e12e0ede9b1c5ca1ee47c1b5880fb7b5213f6b5671d6c8a955ce",
+        "cairn/devices/cairn": "01619b2cb294d2315203204f1147ed84c45b7af7d2aef7de11873390e546d81f",
         "cairn/devices/system_rackmount": "71fcb70ce178ddf53492302a0892172cb961c1b87ce3b338daa67cfaefb1ed0b",
         "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
-        "cairn/devices/tester": "8916bd00972dee18e02f7f81a9cb9d13080ccc28b659d27f62df2771730d7700",
-        "cairn/tools/base": "12e2385aa6e022451662326911f215a44b2af3ea2df088c732a73d22ce99a920",
+        "cairn/devices/tester": "c9fa32091e3c50d1d0e5cbef25751953cffdc8c13697132763aa9552e3c83359",
+        "cairn/tools/base": "a09c5c146001c92698b1ebf7c3c7f17255e998108f48adf2ff2016d3f966cb08",
         "cairn/tools/proof_reads": "d3e95068737eff1322592788e451ab7a110f95a655dba80dbfb1d2116ee0c47b",
         "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
         "cairn/tools/validation_store": "1d8ad0075237113f66cbd8bae28f19b7c1ef7ee97157c0a072a29c928ce8a22e",
@@ -100,7 +100,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1673060-rut3nub6/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1741997-bejwfjcu/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -109,26 +109,26 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 6218665393,
-          "disk_bytes": 6344716288,
-          "entries": 54244,
+          "bytes": 6218742393,
+          "disk_bytes": 6344822784,
+          "entries": 54256,
           "builds": 1,
-          "reuses": 3,
-          "refreshes": 2,
-          "last_refresh_bytes": 2398,
-          "last_refresh_s": 0.95
+          "reuses": 2,
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-f5840e8527a1/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8609674b0300/sealed"
       },
       "platform": "linux",
       "platforms": {
         "linux": {
           "verdict": "green",
-          "source_fingerprint": "537fff4779be5d5365a0449435b942d1fedbe3aa8994a00b0f0adb0a7b702275",
-          "date": "2026-12-27T13:36:55"
+          "source_fingerprint": "5a7228abef19b5cefd1cb88ba3f907fb7dc0d4c7d8a708903f4130fdeb0b2587",
+          "date": "2026-12-27T15:29:13"
         }
       },
       "hollow_voided": {

@@ -15,7 +15,7 @@ sees it), never through cross(): these tickets had no voyage under way in any co
 
 Four teeth, one per outcome:
 
-  1. A copy of today's 05912c132e46 (test_ground_loop.py, sealed green 12-23, cast 12-16, its
+  1. A copy of 05912c132e46, its cursor re-rendered open (ticket f0e7f3a6fe28) (test_ground_loop.py, sealed green 12-23, cast 12-16, its
      named teeth all green) retires: [SUPERSEDED], superseded_by '<validations rel>@<date>',
      and the write's why carries the proof's red-ticket count over the store it was handed
      ('red-ticket count <n>').
@@ -57,6 +57,7 @@ PROVES = {
         "3": "test_a_green_reseal_retires_its_healed_ticket",
         "4": "test_the_sweep_prints_exactly_the_retired_ids",
     },
+    # the red the fixture's byte copy caused (f0e7f3a6fe28): sealed green and hollow-measured
     "f0e7f3a6fe28": {"1": "test_a_healed_red_ticket_is_superseded_by_its_seal"},
 }
 
@@ -68,12 +69,32 @@ _REL = "cairn/devices/cairn/machines/ground_loop/proofs/test_ground_loop.py"
 
 
 def _store() -> Path:
-    """A scratch ticket store holding a byte copy of 05912c132e46 (plan, state, log)."""
+    """A scratch ticket store holding a copy of 05912c132e46 (plan, state, log) that OWNS its
+    cursor: open at [TICKETME:waiting], rendered through transitions.render, never the house's.
+
+    WHY THE CURSOR IS RE-RENDERED (ticket f0e7f3a6fe28, orchestrator's ruling 2026-12-27: the
+    tooth was wrong, the code right). This fixture was a byte copy, so it carried whatever state
+    the house ticket stood at. On 2026-12-26 19:28 this ticket's own sweep retired the house
+    05912c132e46 to [SUPERSEDED] (commons 4df12d476), and from then on every copy was terminal
+    before the tooth ran: teeth 1, 2 and 4 went red on the next reseal (land 4d2d153a8) with the
+    retire code unchanged. The copy is now put back where a red ticket stands when it is cast,
+    and the sweep's ``superseded_by`` is dropped, so no later house write can turn these teeth.
+    No assertion moved and no tooth was removed."""
+    from cairn.tools.base.transitions import Workflow, load_class_def, render
     tickets = scratch_dir("healed_red_ticket_fixture_commons_") / "tickets"
     tickets.mkdir()
     shutil.copyfile(_HOUSE_TICKETS / "_charter+why.json", tickets / "_charter+why.json")
     for f in _HOUSE_TICKETS.glob(f"{_HEALED}-*"):
         shutil.copyfile(f, tickets / f.name)
+    plan = _plan(tickets, _HEALED)
+    doc = ticket_file.read_ticket(plan)
+    path = tuple(load_class_def("code-seam")["workflow_versions"]["v2"]["path"])
+    doc["workflow_and_state"] = render(Workflow(node_class="code-seam", version="v2", path=path,
+                                                cursor=0, objects=tuple(None for _ in path)),
+                                       "TICKETME")
+    doc.pop("superseded_by", None)
+    for wpath, _verb, text in ticket_file.rewrite_writes(plan, doc, verb="cast"):
+        Path(wpath).write_text(text, encoding="utf-8")
     return tickets
 
 

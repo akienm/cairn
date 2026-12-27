@@ -682,6 +682,11 @@ def retire_healed(rel: str | None = None, *, repo=None, tickets_dir=None,
         open_ = [x for xs in index["open"].values() for x in xs]
     else:
         open_ = list(index["open"].get(rel, ()))
+    # retire only before the build starts (ticket acc06118727a, orchestrator 2026-12-27): a ticket
+    # at BUILDME, PROVEME or FIXME is under build, and retiring it strands its voyage (f0e7f3a6fe28
+    # retired itself at BUILDME, commons c663770b5). The dedup (carried) still counts it as open.
+    open_ = [x for x in open_
+             if parse_workflow(str(x[1].get("workflow_and_state") or "")).here == "TICKETME"]
     if not open_:
         return []
     counts = index["counts"]

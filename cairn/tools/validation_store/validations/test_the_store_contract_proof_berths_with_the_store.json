@@ -1,24 +1,23 @@
 [
   {
     "claim": "proof test_the_store_contract_proof_berths_with_the_store.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-27T12:47:33",
+    "caller": "cairn test",
+    "date": "2026-12-27T12:57:25",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.079,
-      "stdout_tail": "  FAIL  test_the_stores_teeth_stand_sealed_green_at_the_store\n        AssertionError: cairn/tools/validation_store/proofs/test_validation_store.py does not stand\n  FAIL  test_no_test_validation_store_stands_in_the_tester\n        AssertionError: cairn/devices/tester/proofs/test_validation_store.py still stands\ntest_run_proof_REQUIRES_a_sink_and_has_no_default_for_it stays sealed in cairn/devices/tester/proofs/test_tester.py\n  PASS  test_the_sink_round_trip_tooth_stays_with_the_tester\n  FAIL  test_the_closure_teeth_stand_sealed_green_in_the_tester\n        AssertionError: cairn/devices/tester/proofs/test_the_runner_seals_its_closure.py does not stand",
+      "returncode": 0,
+      "wall_s": 0.078,
+      "stdout_tail": "cairn/tools/validation_store/proofs/test_validation_store.py: 19 store teeth sealed green\n  PASS  test_the_stores_teeth_stand_sealed_green_at_the_store\nnothing named test_validation_store stands in the tester\n  PASS  test_no_test_validation_store_stands_in_the_tester\ntest_run_proof_REQUIRES_a_sink_and_has_no_default_for_it stays sealed in cairn/devices/tester/proofs/test_tester.py\n  PASS  test_the_sink_round_trip_tooth_stays_with_the_tester\ncairn/devices/tester/proofs/test_the_runner_seals_its_closure.py: the two closure teeth sealed green\n  PASS  test_the_closure_teeth_stand_sealed_green_in_the_tester",
       "stderr_tail": "",
       "teeth_green": [
-        "test_the_sink_round_trip_tooth_stays_with_the_tester"
-      ],
-      "teeth_red": [
         "test_the_stores_teeth_stand_sealed_green_at_the_store",
         "test_no_test_validation_store_stands_in_the_tester",
+        "test_the_sink_round_trip_tooth_stays_with_the_tester",
         "test_the_closure_teeth_stand_sealed_green_in_the_tester"
       ],
-      "test": "test-0e1864a12808",
+      "teeth_red": [],
+      "test": "test-43cd4db39056",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -37,7 +36,7 @@
           }
         }
       },
-      "snapshot_s": 44.585,
+      "snapshot_s": 11.036,
       "conditions": {
         "proof": "e40cfdec22049c154ff88cc21aada4fa335a9e218410fbeb6ed7b6e5b1a1ea20",
         "fixtures": null,
@@ -51,12 +50,13 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-0e1864a12808",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-43cd4db39056",
       "source_fingerprint": "19d8cc14ddd5d06628d5aceda5d5ea7e0c8ddf754008f300a4af0f3ebd62dcfb",
       "fingerprint_closure": [
         "cairn/tools/validation_store/__init__.py",
@@ -66,15 +66,17 @@
       "reached": {
         "cairn/devices/system_rackmount": "71fcb70ce178ddf53492302a0892172cb961c1b87ce3b338daa67cfaefb1ed0b",
         "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
-        "cairn/devices/tester": "8782fc498fc52c6e1eb686d6099bb0c6a9fd1c8fde8dccf9d40dda44d63cd5b9",
+        "cairn/devices/tester": "8916bd00972dee18e02f7f81a9cb9d13080ccc28b659d27f62df2771730d7700",
         "cairn/tools/base": "12e2385aa6e022451662326911f215a44b2af3ea2df088c732a73d22ce99a920"
       },
       "seals_read": [
-        "cairn/devices/tester/validations/test_tester.json"
+        "cairn/devices/tester/validations/test_tester.json",
+        "cairn/devices/tester/validations/test_the_runner_seals_its_closure.json",
+        "cairn/tools/validation_store/validations/test_validation_store.json"
       ],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1655331-qh5fkday/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1661015-6_i_94zl/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -83,28 +85,45 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 6218642058,
+          "bytes": 6218643033,
           "disk_bytes": 6344683520,
           "entries": 54238,
           "builds": 1,
           "reuses": 0,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "refreshes": 2,
+          "last_refresh_bytes": 2401,
+          "last_refresh_s": 0.954
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-0e1864a12808/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-43cd4db39056/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "e40cfdec22049c154ff88cc21aada4fa335a9e218410fbeb6ed7b6e5b1a1ea20",
         "opened": "2026-12-27T12:47:33",
         "last_red": "2026-12-27T12:47:33",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-tools-validation-store-proofs-test-the-store-contract-proof-berths-with-the-store",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-27T12:57:25",
+        "closed_by": "cairn test --seal",
+        "closed_proof_sha256": "e40cfdec22049c154ff88cc21aada4fa335a9e218410fbeb6ed7b6e5b1a1ea20"
+      },
+      "conditions_moved": {
+        "notified": "n-986032b2fa03",
+        "changed": [
+          "env"
+        ]
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "19d8cc14ddd5d06628d5aceda5d5ea7e0c8ddf754008f300a4af0f3ebd62dcfb",
+          "date": "2026-12-27T12:57:25"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

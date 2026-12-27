@@ -10,14 +10,19 @@ way since 12-22; 60 had no Windows verdict at all.
 
 Three teeth, one per outcome:
 
-  1. ``_cast`` stamps ``measured_on``: a red whose record says ``evidence.platform`` windows is
-     cast carrying ``measured_on: "windows"``; a linux one carries ``"linux"``. The sorted door
-     and the cast door are replaced by recorders, so nothing is fired or written.
-  2. ``healed`` over a ticket with ``measured_on: "windows"`` and a seal whose
+  1. ``_cast`` stamps the platform: a red whose record says ``evidence.platform`` windows is
+     cast with ``measured[0].platform == "windows"``; a linux one carries ``"linux"``. The sorted
+     door and the cast door are replaced by recorders, so nothing is fired or written; each
+     recorded doc then passes the cast door's own field and shape checks over the store charter
+     (a read), so a stamp the door would refuse reds here. WHY THE STAMP MOVED (rung 4,
+     2026-12-27): the first build stamped a top-level ``measured_on``, this tooth passed over the
+     stubbed door, and the real door refused every tester red cast at the land's reseal
+     ("measured_on is not a plan, state or log field"); the land was taken back unpushed.
+  2. ``healed`` over a ticket measured on windows and a seal whose
      ``evidence.platforms`` holds only a linux green returns False, its why naming windows; the
      same ticket over a seal that also holds a windows green at the seal's fingerprint returns
      True.
-  3. A legacy ticket (no ``measured_on``) whose ``measured[].how`` names a ``C:/`` record is held
+  3. A legacy ticket (no stamped platform) whose ``measured[].how`` names a ``C:/`` record is held
      exactly as in 2, and retires on the windows green; one whose record path names no platform
      is not retired, its why saying the red's platform is not on record.
 
@@ -95,8 +100,15 @@ def test_a_cast_red_ticket_carries_the_platform_that_measured_it():
         for plat in ("windows", "linux"):
             item = {"path": _REL, "keys": [f"red:{_REL}::{_TOOTH}"], "kind": "red"}
             red_tickets._cast(item, _REPO_ROOT, str(_record(plat)), None)
-    assert [d.get("measured_on") for d in docs] == ["windows", "linux"], \
-        [d.get("measured_on") for d in docs]
+    assert [d["measured"][0].get("platform") for d in docs] == ["windows", "linux"], \
+        [d["measured"][0].get("platform") for d in docs]
+    from cairn.tools.base import transitions
+    from cairn.tools.base.ticket_log import log_fields, plan_fields, state_fields
+    charter = Path(red_tickets.open_index()["tickets"]) / "_charter+why.json"
+    declared = set(plan_fields(charter)) | set(state_fields(charter)) | set(log_fields(charter))
+    for d in docs:
+        assert not [k for k in d if k not in declared], [k for k in d if k not in declared]
+        assert not transitions._shape_lacks(d, charter), transitions._shape_lacks(d, charter)
 
 
 def _seal(platforms: dict) -> list[dict]:
@@ -132,12 +144,12 @@ def _sealed(platforms: dict):
         vs.read_validations, vs.standing = real_rv, real_st
 
 
-def _ticket(how_record: str, measured_on: str | None = None) -> dict:
+def _ticket(how_record: str, platform: str | None = None) -> dict:
     doc = {"id": "a0platform01", "cast": "2026-12-20", "date": "2026-12-20", "fixes": [_REL],
            "measured": [{"when": "2026-12-20", "saw": "fixture red",
                          "how": f"the tester's run, record {how_record}; keys red:{_REL}::{_TOOTH}"}]}
-    if measured_on is not None:
-        doc["measured_on"] = measured_on
+    if platform is not None:
+        doc["measured"][0]["platform"] = platform
     return doc
 
 
@@ -162,7 +174,7 @@ def test_a_windows_red_holds_on_a_linux_only_green():
 
 def test_a_legacy_ticket_derives_its_platform_or_holds():
     legacy = _ticket(_WIN_RECORD)
-    assert "measured_on" not in legacy
+    assert "platform" not in legacy["measured"][0]
     ok, why = _healed(legacy, {"linux": _entry()})
     assert not ok and "windows" in why, (ok, why)
     ok, why = _healed(legacy, {"linux": _entry(), "windows": _entry()})

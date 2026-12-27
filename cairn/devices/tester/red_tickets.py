@@ -332,8 +332,12 @@ def _cast(item: dict, repo: Path, run_record: str | None, tickets_dir) -> Path:
         "outcomes": [{"n": 1, "claim": falsifier, "writes_to": list(writes), "reads": [rel],
                       "after": []}],
         "bounds": {"in": writes or [rel], "out": ["every other component"]},
+        # THE MEASUREMENT NAMES THE PLATFORM THAT TOOK IT (ticket aeba375b8f64): healed retires
+        # the ticket only on a green from that platform. It rides inside the measured entry,
+        # whose shape admits it; a top-level key is not a plan, state or log field.
         "measured": [{"when": date.today().isoformat(), "saw": saw,
-                      "how": f"the tester's run, record {record}; keys {', '.join(keys)}"}],
+                      "how": f"the tester's run, record {record}; keys {', '.join(keys)}",
+                      "platform": _record_platform(record)}],
         "fixes": [_fixes_path(item["path"], repo)], "node_class": "code-seam", "workflow_and_state": WORKFLOW,
         "watchme": because, "intent_berth": because, "sorted_berth": fired["berth"],
         **({"writes_to": writes} if red else {}),
@@ -577,6 +581,60 @@ def _sealed_after_cast(seal_date: str, cast: str, cast_at: str | None = None) ->
     return True, ""
 
 
+def _record_platform(record: str) -> str:
+    """The OS family a red ran on: its run record's latest ``evidence.platform`` (the sealer
+    stamps it, ticket 9319e731c0b7), else this box's, which is the box the tester ran on."""
+    import platform
+    try:
+        rows = json.loads(Path(record).read_text(encoding="utf-8"))
+        ev = (rows[-1] if isinstance(rows, list) and rows else {}).get("evidence") or {}
+        if ev.get("platform"):
+            return str(ev["platform"]).lower()
+    except (OSError, ValueError, AttributeError):
+        pass
+    return platform.system().lower()
+
+
+def _measured_on(doc: dict) -> str | None:
+    """The platform a red ticket was measured on: the ``platform`` its measured entry carries;
+    for a ticket cast before the stamp, derived from the run record its measured[].how names (a
+    drive-letter path is windows, a /home/ path linux); None when neither says (ticket
+    aeba375b8f64)."""
+    import re
+    for m in doc.get("measured") or []:
+        if isinstance(m, dict) and m.get("platform"):
+            return str(m["platform"]).lower()
+    for m in doc.get("measured") or []:
+        how = str(m.get("how", "")) if isinstance(m, dict) else ""
+        rec = re.search(r"record\s+(\S+)", how)
+        if not rec:
+            continue
+        path = rec.group(1)
+        if re.match(r"[A-Za-z]:[/\\]", path):
+            return "windows"
+        if path.startswith("/home/"):
+            return "linux"
+    return None
+
+
+def _green_on_its_platform(doc: dict, seal: dict) -> tuple[bool, str]:
+    """(the seal holds a green from the platform that measured the red?, why not). A RED IS HEALED
+    WHERE IT WAS MEASURED (ticket aeba375b8f64, measured 2026-12-27: f6ec4176bad3 was retired on
+    a Linux green over a Windows red, 61 such). The seal's ``evidence.platforms`` entry for that
+    platform must be green at the seal's own fingerprint; a platform not on record holds (Law 9)."""
+    plat = _measured_on(doc)
+    if plat is None:
+        return False, "the red's platform is not on record, so no green can be matched to it"
+    ev = seal.get("evidence") or {}
+    entry = (ev.get("platforms") or {}).get(plat)
+    if not isinstance(entry, dict) or entry.get("verdict") != "green":
+        return False, (f"measured red on {plat}, and the seal holds no {plat} green "
+                       f"({plat}: {(entry or {}).get('verdict') if isinstance(entry, dict) else 'absent'})")
+    if entry.get("source_fingerprint") != ev.get("source_fingerprint"):
+        return False, f"measured red on {plat}, and its {plat} green is at another fingerprint"
+    return True, ""
+
+
 def healed(doc: dict, repo: Path, rel: str | None = None,
            cast_at: str | None = None) -> tuple[bool, str]:
     """(retire?, why) for one open tester red ticket over ``repo``'s seal of its proof.
@@ -604,6 +662,9 @@ def healed(doc: dict, repo: Path, rel: str | None = None,
     missing = sorted(_named_teeth(doc, rel) - green)
     if missing:
         return False, f"{rel}'s seal does not cover the named teeth {', '.join(missing)}"
+    ok, why = _green_on_its_platform(doc, seal)
+    if not ok:
+        return False, f"{rel}: {why}"
     return True, f"{rel} sealed green {seal.get('date')}, reads proven, every named tooth green"
 
 

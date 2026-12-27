@@ -81,12 +81,17 @@ class _World:
         (self.base / COMP / "validations").mkdir()
         (self.base / CODE).write_text("X = 1\n")
         (self.base / PROOF).write_text("from cairn.tools.fixture_hollow_retake.code import X\n")
-        self._saved_root, self._saved_os_id = vs._REPO_ROOT, vs.os_id
+        # getattr, not vs.os_id: a store with no binding must red on what it does, not on this setup.
+        self._saved_root, self._saved_os_id = vs._REPO_ROOT, getattr(vs, "os_id", None)
         vs._REPO_ROOT = str(self.base)
         return self
 
     def __exit__(self, *exc):
-        self.vs._REPO_ROOT, self.vs.os_id = self._saved_root, self._saved_os_id
+        self.vs._REPO_ROOT = self._saved_root
+        if self._saved_os_id is None:
+            self.vs.__dict__.pop("os_id", None)
+        else:
+            self.vs.os_id = self._saved_os_id
         shutil.rmtree(self.base, ignore_errors=True)
         return False
 

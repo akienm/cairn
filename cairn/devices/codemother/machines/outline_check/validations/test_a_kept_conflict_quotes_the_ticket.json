@@ -1,13 +1,13 @@
 [
   {
-    "claim": "proof test_a_kept_conflict_quotes_the_ticket.py passes under python3",
+    "claim": "proof test_a_kept_conflict_quotes_the_ticket.py passes under python3.exe",
     "caller": "cairn test --reseal",
-    "date": "2026-12-26T19:42:58",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "date": "2026-12-26T22:48:23",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.253,
+      "wall_s": 4.086,
       "stdout_tail": "ok test_a_verbatim_quote_is_kept_without_a_reask\nok test_an_elided_quote_is_kept_only_when_every_part_is_in_the_ticket\nok test_a_misquote_whose_reask_quotes_the_ticket_is_kept_with_the_reasked_span\nok test_a_misquote_whose_reask_cannot_quote_is_demoted_and_opens_no_question\nok test_misquote_share_counts_kept_and_demoted_and_skips_older_records\nok test_the_probe_reds_a_misquoted_share_over_its_ceiling\n0 failed",
       "stderr_tail": "",
       "teeth_green": [
@@ -19,7 +19,7 @@
         "test_the_probe_reds_a_misquoted_share_over_its_ceiling"
       ],
       "teeth_red": [],
-      "test": "test-40e5a97eceb6",
+      "test": "test-6be54b06a40b",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -38,27 +38,28 @@
           }
         }
       },
-      "snapshot_s": 95.118,
+      "snapshot_s": 0.0,
       "conditions": {
         "proof": "32dc4287b9e82cb8447a7ab6ce5270a9519872318f5c8493521dcb986c7b8222",
         "fixtures": "4d2354571af3798fabd15372218727e69cbb1ab5a6fc9ea01cfc7846ad28fe53",
-        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
-        "isolation": "none seal=open instance-seal=sealed",
+        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
+        "isolation": "none seal=open instance-seal=indeterminate",
         "timeout": 120,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
           "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_USER": "836de6cab5e5",
+          "CAIRN_VENV": "401de015ec34"
         }
       },
-      "killed": [],
+      "killed": [
+        {
+          "unit": null,
+          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
+        }
+      ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-40e5a97eceb6",
-      "source_fingerprint": "c3cf54b93a41d28c6ce5f0dcb4bb4edcea28bbfbd5d230a0db772d0c49dc84fa",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-6be54b06a40b",
+      "source_fingerprint": "8f6ea0b37bf5e59ad177036a21b50bb8d9f64ada1382656c77ac5e521b9c8366",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/outline_check/__init__.py",
         "cairn/devices/codemother/machines/outline_check/joined.py",
@@ -68,7 +69,7 @@
         "cairn/devices/codemother/machines/outline_check/proofs/test_the_outline_check_opens_a_question_per_conflict.py"
       ],
       "reached": {
-        "cairn/devices/codemother": "634c784814cf2d66084d3b81e8be3a5ba02057e463707d83f2968c71fa7d30ef",
+        "cairn/devices/codemother": "6515fdac4e13af93a2f25921b49b93ab16336ef56d1f21598dc38397ad77b198",
         "cairn/devices/codemother/tools/commons_client": "eec1438b4855bd6d3affbbe49b73915e4e2d6d0ff3ad71435f7b32ddec96c494",
         "cairn/devices/tester": "26c353251a19e912625e16d672f7f6d6ff101981aa8e2b544a09d561b761f8c2",
         "cairn/machines/rehearsal": "704196fcf208d16e2f891a420b605e0cc3c919a79af56b77fc17b44505c78a7e",
@@ -86,36 +87,27 @@
       },
       "seals_read": [],
       "instance_seal": {
-        "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1368118-hvavro4c/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "verdict": "indeterminate",
+        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
         "wrote_to_instance": {
-          "measured": true,
-          "count": 0,
-          "paths": [],
-          "elided": 0
+          "measured": false,
+          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
         },
         "scratch": {
-          "measured": true,
-          "bytes": 6218283277,
-          "disk_bytes": 6344171520,
-          "entries": 54171,
-          "builds": 1,
-          "reuses": 0,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "measured": false,
+          "why": "no instance swap was built for this run"
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-40e5a97eceb6/sealed"
+        "skipped": "this run made no swap"
       },
-      "platform": "linux",
+      "platform": "windows",
       "platforms": {
-        "linux": {
+        "windows": {
           "verdict": "green",
-          "source_fingerprint": "c3cf54b93a41d28c6ce5f0dcb4bb4edcea28bbfbd5d230a0db772d0c49dc84fa",
-          "date": "2026-12-26T19:42:58"
+          "source_fingerprint": "8f6ea0b37bf5e59ad177036a21b50bb8d9f64ada1382656c77ac5e521b9c8366",
+          "date": "2026-12-26T22:48:23"
         }
       }
     },

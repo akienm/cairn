@@ -85,7 +85,9 @@ def join(folder: Path | None = None, qroot: Path | str | None = None) -> str:
 def write(out: Path | None = None) -> Path:
     out = Path(out) if out else DEFAULT_OUT
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(join(), encoding="utf-8")
+    # LF on every box (ticket eda7110dc670): text mode on Windows turns each \n into \r\n, and the
+    # joined file must open with outline_bytes, which is LF everywhere (b0969b2315bb).
+    out.write_text(join(), encoding="utf-8", newline="\n")
     return out
 
 

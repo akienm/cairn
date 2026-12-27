@@ -1,13 +1,13 @@
 [
   {
-    "claim": "proof test_the_joined_outline_shows_every_open_question.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-26T19:46:02",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "claim": "proof test_the_joined_outline_shows_every_open_question.py passes under python3.exe",
+    "caller": "cairn test",
+    "date": "2026-12-26T22:47:52",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.523,
+      "wall_s": 2.144,
       "stdout_tail": "  PASS  test_an_unnumbered_open_question_is_minted_the_next_unused_number\n  PASS  test_every_live_open_question_appears_in_the_joined_file\n  PASS  test_every_live_open_question_has_a_number_and_its_marker_or_a_flag\n  PASS  test_the_section_lists_numbered_unnumbered_and_flags_a_missing_marker\n  PASS  test_the_shortcut_writes_the_pieces_then_the_questions_and_prints_the_path\ngreen — 5 teeth: an unnumbered open question is minted the next unused number, the shortcut writes the pieces then the questions, the section lists numbered and unnumbered and flags a missing marker, every live open question is in it, and every one carries a Q# with its marker or a flag",
       "stderr_tail": "",
       "teeth_green": [
@@ -18,7 +18,7 @@
         "test_the_shortcut_writes_the_pieces_then_the_questions_and_prints_the_path"
       ],
       "teeth_red": [],
-      "test": "test-c8079036a674",
+      "test": "test-271dbb4d0844",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -37,27 +37,29 @@
           }
         }
       },
-      "snapshot_s": 10.955,
+      "snapshot_s": 0.0,
       "conditions": {
         "proof": "8ddf8164ba113e5c82a3c95c91c56514ef6a3480dbc6d4dc8f4e03b23a7e4f5b",
         "fixtures": "4d2354571af3798fabd15372218727e69cbb1ab5a6fc9ea01cfc7846ad28fe53",
-        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
-        "isolation": "none seal=open instance-seal=sealed",
+        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
+        "isolation": "none seal=open instance-seal=indeterminate",
         "timeout": 120,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
           "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_TESTER_CALLER_CWD": "ad0b4de978ff",
+          "CAIRN_USER": "836de6cab5e5",
+          "CAIRN_VENV": "401de015ec34"
         }
       },
-      "killed": [],
+      "killed": [
+        {
+          "unit": null,
+          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
+        }
+      ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c8079036a674",
-      "source_fingerprint": "c0f6dd89c83396904677126f41fd4f9cdd9895f1a58861110ac7944867c99194",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-271dbb4d0844",
+      "source_fingerprint": "99bafc6d86be2617d8254eba241e44e445c95369fd0d2ed63ef131549ae3b88e",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/outline_check/__init__.py",
         "cairn/devices/codemother/machines/outline_check/joined.py",
@@ -65,7 +67,7 @@
         "cairn/devices/codemother/machines/outline_check/proofs/test_the_joined_outline_shows_every_open_question.py"
       ],
       "reached": {
-        "cairn/devices/codemother": "634c784814cf2d66084d3b81e8be3a5ba02057e463707d83f2968c71fa7d30ef",
+        "cairn/devices/codemother": "6515fdac4e13af93a2f25921b49b93ab16336ef56d1f21598dc38397ad77b198",
         "cairn/devices/codemother/tools/commons_client": "eec1438b4855bd6d3affbbe49b73915e4e2d6d0ff3ad71435f7b32ddec96c494",
         "cairn/devices/tester": "26c353251a19e912625e16d672f7f6d6ff101981aa8e2b544a09d561b761f8c2",
         "cairn/machines/rehearsal": "704196fcf208d16e2f891a420b605e0cc3c919a79af56b77fc17b44505c78a7e",
@@ -79,36 +81,27 @@
       },
       "seals_read": [],
       "instance_seal": {
-        "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1368118-olsukl6_/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "verdict": "indeterminate",
+        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
         "wrote_to_instance": {
-          "measured": true,
-          "count": 0,
-          "paths": [],
-          "elided": 0
+          "measured": false,
+          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
         },
         "scratch": {
-          "measured": true,
-          "bytes": 6218283277,
-          "disk_bytes": 6344171520,
-          "entries": 54171,
-          "builds": 1,
-          "reuses": 7,
-          "refreshes": 2,
-          "last_refresh_bytes": 2401,
-          "last_refresh_s": 0.98
+          "measured": false,
+          "why": "no instance swap was built for this run"
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c8079036a674/sealed"
+        "skipped": "this run made no swap"
       },
-      "platform": "linux",
+      "platform": "windows",
       "platforms": {
-        "linux": {
+        "windows": {
           "verdict": "green",
-          "source_fingerprint": "c0f6dd89c83396904677126f41fd4f9cdd9895f1a58861110ac7944867c99194",
-          "date": "2026-12-26T19:46:02"
+          "source_fingerprint": "99bafc6d86be2617d8254eba241e44e445c95369fd0d2ed63ef131549ae3b88e",
+          "date": "2026-12-26T22:47:52"
         }
       }
     },

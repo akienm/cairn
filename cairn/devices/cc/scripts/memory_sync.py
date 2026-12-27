@@ -8,7 +8,8 @@ memory_link.py installs both hooks with CLONE spelled out.
 CC will not remember to commit its memory, so hooks do it. `push` commits only
 when something changed and pushes in a detached child, so a turn never waits on
 the network. A pull that cannot rebase cleanly is aborted, the local work kept,
-and said loudly (Law 7) for CC to resolve by hand.
+and said loudly (Law 7) for CC to resolve by hand; so is a pull whose autostash pop
+conflicts, and `push` never commits an unmerged file or a conflict-marker line.
 """
 import datetime, os, subprocess, sys
 from pathlib import Path
@@ -21,8 +22,48 @@ def git(*args, check=False):
                           check=check, timeout=30)
 
 
+MARKERS = ("<<<<<<< ", ">>>>>>> ")
+
+
+def stashes() -> int:
+    return len(git("stash", "list").stdout.splitlines())
+
+
+def unmerged() -> list[str]:
+    return git("diff", "--name-only", "--diff-filter=U").stdout.split()
+
+
+def marked() -> list[str]:
+    """Changed files holding a conflict-marker line ('=======' alone is a markdown heading rule)."""
+    out = []
+    tokens = iter(git("status", "--porcelain", "-z").stdout.split("\0"))
+    for line in tokens:
+        xy, path = line[:2], line[3:]
+        if "R" in xy or "C" in xy:
+            next(tokens, None)    # -z writes a rename or copy as "XY new\0old": the old path is its own token
+        if not path or "D" in xy or not (CLONE / path).is_file():
+            continue
+        try:
+            text = (CLONE / path).read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        if any(l.startswith(MARKERS) for l in text.splitlines()):
+            out.append(path)
+    return out
+
+
 def pull() -> int:
+    # git 2.53 exits 0 when the autostash pop conflicts (ticket 813f26771371): the exit code alone
+    # cannot see it, so the stash count is compared across the pull and the index is read for UU.
+    kept_before = stashes()
     r = git("pull", "-q", "--rebase", "--autostash")
+    if not r.returncode:
+        conflicted, kept = unmerged(), stashes() - kept_before
+        if conflicted or kept > 0:
+            print(f"CC MEMORY SYNC: the pull's autostash did not apply cleanly in {CLONE}; "
+                  f"unmerged: {', '.join(conflicted) or 'none'}; {max(kept, 0)} autostash entry kept "
+                  f"(stash@{{0}}). Nothing pushed; resolve by hand, keeping both sides.", file=sys.stderr)
+            return 0      # never block a session from opening
     if r.returncode:
         git("rebase", "--abort")
         print(f"CC MEMORY SYNC: pull failed, local memory kept, resolve by hand in {CLONE}:\n"
@@ -43,6 +84,11 @@ def pull() -> int:
 def push() -> int:
     if not git("status", "--porcelain").stdout.strip():
         return 0
+    bad = unmerged() or marked()
+    if bad:
+        print(f"CC MEMORY SYNC: commit skipped, conflict left in {CLONE}: {', '.join(bad)}; "
+              f"resolve by hand, keeping both sides", file=sys.stderr)
+        return 0          # never block a Stop
     git("add", "-A")
     stamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
     # This script runs by absolute path with no PYTHONPATH (memory_link.py names it that way), so the

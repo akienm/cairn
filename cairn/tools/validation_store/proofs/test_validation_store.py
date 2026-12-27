@@ -1,12 +1,12 @@
-"""Proof for tester/validation_store — a VALIDATION lands as git-JSON beside the proof it seals.
+"""Proof for the validation store — a VALIDATION lands as git-JSON beside the proof it seals.
 
 This is the beside-code home that REPLACED db_domain's `validations` table (ruling in
 tickets/charter-state-history-split.json child b; migration 2026-07-22). It closes the
 tester's long-standing open edge (a): VALIDATIONS were produced but not persisted. Teeth a
 hollow store could not pass:
 
-  - A REAL VALIDATION ROUND-TRIPS AS STRUCTURE. A genuine record from TesterDevice.run_proof
-    persists and greps back with exactly the ratified eight fields, its `evidence` (seal +
+  - A WHOLE VALIDATION ROUND-TRIPS AS STRUCTURE. An eight-field record in the store's ratified
+    shape persists and greps back with exactly the ratified eight fields, its `evidence` (seal +
     returncode) intact as a dict, not a stringified blob.
   - PLACEMENT IS DERIVED, NOT CHOSEN (Law 5). A proof at .../proofs/<stem>.py seals into
     .../validations/<stem>.json — beside the code it explains. The caller never picks the
@@ -36,7 +36,12 @@ Self-cleaning: writes into a throwaway temp component tree, so no real component
 `validations/` is touched — and the announcement door is injected with a temp trouble root,
 so proving the loud half never writes a trouble into the commons.
 
-    python3 cairn/devices/tester/proofs/test_validation_store.py     # exit 0 = green
+THE STORE'S TEETH, AT THE STORE'S ADDRESS (2026-12-27, ticket 452d4e2eb479). This file stood in
+cairn/devices/tester/proofs/, so a change to the store never ran it. It moved here, minus the two
+closure teeth that assert the tester's runner; those stand in
+cairn/devices/tester/proofs/test_the_runner_seals_its_closure.py.
+
+    bin/cairn test cairn/tools/validation_store/proofs/test_validation_store.py     # exit 0 = green
 """
 
 from __future__ import annotations
@@ -59,7 +64,7 @@ if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 from cairn.tools.validation_store import validation_store as vs
-from cairn.devices.tester.device import VALIDATION_FIELDS, TesterDevice
+from cairn.tools.validation_store.validation_store import VALIDATION_FIELDS
 from cairn.tools.base.address import log_path
 from cairn.tools.base.diagnostic import ModuleRaiser
 
@@ -99,8 +104,6 @@ def _raised(tmp: str) -> list[dict]:
     return [json.loads(p.read_text(encoding="utf-8"))
             for p in sorted(home.glob("*.raise_trouble.json"))]
 
-_GREEN_FIXTURE = _REPO_ROOT / "cairn" / "devices" / "tester" / "proofs" / "fixtures" / "green_proof.py"
-
 def _fake_proof(tmp: str) -> str:
     """A stand-in proof at <tmp>/somecomp/proofs/test_thing.py — its parent tree is real dirs
     so the derived validations/ path is a real place to write, but nothing real is touched."""
@@ -111,21 +114,48 @@ def _fake_proof(tmp: str) -> str:
     return p
 
 
-def _sealable(proof: str) -> dict:
-    """A real eight-field VALIDATION whose fingerprint describes THIS temp component.
+def _record(proof: str) -> dict:
+    """A whole eight-field VALIDATION for the stand-in proof, built here rather than run.
 
-    Without the re-fingerprint every seal here would be born expired — ``standing`` would
+    It was built by running the tester's green fixture, which made the store's proof reach into
+    cairn.devices.tester.device (RULE 1; measured 2026-12-27, ticket 452d4e2eb479). The store
+    persists and reads what it is handed, so what its proof needs is a record in the shape the
+    store ratifies. The tester's half, that run_proof hands the store this shape and gets back
+    what landed, is proved at the tester's address (test_tester.py's sink tooth)."""
+    return {
+        "claim": f"proof {os.path.basename(proof)} passes under python3",
+        "caller": "tester",
+        "date": "2026-12-27T00:00:00",
+        "method": "ran the proof as a subprocess; verdict = exit code (0 -> green, else red)",
+        "verdict": "green",
+        "evidence": {
+            "returncode": 0,
+            "stdout_tail": "  ok   test_the_stand_in_ran",
+            "stderr_tail": "",
+            "teeth_green": ["test_the_stand_in_ran"],
+            "teeth_red": [],
+            "seal": {"verdict": "open", "detail": "none: no seal requested"},
+        },
+        "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+        "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)",
+    }
+
+
+def _sealable(proof: str) -> dict:
+    """A VALIDATION whose fingerprint describes THIS temp component.
+
+    Without the fingerprint every seal here would be born expired — ``standing`` would
     refuse on a closed horizon before reaching whatever the tooth is actually asking about,
     which is a green (or a red) earned for the wrong reason."""
-    real = TesterDevice().run_proof(_GREEN_FIXTURE, sink="none", isolation="none")
+    real = _record(proof)
     return dict(real, evidence=dict(real["evidence"],
                                     source_fingerprint=vs.source_fingerprint(proof)))
 
 
 def test_a_real_validation_round_trips_beside_its_proof():
-    v = TesterDevice().run_proof(_GREEN_FIXTURE, sink="none", isolation="none")
     with tempfile.TemporaryDirectory() as tmp:
         proof = _fake_proof(tmp)
+        v = _sealable(proof)
         path = vs.persist_validation(v, proof_path=proof)
 
         # PLACEMENT: validations/<stem>.json beside proofs/, name derived from the proof.
@@ -711,48 +741,6 @@ def test_a_closure_that_does_not_name_THIS_proof_is_DISCARDED_not_compared():
                     "is being compared against files it has no relationship to")
 
 
-def test_a_proof_OUTSIDE_the_repo_SEALS_no_closure_rather_than_an_EMPTY_one():
-    """THE TWO ENDS MUST AGREE ABOUT THE RECIPE, and for one afternoon they did not.
-
-    The re-check discards a closure that does not name its own proof (the tooth above). The
-    seal-taking end had no such guard, on the reasoning that ``repo_relative_closure`` unions
-    the proof in unconditionally — it does, and then drops it again, because the filter keeps
-    only files under this repo and a proof run from a fixture directory is not one. So a
-    stand-in proof under ``/tmp`` sealed a closure of ZERO files, whose sha256 is the sha256
-    of no input at all, and the re-check then answered under the DIRECTORY recipe and read a
-    mismatch. Measured 2026-09-08 by ``test_tester.py``'s sink tooth: a green proof that had
-    just been sealed read expired, against code that had not moved.
-
-    A false red is the same defect as a false green pointed the other way — worse here,
-    because it is unattributable: nothing in the record says which recipe produced which
-    number. The guard is the same predicate at both ends, which is the only way two ends
-    cannot drift apart (Law 1).
-    """
-    from cairn.devices.tester.device import _read_closure
-    with tempfile.TemporaryDirectory() as tmp:
-        outside = Path(tmp) / "somecomp" / "proofs" / "test_thing.py"
-        outside.parent.mkdir(parents=True)
-        outside.write_text("# a proof the repo has never heard of\n", encoding="utf-8")
-        report = Path(tmp) / "closure.json"
-        report.write_text(json.dumps([str(outside)]), encoding="utf-8")
-
-        assert _read_closure(str(report), str(outside)) is None, (
-            "a proof outside the repo sealed a closure — and an empty closure digests to the "
-            "hash of nothing, which no re-check can ever reproduce")
-
-    # ...and the inside case is unharmed: a real proof still reports a real closure naming
-    # itself. Asserting only the None would pass on a guard that returned None for everything.
-    with tempfile.TemporaryDirectory() as tmp:
-        root, comp, proof, _ = _closure_fixture(tmp)
-        with _repo_root_is(root):
-            report = Path(tmp) / "closure.json"
-            report.write_text(json.dumps([str(proof), str(comp / "used.py")]),
-                              encoding="utf-8")
-            got = _read_closure(str(report), str(proof))
-            assert got and vs.repo_relative_closure([], str(proof))[0] in got, (
-                f"a real closure must survive the guard and name its own proof: {got}")
-
-
 def test_a_PRE_CLOSURE_seal_is_still_re_checked_the_way_it_was_TAKEN():
     """The two recipes are never mixed, and the older one is not deprecated.
 
@@ -772,30 +760,6 @@ def test_a_PRE_CLOSURE_seal_is_still_re_checked_the_way_it_was_TAKEN():
                     "in the corpus would read stale at once")
 
 
-def test_the_RUNNER_actually_REPORTS_a_closure_end_to_end():
-    """The instrument, fired for real — the half no unit tooth can reach.
-
-    Everything above measures the recipe over a closure handed to it. This measures that a
-    closure ARRIVES at all: the wrapper runs the subject the way ``python <proof>`` does,
-    reads ``sys.modules`` at exit, and the seal carries the result. The named risk is that
-    the wrapper changes the reading — so the fixture's verdict is asserted too, because an
-    instrument that turns a green proof red has not measured the proof.
-    """
-    record = TesterDevice().run_proof(_GREEN_FIXTURE, sink="none", isolation="none")
-    assert record["verdict"] == "green", (
-        f"the closure wrapper changed a green fixture's verdict: {record['evidence']}")
-    closure = record["evidence"].get("fingerprint_closure")
-    assert isinstance(closure, list) and closure, (
-        f"no closure came back from a real run: {record['evidence'].get('fingerprint_closure_absent')}")
-    mine = os.path.relpath(str(_GREEN_FIXTURE), str(_REPO_ROOT)).replace(os.sep, "/")
-    assert mine in closure, f"the closure does not name the proof it is about: {closure}"
-    assert all(not c.startswith("..") and c.endswith(".py") for c in closure), closure
-    assert record["evidence"]["source_fingerprint"] == vs.source_fingerprint(
-        str(_GREEN_FIXTURE), closure=closure), (
-        "the sealed fingerprint is not the hash of the closure the seal records — the two "
-        "halves of the pair disagree at the moment they are written")
-
-
 def _main() -> int:
     # THE ROSTER IS DERIVED, NOT TYPED. It was a hand-maintained list, and the 2026-08-13
     # sweep walked straight into what that costs: two teeth were added and neither ran,
@@ -808,7 +772,7 @@ def _main() -> int:
     # declared teeth — off by one, from a hand's miscount rather than a rule — and a floor
     # one below the roster is a floor with room for exactly the disappearance it exists to
     # catch. Raised to 14 the moment the criterion's own instrument measured the gap.
-    assert len(checks) >= 21, (
+    assert len(checks) >= 19, (
         "the derived roster collapsed — teeth are being counted by a broken rule, and a "
         f"roster that shrinks silently is the defect it replaced: {len(checks)}")
     for check in checks:

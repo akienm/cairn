@@ -2,23 +2,23 @@
   {
     "claim": "proof test_stop_is_prompt.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-27T13:37:20",
+    "date": "2026-12-27T15:52:39",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 1.624,
-      "stdout_tail": "the loop's stop costs the beat in flight, not the cadence\n  ok   the fixture loop completed a beat and is now in its cadence sleep  — beats=1 exited=None\n  ok   it is still alive to be signalled (not a runner that exited early)\n  ok   SIGTERM in the sleep exits under 30s (cadence is 60s)  — 0.03s\n  ok   the bound is derived from the runner's cadence, not written here  — BOUND_S=30.0 CADENCE_S=60.0\n  ok   the stop was clean, not a crash  — rc=0\n\nGREEN — the wait is woken, not served out.",
+      "wall_s": 1.593,
+      "stdout_tail": "the loop's stop costs the beat in flight, not the cadence\n  ok   the fixture loop completed a beat and is now in its cadence sleep  — beats=1 exited=None\n  ok   it is still alive to be signalled (not a runner that exited early)\n  ok   SIGTERM in the sleep exits under 30s (cadence is 60s)  — 0.02s\n  ok   the bound is derived from the runner's cadence, not written here  — BOUND_S=30.0 CADENCE_S=60.0\n  ok   the stop was clean, not a crash  — rc=0\n\nGREEN — the wait is woken, not served out.",
       "stderr_tail": "",
       "teeth_green": [
         "the fixture loop completed a beat and is now in its cadence sleep  — beats=1 exited=None",
         "it is still alive to be signalled (not a runner that exited early)",
-        "SIGTERM in the sleep exits under 30s (cadence is 60s)  — 0.03s",
+        "SIGTERM in the sleep exits under 30s (cadence is 60s)  — 0.02s",
         "the bound is derived from the runner's cadence, not written here  — BOUND_S=30.0 CADENCE_S=60.0",
         "the stop was clean, not a crash  — rc=0"
       ],
       "teeth_red": [],
-      "test": "test-055867ed8897",
+      "test": "test-b4aad2128df9",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -37,9 +37,9 @@
           }
         }
       },
-      "snapshot_s": 14.605,
+      "snapshot_s": 11.066,
       "conditions": {
-        "proof": "d7ad4c971118fbd1522ee1ad46b080951b90b9ee8371e2cda34bbd4689f6d628",
+        "proof": "c0c23692d5bfebfe4c5206f7d39460481b49f606428673da389740319945f1d7",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
@@ -49,7 +49,7 @@
           "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
           "CAIRN_HOME_HOST": "9ee211e3c1c4",
           "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_RESEAL_RULING": "a8e4b9d9081e",
+          "CAIRN_RESEAL_RULING": "ff0abcd654a8",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
           "CAIRN_USER": "836de6cab5e5"
@@ -57,8 +57,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-055867ed8897",
-      "source_fingerprint": "75d86b1b5cf53659859fe8cabe726ef3a097ebd5f432716401275a2fc9a6e86b",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b4aad2128df9",
+      "source_fingerprint": "f80cee16a166722ea4752a5f2c0785b2e3aa596575192e032c24104f756590ce",
       "fingerprint_closure": [
         "cairn/devices/cairn/machines/ground_loop/__init__.py",
         "cairn/devices/cairn/machines/ground_loop/__main__.py",
@@ -67,16 +67,16 @@
         "cairn/devices/cairn/machines/ground_loop/proofs/test_stop_is_prompt.py"
       ],
       "reached": {
-        "cairn/devices/cairn": "03f41cf5faa2e12e0ede9b1c5ca1ee47c1b5880fb7b5213f6b5671d6c8a955ce",
-        "cairn/devices/tester": "8916bd00972dee18e02f7f81a9cb9d13080ccc28b659d27f62df2771730d7700",
-        "cairn/tools/base": "12e2385aa6e022451662326911f215a44b2af3ea2df088c732a73d22ce99a920",
+        "cairn/devices/cairn": "d5a92d04d7e1a229593d35a1098d002483280ccd49a78463da2f7ced4df97b71",
+        "cairn/devices/tester": "c9fa32091e3c50d1d0e5cbef25751953cffdc8c13697132763aa9552e3c83359",
+        "cairn/tools/base": "a09c5c146001c92698b1ebf7c3c7f17255e998108f48adf2ff2016d3f966cb08",
         "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
         "cairn/tools/windowless_spawn": "2ba2d3db8d1a49ac5134c4aa28765dde5eadac889d6d043425a955d4ccd8057a"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1673060-4m69xwro/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1755777-2ozr5m0o/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -85,26 +85,26 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 6218665393,
-          "disk_bytes": 6344716288,
-          "entries": 54244,
+          "bytes": 6218747648,
+          "disk_bytes": 6344826880,
+          "entries": 54256,
           "builds": 1,
-          "reuses": 3,
-          "refreshes": 3,
-          "last_refresh_bytes": 2398,
-          "last_refresh_s": 0.985
+          "reuses": 2,
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-055867ed8897/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b4aad2128df9/sealed"
       },
       "platform": "linux",
       "platforms": {
         "linux": {
           "verdict": "green",
-          "source_fingerprint": "75d86b1b5cf53659859fe8cabe726ef3a097ebd5f432716401275a2fc9a6e86b",
-          "date": "2026-12-27T13:37:20"
+          "source_fingerprint": "f80cee16a166722ea4752a5f2c0785b2e3aa596575192e032c24104f756590ce",
+          "date": "2026-12-27T15:52:39"
         }
       }
     },

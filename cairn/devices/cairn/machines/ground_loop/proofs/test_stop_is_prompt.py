@@ -69,8 +69,9 @@ BOUND_S = CADENCE_S / 2
 FIXTURE_CADENCE_S = 3.0
 _FLAG_TOOTH = "COMMAND_EXIT in the sleep stops the loop inside one cadence, one beat and a margin"
 
+# A literal, not _FLAG_TOOTH: the coverage check reads PROVES as a literal (the reseal refused the name).
 PROVES = {
-    "68e133b509f8": {"1": _FLAG_TOOTH},
+    "68e133b509f8": {"1": "COMMAND_EXIT in the sleep stops the loop inside one cadence, one beat and a margin"},
 }
 
 

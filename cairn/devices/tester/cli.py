@@ -288,6 +288,14 @@ def _reseal_ladder(args) -> int:
     from cairn.devices.tester import reseal as door
 
     stale: list[dict] = []
+    ruling = args.ruling
+    landing = getattr(args, "landing_ticket", None)
+    if landing and not ruling:
+        # THE LANDING TICKET (1515f3b2ee29): admitted, it is the ruling; refused, it carries
+        # nothing and says so, and rung 4 refuses as it would have. An explicit --ruling wins.
+        ruling, why = door.landing_ruling(landing)
+        if ruling is None:
+            print(f"reseal: CAIRN_RESEAL_RULING={landing} not carried: {why}")
     named_by = getattr(args, "named_by", None)
     if named_by:
         # A TICKET NAMES ITS REDS (a52f0742edda): the reds whose tail carries an identifier the
@@ -330,7 +338,7 @@ def _reseal_ladder(args) -> int:
     print(f"reseal: {scope} — running each and disposing of what it measures.")
     # NAMED TARGETS ALWAYS RUN. No targets is the hook, and the hook is the automatic
     # caller Law 1 is about; a hand that types a proof name is asking for that proof.
-    outcome = door.reseal_all(proofs, ruling_id=args.ruling, timeout=args.timeout,
+    outcome = door.reseal_all(proofs, ruling_id=ruling, timeout=args.timeout,
                               skip_settled=not (args.targets or named_by), index_only=bool(args.stage))
     for r in outcome["results"]:
         if r["outcome"] == "unchanged":
@@ -693,6 +701,13 @@ def main(argv: list[str] | None = None) -> int:
         help="run the four-rung ladder over the proofs a staged change touched (or over "
              "the named targets): rerun, reseal a green, bound the repair to the proof "
              "file's hash, file one trouble per component, refuse a moved proof without a ruling",
+    )
+    ap.add_argument(
+        "--landing-ticket",
+        metavar="ID",
+        help="the pre-commit hook's carrier for CAIRN_RESEAL_RULING (ticket 1515f3b2ee29): taken "
+             "as the --reseal ruling only when it is one ticket id standing at BUILDME or FIXME; "
+             "anything else carries nothing. An explicit --ruling wins",
     )
     ap.add_argument(
         "--ruling",

@@ -41,7 +41,14 @@ cd "$REPO" || exit 0
 if [ -f "$REPO/cairn/tools/artifact/artifact.py" ]; then
   PYTHONPATH="$REPO${PYTHONPATH:+:$PYTHONPATH}" "$PY" -m cairn.tools.artifact check "$REPO" || exit 2
 fi
-"$PY" -m cairn.devices.tester.cli --reseal --stage || true
+# THE LANDING TICKET RIDES ALONG (ticket 1515f3b2ee29). A land that moves a proof under an open
+# red ladder was refused at rung 4 and paid a hand reseal. The landing hand names its ticket in
+# CAIRN_RESEAL_RULING; the reseal takes it as the ruling only when it is one ticket id standing
+# at BUILDME or FIXME (reseal.landing_ruling), and rung4_refusal still judges it. Unset or
+# empty, the call is exactly as before: there is no default id.
+LANDING=()
+[ -n "${CAIRN_RESEAL_RULING:-}" ] && LANDING=(--landing-ticket "$CAIRN_RESEAL_RULING")
+"$PY" -m cairn.devices.tester.cli --reseal --stage "${LANDING[@]}" || true
 # THE SEALS IT STAGED ride this commit (2026-09-30). Only a seal whose whole closure matches
 # the index is staged, so the committed seal describes the committed tree; the journal goes
 # with them, and the artifact question is asked again over the new index — blocking, as above.

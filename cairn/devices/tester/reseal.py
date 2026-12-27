@@ -747,6 +747,41 @@ def _ticket_refusal(proof: Path, tids, ladder: dict, *, tickets_dir=None) -> str
     return None
 
 
+_LANDING_CURSORS = ("BUILDME", "FIXME")
+
+
+def landing_ruling(value: str | None, *, tickets_dir=None) -> tuple[str | None, str | None]:
+    """``(id, None)`` when ``value`` names the ticket a land is landing; else ``(None, why)``.
+
+    THE COMMIT'S RESEAL CARRIES THE LANDING TICKET (ticket 1515f3b2ee29). The pre-commit hook
+    hands on what the landing hand put in CAIRN_RESEAL_RULING. A land happens at BUILDME or
+    FIXME, so only one 12-hex ticket id whose cursor stands at one of those is carried: a stale
+    export naming a ticket that has moved on is refused, and so is anything a hand must type
+    itself (a question, a legacy ruling, a union). This is admission only. rung4_refusal still
+    judges the id that arrives, so a carried ticket admits a change only if the proof names it
+    and every commit that moved the proof since the bound leads with it."""
+    from cairn.tools.base.ticket_file import find_ticket, read_ticket
+    from cairn.tools.base.workflow_grammar import parse_workflow
+
+    tid = (value or "").strip()
+    if not tid:
+        return None, "empty"
+    if not _TICKET_ID.fullmatch(tid):
+        return None, (f"{tid!r} is not one ticket id; a question, a ruling or a union is given "
+                      f"by hand with --ruling")
+    plan = find_ticket(tid, tickets_dir)
+    if plan is None:
+        return None, f"no ticket {tid} resolves"
+    try:
+        here = parse_workflow(str(read_ticket(plan).get("workflow_and_state") or "")).here
+    except Exception as exc:  # noqa: BLE001 — an unreadable cursor carries nothing (Law 7: said)
+        return None, f"ticket {tid}'s cursor does not parse: {type(exc).__name__}: {exc}"
+    if here not in _LANDING_CURSORS:
+        return None, (f"ticket {tid} stands at {here}, and a land happens at "
+                      f"{' or '.join(_LANDING_CURSORS)}")
+    return tid, None
+
+
 def rung4_refusal(proof_path, ruling_id: str | None, *, tickets_dir=None) -> str | None:
     """``None`` when rung 4 lets a seal land on this proof; else the refusal, naming the proof.
 

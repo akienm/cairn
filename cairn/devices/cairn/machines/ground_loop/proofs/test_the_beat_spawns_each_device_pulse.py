@@ -33,6 +33,9 @@ if str(_REPO) not in sys.path:
 from cairn.tools.scratch.scratch import scratch_dir  # noqa: E402
 
 PROVES = {
+    "12df055f9830": {
+        "1": "test_the_teardown_ends_each_spawn_where_killpg_does_not_exist",
+    },
     "81eb3e46aed9": {
         "1": "test_alphas_pulse_runs_on_every_beat",
         "2": "test_the_beat_does_not_wait_on_a_sleeping_pulse",
@@ -48,6 +51,28 @@ _PULSES = {
     "beta": "import time\ntime.sleep(30)\n",
     "gamma": "raise RuntimeError('gamma pulse raises on purpose')\n",
 }
+
+
+def _end_spawned(records: dict) -> None:
+    """End every pulse the beats spawned (ticket 12df055f9830).
+
+    os.killpg and signal.SIGKILL do not exist on win32, and their AttributeError is not an
+    OSError: the old inline teardown raised out of the module fixture there, so all five teeth
+    errored together (measured red on akienlivingroom 2026-12-25; reproduced on Linux 2026-12-27
+    with both names deleted: 5 errors, against 5 passed). On POSIX a pulse leads its own session,
+    so its group is killed; elsewhere os.kill(pid, SIGTERM) is TerminateProcess."""
+    for state in records.values():
+        for entry in state.get("spawned") or []:
+            pid = entry.get("pid") if isinstance(entry, dict) else None
+            if not isinstance(pid, int):
+                continue
+            try:
+                if hasattr(os, "killpg") and hasattr(signal, "SIGKILL"):
+                    os.killpg(pid, signal.SIGKILL)
+                else:
+                    os.kill(pid, signal.SIGTERM)
+            except OSError:
+                pass
 
 
 @pytest.fixture(scope="module")
@@ -97,14 +122,7 @@ def run():
         if proc.poll() is None:
             proc.kill()
             proc.wait(timeout=30)
-        for state in records.values():
-            for entry in state.get("spawned") or []:
-                pid = entry.get("pid") if isinstance(entry, dict) else None
-                if isinstance(pid, int):
-                    try:
-                        os.killpg(pid, signal.SIGKILL)
-                    except OSError:
-                        pass
+        _end_spawned(records)
     pids = marker.read_text(encoding="utf-8").split() if marker.exists() else []
     return {"records": records, "pids": pids, "class_root": class_root,
             "advance_s": (beat3_at - first_seen) if beat3_at and first_seen else None,
@@ -171,3 +189,20 @@ def test_a_raising_pulse_does_not_stop_the_next_beats_spawns(run):
 if __name__ == "__main__":
     from cairn.tools.proof_coverage.proof_coverage import print_teeth_main
     raise SystemExit(print_teeth_main(__file__))
+
+
+def test_the_teardown_ends_each_spawn_where_killpg_does_not_exist(monkeypatch):
+    """The fixture's teardown runs on a platform without os.killpg or signal.SIGKILL (win32)
+    and still ends the spawn it names (ticket 12df055f9830). A teardown that reaches for either
+    name raises AttributeError here; one that swallows the lack leaves the child alive."""
+    child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)"])
+    try:
+        monkeypatch.delattr(os, "killpg", raising=False)
+        monkeypatch.delattr(signal, "SIGKILL", raising=False)
+        _end_spawned({1: {"spawned": [{"device": "beta", "pid": child.pid}]}})
+        child.wait(timeout=10)
+    finally:
+        if child.poll() is None:
+            child.kill()
+            child.wait(timeout=10)
+    assert child.returncode is not None, "the teardown left the spawn running"

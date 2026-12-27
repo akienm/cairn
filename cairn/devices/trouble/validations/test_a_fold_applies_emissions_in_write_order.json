@@ -2,21 +2,21 @@
   {
     "claim": "proof test_a_fold_applies_emissions_in_write_order.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-27T11:30:03",
+    "date": "2026-12-27T11:32:35",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.256,
-      "stdout_tail": "  FAIL  a_raise_after_a_clear_leaves_the_trouble_standing\n        {\"live\": []}\n  FAIL  write_order_holds_across_two_sources\n        {\"live\": []}\n  FAIL  a_refused_emission_stops_the_fold_at_its_stamp\n        {\"live\": [\"elsewhere\"], \"clear_marks\": {\"a_fixture_source/0::clear_trouble\": \"20261227.182959.457877._Fixture.clear_trouble.json\"}}\n\nRED — 3 failure(s)\n  - a_raise_after_a_clear_leaves_the_trouble_standing\n  - write_order_holds_across_two_sources\n  - a_refused_emission_stops_the_fold_at_its_stamp",
+      "returncode": 0,
+      "wall_s": 0.297,
+      "stdout_tail": "  PASS  a_raise_after_a_clear_leaves_the_trouble_standing\n        {\"live\": [\"rcr\"]}\n  PASS  write_order_holds_across_two_sources\n        {\"live\": [\"split\"]}\n  PASS  a_refused_emission_stops_the_fold_at_its_stamp\n        {\"live\": [\"elsewhere\", \"held\"], \"clear_marks\": {}}\n\nGREEN",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "a_raise_after_a_clear_leaves_the_trouble_standing",
         "write_order_holds_across_two_sources",
         "a_refused_emission_stops_the_fold_at_its_stamp"
       ],
-      "test": "test-c5c1b6da83e8",
+      "teeth_red": [],
+      "test": "test-e07c0f6fde22",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -35,7 +35,7 @@
           }
         }
       },
-      "snapshot_s": 192.394,
+      "snapshot_s": 47.49,
       "conditions": {
         "proof": "ce488a45d410dec0721c8bd7ea983dc2a61ad6b9b3a459f08d78aba74c623c2e",
         "fixtures": null,
@@ -54,14 +54,14 @@
       },
       "killed": [
         {
-          "pid": 1609863,
+          "pid": 1612960,
           "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
           "signal": "TERM"
         }
       ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c5c1b6da83e8",
-      "source_fingerprint": "2f7831513c17ee3864f31ae52147ce2249302e8367fc9d070c838388544f27a5",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e07c0f6fde22",
+      "source_fingerprint": "212cb3027ec3cf3829d60ced2d922d0e972f99e5e53d76a401543bb83be31b65",
       "fingerprint_closure": [
         "cairn/devices/trouble/__init__.py",
         "cairn/devices/trouble/proofs/test_a_fold_applies_emissions_in_write_order.py",
@@ -85,7 +85,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1609680-semn33yu/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1612895-g005khq3/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 4,
@@ -99,7 +99,7 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 6218619308,
+          "bytes": 6218620282,
           "disk_bytes": 6344638464,
           "entries": 54229,
           "builds": 1,
@@ -111,16 +111,27 @@
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c5c1b6da83e8/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e07c0f6fde22/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "ce488a45d410dec0721c8bd7ea983dc2a61ad6b9b3a459f08d78aba74c623c2e",
         "opened": "2026-12-27T11:30:03",
         "last_red": "2026-12-27T11:30:03",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-trouble-proofs-test-a-fold-applies-emissions-in-write-order",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-27T11:32:35",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "ce488a45d410dec0721c8bd7ea983dc2a61ad6b9b3a459f08d78aba74c623c2e"
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "212cb3027ec3cf3829d60ced2d922d0e972f99e5e53d76a401543bb83be31b65",
+          "date": "2026-12-27T11:32:35"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

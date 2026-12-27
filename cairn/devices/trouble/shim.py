@@ -189,7 +189,8 @@ class TroubleShim(BaseShim):
         be able to say so (Law 7).
 
         A refusal on ONE emission does not stop the batch, and does not advance the
-        watermark past itself either. The alternative — skip it and move on — would make
+        watermark past itself either: its source stops at its stamp, every gate of it, and
+        every other source folds on (ticket 68491904e999). The alternative — skip it and move on — would make
         an unreadable raise a silently dropped fault, in the lane whose entire purpose is
         that nothing fails silently."""
         # The lock is taken BEFORE the device starts: starting it reads ``introspect()``,
@@ -217,6 +218,14 @@ class TroubleShim(BaseShim):
                           + marks["__unreadable__"]}]}
         folded: list[dict] = []
         refused: list[dict] = []
+        # ONE MERGED WALK, IN WRITE ORDER (ticket 68491904e999). The walk went source by
+        # source and, inside each, gate by gate, so every pending raise folded before every
+        # pending clear. Measured 2026-12-27: f0e7f3a6fe28's unqueued trouble was emitted
+        # raise, clear, raise over nine minutes, folded in one read as raise, raise, clear,
+        # and the store said CLEARED while its last true event was a raise. Names lead with
+        # their UTC microsecond stamp (73c9d3093973), so sorting every pending name across
+        # sources and gates by that stamp is write order; the watermarks are unchanged.
+        pending: list[tuple[str, str, str, Path, str, str]] = []
         for source in self._source_dirs():
             key = f"{source.parent.name}/{source.name}"
             # ONE LISTING PER SOURCE, split by gate suffix. A read now drains (3c62020b0d88),
@@ -232,19 +241,28 @@ class TroubleShim(BaseShim):
                 mark_key = key if gate == RAISE_GATE else f"{key}::{gate}"
                 high = marks.get(mark_key, "")
                 suffix = f".{gate}.json"
-                names = sorted(n for n in listing if n.endswith(suffix) and n > high)
-                for name in names:
-                    if name <= high:
-                        continue
-                    try:
-                        record = json.loads((source / name).read_text(encoding="utf-8"))
-                        outcome = self._fold(gate, record, name)
-                    except Exception as exc:  # noqa: BLE001 — one bad emission cannot stop the batch
-                        refused.append({"emission": f"{key}/{name}",
-                                        "error": f"{type(exc).__name__}: {exc}"})
-                        break  # the watermark stops HERE; this fault is not skipped past
-                    folded.append({"emission": f"{key}/{name}", **outcome})
-                    marks[mark_key] = name
+                pending.extend((n, key, gate, source, mark_key, high)
+                               for n in listing if n.endswith(suffix) and n > high)
+        pending.sort(key=lambda e: (e[0], e[1]))
+        stopped: set[str] = set()
+        for name, key, gate, source, mark_key, _high in pending:
+            if key in stopped:
+                continue
+            try:
+                record = json.loads((source / name).read_text(encoding="utf-8"))
+                outcome = self._fold(gate, record, name)
+            except Exception as exc:  # noqa: BLE001 — one bad emission cannot stop the batch
+                refused.append({"emission": f"{key}/{name}",
+                                "error": f"{type(exc).__name__}: {exc}"})
+                # THE SOURCE STOPS HERE, EVERY GATE OF IT: this fault is not skipped past,
+                # and nothing this source wrote after it folds ahead of it. Other sources
+                # keep folding, so one unreadable file never wedges the whole lane.
+                # RESIDUE: B's newer emissions for a pointer fold while A is stopped, so A's
+                # older ones fold after them once its bad file is fixed (68491904e999).
+                stopped.add(key)
+                continue
+            folded.append({"emission": f"{key}/{name}", **outcome})
+            marks[mark_key] = name
         self._watermarks = marks
         if folded:
             self._save_watermarks()

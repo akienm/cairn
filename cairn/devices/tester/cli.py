@@ -407,6 +407,23 @@ def _print_stale(stale: list[dict]) -> None:
               f"{', '.join(names[:3])}{' …' if len(names) > 3 else ''})")
 
 
+def _retire_healed_run() -> int:
+    """The backlog sweep (ticket 5df82631b2f6): the predicate the reseal fires on each green,
+    once over every open tester red ticket. The printed list is the operator notice
+    (outline 9.4.2.3.9; the orchestrator's answer 2026-12-26, carried as a hypothesis)."""
+    from cairn.devices.tester import red_tickets
+    from cairn.tools.base import ticket_file as tf
+    ids = red_tickets.retire_healed()
+    tickets = red_tickets.ROOTS["tickets"]
+    for tid in ids:
+        hits = tf.plans_of(tid, tickets) if tickets is not None else tf.plans_of(tid)
+        doc = tf.read_ticket(hits[0]) if len(hits) == 1 else {}
+        print(f"  RETIRED {tid}  {(doc.get('fixes') or ['?'])[0]}  superseded_by "
+              f"{doc.get('superseded_by')}")
+    print(f"retire-healed: {len(ids)} retired.")
+    return 0
+
+
 def _reseal_hook_admin(args) -> int:
     """Install or verify the pre-commit hook — the host-seam's apply and its re-runnable
     verify, at the same address as the door they fire (Law 5)."""
@@ -692,6 +709,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--stage", action="store_true",
                     help="with --reseal: git-add each seal whose whole closure matches the "
                          "index, plus the artifact journal (the pre-commit hook passes this)")
+    ap.add_argument("--retire-healed", action="store_true", dest="retire_healed",
+                    help="retire every open tester red ticket whose proof has healed: latest "
+                         "seal green, reading proven, sealed after the cast, every named tooth "
+                         "green (ticket 5df82631b2f6); prints each retired id")
     ap.add_argument("--reseal-install", action="store_true",
                     help="install the reseal door's git pre-commit hook (idempotent; "
                          "refuses to overwrite a hook that is not this one)")
@@ -735,6 +756,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.reseal_install or args.reseal_verify:
         return _reseal_hook_admin(args)
+
+    if args.retire_healed:
+        return _retire_healed_run()
 
     if args.reseal:
         return _reseal_run(args)

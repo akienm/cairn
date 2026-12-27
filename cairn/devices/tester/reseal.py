@@ -814,6 +814,23 @@ def carry_ladder(record: dict, proof_path, ladder: dict, *, ruling_id: str | Non
     return sealed
 
 
+_RUN_INDEX: dict = {}   # reseal_all's open red-ticket index for the run (ticket 5df82631b2f6)
+
+
+def _retire_a_heal(rel: str) -> list[str] | None:
+    """Retire the open tester red tickets this green heals (ticket 5df82631b2f6); the ids, or
+    None when the retire raised. A failure prints one line and never changes the reseal's
+    outcome: the seal is the measurement, the retirement only follows it (Law 7: loud)."""
+    from cairn.devices.tester import red_tickets
+    try:
+        if _RUN_INDEX.get("index") is not None:   # a reseal_all run: one scan for the whole run
+            return red_tickets.retire_healed(rel, index=_RUN_INDEX["index"])
+        return red_tickets.retire_healed(rel)
+    except Exception as exc:  # noqa: BLE001 — loud, and the reseal's outcome stands
+        print(f"reseal: retire_healed {rel} failed: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return None
+
+
 def _clear_a_raise_a_green_settles(proof: Path, rel: str, raiser, trouble_root=None) -> str | None:
     """Clear ``proof``'s seal-red when it stands live at the holder; the cleared identity or None.
 
@@ -895,7 +912,7 @@ def reseal(proof_path, *, ruling_id: str | None = None, tester=None, raiser=None
     if before["proven"] and not rerun_proven:
         cleared = _clear_a_raise_a_green_settles(proof, rel, raiser, trouble_root)
         return {"proof": rel, "outcome": "unchanged", "rung": 1, "ran": False,
-                "cleared": cleared,
+                "cleared": cleared, "retired": _retire_a_heal(rel),
                 "why": before["why"] + (f" — cleared the standing {cleared}" if cleared else "")}
 
     # THE COMMIT IS WHAT IS MEASURED (ticket 42075a49c121): under the hook (index_only), a
@@ -1114,7 +1131,9 @@ def reseal(proof_path, *, ruling_id: str | None = None, tester=None, raiser=None
                 _RAISED_THIS_RUN.discard(identity)
             except Exception:  # noqa: BLE001 — a lane we cannot reach leaves the trouble standing
                 pass           #   (loud and wrong beats quiet and wrong; Law 7)
+        retired = _retire_a_heal(rel)
         return {"proof": rel, "outcome": "resealed" if ladder or before["seal"] else "sealed",
+                "retired": retired,
                 "rung": 4 if ruling_id else (2 if ladder else 1), "ran": True,
                 "ruling": ruling_id, "ladder_closed": bool(ladder),
                 "still_unreproduced": still, "over_budget": evidence.get("over_budget"),
@@ -1339,6 +1358,29 @@ def reseal_all(proofs, *, ruling_id: str | None = None, tester=None, raiser=None
             gone = {id(m) for m in cycle.members}
             proofs = [p for p in proofs if id(p) not in gone]
     written = set()   # the seals this run wrote, so a later proof's hold does not count them (c51bda971407)
+    _RUN_INDEX["index"] = _open_index_or_none()
+    try:
+        return _reseal_each(proofs, results, refusals, written, ruling_id=ruling_id, tester=tester,
+                            raiser=raiser, skip_settled=skip_settled, timeout=timeout,
+                            index_only=index_only, trouble_root=trouble_root,
+                            rerun_proven=rerun_proven)
+    finally:
+        _RUN_INDEX.pop("index", None)
+
+
+def _open_index_or_none():
+    """The run's open red-ticket index, or None (each proof then scans for itself): loud, and
+    never the reason a reseal run fails."""
+    from cairn.devices.tester import red_tickets
+    try:
+        return red_tickets.open_index()
+    except Exception as exc:  # noqa: BLE001
+        print(f"reseal: open red-ticket index failed: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return None
+
+
+def _reseal_each(proofs, results, refusals, written, *, ruling_id, tester, raiser, skip_settled,
+                 timeout, index_only, trouble_root, rerun_proven) -> dict:
     for proof in proofs:
         try:
             before = hollow_tickets(proof)

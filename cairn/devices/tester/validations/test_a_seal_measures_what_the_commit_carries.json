@@ -2,13 +2,13 @@
   {
     "claim": "proof test_a_seal_measures_what_the_commit_carries.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-26T16:13:45",
+    "date": "2026-12-26T17:57:31",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 5.14,
-      "stdout_tail": ".\n  ok   test_a_proof_whose_closure_is_dirty_against_the_index_is_held_and_never_run\n.\n  ok   test_the_same_proof_runs_once_the_commit_carries_its_closure\n.\n  ok   test_the_stage_lists_a_held_result_and_a_manual_reseal_still_runs\n.\n  ok   test_the_hook_path_passes_index_only\n.\n  ok   test_a_linked_worktree_commit_does_not_hold_a_proof_whose_closure_is_unmodified\n.\n  ok   test_a_linked_worktree_holds_a_closure_file_with_an_unstaged_change_and_names_only_it\n                                                                   [100%]\n6 passed in 4.71s",
+      "wall_s": 5.18,
+      "stdout_tail": ".\n  ok   test_a_proof_whose_closure_is_dirty_against_the_index_is_held_and_never_run\n.\n  ok   test_the_same_proof_runs_once_the_commit_carries_its_closure\n.\n  ok   test_the_stage_lists_a_held_result_and_a_manual_reseal_still_runs\n.\n  ok   test_the_hook_path_passes_index_only\n.\n  ok   test_a_linked_worktree_commit_does_not_hold_a_proof_whose_closure_is_unmodified\n.\n  ok   test_a_linked_worktree_holds_a_closure_file_with_an_unstaged_change_and_names_only_it\n                                                                   [100%]\n6 passed in 4.72s",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_proof_whose_closure_is_dirty_against_the_index_is_held_and_never_run",
@@ -19,7 +19,7 @@
         "test_a_linked_worktree_holds_a_closure_file_with_an_unstaged_change_and_names_only_it"
       ],
       "teeth_red": [],
-      "test": "test-4a02cc7c5f23",
+      "test": "test-ad52ae94c1bc",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -38,7 +38,7 @@
           }
         }
       },
-      "snapshot_s": 8.464,
+      "snapshot_s": 10.099,
       "conditions": {
         "proof": "5284f025bb4841e1f7759fb957651283b1f556ba36cc1a993b96edb417a0870e",
         "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
@@ -57,8 +57,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-4a02cc7c5f23",
-      "source_fingerprint": "581881c265a454a4c2a0a8cd62a6ea3b10b77a768444fe734c37587c6bf99637",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-ad52ae94c1bc",
+      "source_fingerprint": "f6d41a842cb61c96fc62cccbcb8b8007f0cb5595c796c4764759d73e05bc8760",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/cli.py",
@@ -68,6 +68,7 @@
         "cairn/devices/tester/notices.py",
         "cairn/devices/tester/proofs/test_a_seal_measures_what_the_commit_carries.py",
         "cairn/devices/tester/reach/sitecustomize.py",
+        "cairn/devices/tester/red_tickets.py",
         "cairn/devices/tester/reseal.py",
         "cairn/devices/tester/runs.py",
         "cairn/devices/tester/scratch_sweep.py",
@@ -83,6 +84,8 @@
         "cairn/tools/artifact": "077f94451f715d6e9517f016a7c76e5cecbc380ad853384de73a841bc654ae55",
         "cairn/tools/base": "12e2385aa6e022451662326911f215a44b2af3ea2df088c732a73d22ce99a920",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
+        "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
+        "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
         "cairn/tools/proof_coverage": "1843d777ded120af0f2ec4534dbf5bfc3edc60cc924c7ac05aa58ab88567f400",
         "cairn/tools/proof_discovery": "df3d5e971e360eff7d3e9a61ec60660b40c984af77e09bb0c3c131b3f297a3f3",
         "cairn/tools/scratch": "0b9688e9dcb939c267b8a3af50673ddc3e5ac1af0956598b08e70b49b915c195",
@@ -93,7 +96,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1209163-qtmzz_uj/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1262919-832u2823/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -102,26 +105,26 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 6218140313,
-          "disk_bytes": 6343974912,
-          "entries": 54153,
+          "bytes": 6218194364,
+          "disk_bytes": 6344048640,
+          "entries": 54160,
           "builds": 1,
-          "reuses": 15,
-          "refreshes": 10,
+          "reuses": 23,
+          "refreshes": 13,
           "last_refresh_bytes": 2401,
-          "last_refresh_s": 1.061
+          "last_refresh_s": 0.995
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-4a02cc7c5f23/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-ad52ae94c1bc/sealed"
       },
       "platform": "linux",
       "platforms": {
         "linux": {
           "verdict": "green",
-          "source_fingerprint": "581881c265a454a4c2a0a8cd62a6ea3b10b77a768444fe734c37587c6bf99637",
-          "date": "2026-12-26T16:13:45"
+          "source_fingerprint": "f6d41a842cb61c96fc62cccbcb8b8007f0cb5595c796c4764759d73e05bc8760",
+          "date": "2026-12-26T17:57:31"
         }
       }
     },

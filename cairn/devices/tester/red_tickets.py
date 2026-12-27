@@ -515,3 +515,192 @@ def ticket_what_is_new(results, *, scan_orphans: bool = False, repo_root=None,
         for plan, _ in cast:   # in sequence: one read at a time (ticket a5be53f269ac)
             _outline_check(plan, repo, top)
     return [plan for plan, _ in cast]
+
+
+# ── RETIRE THE HEALED (ticket 5df82631b2f6) ──────────────────────────────────────────────
+# A red ticket the tester cast can never cross BUILDME once its proof is green (outline
+# 17.11.7.2: a fixit enters on a proof red on disk now), so a red fixed by other work left it
+# standing forever: 120 such stood at TICKETME on 2026-12-26, 119 over a green seal. The hand
+# that cast them retires them, to SUPERSEDED (Akien, CairnCommons/questions/open-bb5a0ceb8991.json:
+# "ANYTHING can be superceeded by proof something else works better"), superseded_by the seal.
+# GREEN IS NOT ENOUGH: a coin-toss proof goes green by luck, and 12df055f9830 and f6ec4176bad3
+# were cast red AFTER their green seal. So four clauses, all required. A lucky green still
+# costs nothing lost: carried() counts only open tickets, so the next red re-casts (9.4.2.3.7.5).
+# The write goes through codemother's commons client only. Not cross(): that journals into the
+# owning component's history.json (44 components), and these tickets had no voyage under way
+# in any of them (orchestrator, 2026-12-26, Law 5).
+RED_TITLE = "the red proof "
+
+
+def _named_teeth(doc: dict, rel: str) -> set[str]:
+    """The teeth a red ticket named red: keys ``red:<rel>::<name>`` in its measured[].how. The
+    whole-file key (``*``, or the proof's own stem) is the file, which the green verdict covers."""
+    import re
+    pat = re.compile(r"red:" + re.escape(rel) + r"::([^,\s]+)")
+    names = set()
+    for m in doc.get("measured") or []:
+        if isinstance(m, dict):
+            names |= set(pat.findall(str(m.get("how", ""))))
+    return names - {"*", Path(rel).stem}
+
+
+def _local(stamp: str):
+    """``stamp`` as an aware local datetime, or None. A naive stamp is this box's local time
+    (device.py and quorum.py seal naive, tester/cli.py seals UTC; the reseal hook runs on the box
+    that wrote the seal)."""
+    from datetime import datetime
+    try:
+        dt = datetime.fromisoformat(stamp)
+    except (TypeError, ValueError):
+        return None
+    return dt.astimezone()
+
+
+def _sealed_after_cast(seal_date: str, cast: str, cast_at: str | None = None) -> tuple[bool, str]:
+    """(the seal follows the cast?, why not). ``cast`` is the ticket's date-only stamp;
+    ``cast_at`` is the cast's full time from the journal's cast line, when one is on record.
+    A seal on the cast day qualifies only after a known cast time: where only the day is known,
+    a same-day seal does NOT qualify (12df055f9830's case on its own day, orchestrator ruling
+    2026-12-26)."""
+    seal = _local(seal_date)
+    seal_day = seal.date().isoformat() if seal else seal_date[:10]
+    day = cast[:10]
+    if seal_day < day:
+        return False, f"predates the ticket's cast ({cast})"
+    if seal_day > day:
+        return True, ""
+    at = _local(cast_at) if cast_at else None
+    if at is None or seal is None:
+        return False, f"falls on the cast day ({day}) and the cast's time is not on record"
+    if seal <= at:
+        return False, f"precedes the ticket's cast on the same day ({cast_at})"
+    return True, ""
+
+
+def healed(doc: dict, repo: Path, rel: str | None = None,
+           cast_at: str | None = None) -> tuple[bool, str]:
+    """(retire?, why) for one open tester red ticket over ``repo``'s seal of its proof.
+    ``cast_at`` is the cast's full time when the journal holds its cast line (``_cast_times``)."""
+    from cairn.tools.validation_store.validation_store import read_validations, standing
+    rel = rel or _carried_rel(str((doc.get("fixes") or [""])[0]), repo)
+    proof = repo / rel
+    if not proof.is_file():
+        return False, f"{rel} is gone: the orphan path's, not a heal"
+    seals = [s for s in read_validations(str(proof)) if isinstance(s, dict)]
+    if not seals or seals[-1].get("verdict") != "green":
+        return False, f"{rel}'s latest seal is not green"
+    seal = seals[-1]
+    try:
+        st = standing(str(proof))
+    except Exception as exc:  # noqa: BLE001 — an unreadable standing is not proven
+        return False, f"{rel}'s standing could not be read: {exc}"
+    if not st.get("proven"):
+        return False, f"{rel} does not read proven: {st.get('why')}"
+    after, why = _sealed_after_cast(str(seal.get("date") or ""),
+                                    str(doc.get("cast") or doc.get("date") or ""), cast_at)
+    if not after:
+        return False, f"{rel}'s green seal ({seal.get('date')}) {why}"
+    green = set((seal.get("evidence") or {}).get("teeth_green") or [])
+    missing = sorted(_named_teeth(doc, rel) - green)
+    if missing:
+        return False, f"{rel}'s seal does not cover the named teeth {', '.join(missing)}"
+    return True, f"{rel} sealed green {seal.get('date')}, reads proven, every named tooth green"
+
+
+def _open_red_tickets(tickets_dir, repo: Path):
+    """(plan, doc, rel) for each open tester red ticket; the filename prefilter keeps it cheap."""
+    from cairn.tools.base import ticket_file as tf
+    from cairn.tools.base.workflow_grammar import is_terminal, parse_workflow
+    for plan in tf.plans(tickets_dir if tickets_dir is not None else ROOTS["tickets"]):
+        if "-the-red-proof-" not in plan.name:
+            continue
+        try:
+            doc = tf.read_ticket(plan)
+            if is_terminal(parse_workflow(str(doc.get("workflow_and_state") or "")).here):
+                continue
+        except Exception:  # noqa: BLE001 — an unreadable ticket is not retired
+            continue
+        fixes = doc.get("fixes") or []
+        if str(doc.get("title", "")).startswith(RED_TITLE) and fixes and isinstance(fixes[0], str):
+            yield plan, doc, _carried_rel(fixes[0], repo)
+
+
+def _cast_times(commons_root: Path) -> dict[str, str]:
+    """``tickets/<plan>`` -> the ``at`` of its journal cast line (``sha_before`` absent), for
+    each plan the journal index still holds that way. The index keeps one newest line per
+    path, so a ticket edited since its cast is not here and reads by its day alone."""
+    try:
+        from cairn.tools.artifact import artifact as door
+        entries = door.read_journal(Path(commons_root))
+    except Exception:  # noqa: BLE001 — no journal: every cast reads by its day alone
+        return {}
+    return {e["path"]: str(e.get("at") or "") for e in entries
+            if isinstance(e.get("path"), str) and e.get("sha_before") == "absent" and e.get("at")}
+
+
+def open_index(tickets_dir=None, repo=None) -> dict:
+    """One pass over the store's red-proof plans: ``{"open": {rel: [(plan, doc, rel)]},
+    "counts": {rel: n}, "commons": <root>, "cast_at": None}``. A reseal run builds it once and
+    hands it to every per-proof ``retire_healed`` (measured 2026-12-26: a scan per proof cost
+    7.53 s over the 145 tester proofs)."""
+    from cairn.tools.base import ticket_file as tf
+    repo = _repo(repo)
+    tickets_dir = Path(tickets_dir if tickets_dir is not None else ROOTS["tickets"])
+    counts: dict[str, int] = {}
+    for plan in tf.plans(tickets_dir):
+        if "-the-red-proof-" in plan.name:
+            try:
+                fx = tf.read_ticket(plan).get("fixes") or []
+            except Exception:  # noqa: BLE001
+                continue
+            for x in fx:
+                if isinstance(x, str):
+                    k = _carried_rel(x, repo)
+                    counts[k] = counts.get(k, 0) + 1
+    open_: dict[str, list] = {}
+    for x in _open_red_tickets(tickets_dir, repo):
+        open_.setdefault(x[2], []).append(x)
+    return {"open": open_, "counts": counts, "commons": tickets_dir.parent, "cast_at": None,
+            "repo": repo, "tickets": tickets_dir}
+
+
+def retire_healed(rel: str | None = None, *, repo=None, tickets_dir=None,
+                  index: dict | None = None) -> list[str]:
+    """Retire every open tester red ticket fixing ``rel`` (every proof when None) whose heal
+    holds; return the retired ids. Each lands through codemother's commons client. ``index``
+    is ``open_index``'s, built once per run; a retired ticket leaves it."""
+    from cairn.tools.base import ticket_file as tf
+    from cairn.tools.base.transitions import parse_workflow, render
+    from cairn.tools.validation_store.validation_store import read_validations
+    if index is None:
+        index = open_index(tickets_dir, repo)
+    repo = index["repo"]
+    if rel is None:
+        open_ = [x for xs in index["open"].values() for x in xs]
+    else:
+        open_ = list(index["open"].get(rel, ()))
+    if not open_:
+        return []
+    counts = index["counts"]
+    retired = []
+    for plan, doc, r in open_:
+        ok, why = healed(doc, repo, r)
+        if not ok and "the cast's time is not on record" in why:   # only then read the journal
+            if index["cast_at"] is None:
+                index["cast_at"] = _cast_times(index["commons"])
+            ok, why = healed(doc, repo, r,
+                             cast_at=index["cast_at"].get(f"tickets/{Path(plan).name}"))
+        if not ok:
+            continue
+        seal = [s for s in read_validations(str(repo / r)) if isinstance(s, dict)][-1]
+        vrel = Path(validations_path_for((repo / r).as_posix())).relative_to(repo).as_posix()
+        doc["workflow_and_state"] = render(parse_workflow(doc["workflow_and_state"]), "SUPERSEDED")
+        doc["superseded_by"] = f"{vrel}@{seal.get('date')}"
+        from cairn.devices.codemother.tools.commons_client import client
+        client.write_all(tf.rewrite_writes(plan, doc, verb="cast"),
+                         f"SUPERSEDED by the tester (ticket 5df82631b2f6): {why}; "
+                         f"superseded_by {doc['superseded_by']}; red-ticket count {counts.get(r, 1)} "
+                         f"on {r}. A recurrence re-casts (outline 9.4.2.3.7.5).")
+        retired.append(str(doc["id"]))
+        index["open"][r] = [x for x in index["open"].get(r, ()) if x[0] != plan]
+    return retired

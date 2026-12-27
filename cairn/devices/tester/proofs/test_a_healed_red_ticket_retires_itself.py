@@ -180,6 +180,53 @@ def test_a_red_ticket_whose_heal_is_not_proven_holds():
     with _not_proven():
         assert _retire(_REL, stale) in ([], ()), "a stale fingerprint retired"
     assert _bytes(stale, _HEALED) == before
+    _a_same_day_seal_before_the_cast_holds()
+
+
+def _cast_line(tickets: Path, tid: str, at: str) -> None:
+    """A journal cast line (``sha_before`` absent) for ``tid``'s plan in the scratch commons."""
+    import json
+    from cairn.tools.artifact import artifact as door
+    jp = door.journal_path(tickets.parent)
+    entry = {"at": at, "path": f"tickets/{_plan(tickets, tid).name}", "sha_before": "absent",
+             "sha_after": "fixture", "verb": "cast"}
+    with open(jp, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(entry, sort_keys=True) + "\n")
+
+
+def _same_day(tickets: Path, tid: str, cast_at_shift_h: float | None) -> Path:
+    """A variant cast on the seal's own local day; with a journal cast line ``shift`` hours from
+    the seal when ``cast_at_shift_h`` is given, else the day alone on record."""
+    from datetime import timedelta
+    from cairn.devices.tester import red_tickets
+    from cairn.tools.validation_store.validation_store import read_validations
+    seal = red_tickets._local(str(read_validations(str(_REPO_ROOT / _REL))[-1]["date"]))
+    day = seal.date().isoformat()
+    plan = _variant(tickets, tid, lambda d: d.update(cast=day, date=day))
+    if cast_at_shift_h is not None:
+        _cast_line(tickets, tid, (seal + timedelta(hours=cast_at_shift_h)).isoformat())
+    return plan
+
+
+def _a_same_day_seal_before_the_cast_holds():
+    """Outcome 2's same-day case (orchestrator rung 4, 2026-12-26): a seal on the cast day holds
+    when the day alone is on record, and when the journal's cast line is later than the seal;
+    the same seal against a cast line earlier that day retires, so the hold is the clause's."""
+    tickets = _store()
+    _same_day(tickets, "a0samedayd01", None)
+    _same_day(tickets, "a0samedayj01", +1)
+    for f in tickets.glob(f"{_HEALED}-*"):
+        f.unlink()
+    held = ("a0samedayd01", "a0samedayj01")
+    before = {t: _bytes(tickets, t) for t in held}
+    assert _retire(_REL, tickets) in ([], ()), "a same-day seal before the cast retired"
+    for t in held:
+        assert _bytes(tickets, t) == before[t], f"{t} changed"
+    control = _store()
+    _same_day(control, "a0samedayj02", -1)
+    for f in control.glob(f"{_HEALED}-*"):
+        f.unlink()
+    assert list(_retire(_REL, control)) == ["a0samedayj02"], "a seal after a same-day cast held"
 
 
 def test_a_green_reseal_retires_its_healed_ticket():

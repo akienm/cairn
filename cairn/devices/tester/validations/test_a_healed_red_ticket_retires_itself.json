@@ -1,0 +1,133 @@
+[
+  {
+    "claim": "proof test_a_healed_red_ticket_retires_itself.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-26T17:23:41",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.647,
+      "stdout_tail": "        if message:\n            self._print_message(message, _sys.stderr)\n>       _sys.exit(status)\nE       SystemExit: 2\n\n/usr/lib/python3.14/argparse.py:2784: SystemExit\n----------------------------- Captured stderr call -----------------------------\nusage: cairn test [-h] [--netns] [--seal] [--timeout TIMEOUT] [--exec COMMAND]\n                  [--hollow TICKET] [--proof PATH] [--revert-patch FILE]\n                  [--reseal] [--ruling ID] [--named-by TICKET] [--stage]\n                  [--reseal-install] [--reseal-verify] [--host-seam INTENTION]\n                  [-q]\n                  [targets ...]\ncairn test: error: unrecognized arguments: --retire-healed\n=========================== short test summary info ============================\nFAILED test_a_healed_red_ticket_retires_itself.py::test_a_healed_red_ticket_is_superseded_by_its_seal\nFAILED test_a_healed_red_ticket_retires_itself.py::test_a_red_ticket_whose_heal_is_not_proven_holds\nFAILED test_a_healed_red_ticket_retires_itself.py::test_a_green_reseal_retires_its_healed_ticket\nFAILED test_a_healed_red_ticket_retires_itself.py::test_the_sweep_prints_exactly_the_retired_ids\n4 failed in 0.21s",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "test_a_healed_red_ticket_is_superseded_by_its_seal",
+        "test_a_red_ticket_whose_heal_is_not_proven_holds",
+        "test_a_green_reseal_retires_its_healed_ticket",
+        "test_the_sweep_prints_exactly_the_retired_ids",
+        "test_a_healed_red_ticket_retires_itself"
+      ],
+      "test": "test-c370e01e7138",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "snapshot_s": 226.119,
+      "conditions": {
+        "proof": "f4329722b0792c29dc98ef99938e6e480537c42dadd01fa2a822c3fb68919b54",
+        "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 240,
+        "env": {
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c370e01e7138",
+      "source_fingerprint": "6787a280d9ea08bc3523edea40ff8b20add5cffea8c78ebbd0357265b6b05e22",
+      "fingerprint_closure": [
+        "cairn/devices/tester/__init__.py",
+        "cairn/devices/tester/cli.py",
+        "cairn/devices/tester/conditions.py",
+        "cairn/devices/tester/device.py",
+        "cairn/devices/tester/isolation.py",
+        "cairn/devices/tester/notices.py",
+        "cairn/devices/tester/proofs/test_a_healed_red_ticket_retires_itself.py",
+        "cairn/devices/tester/reach/sitecustomize.py",
+        "cairn/devices/tester/red_tickets.py",
+        "cairn/devices/tester/reseal.py",
+        "cairn/devices/tester/runs.py",
+        "cairn/devices/tester/scratch_sweep.py",
+        "cairn/devices/tester/working_bytes.py"
+      ],
+      "reached": {
+        "cairn/devices/codemother": "634c784814cf2d66084d3b81e8be3a5ba02057e463707d83f2968c71fa7d30ef",
+        "cairn/devices/codemother/tools/commons_client": "eec1438b4855bd6d3affbbe49b73915e4e2d6d0ff3ad71435f7b32ddec96c494",
+        "cairn/devices/system_rackmount": "71fcb70ce178ddf53492302a0892172cb961c1b87ce3b338daa67cfaefb1ed0b",
+        "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
+        "cairn/devices/trouble": "cfb4ffd8343b38f518c49ca686e8646df0bd14ccb5339401a58316ab17cde11f",
+        "cairn/devices/trouble/tools/store": "9d40f05cf900466122f50118dc7c57848139c4ee35262525d398382ede3c55b0",
+        "cairn/tools/base": "12e2385aa6e022451662326911f215a44b2af3ea2df088c732a73d22ce99a920",
+        "cairn/tools/commons_house": "47edd6725562e049039f5f2a336513b340468e3efb9943006d85fea98cd21535",
+        "cairn/tools/proof_coverage": "1843d777ded120af0f2ec4534dbf5bfc3edc60cc924c7ac05aa58ab88567f400",
+        "cairn/tools/proof_discovery": "df3d5e971e360eff7d3e9a61ec60660b40c984af77e09bb0c3c131b3f297a3f3",
+        "cairn/tools/scratch": "0b9688e9dcb939c267b8a3af50673ddc3e5ac1af0956598b08e70b49b915c195",
+        "cairn/tools/system_word": "22f91fca08f330e15520f21701ababeba95793cefcdf199477cb25f2e9d450f0",
+        "cairn/tools/validation_store": "8985d2ab15077170add84d41061bc975cc09023d379ebdf56562720790edda35",
+        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+      },
+      "seals_read": [
+        "cairn/devices/cairn/machines/ground_loop/validations/test_ground_loop.json"
+      ],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1255526-yivt_c86/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 6218193388,
+          "disk_bytes": 6344044544,
+          "entries": 54160,
+          "builds": 1,
+          "reuses": 0,
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c370e01e7138/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "f4329722b0792c29dc98ef99938e6e480537c42dadd01fa2a822c3fb68919b54",
+        "opened": "2026-12-26T17:23:42",
+        "last_red": "2026-12-26T17:23:42",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-tester-proofs-test-a-healed-red-ticket-retires-itself",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

@@ -914,7 +914,8 @@ def _set_mode(worktree: Path, rel: str, mode: str, *, index_only: bool = False) 
     target.chmod(bits | 0o111 if flag == "+x" else bits & ~0o111)
 
 
-def _revert_hunks(worktree: Path, rel: str, commits: list[str], *, repo_root: Path) -> str | None:
+def _revert_hunks(worktree: Path, rel: str, commits: list[str], *, repo_root: Path,
+                  later: list[str] | None = None) -> str | None:
     """Take away only the build commits' own hunks to ``rel`` from HEAD's bytes (ticket ce92eb562cf9).
 
     THE COUNTERFACTUAL IS "THIS BUILD NEVER HAPPENED", NOT "THIS FILE AS IT STOOD AT THE ANCHOR".
@@ -953,6 +954,15 @@ def _revert_hunks(worktree: Path, rel: str, commits: list[str], *, repo_root: Pa
                               capture_output=True, env=git_env(), **windowless_kwargs())
         if proc.returncode != 0:
             shutil.rmtree(tmp, ignore_errors=True)
+            if later:
+                # THE REFUSAL LEADS WITH WHAT HAD TO STAY (ticket 9fbffaad248a): the later
+                # commits by other tickets are why the whole file cannot be reverted, so they
+                # are named first, then the build commit whose hunks will not come off.
+                raise HollowUnmeasurable(
+                    f"hollow: {rel} was changed after the anchor by other tickets' commits "
+                    f"{', '.join(o[:12] for o in later)}, which must stay, and build commit "
+                    f"{c[:12]}'s hunks to it will not reverse-apply over them, so only a "
+                    f"whole-file revert could be taken and it would take their change away too")
             raise HollowUnmeasurable(
                 f"hollow: {rel}'s whole-file revert printed no teeth, and build commit {c[:12]}'s "
                 f"hunks to it will not reverse-apply onto HEAD (a later change overlaps them), so "
@@ -960,6 +970,22 @@ def _revert_hunks(worktree: Path, rel: str, commits: list[str], *, repo_root: Pa
         target.write_bytes(proc.stdout)
     shutil.rmtree(tmp, ignore_errors=True)
     return f"build hunks taken away ({', '.join(c[:12] for c in reversed(touched))}, newest first)"
+
+
+def _later_by_others(repo_root: Path, anchor: str, rel: str, builds: list[str]) -> list[str]:
+    """The non-merge commits in ``anchor..HEAD`` that changed ``rel`` and are not one of
+    ``builds`` (the ticket's own build commits), oldest first (ticket 9fbffaad248a).
+
+    Non-empty means the file as it stood at the anchor is not "this build never happened": a
+    whole-file revert would take these commits' changes away with the build's."""
+    proc = subprocess.run(["git", "-C", str(repo_root), "log", "--reverse", "--no-merges",
+                           "--format=%H", f"{anchor}..HEAD", "--", rel],
+                          capture_output=True, text=True, env=git_env(), **windowless_kwargs())
+    if proc.returncode != 0:
+        raise HollowUnmeasurable(f"hollow: could not list the commits since {anchor[:12]} that "
+                                 f"changed {rel}: {proc.stderr!r}")
+    own = set(builds)
+    return [c for c in proc.stdout.split() if c not in own]
 
 
 def _oldest_touch_had_it(repo_root: Path, rel: str, commits: list[str]) -> bool:
@@ -2028,6 +2054,28 @@ def measure(ticket_id: str, *, repo_root: Path = REPO_ROOT, commons: Path = COMM
             if hunks is not None:
                 by_hunks = True
                 how = f"absent at the anchor but written before the build touched it, so {hunks}"
+        # A FILE OTHER TICKETS CHANGED AFTER THE ANCHOR LOSES ONLY THIS BUILD'S HUNKS (ticket
+        # 9fbffaad248a). Measured 2026-11-14 on 852b and 2026-12-27 on 924eaff8ad37 (its
+        # whole-file revert of outline_check.py took eleven later commits by ten other tickets
+        # with it): the file as it stood at the anchor is not "this build never happened" once
+        # someone else has written to it since. So when the ticket's build commits are known
+        # and the file stood at the anchor, the build's own hunks come off first. A hunk that
+        # will not come off over the later change refuses by name (never a whole-file
+        # fallback), and a file no build commit touched reads UNWRIT. With no later change by
+        # others the whole-file revert stands, since it produces the same bytes.
+        builds_here = builds_in.get(Path(root), [])
+        if (not by_hunks and not deleted and source is None and builds_here
+                and how not in ("unchanged",) and not how.startswith("removed")):
+            later = _later_by_others(root, at_commit, rel, builds_here)
+            if later:
+                _restore(wtree, rel)
+                hunks = _revert_hunks(wtree, rel, builds_here, repo_root=root, later=later)
+                if hunks is None:
+                    how = "unchanged"
+                else:
+                    by_hunks = True
+                    how = (f"changed since the anchor by {len(later)} other commit(s), so "
+                           f"{hunks}")
         src_noop = True
         if source is not None:
             # THE COUNTERFACTUAL OF A MOVE IS BOTH HALVES: the successor as it was before the

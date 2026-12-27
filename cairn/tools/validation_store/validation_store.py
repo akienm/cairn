@@ -88,6 +88,7 @@ import json
 import os
 import platform as _platform
 import re
+import sys
 import tempfile
 
 # THE RECORD VOCABULARY LIVES WITH THE RECORD (ticket fe1cba85cb12, RULE 1). These names were
@@ -167,6 +168,8 @@ HOST_SEAM = "host-seam"
 # RULE 1; ticket cffb99063d09). Bound at module level so ``validation_store.host_name`` stays an
 # attribute: the tester's fake-a-box seam rebinds it, and the calls below read the global.
 from cairn.devices.system_rackmount.tools.host.host import host_name  # noqa: E402
+# And the OS family a hollow reading was taken on (ticket 6899f6e0681e), from the same tool.
+from cairn.devices.system_rackmount.tools.host.host import os_id  # noqa: E402
 
 
 def host_facts() -> dict:
@@ -1092,8 +1095,11 @@ def persist_validation(
                     if _new_fp and (_new_fp == _fp or _new_fp == _prior_stamp.get(t))]
             # The anchor and the stamp a reading was taken against ride with that reading and
             # expire with it.
+            # hollow_platform and hollow_kept (ticket 6899f6e0681e) are the reading's too.
             for key, prior in (("hollow", _prior_hollow), ("hollow_anchor", _prior_anchor),
-                               ("hollow_fingerprint", _prior_stamp)):
+                               ("hollow_fingerprint", _prior_stamp),
+                               ("hollow_platform", _keyed(_prior_ev, "hollow_platform")),
+                               ("hollow_kept", _keyed(_prior_ev, "hollow_kept"))):
                 carried = {t: prior[t] for t in kept if t in prior}
                 if carried and key not in _new_ev:
                     _new_ev = {**_new_ev, key: carried}
@@ -1200,6 +1206,8 @@ def record_hollow(proof_path: str, ticket: str, measured: dict, *, anchor: dict 
     if not isinstance(evidence, dict):
         return False
     hollow = evidence.get("hollow")
+    fingerprint = sealed_fingerprint_now(proof_path, trail[-1])
+    platform_now = os_id()
     # ``list(t)`` ON A NON-LIST WOULD LAUNDER IT. A file's reading is normally a list of the
     # teeth that redded, and the coercion made that concrete. Since 2026-09-09 a file whose
     # reversion broke the proof's IMPORT instead of failing a tooth is sealed as
@@ -1208,18 +1216,58 @@ def record_hollow(proof_path: str, ticket: str, measured: dict, *, anchor: dict 
     # list, which reads at the gate as a file covered by a tooth named "unreadable". The
     # narrowest possible hollow green, manufactured by a defensive cast. Lists are still
     # normalised; anything else rides through as itself.
-    evidence["hollow"] = {**(hollow if isinstance(hollow, dict) else {}),
-                          str(ticket): {str(f): (list(t) if isinstance(t, (list, tuple, set))
-                                                 else t)
-                                        for f, t in measured.items()}}
+    reading = {str(f): (list(t) if isinstance(t, (list, tuple, set)) else t)
+               for f, t in measured.items()}
+    # A RE-TAKE ON THE SAME BYTES NEVER REPLACES A READING THAT BIT (ticket 6899f6e0681e).
+    # Measured 2026-12-27 on eda7110dc670: livingroom's Windows hollow redded both teeth of a
+    # host-bound proof; asus re-took it on Linux, where no tooth CAN bite, and its notice
+    # replaced the bite under the same hollow_fingerprint, so the only measurement that the
+    # tooth bites was gone. A bite is a fact about these bytes on the platform that read it,
+    # and a weaker reading taken elsewhere is not evidence against it. So on an equal
+    # fingerprint a file whose standing value is a non-empty tooth list keeps it, unless the
+    # new value is itself a non-empty list; ``hollow_kept`` says what was kept and why.
+    # A changed fingerprint replaces: the bite measured code that is gone.
+    standing = (hollow if isinstance(hollow, dict) else {}).get(str(ticket))
+    stamps = evidence.get("hollow_fingerprint")
+    platforms = evidence.get("hollow_platform")
+    kept_by = evidence.get("hollow_kept")
+    standing_platform = (platforms if isinstance(platforms, dict) else {}).get(str(ticket))
+    prior_kept = ((kept_by if isinstance(kept_by, dict) else {}).get(str(ticket))) or {}
+    kept = {}
+    if (isinstance(standing, dict)
+            and (stamps if isinstance(stamps, dict) else {}).get(str(ticket)) == fingerprint):
+        for f, old in standing.items():
+            new = reading.get(f)
+            if (isinstance(old, list) and old
+                    and not (isinstance(new, list) and new)):
+                reading[f] = old
+                bit_on = (prior_kept.get(f) or {}).get("platform") or standing_platform
+                kept[f] = {"teeth": old, "platform": bit_on, "this_run": new}
+                print(f"KEPT {f}: a reading on these bytes redded {old} (platform {bit_on}); "
+                      f"this run on {platform_now} read {new!r}, which does not replace it",
+                      file=sys.stderr)
+    evidence["hollow"] = {**(hollow if isinstance(hollow, dict) else {}), str(ticket): reading}
     # THE READING CARRIES THE FINGERPRINT OF THE TREE IT WAS TAKEN OVER (ticket 404d3f6f3d9b),
     # under the standing seal's own recipe, so a later reseal of that same code carries it even
     # when the seal it landed on was already stale. Beside the reading, never inside it.
     # Its own key, not inside the anchor: the anchor is handed back to its readers exactly as
     # the caller gave it (test_hollow_anchors_before_the_build_that_stands.py holds that).
-    stamps = evidence.get("hollow_fingerprint")
     evidence["hollow_fingerprint"] = {**(stamps if isinstance(stamps, dict) else {}),
-                                      str(ticket): sealed_fingerprint_now(proof_path, trail[-1])}
+                                      str(ticket): fingerprint}
+    # The platform (OS family) the latest reading was taken on, from the system device's
+    # os_id() (outline 6.6.3.7: it answers which OS family). Beside the anchor, like the stamp.
+    # It names the LATEST run even when that run's reading was kept over: for a kept bite,
+    # hollow_kept[t][f].platform is the authority on where the teeth bit.
+    evidence["hollow_platform"] = {**(platforms if isinstance(platforms, dict) else {}),
+                                   str(ticket): platform_now}
+    rest = {t: v for t, v in (kept_by if isinstance(kept_by, dict) else {}).items()
+            if t != str(ticket)}
+    if kept:
+        rest[str(ticket)] = kept
+    if rest:
+        evidence["hollow_kept"] = rest
+    else:
+        evidence.pop("hollow_kept", None)
     if anchor is not None:
         prior = evidence.get("hollow_anchor")
         evidence["hollow_anchor"] = {**(prior if isinstance(prior, dict) else {}),

@@ -57,6 +57,7 @@ PROVES = {
         "3": "test_a_green_reseal_retires_its_healed_ticket",
         "4": "test_the_sweep_prints_exactly_the_retired_ids",
     },
+    "f0e7f3a6fe28": {"1": "test_a_healed_red_ticket_is_superseded_by_its_seal"},
 }
 
 PROOF_TIMEOUT_S = 240

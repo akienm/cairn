@@ -2,13 +2,13 @@
   {
     "claim": "proof test_a_healed_red_ticket_retires_itself.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-27T08:25:48",
+    "date": "2026-12-27T09:42:33",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "red",
     "evidence": {
       "returncode": 1,
-      "wall_s": 0.777,
-      "stdout_tail": "        buf = io.StringIO()\n        try:\n            with contextlib.redirect_stdout(buf):\n                rc = cli.main([\"--retire-healed\"])\n        finally:\n            red_tickets.ROOTS[\"tickets\"] = saved\n        retired = [ln for ln in buf.getvalue().splitlines() if ln.lstrip().startswith(\"RETIRED\")]\n        assert rc == 0, buf.getvalue()\n>       assert len(retired) == 1 and _HEALED in retired[0], buf.getvalue()\nE       AssertionError: retire-healed: 0 retired.\nE         \nE       assert (0 == 1)\nE        +  where 0 = len([])\n\ntest_a_healed_red_ticket_retires_itself.py:283: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_healed_red_ticket_retires_itself.py::test_a_healed_red_ticket_is_superseded_by_its_seal\nFAILED test_a_healed_red_ticket_retires_itself.py::test_a_red_ticket_whose_heal_is_not_proven_holds\nFAILED test_a_healed_red_ticket_retires_itself.py::test_the_sweep_prints_exactly_the_retired_ids\n3 failed, 1 passed in 0.28s",
+      "wall_s": 0.748,
+      "stdout_tail": "        buf = io.StringIO()\n        try:\n            with contextlib.redirect_stdout(buf):\n                rc = cli.main([\"--retire-healed\"])\n        finally:\n            red_tickets.ROOTS[\"tickets\"] = saved\n        retired = [ln for ln in buf.getvalue().splitlines() if ln.lstrip().startswith(\"RETIRED\")]\n        assert rc == 0, buf.getvalue()\n>       assert len(retired) == 1 and _HEALED in retired[0], buf.getvalue()\nE       AssertionError: retire-healed: 0 retired.\nE         \nE       assert (0 == 1)\nE        +  where 0 = len([])\n\ntest_a_healed_red_ticket_retires_itself.py:284: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_healed_red_ticket_retires_itself.py::test_a_healed_red_ticket_is_superseded_by_its_seal\nFAILED test_a_healed_red_ticket_retires_itself.py::test_a_red_ticket_whose_heal_is_not_proven_holds\nFAILED test_a_healed_red_ticket_retires_itself.py::test_the_sweep_prints_exactly_the_retired_ids\n3 failed, 1 passed in 0.30s",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_green_reseal_retires_its_healed_ticket"
@@ -19,7 +19,7 @@
         "test_the_sweep_prints_exactly_the_retired_ids",
         "test_a_healed_red_ticket_retires_itself"
       ],
-      "test": "test-cd96c4a74935",
+      "test": "test-ed0bd5ded9c9",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -38,9 +38,9 @@
           }
         }
       },
-      "snapshot_s": 10.989,
+      "snapshot_s": 44.511,
       "conditions": {
-        "proof": "f2caaf9754c4d6f5c1fd079f64125686a3a71a5299318cdf061d510c3ef59290",
+        "proof": "60967357ffd444ce01237e4ace4869b427c57ff9b6b734c83df875929bee96cf",
         "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
@@ -52,13 +52,14 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-cd96c4a74935",
-      "source_fingerprint": "292cbeaf22778ba0fc8f7f0a703b4138e59232a9a989ce355ad649a40eb78c5e",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-ed0bd5ded9c9",
+      "source_fingerprint": "c1fbdc1595004d2edb46209af2fded0659ce690174bb5e505c74b7cf38c1d905",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/cli.py",
@@ -99,7 +100,7 @@
       ],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1485093-fpov8meu/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1537165-mjs61ts2/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -108,28 +109,28 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 6218368383,
-          "disk_bytes": 6344327168,
-          "entries": 54200,
+          "bytes": 6218549432,
+          "disk_bytes": 6344536064,
+          "entries": 54214,
           "builds": 1,
-          "reuses": 5,
-          "refreshes": 2,
-          "last_refresh_bytes": 2401,
-          "last_refresh_s": 1.017
+          "reuses": 0,
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-cd96c4a74935/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-ed0bd5ded9c9/sealed"
       },
       "reseal_ladder": {
-        "proof_sha256": "f2caaf9754c4d6f5c1fd079f64125686a3a71a5299318cdf061d510c3ef59290",
+        "proof_sha256": "60967357ffd444ce01237e4ace4869b427c57ff9b6b734c83df875929bee96cf",
         "opened": "2026-12-27T08:31:59",
-        "last_red": "2026-12-27T08:31:59",
-        "passes": 1,
+        "last_red": "2026-12-27T09:42:35",
+        "passes": 2,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-a-healed-red-ticket-retires-itself",
-        "ruling": null
+        "ruling": "f0e7f3a6fe28"
       },
       "hollow_voided": {
         "5df82631b2f6": {

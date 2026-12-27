@@ -1,0 +1,113 @@
+[
+  {
+    "claim": "proof test_the_store_contract_proof_berths_with_the_store.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-27T12:47:33",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.079,
+      "stdout_tail": "  FAIL  test_the_stores_teeth_stand_sealed_green_at_the_store\n        AssertionError: cairn/tools/validation_store/proofs/test_validation_store.py does not stand\n  FAIL  test_no_test_validation_store_stands_in_the_tester\n        AssertionError: cairn/devices/tester/proofs/test_validation_store.py still stands\ntest_run_proof_REQUIRES_a_sink_and_has_no_default_for_it stays sealed in cairn/devices/tester/proofs/test_tester.py\n  PASS  test_the_sink_round_trip_tooth_stays_with_the_tester\n  FAIL  test_the_closure_teeth_stand_sealed_green_in_the_tester\n        AssertionError: cairn/devices/tester/proofs/test_the_runner_seals_its_closure.py does not stand",
+      "stderr_tail": "",
+      "teeth_green": [
+        "test_the_sink_round_trip_tooth_stays_with_the_tester"
+      ],
+      "teeth_red": [
+        "test_the_stores_teeth_stand_sealed_green_at_the_store",
+        "test_no_test_validation_store_stands_in_the_tester",
+        "test_the_closure_teeth_stand_sealed_green_in_the_tester"
+      ],
+      "test": "test-0e1864a12808",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "snapshot_s": 44.585,
+      "conditions": {
+        "proof": "e40cfdec22049c154ff88cc21aada4fa335a9e218410fbeb6ed7b6e5b1a1ea20",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-0e1864a12808",
+      "source_fingerprint": "19d8cc14ddd5d06628d5aceda5d5ea7e0c8ddf754008f300a4af0f3ebd62dcfb",
+      "fingerprint_closure": [
+        "cairn/tools/validation_store/__init__.py",
+        "cairn/tools/validation_store/proofs/test_the_store_contract_proof_berths_with_the_store.py",
+        "cairn/tools/validation_store/validation_store.py"
+      ],
+      "reached": {
+        "cairn/devices/system_rackmount": "71fcb70ce178ddf53492302a0892172cb961c1b87ce3b338daa67cfaefb1ed0b",
+        "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
+        "cairn/devices/tester": "8782fc498fc52c6e1eb686d6099bb0c6a9fd1c8fde8dccf9d40dda44d63cd5b9",
+        "cairn/tools/base": "12e2385aa6e022451662326911f215a44b2af3ea2df088c732a73d22ce99a920"
+      },
+      "seals_read": [
+        "cairn/devices/tester/validations/test_tester.json"
+      ],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1655331-qh5fkday/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 6218642058,
+          "disk_bytes": 6344683520,
+          "entries": 54238,
+          "builds": 1,
+          "reuses": 0,
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-0e1864a12808/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "e40cfdec22049c154ff88cc21aada4fa335a9e218410fbeb6ed7b6e5b1a1ea20",
+        "opened": "2026-12-27T12:47:33",
+        "last_red": "2026-12-27T12:47:33",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-tools-validation-store-proofs-test-the-store-contract-proof-berths-with-the-store",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

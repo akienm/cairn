@@ -56,6 +56,23 @@ FAILURES: list[str] = []
 # above it the wait was served out.
 BOUND_S = CADENCE_S / 2
 
+# WINDOWS STOPS BY THE FLAG, NOT BY SIGTERM (ticket 68e133b509f8). On Windows
+# Popen.send_signal(SIGTERM) is TerminateProcess(handle, 1) (CPython subprocess.py, measured
+# 2026-12-24): a kill, rc 1 by construction, the loop's handler never runs, so the old tooth
+# measured nothing there. The live loop runs windowless, so no console event reaches it either.
+# Its one self-handled stop is COMMAND_EXIT, which outline 5.6.4.2 specifies as "stops it with
+# exit code 0" and promises no latency; the loop reads it after each beat. So on Windows the
+# fixture runs a short cadence, the flag is dropped into its sleep, and the stop must come with
+# rc 0 inside one cadence + one beat + a cadence of margin. Every term is the fixture's own: the
+# cadence is passed to main(), the beat is the cold first beat measured here (an upper bound).
+# A loop that ignores the flag, serves out the live 60s cadence, or exits nonzero reads red.
+FIXTURE_CADENCE_S = 3.0
+_FLAG_TOOTH = "COMMAND_EXIT in the sleep stops the loop inside one cadence, one beat and a margin"
+
+PROVES = {
+    "68e133b509f8": {"1": _FLAG_TOOTH},
+}
+
 
 def ok(name: str, passed: bool, detail: str = "") -> None:
     print(f"  {'ok  ' if passed else 'RED '} {name}" + (f"  — {detail}" if detail else ""))
@@ -71,6 +88,40 @@ def _record(roots: Path) -> dict | None:
         return json.loads(p.read_text())
     except (OSError, json.JSONDecodeError):
         return None
+
+
+def _windows_flag_stop(proc: subprocess.Popen, roots: Path, *, beat_s: float) -> int:
+    """The Windows stop: COMMAND_EXIT dropped into the sleep, rc 0 inside the derived bound."""
+    bound = FIXTURE_CADENCE_S + beat_s + FIXTURE_CADENCE_S
+    home = roots / "devices" / "cairn" / "0" / "machines" / "ground_loop"
+    started = time.monotonic()
+    (home / "COMMAND_EXIT.flag").touch()
+    try:
+        proc.wait(timeout=CADENCE_S * 2)
+    except subprocess.TimeoutExpired:
+        ok(_FLAG_TOOTH, False, f"still running after {CADENCE_S * 2:.0f}s (bound {bound:.1f}s)")
+        return _report()
+    took = time.monotonic() - started
+    ok(_FLAG_TOOTH, took < bound,
+       f"took {took:.2f}s, bound {bound:.1f}s (fixture cadence {FIXTURE_CADENCE_S:.0f}s + first beat "
+       f"{beat_s:.1f}s + margin)")
+    ok("the bound is derived from the fixture's cadence and its measured beat, not written here",
+       bound == 2 * FIXTURE_CADENCE_S + beat_s and FIXTURE_CADENCE_S < CADENCE_S / 2,
+       f"bound={bound:.2f} FIXTURE_CADENCE_S={FIXTURE_CADENCE_S} CADENCE_S={CADENCE_S}")
+    ok("the flag stop was clean, exit code 0 (outline 5.6.4.2)",
+       proc.returncode == 0, f"rc={proc.returncode}")
+    return _report()
+
+
+def _report() -> int:
+    print()
+    if FAILURES:
+        print(f"RED — {len(FAILURES)} failure(s):")
+        for f in FAILURES:
+            print(f"  - {f}")
+        return 1
+    print("GREEN — the flag stops the loop clean inside one cadence and a beat.")
+    return 0
 
 
 def main() -> int:
@@ -89,6 +140,10 @@ def main() -> int:
             "roots = dict(ROOTS); roots['instance'] = Path(%r)\n"
             "raise SystemExit(main(roots=roots))\n" % (str(_REPO), str(roots))
         )
+        if sys.platform == "win32":
+            runner = runner.replace("main(roots=roots)",
+                                    f"main(roots=roots, cadence={FIXTURE_CADENCE_S!r})")
+        spawned = time.monotonic()
         proc = subprocess.Popen(
             [sys.executable, "-c", runner],
             cwd=str(_REPO), stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True,
@@ -99,10 +154,12 @@ def main() -> int:
             # proof is about. Generous: the first beat is the cold one.
             deadline = time.monotonic() + 180
             beats = 0
+            first_beat_s = 0.0
             while time.monotonic() < deadline:
                 rec = _record(roots)
                 beats = (rec or {}).get("state", {}).get("beats", 0)
                 if beats >= 1:
+                    first_beat_s = time.monotonic() - spawned
                     break
                 if proc.poll() is not None:
                     break
@@ -118,6 +175,8 @@ def main() -> int:
             time.sleep(1.0)
             ok("it is still alive to be signalled (not a runner that exited early)",
                proc.poll() is None)
+            if sys.platform == "win32":
+                return _windows_flag_stop(proc, roots, beat_s=first_beat_s)
 
             started = time.monotonic()
             proc.send_signal(signal.SIGTERM)

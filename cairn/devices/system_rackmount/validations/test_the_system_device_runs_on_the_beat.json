@@ -1,22 +1,21 @@
 [
   {
     "claim": "proof test_the_system_device_runs_on_the_beat.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-28T11:17:11",
+    "caller": "cairn test",
+    "date": "2026-12-28T11:46:22",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.504,
-      "stdout_tail": "E       AssertionError: the beat lists system_rackmount as NOT FOUND: no cairn/devices/system_rackmount/groundloop/pulse.py, so nothing ever tells the bus this device has a beat\nE       assert False\nE        +  where False = is_file()\nE        +    where is_file = PosixPath('/home/akien/dev/src/cairn/cairn/devices/system_rackmount/groundloop/pulse.py').is_file\n\ntest_the_system_device_runs_on_the_beat.py:89: AssertionError\n____________ test_one_real_pulse_holds_the_shim_and_announces_sleep ____________\n\n    def test_one_real_pulse_holds_the_shim_and_announces_sleep():\n>       assert PULSE.is_file(), f\"no {PULSE.relative_to(_REPO_ROOT)} to run\"\nE       AssertionError: no cairn/devices/system_rackmount/groundloop/pulse.py to run\nE       assert False\nE        +  where False = is_file()\nE        +    where is_file = PosixPath('/home/akien/dev/src/cairn/cairn/devices/system_rackmount/groundloop/pulse.py').is_file\n\ntest_the_system_device_runs_on_the_beat.py:99: AssertionError\n=========================== short test summary info ============================\nFAILED test_the_system_device_runs_on_the_beat.py::test_the_beat_launches_the_system_devices_pulse\nFAILED test_the_system_device_runs_on_the_beat.py::test_one_real_pulse_holds_the_shim_and_announces_sleep\n2 failed in 0.05s",
+      "returncode": 0,
+      "wall_s": 0.943,
+      "stdout_tail": ".\n  ok   test_the_beat_launches_the_system_devices_pulse\n.\n  ok   test_one_real_pulse_holds_the_shim_and_announces_sleep\n                                                                       [100%]\n2 passed in 0.47s",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_the_beat_launches_the_system_devices_pulse",
-        "test_one_real_pulse_holds_the_shim_and_announces_sleep",
-        "test_the_system_device_runs_on_the_beat"
+        "test_one_real_pulse_holds_the_shim_and_announces_sleep"
       ],
-      "test": "test-28a00e8d5e03",
+      "teeth_red": [],
+      "test": "test-8705ccce8cad",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -25,23 +24,19 @@
         "dropped": 0,
         "tables": [],
         "databases": {
-          "cairn": {
-            "dropped": 0,
-            "tables": []
-          },
           "cairn_testing": {
             "dropped": 0,
             "tables": []
           }
         }
       },
-      "snapshot_s": 26.208,
+      "snapshot_s": 0.0,
       "conditions": {
         "proof": "735d9ccb80291e097d49f1f57c38c2598d45b980afce073f3dea1a8f166123ac",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
-        "timeout": 120,
+        "timeout": 3600,
         "env": {
           "CAIRN_COMMONS_ROOT": "0add539f947e",
           "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
@@ -49,19 +44,41 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_TESTER_INSTANCE_SEALED": "6b86b273ff34",
+          "CAIRN_TESTER_PROOF_BUDGET": "8b34042b7a96",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
-      "killed": [],
+      "killed": [
+        {
+          "pid": 2282621,
+          "cmdline": "/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /home/akien/.cairn/devices/cairn/machines/bus/0 --scratch",
+          "signal": "TERM"
+        },
+        {
+          "pid": 2282647,
+          "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
+          "signal": "TERM"
+        }
+      ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-28a00e8d5e03",
-      "source_fingerprint": "32bfa7abecb2c875013a9539cb4824e78dc5cb43a134ea8b4d2126af0ac18194",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8705ccce8cad",
+      "source_fingerprint": "bfce1eb5ccb672979cdd1cf8a14711a74f691f8f202109c4695f012c19acf77f",
       "fingerprint_closure": [
         "cairn/devices/system_rackmount/__init__.py",
         "cairn/devices/system_rackmount/proofs/__init__.py",
-        "cairn/devices/system_rackmount/proofs/test_the_system_device_runs_on_the_beat.py"
+        "cairn/devices/system_rackmount/proofs/test_the_system_device_runs_on_the_beat.py",
+        "cairn/devices/system_rackmount/rackmount.py",
+        "cairn/devices/system_rackmount/shim.py"
       ],
       "reached": {
+        "cairn/devices/cairn": "bf766bbb22731455455ba54ae86510f323e56f23019f224b567dd7c824ec8fc0",
+        "cairn/devices/cairn/machines/bus": "8fa3a2c03e70fe2ee2957672c5c93fffb0beec45baf3e4da05335ca92e8017c2",
+        "cairn/devices/cairn/machines/ground_loop": "8ee8ce5f8f784d8f826ef902ebf5e2a67a56edb9e8c3018afcb2f93b150eb0fa",
+        "cairn/devices/cairn/machines/sleep_cycle": "dab8fd3139353148423fc0ff47c2762b3effe9990bbb236c7cb7c55e3ef38a39",
+        "cairn/devices/db_domain": "009f2de1ff9d4c5a3e2773d1bf62a3761e32c6bace9533fa4cf44381b16a8b73",
+        "cairn/devices/db_domain/tools/client": "0e51f6c4bda4cdc93d3a678faca5bf5f4589525533f9cb28a939e9e08f0d7a48",
         "cairn/devices/recovery/tools/house_root": "025c8f21d811e32a8cc9a01d3b3a1a72ec3c690a94680a48832f99b19460b53f",
         "cairn/devices/tester": "2c6ce457a598ef7454e899b95c9c152398563794204a9e368635162f5d9a7803",
         "cairn/tools/base": "f1d5f0f614b611a132e86082c88ba0084d58a61fe4df9887961a4c13d6414f4d",
@@ -74,37 +91,63 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2270409-9ylqkn43/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /home/akien/.cairn, the instance swap this run INHERITED (a mount point here, bound by an outer tester run that measured it against the live root); the live root is not visible from inside, so the outer run's own wrote_to_instance is the host-side witness",
         "wrote_to_instance": {
           "measured": true,
-          "count": 0,
-          "paths": [],
+          "count": 15,
+          "paths": [
+            "devices/cairn/0/last_known.json",
+            "devices/cairn/0/machines/ground_loop/beat.json",
+            "devices/cairn/0/machines/ground_loop/flags/COMMAND_DO_NOT_RESTART.flag",
+            "devices/cairn/0/machines/ground_loop/flags/COMMAND_EXIT.flag",
+            "devices/cairn/machines/bus/0/bus.lock",
+            "devices/cairn/machines/bus/0/bus.pid",
+            "devices/cairn/machines/bus/0/stops.jsonl",
+            "devices/system_rackmount/0/last_known.json",
+            "logs/bus.log",
+            "logs/bus/0/20261228.184618.640282.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261228.184618.743549.BusDevice.post.json",
+            "logs/bus/0/20261228.184618.889177.BusDevice.post.json",
+            "logs/ground_loop_nohup.log",
+            "logs/tester/0/runs/test-8705ccce8cad/stderr.txt",
+            "logs/tester/0/runs/test-8705ccce8cad/stdout.txt"
+          ],
           "elided": 0
         },
         "scratch": {
-          "measured": true,
-          "bytes": 6219304920,
-          "disk_bytes": 6345682944,
-          "entries": 54376,
-          "builds": 1,
-          "reuses": 0,
-          "refreshes": 1,
-          "last_refresh_bytes": 8746,
-          "last_refresh_s": 1.004
+          "measured": false,
+          "why": "no instance swap was built for this run"
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-28a00e8d5e03/sealed"
+        "skipped": "this run made no swap"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "735d9ccb80291e097d49f1f57c38c2598d45b980afce073f3dea1a8f166123ac",
         "opened": "2026-12-28T11:17:12",
         "last_red": "2026-12-28T11:17:12",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-system-rackmount-proofs-test-the-system-device-runs-on-the-beat",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-28T11:46:22",
+        "closed_by": "cairn test --seal",
+        "closed_proof_sha256": "735d9ccb80291e097d49f1f57c38c2598d45b980afce073f3dea1a8f166123ac"
+      },
+      "conditions_moved": {
+        "notified": "n-3a0f78bd2ba6",
+        "changed": [
+          "env"
+        ]
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "bfce1eb5ccb672979cdd1cf8a14711a74f691f8f202109c4695f012c19acf77f",
+          "date": "2026-12-28T11:46:22"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

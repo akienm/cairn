@@ -1,8 +1,8 @@
 [
   {
     "claim": "proof test_the_host_tool_names_the_box.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-23T04:28:15",
+    "caller": "cairn test",
+    "date": "2026-12-28T11:49:13",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
@@ -18,7 +18,7 @@
         "test_the_system_device_charter_publishes_the_host_tool"
       ],
       "teeth_red": [],
-      "test": "test-54083b3bf67c",
+      "test": "test-fe17440a60bc",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -27,35 +27,41 @@
         "dropped": 0,
         "tables": [],
         "databases": {
-          "cairn": {
-            "dropped": 0,
-            "tables": []
-          },
           "cairn_testing": {
             "dropped": 0,
             "tables": []
           }
         }
       },
+      "snapshot_s": 0.0,
       "conditions": {
         "proof": "51e44ffe2cb8e439cc69320def81fba34698377eec56d9037e7f2e6c00bafcad",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
-        "timeout": 120,
+        "timeout": 3600,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_TESTER_INSTANCE_SEALED": "6b86b273ff34",
+          "CAIRN_TESTER_PROOF_BUDGET": "8b34042b7a96",
+          "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-54083b3bf67c",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-fe17440a60bc",
       "scans": [
         "cairn/devices/system_rackmount/intention+why.json",
         "cairn/devices/system_rackmount/tools/host/intention+why.json",
         "cairn/devices/system_rackmount/rackmount.py"
       ],
-      "source_fingerprint": "b117a5b01d234b4330643528790d31e1f84584a84774a71d74d44143553a46b1",
+      "source_fingerprint": "2c1852322e1699884b6730d97c99e2997aa303256c6749a65e620c927a6763f3",
       "fingerprint_closure": [
         "cairn/devices/system_rackmount/intention+why.json",
         "cairn/devices/system_rackmount/rackmount.py",
@@ -64,36 +70,40 @@
         "cairn/devices/system_rackmount/tools/host/proofs/test_the_host_tool_names_the_box.py"
       ],
       "reached": {
-        "cairn/devices/system_rackmount": "64b742298d962f78e9099358125f16413c8d9053958d9388daaffb7db650214d",
-        "cairn/devices/tester": "56b1674f4cd048f33fc3e1633184e6b44e6dd21dd9cb807ee285b81d08f033d4",
+        "cairn/devices/system_rackmount": "5d8d99d7a716b8f2e506a9be7ea86988ba1922cd59a5eed4c4c91b1041609a13",
+        "cairn/devices/tester": "2c6ce457a598ef7454e899b95c9c152398563794204a9e368635162f5d9a7803",
         "cairn/tools/proof_reads": "d3e95068737eff1322592788e451ab7a110f95a655dba80dbfb1d2116ee0c47b",
-        "cairn/tools/validation_store": "323bcc3e7edbe4317becf19736d9af288fa4e862cb8819b13286c5e3e4a792d2"
+        "cairn/tools/validation_store": "1d8ad0075237113f66cbd8bae28f19b7c1ef7ee97157c0a072a29c928ce8a22e"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3136326-9mpmh5fl/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /home/akien/.cairn, the instance swap this run INHERITED (a mount point here, bound by an outer tester run that measured it against the live root); the live root is not visible from inside, so the outer run's own wrote_to_instance is the host-side witness",
         "wrote_to_instance": {
           "measured": true,
-          "count": 0,
-          "paths": [],
+          "count": 2,
+          "paths": [
+            "logs/tester/0/runs/test-fe17440a60bc/stderr.txt",
+            "logs/tester/0/runs/test-fe17440a60bc/stdout.txt"
+          ],
           "elided": 0
         },
         "scratch": {
-          "measured": true,
-          "bytes": 1938206438,
-          "disk_bytes": 2171826176,
-          "entries": 109417,
-          "builds": 1,
-          "reuses": 331,
-          "refreshes": 199,
-          "last_refresh_bytes": 2401,
-          "last_refresh_s": 2.757
+          "measured": false,
+          "why": "no instance swap was built for this run"
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-54083b3bf67c/sealed"
+        "skipped": "this run made no swap"
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "2c1852322e1699884b6730d97c99e2997aa303256c6749a65e620c927a6763f3",
+          "date": "2026-12-28T11:49:13"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

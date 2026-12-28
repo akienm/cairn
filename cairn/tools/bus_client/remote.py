@@ -63,6 +63,8 @@ _LOG = Path("~/.cairn/logs/bus.log")
 _NAME_HELD = ("already loaded", "fragment file", "already exists")
 # A bounded wait in the launcher for the process it just started — not a poller (decision 5).
 _START_WAIT_S = 15.0
+# The bound on asking an interpreter to import the bus (measured 0.3 s; ticket 5b93a8460c33).
+_IMPORT_WAIT_S = 10.0
 # A verb may run a slow device (the librarian answers in seconds, a request can wait on a
 # reply); the socket waits as long as the slowest caller already waited in-process.
 _TIMEOUT_S = 900.0
@@ -474,6 +476,7 @@ def ensure_bus(home: str | Path | None = None, *, scratch: bool = False,
     if not scratch:
         # A mail-bearing bus at the live home starts only from the declared house (ticket 08597a245068).
         _refuse_a_foreign_spawn(home)
+    _refuse_an_interpreter_without_the_bus(home, env)
     spawned = _spawn(home, scratch, via_unit=beside, env=env)
     deadline = time.monotonic() + _START_WAIT_S
     while time.monotonic() < deadline:
@@ -580,6 +583,33 @@ def _refuse_a_foreign_spawn(home: Path) -> None:
                   f"from {mine}, a different checkout, so it starts no bus there")
     _trouble("bus-client-foreign-spawn-refused", why, {**detail, "house": str(house)})
     raise BusStale(f"{why}. Run it against its own bus: CAIRN_BUS_HOME=<scratch home>")
+
+
+def _refuse_an_interpreter_without_the_bus(home: Path, env: dict | None = None) -> None:
+    """No spawn on an interpreter that cannot import the bus server (ticket 5b93a8460c33).
+
+    The interpreter is asked before anything starts, once per ``ensure_bus`` and not in ``_spawn``,
+    which that loop may call again every 50 ms. It is asked for ``.server``: the package and its
+    ``__main__`` import without psycopg2 (measured 2026-12-28). ``background_python()`` and not
+    pythonw, which has no stderr to name the error from. A refusal is loud (Law 7): BusStale and
+    the ``bus-client-interpreter-cannot-run-the-bus`` trouble. An asking that times out says
+    nothing about imports, so it is noted and the spawn goes on."""
+    from cairn.tools.windowless_spawn.windowless_spawn import background_python, windowless_kwargs
+    python = background_python()
+    try:
+        r = subprocess.run([python, "-c", f"import {_BUS_MODULE}.server"], cwd=str(_CLASS_ROOT), env=env,
+                           stdin=subprocess.DEVNULL, capture_output=True, text=True, errors="replace",
+                           timeout=_IMPORT_WAIT_S, **windowless_kwargs())
+    except subprocess.TimeoutExpired:
+        _note(f"{python} gave no answer about imports within {_IMPORT_WAIT_S:.0f}s; spawning anyway")
+        return
+    if r.returncode == 0:
+        return
+    error = ((r.stderr or "").strip().splitlines() or [f"exit {r.returncode}, nothing on stderr"])[-1]
+    why = f"{python} cannot run the bus, so none was started at {home}: {error}"
+    _trouble("bus-client-interpreter-cannot-run-the-bus", why,
+             {"home": str(home), "python": python, "error": error, "client_root": str(_CLASS_ROOT)})
+    raise BusStale(f"{why}. Run the client on Cairn's venv")
 
 
 def _refuse_a_live_replace(home: Path, live_root: str | None) -> None:

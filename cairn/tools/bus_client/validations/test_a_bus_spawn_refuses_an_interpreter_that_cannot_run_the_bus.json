@@ -2,21 +2,20 @@
   {
     "claim": "proof test_a_bus_spawn_refuses_an_interpreter_that_cannot_run_the_bus.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-28T16:15:50",
+    "date": "2026-12-28T16:22:14",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.524,
-      "stdout_tail": "        from cairn.tools.windowless_spawn.windowless_spawn import background_python\n        base = _scratch()\n        for path in _PATHS:\n            for times_out in (False, True):\n                with _world(base, path, times_out=times_out) as (remote, sub, troubles):\n                    assert remote.ensure_bus(base / \"home\", scratch=True) == {\"up\": True}\n                    log = (base / f\"{path}.log\").read_text(encoding=\"utf-8\")\n                where = f\"{path}, times_out={times_out}\"\n>               assert [a[0] for a in sub.asked] == [background_python()], f\"{where}: asked {sub.asked}\"\nE               AssertionError: unit, times_out=False: asked []\nE               assert [] == ['/home/akien.../bin/python3']\nE                 \nE                 Right contains one more item: '/home/akien/.cairn/venv/bin/python3'\nE                 Use -v to get more diff\n\ntest_a_bus_spawn_refuses_an_interpreter_that_cannot_run_the_bus.py:130: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_bus_spawn_refuses_an_interpreter_that_cannot_run_the_bus.py::test_an_interpreter_that_cannot_import_the_bus_starts_nothing\nFAILED test_a_bus_spawn_refuses_an_interpreter_that_cannot_run_the_bus.py::test_an_interpreter_that_can_or_a_check_that_times_out_spawns\n2 failed in 0.10s",
+      "returncode": 0,
+      "wall_s": 1.025,
+      "stdout_tail": ".\n  ok   test_an_interpreter_that_cannot_import_the_bus_starts_nothing\n.\n  ok   test_an_interpreter_that_can_or_a_check_that_times_out_spawns\n                                                                       [100%]\n2 passed in 0.60s",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_an_interpreter_that_cannot_import_the_bus_starts_nothing",
-        "test_an_interpreter_that_can_or_a_check_that_times_out_spawns",
-        "test_a_bus_spawn_refuses_an_interpreter_that_cannot_run_the_bus"
+        "test_an_interpreter_that_can_or_a_check_that_times_out_spawns"
       ],
-      "test": "test-fdd16ae69530",
+      "teeth_red": [],
+      "test": "test-3300c2018f27",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -35,7 +34,7 @@
           }
         }
       },
-      "snapshot_s": 265.45,
+      "snapshot_s": 16.239,
       "conditions": {
         "proof": "e61a62616c53c6a8223ce3e13e3f9cf1f724803d081d52ad83fb6deccd66b4a0",
         "fixtures": null,
@@ -54,8 +53,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-fdd16ae69530",
-      "source_fingerprint": "1cacc8546ba44369af1313053f4392c4bd6af561ca49b56459da33f929aecd2b",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-3300c2018f27",
+      "source_fingerprint": "6fdf74ad0d0554930deae798d28fb0e1e3aa6883913c55072c7a1a897b75f9c6",
       "fingerprint_closure": [
         "cairn/tools/bus_client/__init__.py",
         "cairn/tools/bus_client/bus_client.py",
@@ -63,6 +62,10 @@
         "cairn/tools/bus_client/remote.py"
       ],
       "reached": {
+        "cairn/devices/cairn": "bf766bbb22731455455ba54ae86510f323e56f23019f224b567dd7c824ec8fc0",
+        "cairn/devices/cairn/machines/bus": "8fa3a2c03e70fe2ee2957672c5c93fffb0beec45baf3e4da05335ca92e8017c2",
+        "cairn/devices/db_domain": "009f2de1ff9d4c5a3e2773d1bf62a3761e32c6bace9533fa4cf44381b16a8b73",
+        "cairn/devices/db_domain/tools/client": "0e51f6c4bda4cdc93d3a678faca5bf5f4589525533f9cb28a939e9e08f0d7a48",
         "cairn/devices/recovery/tools/house_root": "025c8f21d811e32a8cc9a01d3b3a1a72ec3c690a94680a48832f99b19460b53f",
         "cairn/devices/tester": "82e49a3a74d6cc959c36f00bb856b394c339cf2e629e1a71624b3f9ba88d34de",
         "cairn/tools/base": "b03f7bdfca8130f5aa4aceddfa9b183a039a52ba208d65ac6b970af5cd49e1a2",
@@ -74,7 +77,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2642023-xvp6aitr/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2657582-75j1sw3l/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -83,28 +86,39 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 6219679512,
-          "disk_bytes": 6346121216,
+          "bytes": 6219680303,
+          "disk_bytes": 6346117120,
           "entries": 54417,
           "builds": 1,
-          "reuses": 0,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "reuses": 1,
+          "refreshes": 1,
+          "last_refresh_bytes": 19548,
+          "last_refresh_s": 1.096
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-fdd16ae69530/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-3300c2018f27/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "e61a62616c53c6a8223ce3e13e3f9cf1f724803d081d52ad83fb6deccd66b4a0",
         "opened": "2026-12-28T16:15:50",
         "last_red": "2026-12-28T16:15:50",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-tools-bus-client-proofs-test-a-bus-spawn-refuses-an-interpreter-that-cannot-run-the-bus",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-28T16:22:14",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "e61a62616c53c6a8223ce3e13e3f9cf1f724803d081d52ad83fb6deccd66b4a0"
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "6fdf74ad0d0554930deae798d28fb0e1e3aa6883913c55072c7a1a897b75f9c6",
+          "date": "2026-12-28T16:22:14"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

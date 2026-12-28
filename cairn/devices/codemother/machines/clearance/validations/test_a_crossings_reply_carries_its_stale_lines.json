@@ -1,0 +1,122 @@
+[
+  {
+    "claim": "proof test_a_crossings_reply_carries_its_stale_lines.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-28T07:07:10",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.45,
+      "stdout_tail": "        other = \"STALE cairn/tools/y/proofs/test_y.py (another ask's crossing)\"\n    \n        def from_another_thread():\n            th = threading.Thread(target=lambda: print(f\"crossing records: {other}\", file=sys.stderr))\n            th.start()\n            th.join()\n        with _crossed(from_another_thread) as (answer, before, _restored):\n>           assert answer.get(\"stale\") == [], f\"another thread's line entered this reply: {answer.get('stale')!r}\"\nE           AssertionError: another thread's line entered this reply: None\nE           assert None == []\nE            +  where None = <built-in method get of dict object at 0x773d75e21780>('stale')\nE            +    where <built-in method get of dict object at 0x773d75e21780> = {'accepted': True, 'verb': 'queueme', 'device': 'codemother', 'door': 'clearance', ...}.get\n\ntest_a_crossings_reply_carries_its_stale_lines.py:148: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_crossings_reply_carries_its_stale_lines.py::test_a_relayed_stale_line_is_answered_without_its_prefix\nFAILED test_a_crossings_reply_carries_its_stale_lines.py::test_the_relayed_line_still_reaches_the_stderr_before_and_stderr_is_restored\nFAILED test_a_crossings_reply_carries_its_stale_lines.py::test_a_crossing_that_relays_nothing_answers_an_empty_stale\nFAILED test_a_crossings_reply_carries_its_stale_lines.py::test_another_threads_stale_line_is_forwarded_not_kept\n4 failed in 0.11s",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "test_a_relayed_stale_line_is_answered_without_its_prefix",
+        "test_the_relayed_line_still_reaches_the_stderr_before_and_stderr_is_restored",
+        "test_a_crossing_that_relays_nothing_answers_an_empty_stale",
+        "test_another_threads_stale_line_is_forwarded_not_kept",
+        "test_a_crossings_reply_carries_its_stale_lines"
+      ],
+      "test": "test-df97106ed4c0",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "snapshot_s": 111.3,
+      "conditions": {
+        "proof": "f2bf8a3d8c8b81b9827ec8782abceea032e972828858161a525f07cbf7385c08",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-df97106ed4c0",
+      "source_fingerprint": "f89b85bde9245514e7cb534dade50e27edd6e07a7e279e128201b83d11a66bc9",
+      "fingerprint_closure": [
+        "cairn/devices/codemother/machines/clearance/__init__.py",
+        "cairn/devices/codemother/machines/clearance/clearance.py",
+        "cairn/devices/codemother/machines/clearance/gate.py",
+        "cairn/devices/codemother/machines/clearance/proofs/test_a_crossings_reply_carries_its_stale_lines.py"
+      ],
+      "reached": {
+        "cairn/devices/codemother": "6515fdac4e13af93a2f25921b49b93ab16336ef56d1f21598dc38397ad77b198",
+        "cairn/devices/codemother/tools/commons_client": "eec1438b4855bd6d3affbbe49b73915e4e2d6d0ff3ad71435f7b32ddec96c494",
+        "cairn/devices/tester": "8af05f6c79e396774811d37fd1aab47f3faeb706bacbf812355c13759b9a6d54",
+        "cairn/machines/learning_block": "da9b2d0a776c23b66c95df6fd42a542e05ac4d0a1c2a4cfa2f716e010bf0c00b",
+        "cairn/machines/ticket": "3cb2911c41e221f77d880f443e1c833a5488707a4dab7999b2064fb852ba31cd",
+        "cairn/tools/artifact": "077f94451f715d6e9517f016a7c76e5cecbc380ad853384de73a841bc654ae55",
+        "cairn/tools/base": "282b055893377237c9d619f44e90f1a86a980e3273923ef1a1e0c1f380bc546c",
+        "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
+        "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
+        "cairn/tools/commons_house": "47edd6725562e049039f5f2a336513b340468e3efb9943006d85fea98cd21535",
+        "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
+        "cairn/tools/proof_coverage": "1843d777ded120af0f2ec4534dbf5bfc3edc60cc924c7ac05aa58ab88567f400",
+        "cairn/tools/system_word": "08797118fb2888818585713ce763facc36916e81e26245c55883243ee008bb49",
+        "cairn/tools/windowless_spawn": "2ba2d3db8d1a49ac5134c4aa28765dde5eadac889d6d043425a955d4ccd8057a"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2064703-r7adb_qd/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 6219045756,
+          "disk_bytes": 6345277440,
+          "entries": 54316,
+          "builds": 1,
+          "reuses": 0,
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-df97106ed4c0/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "f2bf8a3d8c8b81b9827ec8782abceea032e972828858161a525f07cbf7385c08",
+        "opened": "2026-12-28T07:07:12",
+        "last_red": "2026-12-28T07:07:12",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-codemother-machines-clearance-proofs-test-a-crossings-reply-carries-its-stale-lines",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

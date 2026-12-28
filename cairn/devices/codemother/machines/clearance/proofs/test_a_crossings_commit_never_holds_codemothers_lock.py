@@ -263,7 +263,7 @@ def test_the_asker_hears_the_crossings_answer_by_reply_to_once_the_commit_lands(
     body = reply["body"]
     want = {"accepted": True, "verb": "queueme", "device": "codemother", "door": "clearance",
             "ticket": tid, "fileref": f"/scratch/{tid}.json", "target": "BUILDME",
-            "proven_by": [], "asked_by": "proof_asker", "workflow": _CROSSED}
+            "proven_by": [], "asked_by": "proof_asker", "workflow": _CROSSED, "stale": []}
     assert body == want, body
     assert head.strip() == f"crossing records: {tid} passed into BUILDME", head
 

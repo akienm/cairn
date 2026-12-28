@@ -1425,6 +1425,12 @@ def _open_index_or_none():
         return None
 
 
+# THE OUTCOMES THAT WROTE A SEAL (tickets c51bda971407, 295af4e6589f): one tuple, read by the
+# hold before the run and the stage after, so the two cannot disagree about which seals
+# this run wrote. ``unchanged`` and ``held`` wrote nothing and are never exempt.
+WROTE_A_SEAL = ("resealed", "sealed", "red", "owed")
+
+
 def _reseal_each(proofs, results, refusals, written, *, ruling_id, tester, raiser, skip_settled,
                  timeout, index_only, trouble_root, rerun_proven) -> dict:
     for proof in proofs:
@@ -1436,7 +1442,7 @@ def _reseal_each(proofs, results, refusals, written, *, ruling_id, tester, raise
                        rerun_proven=rerun_proven, written=written)
             r["hollow_voided"] = voided_hollows(proof, before)
             results.append(r)
-            if r.get("outcome") in ("resealed", "sealed", "red", "owed"):
+            if r.get("outcome") in WROTE_A_SEAL:
                 written.add(str(Path(validations_path_for(str(proof))).resolve()))
         except ResealRefused as refusal:
             refusals.append({"proof": _rel(proof), "refusal": str(refusal),
@@ -1448,13 +1454,23 @@ def _reseal_each(proofs, results, refusals, written, *, ruling_id, tester, raise
             "red": [r for r in results if r["outcome"] == "red"]}
 
 
-def dirty_against_index(proof_rel: str, closure: list[str] | None, base: Path) -> list[str]:
+def dirty_against_index(proof_rel: str, closure: list[str] | None, base: Path,
+                        written=None) -> list[str]:
     """The files of a proof's closure (the component root when no seal records one) and the
     proof itself that carry an unstaged change or are untracked under ``base``, sorted.
 
     ONE PREDICATE, TWO CALLERS (ticket 42075a49c121): ``reseal(index_only=True)`` asks it
     before the run and ``stage_clean_seals`` after, so the hold and the stage cannot
-    disagree about what the commit carries."""
+    disagree about what the commit carries.
+
+    ``written`` IS THE STAGE'S HALF OF THE HOLD'S EXEMPTION (tickets c51bda971407, 295af4e6589f):
+    the seals this hook run wrote (absolute, resolved paths) are records the run is about to
+    stage, never bytes the commit lacks, so they are dropped from what is dirty. c51b gave the
+    exemption to the hold only; the stage still counted a seal's OWN fresh write, and a seal
+    with no closure (``fingerprint_closure_absent``) is judged over its whole component root,
+    which holds its own validation. So every closure-absent seal the hook rewrote was held and
+    left unstaged: five leftover commits for the two cc seals, 2026-12-25..28. Any other dirty
+    or untracked file, a seal dirty before the run included, still holds."""
     files = list(closure) if closure is not None else [
         os.path.relpath(component_root_for(str(base / proof_rel)), base)]
     files.append(proof_rel)
@@ -1468,7 +1484,10 @@ def dirty_against_index(proof_rel: str, closure: list[str] | None, base: Path) -
     # pin reads clean here, and its seal would fingerprint bytes no commit carries.
     from cairn.devices.tester.working_bytes import unnormalized
     stale = unnormalized(files, base)
-    return sorted(set(dirty + untracked + stale))
+    found = set(dirty + untracked + stale)
+    if written:
+        found = {f for f in found if str((base / f).resolve()) not in written}
+    return sorted(found)
 
 
 def _posix_rel(path, base) -> str:
@@ -1535,6 +1554,10 @@ def stage_clean_seals(results, *, root: Path | None = None) -> dict:
     the staged validation bytes came through the door."""
     base = Path(root or REPO_ROOT)
     staged, held = [], []
+    # THE SEALS THIS RUN WROTE (ticket 295af4e6589f): the exemption the hold before the run
+    # already takes (c51bda971407), read here from the run's own results.
+    written = {str(Path(validations_path_for(str(base / r["proof"]))).resolve()) for r in results
+               if r.get("outcome") in WROTE_A_SEAL}
     for r in results:
         # A HOLD BEFORE THE RUN (ticket 42075a49c121) wrote nothing, so there is nothing to
         # stage — but it is listed, so the hook's HELD line names what the commit lacks.
@@ -1560,7 +1583,7 @@ def stage_clean_seals(results, *, root: Path | None = None) -> dict:
         if not trail:
             continue
         closure = closure_of(trail[-1])
-        dirty = dirty_against_index(r["proof"], closure, base)
+        dirty = dirty_against_index(r["proof"], closure, base, written=written)
         validation = _posix_rel(validations_path_for(str(proof)), base)
         if dirty:
             held.append({"validation": validation, "because": dirty})

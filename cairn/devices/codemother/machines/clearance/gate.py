@@ -94,6 +94,53 @@ def journal_of(ticket, *, roots=None) -> dict:
             "state_path": str(comp.parent / "state.json")}
 
 
+class _StaleTee:
+    """sys.stderr while one crossing runs: forwards every write, keeps its own thread's STALE lines.
+
+    THE RELAY REACHES THE ASKER (ticket 1baf6ab62b2c). ``commit_crossing_records`` relays its
+    reseal's STALE lines on stderr as ``crossing records: STALE ...`` (ticket b8a2d32421ee), but
+    at ``cairn codemother cross`` that commit runs in the bus process, whose stderr is
+    ~/.cairn/logs/bus.log, which no surface reads (measured 2026-12-27). So the gate keeps the
+    lines and answers them in ``reply['stale']``. It judges nothing and swallows nothing: every
+    write reaches the stream that stood before. Only writes from the thread that entered the
+    crossing are kept, so a line another thread writes meanwhile can neither enter this reply nor
+    be lost.
+    """
+
+    _PREFIX = "crossing records: "
+
+    def __init__(self, stream) -> None:
+        self._stream = stream
+        self._thread = threading.get_ident()
+        self._partial = ""
+        self.stale: list[str] = []
+
+    def write(self, text):
+        if threading.get_ident() == self._thread:
+            self._partial += text
+            *lines, self._partial = self._partial.split("\n")
+            for line in lines:
+                self._keep(line)
+        return self._stream.write(text)
+
+    def _keep(self, line: str) -> None:
+        line = line.strip()
+        if line.startswith(self._PREFIX + "STALE"):
+            self.stale.append(line[len(self._PREFIX):])
+
+    def done(self) -> list[str]:
+        if self._partial:
+            self._keep(self._partial)
+            self._partial = ""
+        return self.stale
+
+    def flush(self) -> None:
+        self._stream.flush()
+
+    def __getattr__(self, name):
+        return getattr(self._stream, name)
+
+
 class ClearanceGate(DiagnosticBase):
     """The gate a ticket's crossing asks.
 
@@ -426,6 +473,8 @@ class ClearanceGate(DiagnosticBase):
 
         said = {"ticket": tid, "fileref": ticket.fileref, "target": target, "proven_by": proofs,
                 "asked_by": asked_by, **cycle}
+        before = sys.stderr
+        tee = sys.stderr = _StaleTee(before)
         try:
             new = ticket.passed(target, participant=self._participant,
                                 history_path=crossing["history_path"],
@@ -435,10 +484,12 @@ class ClearanceGate(DiagnosticBase):
                                 cross=door, asked_by=asked_by)
         except Exception as exc:  # noqa: BLE001 — a refusal IS the answer, said as data
             if "workflow" in crossed:
-                return answer(True, **said, workflow=crossed["workflow"],
+                return answer(True, **said, workflow=crossed["workflow"], stale=tee.done(),
                               after_crossing=f"{type(exc).__name__}: {exc}")
             return answer(False, **said, refusal=type(exc).__name__, reason=str(exc))
-        return answer(True, **said, workflow=new)
+        finally:
+            sys.stderr = before
+        return answer(True, **said, workflow=new, stale=tee.done())
 
 
 def _work(fifo: queue.Queue) -> None:

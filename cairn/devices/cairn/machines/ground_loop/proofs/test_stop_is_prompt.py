@@ -76,7 +76,10 @@ PROVES = {
 
 
 def ok(name: str, passed: bool, detail: str = "") -> None:
-    print(f"  {'ok  ' if passed else 'RED '} {name}" + (f"  — {detail}" if detail else ""))
+    # The detail goes on its own line, so the sealed tooth name matches its PROVES key byte for byte.
+    print(f"  {'ok  ' if passed else 'RED '} {name}")
+    if detail:
+        print(f"         -> {detail}")
     if not passed:
         FAILURES.append(f"{name}: {detail}")
 

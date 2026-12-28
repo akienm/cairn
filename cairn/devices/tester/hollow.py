@@ -1167,6 +1167,19 @@ def _outcome_writes(ticket: dict) -> list[str]:
     return plan_writes.of_outcomes(ticket)
 
 
+def _outcome_reads(ticket: dict) -> list[str]:
+    """Every outcome's ``reads``, in outcome order, deduped: the files a proofs-only build's
+    teeth say they depend on, which its named counterfactual may take away (ticket ac4800fd6fd1)."""
+    out: list[str] = []
+    outcomes = ticket.get("outcomes") if isinstance(ticket, dict) else None
+    for o in outcomes if isinstance(outcomes, list) else []:
+        reads = o.get("reads") if isinstance(o, dict) else None
+        for f in reads if isinstance(reads, list) else []:
+            if isinstance(f, str) and f not in out:
+                out.append(f)
+    return out
+
+
 def approval(ticket: dict, files: list[str]) -> str | None:
     """``'plan'`` when this ticket's plan names every skipped file of a proofs-only build, else None.
 
@@ -1901,13 +1914,30 @@ def measure(ticket_id: str, *, repo_root: Path = REPO_ROOT, commons: Path = COMM
     patch_text: dict[str, str] = {}  # file -> the patch text(s) that took it away: its unseen diff
     if patches:
         sides = []
+        # A PROOFS-ONLY BUILD'S WORK IS A TOOTH, SO ITS COUNTERFACTUAL TAKES AWAY WHAT THE TOOTH
+        # READS (ticket ac4800fd6fd1). Measured 2026-12-27: 3213aed6b00c writes only its proof,
+        # its tooth is green from birth and its PROVES names only itself, so the only hollow is a
+        # patch over its subject. Admitting writes_to alone made its plan list reseal.py as written
+        # though the build never writes it (outline 9.3.5.1.2.1, question open-8ea50ca1cf33). When
+        # every file the build writes is the instrument or a record, the admitted set is every
+        # outcome's ``reads``; a code build stays limited to writes_to.
+        proofs_only = bool(files) and all(_classify(f, instrument=instrument, read_by=read_by)
+                                          in (SKIP_INSTRUMENT, SKIP_RECORD) for f in files)
+        admitted = _outcome_reads(ticket) if proofs_only else list(files)
         for pp in patches:
             pp = str(Path(pp).resolve())
             text = Path(pp).read_bytes()
             touched = _patch_files(wt, pp)
-            outside = [f for f in touched if f not in files or _classify(
+            outside = [f for f in touched if f not in admitted or _classify(
                 f, instrument=instrument, read_by=read_by) is not None]
             if not touched or outside:
+                if proofs_only:
+                    raise HollowUnmeasurable(
+                        f"hollow: the counterfactual {pp} touches "
+                        f"{', '.join(outside) if outside else 'no file'}, which is not a file this "
+                        f"proofs-only build's outcomes read (reads: {', '.join(admitted) or 'none'}). "
+                        f"A proofs-only build's named counterfactual may take away only what its "
+                        f"teeth read, never the instrument.")
                 raise HollowUnmeasurable(
                     f"hollow: the counterfactual {pp} touches "
                     f"{', '.join(outside) if outside else 'no file'}, which is not a file this "

@@ -2,22 +2,21 @@
   {
     "claim": "proof test_a_proofs_only_counterfactual_may_take_its_reads.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-27T17:56:49",
+    "date": "2026-12-27T18:05:55",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 1.363,
-      "stdout_tail": "  FAIL  test_a_proofs_only_patch_over_a_read_file_is_measured\n        HollowUnmeasurable: hollow: the counterfactual /tmp/cairn-hollowreads-scratch.4026531836-1856798-_ws50jhv/counterfactual-0.patch touches m.py, which is not a file this build writes and the hollow reverts (repo writes_to: proofs/test_fixture.py). A named counterfactual may take away only this build's own work.\n  PASS  test_the_same_patch_on_a_code_ticket_is_refused\n  PASS  test_a_patch_to_a_file_neither_written_nor_read_is_refused_for_both",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-1856798-uzb_06w0 outlived its run under pid 1856830 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-1856798-uzb_06w0 --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-1856798-ao8360gs outlived its run under pid 1856853 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "returncode": 0,
+      "wall_s": 1.364,
+      "stdout_tail": "  PASS  test_a_proofs_only_patch_over_a_read_file_is_measured\n  PASS  test_the_same_patch_on_a_code_ticket_is_refused\n  PASS  test_a_patch_to_a_file_neither_written_nor_read_is_refused_for_both",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-1863465-sel5bkp6 outlived its run under pid 1863503 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-1863465-sel5bkp6 --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-1863465-3fd884mm outlived its run under pid 1863526 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
+        "test_a_proofs_only_patch_over_a_read_file_is_measured",
         "test_the_same_patch_on_a_code_ticket_is_refused",
         "test_a_patch_to_a_file_neither_written_nor_read_is_refused_for_both"
       ],
-      "teeth_red": [
-        "test_a_proofs_only_patch_over_a_read_file_is_measured"
-      ],
-      "test": "test-ebaa6c2461ed",
+      "teeth_red": [],
+      "test": "test-ef7fa09766ee",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -36,7 +35,7 @@
           }
         }
       },
-      "snapshot_s": 46.784,
+      "snapshot_s": 16.756,
       "conditions": {
         "proof": "846f4569d5f37f13d9c2c5e6dc29b1362fa40eea0a50f0c0f799c6ac41763883",
         "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
@@ -55,8 +54,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-ebaa6c2461ed",
-      "source_fingerprint": "0164b8098f91e3ab019a2b2506fd59944254e5b7c0649d9cf6fb5feb65002bd5",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-ef7fa09766ee",
+      "source_fingerprint": "140a3a72cb94781e01be2e83826aaba03307732131ad3f2d613598798c282ac8",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -108,7 +107,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1856723-jgdwmobo/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1861332-pb61yeaa/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -119,28 +118,39 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 6218850913,
+          "bytes": 6218851888,
           "disk_bytes": 6344982528,
           "entries": 54274,
           "builds": 1,
-          "reuses": 0,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "reuses": 6,
+          "refreshes": 3,
+          "last_refresh_bytes": 2400,
+          "last_refresh_s": 1.18
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-ebaa6c2461ed/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-ef7fa09766ee/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "846f4569d5f37f13d9c2c5e6dc29b1362fa40eea0a50f0c0f799c6ac41763883",
         "opened": "2026-12-27T17:56:49",
         "last_red": "2026-12-27T17:56:49",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-a-proofs-only-counterfactual-may-take-its-reads",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-27T18:05:56",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "846f4569d5f37f13d9c2c5e6dc29b1362fa40eea0a50f0c0f799c6ac41763883"
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "140a3a72cb94781e01be2e83826aaba03307732131ad3f2d613598798c282ac8",
+          "date": "2026-12-27T18:05:55"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

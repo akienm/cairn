@@ -2,45 +2,58 @@
   {
     "claim": "proof test_the_beat_calls_nothing.py passes under python3.exe",
     "caller": "cairn test",
-    "date": "2026-12-27T23:05:08",
+    "date": "2026-12-28T00:09:21",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 9.376,
-      "stdout_tail": "            cwd = os.fsdecode(cwd)\n    \n        sys.audit(\"subprocess.Popen\", executable, args, cwd, env)\n    \n        # Start the process\n        try:\n>           hp, ht, pid, tid = _winapi.CreateProcess(executable, args,\n                                     # no special security\n                                     None, None,\n                                     int(not close_fds),\n                                     creationflags,\n                                     env,\n                                     cwd,\n                                     startupinfo)\nE                                    FileNotFoundError: [WinError 2] The system cannot find the file specified\n\nC:\\Program Files\\Python314\\Lib\\subprocess.py:1553: FileNotFoundError\n=========================== short test summary info ===========================\nFAILED cairn/devices/cairn/machines/ground_loop/proofs/test_the_beat_calls_nothing.py::test_the_live_heartbeat_beats_without_triggers\n1 failed, 4 passed in 7.29s",
+      "returncode": 0,
+      "wall_s": 2.839,
+      "stdout_tail": ".\n  ok   test_no_pulse_file_and_no_beat_probes_are_tracked\n.\n  ok   test_the_beat_calls_no_pulse_and_records_no_triggers\n.\n  ok   test_the_build_deleted_no_probe\n.\n  ok   test_nothing_tracked_reaches_the_pulse_machinery\n.\n  ok   test_the_live_heartbeat_beats_without_triggers\n                                                                    [100%]\n5 passed in 1.80s",
       "stderr_tail": "",
       "teeth_green": [
         "test_no_pulse_file_and_no_beat_probes_are_tracked",
         "test_the_beat_calls_no_pulse_and_records_no_triggers",
         "test_the_build_deleted_no_probe",
-        "test_nothing_tracked_reaches_the_pulse_machinery"
-      ],
-      "teeth_red": [
+        "test_nothing_tracked_reaches_the_pulse_machinery",
         "test_the_live_heartbeat_beats_without_triggers"
       ],
-      "test": "test-54719b55fe6f",
+      "teeth_red": [],
+      "test": "test-6244eb1b9460",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
-        "dropped": 0,
-        "tables": [],
+        "dropped": 6,
+        "tables": [
+          "bus_proc_6804_0000036738_delivery",
+          "bus_proc_6804_0000036738",
+          "bus_proc_14828_0000166663_delivery",
+          "bus_proc_14828_0000166663",
+          "bus_proc_3788_0000224344_delivery",
+          "bus_proc_3788_0000224344"
+        ],
         "databases": {
           "cairn": {
             "dropped": 0,
             "tables": []
           },
           "cairn_testing": {
-            "dropped": 0,
-            "tables": []
+            "dropped": 6,
+            "tables": [
+              "bus_proc_6804_0000036738_delivery",
+              "bus_proc_6804_0000036738",
+              "bus_proc_14828_0000166663_delivery",
+              "bus_proc_14828_0000166663",
+              "bus_proc_3788_0000224344_delivery",
+              "bus_proc_3788_0000224344"
+            ]
           }
         }
       },
       "snapshot_s": 0.0,
       "conditions": {
-        "proof": "bab29326344dba03310c8c3e7dac095b1510f93bcf302e7b98112b67e2528e3b",
+        "proof": "e2e2b0a96cc2d5e8f2be8e969319226a2cb7adb6433e858bba34e5c07b079dcb",
         "fixtures": null,
         "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
         "isolation": "none seal=open instance-seal=indeterminate",
@@ -59,8 +72,8 @@
         }
       ],
       "returns": [],
-      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-54719b55fe6f",
-      "source_fingerprint": "90db0c8264506a864e65ad38c560f9b6ad0927f5be0f49640687f9f94c539330",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-6244eb1b9460",
+      "source_fingerprint": "2cfdc3f305e38d6bd4fcc43645b9c8faa8ea1fa4fd941e398e1f27256296467c",
       "fingerprint_closure": [
         "cairn/devices/cairn/machines/ground_loop/__init__.py",
         "cairn/devices/cairn/machines/ground_loop/__main__.py",
@@ -71,12 +84,12 @@
       ],
       "reached": {
         "cairn/devices/cairn": "3c7b74732ac88cda53fb6505b92ee07da0b53086e4e3e16703f813f53485ad60",
-        "cairn/devices/tester": "4d1bbaa7dd8ca55e0646f097a02d8c4987221dcb3ddc2144fa6f3b9d11378560",
+        "cairn/devices/tester": "8af05f6c79e396774811d37fd1aab47f3faeb706bacbf812355c13759b9a6d54",
         "cairn/tools/base": "282b055893377237c9d619f44e90f1a86a980e3273923ef1a1e0c1f380bc546c",
         "cairn/tools/proof_coverage": "1843d777ded120af0f2ec4534dbf5bfc3edc60cc924c7ac05aa58ab88567f400",
         "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
         "cairn/tools/scratch": "0b9688e9dcb939c267b8a3af50673ddc3e5ac1af0956598b08e70b49b915c195",
-        "cairn/tools/system_word": "22f91fca08f330e15520f21701ababeba95793cefcdf199477cb25f2e9d450f0",
+        "cairn/tools/system_word": "08797118fb2888818585713ce763facc36916e81e26245c55883243ee008bb49",
         "cairn/tools/windowless_spawn": "2ba2d3db8d1a49ac5134c4aa28765dde5eadac889d6d043425a955d4ccd8057a"
       },
       "seals_read": [],
@@ -96,17 +109,18 @@
         "carried": [],
         "skipped": "this run made no swap"
       },
+      "conditions_moved": {
+        "notified": "n-d5c118c16b96",
+        "changed": [
+          "proof"
+        ]
+      },
       "platform": "windows",
       "platforms": {
-        "linux": {
-          "verdict": "green",
-          "source_fingerprint": "90db0c8264506a864e65ad38c560f9b6ad0927f5be0f49640687f9f94c539330",
-          "date": "2026-12-27T13:37:48"
-        },
         "windows": {
-          "verdict": "red",
-          "source_fingerprint": "90db0c8264506a864e65ad38c560f9b6ad0927f5be0f49640687f9f94c539330",
-          "date": "2026-12-27T23:05:08"
+          "verdict": "green",
+          "source_fingerprint": "2cfdc3f305e38d6bd4fcc43645b9c8faa8ea1fa4fd941e398e1f27256296467c",
+          "date": "2026-12-28T00:09:21"
         }
       }
     },

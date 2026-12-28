@@ -261,6 +261,10 @@ def test_the_asker_hears_the_crossings_answer_by_reply_to_once_the_commit_lands(
     assert landed, "the crossing never ended"
     assert reply["to"] == "proof_asker", reply
     body = reply["body"]
+    # CHANGED BY TICKET 1baf6ab62b2c (2026-12-28): a crossed reply now also answers ``stale``,
+    # the STALE lines its records commit relayed, so this exact want carries ``"stale": []``
+    # (the stand-in's commit relays none). Still the same tooth, still exact equality; no tooth
+    # was removed.
     want = {"accepted": True, "verb": "queueme", "device": "codemother", "door": "clearance",
             "ticket": tid, "fileref": f"/scratch/{tid}.json", "target": "BUILDME",
             "proven_by": [], "asked_by": "proof_asker", "workflow": _CROSSED, "stale": []}

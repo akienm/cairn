@@ -2,22 +2,21 @@
   {
     "claim": "proof test_a_crossings_commit_never_holds_codemothers_lock.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-28T08:37:01",
+    "date": "2026-12-28T08:56:47",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 37.408,
-      "stdout_tail": "ok test_a_second_ask_is_answered_while_a_crossings_commit_runs (0.00 s)\nFAIL test_the_asker_hears_the_crossings_answer_by_reply_to_once_the_commit_lands: AssertionError: {'accepted': True, 'verb': 'queueme', 'device': 'codemother', 'door': 'clearance', 'ticket': '7c4138f700a2', 'fileref': '/scratch/7c4138f700a2.json', 'target': 'BUILDME', 'proven_by': [], 'asked_by': 'proof_asker', 'workflow': 'code-seam@v2: THINKME -> TICKETME -> [BUILDME] -> PROVEME -> PROVED', 'stale': []}\nok test_two_queuemes_for_one_ticket_cross_in_the_order_sent",
+      "returncode": 0,
+      "wall_s": 37.613,
+      "stdout_tail": "ok test_a_second_ask_is_answered_while_a_crossings_commit_runs (0.00 s)\nok test_the_asker_hears_the_crossings_answer_by_reply_to_once_the_commit_lands\nok test_two_queuemes_for_one_ticket_cross_in_the_order_sent",
       "stderr_tail": "",
       "teeth_green": [
         "test_a_second_ask_is_answered_while_a_crossings_commit_runs",
+        "test_the_asker_hears_the_crossings_answer_by_reply_to_once_the_commit_lands",
         "test_two_queuemes_for_one_ticket_cross_in_the_order_sent"
       ],
-      "teeth_red": [
-        "test_the_asker_hears_the_crossings_answer_by_reply_to_once_the_commit_lands"
-      ],
-      "test": "test-5f976ddc3f86",
+      "teeth_red": [],
+      "test": "test-c001a0b759ee",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -36,9 +35,9 @@
           }
         }
       },
-      "snapshot_s": 11.324,
+      "snapshot_s": 48.531,
       "conditions": {
-        "proof": "6bd39757343f94b6a8b23ed9db4044ade08f967ee9f82ba43a3a046f72a757b7",
+        "proof": "6d9d8b043badc1e0ea8b9c0171a976fe95e82395c91c213b965eaa79e408e285",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
@@ -48,6 +47,7 @@
           "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
           "CAIRN_HOME_HOST": "9ee211e3c1c4",
           "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_RESEAL_RULING": "146281f8ac44",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
           "CAIRN_USER": "836de6cab5e5"
@@ -55,14 +55,14 @@
       },
       "killed": [
         {
-          "pid": 2131197,
+          "pid": 2142923,
           "cmdline": "python3 -m cairn.devices.cairn.machines.ground_loop",
           "signal": "TERM"
         }
       ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-5f976ddc3f86",
-      "source_fingerprint": "8a76fbf9874c6a9b6d048be61698a9abc849c879cf3cda512596d722aa9c97af",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-c001a0b759ee",
+      "source_fingerprint": "a389eaf32ebfaa4c5e27663459350c716008124a18c4fcb17f3de40973bfe174",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/clearance/__init__.py",
         "cairn/devices/codemother/machines/clearance/clearance.py",
@@ -102,7 +102,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2129508-cjsh8tfu/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2142823-m1vhnc2j/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 16,
@@ -111,45 +111,64 @@
             "devices/cairn/0/machines/ground_loop/flags/COMMAND_DO_NOT_RESTART.flag",
             "devices/cairn/0/machines/ground_loop/flags/COMMAND_EXIT.flag",
             "devices/codemother/0/last_known.json",
-            "logs/bus/0/20261228.153619.858598.BusDevice.post.json",
-            "logs/bus/0/20261228.153619.933659.BusDevice.transit_table_ensured.json",
-            "logs/bus/0/20261228.153619.946094.BusDevice.post.json",
-            "logs/bus/0/20261228.153619.946616.BusDevice.delivered.json",
-            "logs/bus/0/20261228.153620.348212.BusDevice.post.json",
-            "logs/bus/0/20261228.153620.348642.BusDevice.post.json",
-            "logs/bus/0/20261228.153620.348796.BusDevice.delivered.json",
-            "logs/bus/0/20261228.153620.348995.BusDevice.delivered.json",
-            "logs/bus/0/20261228.153650.357991.BusDevice.post.json",
-            "logs/codemother/0/20261228.153619.955681.CodeMotherShim.clear_trouble.json",
-            "logs/codemother/0/20261228.153619.958680.CodeMotherShim.clear_trouble.json",
+            "logs/bus/0/20261228.155606.393203.BusDevice.post.json",
+            "logs/bus/0/20261228.155606.471193.BusDevice.transit_table_ensured.json",
+            "logs/bus/0/20261228.155606.483726.BusDevice.post.json",
+            "logs/bus/0/20261228.155606.484236.BusDevice.delivered.json",
+            "logs/bus/0/20261228.155606.935987.BusDevice.post.json",
+            "logs/bus/0/20261228.155606.936503.BusDevice.post.json",
+            "logs/bus/0/20261228.155606.936726.BusDevice.delivered.json",
+            "logs/bus/0/20261228.155606.937000.BusDevice.delivered.json",
+            "logs/bus/0/20261228.155636.895068.BusDevice.post.json",
+            "logs/codemother/0/20261228.155606.493741.CodeMotherShim.clear_trouble.json",
+            "logs/codemother/0/20261228.155606.496369.CodeMotherShim.clear_trouble.json",
             "logs/ground_loop_nohup.log"
           ],
           "elided": 0
         },
         "scratch": {
           "measured": true,
-          "bytes": 6219101542,
-          "disk_bytes": 6345404416,
-          "entries": 54344,
+          "bytes": 6219117457,
+          "disk_bytes": 6345424896,
+          "entries": 54346,
           "builds": 1,
-          "reuses": 2,
-          "refreshes": 1,
-          "last_refresh_bytes": 4375,
-          "last_refresh_s": 0.97
+          "reuses": 0,
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-5f976ddc3f86/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-c001a0b759ee/sealed"
       },
-      "reseal_ladder": {
+      "reseal_ruling": "1baf6ab62b2c",
+      "reseal_closed": {
         "proof_sha256": "6bd39757343f94b6a8b23ed9db4044ade08f967ee9f82ba43a3a046f72a757b7",
         "opened": "2026-12-28T08:41:43",
         "last_red": "2026-12-28T08:41:43",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-codemother-machines-clearance-proofs-test-a-crossings-commit-never-holds-codemothers-lock",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-28T08:56:47",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "6d9d8b043badc1e0ea8b9c0171a976fe95e82395c91c213b965eaa79e408e285"
+      },
+      "conditions_moved": {
+        "notified": "n-e5f095be0180",
+        "changed": [
+          "env",
+          "proof"
+        ]
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "a389eaf32ebfaa4c5e27663459350c716008124a18c4fcb17f3de40973bfe174",
+          "date": "2026-12-28T08:56:47"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

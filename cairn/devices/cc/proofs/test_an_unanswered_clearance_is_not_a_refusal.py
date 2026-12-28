@@ -5,7 +5,9 @@ Measured 2026-11-18 on ticket 8c5fdb750b75: sail.py printed 'clearance refused .
 minutes later it crossed the ticket to PROVED with a clean build gate.
 
 1. a clearance whose bus request raises TimeoutError makes sail.py cross return 3 and say
-   'did not answer', and never 'refused';
+   'still running', and never 'refused' nor 'did not answer' (CHANGED BY TICKET c709647fa594,
+   2026-12-28: the timed-out words moved from 'did not answer' to 'still running', which names
+   the envelope; the tooth keeps its name, and no tooth was removed);
 2. a clearance answering accepted False still makes sail.py cross return 1 and say 'refused' with
    the gate's reason;
 3. close.sh names an RC 3 crossing 'clearance unanswered' and exits 3, and its 'PROVED refused'
@@ -32,6 +34,10 @@ PROVES = {
         "1": "test_a_timed_out_clearance_is_unanswered",
         "2": "test_a_refusing_clearance_is_still_refused",
         "3": "test_close_names_an_unanswered_crossing_unanswered",
+    },
+    "c709647fa594": {
+        "2": "test_a_timed_out_clearance_is_unanswered",
+        "3": "test_a_refusing_clearance_is_still_refused",
     },
 }
 
@@ -73,7 +79,8 @@ def test_a_timed_out_clearance_is_unanswered():
         rc = sail.cross(h._TID, participant=sail.Asker(_SilentBus()), tickets_dir=w["store"],
                         out=out, err=out)
         assert rc == 3, f"rc={rc}: {said}"
-        assert any("did not answer" in s for s in said), said
+        assert any("still running" in s for s in said), said
+        assert not any("did not answer" in s for s in said), said
         assert not any("refused" in s for s in said), said
 
 

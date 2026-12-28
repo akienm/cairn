@@ -2,20 +2,20 @@
   {
     "claim": "proof test_a_clearance_wait_outlasts_a_measured_clearance.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-28T09:48:33",
+    "date": "2026-12-28T09:52:48",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.124,
-      "stdout_tail": "FAIL test_a_clearance_answering_at_130_s_is_heard: AssertionError: cross() handed clearance a wait of [120.0], under the bus's 890.0 s\nFAIL test_a_wait_that_still_runs_out_says_still_running_and_names_its_envelope: AssertionError: no 'still running' said: [\"clearance did not answer fixture91a2a within 120s: the gate may still cross it; the ticket's cursor is the record (no reply to envelope 957df16b0c1d4e2fa3b4c5d6e7f8a9b0 from codemother within 120.0s — the target did not reply (CP1: loud, not empty))\"]",
+      "returncode": 0,
+      "wall_s": 0.115,
+      "stdout_tail": "PASS test_a_clearance_answering_at_130_s_is_heard\nPASS test_a_wait_that_still_runs_out_says_still_running_and_names_its_envelope",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_a_clearance_answering_at_130_s_is_heard",
         "test_a_wait_that_still_runs_out_says_still_running_and_names_its_envelope"
       ],
-      "test": "test-e7793a7e3f71",
+      "teeth_red": [],
+      "test": "test-6d3b1f2dafe2",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -34,7 +34,7 @@
           }
         }
       },
-      "snapshot_s": 48.207,
+      "snapshot_s": 10.009,
       "conditions": {
         "proof": "0e0f71442fb7cc21e2f17c815294661b7ca083af96f4e0349230e9e05a9364b8",
         "fixtures": null,
@@ -46,6 +46,7 @@
           "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
           "CAIRN_HOME_HOST": "9ee211e3c1c4",
           "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_RESEAL_RULING": "31653d8b19ed",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
           "CAIRN_USER": "836de6cab5e5"
@@ -53,8 +54,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e7793a7e3f71",
-      "source_fingerprint": "31ee49b2cdb90cab1716c623df4dfa59fd8fba300ad3bacca20b065ac92af126",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-6d3b1f2dafe2",
+      "source_fingerprint": "a50101a0095268a69e1c2a8737b12a887904d65d8acafe3d42e0e78894fa78cf",
       "fingerprint_closure": [
         "cairn/devices/cc/proofs/test_a_clearance_wait_outlasts_a_measured_clearance.py",
         "cairn/devices/cc/proofs/test_sail_queues_the_ticket_at_codemothers_gates.py",
@@ -76,7 +77,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2183019-1r8v72c1/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2190140-7zp_qmzg/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -85,11 +86,11 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 6219116941,
-          "disk_bytes": 6345404416,
-          "entries": 54339,
+          "bytes": 6219119462,
+          "disk_bytes": 6345416704,
+          "entries": 54341,
           "builds": 1,
-          "reuses": 0,
+          "reuses": 1,
           "refreshes": 0,
           "last_refresh_bytes": 0,
           "last_refresh_s": 0.0
@@ -97,16 +98,33 @@
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e7793a7e3f71/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-6d3b1f2dafe2/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "0e0f71442fb7cc21e2f17c815294661b7ca083af96f4e0349230e9e05a9364b8",
         "opened": "2026-12-28T09:48:33",
         "last_red": "2026-12-28T09:48:33",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-cc-proofs-test-a-clearance-wait-outlasts-a-measured-clearance",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-28T09:52:48",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "0e0f71442fb7cc21e2f17c815294661b7ca083af96f4e0349230e9e05a9364b8"
+      },
+      "conditions_moved": {
+        "notified": "n-2790612d181e",
+        "changed": [
+          "env"
+        ]
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "a50101a0095268a69e1c2a8737b12a887904d65d8acafe3d42e0e78894fa78cf",
+          "date": "2026-12-28T09:52:48"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

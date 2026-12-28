@@ -33,6 +33,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -53,7 +54,13 @@ VERDICT_TIMEOUT_S = 890.0
 # proof of the component as instruments, which took many minutes for the tester (2026-11-12),
 # so a 120 s wait gave up while she kept going and the caller retried (ticket 8b171277190c).
 CHART_TIMEOUT_S = 890.0
-GATE_TIMEOUT_S = 120.0
+# Clearance waits the bus's ceiling too (ticket c709647fa594). Measured 2026-12-17: a PROVED
+# crossing committed 200 s after an ask that sail had already called unanswered at 120 s; and
+# 2026-12-28, ac11e4b7d81e's clearance answered about 220 s after its ask, twice, receipted
+# bus-asker-gave-up while the cursor stood. The gate is a deferred FIFO, so a caller's wait
+# includes the crossings queued ahead of it: one crossing's cost does not bound it, the bus's
+# ceiling does (the bound commons_client reads, ticket f7b07bdfb0c3; 8b171277190c for the chart).
+GATE_TIMEOUT_S = 890.0
 
 
 class Asker(DiagnosticBase):
@@ -207,8 +214,12 @@ def cross(tid: str, target: str | None = None, *, why: str | None = None, proven
         if "error" in reply and "accepted" not in reply:
             # SILENCE IS NOT A REFUSAL (ticket da29186ef039). Measured 2026-11-18: 8c5fdb750b75's
             # clearance outlasted the wait and later crossed PROVED, while this said "refused".
-            err(f"clearance did not answer {tid} within {GATE_TIMEOUT_S:.0f}s: the gate may still "
-                f"cross it; the ticket's cursor is the record ({reply['error']})")
+            # A WAIT THAT RUNS OUT IS STILL RUNNING (ticket c709647fa594): the gate holds the ask on
+            # its FIFO and crosses or refuses on its own; the envelope names the ask to look for.
+            env = re.search(r"\b([0-9a-f]{32})\b", str(reply["error"]))
+            err(f"clearance is still running {tid} (envelope {env.group(1) if env else 'unnamed'}): "
+                f"it crosses or refuses on its own; the ticket's cursor is the record "
+                f"(waited {GATE_TIMEOUT_S:.0f}s: {reply['error']})")
             return 3
         if reply.get("queued") is True and reply.get("behind"):
             # A QUEUED CLEARANCE IS NOT A REFUSAL (ticket 6e39b0ae47eb): the gate parked the

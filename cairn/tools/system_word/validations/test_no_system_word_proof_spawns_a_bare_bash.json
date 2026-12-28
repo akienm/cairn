@@ -1,13 +1,13 @@
 [
   {
-    "claim": "proof test_no_system_word_proof_spawns_a_bare_bash.py passes under python3",
+    "claim": "proof test_no_system_word_proof_spawns_a_bare_bash.py passes under python3.exe",
     "caller": "cairn test --reseal",
-    "date": "2026-12-23T10:12:03",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "date": "2026-12-27T23:37:27",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.059,
+      "wall_s": 0.174,
       "stdout_tail": "no system_word proof builds a bare bash argv\n  PASS  test_no_system_word_proof_builds_a_bare_bash_argv\nthe edited proofs name the host's bash\n  PASS  test_the_edited_proofs_name_the_hosts_bash",
       "stderr_tail": "",
       "teeth_green": [
@@ -15,7 +15,7 @@
         "test_the_edited_proofs_name_the_hosts_bash"
       ],
       "teeth_red": [],
-      "test": "test-fbf0aa4b90c0",
+      "test": "test-c044447efd33",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -34,23 +34,32 @@
           }
         }
       },
+      "snapshot_s": 0.0,
       "conditions": {
         "proof": "05ccad96847e342b22a48401b360085ea1b3a824c7ef68270906b04a1042c6a4",
         "fixtures": null,
-        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
-        "isolation": "none seal=open instance-seal=sealed",
+        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
+        "isolation": "none seal=open instance-seal=indeterminate",
         "timeout": 120,
         "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_RESEAL_RULING": "34107a617a24",
+          "CAIRN_USER": "836de6cab5e5",
+          "CAIRN_VENV": "401de015ec34"
         }
       },
-      "killed": [],
+      "killed": [
+        {
+          "unit": null,
+          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
+        }
+      ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-fbf0aa4b90c0",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-c044447efd33",
       "scans": [
         "cairn/tools/system_word/proofs/test_*.py"
       ],
-      "source_fingerprint": "1daf7d29aeeff5bedd8de88d3c072a97669423d19592d67dec15a5e7a7d37436",
+      "source_fingerprint": "30ca2bb1c800a5fde53a4d29b2560e434c2be080a8b47a97aa163b2b8dfca88e",
       "fingerprint_closure": [
         "cairn/tools/system_word/proofs/test_a_probe_stub_is_lf_on_every_box.py",
         "cairn/tools/system_word/proofs/test_a_status_compare_ignores_the_clock.py",
@@ -64,33 +73,32 @@
         "cairn/tools/system_word/proofs/test_system_words_proofs_reach_temp_only_through_the_scratch_door.py"
       ],
       "reached": {
-        "cairn/devices/tester": "880200f7cb75b6ac69256d6d09cd2beacb5db91a6fd96249ca2518dfcef62863"
+        "cairn/devices/tester": "43c9e821bebc3e015347147614f912ffe05918ca2dc632634dc24569c89a50c2"
       },
       "seals_read": [],
       "instance_seal": {
-        "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3136326-zjs87kop/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "verdict": "indeterminate",
+        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
         "wrote_to_instance": {
-          "measured": true,
-          "count": 0,
-          "paths": [],
-          "elided": 0
+          "measured": false,
+          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
         },
         "scratch": {
-          "measured": true,
-          "bytes": 1938206484,
-          "disk_bytes": 2171793408,
-          "entries": 109417,
-          "builds": 1,
-          "reuses": 673,
-          "refreshes": 413,
-          "last_refresh_bytes": 2401,
-          "last_refresh_s": 2.886
+          "measured": false,
+          "why": "no instance swap was built for this run"
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-fbf0aa4b90c0/sealed"
+        "skipped": "this run made no swap"
+      },
+      "platform": "windows",
+      "platforms": {
+        "windows": {
+          "verdict": "green",
+          "source_fingerprint": "30ca2bb1c800a5fde53a4d29b2560e434c2be080a8b47a97aa163b2b8dfca88e",
+          "date": "2026-12-27T23:37:27"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

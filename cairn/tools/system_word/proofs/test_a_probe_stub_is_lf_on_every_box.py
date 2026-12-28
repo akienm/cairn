@@ -20,21 +20,21 @@ _REPO_ROOT = Path(__file__).resolve().parents[4]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-PROVES = {"383ac6351996": {
-    "2": "test_a_probe_stub_has_no_cr_byte",
+PROVES = {"0bcad96c7ea7": {  # moved from 383ac6351996 key 2, same tooth
+    "1": "test_a_probe_stub_has_no_cr_byte",
 }}
 
 FAILURES: list[str] = []
 
 
 def check(name: str, ok: bool, detail: str = "") -> None:
-    print(f"  {'PASS' if ok else 'FAIL'}  [{sys.platform}] {name}" + (f"  — {detail}" if detail else ""))
+    print(f"  {'PASS' if ok else 'FAIL'}  {name}  [{sys.platform}]" + (f"  — {detail}" if detail else ""))
     if not ok:
         FAILURES.append(name)
 
 
 def test_a_probe_stub_has_no_cr_byte(scratch: Path) -> None:
-    name = PROVES["383ac6351996"]["2"]
+    name = PROVES["0bcad96c7ea7"]["1"]
     path = _REPO_ROOT / "cairn" / "tools" / "system_word" / "probes" / "his_case_never_bites.py"
     spec = importlib.util.spec_from_file_location("his_case_under_proof", path)
     mod = importlib.util.module_from_spec(spec)
@@ -53,7 +53,7 @@ def main() -> int:
         test_a_probe_stub_has_no_cr_byte(tmp)
     except Exception as exc:  # noqa: BLE001
         print(f"the tooth could not run to the end: {exc!r}")
-        for n in PROVES["383ac6351996"].values():
+        for n in PROVES["0bcad96c7ea7"].values():
             if n not in FAILURES:
                 check(n, False, f"aborted: {type(exc).__name__}")
     finally:

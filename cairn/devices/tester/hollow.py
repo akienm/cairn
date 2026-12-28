@@ -804,7 +804,14 @@ def _revert(worktree: Path, commit: str, rel: str, *, repo_root: Path) -> str:
     # that made a file into a link would have its revert land in whatever the link names
     if target.is_symlink():
         target.unlink()
-    same_bytes = target.is_file() and target.read_bytes() == blob.stdout
+    # THE CHECKOUT'S LINE ENDINGS ARE NOT THE BUILD'S (ticket 7c0a7bc40e90). Measured 2026-12-28 on
+    # Windows: under core.autocrlf=true a file git stores LF is checked out CRLF, so raw bytes
+    # called an untouched file "reverted" and it read HOLLOW. git diff compares through the same
+    # conversion. hash-object --path does not serve: it calls an untouched CRLF blob changed.
+    same_bytes = target.is_file() and (
+        target.read_bytes() == blob.stdout
+        or subprocess.run(["git", "-C", str(worktree), "diff", "--quiet", commit, "--", rel],
+                          capture_output=True, env=git_env(), **windowless_kwargs()).returncode == 0)
     if same_bytes and was_mode == now_mode:
         # A NO-OP REVERSION IS NOT A HOLLOW READING, and telling them apart is not optional.
         # If the file is identical to its pre-build self, bytes and mode, nothing was reverted,

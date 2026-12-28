@@ -1,0 +1,109 @@
+[
+  {
+    "claim": "proof test_the_hollow_reads_an_unchanged_file_under_any_line_endings.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-28T14:25:43",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.592,
+      "stdout_tail": "    def test_an_unchanged_file_reads_unwritten_under_any_line_endings():\n        \"\"\"Outcome 1: _revert calls both untouched files unchanged and leaves their bytes alone, and\n        measure lists them as unwritten, not hollow, beside the subject the build did write.\"\"\"\n        from cairn.devices.tester.hollow import _revert, measure\n        from cairn.devices.tester.stand_in import StandIn\n        tmp, repo, anchor = _fixture()\n        wt = _worktree(tmp, repo)\n        for rel in (\"kept_lf.py\", \"kept_crlf.py\"):\n            how = _revert(wt, anchor, rel, repo_root=repo)\n>           assert how == \"unchanged\", f\"{rel}, which no build changed, came back {how!r}\"\nE           AssertionError: kept_lf.py, which no build changed, came back 'reverted'\nE           assert 'reverted' == 'unchanged'\nE             \nE             - unchanged\nE             + reverted\n\ntest_the_hollow_reads_an_unchanged_file_under_any_line_endings.py:108: AssertionError\n=========================== short test summary info ============================\nFAILED test_the_hollow_reads_an_unchanged_file_under_any_line_endings.py::test_an_unchanged_file_reads_unwritten_under_any_line_endings\n1 failed, 1 passed in 0.16s",
+      "stderr_tail": "",
+      "teeth_green": [
+        "test_a_changed_file_is_still_reverted_to_the_anchor"
+      ],
+      "teeth_red": [
+        "test_an_unchanged_file_reads_unwritten_under_any_line_endings",
+        "test_the_hollow_reads_an_unchanged_file_under_any_line_endings"
+      ],
+      "test": "test-a367fa1fea90",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "snapshot_s": 11.404,
+      "conditions": {
+        "proof": "68114cc6ff0cbe14955c8d33429ffb7377273e45b1b4dd5aa6b381916e8621e8",
+        "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {}
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-a367fa1fea90",
+      "source_fingerprint": "34a1bf5c1b0407aa625854608df7a7a37e5fe5e98cbb3cb11a37b3fee5f29fd2",
+      "fingerprint_closure": [
+        "cairn/devices/tester/__init__.py",
+        "cairn/devices/tester/hollow.py",
+        "cairn/devices/tester/proofs/test_the_hollow_reads_an_unchanged_file_under_any_line_endings.py",
+        "cairn/devices/tester/reach/sitecustomize.py",
+        "cairn/devices/tester/stand_in.py"
+      ],
+      "reached": {
+        "cairn/tools/base": "f1d5f0f614b611a132e86082c88ba0084d58a61fe4df9887961a4c13d6414f4d",
+        "cairn/tools/chain": "9e0b7084fcf07baa5392b437a961dd082b29def6d146937ea67f23ef7810ce0b",
+        "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
+        "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
+        "cairn/tools/orient": "8b7a92f967add79515a266724d53fdc572e0f27204f953d3aa26e1b8f5c5cf81",
+        "cairn/tools/proof_coverage": "1843d777ded120af0f2ec4534dbf5bfc3edc60cc924c7ac05aa58ab88567f400",
+        "cairn/tools/scratch": "0b9688e9dcb939c267b8a3af50673ddc3e5ac1af0956598b08e70b49b915c195",
+        "cairn/tools/system_word": "08797118fb2888818585713ce763facc36916e81e26245c55883243ee008bb49",
+        "cairn/tools/windowless_spawn": "13c80e9c76ee9e709f9b3d30edbfe9421eec33f8b38224c757dd7cb956853997"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2414485-zjv8b4fr/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 6219660382,
+          "disk_bytes": 6346113024,
+          "entries": 54413,
+          "builds": 1,
+          "reuses": 0,
+          "refreshes": 1,
+          "last_refresh_bytes": 2512,
+          "last_refresh_s": 1.1
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-a367fa1fea90/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "68114cc6ff0cbe14955c8d33429ffb7377273e45b1b4dd5aa6b381916e8621e8",
+        "opened": "2026-12-28T14:25:45",
+        "last_red": "2026-12-28T14:25:45",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-tester-proofs-test-the-hollow-reads-an-unchanged-file-under-any-line-endings",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

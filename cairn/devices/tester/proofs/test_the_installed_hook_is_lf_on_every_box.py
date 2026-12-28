@@ -21,7 +21,7 @@ if str(_REPO_ROOT) not in sys.path:
 
 from cairn.tools.scratch.scratch import scratch_dir  # noqa: E402
 
-PROVES = {"383ac6351996": {
+PROVES = {"ac11e4b7d81e": {  # moved from 383ac6351996 key 1, same tooth
     "1": "test_the_installed_hook_has_no_cr_and_equals_the_source",
 }}
 
@@ -29,14 +29,14 @@ FAILURES: list[str] = []
 
 
 def check(name: str, ok: bool, detail: str = "") -> None:
-    print(f"  {'PASS' if ok else 'FAIL'}  [{sys.platform}] {name}" + (f"  — {detail}" if detail else ""))
+    print(f"  {'PASS' if ok else 'FAIL'}  {name}  [{sys.platform}]" + (f"  — {detail}" if detail else ""))
     if not ok:
         FAILURES.append(name)
 
 
 def test_the_installed_hook_has_no_cr_and_equals_the_source(repo: Path) -> None:
     from cairn.devices.tester import reseal
-    name = PROVES["383ac6351996"]["1"]
+    name = PROVES["ac11e4b7d81e"]["1"]
     res = reseal.install_hook(repo)
     got = Path(res["path"]).read_bytes()
     want = reseal.HOOK_SOURCE.read_bytes().replace(b"\r\n", b"\n")
@@ -51,7 +51,7 @@ def main() -> int:
         test_the_installed_hook_has_no_cr_and_equals_the_source(tmp)
     except Exception as exc:  # noqa: BLE001
         print(f"the tooth could not run to the end: {exc!r}")
-        for n in PROVES["383ac6351996"].values():
+        for n in PROVES["ac11e4b7d81e"].values():
             if n not in FAILURES:
                 check(n, False, f"aborted: {type(exc).__name__}")
     print(f"\n{'GREEN' if not FAILURES else 'RED — ' + str(len(FAILURES)) + ' failure(s)'}")

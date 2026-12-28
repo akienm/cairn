@@ -1,63 +1,71 @@
 [
   {
-    "claim": "proof test_the_tester_carries_no_tier_run.py passes under python3",
+    "claim": "proof test_the_tester_carries_no_tier_run.py passes under python3.exe",
     "caller": "cairn test --reseal",
-    "date": "2026-12-27T18:46:44",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "date": "2026-12-27T23:41:20",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.499,
-      "stdout_tail": ".\n  ok   test_the_verb_table_carries_no_tier_verb_and_no_tier_handler\n.\n  ok   test_tiers_and_its_only_proofs_and_branches_are_gone\n                                                                       [100%]\n2 passed in 0.06s",
+      "wall_s": 1.057,
+      "stdout_tail": ".\n  ok   test_the_verb_table_carries_no_tier_verb_and_no_tier_handler\n.\n  ok   test_tiers_and_its_only_proofs_and_branches_are_gone\n                                                                       [100%]\n2 passed in 0.16s",
       "stderr_tail": "",
       "teeth_green": [
         "test_the_verb_table_carries_no_tier_verb_and_no_tier_handler",
         "test_tiers_and_its_only_proofs_and_branches_are_gone"
       ],
       "teeth_red": [],
-      "test": "test-d54f2c905316",
+      "test": "test-c239a39cf237",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
       },
       "scratch_sweep": {
-        "dropped": 0,
-        "tables": [],
+        "dropped": 2,
+        "tables": [
+          "bus_proc_3232_2340548271_delivery",
+          "bus_proc_3232_2340548271"
+        ],
         "databases": {
           "cairn": {
             "dropped": 0,
             "tables": []
           },
           "cairn_testing": {
-            "dropped": 0,
-            "tables": []
+            "dropped": 2,
+            "tables": [
+              "bus_proc_3232_2340548271_delivery",
+              "bus_proc_3232_2340548271"
+            ]
           }
         }
       },
-      "snapshot_s": 12.01,
+      "snapshot_s": 0.0,
       "conditions": {
         "proof": "ffc801e735b7d1a17ba3e5e55751efbeaecd4a528c7f36063c1f12453eec9ecd",
-        "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
-        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
-        "isolation": "none seal=open instance-seal=sealed",
+        "fixtures": "a68de675ff912ba89f527227e8477fa18f910711703566c78d204a0b9d09c8fb",
+        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
+        "isolation": "none seal=open instance-seal=indeterminate",
         "timeout": 120,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
           "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_RESEAL_RULING": "053a14e017e1",
+          "CAIRN_USER": "836de6cab5e5",
+          "CAIRN_VENV": "401de015ec34"
         }
       },
-      "killed": [],
+      "killed": [
+        {
+          "unit": null,
+          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
+        }
+      ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d54f2c905316",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-c239a39cf237",
       "scans": [
         "cairn/devices/tester/proofs/*.py"
       ],
-      "source_fingerprint": "c04a71c02647c2e602c3f04c3412dfbd9f656d169fc90665a0651d147b049699",
+      "source_fingerprint": "aabe430a7ac130fc905825e2b61489e92eadc845640457f179eab2283246a59b",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -223,45 +231,36 @@
       "reached": {
         "cairn/devices/system_rackmount": "71fcb70ce178ddf53492302a0892172cb961c1b87ce3b338daa67cfaefb1ed0b",
         "cairn/devices/system_rackmount/tools/host": "2d19437a00b566b5ff6b0c348f35420b4c972c838d969efdaf5142298ceb771d",
-        "cairn/tools/base": "a09c5c146001c92698b1ebf7c3c7f17255e998108f48adf2ff2016d3f966cb08",
+        "cairn/tools/base": "282b055893377237c9d619f44e90f1a86a980e3273923ef1a1e0c1f380bc546c",
         "cairn/tools/proof_coverage": "1843d777ded120af0f2ec4534dbf5bfc3edc60cc924c7ac05aa58ab88567f400",
         "cairn/tools/scratch": "0b9688e9dcb939c267b8a3af50673ddc3e5ac1af0956598b08e70b49b915c195",
-        "cairn/tools/system_word": "22f91fca08f330e15520f21701ababeba95793cefcdf199477cb25f2e9d450f0",
+        "cairn/tools/system_word": "08797118fb2888818585713ce763facc36916e81e26245c55883243ee008bb49",
         "cairn/tools/validation_store": "1d8ad0075237113f66cbd8bae28f19b7c1ef7ee97157c0a072a29c928ce8a22e",
         "cairn/tools/windowless_spawn": "2ba2d3db8d1a49ac5134c4aa28765dde5eadac889d6d043425a955d4ccd8057a"
       },
       "seals_read": [],
       "instance_seal": {
-        "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1893458-e0vrlsiv/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "verdict": "indeterminate",
+        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
         "wrote_to_instance": {
-          "measured": true,
-          "count": 0,
-          "paths": [],
-          "elided": 0
+          "measured": false,
+          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
         },
         "scratch": {
-          "measured": true,
-          "bytes": 6218858688,
-          "disk_bytes": 6345003008,
-          "entries": 54279,
-          "builds": 1,
-          "reuses": 2,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "measured": false,
+          "why": "no instance swap was built for this run"
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d54f2c905316/sealed"
+        "skipped": "this run made no swap"
       },
-      "platform": "linux",
+      "platform": "windows",
       "platforms": {
-        "linux": {
+        "windows": {
           "verdict": "green",
-          "source_fingerprint": "c04a71c02647c2e602c3f04c3412dfbd9f656d169fc90665a0651d147b049699",
-          "date": "2026-12-27T18:46:44"
+          "source_fingerprint": "aabe430a7ac130fc905825e2b61489e92eadc845640457f179eab2283246a59b",
+          "date": "2026-12-27T23:41:20"
         }
       },
       "hollow_voided": {

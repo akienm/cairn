@@ -707,8 +707,13 @@ class SystemRackmountShim(BaseShim):
     'scheduling' actually happens: not in a bespoke scheduler, but in the universal shim-fires-
     probes-on-the-beat mechanism every device shares."""
 
-    def __init__(self, device: SystemRackmountDevice, bus) -> None:
+    def __init__(self, device: SystemRackmountDevice | None = None, bus=None) -> None:
+        """``device`` is left out when the bus builds this shim from ``shim.py`` with ``bus=``
+        alone, which is how a ground-loop pulse first holds it (ticket 267cdaed07d4); the shim
+        then builds its own device, instance 0, reading this box."""
         super().__init__(bus=bus)
+        if device is None:
+            device = SystemRackmountDevice(bus=bus)
         self._sysdev = device
         if device._bus is None:   # the sleep answers its token over the shim's own bus
             device._bus = bus

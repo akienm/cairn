@@ -2,13 +2,13 @@
   {
     "claim": "proof test_heartbeat.py passes under python3.exe",
     "caller": "cairn test",
-    "date": "2026-12-27T23:04:53",
+    "date": "2026-12-27T23:19:41",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 3.31,
-      "stdout_tail": "  ok   the first loop is untouched by the second\n  ok   with COMMAND_DO_NOT_RESTART a change is recorded and the loop stays\n         -> seen=True started_same=True\n  ok   a changed own file re-execs the loop in place (same pid, new start)\n         -> restarted=True pid=16996 old=11604\n  ok   the new image records the new mtime as its baseline\n         -> []\n  ok   COMMAND_EXIT stops the loop cleanly\n         -> rc=0\n  ok   the flag menu is laid out in flags/\n  ok   the runner reaches no bus, no probe discovery, no bytecode staleness\n         -> []\n  ok   the loop carries no probes of its own\n         -> []\n  ok   the charter describes only the heartbeat\n         -> stale=[]\n\nGREEN — mtimes, flags, one record, one loop. Nothing else.\n  PASS   test_it_declares_every_file_it_reads_as_text\n  PASS   test_it_reads_only_its_own_component",
+      "wall_s": 3.217,
+      "stdout_tail": "  ok   the first loop is untouched by the second\n  ok   with COMMAND_DO_NOT_RESTART a change is recorded and the loop stays\n         -> seen=True started_same=True\n  ok   a changed own file restarts the loop in place (new start; same pid where the OS keeps it)\n         -> restarted=True pid=17464 old=3092\n  ok   the new image records the new mtime as its baseline\n         -> []\n  ok   COMMAND_EXIT stops the loop cleanly\n         -> rc=0\n  ok   the flag menu is laid out in flags/\n  ok   the runner reaches no bus, no probe discovery, no bytecode staleness\n         -> []\n  ok   the loop carries no probes of its own\n         -> []\n  ok   the charter describes only the heartbeat\n         -> stale=[]\n\nGREEN — mtimes, flags, one record, one loop. Nothing else.\n  PASS   test_it_declares_every_file_it_reads_as_text\n  PASS   test_it_reads_only_its_own_component",
       "stderr_tail": "",
       "teeth_green": [
         "the loop's own files are its folder's .py files",
@@ -23,7 +23,7 @@
         "a second loop exits 0 and silently while one runs and is LIVE",
         "the first loop is untouched by the second",
         "with COMMAND_DO_NOT_RESTART a change is recorded and the loop stays",
-        "a changed own file re-execs the loop in place (same pid, new start)",
+        "a changed own file restarts the loop in place (new start; same pid where the OS keeps it)",
         "the new image records the new mtime as its baseline",
         "COMMAND_EXIT stops the loop cleanly",
         "the flag menu is laid out in flags/",
@@ -34,7 +34,7 @@
         "test_it_reads_only_its_own_component"
       ],
       "teeth_red": [],
-      "test": "test-481ef42c31b0",
+      "test": "test-5c64e73428cf",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -55,7 +55,7 @@
       },
       "snapshot_s": 0.0,
       "conditions": {
-        "proof": "43fab8f4b7ba4d8afdefd46343e64d0a8a9859d42cc20c2263bf73e8a096295e",
+        "proof": "0fc373867ca7a068731fa1cd65858e6ef3ebb5143256e39f76086fde3a9e366e",
         "fixtures": null,
         "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
         "isolation": "none seal=open instance-seal=indeterminate",
@@ -74,12 +74,12 @@
         }
       ],
       "returns": [],
-      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-481ef42c31b0",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-5c64e73428cf",
       "scans": [
         "cairn/devices/cairn/machines/ground_loop/__main__.py",
         "cairn/devices/cairn/machines/ground_loop/intention+why.json"
       ],
-      "source_fingerprint": "5a7228abef19b5cefd1cb88ba3f907fb7dc0d4c7d8a708903f4130fdeb0b2587",
+      "source_fingerprint": "c00b7d016e40229d2480055d4d11540e49c8fa62088b3c1d5f7783c9e60cd6d1",
       "fingerprint_closure": [
         "cairn/devices/cairn/machines/ground_loop/__init__.py",
         "cairn/devices/cairn/machines/ground_loop/__main__.py",
@@ -117,77 +117,22 @@
       },
       "platform": "windows",
       "platforms": {
-        "linux": {
-          "verdict": "green",
-          "source_fingerprint": "5a7228abef19b5cefd1cb88ba3f907fb7dc0d4c7d8a708903f4130fdeb0b2587",
-          "date": "2026-12-27T15:29:13"
-        },
         "windows": {
           "verdict": "green",
-          "source_fingerprint": "5a7228abef19b5cefd1cb88ba3f907fb7dc0d4c7d8a708903f4130fdeb0b2587",
-          "date": "2026-12-27T23:04:53"
+          "source_fingerprint": "c00b7d016e40229d2480055d4d11540e49c8fa62088b3c1d5f7783c9e60cd6d1",
+          "date": "2026-12-27T23:19:41"
         }
-      },
-      "hollow": {
-        "67b9318e2710": {
-          "cairn/devices/cairn/machines/ground_loop/proofs/test_heartbeat.py": {
-            "approved": "plan"
-          }
-        }
-      },
-      "hollow_anchor": {
-        "67b9318e2710": {
-          "anchor_rule": "journal",
-          "anchor_journal": "84efa49db3574d5171bde365d5f9f541aaea4afd",
-          "anchor_first_build": null,
-          "commit": "84efa49db3574d5171bde365d5f9f541aaea4afd",
-          "verdict": "green",
-          "reasons": [],
-          "subject": {
-            "cairn/devices/cairn/machines/ground_loop/__main__.py": {
-              "anchor": "5c257ededbcf4c776701566e080aab737f8f6d35",
-              "ticket": "a808e21d646f",
-              "redded": [
-                "the record carries pid, last_run, and the heartbeat state"
-              ],
-              "unran": []
-            },
-            "cairn/devices/cairn/machines/ground_loop/heartbeat.py": {
-              "anchor": "22f08f0f5d226429212444ebb8004f3144e1d9ef",
-              "ticket": "a808e21d646f",
-              "redded": [
-                "the record carries pid, last_run, and the heartbeat state"
-              ],
-              "unran": []
-            },
-            "cairn/devices/cairn/machines/ground_loop/intention+why.json": {
-              "anchor": "22f08f0f5d226429212444ebb8004f3144e1d9ef",
-              "ticket": "a808e21d646f",
-              "redded": [],
-              "unran": []
-            },
-            "cairn/tools/rack/rack.py": {
-              "anchor": "5c257ededbcf4c776701566e080aab737f8f6d35",
-              "ticket": "a808e21d646f",
-              "redded": [
-                "the record carries pid, last_run, and the heartbeat state"
-              ],
-              "unran": []
-            }
-          }
-        }
-      },
-      "hollow_fingerprint": {
-        "67b9318e2710": "5a7228abef19b5cefd1cb88ba3f907fb7dc0d4c7d8a708903f4130fdeb0b2587"
-      },
-      "hollow_platform": {
-        "67b9318e2710": "linux"
       },
       "hollow_voided": {
         "b845985caddb": {
           "seal_fingerprint": "fcf4a4e4cf331e8a55456eacde00ff5eb2692c84d672b9712d60624751d9ad7f",
           "reading_fingerprint": "fcf4a4e4cf331e8a55456eacde00ff5eb2692c84d672b9712d60624751d9ad7f",
           "new_fingerprint": "537fff4779be5d5365a0449435b942d1fedbe3aa8994a00b0f0adb0a7b702275"
+        },
+        "67b9318e2710": {
+          "seal_fingerprint": "5a7228abef19b5cefd1cb88ba3f907fb7dc0d4c7d8a708903f4130fdeb0b2587",
+          "reading_fingerprint": "5a7228abef19b5cefd1cb88ba3f907fb7dc0d4c7d8a708903f4130fdeb0b2587",
+          "new_fingerprint": "c00b7d016e40229d2480055d4d11540e49c8fa62088b3c1d5f7783c9e60cd6d1"
         }
       }
     },

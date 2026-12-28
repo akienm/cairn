@@ -47,7 +47,7 @@ PROVES = {
     "b845985caddb": {"1": "test_it_declares_every_file_it_reads_as_text", "2": "test_it_reads_only_its_own_component"},
     "bae622881f03": {
     "1": "an untouched folder reads unchanged",
-    "2": "a changed own file re-execs the loop in place (same pid, new start)",
+    "2": "a changed own file restarts the loop in place (new start; same pid where the OS keeps it)",
     "3": "with COMMAND_DO_NOT_RESTART a change is recorded and the loop stays",
     "4": "COMMAND_EXIT stops the loop cleanly",
     "6": "the record carries pid, last_run, and the heartbeat state",
@@ -60,6 +60,9 @@ PROVES = {
     "1": "a second loop exits 0 and silently while one runs and is LIVE",
 }, "67b9318e2710": {
     "1": "the record carries pid, last_run, and the heartbeat state",
+}, "46b04f7a0563": {
+    # renamed under 46b04f7a0563 from "a changed own file re-execs the loop in place (same pid, new start)": on nt it reads a new live pid
+    "8": "a changed own file restarts the loop in place (new start; same pid where the OS keeps it)",
 }}
 
 # The repo files this proof reads as text, in its seal's fingerprint (ticket d6b28bb73a08).
@@ -245,11 +248,11 @@ def teeth_runner() -> None:
             # old one is gone (ticket 46b04f7a0563; answered question open-56e08f4ba5cb)
             if os.name == "nt":
                 alive = _wait(lambda: _record(td).get("pid") not in (None, pid_before), 30)
-                ok("a changed own file re-execs the loop in place (same pid, new start)",
+                ok("a changed own file restarts the loop in place (new start; same pid where the OS keeps it)",
                    restarted and alive,
                    f"restarted={restarted} pid={_record(td).get('pid')} old={pid_before}")
             else:
-                ok("a changed own file re-execs the loop in place (same pid, new start)",
+                ok("a changed own file restarts the loop in place (new start; same pid where the OS keeps it)",
                    restarted and rec.get("pid") == proc.pid and proc.poll() is None,
                    f"restarted={restarted} pid={rec.get('pid')} vs {proc.pid}")
             ok("the new image records the new mtime as its baseline",

@@ -1,13 +1,13 @@
 [
   {
-    "claim": "proof test_ground_loop.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-27T13:36:25",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "claim": "proof test_ground_loop.py passes under python3.exe",
+    "caller": "cairn test",
+    "date": "2026-12-27T23:04:48",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 1.415,
+      "wall_s": 4.057,
       "stdout_tail": "  PASS  test_the_stamp_advances_across_beats_and_pid_and_state_ride\n  PASS  test_the_instance_dir_is_born_on_first_write\n  PASS  test_an_absent_or_torn_record_is_a_named_lack\n  PASS  test_a_reader_never_sees_a_torn_record\n  PASS  test_two_claimants_exactly_one_wins_and_the_loser_refuses_loudly\n  PASS  test_a_sigkilled_winner_leaves_no_stale_claim\n  PASS  test_the_held_claim_survives_the_records_churn\n  PASS  test_the_doors_loser_exits_zero_and_says_nothing\n  PASS  test_a_second_loop_refuses_with_no_takeover\n  PASS  test_the_loop_owns_its_cadence\n  PASS  test_the_shim_probes_the_guards_lock\ngreen — ground_loop: the beat record, the single-start guard and the cadence hold",
       "stderr_tail": "",
       "teeth_green": [
@@ -24,7 +24,7 @@
         "test_the_shim_probes_the_guards_lock"
       ],
       "teeth_red": [],
-      "test": "test-342de6a6db95",
+      "test": "test-3853391e0828",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -43,27 +43,28 @@
           }
         }
       },
-      "snapshot_s": 23.615,
+      "snapshot_s": 0.0,
       "conditions": {
         "proof": "f58b4b891d050e52ca23ec0d0f033cb8aa2095fd485a5fa9654544e3bbfe3db9",
         "fixtures": null,
-        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
-        "isolation": "none seal=open instance-seal=sealed",
+        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
+        "isolation": "none seal=open instance-seal=indeterminate",
         "timeout": 120,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
           "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_RESEAL_RULING": "a8e4b9d9081e",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_TESTER_CALLER_CWD": "ad0b4de978ff",
+          "CAIRN_USER": "836de6cab5e5",
+          "CAIRN_VENV": "401de015ec34"
         }
       },
-      "killed": [],
+      "killed": [
+        {
+          "unit": null,
+          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
+        }
+      ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-342de6a6db95",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-3853391e0828",
       "source_fingerprint": "03e4a9a2a1f6eda4fa4a7d2bef5ec28527f5c8795e128d017166f1c99e55d6d0",
       "fingerprint_closure": [
         "cairn/devices/cairn/machines/ground_loop/__init__.py",
@@ -73,45 +74,41 @@
         "cairn/devices/cairn/machines/ground_loop/proofs/test_ground_loop.py"
       ],
       "reached": {
-        "cairn/devices/cairn": "03f41cf5faa2e12e0ede9b1c5ca1ee47c1b5880fb7b5213f6b5671d6c8a955ce",
-        "cairn/devices/tester": "8916bd00972dee18e02f7f81a9cb9d13080ccc28b659d27f62df2771730d7700",
-        "cairn/tools/base": "12e2385aa6e022451662326911f215a44b2af3ea2df088c732a73d22ce99a920",
+        "cairn/devices/cairn": "3c7b74732ac88cda53fb6505b92ee07da0b53086e4e3e16703f813f53485ad60",
+        "cairn/devices/tester": "4d1bbaa7dd8ca55e0646f097a02d8c4987221dcb3ddc2144fa6f3b9d11378560",
+        "cairn/tools/base": "282b055893377237c9d619f44e90f1a86a980e3273923ef1a1e0c1f380bc546c",
         "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
         "cairn/tools/system_word": "22f91fca08f330e15520f21701ababeba95793cefcdf199477cb25f2e9d450f0",
         "cairn/tools/windowless_spawn": "2ba2d3db8d1a49ac5134c4aa28765dde5eadac889d6d043425a955d4ccd8057a"
       },
       "seals_read": [],
       "instance_seal": {
-        "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1673060-mny9am39/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "verdict": "indeterminate",
+        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
         "wrote_to_instance": {
-          "measured": true,
-          "count": 0,
-          "paths": [],
-          "elided": 0
+          "measured": false,
+          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
         },
         "scratch": {
-          "measured": true,
-          "bytes": 6218665393,
-          "disk_bytes": 6344716288,
-          "entries": 54244,
-          "builds": 1,
-          "reuses": 2,
-          "refreshes": 2,
-          "last_refresh_bytes": 2398,
-          "last_refresh_s": 0.95
+          "measured": false,
+          "why": "no instance swap was built for this run"
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-342de6a6db95/sealed"
+        "skipped": "this run made no swap"
       },
-      "platform": "linux",
+      "platform": "windows",
       "platforms": {
         "linux": {
           "verdict": "green",
           "source_fingerprint": "03e4a9a2a1f6eda4fa4a7d2bef5ec28527f5c8795e128d017166f1c99e55d6d0",
           "date": "2026-12-27T13:36:25"
+        },
+        "windows": {
+          "verdict": "green",
+          "source_fingerprint": "03e4a9a2a1f6eda4fa4a7d2bef5ec28527f5c8795e128d017166f1c99e55d6d0",
+          "date": "2026-12-27T23:04:48"
         }
       }
     },

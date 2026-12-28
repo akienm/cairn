@@ -1,15 +1,15 @@
 [
   {
-    "claim": "proof test_the_beat_spawns_each_device_pulse.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-27T16:09:32",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "claim": "proof test_the_beat_spawns_each_device_pulse.py passes under python3.exe",
+    "caller": "cairn test",
+    "date": "2026-12-27T23:06:14",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 4.03,
-      "stdout_tail": ".\n  ok   test_alphas_pulse_runs_on_every_beat\n.\n  ok   test_the_beat_does_not_wait_on_a_sleeping_pulse\n.\n  ok   test_the_record_lists_each_spawn_with_device_path_mtime_and_pid\n.\n  ok   test_a_device_without_a_pulse_is_listed_not_found_and_not_spawned\n.\n  ok   test_a_raising_pulse_does_not_stop_the_next_beats_spawns\n.\n  ok   test_the_teardown_ends_each_spawn_where_killpg_does_not_exist\n                                                                   [100%]\n6 passed in 3.67s",
-      "stderr_tail": "scratch: /tmp/beat-spawns-each-device-pulse-proof-scratch.4026531836-1762389-yv3jrk0p outlived its run under pid 1762410 (/home/akien/.cairn/venv/bin/python3 /tmp/beat-spawns-each-device-pulse-proof-scratch.4026531836-1762389-yv3jrk0p/class/cairn/devices/beta/groundloop/pulse.py); ended it",
+      "wall_s": 5.236,
+      "stdout_tail": ".\n  ok   test_alphas_pulse_runs_on_every_beat\n.\n  ok   test_the_beat_does_not_wait_on_a_sleeping_pulse\n.\n  ok   test_the_record_lists_each_spawn_with_device_path_mtime_and_pid\n.\n  ok   test_a_device_without_a_pulse_is_listed_not_found_and_not_spawned\n.\n  ok   test_a_raising_pulse_does_not_stop_the_next_beats_spawns\n.\n  ok   test_the_teardown_ends_each_spawn_where_killpg_does_not_exist\n                                                                   [100%]\n6 passed in 4.38s",
+      "stderr_tail": "scratch: could not remove C:\\Users\\akien\\AppData\\Local\\Temp\\beat-spawns-each-device-pulse-proof-scratch.0-12324-e856ae_j: PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\akien\\\\AppData\\\\Local\\\\Temp\\\\beat-spawns-each-device-pulse-proof-scratch.0-12324-e856ae_j\\\\class'",
       "teeth_green": [
         "test_alphas_pulse_runs_on_every_beat",
         "test_the_beat_does_not_wait_on_a_sleeping_pulse",
@@ -19,7 +19,7 @@
         "test_the_teardown_ends_each_spawn_where_killpg_does_not_exist"
       ],
       "teeth_red": [],
-      "test": "test-e7385809f6cc",
+      "test": "test-354e5f96f7a1",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -38,27 +38,28 @@
           }
         }
       },
-      "snapshot_s": 10.224,
+      "snapshot_s": 0.0,
       "conditions": {
         "proof": "442164901ed700e487881ff454aefc23350e955e2dec00e586e54e8ab8387e9e",
         "fixtures": null,
-        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
-        "isolation": "none seal=open instance-seal=sealed",
+        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
+        "isolation": "none seal=open instance-seal=indeterminate",
         "timeout": 120,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
           "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_RESEAL_RULING": "ed786a37d247",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_TESTER_CALLER_CWD": "ad0b4de978ff",
+          "CAIRN_USER": "836de6cab5e5",
+          "CAIRN_VENV": "401de015ec34"
         }
       },
-      "killed": [],
+      "killed": [
+        {
+          "unit": null,
+          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
+        }
+      ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e7385809f6cc",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-354e5f96f7a1",
       "source_fingerprint": "83dd2add36da07cdb6f0366ee949c62c36b0ec3e868be1d6c8d1d760aa987564",
       "fingerprint_closure": [
         "cairn/devices/cairn/machines/ground_loop/__init__.py",
@@ -66,9 +67,9 @@
         "cairn/devices/cairn/machines/ground_loop/proofs/test_the_beat_spawns_each_device_pulse.py"
       ],
       "reached": {
-        "cairn/devices/cairn": "f4d4d83185be15361f4581577ca78fb641c5682a16491136456109782154932b",
-        "cairn/devices/tester": "c9fa32091e3c50d1d0e5cbef25751953cffdc8c13697132763aa9552e3c83359",
-        "cairn/tools/base": "a09c5c146001c92698b1ebf7c3c7f17255e998108f48adf2ff2016d3f966cb08",
+        "cairn/devices/cairn": "3c7b74732ac88cda53fb6505b92ee07da0b53086e4e3e16703f813f53485ad60",
+        "cairn/devices/tester": "4d1bbaa7dd8ca55e0646f097a02d8c4987221dcb3ddc2144fa6f3b9d11378560",
+        "cairn/tools/base": "282b055893377237c9d619f44e90f1a86a980e3273923ef1a1e0c1f380bc546c",
         "cairn/tools/proof_coverage": "1843d777ded120af0f2ec4534dbf5bfc3edc60cc924c7ac05aa58ab88567f400",
         "cairn/tools/scratch": "0b9688e9dcb939c267b8a3af50673ddc3e5ac1af0956598b08e70b49b915c195",
         "cairn/tools/system_word": "22f91fca08f330e15520f21701ababeba95793cefcdf199477cb25f2e9d450f0",
@@ -76,36 +77,32 @@
       },
       "seals_read": [],
       "instance_seal": {
-        "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1762257-h38g7jy6/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "verdict": "indeterminate",
+        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
         "wrote_to_instance": {
-          "measured": true,
-          "count": 0,
-          "paths": [],
-          "elided": 0
+          "measured": false,
+          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
         },
         "scratch": {
-          "measured": true,
-          "bytes": 6218763878,
-          "disk_bytes": 6344847360,
-          "entries": 54258,
-          "builds": 1,
-          "reuses": 2,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "measured": false,
+          "why": "no instance swap was built for this run"
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e7385809f6cc/sealed"
+        "skipped": "this run made no swap"
       },
-      "platform": "linux",
+      "platform": "windows",
       "platforms": {
         "linux": {
           "verdict": "green",
           "source_fingerprint": "83dd2add36da07cdb6f0366ee949c62c36b0ec3e868be1d6c8d1d760aa987564",
           "date": "2026-12-27T16:09:32"
+        },
+        "windows": {
+          "verdict": "green",
+          "source_fingerprint": "83dd2add36da07cdb6f0366ee949c62c36b0ec3e868be1d6c8d1d760aa987564",
+          "date": "2026-12-27T23:06:14"
         }
       },
       "hollow": {
@@ -118,12 +115,6 @@
           }
         }
       },
-      "hollow_fingerprint": {
-        "12df055f9830": "83dd2add36da07cdb6f0366ee949c62c36b0ec3e868be1d6c8d1d760aa987564"
-      },
-      "hollow_platform": {
-        "12df055f9830": "linux"
-      },
       "hollow_anchor": {
         "12df055f9830": {
           "anchor_rule": "journal",
@@ -135,6 +126,12 @@
             "unmeasured: a proofs-only build, and no subject of its proof could be reverted to before a ticket its PROVES names was built, so no reading says its teeth catch anything, and no seal of its proof records a red-first pair (a declared tooth red, then green). A measurement of nothing is not a pass: name the subject in SCANS, seal the red-first proof before the fix, or bind an answered question to this ticket saying why it cannot be measured"
           ]
         }
+      },
+      "hollow_fingerprint": {
+        "12df055f9830": "83dd2add36da07cdb6f0366ee949c62c36b0ec3e868be1d6c8d1d760aa987564"
+      },
+      "hollow_platform": {
+        "12df055f9830": "linux"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

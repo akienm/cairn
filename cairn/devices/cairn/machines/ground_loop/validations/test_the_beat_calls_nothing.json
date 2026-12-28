@@ -1,24 +1,25 @@
 [
   {
-    "claim": "proof test_the_beat_calls_nothing.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-27T13:37:48",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "claim": "proof test_the_beat_calls_nothing.py passes under python3.exe",
+    "caller": "cairn test",
+    "date": "2026-12-27T23:05:08",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "wall_s": 1.548,
-      "stdout_tail": ".\n  ok   test_no_pulse_file_and_no_beat_probes_are_tracked\n.\n  ok   test_the_beat_calls_no_pulse_and_records_no_triggers\n.\n  ok   test_the_build_deleted_no_probe\n.\n  ok   test_nothing_tracked_reaches_the_pulse_machinery\n.\n  ok   test_the_live_heartbeat_beats_without_triggers\n                                                                    [100%]\n5 passed in 1.11s",
+      "returncode": 1,
+      "wall_s": 9.376,
+      "stdout_tail": "            cwd = os.fsdecode(cwd)\n    \n        sys.audit(\"subprocess.Popen\", executable, args, cwd, env)\n    \n        # Start the process\n        try:\n>           hp, ht, pid, tid = _winapi.CreateProcess(executable, args,\n                                     # no special security\n                                     None, None,\n                                     int(not close_fds),\n                                     creationflags,\n                                     env,\n                                     cwd,\n                                     startupinfo)\nE                                    FileNotFoundError: [WinError 2] The system cannot find the file specified\n\nC:\\Program Files\\Python314\\Lib\\subprocess.py:1553: FileNotFoundError\n=========================== short test summary info ===========================\nFAILED cairn/devices/cairn/machines/ground_loop/proofs/test_the_beat_calls_nothing.py::test_the_live_heartbeat_beats_without_triggers\n1 failed, 4 passed in 7.29s",
       "stderr_tail": "",
       "teeth_green": [
         "test_no_pulse_file_and_no_beat_probes_are_tracked",
         "test_the_beat_calls_no_pulse_and_records_no_triggers",
         "test_the_build_deleted_no_probe",
-        "test_nothing_tracked_reaches_the_pulse_machinery",
+        "test_nothing_tracked_reaches_the_pulse_machinery"
+      ],
+      "teeth_red": [
         "test_the_live_heartbeat_beats_without_triggers"
       ],
-      "teeth_red": [],
-      "test": "test-4059b11241a8",
+      "test": "test-54719b55fe6f",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -37,27 +38,28 @@
           }
         }
       },
-      "snapshot_s": 16.872,
+      "snapshot_s": 0.0,
       "conditions": {
         "proof": "bab29326344dba03310c8c3e7dac095b1510f93bcf302e7b98112b67e2528e3b",
         "fixtures": null,
-        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
-        "isolation": "none seal=open instance-seal=sealed",
+        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
+        "isolation": "none seal=open instance-seal=indeterminate",
         "timeout": 120,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
           "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_RESEAL_RULING": "a8e4b9d9081e",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_TESTER_CALLER_CWD": "ad0b4de978ff",
+          "CAIRN_USER": "836de6cab5e5",
+          "CAIRN_VENV": "401de015ec34"
         }
       },
-      "killed": [],
+      "killed": [
+        {
+          "unit": null,
+          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
+        }
+      ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-4059b11241a8",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-54719b55fe6f",
       "source_fingerprint": "90db0c8264506a864e65ad38c560f9b6ad0927f5be0f49640687f9f94c539330",
       "fingerprint_closure": [
         "cairn/devices/cairn/machines/ground_loop/__init__.py",
@@ -68,9 +70,9 @@
         "cairn/devices/cairn/machines/ground_loop/proofs/test_the_beat_calls_nothing.py"
       ],
       "reached": {
-        "cairn/devices/cairn": "03f41cf5faa2e12e0ede9b1c5ca1ee47c1b5880fb7b5213f6b5671d6c8a955ce",
-        "cairn/devices/tester": "8916bd00972dee18e02f7f81a9cb9d13080ccc28b659d27f62df2771730d7700",
-        "cairn/tools/base": "12e2385aa6e022451662326911f215a44b2af3ea2df088c732a73d22ce99a920",
+        "cairn/devices/cairn": "3c7b74732ac88cda53fb6505b92ee07da0b53086e4e3e16703f813f53485ad60",
+        "cairn/devices/tester": "4d1bbaa7dd8ca55e0646f097a02d8c4987221dcb3ddc2144fa6f3b9d11378560",
+        "cairn/tools/base": "282b055893377237c9d619f44e90f1a86a980e3273923ef1a1e0c1f380bc546c",
         "cairn/tools/proof_coverage": "1843d777ded120af0f2ec4534dbf5bfc3edc60cc924c7ac05aa58ab88567f400",
         "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
         "cairn/tools/scratch": "0b9688e9dcb939c267b8a3af50673ddc3e5ac1af0956598b08e70b49b915c195",
@@ -79,36 +81,32 @@
       },
       "seals_read": [],
       "instance_seal": {
-        "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1673060-29zejv82/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "verdict": "indeterminate",
+        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
         "wrote_to_instance": {
-          "measured": true,
-          "count": 0,
-          "paths": [],
-          "elided": 0
+          "measured": false,
+          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
         },
         "scratch": {
-          "measured": true,
-          "bytes": 6218665393,
-          "disk_bytes": 6344716288,
-          "entries": 54244,
-          "builds": 1,
-          "reuses": 4,
-          "refreshes": 3,
-          "last_refresh_bytes": 2398,
-          "last_refresh_s": 0.985
+          "measured": false,
+          "why": "no instance swap was built for this run"
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-4059b11241a8/sealed"
+        "skipped": "this run made no swap"
       },
-      "platform": "linux",
+      "platform": "windows",
       "platforms": {
         "linux": {
           "verdict": "green",
           "source_fingerprint": "90db0c8264506a864e65ad38c560f9b6ad0927f5be0f49640687f9f94c539330",
           "date": "2026-12-27T13:37:48"
+        },
+        "windows": {
+          "verdict": "red",
+          "source_fingerprint": "90db0c8264506a864e65ad38c560f9b6ad0927f5be0f49640687f9f94c539330",
+          "date": "2026-12-27T23:05:08"
         }
       }
     },

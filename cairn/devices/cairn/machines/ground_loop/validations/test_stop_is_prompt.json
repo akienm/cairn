@@ -1,24 +1,24 @@
 [
   {
-    "claim": "proof test_stop_is_prompt.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-27T15:52:39",
-    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "claim": "proof test_stop_is_prompt.py passes under python3.exe",
+    "caller": "cairn test",
+    "date": "2026-12-27T23:04:57",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 1.593,
-      "stdout_tail": "the loop's stop costs the beat in flight, not the cadence\n  ok   the fixture loop completed a beat and is now in its cadence sleep  — beats=1 exited=None\n  ok   it is still alive to be signalled (not a runner that exited early)\n  ok   SIGTERM in the sleep exits under 30s (cadence is 60s)  — 0.02s\n  ok   the bound is derived from the runner's cadence, not written here  — BOUND_S=30.0 CADENCE_S=60.0\n  ok   the stop was clean, not a crash  — rc=0\n\nGREEN — the wait is woken, not served out.",
+      "wall_s": 3.5,
+      "stdout_tail": "the loop's stop costs the beat in flight, not the cadence\n  ok   the fixture loop completed a beat and is now in its cadence sleep  — beats=1 exited=None\n  ok   it is still alive to be signalled (not a runner that exited early)\n  ok   COMMAND_EXIT in the sleep stops the loop inside one cadence, one beat and a margin  — took 1.77s, bound 6.5s (fixture cadence 3s + first beat 0.5s + margin)\n  ok   the bound is derived from the fixture's cadence and its measured beat, not written here  — bound=6.52 FIXTURE_CADENCE_S=3.0 CADENCE_S=60.0\n  ok   the flag stop was clean, exit code 0 (outline 5.6.4.2)  — rc=0\n\nGREEN — the flag stops the loop clean inside one cadence and a beat.",
       "stderr_tail": "",
       "teeth_green": [
         "the fixture loop completed a beat and is now in its cadence sleep  — beats=1 exited=None",
         "it is still alive to be signalled (not a runner that exited early)",
-        "SIGTERM in the sleep exits under 30s (cadence is 60s)  — 0.02s",
-        "the bound is derived from the runner's cadence, not written here  — BOUND_S=30.0 CADENCE_S=60.0",
-        "the stop was clean, not a crash  — rc=0"
+        "COMMAND_EXIT in the sleep stops the loop inside one cadence, one beat and a margin  — took 1.77s, bound 6.5s (fixture cadence 3s + first beat 0.5s + margin)",
+        "the bound is derived from the fixture's cadence and its measured beat, not written here  — bound=6.52 FIXTURE_CADENCE_S=3.0 CADENCE_S=60.0",
+        "the flag stop was clean, exit code 0 (outline 5.6.4.2)  — rc=0"
       ],
       "teeth_red": [],
-      "test": "test-b4aad2128df9",
+      "test": "test-fc0c9068a03c",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -37,27 +37,28 @@
           }
         }
       },
-      "snapshot_s": 11.066,
+      "snapshot_s": 0.0,
       "conditions": {
         "proof": "c0c23692d5bfebfe4c5206f7d39460481b49f606428673da389740319945f1d7",
         "fixtures": null,
-        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
-        "isolation": "none seal=open instance-seal=sealed",
+        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
+        "isolation": "none seal=open instance-seal=indeterminate",
         "timeout": 120,
         "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
           "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_RESEAL_RULING": "ff0abcd654a8",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_USER": "836de6cab5e5"
+          "CAIRN_TESTER_CALLER_CWD": "ad0b4de978ff",
+          "CAIRN_USER": "836de6cab5e5",
+          "CAIRN_VENV": "401de015ec34"
         }
       },
-      "killed": [],
+      "killed": [
+        {
+          "unit": null,
+          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
+        }
+      ],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b4aad2128df9",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-fc0c9068a03c",
       "source_fingerprint": "f80cee16a166722ea4752a5f2c0785b2e3aa596575192e032c24104f756590ce",
       "fingerprint_closure": [
         "cairn/devices/cairn/machines/ground_loop/__init__.py",
@@ -67,44 +68,40 @@
         "cairn/devices/cairn/machines/ground_loop/proofs/test_stop_is_prompt.py"
       ],
       "reached": {
-        "cairn/devices/cairn": "d5a92d04d7e1a229593d35a1098d002483280ccd49a78463da2f7ced4df97b71",
-        "cairn/devices/tester": "c9fa32091e3c50d1d0e5cbef25751953cffdc8c13697132763aa9552e3c83359",
-        "cairn/tools/base": "a09c5c146001c92698b1ebf7c3c7f17255e998108f48adf2ff2016d3f966cb08",
+        "cairn/devices/cairn": "3c7b74732ac88cda53fb6505b92ee07da0b53086e4e3e16703f813f53485ad60",
+        "cairn/devices/tester": "4d1bbaa7dd8ca55e0646f097a02d8c4987221dcb3ddc2144fa6f3b9d11378560",
+        "cairn/tools/base": "282b055893377237c9d619f44e90f1a86a980e3273923ef1a1e0c1f380bc546c",
         "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
         "cairn/tools/windowless_spawn": "2ba2d3db8d1a49ac5134c4aa28765dde5eadac889d6d043425a955d4ccd8057a"
       },
       "seals_read": [],
       "instance_seal": {
-        "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1755777-2ozr5m0o/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "verdict": "indeterminate",
+        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
         "wrote_to_instance": {
-          "measured": true,
-          "count": 0,
-          "paths": [],
-          "elided": 0
+          "measured": false,
+          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
         },
         "scratch": {
-          "measured": true,
-          "bytes": 6218747648,
-          "disk_bytes": 6344826880,
-          "entries": 54256,
-          "builds": 1,
-          "reuses": 2,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "measured": false,
+          "why": "no instance swap was built for this run"
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b4aad2128df9/sealed"
+        "skipped": "this run made no swap"
       },
-      "platform": "linux",
+      "platform": "windows",
       "platforms": {
         "linux": {
           "verdict": "green",
           "source_fingerprint": "f80cee16a166722ea4752a5f2c0785b2e3aa596575192e032c24104f756590ce",
           "date": "2026-12-27T15:52:39"
+        },
+        "windows": {
+          "verdict": "green",
+          "source_fingerprint": "f80cee16a166722ea4752a5f2c0785b2e3aa596575192e032c24104f756590ce",
+          "date": "2026-12-27T23:04:57"
         }
       }
     },

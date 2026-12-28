@@ -106,6 +106,15 @@ def commit_crossing_records(history_path, state_path, why: str) -> str | None:
     if done.returncode != 0:
         raise CrossingCommitError(
             f"git commit of {rel} failed: {(done.stdout + done.stderr).strip()}")
+    # THE HOOK'S STALE LINES REACH THE CALLER (ticket b8a2d32421ee). The pre-commit reseal names
+    # each green seal this commit leaves stale without re-running it (ticket 420b962c6080), and
+    # capture_output above would discard that on success. Measured 2026-12-27: 25dc86ca3's line
+    # was lost this way, and the stale seal surfaced only when 3ba20f30a585's PROVED was refused.
+    # A relay, not a judge: the commit has succeeded and stays a success.
+    import sys
+    for line in (done.stdout + "\n" + done.stderr).splitlines():
+        if line.strip().startswith("STALE"):
+            print(f"crossing records: {line.strip()}", file=sys.stderr)
     return git("rev-parse", "HEAD").stdout.strip()
 
 

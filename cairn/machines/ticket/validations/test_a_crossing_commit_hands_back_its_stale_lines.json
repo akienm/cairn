@@ -2,23 +2,21 @@
   {
     "claim": "proof test_a_crossing_commit_hands_back_its_stale_lines.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-27T20:30:22",
+    "date": "2026-12-27T20:32:58",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.582,
-      "stdout_tail": ".\n  ok   test_a_hook_with_no_stale_line_adds_none\n.\n  ok   test_the_return_is_head_and_the_commit_holds_only_the_two_records\n                                                                      [100%]\n=================================== FAILURES ===================================\n________ test_a_stale_line_the_hook_printed_reaches_the_callers_stderr _________\n\n    def test_a_stale_line_the_hook_printed_reaches_the_callers_stderr():\n        _root, hist, state = _world(\"one\", \"reseal: 2 proof(s) sealed\\n\" + _STALE + \"\\n\" + _QUIET)\n        _sha, err = _commit(hist, state)\n        want = \"crossing records: \" + _STALE.strip()\n>       assert want in err, f\"the STALE line did not reach the caller; stderr was {err!r}\"\nE       AssertionError: the STALE line did not reach the caller; stderr was ''\nE       assert \"crossing records: STALE   cairn/tools/base/proofs/test_a_fixture.py  (not re-run; its seal's closure names cairn/tools/base/history.json)\" in ''\n\ntest_a_crossing_commit_hands_back_its_stale_lines.py:86: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_crossing_commit_hands_back_its_stale_lines.py::test_a_stale_line_the_hook_printed_reaches_the_callers_stderr\n1 failed, 2 passed in 0.13s",
+      "returncode": 0,
+      "wall_s": 0.568,
+      "stdout_tail": ".\n  ok   test_a_stale_line_the_hook_printed_reaches_the_callers_stderr\n.\n  ok   test_a_hook_with_no_stale_line_adds_none\n.\n  ok   test_the_return_is_head_and_the_commit_holds_only_the_two_records\n                                                                      [100%]\n3 passed in 0.12s",
       "stderr_tail": "",
       "teeth_green": [
+        "test_a_stale_line_the_hook_printed_reaches_the_callers_stderr",
         "test_a_hook_with_no_stale_line_adds_none",
         "test_the_return_is_head_and_the_commit_holds_only_the_two_records"
       ],
-      "teeth_red": [
-        "test_a_stale_line_the_hook_printed_reaches_the_callers_stderr",
-        "test_a_crossing_commit_hands_back_its_stale_lines"
-      ],
-      "test": "test-56546a695802",
+      "teeth_red": [],
+      "test": "test-5ccb2f71b669",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -37,7 +35,7 @@
           }
         }
       },
-      "snapshot_s": 129.494,
+      "snapshot_s": 16.569,
       "conditions": {
         "proof": "eb5c27d072b8149a66fa2b479c122a204342472684d503ef00c9e7bb826d5855",
         "fixtures": null,
@@ -56,8 +54,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-56546a695802",
-      "source_fingerprint": "c92c198d3d9c38c39d21771268d7854c79ed35ff920d67ae8bf6661431a5d0b2",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-5ccb2f71b669",
+      "source_fingerprint": "3f31e78817576f72ce58d341edaf2ee404c5a3531f477820e1028525018c68d5",
       "fingerprint_closure": [
         "cairn/machines/ticket/__init__.py",
         "cairn/machines/ticket/proofs/test_a_crossing_commit_hands_back_its_stale_lines.py",
@@ -74,7 +72,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1987603-gt1in8jh/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-1990611-b5irqcjr/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -83,11 +81,11 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 6219001700,
+          "bytes": 6219002676,
           "disk_bytes": 6345220096,
           "entries": 54309,
           "builds": 1,
-          "reuses": 0,
+          "reuses": 1,
           "refreshes": 0,
           "last_refresh_bytes": 0,
           "last_refresh_s": 0.0
@@ -95,16 +93,27 @@
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-56546a695802/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-5ccb2f71b669/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "eb5c27d072b8149a66fa2b479c122a204342472684d503ef00c9e7bb826d5855",
         "opened": "2026-12-27T20:30:24",
         "last_red": "2026-12-27T20:30:24",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-machines-ticket-proofs-test-a-crossing-commit-hands-back-its-stale-lines",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-27T20:32:58",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "eb5c27d072b8149a66fa2b479c122a204342472684d503ef00c9e7bb826d5855"
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "3f31e78817576f72ce58d341edaf2ee404c5a3531f477820e1028525018c68d5",
+          "date": "2026-12-27T20:32:58"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

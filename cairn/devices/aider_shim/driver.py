@@ -491,10 +491,12 @@ def _inside(p: str, repo: Path) -> bool:
 
 
 def _rel(p: str, repo: Path) -> str:
+    """Repo-relative, always with `/`: the record is read on boxes other than the one that
+    wrote it, and a native separator names no file there (ticket 6ec8f0ae0f5f)."""
     try:
-        return str(Path(p).resolve().relative_to(Path(repo).resolve()))
+        return Path(p).resolve().relative_to(Path(repo).resolve()).as_posix()
     except Exception:
-        return str(p)
+        return Path(p).as_posix()
 
 
 def record(result: DriveResult, *, path=DEFAULT_DRIVES) -> dict:

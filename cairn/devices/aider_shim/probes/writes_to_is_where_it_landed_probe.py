@@ -114,13 +114,14 @@ def _declared(ticket: str, piece_index: int, *, berths_root=None):
 
 
 def _rel(paths, root: Path) -> set:
+    """Repo-relative with `/`, the shape `driver._rel` records (ticket 6ec8f0ae0f5f)."""
     out = set()
     for p in paths:
         q = Path(p)
         try:
-            out.add(str(q.relative_to(root)) if q.is_absolute() else str(q))
+            out.add((q.relative_to(root) if q.is_absolute() else q).as_posix())
         except ValueError:
-            out.add(str(q))
+            out.add(q.as_posix())
     return out
 
 

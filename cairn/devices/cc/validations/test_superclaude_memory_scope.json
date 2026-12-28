@@ -2,38 +2,38 @@
   {
     "claim": "proof test_superclaude_memory_scope.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-27T06:49:14",
+    "date": "2026-12-28T09:49:58",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 1.852,
-      "stdout_tail": "  PASS  MemoryHigh is a finite limit on the launched process  — HIGH='6442450944'\n  PASS  MemorySwapMax is a finite limit on the launched process  — SWAP='1073741824'\n  PASS  MemoryHigh sits BELOW MemoryMax (throttle before kill)  — high=6442450944 max=8589934592\n  PASS  the cap is below the smallest measured blowup (12.4GB, 2026-08-18)  — max=8.0GiB\n\nPER-INSTANCE — CAIRN_SUPERCLAUDE_MEMORY_MAX_PER_INSTANCE overrides the global default\n  PASS  the per-instance launch reaches the binary  — {'CGROUP': '/user.slice/user-1000.slice/user@1000.service/app.slice/superclaude-1433736.scope', 'MAX': '4294967296', 'HIGH': '6442450944', 'SWAP': '1073741824', 'ARGV': '--name akiendelllinux_cc_1 --remote-control akiendelllinux_cc_1 --dangerously-skip-permissions'}\n  PASS  the per-instance launch sits in a superclaude scope  — /user.slice/user-1000.slice/user@1000.service/app.slice/superclaude-1433736.scope\n  PASS  the per-instance value is not the global default  — override=4.0GiB default=8.0GiB\n  PASS  the kernel sees the per-instance value (4G)  — max=4.00GiB (expected ~4.0GiB)\n\nTHE PRIME DIRECTIVE — declining or losing the scope costs the launch nothing\n  PASS  this process's own cgroup is readable (the comparison below needs it)  — cgroup_of() -> '/user.slice/user-1000.slice/user@1000.service/app.slice/superclaude-6082.scope'\n  PASS  SUPERCLAUDE_NO_SCOPE still reaches the binary  — {'CGROUP': '/user.slice/user-1000.slice/user@1000.service/app.slice/superclaude-6082.scope', 'MAX': '8589934592', 'HIGH': '6442450944', 'SWAP': '1073741824', 'ARGV': '--name akiendelllinux_cc_1 --remote-control akiendelllinux_cc_1 --dangerously-skip-permissions'}\n  PASS  NO_SCOPE does not create a NEW superclaude scope for this launch  — child=superclaude-6082.scope parent=superclaude-6082.scope (if both superclaude-*, child must equal parent — inherited, not new)\n  PASS  the boot log names the unbounded launch, and says it was DECLINED not unavailable  — last line: 2026-12-27T06:49:10 scope: declined by SUPERCLAUDE_NO_SCOPE — launching unbounded\n  PASS  a scoped launch says so too, with its limits  — 2026-12-27T06:49:09 scope: scope: MemoryHigh=6G MemoryMax=8G MemorySwapMax=1G (unit superclaude-1433702.scope)\n  PASS  --dry-run still exits 0 and prints its exec line  — rc=0\n\nGREEN — a runaway session dies alone, and the launch is still unstoppable.",
+      "wall_s": 1.825,
+      "stdout_tail": "  PASS  MemoryHigh is a finite limit on the launched process  — HIGH='6442450944'\n  PASS  MemorySwapMax is a finite limit on the launched process  — SWAP='1073741824'\n  PASS  MemoryHigh sits BELOW MemoryMax (throttle before kill)  — high=6442450944 max=8589934592\n  PASS  the cap is below the smallest measured blowup (12.4GB, 2026-08-18)  — max=8.0GiB\n\nPER-INSTANCE — CAIRN_SUPERCLAUDE_MEMORY_MAX_PER_INSTANCE overrides the global default\n  PASS  the per-instance launch reaches the binary  — {'CGROUP': '/user.slice/user-1000.slice/user@1000.service/app.slice/superclaude-2185017.scope', 'MAX': '4294967296', 'HIGH': '6442450944', 'SWAP': '1073741824', 'ARGV': '--name akiendelllinux_cc_1 --remote-control akiendelllinux_cc_1 --dangerously-skip-permissions'}\n  PASS  the per-instance launch sits in a superclaude scope  — /user.slice/user-1000.slice/user@1000.service/app.slice/superclaude-2185017.scope\n  PASS  the per-instance value is not the global default  — override=4.0GiB default=8.0GiB\n  PASS  the kernel sees the per-instance value (4G)  — max=4.00GiB (expected ~4.0GiB)\n\nTHE PRIME DIRECTIVE — declining or losing the scope costs the launch nothing\n  PASS  this process's own cgroup is readable (the comparison below needs it)  — cgroup_of() -> '/user.slice/user-1000.slice/user@1000.service/app.slice/superclaude-6082.scope'\n  PASS  SUPERCLAUDE_NO_SCOPE still reaches the binary  — {'CGROUP': '/user.slice/user-1000.slice/user@1000.service/app.slice/superclaude-6082.scope', 'MAX': '8589934592', 'HIGH': '6442450944', 'SWAP': '1073741824', 'ARGV': '--name akiendelllinux_cc_1 --remote-control akiendelllinux_cc_1 --dangerously-skip-permissions'}\n  PASS  NO_SCOPE does not create a NEW superclaude scope for this launch  — child=superclaude-6082.scope parent=superclaude-6082.scope (if both superclaude-*, child must equal parent — inherited, not new)\n  PASS  the boot log names the unbounded launch, and says it was DECLINED not unavailable  — last line: 2026-12-28T09:49:54 scope: declined by SUPERCLAUDE_NO_SCOPE — launching unbounded\n  PASS  a scoped launch says so too, with its limits  — 2026-12-28T09:49:54 scope: scope: MemoryHigh=6G MemoryMax=8G MemorySwapMax=1G (unit superclaude-2184981.scope)\n  PASS  --dry-run still exits 0 and prints its exec line  — rc=0\n\nGREEN — a runaway session dies alone, and the launch is still unstoppable.",
       "stderr_tail": "",
       "teeth_green": [
         "a 100M scope with swap capped kills the balloon  — stdout='' rc=-9",
-        "the sibling that did not balloon is still alive  — pid 1433696",
+        "the sibling that did not balloon is still alive  — pid 2184915",
         "the same cap WITHOUT MemorySwapMax does not contain (why the swap limit is not optional)  — stdout='REACHED 400' rc=0",
-        "the launch reaches the binary at all (the prime directive)  — {'CGROUP': '/user.slice/user-1000.slice/user@1000.service/app.slice/superclaude-1433702.scope', 'MAX': '8589934592', 'HIGH': '6442450944', 'SWAP': '1073741824', 'ARGV': '--name akiendelllinux_cc_1 --remote-control akiendelllinux_cc_1 --dangerously-skip-permissions'}",
-        "the launched process sits in a superclaude scope, not the terminal's  — /user.slice/user-1000.slice/user@1000.service/app.slice/superclaude-1433702.scope",
+        "the launch reaches the binary at all (the prime directive)  — {'CGROUP': '/user.slice/user-1000.slice/user@1000.service/app.slice/superclaude-2184981.scope', 'MAX': '8589934592', 'HIGH': '6442450944', 'SWAP': '1073741824', 'ARGV': '--name akiendelllinux_cc_1 --remote-control akiendelllinux_cc_1 --dangerously-skip-permissions'}",
+        "the launched process sits in a superclaude scope, not the terminal's  — /user.slice/user-1000.slice/user@1000.service/app.slice/superclaude-2184981.scope",
         "MemoryMax is a finite limit on the launched process  — MAX='8589934592'",
         "MemoryHigh is a finite limit on the launched process  — HIGH='6442450944'",
         "MemorySwapMax is a finite limit on the launched process  — SWAP='1073741824'",
         "MemoryHigh sits BELOW MemoryMax (throttle before kill)  — high=6442450944 max=8589934592",
         "the cap is below the smallest measured blowup (12.4GB, 2026-08-18)  — max=8.0GiB",
-        "the per-instance launch reaches the binary  — {'CGROUP': '/user.slice/user-1000.slice/user@1000.service/app.slice/superclaude-1433736.scope', 'MAX': '4294967296', 'HIGH': '6442450944', 'SWAP': '1073741824', 'ARGV': '--name akiendelllinux_cc_1 --remote-control akiendelllinux_cc_1 --dangerously-skip-permissions'}",
-        "the per-instance launch sits in a superclaude scope  — /user.slice/user-1000.slice/user@1000.service/app.slice/superclaude-1433736.scope",
+        "the per-instance launch reaches the binary  — {'CGROUP': '/user.slice/user-1000.slice/user@1000.service/app.slice/superclaude-2185017.scope', 'MAX': '4294967296', 'HIGH': '6442450944', 'SWAP': '1073741824', 'ARGV': '--name akiendelllinux_cc_1 --remote-control akiendelllinux_cc_1 --dangerously-skip-permissions'}",
+        "the per-instance launch sits in a superclaude scope  — /user.slice/user-1000.slice/user@1000.service/app.slice/superclaude-2185017.scope",
         "the per-instance value is not the global default  — override=4.0GiB default=8.0GiB",
         "the kernel sees the per-instance value (4G)  — max=4.00GiB (expected ~4.0GiB)",
         "this process's own cgroup is readable (the comparison below needs it)  — cgroup_of() -> '/user.slice/user-1000.slice/user@1000.service/app.slice/superclaude-6082.scope'",
         "SUPERCLAUDE_NO_SCOPE still reaches the binary  — {'CGROUP': '/user.slice/user-1000.slice/user@1000.service/app.slice/superclaude-6082.scope', 'MAX': '8589934592', 'HIGH': '6442450944', 'SWAP': '1073741824', 'ARGV': '--name akiendelllinux_cc_1 --remote-control akiendelllinux_cc_1 --dangerously-skip-permissions'}",
         "NO_SCOPE does not create a NEW superclaude scope for this launch  — child=superclaude-6082.scope parent=superclaude-6082.scope (if both superclaude-*, child must equal parent — inherited, not new)",
-        "the boot log names the unbounded launch, and says it was DECLINED not unavailable  — last line: 2026-12-27T06:49:10 scope: declined by SUPERCLAUDE_NO_SCOPE — launching unbounded",
-        "a scoped launch says so too, with its limits  — 2026-12-27T06:49:09 scope: scope: MemoryHigh=6G MemoryMax=8G MemorySwapMax=1G (unit superclaude-1433702.scope)",
+        "the boot log names the unbounded launch, and says it was DECLINED not unavailable  — last line: 2026-12-28T09:49:54 scope: declined by SUPERCLAUDE_NO_SCOPE — launching unbounded",
+        "a scoped launch says so too, with its limits  — 2026-12-28T09:49:54 scope: scope: MemoryHigh=6G MemoryMax=8G MemorySwapMax=1G (unit superclaude-2184981.scope)",
         "--dry-run still exits 0 and prints its exec line  — rc=0"
       ],
       "teeth_red": [],
-      "test": "test-0bd1e2f1a366",
+      "test": "test-149268d86730",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -52,7 +52,7 @@
           }
         }
       },
-      "snapshot_s": 11.481,
+      "snapshot_s": 10.494,
       "conditions": {
         "proof": "69bb4702ec306ff88243be949fa32dfede32d29389fc61ec93e47486741864eb",
         "fixtures": null,
@@ -71,15 +71,15 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-0bd1e2f1a366",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-149268d86730",
       "reach_unread": [
-        1433698
+        2184917
       ],
-      "source_fingerprint": "e1c3cdc8e7ed23a7152bb1d3e1c4966bc3f45d1b6eead3ea998d12825a93cfb1",
+      "source_fingerprint": "d5b25a373fff3622b0ecc0f33cf519968fb5554a4dcab9c29bf1539059418ccf",
       "fingerprint_closure_absent": "1 process(es) the run started wrote no reach line (killed, or ended in os._exit), so what they loaded is unknown — sealed against the component directory, never a smaller closure",
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-1431668-wvzsk6g0/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2183019-e0zop679/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 6,
@@ -95,26 +95,26 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 6218307156,
-          "disk_bytes": 6344216576,
-          "entries": 54183,
+          "bytes": 6219119706,
+          "disk_bytes": 6345416704,
+          "entries": 54342,
           "builds": 1,
-          "reuses": 2,
+          "reuses": 3,
           "refreshes": 1,
-          "last_refresh_bytes": 2401,
-          "last_refresh_s": 1.07
+          "last_refresh_bytes": 5180,
+          "last_refresh_s": 1.096
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-0bd1e2f1a366/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-149268d86730/sealed"
       },
       "platform": "linux",
       "platforms": {
         "linux": {
           "verdict": "green",
-          "source_fingerprint": "e1c3cdc8e7ed23a7152bb1d3e1c4966bc3f45d1b6eead3ea998d12825a93cfb1",
-          "date": "2026-12-27T06:49:14"
+          "source_fingerprint": "d5b25a373fff3622b0ecc0f33cf519968fb5554a4dcab9c29bf1539059418ccf",
+          "date": "2026-12-28T09:49:58"
         }
       }
     },

@@ -94,7 +94,7 @@ def journal_of(ticket, *, roots=None) -> dict:
             "state_path": str(comp.parent / "state.json")}
 
 
-class _StaleTee:
+class _StaleTee(DiagnosticBase):
     """sys.stderr while one crossing runs: forwards every write, keeps its own thread's STALE lines.
 
     THE RELAY REACHES THE ASKER (ticket 1baf6ab62b2c). ``commit_crossing_records`` relays its
@@ -104,13 +104,15 @@ class _StaleTee:
     lines and answers them in ``reply['stale']``. It judges nothing and swallows nothing: every
     write reaches the stream that stood before. Only writes from the thread that entered the
     crossing are kept, so a line another thread writes meanwhile can neither enter this reply nor
-    be lost.
+    be lost. It reaches DiagnosticBase like every class with code (ticket 339a45cee6a1); the
+    stream is bound first, so ``__getattr__``'s delegation never reads an unset ``_stream``.
     """
 
     _PREFIX = "crossing records: "
 
     def __init__(self, stream) -> None:
         self._stream = stream
+        super().__init__()
         self._thread = threading.get_ident()
         self._partial = ""
         self.stale: list[str] = []

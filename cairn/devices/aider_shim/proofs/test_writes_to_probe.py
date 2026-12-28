@@ -43,7 +43,8 @@ import sys
 import tempfile
 import traceback
 from dataclasses import FrozenInstanceError
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
 
@@ -53,6 +54,10 @@ probe = None  # bound in main(): this build adds the probe, so the hollow takes 
 REPO = Path(__file__).resolve().parents[4]
 TICKET = "a-piece-names-where-its-output-lands"
 FAILURES = []
+
+PROVES = {"6ec8f0ae0f5f": {
+    "1": "test_a_row_written_on_one_platform_reads_the_same_on_the_other",
+}}
 
 #: Two real repo-relative paths IN ONE FOLDER — the founding failure's own shape, so tooth
 #: (1) is exercised by the standing fixture rather than by one special-case tooth.
@@ -202,6 +207,51 @@ def test_a_drive_that_edited_NOTHING_is_no_edit_not_landed_outside():
         a_drive(root / "drives.jsonl", handed=[DECLARED], edited=[])
         r = one(root / "drives.jsonl", root)
         assert r["disposition"] == probe.NO_EDIT, r
+
+
+class WindowsShaped(PureWindowsPath):
+    """A Windows path on any box: `resolve` is the identity, since no disk is behind it."""
+
+    def resolve(self, strict=False):
+        return self
+
+
+def test_a_row_written_on_one_platform_reads_the_same_on_the_other():
+    """Ticket 6ec8f0ae0f5f. A drive record names repo files, and it must name them the same
+    way whichever box wrote it: a row written with backslashes, or a declaration resolved
+    with them, matches nothing and the drive reads `unknowable`.
+
+    The Windows side is SIMULATED, in both directions, so this reds without the fix on Linux
+    too. There the other teeth are green either way, because a native path already has `/`.
+    """
+    house = WindowsShaped("C:\\house\\cairn")
+    there = {p: str(house / p) for p in (DECLARED, SIBLING)}
+
+    # Written on Windows by the driver's own `_rel`, read here.
+    with mock.patch.object(driver, "Path", WindowsShaped):
+        wrote = {p: driver._rel(there[p], house) for p in there}
+        outside = driver._rel("cairn\\stray.py", house)
+    assert wrote == {p: p for p in there}, wrote
+    assert outside == "cairn/stray.py", outside
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        berths(root, [DECLARED])
+        a_drive(root / "drives.jsonl", handed=[wrote[DECLARED]],
+                edited=[wrote[DECLARED], wrote[SIBLING]])
+        r = one(root / "drives.jsonl", root)
+        assert r["per_path"] == {DECLARED: probe.INSIDE, SIBLING: probe.OUTSIDE}, r
+
+    # Written with `/`, read by a probe standing on Windows.
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        a_drive(root / "drives.jsonl", handed=[DECLARED], edited=[DECLARED, SIBLING])
+        with mock.patch.object(probe, "Path", WindowsShaped), \
+                mock.patch.object(probe, "_declared",
+                                  lambda *a, **k: ([there[DECLARED]], "a berth")):
+            rows = probe.readings(drives_path=root / "drives.jsonl", root=house)
+        assert len(rows) == 1, rows
+        assert rows[0]["declared"] == [DECLARED], rows[0]
+        assert rows[0]["per_path"] == {DECLARED: probe.INSIDE, SIBLING: probe.OUTSIDE}, rows[0]
 
 
 # ------------------------------------------------- what it refuses to compare

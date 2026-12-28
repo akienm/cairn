@@ -2,21 +2,21 @@
   {
     "claim": "proof test_the_spawn_interpreter_is_the_venvs_outside_a_venv.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-28T13:42:07",
+    "date": "2026-12-28T13:56:44",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.14,
-      "stdout_tail": "  FAIL  launched_from_a_non_venv_interpreter_the_spawn_interpreter_is_the_venvs: AssertionError: a plain run from the base python spawned '/usr/bin/python3.14', not the venv's '/tmp/spawn_interpreter_scratch.4026531836-2373406-zms__eo9/venv/bin/python3'\n  FAIL  a_venv_caller_no_venv_and_an_explicit_executable_keep_their_answer: TypeError: background_python() got an unexpected keyword argument 'in_venv'\n  FAIL  both_venv_layouts_are_found_cairn_venv_is_honoured_and_bin_wins: AttributeError: module 'cairn.tools.windowless_spawn.windowless_spawn' has no attribute 'venv_python'\n\n0/3 teeth green",
+      "returncode": 0,
+      "wall_s": 0.119,
+      "stdout_tail": "  PASS  launched_from_a_non_venv_interpreter_the_spawn_interpreter_is_the_venvs\n  PASS  a_venv_caller_no_venv_and_an_explicit_executable_keep_their_answer\n  PASS  both_venv_layouts_are_found_cairn_venv_is_honoured_and_bin_wins\n\n3/3 teeth green",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
-        "launched_from_a_non_venv_interpreter_the_spawn_interpreter_is_the_venvs: AssertionError: a plain run from the base python spawned '/usr/bin/python3.14', not the venv's '/tmp/spawn_interpreter_scratch.4026531836-2373406-zms__eo9/venv/bin/python3'",
-        "a_venv_caller_no_venv_and_an_explicit_executable_keep_their_answer: TypeError: background_python() got an unexpected keyword argument 'in_venv'",
-        "both_venv_layouts_are_found_cairn_venv_is_honoured_and_bin_wins: AttributeError: module 'cairn.tools.windowless_spawn.windowless_spawn' has no attribute 'venv_python'"
+      "teeth_green": [
+        "launched_from_a_non_venv_interpreter_the_spawn_interpreter_is_the_venvs",
+        "a_venv_caller_no_venv_and_an_explicit_executable_keep_their_answer",
+        "both_venv_layouts_are_found_cairn_venv_is_honoured_and_bin_wins"
       ],
-      "test": "test-ad2ab106805e",
+      "teeth_red": [],
+      "test": "test-7be61e2ce6f6",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -35,7 +35,7 @@
           }
         }
       },
-      "snapshot_s": 127.97,
+      "snapshot_s": 72.535,
       "conditions": {
         "proof": "00c74ef58104e32dae8e561749723d3fe26fa4b8a713264f3255ebfd200bd1d3",
         "fixtures": null,
@@ -46,8 +46,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-ad2ab106805e",
-      "source_fingerprint": "78ff4b54bc472d729b0fc82727786399d2f8c9bf56f0b8359c6b65459f1c7ad5",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-7be61e2ce6f6",
+      "source_fingerprint": "1331b979867535c63b734e0d55e6d6ca756893f4d7b9e9f221b5cfc6ebfb9b1d",
       "fingerprint_closure": [
         "cairn/tools/windowless_spawn/__init__.py",
         "cairn/tools/windowless_spawn/proofs/test_the_spawn_interpreter_is_the_venvs_outside_a_venv.py",
@@ -61,7 +61,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2373028-_xqavcmr/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2376583-8zhp0l5q/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -70,28 +70,39 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 6219455242,
-          "disk_bytes": 6345895936,
+          "bytes": 6219457306,
+          "disk_bytes": 6345891840,
           "entries": 54397,
           "builds": 1,
-          "reuses": 0,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "reuses": 1,
+          "refreshes": 3,
+          "last_refresh_bytes": 2512,
+          "last_refresh_s": 1.679
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-ad2ab106805e/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-7be61e2ce6f6/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "00c74ef58104e32dae8e561749723d3fe26fa4b8a713264f3255ebfd200bd1d3",
         "opened": "2026-12-28T13:42:09",
         "last_red": "2026-12-28T13:42:09",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-tools-windowless-spawn-proofs-test-the-spawn-interpreter-is-the-venvs-outside-a-venv",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-28T13:56:44",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "00c74ef58104e32dae8e561749723d3fe26fa4b8a713264f3255ebfd200bd1d3"
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "1331b979867535c63b734e0d55e6d6ca756893f4d7b9e9f221b5cfc6ebfb9b1d",
+          "date": "2026-12-28T13:56:44"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -2,12 +2,12 @@
   {
     "claim": "proof test_background_python_is_pythonw_on_nt.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-23T10:25:13",
+    "date": "2026-12-28T13:44:58",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.056,
+      "wall_s": 0.053,
       "stdout_tail": "  green  nt_with_pythonw_beside_returns_the_pythonw_path\n  green  no_pythonw_beside_and_posix_return_the_executable\n\n2/2 teeth green",
       "stderr_tail": "",
       "teeth_green": [
@@ -15,7 +15,7 @@
         "no_pythonw_beside_and_posix_return_the_executable"
       ],
       "teeth_red": [],
-      "test": "test-0359d91781a7",
+      "test": "test-8a143be9e749",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -34,32 +34,31 @@
           }
         }
       },
+      "snapshot_s": 14.297,
       "conditions": {
         "proof": "340afa5595b7d64974bebbebf2cec5a7378bbbebbd0449747877cfd3a8f6da82",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
-        "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
-        }
+        "env": {}
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-0359d91781a7",
-      "source_fingerprint": "c27d565e3397f130d2a719fa57cef5a7566b8f09a9c3e61ce10b143e9fb436fa",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-8a143be9e749",
+      "source_fingerprint": "546f80315ee80cecd7beeb31a2a7109c6d86dda4b093afbea1e6a05029721647",
       "fingerprint_closure": [
         "cairn/tools/windowless_spawn/__init__.py",
         "cairn/tools/windowless_spawn/proofs/test_background_python_is_pythonw_on_nt.py",
         "cairn/tools/windowless_spawn/windowless_spawn.py"
       ],
       "reached": {
-        "cairn/devices/tester": "880200f7cb75b6ac69256d6d09cd2beacb5db91a6fd96249ca2518dfcef62863"
+        "cairn/devices/tester": "48057e7f2126fe25e9354945a5c048c857665e426cef3b5b570b1fc37f587965"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3136326-nk3js6pj/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2376583-6rutl5r6/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -68,19 +67,27 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 1938206484,
-          "disk_bytes": 2171797504,
-          "entries": 109417,
+          "bytes": 6219457260,
+          "disk_bytes": 6345887744,
+          "entries": 54397,
           "builds": 1,
-          "reuses": 691,
-          "refreshes": 423,
-          "last_refresh_bytes": 2401,
-          "last_refresh_s": 2.278
+          "reuses": 1,
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-0359d91781a7/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-8a143be9e749/sealed"
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "546f80315ee80cecd7beeb31a2a7109c6d86dda4b093afbea1e6a05029721647",
+          "date": "2026-12-28T13:44:58"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

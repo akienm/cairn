@@ -2,12 +2,12 @@
   {
     "claim": "proof test_every_subprocess_site_and_a_hidden_launcher_open_no_window.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-23T10:26:03",
+    "date": "2026-12-28T13:53:04",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 0.112,
+      "wall_s": 0.15,
       "stdout_tail": "  green  the_scan_names_every_unhelped_subprocess_call_form\n  green  the_hidden_launcher_runs_an_argv_and_returns_its_exit_code\n  UNMEASURED  a_launched_child_and_its_grandchild_have_no_console_window: not a Windows box: GetConsoleWindow can only be read on NT\n\n2/3 teeth green, 1 unmeasured",
       "stderr_tail": "",
       "teeth_green": [
@@ -15,7 +15,7 @@
         "the_hidden_launcher_runs_an_argv_and_returns_its_exit_code"
       ],
       "teeth_red": [],
-      "test": "test-19c803c8f4c9",
+      "test": "test-0721343c306a",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -34,20 +34,19 @@
           }
         }
       },
+      "snapshot_s": 88.201,
       "conditions": {
         "proof": "297226759863dc76cfa98f201b99f2024ea364ccbcee7261f6cfa33c9f7c1586",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 120,
-        "env": {
-          "CAIRN_BUS_HOME": "c9cadfc0e5a2"
-        }
+        "env": {}
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-19c803c8f4c9",
-      "source_fingerprint": "d7b83708037d705e23bf2fe307420895dd25c529b083c13450f1746f0d8ed6b2",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-0721343c306a",
+      "source_fingerprint": "f4be14cd0e4f04bc5e5b32694a1bf91ac6b7602f85a8adce2fcbe17735cc0786",
       "fingerprint_closure": [
         "cairn/tools/windowless_spawn/__init__.py",
         "cairn/tools/windowless_spawn/hidden.py",
@@ -55,12 +54,12 @@
         "cairn/tools/windowless_spawn/windowless_spawn.py"
       ],
       "reached": {
-        "cairn/devices/tester": "880200f7cb75b6ac69256d6d09cd2beacb5db91a6fd96249ca2518dfcef62863"
+        "cairn/devices/tester": "48057e7f2126fe25e9354945a5c048c857665e426cef3b5b570b1fc37f587965"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3136326-w_s214rl/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-2376583-ne2mk5la/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -69,41 +68,34 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 1938206484,
-          "disk_bytes": 2171797504,
-          "entries": 109417,
+          "bytes": 6219457306,
+          "disk_bytes": 6345887744,
+          "entries": 54397,
           "builds": 1,
-          "reuses": 692,
-          "refreshes": 424,
-          "last_refresh_bytes": 2401,
-          "last_refresh_s": 2.755
+          "reuses": 1,
+          "refreshes": 2,
+          "last_refresh_bytes": 2512,
+          "last_refresh_s": 1.113
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-19c803c8f4c9/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-0721343c306a/sealed"
       },
-      "hollow": {
-        "364704f371dd": {
-          "cairn/tools/windowless_spawn/windowless_spawn.py": [
-            "the_scan_names_every_unhelped_subprocess_call_form"
-          ],
-          "cairn/tools/windowless_spawn/hidden.py": [
-            "a_launched_child_and_its_grandchild_have_no_console_window",
-            "the_hidden_launcher_runs_an_argv_and_returns_its_exit_code"
-          ]
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "f4be14cd0e4f04bc5e5b32694a1bf91ac6b7602f85a8adce2fcbe17735cc0786",
+          "date": "2026-12-28T13:53:04"
         }
       },
-      "hollow_anchor": {
+      "hollow_voided": {
         "364704f371dd": {
-          "anchor_rule": "journal",
-          "anchor_journal": "4132c5f89763835eb7e8aba5246fe649b5895c53",
-          "anchor_first_build": "a9007fd048e74abed6ec71db9b31a64dee25a054",
-          "commit": "4132c5f89763835eb7e8aba5246fe649b5895c53"
+          "seal_fingerprint": "d7b83708037d705e23bf2fe307420895dd25c529b083c13450f1746f0d8ed6b2",
+          "reading_fingerprint": "d7b83708037d705e23bf2fe307420895dd25c529b083c13450f1746f0d8ed6b2",
+          "new_fingerprint": "f4be14cd0e4f04bc5e5b32694a1bf91ac6b7602f85a8adce2fcbe17735cc0786"
         }
-      },
-      "hollow_fingerprint": {
-        "364704f371dd": "d7b83708037d705e23bf2fe307420895dd25c529b083c13450f1746f0d8ed6b2"
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

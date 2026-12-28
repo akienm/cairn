@@ -2,13 +2,13 @@
   {
     "claim": "proof test_a_changed_own_file_restarts_the_loop_windowless_on_windows.py passes under python3.exe",
     "caller": "cairn test",
-    "date": "2026-12-27T23:04:35",
+    "date": "2026-12-27T23:47:16",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 21.513,
-      "stdout_tail": "  green  test_the_beat_record_survives_a_transient_refused_replace\n  green  test_on_windows_a_changed_own_file_leaves_a_windowless_successor_and_the_old_pid_is_gone\n  green  test_off_windows_the_restart_is_execv_of_the_same_command_line\n  green  test_do_not_restart_still_suppresses_and_exit_still_stops_with_rc_0\n  hand-off interval 0.208s against cadence 5.0s\n  green  test_on_windows_the_hand_off_has_no_overlap_and_the_interval_stays_below_the_cadence",
+      "wall_s": 16.848,
+      "stdout_tail": "  green  test_the_beat_record_survives_a_transient_refused_replace\n  green  test_on_windows_a_changed_own_file_leaves_a_windowless_successor_and_the_old_pid_is_gone\n  green  test_off_windows_the_restart_is_execv_of_the_same_command_line\n  green  test_do_not_restart_still_suppresses_and_exit_still_stops_with_rc_0\n  hand-off interval 0.221s against cadence 5.0s\n  green  test_on_windows_the_hand_off_has_no_overlap_and_the_interval_stays_below_the_cadence",
       "stderr_tail": "",
       "teeth_green": [
         "test_the_beat_record_survives_a_transient_refused_replace",
@@ -18,7 +18,7 @@
         "test_on_windows_the_hand_off_has_no_overlap_and_the_interval_stays_below_the_cadence"
       ],
       "teeth_red": [],
-      "test": "test-4459338f024b",
+      "test": "test-43aa33bda937",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -39,11 +39,11 @@
       },
       "snapshot_s": 0.0,
       "conditions": {
-        "proof": "a90cd2401a0665b93af71a01c56896049015453f3c167a6a98dd7399ec661bf5",
+        "proof": "84c879acba462d44330163a90a62a573f19dddcf94db0eb3e14c15012f5c94d0",
         "fixtures": null,
         "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
         "isolation": "none seal=open instance-seal=indeterminate",
-        "timeout": 120,
+        "timeout": 300,
         "env": {
           "CAIRN_HOME_HOST": "9ee211e3c1c4",
           "CAIRN_TESTER_CALLER_CWD": "ad0b4de978ff",
@@ -58,8 +58,8 @@
         }
       ],
       "returns": [],
-      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-4459338f024b",
-      "source_fingerprint": "5d078117d63b57a9aaa7418ff53b92076afae773ea59e3799c4eac8456394b21",
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-43aa33bda937",
+      "source_fingerprint": "f4a12f5b17197379712d3a729a877effe9d01b646d108a7658766333c8d4106f",
       "fingerprint_closure": [
         "cairn/devices/cairn/machines/ground_loop/__init__.py",
         "cairn/devices/cairn/machines/ground_loop/__main__.py",
@@ -69,7 +69,7 @@
       ],
       "reached": {
         "cairn/devices/cairn": "3c7b74732ac88cda53fb6505b92ee07da0b53086e4e3e16703f813f53485ad60",
-        "cairn/devices/tester": "4d1bbaa7dd8ca55e0646f097a02d8c4987221dcb3ddc2144fa6f3b9d11378560",
+        "cairn/devices/tester": "8af05f6c79e396774811d37fd1aab47f3faeb706bacbf812355c13759b9a6d54",
         "cairn/tools/base": "282b055893377237c9d619f44e90f1a86a980e3273923ef1a1e0c1f380bc546c",
         "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
         "cairn/tools/windowless_spawn": "2ba2d3db8d1a49ac5134c4aa28765dde5eadac889d6d043425a955d4ccd8057a"
@@ -95,43 +95,15 @@
       "platforms": {
         "windows": {
           "verdict": "green",
-          "source_fingerprint": "5d078117d63b57a9aaa7418ff53b92076afae773ea59e3799c4eac8456394b21",
-          "date": "2026-12-27T23:04:35"
+          "source_fingerprint": "f4a12f5b17197379712d3a729a877effe9d01b646d108a7658766333c8d4106f",
+          "date": "2026-12-27T23:47:16"
         }
       },
-      "hollow": {
+      "hollow_voided": {
         "46b04f7a0563": {
-          "cairn/devices/cairn/machines/ground_loop/__main__.py": {
-            "unreadable": [
-              "cairn/devices/cairn/machines/ground_loop/proofs/test_a_changed_own_file_restarts_the_loop_windowless_on_windows.py"
-            ]
-          },
-          "cairn/devices/cairn/machines/ground_loop/heartbeat.py": [
-            "a changed own file restarts the loop in place (new start; same pid where the OS keeps it)",
-            "test_do_not_restart_still_suppresses_and_exit_still_stops_with_rc_0",
-            "test_the_beat_record_survives_a_transient_refused_replace"
-          ]
-        }
-      },
-      "hollow_fingerprint": {
-        "46b04f7a0563": "5d078117d63b57a9aaa7418ff53b92076afae773ea59e3799c4eac8456394b21"
-      },
-      "hollow_platform": {
-        "46b04f7a0563": "windows"
-      },
-      "hollow_anchor": {
-        "46b04f7a0563": {
-          "anchor_rule": "first-build-commit-no-crossing",
-          "anchor_journal": null,
-          "anchor_first_build": "cacd6e48c3ad6030ef5b02f6539cbd6828e7ea62",
-          "commit": "3ef476e3c7a52fc5bee3df5af3066fa2743194a9",
-          "revert_mode": {
-            "cairn/devices/cairn/machines/ground_loop/__main__.py": "hunks"
-          },
-          "verdict": "red",
-          "reasons": [
-            "unreadable: cairn/devices/cairn/machines/ground_loop/__main__.py reverted and cairn/devices/cairn/machines/ground_loop/proofs/test_a_changed_own_file_restarts_the_loop_windowless_on_windows.py printed no teeth at all — the proof never reached a check (a broken import, a timeout, or a crash) rather than failing a tooth, so nothing here says whether a tooth checks this file. THE FIX BELONGS TO THE PROOF: it must survive its subject being taken away — resolve the names this build ADDED at call time rather than binding them at import, and keep the reverted world reachable enough to run"
-          ]
+          "seal_fingerprint": "5d078117d63b57a9aaa7418ff53b92076afae773ea59e3799c4eac8456394b21",
+          "reading_fingerprint": "5d078117d63b57a9aaa7418ff53b92076afae773ea59e3799c4eac8456394b21",
+          "new_fingerprint": "f4a12f5b17197379712d3a729a877effe9d01b646d108a7658766333c8d4106f"
         }
       }
     },

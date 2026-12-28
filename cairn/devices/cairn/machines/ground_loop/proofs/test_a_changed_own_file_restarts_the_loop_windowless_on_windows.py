@@ -40,6 +40,7 @@ PROVES = {"46b04f7a0563": {
     "4": "test_on_windows_the_hand_off_has_no_overlap_and_the_interval_stays_below_the_cadence",
 }}
 
+PROOF_TIMEOUT_S = 300   # against the pre-build __main__.py the waits run out in 153 s (akienlivingroom 2026-12-27); at 120 s the hollow read no teeth
 CADENCE = 0.5          # tooth 1 and 3 (reads are spaced: beat.json is replaced under the reader, see heartbeat.write_record)
 HAND_CADENCE = 5.0     # tooth 4: the interval is read against a cadence long enough to be meaningful
 

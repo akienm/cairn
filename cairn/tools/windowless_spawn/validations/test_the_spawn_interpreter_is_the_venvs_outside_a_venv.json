@@ -1,0 +1,100 @@
+[
+  {
+    "claim": "proof test_the_spawn_interpreter_is_the_venvs_outside_a_venv.py passes under python3.exe",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-28T11:03:20",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=indeterminate); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 0.38,
+      "stdout_tail": "  FAIL  launched_from_a_non_venv_interpreter_the_spawn_interpreter_is_the_venvs: AssertionError: a plain run from the base python spawned 'C:\\\\Program Files\\\\Python314\\\\python.exe', not the venv's 'C:\\\\Users\\\\akien\\\\AppData\\\\Local\\\\Temp\\\\spawn_interpreter_scratch.0-3456-70scs_qk\\\\venv\\\\Scripts\\\\python.exe'\n  FAIL  a_venv_caller_no_venv_and_an_explicit_executable_keep_their_answer: TypeError: background_python() got an unexpected keyword argument 'in_venv'\n  FAIL  both_venv_layouts_are_found_cairn_venv_is_honoured_and_bin_wins: AttributeError: module 'cairn.tools.windowless_spawn.windowless_spawn' has no attribute 'venv_python'\n\n0/3 teeth green",
+      "stderr_tail": "",
+      "teeth_green": [],
+      "teeth_red": [
+        "launched_from_a_non_venv_interpreter_the_spawn_interpreter_is_the_venvs: AssertionError: a plain run from the base python spawned 'C:\\\\Program Files\\\\Python314\\\\python.exe', not the venv's 'C:\\\\Users\\\\akien\\\\AppData\\\\Local\\\\Temp\\\\spawn_interpreter_scratch.0-3456-70scs_qk\\\\venv\\\\Scripts\\\\python.exe'",
+        "a_venv_caller_no_venv_and_an_explicit_executable_keep_their_answer: TypeError: background_python() got an unexpected keyword argument 'in_venv'",
+        "both_venv_layouts_are_found_cairn_venv_is_honoured_and_bin_wins: AttributeError: module 'cairn.tools.windowless_spawn.windowless_spawn' has no attribute 'venv_python'"
+      ],
+      "test": "test-da19c19cad35",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "error": "cairn: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — and waking the database proxy failed: the live bus at C:\\Users\\akien\\.cairn\\devices\\cairn\\machines\\bus\\0 belongs to the house checkout C:\\automation\\local\\cairn; this client runs from C:\\automation\\local\\wt-337d\\cairn, a different checkout, so it starts no bus there. Run it against its own bus: CAIRN_BUS_HOME=<scratch home>"
+          },
+          "cairn_testing": {
+            "error": "cairn_testing: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
+          }
+        },
+        "error": "cairn: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — and waking the database proxy failed: the live bus at C:\\Users\\akien\\.cairn\\devices\\cairn\\machines\\bus\\0 belongs to the house checkout C:\\automation\\local\\cairn; this client runs from C:\\automation\\local\\wt-337d\\cairn, a different checkout, so it starts no bus there. Run it against its own bus: CAIRN_BUS_HOME=<scratch home>; cairn_testing: OperationalError: connection to server at \"127.0.0.1\", port 5432 failed: Connection refused (0x0000274D/10061)\n\tIs the server running on that host and accepting TCP/IP connections?\n — still refused 60s after waking the database proxy (cairn.devices.dbproxy.shim:DatabaseProxyShim)"
+      },
+      "snapshot_s": 0.0,
+      "conditions": {
+        "proof": "00c74ef58104e32dae8e561749723d3fe26fa4b8a713264f3255ebfd200bd1d3",
+        "fixtures": null,
+        "interpreter": "C:\\Users\\akien\\.cairn\\venv\\bin\\python3.exe 3.14.10",
+        "isolation": "none seal=open instance-seal=indeterminate",
+        "timeout": 120,
+        "env": {
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_RESEAL_RULING": "bccbad8fe614",
+          "CAIRN_USER": "836de6cab5e5",
+          "CAIRN_VENV": "401de015ec34"
+        }
+      },
+      "killed": [
+        {
+          "unit": null,
+          "signal": "none: the user manager could not be asked: [WinError 2] The system cannot find the file specified"
+        }
+      ],
+      "returns": [],
+      "run_log": "C:\\Users\\akien\\.cairn\\logs\\tester\\0\\runs\\test-da19c19cad35",
+      "source_fingerprint": "78ff4b54bc472d729b0fc82727786399d2f8c9bf56f0b8359c6b65459f1c7ad5",
+      "fingerprint_closure": [
+        "cairn/tools/windowless_spawn/__init__.py",
+        "cairn/tools/windowless_spawn/proofs/test_the_spawn_interpreter_is_the_venvs_outside_a_venv.py",
+        "cairn/tools/windowless_spawn/windowless_spawn.py"
+      ],
+      "reached": {
+        "cairn/devices/tester": "2c6ce457a598ef7454e899b95c9c152398563794204a9e368635162f5d9a7803",
+        "cairn/tools/base": "f1d5f0f614b611a132e86082c88ba0084d58a61fe4df9887961a4c13d6414f4d",
+        "cairn/tools/scratch": "0b9688e9dcb939c267b8a3af50673ddc3e5ac1af0956598b08e70b49b915c195"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "indeterminate",
+        "detail": "cannot build the instance seal: bubblewrap (bwrap) is not installed — this run MAY have written to the live instance root, and the record says so rather than implying it did not",
+        "wrote_to_instance": {
+          "measured": false,
+          "why": "the run was not sealed, so its writes went un-witnessed — this is not a claim that it wrote nothing"
+        },
+        "scratch": {
+          "measured": false,
+          "why": "no instance swap was built for this run"
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "skipped": "this run made no swap"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "00c74ef58104e32dae8e561749723d3fe26fa4b8a713264f3255ebfd200bd1d3",
+        "opened": "2026-12-28T11:03:21",
+        "last_red": "2026-12-28T11:03:21",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-tools-windowless-spawn-proofs-test-the-spawn-interpreter-is-the-venvs-outside-a-venv",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

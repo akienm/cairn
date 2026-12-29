@@ -1,13 +1,13 @@
 [
   {
     "claim": "proof test_the_inspector_reaches_no_fire_path.py passes under python3",
-    "caller": "cairn test --reseal",
-    "date": "2026-12-25T23:05:34",
+    "caller": "cairn test",
+    "date": "2026-12-29T13:53:14",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 4.284,
+      "wall_s": 4.197,
       "stdout_tail": "  PASS  fire_path_unreachable_reads_empty\n  PASS  the_inspector_reads_chain_reader\n        reader imports 4, chain.chain imports 0\n  PASS  the_closure_check_bites\n        fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py imports ['cairn.tools.bus_client.remote']; fx/reader.py -> fx/writer.py -> cairn/devices/codemother/tools/commons_client/client.py -> cairn/tools/bus_client/remote.py imports ['socket']; fx/reader.py -> fx/writer.py imports ['cairn.devices.codemother.tools.commons_client.client']\n0 failed",
       "stderr_tail": "",
       "teeth_green": [
@@ -16,7 +16,7 @@
         "the_closure_check_bites"
       ],
       "teeth_red": [],
-      "test": "test-e0004d631ccc",
+      "test": "test-f51b60e07ccc",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -25,23 +25,19 @@
         "dropped": 0,
         "tables": [],
         "databases": {
-          "cairn": {
-            "dropped": 0,
-            "tables": []
-          },
           "cairn_testing": {
             "dropped": 0,
             "tables": []
           }
         }
       },
-      "snapshot_s": 15.059,
+      "snapshot_s": 0.0,
       "conditions": {
         "proof": "8ae8f32554bea5d1233f16feb0bf3f70fe292d140f4330bf7de94b8b3823c347",
         "fixtures": null,
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
-        "timeout": 120,
+        "timeout": 3600,
         "env": {
           "CAIRN_COMMONS_ROOT": "0add539f947e",
           "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
@@ -49,12 +45,15 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
+          "CAIRN_TESTER_INSTANCE_SEALED": "6b86b273ff34",
+          "CAIRN_TESTER_PROOF_BUDGET": "8b34042b7a96",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-e0004d631ccc",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-f51b60e07ccc",
       "scans": [
         "cairn/devices/codemother/machines/build_inspector/inspector.py",
         "cairn/tools/question/records.py",
@@ -64,7 +63,7 @@
         "cairn/tools/proof_coverage/proof_coverage.py",
         "cairn/machines/skill_block/skill_block.py"
       ],
-      "source_fingerprint": "d49802a64551005a8b133ced6d49f884b5afea34ccad4895aac750a159dd6b6c",
+      "source_fingerprint": "d47ec5cded63690257909d0b2c912845a9bb44f36cf340b8a2121861d533255d",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/build_inspector/__init__.py",
         "cairn/devices/codemother/machines/build_inspector/inspector.py",
@@ -77,50 +76,46 @@
         "cairn/tools/question/records.py"
       ],
       "reached": {
-        "cairn/devices/codemother": "7e0d97361da259fb8e5c93b5a0ec8946e309290e27411a3260084dfb2049f3c2",
-        "cairn/devices/tester": "c591b37e4ee18d4b424f001a6407b745078c94ba90f2f5d198bc1869de5df7fd",
+        "cairn/devices/codemother": "b7e9d11ef1b65b480ad373fc8366120fa4eefccacc6fd323178659684cf64d9c",
+        "cairn/devices/tester": "a30e9e23d2a4c47086c3a9de846de9f45f7a67a05332b539cbfa720f53bb8880",
         "cairn/machines/nest": "0ba00ab932837370ac12531c46e0fb7d0e954bf73841446308a9a374573a7de8",
-        "cairn/tools/base": "419b1614c7ff5585af8283d3d4edf662c61b8da3c53ff9a1c61b2829a39b4a54",
+        "cairn/tools/base": "d277ea9c3881e6cd2836dc78519d0b1fb97fdf5ff0b612e9034f6392ef3bd717",
         "cairn/tools/chain": "9e0b7084fcf07baa5392b437a961dd082b29def6d146937ea67f23ef7810ce0b",
         "cairn/tools/charter": "9e8760e3bda48216b9c3cc44b097dd488882a71b5dbba2395cb33e1678095287",
         "cairn/tools/gate": "f1b4d4c0d901d96eb790e519f60c28870321f8893ffb86e6456ec1eb00489a61",
-        "cairn/tools/import_sieve": "24affc98c2661117eee57acc913d97ef89ea948b25788401a1c705e61ffc9f11",
+        "cairn/tools/import_sieve": "3b152248f97cc46d9e03d5562278575b5b1aab824f88395594cef280f17430dd",
         "cairn/tools/orient": "8b7a92f967add79515a266724d53fdc572e0f27204f953d3aa26e1b8f5c5cf81",
-        "cairn/tools/system_word": "22f91fca08f330e15520f21701ababeba95793cefcdf199477cb25f2e9d450f0",
-        "cairn/tools/windowless_spawn": "b58f44bd2a41d014463e38ac79343f5dffad76e93b5b8bec8f0e6c49fe8fd88b"
+        "cairn/tools/system_word": "08797118fb2888818585713ce763facc36916e81e26245c55883243ee008bb49",
+        "cairn/tools/windowless_spawn": "13c80e9c76ee9e709f9b3d30edbfe9421eec33f8b38224c757dd7cb956853997"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-733951-zco5u04o/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /home/akien/.cairn, the instance swap this run INHERITED (a mount point here, bound by an outer tester run that measured it against the live root); the live root is not visible from inside, so the outer run's own wrote_to_instance is the host-side witness",
         "wrote_to_instance": {
           "measured": true,
-          "count": 0,
-          "paths": [],
+          "count": 2,
+          "paths": [
+            "logs/tester/0/runs/test-f51b60e07ccc/stderr.txt",
+            "logs/tester/0/runs/test-f51b60e07ccc/stdout.txt"
+          ],
           "elided": 0
         },
         "scratch": {
-          "measured": true,
-          "bytes": 6216877777,
-          "disk_bytes": 6342385664,
-          "entries": 54001,
-          "builds": 1,
-          "reuses": 37,
-          "refreshes": 23,
-          "last_refresh_bytes": 2399,
-          "last_refresh_s": 1.018
+          "measured": false,
+          "why": "no instance swap was built for this run"
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-e0004d631ccc/sealed"
+        "skipped": "this run made no swap"
       },
       "platform": "linux",
       "platforms": {
         "linux": {
           "verdict": "green",
-          "source_fingerprint": "d49802a64551005a8b133ced6d49f884b5afea34ccad4895aac750a159dd6b6c",
-          "date": "2026-12-25T23:05:34"
+          "source_fingerprint": "d47ec5cded63690257909d0b2c912845a9bb44f36cf340b8a2121861d533255d",
+          "date": "2026-12-29T13:53:14"
         }
       }
     },

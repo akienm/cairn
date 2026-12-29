@@ -17,6 +17,12 @@ contract is proved once, at its own proofs.
       every future run. (Re-scoped 2026-12-02 by the orchestrator from a one-time table; the
       before/after table stands beside it as a measured row on the ticket.)
 
+And for ticket 1cd393b26d3c, the stand-in sees a mode change that only git's index holds.
+MEASURED 2026-12-28 on Windows, whose filesystem keeps no exec bit: the hollow reverted a mode-only
+build in the index, and the stand-in, reading the disk alone, called the file unchanged.
+  (1) a tooth reds when the index mode alone differs, on Linux as on Windows;
+  (2) unchanged files stay green, and a file no index holds is still compared on disk.
+
 Every tooth imports stand_in INSIDE its body, so a reverted stand_in.py reds teeth instead of
 breaking this file's import.
 """
@@ -25,13 +31,14 @@ from __future__ import annotations
 import os
 import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
 _REPO_ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(_REPO_ROOT))
 
-from cairn.tools.scratch.scratch import scratch_dir  # noqa: E402
+from cairn.tools.scratch.scratch import git_env, scratch_dir  # noqa: E402
 from cairn.tools.proof_coverage.proof_coverage import print_teeth_main  # noqa: E402
 
 PROVES = {
@@ -40,6 +47,10 @@ PROVES = {
         "2": "test_the_converted_proofs_hand_measure_the_stand_in_and_still_red",
         "3": "test_no_proof_of_run_proof_uses_the_stand_in",
         "4": "test_each_converted_proof_declares_a_limit_of_at_most_30s",
+    },
+    "1cd393b26d3c": {
+        "1": "test_a_tooth_reds_when_only_the_index_mode_differs",
+        "2": "test_unchanged_files_stay_green_and_an_unindexed_file_is_compared_on_disk",
     },
 }
 
@@ -87,14 +98,35 @@ _CALL = re.compile(r"\bmeasure\(")
 _WHY = "THE REAL RUNNER, ON PURPOSE"
 
 
-def _world():
-    """A fixture repo and a worktree copy of it, side by side; two teeth on two files."""
+def _git(root, *args):
+    proc = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, env=git_env())
+    assert proc.returncode == 0, (args, proc.stderr)
+    return proc.stdout
+
+
+def _exec(path):
+    return os.stat(path).st_mode & 0o111 != 0
+
+
+def _red(repo, wt, teeth):
+    from cairn.devices.tester.stand_in import StandIn
+    s = StandIn(repo, {"proofs/test_fixture.py": teeth})
+    return s.run_proof(wt / "proofs" / "test_fixture.py", sink="none")["evidence"]["teeth_red"]
+
+
+def _world(index=True):
+    """A fixture repo and a worktree copy of it, side by side; two teeth on two files. With
+    ``index`` each holds its files in a git index, where a mode stands on a filesystem that keeps
+    no exec bit; without it both are plain folders."""
     tmp = scratch_dir("cairn-standin-")
     repo, wt = tmp / "repo", tmp / "wt"
     (repo / "proofs").mkdir(parents=True)
     (repo / "proofs" / "test_fixture.py").write_text("# fixture\n")
     (repo / "a.py").write_text("A = 2\n")
     (repo / "b.py").write_text("B = 2\n")
+    if index:
+        _git(repo, "init", "-q")
+        _git(repo, "add", "-A")
     shutil.copytree(repo, wt)
     return repo, wt
 
@@ -121,7 +153,9 @@ def test_a_tooth_reds_exactly_when_a_file_it_names_is_reverted():
     assert ev["returncode"] != 0, ev
 
     (wt / "a.py").write_text("A = 2\n")
+    # on disk and in the index, as the hollow's _set_mode does it (ticket 1cd393b26d3c)
     os.chmod(wt / "b.py", 0o755)
+    _git(wt, "update-index", "--chmod=+x", "b.py")
     ev = s.run_proof(proof, sink="none")["evidence"]
     assert ev["teeth_red"] == ["t_b"], ev
     assert len(s.calls) == 3 and s.calls[0][1]["caller"] == "fixture", s.calls
@@ -138,6 +172,49 @@ def test_a_tooth_reds_exactly_when_a_file_it_names_is_reverted():
         pass
     else:
         raise AssertionError("an undeclared proof was answered instead of refused")
+
+
+def test_a_tooth_reds_when_only_the_index_mode_differs():
+    """b.py's index mode alone goes to 100755, its bytes and disk mode the repo's: the tooth naming
+    b.py reds, the one naming a.py does not, and putting the mode back greens it."""
+    repo, wt = _world()
+    teeth = {"t_a": ["a.py"], "t_b": ["b.py"]}
+    _git(wt, "update-index", "--chmod=+x", "b.py")
+    assert _git(wt, "ls-files", "-s", "--", "b.py").startswith("100755 "), "fixture: no index change"
+    assert _exec(wt / "b.py") == _exec(repo / "b.py"), "fixture: the disk mode changed too"
+    assert (wt / "b.py").read_bytes() == (repo / "b.py").read_bytes(), "fixture: the bytes changed too"
+    assert _red(repo, wt, teeth) == ["t_b"], "a mode change in the index was not seen"
+    _git(wt, "update-index", "--chmod=-x", "b.py")
+    assert _red(repo, wt, teeth) == [], "the restored mode still reads as changed"
+
+
+def test_unchanged_files_stay_green_and_an_unindexed_file_is_compared_on_disk():
+    """Untouched files read green, tracked or not; a file no index holds, in a git checkout or in a
+    plain folder, still reds when its bytes change."""
+    repo, wt = _world()
+    for root in (repo, wt):
+        (root / "loose.py").write_text("L = 1\n")
+    teeth = {"t_a": ["a.py"], "t_loose": ["loose.py"]}
+    assert _red(repo, wt, teeth) == [], "an unchanged file read as changed"
+    (wt / "loose.py").write_text("L = 2\n")
+    assert _red(repo, wt, teeth) == ["t_loose"], "an untracked file's change was missed"
+
+    repo, wt = _world(index=False)
+    teeth = {"t_a": ["a.py"], "t_b": ["b.py"]}
+    assert _red(repo, wt, teeth) == [], "an unchanged plain folder read as changed"
+    (wt / "b.py").write_text("B = 1\n")
+    assert _red(repo, wt, teeth) == ["t_b"], "a plain folder's change was missed"
+
+
+def test_a_disk_exec_bit_with_no_index_still_reds():
+    """In plain folders an exec bit alone reds the tooth. A filesystem that keeps no exec bit cannot
+    be asked, so there the tooth is skipped, never green."""
+    repo, wt = _world(index=False)
+    os.chmod(wt / "b.py", 0o755)
+    if not _exec(wt / "b.py"):
+        import pytest
+        pytest.skip("this filesystem keeps no exec bit")
+    assert _red(repo, wt, {"t_a": ["a.py"], "t_b": ["b.py"]}) == ["t_b"]
 
 
 def test_the_converted_proofs_hand_measure_the_stand_in_and_still_red():

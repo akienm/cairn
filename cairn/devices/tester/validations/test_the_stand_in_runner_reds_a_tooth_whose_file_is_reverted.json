@@ -2,22 +2,26 @@
   {
     "claim": "proof test_the_stand_in_runner_reds_a_tooth_whose_file_is_reverted.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-29T10:42:23",
+    "date": "2026-12-29T15:30:44",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "green",
+    "verdict": "red",
     "evidence": {
-      "returncode": 0,
-      "wall_s": 2.472,
-      "stdout_tail": ".\n  ok   test_a_tooth_reds_exactly_when_a_file_it_names_is_reverted\n.\n  ok   test_the_converted_proofs_hand_measure_the_stand_in_and_still_red\n.\n  ok   test_no_proof_of_run_proof_uses_the_stand_in\n.\n  ok   test_each_converted_proof_declares_a_limit_of_at_most_30s\n                                                                     [100%]\n4 passed in 1.36s",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-2967589-yf651wsu outlived its run under pid 2967619 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-2967589-yf651wsu --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-2967589-i6w8qx8z outlived its run under pid 2967642 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "returncode": 1,
+      "wall_s": 2.589,
+      "stdout_tail": "    def test_a_tooth_reds_when_only_the_index_mode_differs():\n        \"\"\"b.py's index mode alone goes to 100755, its bytes and disk mode the repo's: the tooth naming\n        b.py reds, the one naming a.py does not, and putting the mode back greens it.\"\"\"\n        repo, wt = _world()\n        teeth = {\"t_a\": [\"a.py\"], \"t_b\": [\"b.py\"]}\n        _git(wt, \"update-index\", \"--chmod=+x\", \"b.py\")\n        assert _git(wt, \"ls-files\", \"-s\", \"--\", \"b.py\").startswith(\"100755 \"), \"fixture: no index change\"\n        assert _exec(wt / \"b.py\") == _exec(repo / \"b.py\"), \"fixture: the disk mode changed too\"\n        assert (wt / \"b.py\").read_bytes() == (repo / \"b.py\").read_bytes(), \"fixture: the bytes changed too\"\n>       assert _red(repo, wt, teeth) == [\"t_b\"], \"a mode change in the index was not seen\"\nE       AssertionError: a mode change in the index was not seen\nE       assert [] == ['t_b']\nE         \nE         Right contains one more item: 't_b'\nE         Use -v to get more diff\n\ntest_the_stand_in_runner_reds_a_tooth_whose_file_is_reverted.py:186: AssertionError\n=========================== short test summary info ============================\nFAILED test_the_stand_in_runner_reds_a_tooth_whose_file_is_reverted.py::test_a_tooth_reds_when_only_the_index_mode_differs\n1 failed, 6 passed in 1.51s",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-3164440-lap356a3 outlived its run under pid 3164480 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-3164440-lap356a3 --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-3164440-l_1y3v51 outlived its run under pid 3164506 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
         "test_a_tooth_reds_exactly_when_a_file_it_names_is_reverted",
+        "test_unchanged_files_stay_green_and_an_unindexed_file_is_compared_on_disk",
+        "test_a_disk_exec_bit_with_no_index_still_reds",
         "test_the_converted_proofs_hand_measure_the_stand_in_and_still_red",
         "test_no_proof_of_run_proof_uses_the_stand_in",
         "test_each_converted_proof_declares_a_limit_of_at_most_30s"
       ],
-      "teeth_red": [],
-      "test": "test-53865d12aa7d",
+      "teeth_red": [
+        "test_a_tooth_reds_when_only_the_index_mode_differs"
+      ],
+      "test": "test-9330d11ef51d",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -36,28 +40,19 @@
           }
         }
       },
-      "snapshot_s": 10.507,
+      "snapshot_s": 1.887,
       "conditions": {
-        "proof": "9e683e382811e049ea0dd76cd77c5c26edfc1a60853d3da8e9c3b6b3101dbdc1",
+        "proof": "7419645aeae3762ff5075c6514e1cdd12c9354e2fe49d51d6d9fd6f6e17408fa",
         "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
         "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
         "isolation": "none seal=open instance-seal=sealed",
         "timeout": 30,
-        "env": {
-          "CAIRN_COMMONS_ROOT": "0add539f947e",
-          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
-          "CAIRN_HOME_HOST": "9ee211e3c1c4",
-          "CAIRN_OPERATOR": "febf913be087",
-          "CAIRN_RESEAL_RULING": "3cf27180e17e",
-          "CAIRN_ROOT": "36946d3d5f39",
-          "CAIRN_RUNTIME": "29aa6f71459e",
-          "CAIRN_USER": "836de6cab5e5"
-        }
+        "env": {}
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-53865d12aa7d",
-      "source_fingerprint": "d2283632a7dd0dcfcf457a0ac925deac482fda3730c7880775f4106b4d1d73a7",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-9330d11ef51d",
+      "source_fingerprint": "c799376a57cf017ed0b1e9d30bb09bf248012e143352c8a5074924b2ce3055ac",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -73,13 +68,13 @@
         "cairn/devices/tester/stand_in.py"
       ],
       "reached": {
-        "cairn/devices/cairn": "bf766bbb22731455455ba54ae86510f323e56f23019f224b567dd7c824ec8fc0",
+        "cairn/devices/cairn": "40ac3613174a5653b1c61ccd2168f9c13f6471092a11d8ac89ab07419f3b4990",
         "cairn/devices/cairn/machines/bus": "8fa3a2c03e70fe2ee2957672c5c93fffb0beec45baf3e4da05335ca92e8017c2",
         "cairn/devices/cairn/machines/ground_loop": "8ee8ce5f8f784d8f826ef902ebf5e2a67a56edb9e8c3018afcb2f93b150eb0fa",
-        "cairn/devices/cairn/machines/sleep_cycle": "dab8fd3139353148423fc0ff47c2762b3effe9990bbb236c7cb7c55e3ef38a39",
+        "cairn/devices/cairn/machines/sleep_cycle": "56969880768c8da12f04f3f6c94340ab4f1a2ae5b6d98afd1ec821fd520202c1",
         "cairn/devices/cairn/tools/scratch_bus": "0d7a30d2e078d1f71494d1b505c0a2247ae58c4ebe40a7a13a7d2b58a1c40daa",
         "cairn/devices/codemother": "b7e9d11ef1b65b480ad373fc8366120fa4eefccacc6fd323178659684cf64d9c",
-        "cairn/devices/codemother/machines/build_inspector": "f9b88bb876ad65a59d646af3c7ef125025cfbd3ea211c052b16fa9524c2b9aed",
+        "cairn/devices/codemother/machines/build_inspector": "b25003767d5dff8868850d4c41109ee7c33c9f400020ab186b2e337f5a901708",
         "cairn/devices/codemother/machines/chart_gate": "1e9a167fc5049d155dd45d189099508e657c9845b7c794e8ab0c15da4378aa50",
         "cairn/devices/codemother/machines/clearance": "fec271ce7a5e4a144d0caef80a280fa0f02f8bc528826620a848eebc08d7aa59",
         "cairn/devices/codemother/machines/commons": "9a2d642ccb59a5764ba5bf68ad4bc7c9f385f6d9f073e904a504788aeac0aa08",
@@ -91,7 +86,7 @@
         "cairn/devices/system_rackmount/tools/host": "92b160d908366ae593729397fc530d12e781efef564fe643930bc5411a0f927e",
         "cairn/machines/nest": "0ba00ab932837370ac12531c46e0fb7d0e954bf73841446308a9a374573a7de8",
         "cairn/tools/artifact": "077f94451f715d6e9517f016a7c76e5cecbc380ad853384de73a841bc654ae55",
-        "cairn/tools/base": "b03f7bdfca8130f5aa4aceddfa9b183a039a52ba208d65ac6b970af5cd49e1a2",
+        "cairn/tools/base": "9a24358c411b69beda1a2377da26865539a88026c792a6806651fb2ae3e21af5",
         "cairn/tools/bus_client": "64228674d4ef62bc26241f6456e0cb51cb012e118699fa2965a54a282103f191",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/chain": "9e0b7084fcf07baa5392b437a961dd082b29def6d146937ea67f23ef7810ce0b",
@@ -100,7 +95,7 @@
         "cairn/tools/import_sieve": "3b152248f97cc46d9e03d5562278575b5b1aab824f88395594cef280f17430dd",
         "cairn/tools/inspect_wire": "26e1fa5239e35e3d4f0248385ffa803c713b52ff83a76880ca2b6d9557d970e6",
         "cairn/tools/orient": "8b7a92f967add79515a266724d53fdc572e0f27204f953d3aa26e1b8f5c5cf81",
-        "cairn/tools/proof_coverage": "1843d777ded120af0f2ec4534dbf5bfc3edc60cc924c7ac05aa58ab88567f400",
+        "cairn/tools/proof_coverage": "55f275df52fc95840dae35e1ea1aa4939d1a68e1ef3e782a6aabd3f8e78dfd49",
         "cairn/tools/rack": "2fdc42b283ab080faf9821b55f166b8cedd56231669e7f389dd3219615ad0548",
         "cairn/tools/scratch": "0b9688e9dcb939c267b8a3af50673ddc3e5ac1af0956598b08e70b49b915c195",
         "cairn/tools/system_word": "08797118fb2888818585713ce763facc36916e81e26245c55883243ee008bb49",
@@ -110,7 +105,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-2945372-0gb83k0s/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3163782-bfsk38i9/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -121,27 +116,28 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 6221308698,
-          "disk_bytes": 6347788288,
-          "entries": 54438,
+          "bytes": 724099384,
+          "disk_bytes": 850616320,
+          "entries": 54450,
           "builds": 1,
-          "reuses": 67,
-          "refreshes": 56,
-          "last_refresh_bytes": 2512,
-          "last_refresh_s": 1.071
+          "reuses": 1,
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-53865d12aa7d/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-9330d11ef51d/sealed"
       },
-      "platform": "linux",
-      "platforms": {
-        "linux": {
-          "verdict": "green",
-          "source_fingerprint": "d2283632a7dd0dcfcf457a0ac925deac482fda3730c7880775f4106b4d1d73a7",
-          "date": "2026-12-29T10:42:23"
-        }
+      "reseal_ladder": {
+        "proof_sha256": "7419645aeae3762ff5075c6514e1cdd12c9354e2fe49d51d6d9fd6f6e17408fa",
+        "opened": "2026-12-29T15:30:44",
+        "last_red": "2026-12-29T15:30:44",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-tester-proofs-test-the-stand-in-runner-reds-a-tooth-whose-file-is-reverted",
+        "ruling": null
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

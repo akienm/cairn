@@ -2,20 +2,20 @@
   {
     "claim": "proof test_the_hollow_reads_an_unchanged_file_under_any_line_endings.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-29T15:39:35",
+    "date": "2026-12-29T16:35:08",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
     "verdict": "green",
     "evidence": {
       "returncode": 0,
-      "wall_s": 1.769,
-      "stdout_tail": ".\n  ok   test_an_unchanged_file_reads_unwritten_under_any_line_endings\n.\n  ok   test_a_changed_file_is_still_reverted_to_the_anchor\n                                                                       [100%]\n2 passed in 0.77s",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-3176696-x9k_wsps outlived its run under pid 3176729 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-3176696-x9k_wsps --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-3176696-1ly6m061 outlived its run under pid 3176752 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "wall_s": 1.942,
+      "stdout_tail": ".\n  ok   test_an_unchanged_file_reads_unwritten_under_any_line_endings\n.\n  ok   test_a_changed_file_is_still_reverted_to_the_anchor\n                                                                       [100%]\n2 passed in 0.90s",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-3232401-4z50jtth outlived its run under pid 3232435 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-3232401-4z50jtth --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-3232401-m70ql83h outlived its run under pid 3232460 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
         "test_an_unchanged_file_reads_unwritten_under_any_line_endings",
         "test_a_changed_file_is_still_reverted_to_the_anchor"
       ],
       "teeth_red": [],
-      "test": "test-231a17028f26",
+      "test": "test-564c7681e823",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -34,7 +34,7 @@
           }
         }
       },
-      "snapshot_s": 1.893,
+      "snapshot_s": 1.589,
       "conditions": {
         "proof": "68114cc6ff0cbe14955c8d33429ffb7377273e45b1b4dd5aa6b381916e8621e8",
         "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
@@ -45,8 +45,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-231a17028f26",
-      "source_fingerprint": "0da5f8bde74ef7075998cde9c4f54089ba1f0a3572d39ca3f65c3176ef721b37",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-564c7681e823",
+      "source_fingerprint": "ce7efd00cc44e69dbed7b605921a0ad70cae68a96e987fe202a58c104900c470",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -78,7 +78,7 @@
         "cairn/devices/system_rackmount/tools/host": "92b160d908366ae593729397fc530d12e781efef564fe643930bc5411a0f927e",
         "cairn/machines/nest": "0ba00ab932837370ac12531c46e0fb7d0e954bf73841446308a9a374573a7de8",
         "cairn/tools/artifact": "077f94451f715d6e9517f016a7c76e5cecbc380ad853384de73a841bc654ae55",
-        "cairn/tools/base": "9a24358c411b69beda1a2377da26865539a88026c792a6806651fb2ae3e21af5",
+        "cairn/tools/base": "6aeca0b61e5b819764e88ac801d6edf5d7aa826c9d2b12f62ceac73f52012ecb",
         "cairn/tools/bus_client": "64228674d4ef62bc26241f6456e0cb51cb012e118699fa2965a54a282103f191",
         "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
         "cairn/tools/chain": "9e0b7084fcf07baa5392b437a961dd082b29def6d146937ea67f23ef7810ce0b",
@@ -97,7 +97,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3169062-mza621vi/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3204068-lcza_1f4/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -108,49 +108,33 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 724100141,
-          "disk_bytes": 850612224,
-          "entries": 54450,
+          "bytes": 206047154,
+          "disk_bytes": 285786112,
+          "entries": 30819,
           "builds": 1,
-          "reuses": 15,
-          "refreshes": 5,
+          "reuses": 80,
+          "refreshes": 26,
           "last_refresh_bytes": 2512,
-          "last_refresh_s": 1.134
+          "last_refresh_s": 0.468
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-231a17028f26/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-564c7681e823/sealed"
       },
       "platform": "linux",
       "platforms": {
         "linux": {
           "verdict": "green",
-          "source_fingerprint": "0da5f8bde74ef7075998cde9c4f54089ba1f0a3572d39ca3f65c3176ef721b37",
-          "date": "2026-12-29T15:39:35"
+          "source_fingerprint": "ce7efd00cc44e69dbed7b605921a0ad70cae68a96e987fe202a58c104900c470",
+          "date": "2026-12-29T16:35:08"
         }
       },
-      "hollow": {
+      "hollow_voided": {
         "7c0a7bc40e90": {
-          "cairn/devices/tester/hollow.py": [
-            "test_an_unchanged_file_reads_unwritten_under_any_line_endings"
-          ]
-        }
-      },
-      "hollow_fingerprint": {
-        "7c0a7bc40e90": "0da5f8bde74ef7075998cde9c4f54089ba1f0a3572d39ca3f65c3176ef721b37"
-      },
-      "hollow_platform": {
-        "7c0a7bc40e90": "linux"
-      },
-      "hollow_anchor": {
-        "7c0a7bc40e90": {
-          "anchor_rule": "journal",
-          "anchor_journal": "119e66353a2786eb830a595c15444adcf76788bf",
-          "anchor_first_build": "e03751236fcc162c2adf50c2259cd2ba224bb0a8",
-          "commit": "119e66353a2786eb830a595c15444adcf76788bf",
-          "verdict": "green",
-          "reasons": []
+          "seal_fingerprint": "0da5f8bde74ef7075998cde9c4f54089ba1f0a3572d39ca3f65c3176ef721b37",
+          "reading_fingerprint": "0da5f8bde74ef7075998cde9c4f54089ba1f0a3572d39ca3f65c3176ef721b37",
+          "new_fingerprint": "ce7efd00cc44e69dbed7b605921a0ad70cae68a96e987fe202a58c104900c470"
         }
       }
     },

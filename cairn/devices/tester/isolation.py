@@ -311,6 +311,8 @@ def _snapshot_ignore(directory: str, names: list[str]) -> set:
         return set(names)
     if any(Path(directory) == Path(_INSTANCE_ROOT) / rel for rel in _EMPTIED):
         return set(names)
+    if _is_fleet_scratch(directory):
+        return set(names)
     if _is_metrics_recorder(directory):
         from cairn.tools.data_recorder.data_recorder import RECORDS_FILE
         return {n for n in names if n == RECORDS_FILE}
@@ -318,6 +320,26 @@ def _snapshot_ignore(directory: str, names: list[str]) -> set:
     # and copytree cannot make one (ENXIO). Since ticket 48519f4789b1 the bus process keeps
     # ``bus.sock`` in its instance folder, and every sealed run snapshots instance-space.
     return {n for n in names if _is_endpoint(os.path.join(directory, n))}
+
+
+def _is_fleet_scratch(directory: str) -> bool:
+    """A holder's fleet scratch berth, ``devices/<d>/<i>/tools/scratch/<n>/work``, arrives empty
+    (ticket 857241eab00e), by _EMPTIED's rule: the directory survives, writable, so a write into
+    it is still named by the run's instance writes.
+
+    Measured 2026-12-29 on akiendelllinux: the berth held 5.2 GB of weather DBs, the pristine
+    was 6.0 GB and /proc/pressure/io full avg60 read 60.8%; without them 812 MB and ~2%. The
+    berth moved here from devices/cc/0/scratch on 2026-12-17 (ticket d87f262cbb99), out of
+    _EMPTIED's reach. Named by the berth's SHAPE under the instance root, never by size: the
+    scratch tool's own directory beside it is kept, and a ``work`` anywhere else is copied whole.
+    No proof reads a berth's contents through the instance root.
+    """
+    try:
+        parts = Path(directory).relative_to(_INSTANCE_ROOT).parts
+    except ValueError:
+        return False
+    return (len(parts) == 7 and parts[0] == "devices" and parts[3:5] == ("tools", "scratch")
+            and parts[6] == "work")
 
 
 def _is_metrics_recorder(directory: str) -> bool:

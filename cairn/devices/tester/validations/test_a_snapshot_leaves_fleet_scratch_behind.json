@@ -2,21 +2,21 @@
   {
     "claim": "proof test_a_snapshot_leaves_fleet_scratch_behind.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-29T15:54:41",
+    "date": "2026-12-29T16:18:51",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.26,
-      "stdout_tail": "  FAIL  test_each_fleet_berth_arrives_empty_and_the_rest_byte_equal: AssertionError: devices/cc/0/tools/scratch/0/work must arrive empty; got ['a.json', 'sub']\n  FAIL  test_a_write_into_an_emptied_fleet_berth_is_named: AssertionError: devices/cc/0/tools/scratch/0/work reached the swap carrying the live berth: ['a.json', 'sub']\n  FAIL  test_the_refresh_walk_lists_nothing_beneath_a_fleet_berth: AssertionError: the refresh walk lists entries beneath a fleet berth: ['devices/cc/0/tools/scratch/0/work/a.json', 'devices/cc/0/tools/scratch/0/work/sub', 'devices/cc/0/tools/scratch/0/work/sub/b.db', 'devices/x/0/tools/scratch/1/work/a.json', 'devices/x/0/tools/scratch/1/work/sub']\nred — 3 of 3 teeth failed",
+      "returncode": 0,
+      "wall_s": 0.208,
+      "stdout_tail": "  PASS  test_each_fleet_berth_arrives_empty_and_the_rest_byte_equal\n  PASS  test_a_write_into_an_emptied_fleet_berth_is_named\n  PASS  test_the_refresh_walk_lists_nothing_beneath_a_fleet_berth\ngreen — every fleet berth arrives empty and writable, and a write into one is named",
       "stderr_tail": "",
-      "teeth_green": [],
-      "teeth_red": [
+      "teeth_green": [
         "test_each_fleet_berth_arrives_empty_and_the_rest_byte_equal",
         "test_a_write_into_an_emptied_fleet_berth_is_named",
         "test_the_refresh_walk_lists_nothing_beneath_a_fleet_berth"
       ],
-      "test": "test-878c94042e39",
+      "teeth_red": [],
+      "test": "test-08670f163bbd",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -35,7 +35,7 @@
           }
         }
       },
-      "snapshot_s": 11.228,
+      "snapshot_s": 0.956,
       "conditions": {
         "proof": "616d3b3850efa2055eecc9d686bb629b6ec7d095b7870b2f063b72c976d9a2f2",
         "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
@@ -46,8 +46,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-878c94042e39",
-      "source_fingerprint": "83a5c07d07f8d30ceba95a1eebd83db175772565f6d3ea47ecc6fe7af88aa590",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-08670f163bbd",
+      "source_fingerprint": "88e4ce7efdcc3f74111d207319fcf4499df36a386dc1a388f8588e53bbac30a5",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -72,7 +72,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3198776-5r1ysfuj/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3204068-bibd0xbk/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -81,28 +81,39 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 724150945,
-          "disk_bytes": 850673664,
-          "entries": 54455,
+          "bytes": 206041831,
+          "disk_bytes": 285777920,
+          "entries": 30818,
           "builds": 1,
-          "reuses": 0,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "reuses": 41,
+          "refreshes": 14,
+          "last_refresh_bytes": 2512,
+          "last_refresh_s": 0.598
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-878c94042e39/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-08670f163bbd/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "616d3b3850efa2055eecc9d686bb629b6ec7d095b7870b2f063b72c976d9a2f2",
         "opened": "2026-12-29T15:54:42",
         "last_red": "2026-12-29T15:54:42",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-a-snapshot-leaves-fleet-scratch-behind",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-29T16:18:51",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "616d3b3850efa2055eecc9d686bb629b6ec7d095b7870b2f063b72c976d9a2f2"
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "88e4ce7efdcc3f74111d207319fcf4499df36a386dc1a388f8588e53bbac30a5",
+          "date": "2026-12-29T16:18:51"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

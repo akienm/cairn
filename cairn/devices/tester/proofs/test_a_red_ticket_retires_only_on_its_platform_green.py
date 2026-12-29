@@ -10,8 +10,12 @@ way since 12-22; 60 had no Windows verdict at all.
 
 Three teeth, one per outcome:
 
-  1. ``_cast`` stamps the platform: a red whose record says ``evidence.platform`` windows is
-     cast with ``measured[0].platform == "windows"``; a linux one carries ``"linux"``. The sorted
+  1. ``_cast`` stamps the platform: a red whose item says ``platform`` windows is cast with
+     ``measured[0].platform == "windows"``; a linux one carries ``"linux"``. CHANGED 2026-12-28
+     (ticket 8a56a45b5460): the item carries the measuring run's platform, which red_keys
+     takes from the run's own evidence.platform or this box; it was read from the record, and a
+     record that was a proof's standing seal named an earlier run's OS. The tooth tests the same
+     stamp and still hands _cast a run record, now only for the how. The sorted
      door and the cast door are replaced by recorders, so nothing is fired or written; each
      recorded doc then passes the cast door's own field and shape checks over the store charter
      (a read), so a stamp the door would refuse reds here. WHY THE STAMP MOVED (rung 4,
@@ -98,7 +102,8 @@ def test_a_cast_red_ticket_carries_the_platform_that_measured_it():
     from cairn.devices.tester import red_tickets
     with _recorded_cast() as docs:
         for plat in ("windows", "linux"):
-            item = {"path": _REL, "keys": [f"red:{_REL}::{_TOOTH}"], "kind": "red"}
+            item = {"path": _REL, "keys": [f"red:{_REL}::{_TOOTH}"], "kind": "red",
+                    "platform": plat}
             red_tickets._cast(item, _REPO_ROOT, str(_record(plat)), None)
     assert [d["measured"][0].get("platform") for d in docs] == ["windows", "linux"], \
         [d["measured"][0].get("platform") for d in docs]

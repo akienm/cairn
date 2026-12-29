@@ -51,6 +51,7 @@ is fixed, so none is lost.
 from __future__ import annotations
 
 import json
+import platform
 import subprocess
 import sys
 import traceback
@@ -153,8 +154,13 @@ def red_keys(results, repo: Path) -> list[dict]:
         if named and not teeth:
             continue
         teeth = teeth or ["*"]
+        # THE RED IS THE RUN'S (ticket 8a56a45b5460): its platform is the measuring run's own
+        # evidence.platform, else this box's, which ran it; it names a record only when that run
+        # wrote one. The proof's standing seal is some earlier run's, perhaps another OS's.
         e = out.setdefault(rel, {"kind": "red", "path": rel, "keys": [],
-                                 "record": r.get("record") or _record_of(repo / rel)})
+                                 "record": r.get("record"),
+                                 "platform": str(ev.get("platform")
+                                                 or platform.system()).lower()})
         e["keys"] += [f"red:{rel}::{t}" for t in teeth if f"red:{rel}::{t}" not in e["keys"]]
     return list(out.values())
 
@@ -165,12 +171,6 @@ def _is_proof(rel: str) -> bool:
     (proofs/fixtures/red_proof.py) is not a red to fix; the first bounded run cast one."""
     p = Path(rel)
     return p.parent.name == "proofs" and p.name.startswith("test_") and p.suffix == ".py"
-
-
-def _record_of(proof: Path) -> str:
-    """The run record a red cites: the proof's seal when one stands, else the proof itself."""
-    seal = proof.parent.parent / "validations" / f"{proof.stem}.json"
-    return (seal if seal.is_file() else proof).as_posix()
 
 
 def orphan_keys(repo: Path) -> list[dict]:
@@ -263,8 +263,12 @@ def _cast(item: dict, repo: Path, run_record: str | None, tickets_dir) -> Path:
     from cairn.machines.learning_block.learning_block import DoorRefused
     sys_door = _sorted_door()
     rel, keys = item["path"], item["keys"]
-    record = Path(run_record or item.get("record") or repo / rel)
-    record = (record if record.is_absolute() else repo / record).as_posix()
+    record = run_record or item.get("record")
+    if record:
+        record = Path(record)
+        record = (record if record.is_absolute() else repo / record).as_posix()
+    # A run that wrote no record is named by its proof (ticket 8a56a45b5460).
+    run = f"run record {record}" if record else f"the run of {rel}, which wrote no seal"
     red = item["kind"] == "red"
     title, saw, falsifier, aim = _wording(item)
     # THE REASON NAMES ITS RECORD REPO-RELATIVE (ticket 4fe6ec75cfa1, measured 2026-11-28 on
@@ -277,10 +281,11 @@ def _cast(item: dict, repo: Path, run_record: str | None, tickets_dir) -> Path:
     # not the live one (a scratch fixture's): any one token that resolves is a referent, so the
     # repo-relative one answers on the judge's box and the absolute one on the caster's.
     because = (f"none, because {_rel(record, repo) or rel} is the run that found it "
-               f"(recorded at {record})")
+               f"(recorded at {record})" if record else
+               f"none, because {rel} is the proof whose run found it (at {(repo / rel).as_posix()})")
     packet = {
         "skill": "sorted", "title": title,
-        "assumption_check": f"Measured by the tester: {saw}. Run record: {record}.",
+        "assumption_check": f"Measured by the tester: {saw}. Measured by {run}.",
         "builder_check": ((f"Find why {rel} reds. Outline 9.4.2.3.7.6: \"{OUTLINE_9_4_2_3_7_6}\" "
                            f"For this ticket: a code fix widens writes_to to the code it changes. A "
                            f"tooth change is written in the proof itself, whose why names this ticket, "
@@ -298,7 +303,7 @@ def _cast(item: dict, repo: Path, run_record: str | None, tickets_dir) -> Path:
         "disposition": "cast", "exit": "routed_forward",
         "falsifier_check": f"1 clause: {falsifier}",
         "gates_bound": "code-seam: BUILDME entry gate, PROVEME build gate, PROVED exit gate",
-        "missing_check": f"cast by the tester (ticket 207c4074b3d5) from {record}",
+        "missing_check": f"cast by the tester (ticket 207c4074b3d5) from {run}",
         "node_class": "code-seam", "questions": because, "task_or_ticket": "ticket",
         "watchme": because, "workflow": WORKFLOW,
         "bullets": [{"text": f"Measured by the tester: {saw}.", "stratum": "code"}],
@@ -336,8 +341,10 @@ def _cast(item: dict, repo: Path, run_record: str | None, tickets_dir) -> Path:
         # the ticket only on a green from that platform. It rides inside the measured entry,
         # whose shape admits it; a top-level key is not a plan, state or log field.
         "measured": [{"when": date.today().isoformat(), "saw": saw,
-                      "how": f"the tester's run, record {record}; keys {', '.join(keys)}",
-                      "platform": _record_platform(record)}],
+                      "how": (f"the tester's run, record {record}; keys {', '.join(keys)}"
+                              if record else
+                              f"the tester's run of {rel}; keys {', '.join(keys)}"),
+                      "platform": item.get("platform") or platform.system().lower()}],
         "fixes": [_fixes_path(item["path"], repo)], "node_class": "code-seam", "workflow_and_state": WORKFLOW,
         "watchme": because, "intent_berth": because, "sorted_berth": fired["berth"],
         **({"writes_to": writes} if red else {}),
@@ -579,20 +586,6 @@ def _sealed_after_cast(seal_date: str, cast: str, cast_at: str | None = None) ->
     if seal <= at:
         return False, f"precedes the ticket's cast on the same day ({cast_at})"
     return True, ""
-
-
-def _record_platform(record: str) -> str:
-    """The OS family a red ran on: its run record's latest ``evidence.platform`` (the sealer
-    stamps it, ticket 9319e731c0b7), else this box's, which is the box the tester ran on."""
-    import platform
-    try:
-        rows = json.loads(Path(record).read_text(encoding="utf-8"))
-        ev = (rows[-1] if isinstance(rows, list) and rows else {}).get("evidence") or {}
-        if ev.get("platform"):
-            return str(ev["platform"]).lower()
-    except (OSError, ValueError, AttributeError):
-        pass
-    return platform.system().lower()
 
 
 def _measured_on(doc: dict) -> str | None:

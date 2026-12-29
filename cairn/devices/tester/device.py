@@ -1412,6 +1412,7 @@ class TesterDevice(BaseDevice):
             stale = unnormalized(evidence["fingerprint_closure"], _vs._REPO_ROOT)
             if stale:
                 raise UnnormalizedClosure(stale)
+        persisted = False
         if sink == "validations" and verdict != TIMEOUT and not not_run:
             # THROUGH THE DOOR, and only through it. persist_validation decides what lands
             # and announces a changed verdict before it does; nothing here writes bytes, which
@@ -1431,6 +1432,7 @@ class TesterDevice(BaseDevice):
             # 9319e731c0b7): a green over another OS's red at the same code comes back red.
             record = with_platform_verdicts(record, str(proof_path))
             persist_validation(record, proof_path=str(proof_path))
+            persisted = True
         # EACH RUN TICKETS ITS NEW RED (ticket 207c4074b3d5, outline 9.4.2.3.7.5: "reds don't
         # get lost"). Every sink and caller: a red measured is a red to fix, whoever ran it. A
         # proof outside the repo (a hollow worktree's, a fixture's in scratch) is skipped inside
@@ -1444,7 +1446,14 @@ class TesterDevice(BaseDevice):
         if verdict == RED and not not_run:
             from cairn.devices.tester import red_tickets
             try:
-                red_tickets.ticket_what_is_new([{**record, "proof": str(proof_path)}])
+                # THE RED NAMES ITS OWN RUN'S RECORD, and only one this run wrote (ticket
+                # 8a56a45b5460): a run that sealed nothing hands none, so the cast never names
+                # the standing seal of an earlier run as the run that found this red.
+                from cairn.tools.validation_store.validation_store import validations_path_for
+                handed = {**record, "proof": str(proof_path)}
+                if persisted:
+                    handed["record"] = validations_path_for(str(proof_path))
+                red_tickets.ticket_what_is_new([handed])
             except red_tickets.StoreUnreachable as unreachable:
                 print(f"tester: {proof_path} is red and was NOT ticketed: {unreachable}",
                       file=sys.stderr)

@@ -115,6 +115,7 @@ from __future__ import annotations
 
 import dataclasses
 import hashlib
+import copy
 import json
 import os
 import re
@@ -2634,25 +2635,16 @@ def ticket_model(doc: dict) -> str:
     return folded or DEFAULT_TICKET_MODEL
 
 
-def cast_ticket(doc: dict, *, actor: str, tickets_dir: Path | None = None) -> Path:
-    """Cast ``doc`` into the store as ``<tickets_dir>/<id>-<slug>.json``, or refuse it
-    with every lack named. Returns the path written.
+def cast_lacks(doc: dict, tickets_dir: Path | None = None) -> list[str]:
+    """The cast door's judgment as a read (ticket ce3ec9d984fd): every lack ``cast_ticket`` would
+    raise for ``doc``, judged over a deep copy, writing nothing. ``[]`` means the door admits it.
 
-    ``tickets_dir`` defaults to the live store (``_tf._TICKETS``); a proof hands it a scratch
-    one — the artifact door then journals under whichever root ``set_diagnostic_roots``
-    says that directory belongs to.
-
-    Touches no key of ``doc`` but ``cast`` and ``model``: ``cast`` it stamps with today's ISO
-    date only when absent (a caster that already dated the cast keeps its date), and ``model``
-    it stamps ``'opus'`` when absent, or folds to the table's spelling (ticket 2cee2c5e8478).
-
-    THE PLAN IS OUTCOMES (ticket d415ab2bcf29, outline 9.3.5.1.2.1): a doc carrying decisions,
-    or one whose outcomes is absent or empty, is refused by name, so a ticket is born in the new
-    shape and no builder runs the mechanical migration by hand. The door seeds nothing: the
-    /sorted builder_check rides the sorted berth, and it no longer becomes a D1 here (the seed
-    of ticket 0dbc830e58d2, which minted 83 of the 130 decisions plans measured 2026-11-30)."""
+    These are cast_ticket's own checks, moved here unchanged, so a proof that stubs the door can
+    ask the door itself instead of copying part of it (measured n=3: a stub admitted what the
+    real door refused, and the red surfaced only at the suite reseal)."""
     if not isinstance(doc, dict):
-        raise CastRefused(["the cast is not a JSON object"])
+        return ["the cast is not a JSON object"]
+    doc = copy.deepcopy(doc)
     tickets_dir = _tf._TICKETS if tickets_dir is None else Path(tickets_dir)
     lacks: list[str] = []
 
@@ -2725,9 +2717,57 @@ def cast_ticket(doc: dict, *, actor: str, tickets_dir: Path | None = None) -> Pa
     # (e3) a bug brings no new proof (ticket cf4482b200a1)
     lacks.extend(_bug_new_proof_lacks(doc))
 
+    return lacks
+
+
+def _cast_target(doc: dict, tickets_dir: Path) -> Path:
+    """The path cast_ticket writes an admitted ``doc`` to."""
+    return tickets_dir / f"{doc['id']}-{_slug(doc.get('title') or '')}.json"
+
+
+def recording_cast(docs: list):
+    """A stand-in for ``cast_ticket`` with its signature (ticket ce3ec9d984fd): it refuses exactly
+    what cast_ticket refuses, by asking cast_lacks, and records the rest into ``docs``, returning
+    the path cast_ticket would write. It writes nothing."""
+    def cast(doc: dict, *, actor: str, tickets_dir: Path | None = None) -> Path:
+        lacks = cast_lacks(doc, tickets_dir)
+        if lacks:
+            raise CastRefused(lacks)
+        docs.append(doc)
+        return _cast_target(doc, _tf._TICKETS if tickets_dir is None else Path(tickets_dir))
+    return cast
+
+
+def cast_ticket(doc: dict, *, actor: str, tickets_dir: Path | None = None) -> Path:
+    """Cast ``doc`` into the store as ``<tickets_dir>/<id>-<slug>.json``, or refuse it
+    with every lack named. Returns the path written.
+
+    ``tickets_dir`` defaults to the live store (``_tf._TICKETS``); a proof hands it a scratch
+    one — the artifact door then journals under whichever root ``set_diagnostic_roots``
+    says that directory belongs to.
+
+    Touches no key of ``doc`` but ``cast`` and ``model``: ``cast`` it stamps with today's ISO
+    date only when absent (a caster that already dated the cast keeps its date), and ``model``
+    it stamps ``'opus'`` when absent, or folds to the table's spelling (ticket 2cee2c5e8478).
+
+    THE PLAN IS OUTCOMES (ticket d415ab2bcf29, outline 9.3.5.1.2.1): a doc carrying decisions,
+    or one whose outcomes is absent or empty, is refused by name, so a ticket is born in the new
+    shape and no builder runs the mechanical migration by hand. The door seeds nothing: the
+    /sorted builder_check rides the sorted berth, and it no longer becomes a D1 here (the seed
+    of ticket 0dbc830e58d2, which minted 83 of the 130 decisions plans measured 2026-11-30)."""
+    lacks = cast_lacks(doc, tickets_dir)
     if lacks:
         raise CastRefused(lacks)
-    assert target is not None
+    tickets_dir = _tf._TICKETS if tickets_dir is None else Path(tickets_dir)
+    target = _cast_target(doc, tickets_dir)
+    # the model folds on the doc itself, as it did inline (ticket 2cee2c5e8478); cast_lacks judged
+    # a copy, so the fold is redone here, where the write is
+    if not _blank(doc.get("model")):
+        doc["model"] = canon(doc["model"], TICKET_MODELS)
+    from cairn.tools.base.ticket_log import plan_fields, state_fields  # at call time: ticket_log imports us
+    from cairn.tools.base.ticket_log import log_fields
+    charter = tickets_dir / "_charter+why.json"
+    to_log = set(log_fields(charter)) - set(plan_fields(charter)) - set(state_fields(charter))
 
     if _blank(doc.get("cast")):
         doc["cast"] = datetime.now().date().isoformat()

@@ -2,22 +2,20 @@
   {
     "claim": "proof test_a_tooth_is_read_from_what_the_proof_printed_never_from_pytests_report.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-29T13:22:15",
+    "date": "2026-12-29T13:30:49",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.879,
-      "stdout_tail": "  ok   test_every_tooth_the_proof_printed_is_still_read\n                                                                       [100%]\n=================================== FAILURES ===================================\n__________________ test_pytests_echoed_report_mints_no_tooth ___________________\n\n    def test_pytests_echoed_report_mints_no_tooth():\n        got = pc.teeth_printed(_read(\"pytest_report_mixed.txt\"))\n>       assert got == {\"green\": [\"test_passes\"], \"red\": [\"test_fails\", _LABEL]}, got\nE       AssertionError: {'green': ['test_passes', '= red'], 'red': ['test_fails', '= item[\"kind\"] == \"red\"', 'a label the proof printed before failing', 'test_echo']}\nE       assert {'green': ['t... 'test_echo']} == {'green': ['t...ore failing']}\nE         \nE         Differing items:\nE         {'red': ['test_fails', '= item[\"kind\"] == \"red\"', 'a label the proof printed before failing', 'test_echo']} != {'red': ['test_fails', 'a label the proof printed before failing']}\nE         {'green': ['test_passes', '= red']} != {'green': ['test_passes']}\nE         Use -v to get more diff\n\ntest_a_tooth_is_read_from_what_the_proof_printed_never_from_pytests_report.py:50: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_tooth_is_read_from_what_the_proof_printed_never_from_pytests_report.py::test_pytests_echoed_report_mints_no_tooth\n1 failed, 1 passed in 0.03s",
+      "returncode": 0,
+      "wall_s": 0.436,
+      "stdout_tail": ".\n  ok   test_pytests_echoed_report_mints_no_tooth\n.\n  ok   test_every_tooth_the_proof_printed_is_still_read\n                                                                       [100%]\n2 passed in 0.02s",
       "stderr_tail": "",
       "teeth_green": [
+        "test_pytests_echoed_report_mints_no_tooth",
         "test_every_tooth_the_proof_printed_is_still_read"
       ],
-      "teeth_red": [
-        "test_pytests_echoed_report_mints_no_tooth",
-        "test_a_tooth_is_read_from_what_the_proof_printed_never_from_pytests_report"
-      ],
-      "test": "test-4f923a30b4cf",
+      "teeth_red": [],
+      "test": "test-342dff43587d",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -36,7 +34,7 @@
           }
         }
       },
-      "snapshot_s": 258.834,
+      "snapshot_s": 11.598,
       "conditions": {
         "proof": "5b418e8979232f07231f3bc9b64b607b43a2bfef49e00892e7753f8b86245c05",
         "fixtures": "92e3988c553146296bc1a25dabd129e00d1e635fa10747a243d05ea6f39e185f",
@@ -55,8 +53,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-4f923a30b4cf",
-      "source_fingerprint": "be317c12ea0850cec0f23bd1e2f40c35594ecbc80759477b1430400981829850",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-342dff43587d",
+      "source_fingerprint": "bdf4ec30585dd5eeea0eff7ebdfac0bb619ce9c8c3095c8ee4a42199c14f6d4e",
       "fingerprint_closure": [
         "cairn/tools/proof_coverage/__init__.py",
         "cairn/tools/proof_coverage/proof_coverage.py",
@@ -71,7 +69,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3062046-fdbxlkhx/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3066957-21nb241g/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -80,28 +78,39 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 6221353164,
-          "disk_bytes": 6347853824,
-          "entries": 54449,
+          "bytes": 6221354012,
+          "disk_bytes": 6347862016,
+          "entries": 54450,
           "builds": 1,
-          "reuses": 0,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "reuses": 3,
+          "refreshes": 2,
+          "last_refresh_bytes": 19532,
+          "last_refresh_s": 1.03
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-4f923a30b4cf/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-342dff43587d/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "5b418e8979232f07231f3bc9b64b607b43a2bfef49e00892e7753f8b86245c05",
         "opened": "2026-12-29T13:22:22",
         "last_red": "2026-12-29T13:22:22",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-tools-proof-coverage-proofs-test-a-tooth-is-read-from-what-the-proof-printed-never-from-pytests-report",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-29T13:30:49",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "5b418e8979232f07231f3bc9b64b607b43a2bfef49e00892e7753f8b86245c05"
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "bdf4ec30585dd5eeea0eff7ebdfac0bb619ce9c8c3095c8ee4a42199c14f6d4e",
+          "date": "2026-12-29T13:30:49"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

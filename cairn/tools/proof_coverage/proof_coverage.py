@@ -136,6 +136,35 @@ _ADDED_CLAUSE = re.compile(r"falsifier clause \((\d{1,2})\) is added by this lin
 WHOLE = "all"
 
 
+# PYTEST'S REPORT IS NOT THE PROOF'S PRINT (ticket a2b3c7116684). After a failure pytest echoes
+# the failing test's source, the traceback context and a summary line; read as tooth lines,
+# ``red = item["kind"] == "red"`` minted the red tooth '= item["kind"] == "red"', ``ok = red``
+# minted the GREEN tooth '= red', and ``FAILED test_echo.py::...`` minted the file stem. So from
+# the first FAILURES/ERRORS header on, only a Captured stdout section is the proof's own words.
+_REPORT_START = re.compile(r"^=+ (?:FAILURES|ERRORS) =+$")
+_CAPTURED_STDOUT = re.compile(r"^-+ Captured stdout \w+ -+$")
+_REPORT_HEADER = re.compile(r"^[-=_]+ .* [-=_]+$|^[-=_]+$")
+
+
+def _proof_printed(stdout: str):
+    """The lines of a proof's stdout the proof itself printed: everything before pytest's first
+    FAILURES or ERRORS header, and after it only the contents of each Captured stdout section."""
+    in_report = in_captured = False
+    for line in stdout.splitlines():
+        if not in_report:
+            if _REPORT_START.match(line):
+                in_report = True
+                continue
+            yield line
+            continue
+        if _CAPTURED_STDOUT.match(line):
+            in_captured = True
+        elif _REPORT_HEADER.match(line):
+            in_captured = False
+        elif in_captured:
+            yield line
+
+
 def teeth_printed(stdout: str) -> dict:
     """Split a proof's stdout into the teeth that printed green and the teeth that printed red.
 
@@ -149,7 +178,7 @@ def teeth_printed(stdout: str) -> dict:
     """
     green: list[str] = []
     red: list[str] = []
-    for line in (stdout or "").splitlines():
+    for line in _proof_printed(stdout or ""):
         # ORDER MATTERS AND IT IS NOT ARBITRARY: the two test_-anchored patterns run first,
         # so ``  ok   test_x`` records the IDENTIFIER and never the sentence that follows it.
         # The label pattern is the fallback for lines that name no test_ function at all.

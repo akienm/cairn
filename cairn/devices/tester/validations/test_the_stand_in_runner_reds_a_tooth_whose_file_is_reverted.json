@@ -2,26 +2,25 @@
   {
     "claim": "proof test_the_stand_in_runner_reds_a_tooth_whose_file_is_reverted.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-29T15:30:44",
+    "date": "2026-12-29T15:41:24",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 2.589,
-      "stdout_tail": "    def test_a_tooth_reds_when_only_the_index_mode_differs():\n        \"\"\"b.py's index mode alone goes to 100755, its bytes and disk mode the repo's: the tooth naming\n        b.py reds, the one naming a.py does not, and putting the mode back greens it.\"\"\"\n        repo, wt = _world()\n        teeth = {\"t_a\": [\"a.py\"], \"t_b\": [\"b.py\"]}\n        _git(wt, \"update-index\", \"--chmod=+x\", \"b.py\")\n        assert _git(wt, \"ls-files\", \"-s\", \"--\", \"b.py\").startswith(\"100755 \"), \"fixture: no index change\"\n        assert _exec(wt / \"b.py\") == _exec(repo / \"b.py\"), \"fixture: the disk mode changed too\"\n        assert (wt / \"b.py\").read_bytes() == (repo / \"b.py\").read_bytes(), \"fixture: the bytes changed too\"\n>       assert _red(repo, wt, teeth) == [\"t_b\"], \"a mode change in the index was not seen\"\nE       AssertionError: a mode change in the index was not seen\nE       assert [] == ['t_b']\nE         \nE         Right contains one more item: 't_b'\nE         Use -v to get more diff\n\ntest_the_stand_in_runner_reds_a_tooth_whose_file_is_reverted.py:186: AssertionError\n=========================== short test summary info ============================\nFAILED test_the_stand_in_runner_reds_a_tooth_whose_file_is_reverted.py::test_a_tooth_reds_when_only_the_index_mode_differs\n1 failed, 6 passed in 1.51s",
-      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-3164440-lap356a3 outlived its run under pid 3164480 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-3164440-lap356a3 --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-3164440-l_1y3v51 outlived its run under pid 3164506 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
+      "returncode": 0,
+      "wall_s": 2.45,
+      "stdout_tail": ".\n  ok   test_a_tooth_reds_exactly_when_a_file_it_names_is_reverted\n.\n  ok   test_a_tooth_reds_when_only_the_index_mode_differs\n.\n  ok   test_unchanged_files_stay_green_and_an_unindexed_file_is_compared_on_disk\n.\n  ok   test_a_disk_exec_bit_with_no_index_still_reds\n.\n  ok   test_the_converted_proofs_hand_measure_the_stand_in_and_still_red\n.\n  ok   test_no_proof_of_run_proof_uses_the_stand_in\n.\n  ok   test_each_converted_proof_declares_a_limit_of_at_most_30s\n                                                                  [100%]\n7 passed in 1.42s",
+      "stderr_tail": "scratch: /tmp/bus-scratch.4026531836-3178494-x2d2b1w8 outlived its run under pid 3178575 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/bus-scratch.4026531836-3178494-x2d2b1w8 --scratch); ended it\nscratch: /tmp/inspect-wire-codemother-scratch.4026531836-3178494-i0wzxgy6 outlived its run under pid 3178600 (python3 -m cairn.devices.cairn.machines.ground_loop); ended it",
       "teeth_green": [
         "test_a_tooth_reds_exactly_when_a_file_it_names_is_reverted",
+        "test_a_tooth_reds_when_only_the_index_mode_differs",
         "test_unchanged_files_stay_green_and_an_unindexed_file_is_compared_on_disk",
         "test_a_disk_exec_bit_with_no_index_still_reds",
         "test_the_converted_proofs_hand_measure_the_stand_in_and_still_red",
         "test_no_proof_of_run_proof_uses_the_stand_in",
         "test_each_converted_proof_declares_a_limit_of_at_most_30s"
       ],
-      "teeth_red": [
-        "test_a_tooth_reds_when_only_the_index_mode_differs"
-      ],
-      "test": "test-9330d11ef51d",
+      "teeth_red": [],
+      "test": "test-b66a2bde564d",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -40,7 +39,7 @@
           }
         }
       },
-      "snapshot_s": 1.887,
+      "snapshot_s": 2.708,
       "conditions": {
         "proof": "7419645aeae3762ff5075c6514e1cdd12c9354e2fe49d51d6d9fd6f6e17408fa",
         "fixtures": "97056f66f3d892be44693751068d1c9ecc12344b31ab0a78d897ea0d3f0a8b09",
@@ -51,8 +50,8 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-9330d11ef51d",
-      "source_fingerprint": "c799376a57cf017ed0b1e9d30bb09bf248012e143352c8a5074924b2ce3055ac",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-b66a2bde564d",
+      "source_fingerprint": "a81f50f95b9faee6b661a99d7c52113f12560cb971c75e1c2a909c9ab1152818",
       "fingerprint_closure": [
         "cairn/devices/tester/__init__.py",
         "cairn/devices/tester/conditions.py",
@@ -105,7 +104,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3163782-bfsk38i9/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3169062-iefc7ph5/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 1,
@@ -116,28 +115,39 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 724099384,
-          "disk_bytes": 850616320,
+          "bytes": 724100139,
+          "disk_bytes": 850612224,
           "entries": 54450,
           "builds": 1,
-          "reuses": 1,
-          "refreshes": 0,
-          "last_refresh_bytes": 0,
-          "last_refresh_s": 0.0
+          "reuses": 21,
+          "refreshes": 7,
+          "last_refresh_bytes": 2512,
+          "last_refresh_s": 0.898
         }
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-9330d11ef51d/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-b66a2bde564d/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "7419645aeae3762ff5075c6514e1cdd12c9354e2fe49d51d6d9fd6f6e17408fa",
         "opened": "2026-12-29T15:30:44",
         "last_red": "2026-12-29T15:30:44",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-tester-proofs-test-the-stand-in-runner-reds-a-tooth-whose-file-is-reverted",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-29T15:41:24",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "7419645aeae3762ff5075c6514e1cdd12c9354e2fe49d51d6d9fd6f6e17408fa"
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "a81f50f95b9faee6b661a99d7c52113f12560cb971c75e1c2a909c9ab1152818",
+          "date": "2026-12-29T15:41:24"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

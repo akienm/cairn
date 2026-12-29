@@ -16,7 +16,8 @@ runner's contract dozens of times over.
 THE RULE, and why a hollow build still reds through it (Law 8). The stand-in is told, per fixture
 proof, which files each tooth depends on. A tooth is green exactly when every file it names
 is identical in the worktree to the fixture repo's working copy: same bytes, same executable
-bit, or absent in both. The hollow takes a file back to before the build, so a reverted file
+bit on disk, same mode in git's index where both indexes hold it, or absent in both. The hollow
+takes a file back to before the build, so a reverted file
 reds the teeth that name it and only those. If measure's own logic stops reverting a file, or
 reverts the wrong one, the teeth read differently, and the converted proof's assertion fails
 exactly as it did against the real runner. The answer is computed from the worktree's state,
@@ -33,9 +34,12 @@ name beside the fixture repo.
 from __future__ import annotations
 
 import os
+import subprocess
 from pathlib import Path
 
 from cairn.tools.base.diagnostic import DiagnosticBase
+from cairn.tools.scratch.scratch import git_env
+from cairn.tools.windowless_spawn.windowless_spawn import windowless_kwargs
 
 
 class StandIn(DiagnosticBase):
@@ -70,7 +74,25 @@ class StandIn(DiagnosticBase):
             return False
         if a.read_bytes() != b.read_bytes():
             return False
-        return (os.stat(a).st_mode & 0o111 != 0) == (os.stat(b).st_mode & 0o111 != 0)
+        if (os.stat(a).st_mode & 0o111 != 0) != (os.stat(b).st_mode & 0o111 != 0):
+            return False
+        # THE DISK ALONE DOES NOT HOLD THE MODE (ticket 1cd393b26d3c). Measured 2026-12-28 on
+        # Windows, whose filesystem keeps no exec bit: the hollow reverted a mode-only build in
+        # the index and this read the file unchanged. A file either index lacks has only its disk.
+        ma, mb = StandIn._index_mode(a), StandIn._index_mode(b)
+        return not ma or not mb or ma == mb
+
+    @staticmethod
+    def _index_mode(path: Path) -> str:
+        """The mode git's index holds for ``path``, asked from its own folder; '' when none does."""
+        proc = subprocess.run(["git", "-C", str(path.parent), "ls-files", "-s", "--", path.name],
+                              capture_output=True, text=True, env={**git_env(), "LC_ALL": "C"},
+                              **windowless_kwargs())
+        if proc.returncode != 0:
+            if "not a git repository" in proc.stderr:
+                return ""
+            raise RuntimeError(f"stand-in: could not read the index mode of {path}: {proc.stderr.strip()!r}")
+        return proc.stdout.split(None, 1)[0] if proc.stdout.strip() else ""
 
     def run_proof(self, proof_path, *, sink: str, caller: str | None = None, timeout: int = 120,
                   isolation: str = "none", **kw) -> dict:

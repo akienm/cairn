@@ -1683,6 +1683,67 @@ def _decide(
     )
 
 
+# A GATE QUEUES, IT NEVER REFUSES BUSY (ticket 135aee4f457e). Measured 2026-12-28: 267cdaed07d4's
+# PROVED close was refused by working_tree_clean over another ask's crossing records, which that
+# ask's caller committed a minute later. So before the decision, an ask whose trees hold nothing
+# but crossing records (a component's history and state files, the root artifact journal) waits
+# for them to commit, up to RECORDS_WAIT_S. It never passes dirt: past the wait, or over any other
+# dirty path, the gate runs as before and working_tree_clean refuses by name.
+RECORDS_WAIT_S = 60.0
+_RECORDS_POLL_S = 0.5
+_RECORD_NAMES = frozenset({"history.json", "state.json"})
+_ROOT_RECORDS = frozenset({".artifact-journal.jsonl"})
+
+
+def _record_repos(history_path: str | None) -> list[Path]:
+    """The repos working_tree_clean reads for this ask: the one holding the component's history
+    and its sibling CairnCommons; with no history path, the house's two."""
+    start = Path(history_path).resolve().parent if history_path else Path(CAIRN_ROOT)
+    repo = next((d for d in (start, *start.parents) if (d / ".git").exists()), None)
+    if repo is None:
+        return []
+    repos = [repo]
+    commons = repo.parent / "CairnCommons"
+    if (commons / ".git").exists() and commons.resolve() != repo.resolve():
+        repos.append(commons)
+    return repos
+
+
+def _dirty_paths(repo: Path) -> list[str] | None:
+    """Every dirty path in ``repo``, read through orient's repo_truth: the same instrument the
+    gate's working_tree_clean judges with, so the wait and the judge read one thing. None when
+    it cannot say (then nobody waits)."""
+    from cairn.tools.orient.orient import ScanRefused, repo_truth
+    try:
+        rows = repo_truth(repos=[repo])["measured"]["repos"]
+    except (ScanRefused, OSError, KeyError):
+        return None
+    return [rel for row in rows for rel in (row.get("dirty") or [])]
+
+
+def _only_crossing_records(paths: list[str]) -> bool:
+    return bool(paths) and all(p in _ROOT_RECORDS or Path(p).name in _RECORD_NAMES for p in paths)
+
+
+def wait_out_crossing_records(history_path: str | None) -> float:
+    """Wait while the ask's trees hold nothing but uncommitted crossing records, up to
+    RECORDS_WAIT_S; returns the seconds waited. Clean trees, other dirt, or git unable to say
+    return at once. Decides nothing: the gate's working_tree_clean still judges what is left."""
+    repos = _record_repos(history_path)
+    t0 = time.monotonic()
+    while True:
+        dirty: list[str] = []
+        for repo in repos:
+            got = _dirty_paths(repo)
+            if got is None:
+                return time.monotonic() - t0
+            dirty += got
+        waited = time.monotonic() - t0
+        if not _only_crossing_records(dirty) or waited >= RECORDS_WAIT_S:
+            return waited
+        time.sleep(min(_RECORDS_POLL_S, max(0.0, RECORDS_WAIT_S - waited)))
+
+
 def clear(
     workflow_str: str,
     target: str,
@@ -1738,6 +1799,7 @@ def clear(
     tooth of their own, not by care.
     """
     try:
+        wait_out_crossing_records(history_path)
         outcome = _decide(
             workflow_str, target,
             actor=actor, boat_id=boat_id, proven_by=proven_by, grant=grant,

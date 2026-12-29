@@ -524,18 +524,32 @@ def unmeasured_only(stdout: str, returncode, teeth_green) -> dict:
     Ticket 4df5829e57b8. The shape is the one seven proofs print for a tooth only another
     host can run. Exit non-zero, a FAIL line, or any green tooth means the run measured
     something here, and the existing verdict stands."""
+    return {} if teeth_green else _unmeasured_named(stdout, returncode)
+
+
+def unmeasured_beside_green(stdout: str, returncode, teeth_green) -> list[str]:
+    """The teeth an exit-0 run with a green tooth printed UNMEASURED, less any that also ran green.
+
+    Ticket efb88a9daec5 (outline 9.4.8.1). ``unmeasured_only`` speaks for a run that measured
+    nothing here; this names the not-run teeth of a run that did, so the hollow can drop them.
+    The verdict is not this function's: the run stays green."""
+    if not teeth_green:
+        return []
+    return [tooth for tooth in _unmeasured_named(stdout, returncode) if tooth not in teeth_green]
+
+
+def _unmeasured_named(stdout: str, returncode) -> dict:
+    """``{tooth: reason}`` from the UNMEASURED lines of a run that exited 0 with no FAIL line."""
     import re
-    if returncode != 0 or teeth_green:
-        return {}
     lines = stdout.splitlines()
-    if any(re.match(r"\s*FAIL\s", ln) for ln in lines):
+    if returncode != 0 or any(re.match(r"\s*FAIL\s", ln) for ln in lines):
         return {}
-    owed = {}
+    named = {}
     for ln in lines:
         m = re.match(r"\s*UNMEASURED\s+([^\s:]+):?\s*(.*)$", ln)
         if m:
-            owed[m.group(1)] = m.group(2).strip(" —-")
-    return owed
+            named[m.group(1)] = m.group(2).strip(" —-")
+    return named
 
 
 def _teeth(stdout: str) -> dict:
@@ -1218,8 +1232,9 @@ class TesterDevice(BaseDevice):
                     from cairn.devices.system_rackmount.tools.host import host as _host
                     evidence["owed_teeth"] = owed
                     evidence["unmeasured_on"] = {"host": _host.host_name(), "os": os.name}
-                if verdict == RED:
-                    not_run = unran_only(proc.stdout)
+                if verdict in (RED, GREEN):
+                    not_run = (unran_only(proc.stdout) if verdict == RED else
+                               unmeasured_beside_green(proc.stdout, proc.returncode, teeth["teeth_green"]))
                     if not_run:
                         evidence["not_run_teeth"] = not_run
             except _BadBudget as exc:

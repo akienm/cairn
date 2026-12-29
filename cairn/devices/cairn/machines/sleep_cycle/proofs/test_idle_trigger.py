@@ -52,6 +52,10 @@ PROVES = {
     "9b6b392ebcfe": {
         "all": "test_the_cairn_device_sleeps_after_quiet_and_never_while_active",
     },
+    "50f6768c9077": {
+        "1": "test_a_device_that_never_logged_reads_quiet_not_unread",
+        "2": "test_an_absent_logs_root_reads_unread_and_holds_sleep",
+    },
 }
 
 NOW = datetime(2026, 10, 17, 12, 0, tzinfo=timezone.utc)
@@ -162,8 +166,13 @@ def tooth_e_one_sleep_per_quiet_spell():
 
 
 def tooth_f_an_unread_source_is_never_silence():
+    # NARROWED BY TICKET 50f6768c9077: the unread case removes the LOGS ROOT, not logs/librarian/0.
+    # A device that has never written its log folder, under a logs root that is there, now reads
+    # as quiet (it never ran here, so it saw no human), which is that ticket's outcome 1; only a
+    # logs root that is gone is a source that cannot be read. The assertions are unchanged.
+    import shutil
     w = _World()
-    (w.roots["instance"] / "logs" / "librarian" / "0").rmdir()
+    shutil.rmtree(w.roots["instance"] / "logs")
     r = w.pulse(NOW)
     assert r["sources"]["librarian"]["unread"], r
     assert not r["due"] and w.asked == [], r
@@ -237,6 +246,35 @@ def test_the_cairn_device_sleeps_after_quiet_and_never_while_active():
             failed.append(t.__name__)
             print(f"  FAIL  {t.__name__}: {type(exc).__name__}: {exc}")
     assert not failed, failed
+
+
+def test_a_device_that_never_logged_reads_quiet_not_unread():
+    """Ticket 50f6768c9077 outcome 1: logs/ present and no logs/librarian/0 -> librarian reads
+    at None and unread None, and past the threshold the pulse is due. Red on a reader that raises
+    for a device folder that was never written (the measured idle-held-off on this box)."""
+    w = _World()
+    (w.roots["instance"] / "logs" / "librarian" / "0").rmdir()
+    w.turn(NOW - 4 * H)
+    r = w.pulse(NOW, tz=timezone.utc)
+    lib = r["sources"]["librarian"]
+    assert lib["at"] is None and lib["unread"] is None, r
+    assert r["sources"]["web_server"]["unread"] is None, r
+    assert r["due"] and len(w.asked) == 1, r
+
+
+def test_an_absent_logs_root_reads_unread_and_holds_sleep():
+    """Ticket 50f6768c9077 outcome 2: with the logs root absent, librarian and web_server read
+    unread and hold sleep outside the clock hour (12:00 UTC here, the clock is 23:00). A reader
+    that read every missing folder as quiet would mint here."""
+    import shutil
+    w = _World()
+    shutil.rmtree(w.roots["instance"] / "logs")
+    w.turn(NOW - 4 * H)
+    r = w.pulse(NOW, tz=timezone.utc)
+    assert r["sources"]["librarian"]["unread"], r
+    assert r["sources"]["web_server"]["unread"], r
+    assert not r["due"] and w.asked == [], r
+    assert "unread" in r["why"], r
 
 
 def _run_all() -> int:

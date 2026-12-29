@@ -15,7 +15,12 @@ path made to raise: nothing is fired, written or committed to the house commons.
   1. A plain run's red (no ``evidence.platform``, no record) over a standing seal naming the
      platform this box is NOT casts with this box's platform in ``measured[0].platform``, and
      the recorded doc passes the real cast door's field and shape checks (a read of the store
-     charter), so the stubbed door hides no refusal.
+     charter), so the stubbed door hides no refusal. And a no-record red whose proof lives only
+     in a scratch repo casts through the REAL door (``_cast`` into a scratch git commons carrying
+     the store charter, nothing stubbed): measured 2026-12-28, the fix land 3527b158d's no-record
+     intent_berth reason named a path that resolves only in the scratch repo, the real door
+     refused it ("names no resolvable referent"), and nine red_tickets proofs went red that the
+     stubbed door had hidden (memory a-stubbed-door-hides-its-refusal, n=3).
   2. A red whose result carries ``evidence.platform`` casts with that platform, over a standing
      seal naming this box's.
   3. The how names the run that measured the red: with no record it names the proof's run and no
@@ -111,7 +116,54 @@ def _ticket(w, *results) -> dict:
     return w.docs[0]
 
 
+def _casts_through_the_real_door() -> None:
+    """A no-record red over a proof only a scratch repo holds casts through the real door into a
+    scratch git commons: no door, no reader, no cast is stubbed (as 58e242c8be4f's fixture)."""
+    import shutil
+    import subprocess
+    import pytest
+    from cairn.devices.tester import red_tickets
+    from cairn.tools.artifact import artifact as A
+    from cairn.tools.base import transitions
+    from cairn.tools.base.ticket_log import _LIVE_CHARTER
+    top = Path(scratch_dir("testing-8a56-realdoor-"))
+    repo, commons = top / "repo", top / "CairnCommons"
+    red = "cairn/testing_8a56/proofs/test_only_the_scratch_repo_holds.py"
+    (repo / red).parent.mkdir(parents=True)
+    (repo / "cairn" / "testing_8a56" / "intention+why.json").write_text(
+        json.dumps({"component": "testing"}), encoding="utf-8")
+    (repo / red).write_text(RED_BODY, encoding="utf-8")
+    (commons / "tickets").mkdir(parents=True)
+    live = _LIVE_CHARTER if _LIVE_CHARTER.is_file() else (
+        Path.home() / "dev" / "src" / "CairnCommons" / "tickets" / "_charter+why.json")
+    shutil.copyfile(live, commons / "tickets" / "_charter+why.json")
+
+    def git(where, *args):
+        got = subprocess.run(["git", "-C", str(where), *args], capture_output=True, text=True)
+        assert got.returncode == 0, (args, got.stderr)
+    for where in (repo, commons):
+        for cmd in (["init", "-q"], ["config", "user.name", "testing"],
+                    ["config", "user.email", "testing@invalid"], ["add", "-A"],
+                    ["commit", "-q", "-m", "testing: the fixture"]):
+            git(where, *cmd)
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(red_tickets, "ROOTS", {
+            "repo": repo, "tickets": commons / "tickets", "commons": commons,
+            "berths": top / "berths", "trace": top / "trace",
+            "raiser": {"repo": top / "world", "commons": top / "world", "instance": top / "world"}})
+        mp.setenv(transitions.PROOF_ENV, "testing-8a56a45b5460")
+        A.set_diagnostic_roots({"CairnCommons": commons, "cairn": repo})
+        try:
+            item = red_tickets.red_keys([_red() | {"proof": str(repo / red)}], repo)[0]
+            assert not item.get("record"), item
+            plan, _ = red_tickets._cast(item, repo.resolve(), None, commons / "tickets")
+        finally:
+            A.set_diagnostic_roots(None)
+    assert plan and Path(plan).is_file(), f"the real door cast nothing for a no-record red: {plan!r}"
+
+
 def test_a_plain_runs_red_carries_this_boxs_platform(monkeypatch):
+    _casts_through_the_real_door()
     w = _world("plain", monkeypatch, OTHER)
     doc = _ticket(w, _red())
     got = doc["measured"][0].get("platform")

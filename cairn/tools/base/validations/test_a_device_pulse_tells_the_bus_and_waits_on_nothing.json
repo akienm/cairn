@@ -2,28 +2,26 @@
   {
     "claim": "proof test_a_device_pulse_tells_the_bus_and_waits_on_nothing.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-29T12:08:48",
+    "date": "2026-12-29T12:35:40",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 1.635,
-      "stdout_tail": "E         Use -v to get more diff)\n\ntest_a_device_pulse_tells_the_bus_and_waits_on_nothing.py:310: AssertionError\n____________ test_two_pulse_entries_together_leave_exactly_one_bus _____________\n\n    def test_two_pulse_entries_together_leave_exactly_one_bus():\n        with _NoBusHome(\"two\") as w:\n            procs = [w.entry(), w.entry()]\n            recs = [_record(p) for p in procs]\n>           assert all(r[\"sent\"] == [\"0\"] for r in recs), recs\nE           AssertionError: [{'device': 'testing-4d4a-device', 'instances': ['0'], 'sent': [], 'bus-down': ['0']}, {'device': 'testing-4d4a-device', 'instances': ['0'], 'sent': [], 'bus-down': ['0']}]\nE           assert False\nE            +  where False = all(<generator object test_two_pulse_entries_together_leave_exactly_one_bus.<locals>.<genexpr> at 0x706e7994a670>)\n\ntest_a_device_pulse_tells_the_bus_and_waits_on_nothing.py:320: AssertionError\n=========================== short test summary info ============================\nFAILED test_a_device_pulse_tells_the_bus_and_waits_on_nothing.py::test_one_pulse_entry_at_a_home_with_no_bus_leaves_a_bus_answering\nFAILED test_a_device_pulse_tells_the_bus_and_waits_on_nothing.py::test_a_bus_whose_start_raises_leaves_the_instance_bus_down\nFAILED test_a_device_pulse_tells_the_bus_and_waits_on_nothing.py::test_two_pulse_entries_together_leave_exactly_one_bus\n3 failed, 5 passed in 1.16s",
-      "stderr_tail": "",
+      "returncode": 0,
+      "wall_s": 5.63,
+      "stdout_tail": ".\n  ok   test_one_tell_per_declared_instance_and_no_reply_read\n.\n  ok   test_a_hung_bus_costs_the_entry_under_a_second\n.\n  ok   test_a_down_bus_is_recorded_bus_down_and_nothing_raises\n.\n  ok   test_the_cairn_pulse_is_the_entry_call_and_nothing_else\n.\n  ok   test_each_outcome_is_pinned_red_first_where_it_lives\n.\n  ok   test_one_pulse_entry_at_a_home_with_no_bus_leaves_a_bus_answering\n.\n  ok   test_a_bus_whose_start_raises_leaves_the_instance_bus_down\n.\n  ok   test_two_pulse_entries_together_leave_exactly_one_bus\n                                                                 [100%]\n8 passed in 4.09s",
+      "stderr_tail": "scratch: /tmp/testing-d576-two-scratch.4026531836-3031237-hgdzr7zn outlived its run under pid 3031300 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/testing-d576-two-scratch.4026531836-3031237-hgdzr7zn/bus --scratch); ended it\nscratch: /tmp/testing-d576-one-scratch.4026531836-3031237-rm22yg3w outlived its run under pid 3031261 (/home/akien/.cairn/venv/bin/python3 -m cairn.devices.cairn.machines.bus serve --home /tmp/testing-d576-one-scratch.4026531836-3031237-rm22yg3w/bus --scratch); ended it",
       "teeth_green": [
         "test_one_tell_per_declared_instance_and_no_reply_read",
         "test_a_hung_bus_costs_the_entry_under_a_second",
         "test_a_down_bus_is_recorded_bus_down_and_nothing_raises",
         "test_the_cairn_pulse_is_the_entry_call_and_nothing_else",
-        "test_each_outcome_is_pinned_red_first_where_it_lives"
-      ],
-      "teeth_red": [
+        "test_each_outcome_is_pinned_red_first_where_it_lives",
         "test_one_pulse_entry_at_a_home_with_no_bus_leaves_a_bus_answering",
         "test_a_bus_whose_start_raises_leaves_the_instance_bus_down",
-        "test_two_pulse_entries_together_leave_exactly_one_bus",
-        "test_a_device_pulse_tells_the_bus_and_waits_on_nothing"
+        "test_two_pulse_entries_together_leave_exactly_one_bus"
       ],
-      "test": "test-0f08630b085b",
+      "teeth_red": [],
+      "test": "test-0b78ebed2ab5",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -42,7 +40,7 @@
           }
         }
       },
-      "snapshot_s": 257.867,
+      "snapshot_s": 235.283,
       "conditions": {
         "proof": "0723ffa669640cc85b5d48ca5d6c5d517bd9c02e1e790dfb95f9d0d19e366856",
         "fixtures": null,
@@ -61,11 +59,11 @@
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-0f08630b085b",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-0b78ebed2ab5",
       "scans": [
         "cairn/devices/cairn/machines/ground_loop/heartbeat.py"
       ],
-      "source_fingerprint": "c08d747d2e2f32e05d5e7947bb8d1538e7d14b5887f01c2a6a837c8c74de86ac",
+      "source_fingerprint": "2627b63c39888a7a6830a33da47f82519675322b8191b022a216a7210b604b04",
       "fingerprint_closure": [
         "cairn/devices/cairn/machines/ground_loop/heartbeat.py",
         "cairn/tools/base/__init__.py",
@@ -86,7 +84,7 @@
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3012853-21r3rrj_/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3030783-9cj5v88k/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -95,8 +93,8 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 6221338499,
-          "disk_bytes": 6347829248,
+          "bytes": 6221342224,
+          "disk_bytes": 6347833344,
           "entries": 54444,
           "builds": 1,
           "reuses": 0,
@@ -107,16 +105,27 @@
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-0f08630b085b/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-0b78ebed2ab5/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "0723ffa669640cc85b5d48ca5d6c5d517bd9c02e1e790dfb95f9d0d19e366856",
         "opened": "2026-12-29T12:08:49",
         "last_red": "2026-12-29T12:08:49",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-tools-base-proofs-test-a-device-pulse-tells-the-bus-and-waits-on-nothing",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-29T12:35:40",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "0723ffa669640cc85b5d48ca5d6c5d517bd9c02e1e790dfb95f9d0d19e366856"
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "2627b63c39888a7a6830a33da47f82519675322b8191b022a216a7210b604b04",
+          "date": "2026-12-29T12:35:40"
+        }
       },
       "hollow_voided": {
         "4d4ac5963fdc": {

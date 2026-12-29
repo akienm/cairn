@@ -13,8 +13,11 @@ So this entry is a TELL, never an ask:
 - through the published bus client (``cairn.tools.bus_client.remote.exchange``, RULE 1), on a
   daemon thread the entry waits on for at most ``WAIT_S`` in all — a bus that is slow or wedged
   costs this child half a second, never a beat; the answer is never read;
-- a bus that is not there (no socket, refused) is recorded as ``bus-down`` and nothing raises:
-  the ground loop does not start the bus, and a beat must not die on its absence.
+- a bus that is not running is started first, the way any first caller starts it: the
+  published client's ``ensure_bus`` (ticket d576f0ef97f9), so a bus that stopped itself is woken
+  by the next beat, not by the next human. Its lock decides when two pulses start together;
+- a bus that cannot be started or reached (no socket, refused, no answer) is recorded as
+  ``bus-down`` and nothing raises: a beat must not die on its absence.
 
 It prints one JSON line — ``{"device", "instances", "sent": [...], "bus-down": [...]}`` — the
 record a pulse leaves, and exits 0.
@@ -44,7 +47,8 @@ def declared_instances(device_dir: Path) -> list[str]:
 
 def _send(request: dict) -> None:
     """The published client's one exchange; its answer is dropped unread."""
-    from cairn.tools.bus_client.remote import exchange  # deferred: an import is not a beat's cost
+    from cairn.tools.bus_client.remote import ensure_bus, exchange  # deferred: not a beat's cost
+    ensure_bus()   # ticket d576f0ef97f9: a down bus starts the way any first caller starts it
     exchange(request, timeout=SEND_TIMEOUT_S)
 
 

@@ -114,6 +114,12 @@ def read_command_line(since: datetime, pts: Path) -> datetime | None:
 
 def _read_log_stamps(device: str, gate: str, since: datetime, roots) -> datetime | None:
     d = log_path(device, 0, roots)
+    if not d.exists() and d.parents[1].is_dir():
+        # Ticket 50f6768c9077: a device that never wrote its log folder, under a logs root that
+        # is there, never ran here, so it saw no human: read, nothing after since. Only a logs
+        # root that is gone (or a device path that is not a folder) is a source that cannot be
+        # read, and that still holds sleep (an unread source is never silence).
+        return None
     if not d.is_dir():
         raise FileNotFoundError(f"no logs folder at {d}")
     newest = None

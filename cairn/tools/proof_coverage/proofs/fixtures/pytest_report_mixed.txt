@@ -1,0 +1,30 @@
+.
+  ok   test_passes
+F
+  FAIL test_fails
+                                                                       [100%]
+=================================== FAILURES ===================================
+__________________________________ test_fails __________________________________
+
+    def test_fails():
+        print("  FAIL  a label the proof printed before failing")
+>       _helper({"kind": "green"})
+
+test_echo.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+item = {'kind': 'green'}
+
+    def _helper(item):
+        red = item["kind"] == "red"
+        ok = red
+>       assert ok, "not red"
+E       AssertionError: not red
+E       assert False
+
+test_echo.py:4: AssertionError
+----------------------------- Captured stdout call -----------------------------
+  FAIL  a label the proof printed before failing
+=========================== short test summary info ============================
+FAILED test_echo.py::test_fails - AssertionError: not red
+1 failed, 1 passed in 0.01s

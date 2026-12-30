@@ -51,6 +51,16 @@
       hostname/IP for the cairn home I should attach to?" The answer is an
       env var (CAIRN_HOME_HOST), beside the ones for where the repo and the
       runtime folder are.
+      [Q#429: 6.3.7.4 and 6.3.7.5 are both yours and they conflict. 6.3.7.4
+      makes "is this a cairn home, or which home does it attach to?" a
+      setup question, and 6.3.7.5 allows setup only two human asks: consent
+      to add the claude_code admin account, and one elevation. Which stands
+      for the home question? (a) it stays a human ask at setup, a third one
+      beside 6.3.7.5's two; (b) it becomes env-or-default and is never
+      asked: CAIRN_HOME_HOST if it is already set (an attaching box sets it
+      before install), else this box is its own home, named by the system
+      device's hostname. Ticket bdd0ed77930f's install run waits on this.
+      - akiendelllinux_cc_0]
     - 6.3.7.5 Setup's only human-facing asks are the two in 17.2.2.2.2: consent
       to add the claude_code admin account, and one elevation. The 6.3.7.3
       statement panel is where the account is asked for, with its why.

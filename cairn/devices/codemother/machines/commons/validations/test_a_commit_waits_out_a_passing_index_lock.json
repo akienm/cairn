@@ -1,0 +1,112 @@
+[
+  {
+    "claim": "proof test_a_commit_waits_out_a_passing_index_lock.py passes under python3",
+    "caller": "cairn test --reseal",
+    "date": "2026-12-29T17:24:25",
+    "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
+    "verdict": "red",
+    "evidence": {
+      "returncode": 1,
+      "wall_s": 1.243,
+      "stdout_tail": "  FAIL  test_a_lock_released_within_the_wait_lands_as_one_commit  — AssertionError: the ask was refused over a lock released after 1 s (0.02s in): {'accepted': False, 'verb': 'queueme', 'device': 'codemother', 'door': 'commons', 'paths': ['ideas/2026-12-29-locked.json', '.artifact-journal.jsonl'], 'asked_by': 'builder_a', 'refusal': 'CommitFailed', 'reason': \"the commit failed, so nothing landed; put back as HEAD holds them: ideas/2026-12-29-locked.json; COULD NOT put back: unstage: git reset -q -- ideas/2026-12-29-locked.json .artifact-journal.jsonl in /tmp/cairn-commons-index-lock-proof-scratch.4026531836-3278187-2qipc5vc/CairnCommons: fatal: Unable to create '/tmp/cairn-commons-index-lock-proof-scratch.4026531836-3278187-2qipc5vc/CairnCommons/.git/index.lock': File exists.\\n\\nAnother git process seems to be running in this repository, e.g.\\nan editor opened by 'git commit'. Please make sure all processes\\nare terminated then try again. If it still fails, a git process\\nmay have crashed in this repository earlier:\\nremove the file manually to continue. — git add -A -- ideas/2026-12-29-locked.json .artifact-journal.jsonl in /tmp/cairn-commons-index-lock-proof-scratch.4026531836-3278187-2qipc5vc/CairnCommons: fatal: Unable to create '/tmp/cairn-commons-index-lock-proof-scratch.4026531836-3278187-2qipc5vc/CairnCommons/.git/index.lock': File exists.\\n\\nAnother git process seems to be running in this repository, e.g.\\nan editor opened by 'git commit'. Please make sure all processes\\nare terminated then try again. If it still fails, a git process\\nmay have crashed in this repository earlier:\\nremove the file manually to continue.\", 'put_back': ['ideas/2026-12-29-locked.json']}\n  PASS  test_a_lock_held_past_the_wait_still_refuses_naming_index_lock\nRED — 1 failure(s)",
+      "stderr_tail": "",
+      "teeth_green": [
+        "test_a_lock_held_past_the_wait_still_refuses_naming_index_lock"
+      ],
+      "teeth_red": [
+        "test_a_lock_released_within_the_wait_lands_as_one_commit"
+      ],
+      "test": "test-48cb85ebf0c4",
+      "seal": {
+        "verdict": "open",
+        "detail": "none: no seal requested — the route is open by construction, and the record says so"
+      },
+      "scratch_sweep": {
+        "dropped": 0,
+        "tables": [],
+        "databases": {
+          "cairn": {
+            "dropped": 0,
+            "tables": []
+          },
+          "cairn_testing": {
+            "dropped": 0,
+            "tables": []
+          }
+        }
+      },
+      "snapshot_s": 3.708,
+      "conditions": {
+        "proof": "d76e7a057405c8a10ddc16b38280abea1a6f0a7f189010f13ca22572a5a1518f",
+        "fixtures": null,
+        "interpreter": "/home/akien/.cairn/venv/bin/python3 3.14.4",
+        "isolation": "none seal=open instance-seal=sealed",
+        "timeout": 120,
+        "env": {
+          "CAIRN_COMMONS_ROOT": "0add539f947e",
+          "CAIRN_FLOOR_FINDINGS": "e3b0c44298fc",
+          "CAIRN_HOME_HOST": "9ee211e3c1c4",
+          "CAIRN_OPERATOR": "febf913be087",
+          "CAIRN_ROOT": "36946d3d5f39",
+          "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_USER": "836de6cab5e5"
+        }
+      },
+      "killed": [],
+      "returns": [],
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-48cb85ebf0c4",
+      "source_fingerprint": "e6ff28abdcaaa5ee2a9059a470277f81e5f3b3fea617aeece2cf3d88d714573c",
+      "fingerprint_closure": [
+        "cairn/devices/codemother/machines/commons/__init__.py",
+        "cairn/devices/codemother/machines/commons/gate.py",
+        "cairn/devices/codemother/machines/commons/proofs/test_a_commit_waits_out_a_passing_index_lock.py"
+      ],
+      "reached": {
+        "cairn/devices/codemother": "211cdca476ebd15789d9220c24711248612dfd51bdc24ce07fee6d574bf3a955",
+        "cairn/devices/tester": "ea9b8b3effd12fc5d2a0dd7465ac3a6089d6bd0f79aaca7d430f6086614b51cb",
+        "cairn/tools/artifact": "077f94451f715d6e9517f016a7c76e5cecbc380ad853384de73a841bc654ae55",
+        "cairn/tools/base": "6aeca0b61e5b819764e88ac801d6edf5d7aa826c9d2b12f62ceac73f52012ecb",
+        "cairn/tools/cgroup": "99b5bd3300acdef52fb2f89ff14ea93bbf292efc8ebd5eec570affef87f591cc",
+        "cairn/tools/scratch": "0b9688e9dcb939c267b8a3af50673ddc3e5ac1af0956598b08e70b49b915c195",
+        "cairn/tools/windowless_spawn": "13c80e9c76ee9e709f9b3d30edbfe9421eec33f8b38224c757dd7cb956853997"
+      },
+      "seals_read": [],
+      "instance_seal": {
+        "verdict": "sealed",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3278093-_93dlafg/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "wrote_to_instance": {
+          "measured": true,
+          "count": 0,
+          "paths": [],
+          "elided": 0
+        },
+        "scratch": {
+          "measured": true,
+          "bytes": 206046213,
+          "disk_bytes": 285782016,
+          "entries": 30818,
+          "builds": 1,
+          "reuses": 0,
+          "refreshes": 0,
+          "last_refresh_bytes": 0,
+          "last_refresh_s": 0.0
+        }
+      },
+      "run_log_carried": {
+        "carried": [],
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-48cb85ebf0c4/sealed"
+      },
+      "reseal_ladder": {
+        "proof_sha256": "d76e7a057405c8a10ddc16b38280abea1a6f0a7f189010f13ca22572a5a1518f",
+        "opened": "2026-12-29T17:24:25",
+        "last_red": "2026-12-29T17:24:25",
+        "passes": 1,
+        "rung": 3,
+        "trouble": "seal-red-cairn-devices-codemother-machines-commons-proofs-test-a-commit-waits-out-a-passing-index-lock",
+        "ruling": null
+      }
+    },
+    "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",
+    "horizon": "valid until the proof file or the code it proves changes (Law 3: a VALIDATION expires)"
+  }
+]

@@ -52,6 +52,7 @@ import os
 import queue
 import subprocess
 import threading
+import time
 from pathlib import Path
 
 from cairn.tools.base.diagnostic import DiagnosticBase
@@ -70,6 +71,12 @@ _WORKERS: dict[str, threading.Thread] = {}
 _START = threading.Lock()
 
 
+# how long an add or commit waits for an index.lock another git process holds (ticket
+# 40c5ec473f7a): past it the ask fails as before, and the machine never removes the lock
+LOCK_WAIT_S = 30.0
+_LOCK_POLL_S = 0.25
+
+
 class Refused(ValueError):
     """An ask the machine will not land; nothing was written or committed."""
 
@@ -81,6 +88,20 @@ def _git(root: Path, *args: str) -> str:
     if out.returncode != 0:
         raise RuntimeError(f"git {' '.join(args)} in {root}: {out.stderr.strip() or out.stdout.strip()}")
     return out.stdout
+
+
+def _git_past_the_lock(root: Path, *args: str) -> str:
+    """``_git``, but a failure over an index.lock that still stands is retried until it is
+    released or ``LOCK_WAIT_S`` runs out; then the failure is raised as it came."""
+    deadline = time.monotonic() + LOCK_WAIT_S
+    while True:
+        try:
+            return _git(root, *args)
+        except RuntimeError as exc:
+            held = "index.lock" in str(exc) and (root / ".git" / "index.lock").exists()
+            if not held or time.monotonic() >= deadline:
+                raise
+            time.sleep(_LOCK_POLL_S)
 
 
 class CommonsGate(DiagnosticBase):
@@ -288,9 +309,9 @@ class CommonsGate(DiagnosticBase):
             return answer(True, **said, sha=_git(root, "rev-parse", "HEAD").strip(),
                           unchanged=True)
         try:
-            _git(root, "add", "-A", "--", *paths)
-            _git(root, "commit", "-q", "-m", why, "-m", f"Asked-by: {sender}", "-m", TRAILER,
-                 "--", *paths)
+            _git_past_the_lock(root, "add", "-A", "--", *paths)
+            _git_past_the_lock(root, "commit", "-q", "-m", why, "-m", f"Asked-by: {sender}",
+                               "-m", TRAILER, "--", *paths)
         except RuntimeError as exc:
             back, stuck = _put_back(root, [] if "commits" in body else planned, paths, why, sender,
                                     str(exc))

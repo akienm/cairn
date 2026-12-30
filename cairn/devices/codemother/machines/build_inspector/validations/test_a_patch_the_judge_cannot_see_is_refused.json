@@ -121,6 +121,36 @@
           "source_fingerprint": "bb6dd38b4fe580238e0251980e3832321555f1b4f5c20472f75b9d326a1bdf13",
           "date": "2026-12-29T17:35:20"
         }
+      },
+      "hollow": {
+        "03daad62ef1b": {
+          "cairn/devices/codemother/machines/build_inspector/unseen_patches.py": {
+            "unreadable": [
+              "cairn/devices/codemother/machines/build_inspector/proofs/test_a_patch_the_judge_cannot_see_is_refused.py"
+            ]
+          }
+        }
+      },
+      "hollow_fingerprint": {
+        "03daad62ef1b": "bb6dd38b4fe580238e0251980e3832321555f1b4f5c20472f75b9d326a1bdf13"
+      },
+      "hollow_platform": {
+        "03daad62ef1b": "linux"
+      },
+      "hollow_anchor": {
+        "03daad62ef1b": {
+          "anchor_rule": "journal",
+          "anchor_journal": "2062abaab6b2340243eeb1e5248f016a9e49c382",
+          "anchor_first_build": "bb841f65ebe0722a4b7af84cb8153c46a7d616f1",
+          "commit": "2062abaab6b2340243eeb1e5248f016a9e49c382",
+          "revert_mode": {
+            "cairn/devices/codemother/machines/build_inspector/unseen_patches.py": "hunks"
+          },
+          "verdict": "red",
+          "reasons": [
+            "unreadable: cairn/devices/codemother/machines/build_inspector/unseen_patches.py reverted and cairn/devices/codemother/machines/build_inspector/proofs/test_a_patch_the_judge_cannot_see_is_refused.py printed no teeth at all — the proof never reached a check (a broken import, a timeout, or a crash) rather than failing a tooth, so nothing here says whether a tooth checks this file. THE FIX BELONGS TO THE PROOF: it must survive its subject being taken away — resolve the names this build ADDED at call time rather than binding them at import, and keep the reverted world reachable enough to run"
+          ]
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

@@ -79,6 +79,7 @@ SOLE_READER = REPO / "cairn" / "tools" / "cgroup" / "cgroup.py"
 
 PROVES = {
     "4aafe74aff69": {"1": "exactly one file READS /proc/<pid>/cgroup from python"},
+    "64db27776707": {"1": "the losing claimant wrote NOTHING to the nohup log"},
     "a65c57253113": {
         "1": "the hold takes arm four's own taken unit name and parks there",
         "2": "inside a tester run, a unit this proof starts with its own systemd-run carries the run's test id",

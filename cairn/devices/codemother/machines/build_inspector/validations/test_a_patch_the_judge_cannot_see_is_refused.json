@@ -2,17 +2,21 @@
   {
     "claim": "proof test_a_patch_the_judge_cannot_see_is_refused.py passes under python3",
     "caller": "cairn test --reseal",
-    "date": "2026-12-29T17:32:37",
+    "date": "2026-12-29T17:35:20",
     "method": "ran the proof as a subprocess (unsealed (isolation='none'), instance-seal=sealed); verdict = exit code (0 → green, else red)",
-    "verdict": "red",
+    "verdict": "green",
     "evidence": {
-      "returncode": 1,
-      "wall_s": 0.076,
-      "stdout_tail": "",
-      "stderr_tail": "Traceback (most recent call last):\n  File \"<string>\", line 90, in <module>\n    runpy.run_path(_proof, run_name=\"__main__\")\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/akien/dev/src/cairn/cairn/devices/codemother/machines/build_inspector/proofs/test_a_patch_the_judge_cannot_see_is_refused.py\", line 27, in <module>\n    from cairn.devices.codemother.machines.build_inspector import unseen_patches as U  # noqa: E402\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'unseen_patches' from 'cairn.devices.codemother.machines.build_inspector' (/home/akien/dev/src/cairn/cairn/devices/codemother/machines/build_inspector/__init__.py)",
-      "teeth_green": [],
+      "returncode": 0,
+      "wall_s": 7.681,
+      "stdout_tail": "  PASS  a_patch_the_judge_reads_in_another_process_is_reported_with_its_target_judge_and_chain\n  PASS  the_asker_side_negatives_are_silent_and_an_unresolved_target_is_listed\n  PASS  over_the_real_tree_the_known_positives_report_and_the_0c2c_fake_and_the_asker_side_files_do_not\n\n3/3 teeth green",
+      "stderr_tail": "",
+      "teeth_green": [
+        "a_patch_the_judge_reads_in_another_process_is_reported_with_its_target_judge_and_chain",
+        "the_asker_side_negatives_are_silent_and_an_unresolved_target_is_listed",
+        "over_the_real_tree_the_known_positives_report_and_the_0c2c_fake_and_the_asker_side_files_do_not"
+      ],
       "teeth_red": [],
-      "test": "test-d29cc52b4cb3",
+      "test": "test-3585c124f5e2",
       "seal": {
         "verdict": "open",
         "detail": "none: no seal requested — the route is open by construction, and the record says so"
@@ -31,7 +35,7 @@
           }
         }
       },
-      "snapshot_s": 3.656,
+      "snapshot_s": 3.941,
       "conditions": {
         "proof": "ae0e6252cf41cd562c921422ca15ec801230378e9c17aa9c677b83c158ad350e",
         "fixtures": null,
@@ -45,25 +49,31 @@
           "CAIRN_OPERATOR": "febf913be087",
           "CAIRN_ROOT": "36946d3d5f39",
           "CAIRN_RUNTIME": "29aa6f71459e",
+          "CAIRN_TESTER_CALLER_CWD": "36946d3d5f39",
           "CAIRN_USER": "836de6cab5e5"
         }
       },
       "killed": [],
       "returns": [],
-      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-d29cc52b4cb3",
-      "source_fingerprint": "f43d014adf7cbb6a7d15c370f8ab970fe733a60892973d61003e1eb542cd5224",
+      "run_log": "/home/akien/.cairn/logs/tester/0/runs/test-3585c124f5e2",
+      "source_fingerprint": "bb6dd38b4fe580238e0251980e3832321555f1b4f5c20472f75b9d326a1bdf13",
       "fingerprint_closure": [
         "cairn/devices/codemother/machines/build_inspector/__init__.py",
-        "cairn/devices/codemother/machines/build_inspector/proofs/test_a_patch_the_judge_cannot_see_is_refused.py"
+        "cairn/devices/codemother/machines/build_inspector/proofs/test_a_patch_the_judge_cannot_see_is_refused.py",
+        "cairn/devices/codemother/machines/build_inspector/unseen_patches.py"
       ],
       "reached": {
         "cairn/devices/codemother": "211cdca476ebd15789d9220c24711248612dfd51bdc24ce07fee6d574bf3a955",
-        "cairn/devices/tester": "ea9b8b3effd12fc5d2a0dd7465ac3a6089d6bd0f79aaca7d430f6086614b51cb"
+        "cairn/devices/tester": "ea9b8b3effd12fc5d2a0dd7465ac3a6089d6bd0f79aaca7d430f6086614b51cb",
+        "cairn/tools/base": "6aeca0b61e5b819764e88ac801d6edf5d7aa826c9d2b12f62ceac73f52012ecb",
+        "cairn/tools/import_sieve": "3b152248f97cc46d9e03d5562278575b5b1aab824f88395594cef280f17430dd",
+        "cairn/tools/scratch": "0b9688e9dcb939c267b8a3af50673ddc3e5ac1af0956598b08e70b49b915c195",
+        "cairn/tools/windowless_spawn": "13c80e9c76ee9e709f9b3d30edbfe9421eec33f8b38224c757dd7cb956853997"
       },
       "seals_read": [],
       "instance_seal": {
         "verdict": "sealed",
-        "detail": "writes land in /var/tmp/cairn-instance-seal-3290072-9k8gu0s9/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
+        "detail": "writes land in /var/tmp/cairn-instance-seal-3295628-i04rfphb/cairn and not in /home/akien/.cairn; all 14 live top-level entries remain readable — seeded nothing, read everything",
         "wrote_to_instance": {
           "measured": true,
           "count": 0,
@@ -72,9 +82,9 @@
         },
         "scratch": {
           "measured": true,
-          "bytes": 206048710,
-          "disk_bytes": 285782016,
-          "entries": 30818,
+          "bytes": 206049641,
+          "disk_bytes": 285777920,
+          "entries": 30817,
           "builds": 1,
           "reuses": 0,
           "refreshes": 0,
@@ -84,16 +94,33 @@
       },
       "run_log_carried": {
         "carried": [],
-        "to": "/home/akien/.cairn/logs/tester/0/runs/test-d29cc52b4cb3/sealed"
+        "to": "/home/akien/.cairn/logs/tester/0/runs/test-3585c124f5e2/sealed"
       },
-      "reseal_ladder": {
+      "reseal_closed": {
         "proof_sha256": "ae0e6252cf41cd562c921422ca15ec801230378e9c17aa9c677b83c158ad350e",
         "opened": "2026-12-29T17:32:38",
         "last_red": "2026-12-29T17:32:38",
         "passes": 1,
         "rung": 3,
         "trouble": "seal-red-cairn-devices-codemother-machines-build-inspector-proofs-test-a-patch-the-judge-cannot-see-is-refused",
-        "ruling": null
+        "ruling": null,
+        "closed_at": "2026-12-29T17:35:20",
+        "closed_by": "cairn test --reseal",
+        "closed_proof_sha256": "ae0e6252cf41cd562c921422ca15ec801230378e9c17aa9c677b83c158ad350e"
+      },
+      "conditions_moved": {
+        "notified": "n-4a7ce909c7b2",
+        "changed": [
+          "env"
+        ]
+      },
+      "platform": "linux",
+      "platforms": {
+        "linux": {
+          "verdict": "green",
+          "source_fingerprint": "bb6dd38b4fe580238e0251980e3832321555f1b4f5c20472f75b9d326a1bdf13",
+          "date": "2026-12-29T17:35:20"
+        }
       }
     },
     "falsifier": "the same proof exits non-zero on re-run, or the code it proves changes underneath it",

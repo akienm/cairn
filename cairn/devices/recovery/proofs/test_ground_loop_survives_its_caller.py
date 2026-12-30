@@ -135,7 +135,11 @@ FAILURES: list[str] = []
 
 
 def check(name: str, ok: bool, detail: str = "") -> None:
-    print(f"  {'PASS' if ok else 'FAIL'}  {name}" + (f"  — {detail}" if detail else ""))
+    # The detail goes on its own line (ticket 64db27776707): it carries pids and scratch paths that
+    # change every run, and on the tooth's line it made the printed name unmatchable by PROVES.
+    print(f"  {'PASS' if ok else 'FAIL'}  {name}")
+    if detail:
+        print(f"        — {detail}")
     if not ok:
         FAILURES.append(f"{name}: {detail}")
 

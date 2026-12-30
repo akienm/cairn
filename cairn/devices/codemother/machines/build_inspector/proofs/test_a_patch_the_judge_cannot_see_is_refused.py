@@ -24,7 +24,20 @@ REPO = Path(__file__).resolve().parents[6]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
-from cairn.devices.codemother.machines.build_inspector import unseen_patches as U  # noqa: E402
+try:
+    from cairn.devices.codemother.machines.build_inspector import unseen_patches as U  # noqa: E402
+except ImportError as _absent:
+    # THE SUBJECT TAKEN AWAY (a hollow reading reverts it): every tooth must still RUN and red on its first use of U, so the
+    # runner prints a FAIL per tooth instead of the file dying at import. The error is kept in a module name (an except-name unbinds).
+    _SUBJECT_ERROR = _absent
+
+    class _Absent:
+        _MACHINE = Path(__file__).resolve().parents[1].relative_to(REPO).as_posix()
+
+        def __getattr__(self, name):
+            raise _SUBJECT_ERROR
+
+    U = _Absent()
 from cairn.tools.scratch.scratch import scratch_dir  # noqa: E402
 
 PROVES = {

@@ -1135,6 +1135,16 @@ class _HomeWatch(DiagnosticBase):
         n = self.idle_n
         s = idle.idle_s()
         if s < n:
+            # An open connection reads idle 0 for as long as it stays open, so a bus held that
+            # way past N says so once too (ticket ac37b780c9a2, Law 7), timed from the last moment
+            # nothing was open: without it a bus that never idles out names no cause.
+            k = idle.open
+            if k and idle.quiet_s() >= n:
+                why = f"{k} connection(s) open"
+                if why != getattr(self, "_said_standing", None):
+                    print(f"bus: quiet {idle.quiet_s():.1f}s past N={n:g}s, standing: {why}",
+                          file=sys.stderr, flush=True)
+                    self._said_standing = why
             return
         why = self._standing()
         if why is not None:
@@ -1349,6 +1359,11 @@ class _Idle(DiagnosticBase):
     def idle_s(self) -> float:
         with self._lock:
             return 0.0 if self.open else time.monotonic() - self.since
+
+    def quiet_s(self) -> float:
+        """Seconds since nothing was last open, whether or not something is open now."""
+        with self._lock:
+            return time.monotonic() - self.since
 
     def max_s(self) -> float:
         with self._lock:

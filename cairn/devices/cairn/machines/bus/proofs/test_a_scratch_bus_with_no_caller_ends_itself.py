@@ -49,6 +49,8 @@ PROVES = {"c234aae2c0b9": {
 }, "b4eac45bcf4d": {
     "1": "test_nothing_standing_is_lost_across_an_idle_exit",
     "2": "test_a_live_bus_never_idles",
+}, "ac37b780c9a2": {
+    "1": "test_a_bus_held_past_n_says_what_holds_it",
 }}
 
 _MODULE = "cairn.devices.cairn.machines.bus"
@@ -334,6 +336,28 @@ def _open_connection_guard() -> None:
             assert _stops(home) == [], f"[conn] a stop with a connection open: {_stops(home)!r}"
         rc, out = _ended(proc, _N + _EXIT_S)
         _idle_line(home, out, _N)
+    finally:
+        _reap(proc)
+
+
+def test_a_bus_held_past_n_says_what_holds_it():
+    """A scratch bus kept up past N by an open connection says so before the connection closes
+    (ticket ac37b780c9a2). The four standing reasons already say theirs (b4eac45bcf4d); an open
+    connection reads idle 0 for as long as it is open, so until this a bus held that way named
+    nothing, and a red that read "did not exit" carried no cause."""
+    from cairn.tools.bus_client.remote import held_connection
+    home = _home("held-conn")
+    proc = _serve(home, _N)
+    said = _Said(proc)
+    try:
+        _answering(proc, home, said)
+        with held_connection(home):
+            said.wait("standing: 1 connection(s) open", _HOLD_S)
+            assert proc.poll() is None, f"[conn] the bus exited with a connection open: {said.text()[-800:]}"
+        rc, out = said.ended(_N + _EXIT_S)
+        assert out.count("standing: 1 connection(s) open") == 1, \
+            f"[conn] the reason was not said exactly once: {out[-800:]}"
+        assert rc == 0, f"[conn] rc {rc}: {out[-800:]}"
     finally:
         _reap(proc)
 
